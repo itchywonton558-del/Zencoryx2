@@ -23,6 +23,8 @@ jobs:
           python-version: "3.12"
       - name: Run live capture (stdlib only)
         run: python3 pipeline/live_capture.py
+      - name: Merge capture summary into data/site_bundle.json (live_capture key only)
+        run: python3 scripts/merge_live_capture.py
       - name: Verify outputs parse
         run: |
           for f in capture_status.json desk_snapshot.json kalshi_nba_markets.json kalshi_price_history.json kalshi_resolutions.json kalshi_flow_events.json nba_live_scoreboard.json nba_injury_latest.json; do
@@ -32,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/live-capture
+          git add data/live-capture data/site_bundle.json
           git diff --cached --quiet || git commit -m "chore(live-capture): official NBA/Kalshi demo snapshot $(date -u +%FT%H:%MZ) [skip ci]"
           for i in 1 2 3 4 5; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break

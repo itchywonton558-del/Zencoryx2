@@ -294,7 +294,8 @@ footer.site-footer {
   .container { padding: 0.85rem; }
 }
 
-/* ======================================================================
+/* ===============================================================
+
    Legacy-page compatibility — final integration (arena/d93cdce2-zencoryx2)
    Pages still using the original <header class="top"> chrome (connections,
    live, picks, portfolio, slate, suggestions) lost their styling when the
@@ -361,3 +362,17 @@ main:not(.container) .panel, article.panel {
   border-radius: var(--radius); padding: 16px; margin: 16px 0;
 }
 canvas.chart { width: 100%; height: 340px; display: block; }
+/* --- Live Kalshi DEMO board (kalshi-live.html / kalshi-live.js) — additive only --- */
+.kl-chart-box { position: relative; padding: 0.5rem; }
+canvas.kl-chart { display: block; width: 100%; height: 300px; }
+.kl-tooltip {
+  position: absolute; top: 12px; z-index: 5; pointer-events: none;
+  background: rgba(17, 24, 39, 0.92); color: #f8fafc; border-radius: 6px;
+  padding: 0.35rem 0.55rem; font-size: 0.78rem; line-height: 1.35; max-width: 240px;
+  box-shadow: var(--shadow);
+}
+.kl-window-group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.kl-jumps { list-style: none; margin: 0; padding: 0; }
+.kl-jumps li { padding: 0.45rem 0; border-bottom: 1px solid #edf0f5; font-size: 0.86rem; }
+.kl-jumps li:last-child { border-bottom: none; }
+tr.kl-event-row td { background: var(--accent-soft); font-size: 0.84rem; }
