@@ -288,7 +288,7 @@ def cmd_ingest(args) -> dict:
         run.prov["nba injury report index"] = meta
         if not links:
             raise RuntimeError(meta.get("error") or "no injury-report links found")
-        existing = read_json(INJURIES) or {"reports": [], "latest_parse": [], "changes": []}
+        existing = injury_state()
         known = {(r.get("url"), r.get("sha256")) for r in existing.get("reports", [])}
         stored = 0
         parsed_rows: list[dict] = []
@@ -957,6 +957,20 @@ def cmd_demo(args) -> dict:
     write_json(demo_dir / "status.json", {"synthetic": True, "note": "synthetic UI fixture"})
     print(f"wrote synthetic fixture: {len(series)} series, {len(jumps)} jumps")
     return {"series": len(series), "jumps": len(jumps)}
+
+
+def injury_state() -> dict:
+    """Load data/injuries.json and guarantee the keys the ingest path appends to."""
+    state = read_json(INJURIES)
+    if not isinstance(state, dict):
+        state = {}
+    state.setdefault("reports", [])
+    state.setdefault("latest_parse", [])
+    state.setdefault("changes", [])
+    state["reports"] = [r for r in state["reports"] if isinstance(r, dict)]
+    state["latest_parse"] = [r for r in state["latest_parse"] if isinstance(r, dict)]
+    state["changes"] = [c for c in state["changes"] if isinstance(c, dict)]
+    return state
 
 
 def _record_stage_failure(stage: str, exc: BaseException) -> None:
