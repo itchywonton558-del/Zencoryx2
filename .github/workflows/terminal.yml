@@ -62,8 +62,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
-      KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY_PEM }}
+      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID || secrets.KALSHI_DEMO_KEY_ID }}
+      KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY_PEM || secrets.KALSHI_PRIVATE_KEY || secrets.KALSHI_DEMO_PRIVATE_KEY_PEM }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,12 +82,28 @@ jobs:
         run: python terminal/engine.py --account --orders
       - name: Verify terminal data and preregistration
         run: python -m terminal.check_site
+      - name: Publish safe refresh summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s=json.load(open('terminal/data/snapshot.json'))
+          d=s.get('demo') or {}
+          print('### NBA Decision Terminal refresh')
+          print('- mode:', s.get('mode'))
+          print('- markets:', len(s.get('markets', [])))
+          print('- credential:', d.get('credential_status'))
+          print('- terminal demo orders placed:', d.get('orders_placed', 0))
+          print('- refresh errors:', s.get('refresh_errors', []))
+          PY
       - name: Commit only terminal data
-        if: github.ref == 'refs/heads/main'
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add terminal/data/snapshot.json terminal/data/forward_ledger.json terminal/data/injury/*.pdf 2>/dev/null || true
+          git add terminal/data/snapshot.json
+          if [ -f terminal/data/forward_ledger.json ]; then git add terminal/data/forward_ledger.json; fi
+          if [ -d terminal/data/injury ] && [ -n "$(find terminal/data/injury -name '*.pdf' -print -quit)" ]; then git add terminal/data/injury; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "data(terminal): refresh public Kalshi demo snapshot [skip ci]"
           for attempt in 1 2 3 4 5; do
