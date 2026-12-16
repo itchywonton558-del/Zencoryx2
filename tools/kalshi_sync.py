@@ -250,6 +250,25 @@ def main() -> int:
     # Fallback/completion: pull settled NBA *events* (their detail payloads
     # embed markets incl. results) so the backtest sample is not limited by
     # whatever ordering /markets?status=settled happens to use.
+    # Series-scoped settled fetch — the reliable route for game-winner markets
+    # (H1 universe). series_ticker is a supported /markets parameter (see
+    # src/kalshi_client.py on main) and KXNBAGAME is the NBA game series used
+    # by scripts/kalshi_paper_runner.py.
+    for series in ("KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL"):
+        try:
+            sms, sp = paginate(client, "/markets",
+                               {"limit": 200, "status": "settled",
+                                "series_ticker": series}, "markets", max_pages=25)
+            for m in sms:
+                nba_settled.append(m)
+            manifest.append(write_artifact(
+                f"{OUT_DIR}/settled_series_{series}.json",
+                {"count": len(sms), "markets": sms}, sp or {}))
+            print(f"settled series {series}: {len(sms)}")
+        except KalshiHTTPError as exc:
+            run_errors.append(f"settled series {series}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+
     settled_events, eprov = paginate(client, "/events",
                                      {"limit": 200, "status": "settled"},
                                      "events", max_pages=10)

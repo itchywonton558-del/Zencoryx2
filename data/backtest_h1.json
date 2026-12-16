@@ -1,0 +1,135 @@
+{
+ "generated_at": "2026-12-16T07:26:38Z",
+ "strategy": "H1 favorite-longshot (buy NO on longshots at close)",
+ "preregistration": "strategies/hypotheses.md#h1",
+ "source_data": [
+  "data/kalshi/settled_nba_markets.json",
+  "data/kalshi/settled_event_*.json"
+ ],
+ "settlement_source": "Kalshi market.result (yes/no) \u2014 cross-checked against official NBA finals separately by tools/nba_sync.py results feed",
+ "universe": {
+  "settled_nba_markets_total": 214,
+  "game_winner_markets": 3
+ },
+ "cells": [
+  {
+   "threshold": 0.1,
+   "n": 0,
+   "claim": "insufficient_n",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)"
+  },
+  {
+   "threshold": 0.12,
+   "n": 0,
+   "claim": "insufficient_n",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)"
+  },
+  {
+   "threshold": 0.15,
+   "n": 0,
+   "claim": "insufficient_n",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)"
+  }
+ ],
+ "all_settled_market_types_cell": [
+  {
+   "threshold": 0.1,
+   "n": 33,
+   "claim": "insufficient_n",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
+   "yes_settle_rate": 0.1212,
+   "mean_yes_price": 0.027,
+   "bias_gap": -0.0942,
+   "buy_no": {
+    "roi_per_contract": -0.0942,
+    "hit_rate": 0.8788,
+    "break_even_rate_at_mean_price": 0.973,
+    "z_vs_break_even": -3.342,
+    "noise": false,
+    "bootstrap_roi_95ci": [
+     -0.2164,
+     0.0009
+    ]
+   },
+   "buy_yes_baseline": {
+    "roi_per_contract": 0.0942,
+    "hit_rate": 0.1212,
+    "z_vs_break_even": 3.342,
+    "bootstrap_roi_95ci": [
+     -0.0006,
+     0.2164
+    ]
+   },
+   "buy_no_roi_low_volume_quartile": -0.48,
+   "buy_no_roi_high_volume_quartile": 0.03
+  },
+  {
+   "threshold": 0.12,
+   "n": 33,
+   "claim": "insufficient_n",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
+   "yes_settle_rate": 0.1212,
+   "mean_yes_price": 0.027,
+   "bias_gap": -0.0942,
+   "buy_no": {
+    "roi_per_contract": -0.0942,
+    "hit_rate": 0.8788,
+    "break_even_rate_at_mean_price": 0.973,
+    "z_vs_break_even": -3.342,
+    "noise": false,
+    "bootstrap_roi_95ci": [
+     -0.2164,
+     0.0009
+    ]
+   },
+   "buy_yes_baseline": {
+    "roi_per_contract": 0.0942,
+    "hit_rate": 0.1212,
+    "z_vs_break_even": 3.342,
+    "bootstrap_roi_95ci": [
+     -0.0006,
+     0.2164
+    ]
+   },
+   "buy_no_roi_low_volume_quartile": -0.48,
+   "buy_no_roi_high_volume_quartile": 0.03
+  },
+  {
+   "threshold": 0.15,
+   "n": 35,
+   "claim": "insufficient_n",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
+   "yes_settle_rate": 0.1143,
+   "mean_yes_price": 0.034,
+   "bias_gap": -0.0803,
+   "buy_no": {
+    "roi_per_contract": -0.0803,
+    "hit_rate": 0.8857,
+    "break_even_rate_at_mean_price": 0.966,
+    "z_vs_break_even": -2.621,
+    "noise": false,
+    "bootstrap_roi_95ci": [
+     -0.1966,
+     0.0123
+    ]
+   },
+   "buy_yes_baseline": {
+    "roi_per_contract": 0.0803,
+    "hit_rate": 0.1143,
+    "z_vs_break_even": 2.621,
+    "bootstrap_roi_95ci": [
+     -0.0123,
+     0.1971
+    ]
+   },
+   "buy_no_roi_low_volume_quartile": -0.48,
+   "buy_no_roi_high_volume_quartile": 0.0438
+  }
+ ],
+ "caveats": [
+  "Close-price approximation for entry; real fills need tick data (market tape route unverified on demo \u2014 see tape_probe.json).",
+  "No fees/slippage modeled (Kalshi taker fees would reduce ROI).",
+  "Cells with n < 100 are marked insufficient_n and must not be presented as profitable.",
+  "Selection: thresholds pre-specified in hypotheses.md; no threshold mining beyond the three listed."
+ ]
+}
