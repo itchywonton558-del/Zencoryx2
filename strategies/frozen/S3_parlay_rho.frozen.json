@@ -1,0 +1,23 @@
+{
+  "strategy": {
+    "strategy_id": "S3-parlay-rho",
+    "category": "parlay",
+    "hypothesis": "Gaussian-copula joint probability with MEASURED rho prices 2-leg parlays better than the naive product out of sample.",
+    "signal": "rho_adjusted_prob - naive_product >= 0.02 AND each leg edge_after_fees >= 0.03",
+    "thresholds": {
+      "min_leg_edge": 0.03,
+      "min_rho_sample": 30
+    },
+    "universe": "2-leg combinations from mapped Kalshi NBA markets, rho measured on >=30 training paired outcomes",
+    "settlement_rule": "Each leg settles per its official final/market resolution text; parlay wins iff all legs win.",
+    "decision_time": ">=60 minutes before tip",
+    "controls": [
+      "naive product printed next to adjusted",
+      "rho fitted on train folds only",
+      "combo selection-bias correction"
+    ]
+  },
+  "frozen_at": "2026-12-16T06:48:10.595784+00:00",
+  "schema": "prereg-v1",
+  "prereg_hash": "a486ca137759b4060b46135846ca12df06918d8958cab65815fd76fe9cfc316f"
+}

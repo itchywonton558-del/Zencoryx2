@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Suggestions — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
+<title>Suggestions · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="portfolio.html">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html" class="active">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">DECISION LOG — SUGGESTIONS & CHANGES</p><h1>Suggestions board.</h1><p>Every suggestion for making the site more live, interactive and decision-useful is logged here with a status. Implemented items link the code/docs that landed them.</p></section>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Suggestion</th><th>Why it helps decisions</th><th>Status</th></tr></thead><tbody>
+<tr><td>SUG-01</td><td>Live price chart with seconds/minutes/hours windows + axes, auto-refresh</td><td>See momentum and time-of-day effects without leaving the page</td><td><span class="badge">Implemented — Live Markets</span></td></tr>
+<tr><td>SUG-02</td><td>Order-book depth table (contracts at each price) beside the chart</td><td>Liquidity at the touch decides whether a signal is tradable</td><td><span class="badge">Implemented — Live Markets</span></td></tr>
+<tr><td>SUG-03</td><td>Auto-flag |Δ| ≥ $0.10 jumps with Pro Canvas context links</td><td>Directs manual review to the exact moment; causation never asserted</td><td><span class="badge">Implemented — src/poll_kalshi.py</span></td></tr>
+<tr><td>SUG-04</td><td>Headline = estimator disagreement; blend underneath</td><td>Prevents false precision from a single rating</td><td><span class="badge">Implemented — Projection</span></td></tr>
+<tr><td>SUG-05</td><td>WebSocket streaming (wss demo) in addition to REST polling</td><td>Sub-second book updates during games</td><td><span class="badge warn">Pending — needs mapped tickers + keys</span></td></tr>
+<tr><td>SUG-06</td><td>News-context panel auto-attached to jumps</td><td>Annotate what happened at jump time</td><td><span class="badge warn">Pending — only source-linked context allowed; browser polling not implemented</span></td></tr>
+<tr><td>SUG-07</td><td>Sound/alert on new ≥$0.10 jump while page open</td><td>Trader need not stare at the chart</td><td><span class="badge warn">Pending — request in review</span></td></tr>
+<tr><td>SUG-08</td><td>One-click gate report export (JSON) per slate</td><td>Auditability for every published pick</td><td><span class="badge">Implemented — data/status.json</span></td></tr>
+</tbody></table></div>
+<p class="small">Add rows by editing this list in <code>tools/build_site.py</code> (single source for page generation).</p>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
+never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script src="app.js"></script></body></html>
