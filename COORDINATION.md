@@ -1390,3 +1390,14 @@ Claim rationale: no open PR (checked #72/#73/#74/#79/#80) and no in-progress row
 **Overlap log:** `vercel/**` claim (committed 16:20:22Z, first) superseded by `arena/a0f19a35` PR #99 (claimed 16:33:49Z, merged 16:36:35Z) — implementation yielded, rows amended, full timestamps above in the Overlap log section. This session edits only: `relay/**`, `data/relay/**`, `.github/workflows/relay-snapshot.yml`, `tests/test_relay_strategy.py`, `COORDINATION.md` (own rows/logs).
 
 **Flagged for review:** (1) Vercel API deployments hit the Hobby 100/day quota mid-session (`api-deployments-free-per-day`, retry ≤24h) — git-integration deploys still succeeded; production relay redeploy was completed by `arena/a0f19a35` via promotion. (2) GitHub `event=schedule` still 0 repo-wide — relay-snapshot relies on push/dispatch until that is fixed. (3) `gh secret set` still 403 — no new secrets used; relay keys stay in Vercel env only. (4) Jump detection needs ≥2 snapshots; first CI cycle showed 0 jumps (honest empty state, not an assertion of flat prices).
+
+### Milestone — first strategy trade executed end-to-end (session db025dd8)
+
+- **2026-12-16T21:19:00Z — `SK2_DEPTH_IMBALANCE` on `KXNBAGAME-26DEC16SASTOR-TOR` (Toronto wins), BUY YES 10 @ 61¢** — the first pre-registered-strategy order ever placed from this repository:
+  - Signal: top-3 book imbalance +1.0 (yes_depth 23.53, no_depth 0.0) ≥ frozen 0.35 threshold; EV at entry +$0.2334 (model 0.65 vs executable 0.61); quote age 0.9 min; config caps respected (10 contracts = max_per_trade).
+  - **Pre-tip sealing**: `pick_pre_tip` ledger entry seq 2, `entry_hash b5bd83b061b9feb0…`, written BEFORE the order existed; `order_result` seq 3 chains on it. Chain verify passes in CI and in the browser.
+  - **Execution**: `POST /portfolio/events/orders` → **HTTP 201**, order `01a280b9-09a0-72d0-8350-a837202d4c30`, **immediately fully filled** (`fill_count 10.00`, `average_fill_price 0.6100`, `average_fee_paid 0.0166` — fee identical to the `kalshi_taker_fee` estimate, D-06 reconciliation green on first sample).
+  - **Reconciliation**: account fills pulled by `client_order_id`; `fill_count/fill_yes_cost/actual_fees` recorded on the pick; status `pending_settlement` until SAS@TOR (game id 0022600374, tips 00:30Z) resolves; NBA cross-check will run against the nbaref verified final.
+  - Cash effect visible: demo balance 2559.376 → 2553.1094 dollars (6.27 cost), portfolio value up.
+- Same cycle also demonstrated honest gating: 4 `SK4_LONGSHOT_EXTREME` signals rejected `invalid_price` (degenerate one-sided quotes at exactly 0¢/1¢ — refused, not filled).
+- Prior same-day milestones in this chain: authenticated balance probe ($2,564.35 originally), self-test order HTTP 201 on route v2 (order `01a27fda-…`, later cancelled via the V2 fallback after legacy DELETE returned 410), transient 429 hardening (PR #124).
