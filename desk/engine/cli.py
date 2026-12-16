@@ -196,9 +196,7 @@ def rest_features(games: list[dict], team: str, on_date: str) -> dict:
 # --------------------------------------------------------------------------------------------
 def cmd_ingest(args) -> dict:
     run = Run("ingest")
-    raw_series = read_json(SERIES) or {}
-    series = raw_series.get("series") if isinstance(raw_series.get("series"), dict) else raw_series
-    series = {k: v for k, v in (series or {}).items() if isinstance(v, dict)}
+    series = site_data.unwrap_series(read_json(SERIES) or {})
     client = kalshi.KalshiClient()
 
     market_rows: list[dict] = []
@@ -919,10 +917,7 @@ def cmd_build(args) -> dict:
     site_data.write_site(DATA, "slate.json", slate)
     site_data.write_site(DATA, "injuries.json", injuries)
     site_data.write_site(DATA, "markets.json", markets)
-    series_payload = read_json(SERIES) or {}
-    if isinstance(series_payload.get("series"), dict):
-        series_payload = series_payload["series"]
-    series_payload = {k: v for k, v in series_payload.items() if isinstance(v, dict)}
+    series_payload = site_data.unwrap_series(read_json(SERIES) or {})
     site_data.write_site(DATA, "series.json", {"series": series_payload,
                                                "note": "one point per tracked contract per minute"})
     site_data.write_site(DATA, "jumps.json", read_json(DATA / "jumps.json") or
