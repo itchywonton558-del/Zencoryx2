@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · stratlab</title><style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;
+--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--accent:#1d4ed8;}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:var(--ink);background:var(--bg)}
+header{background:#0f172a;color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:20px;font-weight:650}
+header p{margin:6px 0 0;color:#cbd5e1;font-size:13px}
+nav{background:#1e293b;padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#e2e8f0;font-size:13px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{max-width:1100px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+h2{font-size:16px;margin:0 0 12px}
+h3{font-size:14px;margin:16px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:22px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.p-pass{background:#dcfce7;color:var(--ok)}
+.p-rejected{background:#fee2e2;color:var(--bad)}
+.p-insufficient_data{background:#fef3c7;color:var(--warn)}
+.banner{background:#fef3c7;border:1px solid #fcd34d;color:#78350f;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.muted{color:var(--muted);font-size:12px}
+a{color:var(--accent)}
+.chartwrap{overflow-x:auto}
+footer{max-width:1100px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><h1>stratlab — Kalshi NBA market-efficiency lab</h1>
+<p>Pre-registered hypotheses · live demo data captured on GitHub runners · paper/simulated trades only</p></header>
+<nav><a href="index.html" style="text-decoration:underline;font-weight:600">Dashboard</a><a href="results.html">Results &amp; critique</a><a href="trades.html">Trade ledger</a><a href="sources.html">Sources</a><a href="flagged.html">Flagged for review</a></nav>
+<main>
+<div class="banner"><strong>DEMO / SIMULATED.</strong> DEMO / SIMULATED paper trading — no orders, no real funds. Data captured from the
+Kalshi demo public REST API on a GitHub Actions runner. Nothing here is a real order or financial advice.</div>
+<div class="card"><h2>Hypothesis verdicts</h2>
+<table><thead><tr><th>ID</th><th>Hypothesis</th><th>Verdict</th></tr></thead><tbody>
+<tr><td><code>H-Z1</code></td><td>Favorite-longshot bias at the first print (buy NO on T0 longshots)</td><td><span class="pill p-insufficient_data">insufficient_data</span></td></tr><tr><td><code>H-Z2</code></td><td>Sharp-move continuation on 1-minute candles</td><td><span class="pill p-insufficient_data">insufficient_data</span></td></tr><tr><td><code>H-Z3</code></td><td>Closing-line value benchmark (the efficiency null)</td><td><span class="pill p-insufficient_data">insufficient_data</span></td></tr>
+</tbody></table>
+<p class="muted">Full statistics, gates and the robustness critique are on
+<a href="results.html">Results &amp; critique</a>. Every published number is gated; a hypothesis is
+only <span class="pill p-pass">pass</span> when all gates pass.</p></div>
+<div class="card"><h2>Universe</h2><div class="kpis"><div class="kpi"><div class="v">0</div><div class="l">events sampled</div></div><div class="kpi"><div class="v">0</div><div class="l">hourly series</div></div><div class="kpi"><div class="v">0</div><div class="l">1-minute series</div></div><div class="kpi"><div class="v">0</div><div class="l">H-Z1 paper trades</div></div><div class="kpi"><div class="v">0</div><div class="l">ledger entries</div></div><div class="kpi"><div class="v">ok</div><div class="l">ledger chain</div></div></div>
+<p class="muted">Capture summary: <code>{}</code></p></div>
+<div class="card"><h2>Price chart</h2>
+<p class="muted">Hourly YES close for the sampled settled markets. Pick a market; the window buttons
+filter by time. Source: Kalshi demo candlesticks (see <a href="sources.html">Sources</a>).</p>
+<div style="margin-bottom:10px">
+<select id="mk"></select>
+<button data-w="all">All</button><button data-w="86400">24h</button>
+<button data-w="21600">6h</button><button data-w="3600">1h</button>
+</div>
+<div class="chartwrap"><svg id="chart" width="1000" height="320" role="img"
+aria-label="contract price over time"></svg></div>
+<div id="meta" class="muted"></div>
+<script id="series-data" type="application/json">{}</script>
+<script>
+(function(){
+  var SERIES = JSON.parse(document.getElementById('series-data').textContent);
+  var sel = document.getElementById('mk');
+  var ticks = Object.keys(SERIES).sort();
+  ticks.forEach(function(t){ var o=document.createElement('option'); o.value=t; o.textContent=t; sel.appendChild(o); });
+  if(!ticks.length){ document.getElementById('meta').textContent='no hourly series available'; return; }
+  var svg = document.getElementById('chart');
+  var NS='http://www.w3.org/2000/svg';
+  function draw(){
+    var t = sel.value, pts = SERIES[t]||[];
+    var w = window.innerWidth>1000?1000:760;
+    svg.setAttribute('width', w);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var win = currentWindow();
+    if(win){ var cut = Math.max.apply(null, pts.map(function(p){return p[0];})) - win; pts = pts.filter(function(p){return p[0]>=cut;}); }
+    if(!pts.length){ return; }
+    var ts = pts.map(function(p){return p[0];}), ys = pts.map(function(p){return p[1];});
+    var t0=Math.min.apply(null,ts), t1=Math.max.apply(null,ts), y0=0, y1=1;
+    var padL=46,padR=14,padT=12,padB=26, W=svg.getAttribute('width'), H=320;
+    function X(t){ return padL + (t-t0)/((t1-t0)||1)*(W-padL-padR); }
+    function Y(y){ return padT + (1-(y-y0)/((y1-y0)||1))*(H-padT-padB); }
+    // gridlines + y labels
+    [0,0.25,0.5,0.75,1].forEach(function(g){
+      var ln=document.createElementNS(NS,'line');
+      ln.setAttribute('x1',padL); ln.setAttribute('x2',W-padR);
+      ln.setAttribute('y1',Y(g)); ln.setAttribute('y2',Y(g));
+      ln.setAttribute('stroke','#e2e8f0'); svg.appendChild(ln);
+      var tx=document.createElementNS(NS,'text');
+      tx.setAttribute('x',4); tx.setAttribute('y',Y(g)+4); tx.setAttribute('font-size','11'); tx.setAttribute('fill','#64748b');
+      tx.textContent=g.toFixed(2); svg.appendChild(tx);
+    });
+    // line
+    var d = pts.map(function(p,i){ return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1); }).join(' ');
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d',d); path.setAttribute('fill','none');
+    path.setAttribute('stroke','#1d4ed8'); path.setAttribute('stroke-width','1.6');
+    svg.appendChild(path);
+    // x labels (first/mid/last)
+    [t0,(t0+t1)/2,t1].forEach(function(tt){
+      var tx=document.createElementNS(NS,'text');
+      tx.setAttribute('x',X(tt)); tx.setAttribute('y',H-8);
+      tx.setAttribute('font-size','10'); tx.setAttribute('fill','#64748b');
+      tx.setAttribute('text-anchor','middle');
+      tx.textContent=new Date(tt*1000).toISOString().replace('T',' ').slice(0,16);
+      svg.appendChild(tx);
+    });
+    var last=ys[ys.length-1];
+    document.getElementById('meta').textContent = t+' · '+pts.length+' points · last YES close $'+last.toFixed(2);
+  }
+  var WIN=null;
+  function currentWindow(){ return WIN; }
+  document.querySelectorAll('button[data-w]').forEach(function(b){
+    b.addEventListener('click',function(){ WIN = b.dataset.w==='all'?null:parseInt(b.dataset.w,10); draw(); });
+  });
+  sel.addEventListener('change',draw);
+  draw();
+})();
+</script></div>
+</main>
+<footer>Generated by <code>stratlab_src/build_site.py</code> from committed JSON artifacts. DEMO / SIMULATED — no real funds, no orders, not financial advice.</footer>
+</body></html>

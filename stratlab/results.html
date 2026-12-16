@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results &amp; critique · stratlab</title><style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;
+--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--accent:#1d4ed8;}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:var(--ink);background:var(--bg)}
+header{background:#0f172a;color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:20px;font-weight:650}
+header p{margin:6px 0 0;color:#cbd5e1;font-size:13px}
+nav{background:#1e293b;padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#e2e8f0;font-size:13px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{max-width:1100px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+h2{font-size:16px;margin:0 0 12px}
+h3{font-size:14px;margin:16px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:22px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.p-pass{background:#dcfce7;color:var(--ok)}
+.p-rejected{background:#fee2e2;color:var(--bad)}
+.p-insufficient_data{background:#fef3c7;color:var(--warn)}
+.banner{background:#fef3c7;border:1px solid #fcd34d;color:#78350f;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.muted{color:var(--muted);font-size:12px}
+a{color:var(--accent)}
+.chartwrap{overflow-x:auto}
+footer{max-width:1100px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><h1>stratlab — Kalshi NBA market-efficiency lab</h1>
+<p>Pre-registered hypotheses · live demo data captured on GitHub runners · paper/simulated trades only</p></header>
+<nav><a href="index.html">Dashboard</a><a href="results.html" style="text-decoration:underline;font-weight:600">Results &amp; critique</a><a href="trades.html">Trade ledger</a><a href="sources.html">Sources</a><a href="flagged.html">Flagged for review</a></nav>
+<main><div class="card"><h2><code>H-Z1</code> — Favorite-longshot bias at the first print (buy NO on T0 longshots)</h2><p>On Kalshi NBA game-winner markets, contracts priced as extreme longshots at the first hourly close (T0 &lt;= 0.15) settle YES less often than the T0 price implies, so buying NO at the T0 NO ask and holding to settlement is positive-EV after taker fees.</p><h3>Pre-registration</h3><ul><li><strong>signal:</strong> T0 = first 1-hour candle close after market open. If the T0 YES mid &lt;= 0.15, buy NO at the T0 NO ask = 1 - T0 YES bid, 1 contract, hold to settlement.</li><li><strong>universe:</strong> settled Kalshi DEMO KXNBAGAME single-game winner markets with 1-hour candles</li><li><strong>settlement_rule:</strong> Official Kalshi market result on the settled KXNBAGAME binary (status=finalized, result=yes|no); the demo exchange&#x27;s own resolution is the truth source and is cross-checked against official NBA finals where a verified final exists (see flagged limitations).</li><li><strong>fees:</strong> Kalshi taker fee = ceil(0.07 * contracts * price * (1 - price) * 100) / 100 dollars</li><li><strong>why_it_might_fail:</strong> Kalshi&#x27;s NBA trader base may be efficient; the 0.15 bucket may be too thin; the T0 bid/ask may be stale; fees and the spread may eat the edge; the demo exchange&#x27;s resolution may not match the real game.</li><li><strong>thresholds:</strong> <code>{&quot;t0_max_mid&quot;: 0.15, &quot;contracts&quot;: 1, &quot;min_bid&quot;: 0.0}</code></li><li><strong>frozen sha256:</strong> <code>71e7b48776fd4b9e4ae90f4e459244dd2bd669dcb00b1967be08a280c64765ea</code></li></ul><h3>Result</h3><table><thead><tr><th>metric</th><th>H-Z1 (buy NO at T0)</th>
+<th>control (buy YES at T0 ask)</th></tr></thead><tbody>
+<tr><td>n</td><td>0</td><td>0</td></tr>
+<tr><td>implied probability (mean)</td><td>None</td><td>None</td></tr>
+<tr><td>win rate</td><td>None</td><td>None</td></tr>
+<tr><td>95% CI (Wilson)</td><td>None</td><td>None</td></tr>
+<tr><td>gross ROI/contract</td><td>None</td><td>None</td></tr>
+<tr><td>net ROI/contract (after fees)</td><td>None</td><td>None</td></tr>
+<tr><td>binomial z</td><td>None</td><td>None</td></tr>
+<tr><td>out-of-sample ROI/contract</td><td>None (n=0)</td><td>None</td></tr>
+<tr><td>luck z</td><td>None</td><td>None</td></tr>
+<tr><td>bootstrap 95% CI of net ROI</td><td>None</td><td>None</td></tr>
+</tbody></table><h3>Robustness critique — <span class="pill p-insufficient_data">insufficient_data</span></h3><table><thead><tr><th>Gate</th><th>ok</th><th>detail</th></tr></thead><tbody><tr><td>sample_size</td><td>❌</td><td>n=0 (min 30)</td></tr><tr><td>net_roi</td><td>⚠️</td><td>no observations</td></tr><tr><td>z_score</td><td>⚠️</td><td>not computable</td></tr><tr><td>out_of_sample</td><td>⚠️</td><td>no out-of-sample tail</td></tr><tr><td>note</td><td>⚠️</td><td>control bucket (buy YES at T0 ask, mid &gt;= 0.85): n=0, net ROI=None</td></tr><tr><td>note</td><td>⚠️</td><td>settlement truth = Kalshi demo market result; official NBA finals cross-check is not wired into this lab yet (flagged)</td></tr><tr><td>note</td><td>⚠️</td><td>fee model: Kalshi taker fee = ceil(0.07 * contracts * price * (1 - price) * 100) / 100 dollars</td></tr></tbody></table></div><div class="card"><h2><code>H-Z2</code> — Sharp-move continuation on 1-minute candles</h2><p>A move of at least $0.10 in the YES close within a 5-minute window on a KXNBAGAME market predicts continuation: the sign of the next 30-minute forward return matches the move more often than chance.</p><h3>Pre-registration</h3><ul><li><strong>signal:</strong> Scan consecutive 1-minute closes. When |close[i] - close[i-5]| &gt;= 0.10, record the sign of the move and the sign of close[i+30] - close[i].</li><li><strong>universe:</strong> settled Kalshi DEMO KXNBAGAME markets with 1-minute candles in the last 6 hours before close</li><li><strong>settlement_rule:</strong> not a bet; this is a price-path predictiveness test</li><li><strong>fees:</strong> none (no trade is placed; fees applied only if turned into a strategy)</li><li><strong>why_it_might_fail:</strong> 1-minute prints on a thin demo book are noisy; a 5-minute window mixes genuine information with stub quotes; 30-minute forward returns may be dominated by the game&#x27;s own randomness.</li><li><strong>thresholds:</strong> <code>{&quot;jump&quot;: 0.1, &quot;lookback_minutes&quot;: 5, &quot;forward_minutes&quot;: 30, &quot;min_forward_points&quot;: 25}</code></li><li><strong>frozen sha256:</strong> <code>51c34141299927298991245363001f69e58ffd4a3ab95daacdd305fbb2483e7a</code></li></ul><h3>Result</h3><table><tbody>
+<tr><td>sharp-move events</td><td>0</td></tr>
+<tr><td>continuation hits</td><td>0</td></tr>
+<tr><td>continuation rate</td><td>None</td></tr>
+<tr><td>95% CI (Wilson)</td><td>None</td></tr>
+<tr><td>binomial z vs 50%</td><td>None</td></tr>
+<tr><td>pearson(move, forward)</td><td>None</td></tr>
+<tr><td>markets with rate &gt; 0.5</td><td>0 of 0</td></tr>
+</tbody></table><h3>Robustness critique — <span class="pill p-insufficient_data">insufficient_data</span></h3><table><thead><tr><th>Gate</th><th>ok</th><th>detail</th></tr></thead><tbody><tr><td>sample_size</td><td>❌</td><td>n=0 (min 100)</td></tr><tr><td>net_roi</td><td>⚠️</td><td>no observations</td></tr><tr><td>z_score</td><td>⚠️</td><td>not computable</td></tr><tr><td>out_of_sample</td><td>⚠️</td><td>no out-of-sample tail</td></tr><tr><td>note</td><td>⚠️</td><td>no events</td></tr><tr><td>note</td><td>⚠️</td><td>pearson(move, forward) = None</td></tr><tr><td>note</td><td>⚠️</td><td>events with a rate above 0.5: 0 of 0</td></tr><tr><td>note</td><td>⚠️</td><td>this is a price-path test, not a funded strategy; fees are not applied</td></tr></tbody></table></div><div class="card"><h2><code>H-Z3</code> — Closing-line value benchmark (the efficiency null)</h2><p>The final hourly close before market close predicts settlement better (lower Brier score) than the first hourly close; the market is efficient and no T0 signal beats the closing line. This is the null that H-Z1 must beat to claim edge.</p><h3>Pre-registration</h3><ul><li><strong>signal:</strong> For each market compute Brier(T0 close) and Brier(final close) against the binary settlement. Report both and their difference.</li><li><strong>universe:</strong> settled Kalshi DEMO KXNBAGAME single-game winner markets with 1-hour candles</li><li><strong>settlement_rule:</strong> Official Kalshi market result on the settled KXNBAGAME binary (status=finalized, result=yes|no); the demo exchange&#x27;s own resolution is the truth source and is cross-checked against official NBA finals where a verified final exists (see flagged limitations).</li><li><strong>fees:</strong> none (calibration comparison)</li><li><strong>why_it_might_fail:</strong> The final close can be stale for markets that stop trading before the game ends, which would flatter the T0 comparison.</li><li><strong>thresholds:</strong> <code>{&quot;min_markets&quot;: 30}</code></li><li><strong>frozen sha256:</strong> <code>e485b9c410f337fcfb7fc4327ab0a334fb127ba0ff7e2c814351ea6f79c35f2a</code></li></ul><h3>Result</h3><table><tbody>
+<tr><td>markets</td><td>0</td></tr>
+<tr><td>Brier(T0 close)</td><td>None</td></tr>
+<tr><td>Brier(final close)</td><td>None</td></tr>
+<tr><td>log-loss(T0)</td><td>None</td></tr>
+<tr><td>log-loss(final)</td><td>None</td></tr>
+<tr><td>efficiency null holds (final &le; T0)</td><td>False</td></tr>
+</tbody></table><h3>Robustness critique — <span class="pill p-insufficient_data">insufficient_data</span></h3><table><thead><tr><th>Gate</th><th>ok</th><th>detail</th></tr></thead><tbody><tr><td>sample_size</td><td>❌</td><td>n=0 (min 30)</td></tr><tr><td>efficiency_null</td><td>⚠️</td><td>Brier(T0)=n/a vs Brier(final)=n/a</td></tr></tbody></table></div></main>
+<footer>Generated by <code>stratlab_src/build_site.py</code> from committed JSON artifacts. DEMO / SIMULATED — no real funds, no orders, not financial advice.</footer>
+</body></html>
