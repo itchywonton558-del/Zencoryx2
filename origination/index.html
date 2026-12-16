@@ -18,7 +18,7 @@
 <h1>NBA origination desk</h1>
 <p class="sub">Verified official data → two independent estimators → gated picks → sealed, settle-only-on-official-finals ledger. Paper trading on the Kalshi demo environment.</p>
 
-<div class="banner info"><strong>Data gates: PASS.</strong> official_snapshot_fresh=True; official_snapshot_gates=True; market_quotes_present=True; quote_freshness=True; preregistration_hashes=True; ledger_chain=True; settlement_official_only=True</div>
+<div class="banner bad"><strong>Data gates: NOT PASSED.</strong> Affected surfaces stay locked; the reasons are published, not hidden.<ul class="tight"><li><strong>quote_freshness</strong> — freshest quote 30.4 min old (limit 30)</li></ul></div>
 <div class="banner info">
   <strong>What this is.</strong> A paper-only NBA research desk. It originates its own lines from
   official NBA data with two independent estimators, prices them against live Kalshi demo quotes,
@@ -31,8 +31,8 @@
     <div class="kpi">13</div>
     <div class="note">2026-12-16 · official schedule</div></div>
   <div class="card"><div class="lbl">Kalshi demo markets quoted</div>
-    <div class="kpi">439</div>
-    <div class="note">captured 2026-12-16T16:30:15+00:00</div></div>
+    <div class="kpi">1180</div>
+    <div class="note">captured 2026-12-16T16:02:06+00:00</div></div>
   <div class="card"><div class="lbl">Eligible picks (all gates)</div>
     <div class="kpi">0</div>
     <div class="note">26 candidates evaluated, 0 sealed in the ledger</div></div>
@@ -96,7 +96,7 @@ in-sample fit; a strategy with no settled picks shows zeros and stays blocked.</
 <footer><div class="in">
   Every published row links an official source. Values that could not be confirmed are rendered
   <span class="chip tag-unv">UNVERIFIED</span> and listed on <a href="review.html">Flagged for review</a>.
-  Generated 2026-12-16 16:30 UTC · engine: <a href="methods.html">methods</a>
+  Generated 2026-12-16 16:32 UTC · engine: <a href="methods.html">methods</a>
   · repo: <a href="https://github.com/itchywonton558-del/Zencoryx2">GitHub</a>
 </div></footer>
 

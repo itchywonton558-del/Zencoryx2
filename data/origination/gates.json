@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T16:30:19+00:00",
- "all_pass": true,
+ "generated_at": "2026-12-16T16:32:37+00:00",
+ "all_pass": false,
  "gates": [
   {
    "gate": "official_snapshot_fresh",
    "pass": true,
-   "detail": "built 2026-12-16T07:38:31+00:00 (8.86 h old, limit 36 h)",
+   "detail": "built 2026-12-16T07:38:31+00:00 (8.9 h old, limit 36 h)",
    "source": "https://www.nba.com/schedule"
   },
   {
@@ -17,13 +17,13 @@
   {
    "gate": "market_quotes_present",
    "pass": true,
-   "detail": "439 quotes from live",
+   "detail": "1180 quotes from from-capture",
    "source": "https://docs.kalshi.com/api-reference/market/get-markets"
   },
   {
    "gate": "quote_freshness",
-   "pass": true,
-   "detail": "freshest quote 0.0 min old (limit 30)",
+   "pass": false,
+   "detail": "freshest quote 30.4 min old (limit 30)",
    "source": "https://docs.kalshi.com/api-reference/market/get-markets"
   },
   {
@@ -45,5 +45,5 @@
    "source": "https://www.nba.com/schedule"
   }
  ],
- "summary": "official_snapshot_fresh=True; official_snapshot_gates=True; market_quotes_present=True; quote_freshness=True; preregistration_hashes=True; ledger_chain=True; settlement_official_only=True"
+ "summary": "official_snapshot_fresh=True; official_snapshot_gates=True; market_quotes_present=True; quote_freshness=False; preregistration_hashes=True; ledger_chain=True; settlement_official_only=True"
 }
