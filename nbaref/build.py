@@ -189,9 +189,20 @@ def refresh_injury(teams: dict, roster_index: dict, manifest: list, flags: list,
                 rec["rows"] = injury.parse_report(text, names)
         if fp.ok:  # failed downloads are retried next run, not stored
             write_json(INJ_DIR / f"{key}.json", rec, compact=True)
-    stored = sorted(INJ_DIR.glob("*.json"))
-    revs = [read_json(p) for p in stored]
-    revs = [r for r in revs if r]
+    revs, last_rows, last_rev = [], None, None
+    for p in sorted(INJ_DIR.glob("*.json")):  # identical consecutive revisions keep a pointer, not a copy
+        r = read_json(p)
+        if not r:
+            continue
+        if r.get("rows_same_as"):
+            r["rows"] = [dict(x) for x in (last_rows or [])]
+        elif r.get("parsed") and last_rows is not None and r.get("rows") == last_rows:
+            slim = {k: v for k, v in r.items() if k != "rows"}
+            slim.update({"rows_same_as": last_rev, "rows": []})
+            write_json(p, slim, compact=True)
+        if r.get("parsed"):
+            last_rows, last_rev = [dict(x) for x in r["rows"]], r.get("rows_same_as") or r["revision_et"]
+        revs.append(r)
     for r in revs:
         r["rows"] = injury.match_players(r.get("rows", []), roster_index)
     inj["revisions"] = [{"revision_et": r["revision_et"], "url": r["source_url"], "retrieved_at": r["retrieved_at"],
@@ -297,6 +308,12 @@ def derive(args, status, teams, games, boxes, rosters, manifest, flags, fresh_co
     hca = analysis.home_court(verified)
     flow = analysis.game_flow(verified, teams)
     luck = analysis.luck(verified, teams)
+    for r in luck:
+        if r["noise_band"] == "OUTSIDE":
+            flags.append({"area": "luck gate", "item": r["tricode"],
+                          "issue": f"record {r['w']}-{r['l']} vs {r['expected_w']} expected wins from points (luck z {r['luck_z']:+.2f}, outside the 95% noise band); "
+                                   "strategies must not lean on this team until it re-enters the band",
+                          "source_url": r["source_url"]})
     wf = analysis.totals_walkforward(verified, boxes, teams)
     snaps = sorted((ROOT / "evidence").glob("official_snapshot_*.json"))
     cmp_rows = analysis.official_comparison(tstats, read_json(snaps[-1], {}) if snaps else {})
