@@ -484,21 +484,52 @@ def parlay_examples(corr: Dict[str, Any], lines: Dict[str, Any]) -> List[Dict[st
     return examples
 
 
+def _record_failure(stage: str, exc: BaseException) -> None:
+    """Write a machine-readable failure record so CI can surface it as an annotation."""
+    import traceback
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "at": engine._now(),
+        "stage": stage,
+        "error": f"{type(exc).__name__}: {exc}",
+        "traceback": traceback.format_exc()[-4000:],
+    }
+    (OUT_DIR / "last_error.json").write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
+    print(f"BUILD FAILED at {stage}: {payload['error']}", file=sys.stderr)
+    print(payload["traceback"], file=sys.stderr)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--skip-site", action="store_true")
     args = ap.parse_args(argv)
+    stage = "start"
+    try:
+        return _run(args, lambda name: globals().__setitem__("stage", name))
+    except SystemExit:
+        raise
+    except BaseException as exc:  # noqa: BLE001 - recorded then re-raised
+        _record_failure(stage, exc)
+        return 1
 
+
+def _run(args, set_stage) -> int:
+    set_stage("bootstrap")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     audit = audit_pre_registrations()
     if not audit["ok"]:
         print(f"pre-registration audit FAILED: {audit['problems']}", file=sys.stderr)
         return 2
 
+    set_stage("quotes")
     quotes = engine.load_quotes()
+    set_stage("lines")
     lines = engine.build_lines(quotes=quotes)
+    set_stage("picks")
     picks = engine.build_picks(lines)
 
+    set_stage("ledger")
     ledger = TamperEvidentLedger.load(engine.LEDGER_PATH)
     seal = engine.seal_eligible_picks(picks, ledger)
     settle = engine.settle_ledger(ledger)
@@ -507,8 +538,10 @@ def main(argv=None) -> int:
         print("ledger chain verification FAILED", file=sys.stderr)
         return 2
 
+    set_stage("leaderboard")
     leaderboard = engine.build_leaderboard(ledger)
     portfolio = engine.build_portfolio(ledger)
+    set_stage("board")
     history = engine.load_history()
     board = engine.build_board(quotes, history)
 
@@ -564,9 +597,13 @@ def main(argv=None) -> int:
         (OUT_DIR / name).write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
 
     if not args.skip_site:
+        set_stage("site")
         written = site.write_site(bundle, history)
         print(f"site written: {len(written)} files")
 
+    stale = OUT_DIR / "last_error.json"
+    if stale.exists():
+        stale.unlink()
     print(
         json.dumps(
             {

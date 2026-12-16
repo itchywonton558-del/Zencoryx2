@@ -191,3 +191,16 @@ def test_site_checks_pass():
 
     result = origination_check.check()
     assert not result["errors"], result["errors"]
+
+
+def test_workflows_are_valid_yaml_and_keep_the_origination_triggers():
+    yaml = pytest.importorskip("yaml")
+    wf = yaml.safe_load((ROOT / ".github/workflows/origination.yml").read_text())
+    # `on` is parsed as a boolean key by YAML 1.1 loaders; read the raw text instead
+    raw = (ROOT / ".github/workflows/origination.yml").read_text()
+    assert "schedule:" in raw and "workflow_dispatch:" in raw and "pull_request:" in raw
+    assert set(wf["jobs"]) == {"verify", "refresh"}
+    names = [step.get("name") for step in wf["jobs"]["refresh"]["steps"]]
+    assert any("Fallback rebuild" in (n or "") for n in names)
+    verify = [step.get("run", "") for step in wf["jobs"]["verify"]["steps"]]
+    assert any("origination_build.py" in r for r in verify)
