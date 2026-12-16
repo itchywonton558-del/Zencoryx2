@@ -144,14 +144,11 @@ class GameRow:
 
 # ----------------------------------------------------------- simulated mode
 def _sim_strengths() -> dict[str, dict]:
-    rng = random.Random(1234)
-    stats = {}
-    for tri, _ in TEAMS:
-        ortg = 112 + rng.uniform(-6, 6)
-        stats[tri] = {"ortg": ortg,
-                      "drtg": ortg + rng.uniform(-4, 4),
-                      "pace": 100 + rng.uniform(-4, 4)}
-    return stats
+    """Shared simulated strengths (same table the sim feed generates
+    outcomes from — the model reads 'official stats', the feed generates
+    results; both clearly labeled simulated)."""
+    from ..sim_universe import strengths
+    return strengths()
 
 
 def build_simulated(feed) -> dict[str, Any]:

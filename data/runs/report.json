@@ -1,0 +1,108 @@
+{
+  "performance": {
+    "updated_at": "2026-12-16T07:20:26.661229+00:00",
+    "start_cash": 10000.0,
+    "cash": 10017.28,
+    "realized_pnl": 17.28,
+    "n_trades": 7,
+    "n_settled": 7,
+    "n_open": 0,
+    "hit_rate": 0.571,
+    "roi": 0.7608,
+    "fees_paid": 0.9172,
+    "z_vs_price_implied": 1.59,
+    "equity_curve": [
+      9994.53,
+      10002.94,
+      9998.16,
+      10006.15,
+      10014.57,
+      10022.56,
+      10017.28
+    ],
+    "note": "z_vs_price_implied: (observed wins - sum of entry prices)/sqrt(sum p(1-p)); |z|>2 = result outside price implied noise band"
+  },
+  "categories": {
+    "by_strategy": {
+      "value_side": {
+        "n": 4,
+        "pnl": 6.16,
+        "wins": 2,
+        "hit_rate": 0.5
+      },
+      "fade_heavy_favorite": {
+        "n": 2,
+        "pnl": 16.4,
+        "wins": 2,
+        "hit_rate": 1.0
+      },
+      "rho_aware_parlay": {
+        "n": 1,
+        "pnl": -5.27,
+        "wins": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "by_kind": {
+      "uncategorized": {
+        "n": 7,
+        "pnl": 17.29,
+        "wins": 4,
+        "hit_rate": 0.571
+      }
+    },
+    "by_topic": {
+      "NBA/GSW@BKN": {
+        "n": 3,
+        "pnl": 10.51,
+        "wins": 2,
+        "hit_rate": 0.667
+      },
+      "NBA/CHI@POR": {
+        "n": 3,
+        "pnl": 12.05,
+        "wins": 2,
+        "hit_rate": 0.667
+      },
+      "NBA/BOS@SAS": {
+        "n": 1,
+        "pnl": -5.27,
+        "wins": 0,
+        "hit_rate": 0.0
+      }
+    },
+    "by_team": {
+      "BKN": {
+        "n": 3,
+        "pnl": 10.51,
+        "hit_rate": null
+      },
+      "GSW": {
+        "n": 3,
+        "pnl": 10.51,
+        "hit_rate": null
+      },
+      "POR": {
+        "n": 3,
+        "pnl": 12.05,
+        "hit_rate": null
+      },
+      "CHI": {
+        "n": 3,
+        "pnl": 12.05,
+        "hit_rate": null
+      },
+      "BOS": {
+        "n": 1,
+        "pnl": -5.27,
+        "hit_rate": null
+      },
+      "SAS": {
+        "n": 1,
+        "pnl": -5.27,
+        "hit_rate": null
+      }
+    }
+  },
+  "generated_at": "2026-12-16T07:20:26.661278+00:00"
+}

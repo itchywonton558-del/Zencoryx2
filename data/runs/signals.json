@@ -1,0 +1,258 @@
+{
+  "generated_at": "2026-12-16T07:20:26.405088+00:00",
+  "feed": "simulated",
+  "strategies": {
+    "value_side": {
+      "notes": {
+        "strategy": "value_side",
+        "skipped": 20,
+        "reasons": [
+          "disagreement 0.105 > gate",
+          "disagreement 0.109 > gate",
+          "disagreement 0.098 > gate",
+          "disagreement 0.138 > gate",
+          "disagreement 0.100 > gate",
+          "disagreement 0.113 > gate",
+          "disagreement 0.144 > gate",
+          "disagreement 0.162 > gate",
+          "disagreement 0.106 > gate",
+          "disagreement 0.095 > gate",
+          "disagreement 0.145 > gate",
+          "disagreement 0.131 > gate"
+        ],
+        "generated": 4
+      },
+      "signals": [
+        {
+          "strategy_id": "value_side",
+          "ticker": "HOMECOVERB6UXQR",
+          "side": "yes",
+          "price": 0.52,
+          "size": 10,
+          "edge": 0.1256,
+          "disagreement": 0.0597,
+          "topic": "NBA/GSW@BKN",
+          "game_id": "NBA-20261216-GSW-BKN",
+          "teams": [
+            "BKN",
+            "GSW"
+          ],
+          "legs": [],
+          "meta": {
+            "mode": "simulated",
+            "p_blend": 0.6455534734664259,
+            "market_yes": 0.52
+          },
+          "id": "value_side:HOMECOVERB6UXQR:yes",
+          "tip_time": 1797397200,
+          "ledger_hash": "e017548e46f9d8be5b6ee8b648360d8743458a4c99539e2f1b6289f2bc50426a"
+        },
+        {
+          "strategy_id": "value_side",
+          "ticker": "HOMEREFT82DDL",
+          "side": "no",
+          "price": 0.14,
+          "size": 10,
+          "edge": -0.305,
+          "disagreement": 0.0538,
+          "topic": "NBA/CHI@POR",
+          "game_id": "NBA-20261217-CHI-POR",
+          "teams": [
+            "POR",
+            "CHI"
+          ],
+          "legs": [],
+          "meta": {
+            "mode": "simulated",
+            "p_blend": 0.555037806970867,
+            "market_yes": 0.86
+          },
+          "id": "value_side:HOMEREFT82DDL:no",
+          "tip_time": 1797483600,
+          "ledger_hash": "3397f09f65a5e427e04ffe80407e8843cb4cac6790a651f5b26290aa0e37e44b"
+        },
+        {
+          "strategy_id": "value_side",
+          "ticker": "HOMECOVEREVSZZS",
+          "side": "no",
+          "price": 0.45499999999999996,
+          "size": 10,
+          "edge": -0.1507,
+          "disagreement": 0.0519,
+          "topic": "NBA/CHI@POR",
+          "game_id": "NBA-20261217-CHI-POR",
+          "teams": [
+            "POR",
+            "CHI"
+          ],
+          "legs": [],
+          "meta": {
+            "mode": "simulated",
+            "p_blend": 0.3943458249044658,
+            "market_yes": 0.545
+          },
+          "id": "value_side:HOMECOVEREVSZZS:no",
+          "tip_time": 1797483600,
+          "ledger_hash": "5f91b021ee9f895ce3513fdbb2349136cd68d0c22e29407e209d706b2ada4b7d"
+        },
+        {
+          "strategy_id": "value_side",
+          "ticker": "HOMEREFHCD1SD",
+          "side": "no",
+          "price": 0.18000000000000005,
+          "size": 10,
+          "edge": -0.2464,
+          "disagreement": 0.0638,
+          "topic": "NBA/GSW@BKN",
+          "game_id": "NBA-20261216-GSW-BKN",
+          "teams": [
+            "BKN",
+            "GSW"
+          ],
+          "legs": [],
+          "meta": {
+            "mode": "simulated",
+            "p_blend": 0.5735819677675751,
+            "market_yes": 0.82
+          },
+          "id": "value_side:HOMEREFHCD1SD:no",
+          "tip_time": 1797397200,
+          "ledger_hash": "f76225a616e50d2624145e1f3d4ce09d7c556ae57916a465943c34e696e0a7b2"
+        }
+      ]
+    },
+    "fade_heavy_favorite": {
+      "notes": {
+        "strategy": "fade_heavy_favorite",
+        "skipped": 46,
+        "reasons": [],
+        "generated": 2
+      },
+      "signals": [
+        {
+          "strategy_id": "fade_heavy_favorite",
+          "ticker": "HOMEREFT82DDL",
+          "side": "no",
+          "price": 0.14,
+          "size": 10,
+          "edge": -0.305,
+          "disagreement": 0.0538,
+          "topic": "NBA/CHI@POR",
+          "game_id": "NBA-20261217-CHI-POR",
+          "teams": [
+            "POR",
+            "CHI"
+          ],
+          "legs": [],
+          "meta": {
+            "mode": "simulated",
+            "reason": "favorite priced above model"
+          },
+          "id": "fade_heavy_favorite:HOMEREFT82DDL:no",
+          "tip_time": 1797483600,
+          "ledger_hash": "28e03eb103a5bfe397b3deb86a1a420f1caebf5a8755a79c3ab695dd6ff6254e"
+        },
+        {
+          "strategy_id": "fade_heavy_favorite",
+          "ticker": "HOMEREFHCD1SD",
+          "side": "no",
+          "price": 0.18,
+          "size": 10,
+          "edge": -0.2464,
+          "disagreement": 0.0638,
+          "topic": "NBA/GSW@BKN",
+          "game_id": "NBA-20261216-GSW-BKN",
+          "teams": [
+            "BKN",
+            "GSW"
+          ],
+          "legs": [],
+          "meta": {
+            "mode": "simulated",
+            "reason": "favorite priced above model"
+          },
+          "id": "fade_heavy_favorite:HOMEREFHCD1SD:no",
+          "tip_time": 1797397200,
+          "ledger_hash": "56e0834a9ad5fe53caa46bf1db15b0f4f878d621fcaebc9e800bbd2dc84f107d"
+        }
+      ]
+    },
+    "disagreement_scout": {
+      "notes": {
+        "strategy": "disagreement_scout",
+        "skipped": 8,
+        "reasons": [
+          "disagreement 0.105 > gate",
+          "disagreement 0.054 > gate",
+          "disagreement 0.113 > gate",
+          "disagreement 0.144 > gate",
+          "disagreement 0.162 > gate",
+          "disagreement 0.064 > gate",
+          "disagreement 0.095 > gate",
+          "disagreement 0.131 > gate"
+        ],
+        "generated": 0
+      },
+      "signals": []
+    },
+    "rho_aware_parlay": {
+      "notes": {
+        "strategy": "rho_aware_parlay",
+        "skipped": 7,
+        "reasons": [],
+        "generated": 1
+      },
+      "signals": [
+        {
+          "strategy_id": "rho_aware_parlay",
+          "ticker": "TOTALOVERJZNTMF+HOMEREFGBDGBX",
+          "side": "yes",
+          "price": 0.3047,
+          "size": 10,
+          "edge": 0.1288,
+          "disagreement": null,
+          "topic": "NBA/BOS@SAS",
+          "game_id": "NBA-20261216-BOS-SAS",
+          "teams": [
+            "BOS",
+            "SAS"
+          ],
+          "legs": [
+            {
+              "ticker": "TOTALOVERJZNTMF",
+              "p_model": 0.7754247319923234,
+              "market": 0.5
+            },
+            {
+              "ticker": "HOMEREFGBDGBX",
+              "p_model": 0.5618872765230727,
+              "market": 0.615
+            }
+          ],
+          "meta": {
+            "rho": -0.0187,
+            "n_joint_history": 45,
+            "naive_product": 0.3075,
+            "rho_fair_model": 0.4335,
+            "rho_fair_market": 0.3047,
+            "mode": "simulated"
+          },
+          "id": "rho_aware_parlay:TOTALOVERJZNTMF+HOMEREFGBDGBX:yes",
+          "tip_time": 1797397200,
+          "ledger_hash": "9b8ca3879e0115839bd26c3694dfd5015b87bffb5744acd6476bb213e6ed3f48"
+        }
+      ]
+    },
+    "injury_rotation_prop": {
+      "notes": {
+        "strategy": "injury_rotation_prop",
+        "skipped": 1,
+        "reasons": [
+          "official injury feed unavailable \u2014 strategy requires injury_report + player_gamelog; no trade (never guessed)"
+        ],
+        "generated": 0
+      },
+      "signals": []
+    }
+  }
+}

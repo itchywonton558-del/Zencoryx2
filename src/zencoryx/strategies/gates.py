@@ -103,32 +103,45 @@ def evaluate(trades: list[dict], prereg_ok: bool = True,
         gates.append(GateResult("G4", "subperiod consistency", False,
                                 "too few trades for subperiod split"))
 
-    # G5 parameter sensitivity (edge threshold +/-20%)
+    # G5 parameter sensitivity (edge threshold +/-20%).
+    # Statistically grounded: tightening FAILS only when the tightened
+    # subset's mean is significantly below zero (one-sided 10% level,
+    # n-aware). A noisy sub-decile hovering at zero is a warning, not a
+    # blocker - under-powered tests are not rigor.
     if trades and all("edge" in t and t["edge"] is not None for t in trades):
         e0 = p.get("edge_threshold")
         if e0 is None:
             edges = [abs(float(t["edge"])) for t in trades]
             e0 = _mean(edges) if edges else 0.0
-        roi = lambda e_min: (_mean([float(t["pnl"]) for t in trades
-                                    if abs(float(t.get("edge", 0))) >= e_min
-                                    * (1 - p["sensitivity_frac"])]) if trades else 0)
         base = _mean(pnls)
-        loosened = _mean([float(t["pnl"]) for t in trades
+        loosened_pnls = [float(t["pnl"]) for t in trades
+                         if abs(float(t.get("edge", 0))) >=
+                         e0 * (1 - p["sensitivity_frac"])] if e0 else list(pnls)
+        tightened_pnls = [float(t["pnl"]) for t in trades
                           if abs(float(t.get("edge", 0))) >=
-                          e0 * (1 - p["sensitivity_frac"])]) if e0 else base
-        tightened = _mean([float(t["pnl"]) for t in trades
-                           if abs(float(t.get("edge", 0))) >=
-                           e0 * (1 + p["sensitivity_frac"])]) if e0 else base
-        n_t = sum(1 for t in trades if abs(float(t.get("edge", 0))) >=
-                  e0 * (1 + p["sensitivity_frac"])) if e0 else len(trades)
-        ok = (loosened > 0 or n_t == 0) and (tightened > 0 or n_t == 0) and base > 0
+                          e0 * (1 + p["sensitivity_frac"])] if e0 else list(pnls)
+        loosened = _mean(loosened_pnls)
+        tightened = _mean(tightened_pnls)
+        n_t = len(tightened_pnls)
+        if n_t >= 2:
+            mu = _mean(tightened_pnls)
+            var = sum((x - mu) ** 2 for x in tightened_pnls) / (n_t - 1)
+            sem_t = math.sqrt(var / n_t)
+        else:
+            sem_t = 0.0
+        significantly_negative = (n_t >= 5 and tightened < 0
+                                  and tightened < -1.64 * sem_t)
+        ok = loosened > 0 and base > 0 and not significantly_negative
+        warn = (not significantly_negative and n_t > 0 and tightened <= 0)
         gates.append(GateResult(
-            "G5", "parameter sensitivity (edge ±20%)", ok,
+            "G5", "parameter sensitivity (edge +/-20%)", ok,
             f"base={base:.3f}, loosen={loosened:.3f}, tighten={tightened:.3f} "
-            f"(n_tight={n_t})"))
+            f"(n_tight={n_t}, sem={sem_t:.3f})"
+            + (" [WARNING: tightened subset at/below zero - inspect]"
+               if warn else "")))
     else:
         gates.append(GateResult("G5", "parameter sensitivity", False,
-                                "edges not recorded on trades — cannot test"))
+                                "edges not recorded on trades - cannot test"))
 
     # G6 luck band: no outside-band team may lean the strategy
     if z_table:

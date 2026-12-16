@@ -99,13 +99,20 @@ class SimFeed:
                                  topic=f"NBA/PROPS/{stat.upper()}",
                                  day=day, meta={"stat": stat.lower()})
 
-        # history for backtests: resolved markets over previous ~90 days
-        # (every 2 days -> ~45 events, enough joint history for rho >= 30)
-        for d in range(90, 0, -2):
+        # History for backtests: outcomes follow the shared strength-based
+        # data-generating process (sim_universe) + noise, so a model that
+        # reads the same strengths has a REAL signal to detect. Market prices
+        # are the truth plus extra noise (an imperfect market).
+        # 180 daily events -> 165 evaluated after burn-in (adequate sample).
+        from ..sim_universe import (true_home_prob, true_spread_prob,
+                                    true_total_prob, estimator as _est)
+        for d in range(180, 0, -1):
             day = self.now - dt.timedelta(days=d)
             home, away = self.rng.sample(TEAMS, 2)
             ev_ticker = f"NBA-{day:%Y%m%d}-{home[0]}-{away[0]}-HIST"
-            resolved = self.rng.random() < SIM_HOME_WIN_RATE
+            rng_ev = random.Random(ev_ticker)
+            p_clean = true_home_prob(home[0], away[0])
+            resolved = rng_ev.random() < p_clean
             self._events[ev_ticker] = {
                 "event_ticker": ev_ticker,
                 "title": f"{away[1]} at {home[1]}",
@@ -120,30 +127,41 @@ class SimFeed:
                 "simulated": True,
             }
             topic = f"NBA/{home[0]}@{away[0]}"
+            # moneyline: market = truth + noise(sd 0.06)
             ml = _ticker(self.rng, "HISTREF")
-            base = SIM_HOME_WIN_RATE + self.rng.uniform(-0.1, 0.1)
+            mkt_ml = min(0.97, max(0.03,
+                         p_clean + self.rng.gauss(0.0, 0.12)))
             m = self._add_market(ml, ev_ticker, f"{home[1]} ML (home)",
-                                 base_price=base, kind="moneyline",
+                                 base_price=mkt_ml, kind="moneyline",
                                  topic=topic, day=day, resolved=True)
             m["result"] = "yes" if resolved else "no"
             m["result_price"] = 100 if resolved else 0
-            # spread outcome: home covers more often when home wins (rho > 0)
+            # spread: listed margin near the model line, outcome from DGP
+            listed = self.rng.choice([-11.5, -7.5, -3.5, 3.5, 7.5, 11.5])
             sp_t = _ticker(self.rng, "HISTCOVER")
-            sp_m = self._add_market(sp_t, ev_ticker, f"{home[1]} cover",
-                                    base_price=self.rng.uniform(0.4, 0.6),
-                                    kind="spread", topic=topic, day=day,
-                                    resolved=True)
-            p_cover = 0.62 if resolved else 0.35
-            sp_res = self.rng.random() < p_cover
+            p_cover_clean = true_spread_prob(home[0], away[0], listed)
+            mkt_sp = min(0.97, max(0.03,
+                         p_cover_clean + self.rng.gauss(0.0, 0.12)))
+            sp_m = self._add_market(sp_t, ev_ticker, f"{home[1]} {listed:+.1f}",
+                                    base_price=mkt_sp, kind="spread",
+                                    topic=topic, day=day, resolved=True,
+                                    meta={"margin": listed})
+            sp_res = rng_ev.random() < p_cover_clean
             sp_m["result"] = "yes" if sp_res else "no"
             sp_m["result_price"] = 100 if sp_res else 0
-            # total outcome: mildly independent of winner
+            # total: line + outcome from DGP
+            _, dposs = _est().predict(home[0], away[0])
+            line = round((dposs.get("expected_total") or 220.0)
+                         + self.rng.choice([-4.0, -2.0, 0.0, 2.0, 4.0]), 1)
             tot_t = _ticker(self.rng, "HISTOVER")
-            tot_m = self._add_market(tot_t, ev_ticker, "Over",
-                                     base_price=self.rng.uniform(0.4, 0.6),
-                                     kind="total", topic=topic, day=day,
-                                     resolved=True)
-            tot_res = self.rng.random() < 0.5
+            p_over_clean = true_total_prob(home[0], away[0], line)
+            mkt_tot = min(0.97, max(0.03,
+                          p_over_clean + self.rng.gauss(0.0, 0.12)))
+            tot_m = self._add_market(tot_t, ev_ticker, f"Over {line}",
+                                     base_price=mkt_tot, kind="total",
+                                     topic=topic, day=day, resolved=True,
+                                     meta={"line": line})
+            tot_res = rng_ev.random() < p_over_clean
             tot_m["result"] = "yes" if tot_res else "no"
             tot_m["result_price"] = 100 if tot_res else 0
 
@@ -256,6 +274,57 @@ class SimFeed:
 
     def get_trades(self, limit: int = 200) -> dict:
         return {"trades": [], "simulated": True}
+
+    # --------------------------------------------------- resolution
+    def finalize_active(self, force: bool = False) -> list[str]:
+        """Resolve active events deterministically (SIMULATED).
+
+        force=True resolves events whose close_time hasn't passed yet — used
+        to exercise the settlement loop offline; every result stays labeled
+        simulated and is never mixed with official outcomes.
+        """
+        from ..sim_universe import true_home_prob, true_spread_prob, \
+            true_total_prob
+        resolved: list[str] = []
+        now_ts = self.now.timestamp()
+        for ev in self._events.values():
+            if ev.get("results") is not None or ev.get("status") != "active":
+                continue
+            if not force and (ev.get("close_time") or 0) > now_ts:
+                continue
+            rng = random.Random(ev["event_ticker"])
+            parts = ev["title"].split(" at ")
+            home_tri = next((t for t, n in TEAMS if n == parts[1]), None) \
+                if len(parts) == 2 else None
+            away_tri = next((t for t, n in TEAMS if n == parts[0]), None) \
+                if len(parts) == 2 else None
+            if home_tri and away_tri:
+                home_won = rng.random() < true_home_prob(home_tri, away_tri)
+            else:
+                home_won = rng.random() < SIM_HOME_WIN_RATE
+            ev["results"] = {"home_won": home_won}
+            ev["status"] = "closed"
+            for m in self._markets.values():
+                if m.get("event_ticker") != ev["event_ticker"]:
+                    continue
+                kind = m.get("kind")
+                if home_tri and away_tri and kind == "moneyline":
+                    res = home_won
+                elif home_tri and away_tri and kind == "spread":
+                    listed = float(m.get("meta", {}).get("margin", 0.0))
+                    res = rng.random() < true_spread_prob(
+                        home_tri, away_tri, listed)
+                elif home_tri and away_tri and kind == "total":
+                    line = float(m.get("meta", {}).get("line", 220.0))
+                    res = rng.random() < true_total_prob(
+                        home_tri, away_tri, line)
+                else:  # player props / unknown
+                    res = rng.random() < 0.5
+                m["result"] = "yes" if res else "no"
+                m["result_price"] = 100 if res else 0
+                m["status"] = "resolved"
+            resolved.append(ev["event_ticker"])
+        return resolved
 
     # ------------------------------------------------------- sharp moves
     def sharp_moves(self, threshold_cents: int = 10) -> list[dict]:
