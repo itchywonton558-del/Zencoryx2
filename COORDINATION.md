@@ -264,3 +264,16 @@
   nav link to the new sub-site: `zencoryx/` (Zencoryx trading loop &
   dashboard). Not edited here to respect root `*.html` ownership.
 
+
+---
+
+## Task rows — session `arena/313b540d-zencoryx2` (branch `arena/313b540d-zencoryx2`, base `361dcb8`)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Integrity repair: real pre-registration hashes + derived (not asserted) validation gates; remove fabricated market anchor and hard-coded rotation strings from the line origination path | in progress | arena/313b540d | `src/tamper_ledger.py`, `src/line_originator.py`, `tests/test_integrity_repair.py`, `COORDINATION.md` |
+| New verified line-origination engine + strategy competition + live board site under `origination/` (own data namespace `data/origination/`) | in progress | arena/313b540d | `origination/**`, `tools/origination_build.py`, `tools/origination_refresh.py`, `tests/test_origination.py`, `data/origination/**`, `COORDINATION.md` |
+| Refresh + ship workflow for the above (schedule + dispatch + PR checks; verifies Pages deploy by fetching the live URL) | in progress | arena/313b540d | `.github/workflows/origination.yml`, `COORDINATION.md` |
+| Additive navigation entry to the new section from the root landing page + final PR/merge/Pages verification record | in progress | arena/313b540d | `index.html` (one nav link only), `COORDINATION.md`, PR records |
+
+Scope discipline: no other session's `desk/**`, `nbaref/**`, `zencoryx/**`, `lab/**`, `evidence/**`, `canvas-app/**`, `data/*.json` (root files) or `scripts/validate_site.py` are modified. Inputs are read **read-only**.
