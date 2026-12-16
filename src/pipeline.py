@@ -50,8 +50,7 @@ def fetch_all():
     for row in nba_data.result_set_rows(payload):
         players[row.get("DISPLAY_FIRST_LAST", "")] = row.get("PERSON_ID")
     out["player_logs"] = {}
-    texts = " ".join(" ".join(m.get("mentions", [{}])[i].get("context", "") if m.get("mentions") else "" for i in range(len(m.get("mentions", [])))) for m in inj_manifest)
-    # note: mentions store context only; full text re-extracted from archived PDFs by name search below
+    # full text re-extracted from archived PDFs by name search below
     injured_names = []
     for m in inj_manifest:
         txt = inj.extract_pdf_text((DATA / "injury_pdfs" / m["file"]).read_bytes()) if (DATA / "injury_pdfs" / m["file"]).exists() else ""
@@ -137,65 +136,82 @@ def build_projections(games_played, finals, team_stats, upcoming, injury_manifes
     return {"margin_sd": round(sd, 3) if sd else None, "home_court": hc, "rows": rows, "built_at": now_iso()}
 
 def main():
-    manifest, out = fetch_all()
-    games_rows = nba_data.result_set_rows(out.get("games"))
-    paired = nba_data.pair_games(games_rows)
-    finals = [g for g in paired if g["status"] == "final"]
-    write_json(DATA / "results.json", {"rows": finals, "built_at": now_iso(),
-        "source_url": "https://stats.nba.com/stats/leaguegamefinder via https://www.nba.com/stats",
-        "note": "one row per game; quarter scores appended per-game when boxscore fetch succeeds (see raw snapshots)"})
-    # quarter scores for the most recent finals (bounded calls)
-    quarters = {}
-    for g in finals[-15:]:
-        r, payload = nba_data.box_score_summary(g["game_id"])
-        manifest.append(save_snapshot(RAW, f"box_{g['game_id']}", r))
-        if payload:
-            sets = payload.get("resultSets") or []
-            for idx, rs in enumerate(sets):
-                if "LineScore" in str(rs.get("name", "")):
-                    quarters[g["game_id"]] = [dict(zip(rs.get("headers", []), row)) for row in rs.get("rowSet", [])]
-    if quarters: write_json(DATA / "quarter_scores.json", {"quarters": quarters, "built_at": now_iso()})
-    # team stats merge (traditional + opponent + advanced by abbr)
-    def idx(payload): return {r.get("TEAM_ABBREVIATION", ""): r for r in nba_data.result_set_rows(payload)}
-    trad, opp, adv = idx(out.get("team_traditional")), idx(out.get("team_opponent")), idx(out.get("team_advanced"))
-    merged = []
-    for abbr, t in trad.items():
-        m = dict(t); m.update({f"OPP_{k}": v for k, v in opp.get(abbr, {}).items()}); m.update(adv.get(abbr, {})); merged.append(m)
-    write_json(DATA / "team_stats_snapshot.json", {"rows": merged, "built_at": now_iso(), "manifest": manifest})
-    upcoming, sched_prov = upcoming_schedule()
-    proj = build_projections(paired, finals, merged, upcoming, out.get("injuries", []))
-    # luck z (pregame probs approximated by model-free home edge for settled finals)
-    luck = {}
-    prereg_ok = True
-    for f in sorted((ROOT/"strategies"/"frozen").glob("*.json")) if (ROOT/"strategies"/"frozen").exists() else []:
-        v = verify_preregistration(f)
-        prereg_ok = prereg_ok and v["ok"]
-    gate_report = val.gates(manifest, len(finals), luck, prereg_ok, None)
-    # settlement of sealed ledger from official finals
-    ledger = Ledger(DATA / "ledger.json")
-    settled_any = False
-    final_by_id = {g["game_id"]: g for g in finals}
-    for e in list(ledger.entries):
-        rec = e.get("record", {})
-        if rec.get("type") == "pick" and rec.get("game_id") in final_by_id:
-            g = final_by_id[rec["game_id"]]
-            if not any(x.get("record", {}).get("settles_seq") == e["seq"] for x in ledger.entries):
-                ledger.settle(e["seq"], {"winner": g["home"] if (g["home_pts"] or 0) > (g["away_pts"] or 0) else g["away"],
-                    "home_pts": g["home_pts"], "away_pts": g["away_pts"],
-                    "official_source_url": "https://www.nba.com/stats", "verified_at": now_iso(), "game_id": g["game_id"]})
-                settled_any = True
-    status = {"built_at": now_iso(), "season": season_str(), "feeds_ok": sum(1 for m in manifest if m.get("ok")),
-              "feeds_total": len(manifest), "finals": len(finals), "upcoming_games": len(proj["rows"]),
-              "gates": gate_report, "blocked_reasons": [g["gate"]+": "+g["detail"] for g in gate_report["gates"] if not g["pass"]],
-              "injury_reports_archived": len(out.get("injuries", [])), "injured_players_matched": out.get("injured_names", []),
-              "player_logs_fetched": len(out.get("player_logs", {})), "schedule_provenance": sched_prov,
-              "ledger_verify": ledger.verify(), "ledger_settled_this_run": settled_any,
-              "bet_surface": gate_report["surface"]}
-    write_json(DATA / "status.json", status)
-    write_json(DATA / "manifest.json", {"manifest": manifest, "injuries": out.get("injuries", []), "built_at": now_iso()})
-    if gate_report["surface"] == "bet" or proj["rows"]:
-        # projection surface may publish even when bet surface locked; staleness flagged by built_at + gates
-        write_json(DATA / "projections.json", {**proj, "gates": gate_report, "freshness_blockers": status["blocked_reasons"]})
+    errors = []
+    try:
+        manifest, out = fetch_all()
+    except Exception as e:
+        errors.append(f"fetch_all: {type(e).__name__}: {e}")
+        manifest, out = [], {"injuries": [], "player_logs": {}, "injured_names": []}
+    # heartbeat: diagnostics must land in the repo even if later stages fail
+    write_json(DATA / "status.json", {"built_at": now_iso(), "stage": "fetched",
+        "feeds_ok": sum(1 for m in manifest if m.get("ok")), "feeds_total": len(manifest),
+        "errors": errors, "bet_surface": "LOCKED", "note": "pipeline in progress"})
+    try:
+        games_rows = nba_data.result_set_rows(out.get("games"))
+        paired = nba_data.pair_games(games_rows)
+        finals = [g for g in paired if g["status"] == "final"]
+        write_json(DATA / "results.json", {"rows": finals, "built_at": now_iso(),
+            "source_url": "https://stats.nba.com/stats/leaguegamefinder via https://www.nba.com/stats",
+            "note": "one row per game; quarter scores appended per-game when boxscore fetch succeeds (see raw snapshots)"})
+        # quarter scores for the most recent finals (bounded calls)
+        quarters = {}
+        for g in finals[-15:]:
+            r, payload = nba_data.box_score_summary(g["game_id"])
+            manifest.append(save_snapshot(RAW, f"box_{g['game_id']}", r))
+            if payload:
+                sets = payload.get("resultSets") or []
+                for idx, rs in enumerate(sets):
+                    if "LineScore" in str(rs.get("name", "")):
+                        quarters[g["game_id"]] = [dict(zip(rs.get("headers", []), row)) for row in rs.get("rowSet", [])]
+        if quarters: write_json(DATA / "quarter_scores.json", {"quarters": quarters, "built_at": now_iso()})
+        # team stats merge (traditional + opponent + advanced by abbr)
+        def idx(payload): return {r.get("TEAM_ABBREVIATION", ""): r for r in nba_data.result_set_rows(payload)}
+        trad, opp, adv = idx(out.get("team_traditional")), idx(out.get("team_opponent")), idx(out.get("team_advanced"))
+        merged = []
+        for abbr, t in trad.items():
+            m = dict(t); m.update({f"OPP_{k}": v for k, v in opp.get(abbr, {}).items()}); m.update(adv.get(abbr, {})); merged.append(m)
+        write_json(DATA / "team_stats_snapshot.json", {"rows": merged, "built_at": now_iso(), "manifest": manifest})
+        upcoming, sched_prov = upcoming_schedule()
+        proj = build_projections(paired, finals, merged, upcoming, out.get("injuries", []))
+        # luck z (pregame probs approximated by model-free home edge for settled finals)
+        luck = {}
+        prereg_ok = True
+        for f in sorted((ROOT/"strategies"/"frozen").glob("*.json")) if (ROOT/"strategies"/"frozen").exists() else []:
+            v = verify_preregistration(f)
+            prereg_ok = prereg_ok and v["ok"]
+        gate_report = val.gates(manifest, len(finals), luck, prereg_ok, None)
+        # settlement of sealed ledger from official finals
+        ledger = Ledger(DATA / "ledger.json")
+        settled_any = False
+        final_by_id = {g["game_id"]: g for g in finals}
+        for e in list(ledger.entries):
+            rec = e.get("record", {})
+            if rec.get("type") == "pick" and rec.get("game_id") in final_by_id:
+                g = final_by_id[rec["game_id"]]
+                if not any(x.get("record", {}).get("settles_seq") == e["seq"] for x in ledger.entries):
+                    ledger.settle(e["seq"], {"winner": g["home"] if (g["home_pts"] or 0) > (g["away_pts"] or 0) else g["away"],
+                        "home_pts": g["home_pts"], "away_pts": g["away_pts"],
+                        "official_source_url": "https://www.nba.com/stats", "verified_at": now_iso(), "game_id": g["game_id"]})
+                    settled_any = True
+        status = {"built_at": now_iso(), "season": season_str(), "errors": errors, "feeds_ok": sum(1 for m in manifest if m.get("ok")),
+                  "feeds_total": len(manifest), "finals": len(finals), "upcoming_games": len(proj["rows"]),
+                  "gates": gate_report, "blocked_reasons": [g["gate"]+": "+g["detail"] for g in gate_report["gates"] if not g["pass"]],
+                  "injury_reports_archived": len(out.get("injuries", [])), "injured_players_matched": out.get("injured_names", []),
+                  "player_logs_fetched": len(out.get("player_logs", {})), "schedule_provenance": sched_prov,
+                  "ledger_verify": ledger.verify(), "ledger_settled_this_run": settled_any,
+                  "bet_surface": gate_report["surface"]}
+        write_json(DATA / "status.json", status)
+        write_json(DATA / "manifest.json", {"manifest": manifest, "injuries": out.get("injuries", []), "built_at": now_iso()})
+        if gate_report["surface"] == "bet" or proj["rows"]:
+            # projection surface may publish even when bet surface locked; staleness flagged by built_at + gates
+            write_json(DATA / "projections.json", {**proj, "gates": gate_report, "freshness_blockers": status["blocked_reasons"]})
+    except Exception as e:
+        import traceback; traceback.print_exc()
+        errors.append(f"post-fetch stages: {type(e).__name__}: {e}")
+        write_json(DATA / "status.json", {"built_at": now_iso(), "stage": "error",
+            "feeds_ok": sum(1 for m in manifest if m.get("ok")), "feeds_total": len(manifest),
+            "errors": errors, "bet_surface": "LOCKED"})
+        return 2
     print(json.dumps(status, indent=2))
     return 0 if status["feeds_ok"] else 2
 

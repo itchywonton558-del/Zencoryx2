@@ -1,0 +1,191 @@
+{
+  "register": [
+    {
+      "id": "kalshi-environments",
+      "title": "Kalshi API Environments and Endpoints",
+      "url": "https://docs.kalshi.com/getting_started/api_environments",
+      "used_for": "Demo REST/WS base URLs",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-auth",
+      "title": "Kalshi API Keys (Ed25519 signing, headers, 30s timestamp window)",
+      "url": "https://docs.kalshi.com/getting_started/api_keys",
+      "used_for": "Request signing implementation",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-quickstart-auth",
+      "title": "Kalshi Quick Start: Authenticated Requests",
+      "url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
+      "used_for": "Pre-sign string, balance endpoint, error codes",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-create-order-v2",
+      "title": "Kalshi Create Order (V2)",
+      "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+      "used_for": "Order payload shape; legacy /portfolio/orders writes return 410",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-orderbook",
+      "title": "Kalshi Orderbook Responses",
+      "url": "https://docs.kalshi.com/getting_started/orderbook_responses",
+      "used_for": "Bid-only book, implied ask = 1 - opposite best bid, depth arithmetic",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-markets",
+      "title": "Kalshi Get Markets",
+      "url": "https://docs.kalshi.com/api-reference/market/get-markets",
+      "used_for": "Market fields, status filters, cursor paging",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-fee-schedule",
+      "title": "Kalshi Fee Schedule (PDF, effective 2026-07-07)",
+      "url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "used_for": "Taker 0.07 and maker 0.0175 fee coefficients",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-fee-page",
+      "title": "Kalshi Fee Schedule (HTML)",
+      "url": "https://kalshi.com/fee-schedule",
+      "used_for": "Series-level fee multipliers and maker-fee table",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-fee-rounding",
+      "title": "Kalshi Fee Rounding",
+      "url": "https://docs.kalshi.com/getting_started/fee_rounding",
+      "used_for": "Fee precision and balance rounding behaviour",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "kalshi-canvas",
+      "title": "Kalshi Pro Canvas",
+      "url": "https://pro.kalshi.com/canvas",
+      "used_for": "Trend context only; behind login, not scraped, marked unverified",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "nba-scoreboard",
+      "title": "NBA official live scoreboard JSON",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+      "used_for": "Live/final scores, per-quarter scores, game status",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "nba-schedule",
+      "title": "NBA official season schedule JSON (2026-27)",
+      "url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+      "used_for": "Slate, tip times, arena, rest/travel inputs",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "nba-injury",
+      "title": "NBA Official Injury Report",
+      "url": "https://www.nba.com/players/injury-report",
+      "used_for": "Report cadence and PDF links (ak-static.cms.nba.com)",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "nba-stats",
+      "title": "NBA Stats (team traditional/advanced/opponent, player game logs)",
+      "url": "https://www.nba.com/stats",
+      "used_for": "Model inputs; endpoint availability probed per run",
+      "checked": "2026-12-16",
+      "official": true
+    },
+    {
+      "id": "pages-docs",
+      "title": "GitHub Pages documentation",
+      "url": "https://docs.github.com/en/pages",
+      "used_for": "Publishing model (legacy build from main)",
+      "checked": "2026-12-16",
+      "official": true
+    }
+  ],
+  "runtime_provenance": [
+    {
+      "feed": "nba scoreboard",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+      "http_status": 403,
+      "retrieved_at": "2026-12-16T07:09:45Z",
+      "sha256": "8412d6dbc3d402cdba42aeb8c835fd0e46f816bf353e35b75f81042fd1959a70",
+      "error": "HTTP 403"
+    },
+    {
+      "feed": "kalshi markets",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+      "http_status": 200,
+      "retrieved_at": "2026-12-16T07:06:40Z",
+      "sha256": "6905351e9d6a438e0216df88888f7d9fbac567f6a47916bef04283838c395fca",
+      "error": null
+    },
+    {
+      "feed": "nba schedule",
+      "url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+      "http_status": 403,
+      "retrieved_at": "2026-12-16T07:06:40Z",
+      "sha256": "2aa31878da071c80c872501193b4e25c090fb9b9640299a472a84dac43723103",
+      "error": "HTTP 403"
+    },
+    {
+      "feed": "nba injury report index",
+      "url": "https://www.nba.com/players/injury-report",
+      "http_status": 403,
+      "retrieved_at": "2026-12-16T07:06:40Z",
+      "sha256": "27cb04620b26f80bfd8a7ddaddeaddab11e606120c0e36c824a6f223c92f1399",
+      "error": "HTTP 403"
+    },
+    {
+      "feed": "nba team stats Base",
+      "url": "https://stats.nba.com/stats/leaguedashteamstats/?LastNGames=0&LeagueID=00&MeasureType=Base&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026-27&SeasonType=Regular+Season&TeamID=0",
+      "http_status": 0,
+      "retrieved_at": "2026-12-16T07:07:42Z",
+      "sha256": null,
+      "error": "network: The read operation timed out"
+    },
+    {
+      "feed": "nba team stats Opponent",
+      "url": "https://stats.nba.com/stats/leaguedashteamstats/?LastNGames=0&LeagueID=00&MeasureType=Opponent&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026-27&SeasonType=Regular+Season&TeamID=0",
+      "http_status": 0,
+      "retrieved_at": "2026-12-16T07:08:44Z",
+      "sha256": null,
+      "error": "network: The read operation timed out"
+    },
+    {
+      "feed": "nba team stats Advanced",
+      "url": "https://stats.nba.com/stats/leaguedashteamstats/?LastNGames=0&LeagueID=00&MeasureType=Advanced&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026-27&SeasonType=Regular+Season&TeamID=0",
+      "http_status": 0,
+      "retrieved_at": "2026-12-16T07:09:45Z",
+      "sha256": null,
+      "error": "network: The read operation timed out"
+    }
+  ],
+  "policy": {
+    "surfaces": "The projection surface publishes estimates with sources. The bet surface stays disabled until every gate in data/status.json passes. They are never mixed.",
+    "settlement": "A market is settled only from the official final score (gameStatus==3) with quarter scores that sum to the final total; otherwise it is left open and flagged.",
+    "ledger": "Each pick is hashed with the previous entry hash before tip and re-verified after settlement. A chain mismatch invalidates every later entry.",
+    "luck": "Teams outside the luck noise band (|z| <= 2.0) may not be the sole basis of a published strategy; such strategies are refused, not down-weighted.",
+    "estimators": "Two independent estimators are published separately; their disagreement is the headline confidence signal and the blend is shown underneath."
+  },
+  "generated_at": "2026-12-16T07:09:45Z",
+  "note": "Each runtime row is a URL this pipeline actually requested, with its hash and time."
+}

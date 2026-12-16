@@ -1,0 +1,18 @@
+{
+  "strategy_id": "S2-injury-minutes-shock",
+  "name": "Injury minutes redistribution",
+  "hypothesis": "Explicit top-8 minute redistribution plus replacement efficiency forecasts the game better than a model without availability features, after the injury report is published.",
+  "signal": "delta_points from Rotation.redistribute() applied to the pinned-HCA projection",
+  "thresholds": {
+    "min_abs_delta_points": 2.0,
+    "min_edge": 0.03,
+    "requires": "verified injury rows"
+  },
+  "universe": "games whose injury report changed since the previous report",
+  "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+  "decision_time": "after the latest injury report, before tip",
+  "model_version": "2026.12.16-1",
+  "frozen_at": "2026-12-16T07:09:45Z",
+  "notes": "Frozen before the first simulated bet. Any change requires a new strategy id.",
+  "hash": "829ee8516005079da275b6aebb19e3bcd0a43abd79fe02cd14b4a8cef12a0b5e"
+}

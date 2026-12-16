@@ -1,0 +1,586 @@
+{
+  "generated_at": "2026-12-16T07:09:45Z",
+  "environment": "demo",
+  "gates": [
+    {
+      "id": "provenance:kalshi markets",
+      "label": "Provenance: kalshi markets",
+      "passed": true,
+      "detail": "source URL, retrieval time and hash present",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+      ],
+      "blocks": []
+    },
+    {
+      "id": "freshness:kalshi markets",
+      "label": "Freshness: kalshi markets",
+      "passed": true,
+      "detail": "age 3.1 min (limit 30 min)",
+      "sources": [
+        "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+      ],
+      "blocks": []
+    },
+    {
+      "id": "provenance:nba scoreboard",
+      "label": "Provenance: nba scoreboard",
+      "passed": false,
+      "detail": "HTTP 403",
+      "sources": [
+        "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+      ],
+      "blocks": [
+        "bet",
+        "projection"
+      ]
+    },
+    {
+      "id": "freshness:nba scoreboard",
+      "label": "Freshness: nba scoreboard",
+      "passed": true,
+      "detail": "age 0.0 min (limit 15 min)",
+      "sources": [
+        "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+      ],
+      "blocks": []
+    },
+    {
+      "id": "provenance:nba schedule",
+      "label": "Provenance: nba schedule",
+      "passed": false,
+      "detail": "HTTP 403",
+      "sources": [
+        "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json"
+      ],
+      "blocks": [
+        "bet",
+        "projection"
+      ]
+    },
+    {
+      "id": "freshness:nba schedule",
+      "label": "Freshness: nba schedule",
+      "passed": true,
+      "detail": "age 3.1 min (limit 2160 min)",
+      "sources": [
+        "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json"
+      ],
+      "blocks": []
+    },
+    {
+      "id": "provenance:nba injury report",
+      "label": "Provenance: nba injury report",
+      "passed": false,
+      "detail": "HTTP 403",
+      "sources": [
+        "https://www.nba.com/players/injury-report"
+      ],
+      "blocks": [
+        "bet"
+      ]
+    },
+    {
+      "id": "freshness:nba injury report",
+      "label": "Freshness: nba injury report",
+      "passed": true,
+      "detail": "age 3.1 min (limit 720 min)",
+      "sources": [
+        "https://www.nba.com/players/injury-report"
+      ],
+      "blocks": []
+    },
+    {
+      "id": "source:team-stats",
+      "label": "Team statistics reachable",
+      "passed": false,
+      "detail": "network: The read operation timed out (endpoint shape unverified)",
+      "sources": [
+        "https://stats.nba.com/stats/leaguedashteamstats/?LastNGames=0&LeagueID=00&MeasureType=Base&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026-27&SeasonType=Regular+Season&TeamID=0"
+      ],
+      "blocks": [
+        "bet"
+      ]
+    },
+    {
+      "id": "credentials:kalshi",
+      "label": "Kalshi demo credentials present",
+      "passed": false,
+      "detail": "KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY are not configured for this runner",
+      "sources": [
+        "https://docs.kalshi.com/getting_started/api_keys"
+      ],
+      "blocks": [
+        "bet"
+      ]
+    },
+    {
+      "id": "reconciliation",
+      "label": "Demo account reconciliation",
+      "passed": false,
+      "detail": "no demo credentials: KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY must be set (repository secrets in Actions); simulated fills are labelled and never pooled with demo fills",
+      "sources": [],
+      "blocks": [
+        "bet"
+      ]
+    },
+    {
+      "id": "settlement:official",
+      "label": "Verified official finals available",
+      "passed": true,
+      "detail": "1 verified games, 0 unverified rows withheld",
+      "sources": [
+        "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+      ],
+      "blocks": []
+    },
+    {
+      "id": "sample:team ratings",
+      "label": "Sample size: team ratings",
+      "passed": false,
+      "detail": "n=1 (minimum 40)",
+      "sources": [],
+      "blocks": [
+        "bet",
+        "projection"
+      ]
+    },
+    {
+      "id": "sample:resolved picks",
+      "label": "Sample size: resolved picks",
+      "passed": false,
+      "detail": "n=0 (minimum 100)",
+      "sources": [],
+      "blocks": [
+        "bet"
+      ]
+    }
+  ],
+  "surfaces": {
+    "projection": {
+      "enabled": false,
+      "blocked_by": [
+        "provenance:nba scoreboard",
+        "provenance:nba schedule",
+        "provenance:nba injury report"
+      ],
+      "rule": "estimates with provenance; no orders, no picks"
+    },
+    "bet": {
+      "enabled": false,
+      "blocked_by": [
+        "provenance:nba scoreboard",
+        "provenance:nba schedule",
+        "provenance:nba injury report",
+        "source:team-stats",
+        "credentials:kalshi",
+        "reconciliation",
+        "sample:team ratings",
+        "sample:resolved picks"
+      ],
+      "rule": "every gate must pass before a pick or paper order is published"
+    },
+    "trading_mode": "disabled"
+  },
+  "gates_passed": 6,
+  "gates_total": 14,
+  "thresholds": {
+    "min_games_for_rating": 8,
+    "min_games_for_backtest": 40,
+    "min_bets_for_promotion": 100
+  },
+  "feeds": [
+    {
+      "feed": "nba scoreboard",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+      "http_status": 403,
+      "retrieved_at": "2026-12-16T07:09:45Z",
+      "sha256": "8412d6dbc3d402cdba42aeb8c835fd0e46f816bf353e35b75f81042fd1959a70",
+      "age_minutes": 0.0,
+      "error": "HTTP 403"
+    },
+    {
+      "feed": "kalshi markets",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+      "http_status": 200,
+      "retrieved_at": "2026-12-16T07:06:40Z",
+      "sha256": "6905351e9d6a438e0216df88888f7d9fbac567f6a47916bef04283838c395fca",
+      "age_minutes": 3.1,
+      "error": null
+    },
+    {
+      "feed": "nba schedule",
+      "url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+      "http_status": 403,
+      "retrieved_at": "2026-12-16T07:06:40Z",
+      "sha256": "2aa31878da071c80c872501193b4e25c090fb9b9640299a472a84dac43723103",
+      "age_minutes": 3.1,
+      "error": "HTTP 403"
+    },
+    {
+      "feed": "nba injury report index",
+      "url": "https://www.nba.com/players/injury-report",
+      "http_status": 403,
+      "retrieved_at": "2026-12-16T07:06:40Z",
+      "sha256": "27cb04620b26f80bfd8a7ddaddeaddab11e606120c0e36c824a6f223c92f1399",
+      "age_minutes": 3.1,
+      "error": "HTTP 403"
+    },
+    {
+      "feed": "nba team stats Base",
+      "url": "https://stats.nba.com/stats/leaguedashteamstats/?LastNGames=0&LeagueID=00&MeasureType=Base&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026-27&SeasonType=Regular+Season&TeamID=0",
+      "http_status": 0,
+      "retrieved_at": "2026-12-16T07:07:42Z",
+      "sha256": null,
+      "age_minutes": 2.1,
+      "error": "network: The read operation timed out"
+    },
+    {
+      "feed": "nba team stats Opponent",
+      "url": "https://stats.nba.com/stats/leaguedashteamstats/?LastNGames=0&LeagueID=00&MeasureType=Opponent&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026-27&SeasonType=Regular+Season&TeamID=0",
+      "http_status": 0,
+      "retrieved_at": "2026-12-16T07:08:44Z",
+      "sha256": null,
+      "age_minutes": 1.0,
+      "error": "network: The read operation timed out"
+    },
+    {
+      "feed": "nba team stats Advanced",
+      "url": "https://stats.nba.com/stats/leaguedashteamstats/?LastNGames=0&LeagueID=00&MeasureType=Advanced&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlusMinus=N&Rank=N&Season=2026-27&SeasonType=Regular+Season&TeamID=0",
+      "http_status": 0,
+      "retrieved_at": "2026-12-16T07:09:45Z",
+      "sha256": null,
+      "age_minutes": 0.0,
+      "error": "network: The read operation timed out"
+    }
+  ],
+  "last_run": {
+    "command": "paper",
+    "started_at": "2026-12-16T07:09:45Z",
+    "finished_at": "2026-12-16T07:09:45Z",
+    "ok": true,
+    "steps": [
+      {
+        "step": "pre-registration",
+        "ok": true,
+        "detail": "6 newly frozen, 0 already frozen",
+        "source": "data/preregistrations/*.json",
+        "error": null,
+        "ts": "2026-12-16T07:09:45Z"
+      },
+      {
+        "step": "signal generation",
+        "ok": true,
+        "detail": "0 candidates across 6 strategies",
+        "source": null,
+        "error": null,
+        "ts": "2026-12-16T07:09:45Z"
+      },
+      {
+        "step": "ledger sealing",
+        "ok": true,
+        "detail": "0 picks sealed before execution",
+        "source": null,
+        "error": null,
+        "ts": "2026-12-16T07:09:45Z"
+      },
+      {
+        "step": "execution",
+        "ok": true,
+        "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
+        "source": null,
+        "error": null,
+        "ts": "2026-12-16T07:09:45Z"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "command": "paper",
+      "started_at": "2026-12-16T07:09:45Z",
+      "finished_at": "2026-12-16T07:09:45Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "pre-registration",
+          "ok": true,
+          "detail": "6 newly frozen, 0 already frozen",
+          "source": "data/preregistrations/*.json",
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        },
+        {
+          "step": "signal generation",
+          "ok": true,
+          "detail": "0 candidates across 6 strategies",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        },
+        {
+          "step": "ledger sealing",
+          "ok": true,
+          "detail": "0 picks sealed before execution",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        },
+        {
+          "step": "execution",
+          "ok": true,
+          "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        }
+      ]
+    },
+    {
+      "command": "project",
+      "started_at": "2026-12-16T07:09:45Z",
+      "finished_at": "2026-12-16T07:09:45Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "training sample",
+          "ok": true,
+          "detail": "1 completed regular-season games",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        },
+        {
+          "step": "ratings",
+          "ok": false,
+          "detail": "need >= 8 completed games and >= 30 decided games to pin home-court advantage; the official schedule feed supplies them over time",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        }
+      ]
+    },
+    {
+      "command": "settle",
+      "started_at": "2026-12-16T07:09:45Z",
+      "finished_at": "2026-12-16T07:09:45Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "refresh official finals",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-16T07:09:45Z"
+        },
+        {
+          "step": "paper settlement",
+          "ok": true,
+          "detail": "0 positions settled",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        },
+        {
+          "step": "ledger settlement",
+          "ok": true,
+          "detail": "0 picks settled; chain ok=True",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        }
+      ]
+    },
+    {
+      "command": "ingest",
+      "started_at": "2026-12-16T07:06:37Z",
+      "finished_at": "2026-12-16T07:09:45Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33",
+          "ok": false,
+          "detail": "unavailable",
+          "source": null,
+          "error": "candlestick window exceeds the documented 5,000-period limit",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91",
+          "ok": false,
+          "detail": "unavailable",
+          "source": null,
+          "error": "candlestick window exceeds the documented 5,000-period limit",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35",
+          "ok": false,
+          "detail": "unavailable",
+          "source": null,
+          "error": "candlestick window exceeds the documented 5,000-period limit",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7",
+          "ok": false,
+          "detail": "unavailable",
+          "source": null,
+          "error": "candlestick window exceeds the documented 5,000-period limit",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "candlesticks KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6",
+          "ok": false,
+          "detail": "unavailable",
+          "source": null,
+          "error": "candlestick window exceeds the documented 5,000-period limit",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "candlesticks KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4",
+          "ok": false,
+          "detail": "unavailable",
+          "source": null,
+          "error": "candlestick window exceeds the documented 5,000-period limit",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "kalshi markets + books + candles",
+          "ok": true,
+          "detail": "13 open NBA markets, 10 books, 1 series tracked",
+          "source": "https://docs.kalshi.com/api-reference/market/get-markets",
+          "error": null,
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "nba scoreboard + results",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "nba schedule + slate",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "nba injury reports",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://www.nba.com/players/injury-report",
+          "error": "HTTP 403",
+          "ts": "2026-12-16T07:06:40Z"
+        },
+        {
+          "step": "nba team stats probe",
+          "ok": true,
+          "detail": "0/3 team-stat probes returned 200",
+          "source": "https://www.nba.com/stats",
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        },
+        {
+          "step": "write market bundles",
+          "ok": true,
+          "detail": "13 markets, 0 jumps >= $0.10",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:09:45Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
+      "started_at": "2026-12-16T06:56:14Z",
+      "finished_at": "2026-12-16T06:56:14Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T06:56:14Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
+      "started_at": "2026-12-16T06:54:59Z",
+      "finished_at": "2026-12-16T06:54:59Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T06:54:59Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
+      "started_at": "2026-12-16T06:54:53Z",
+      "finished_at": "2026-12-16T06:54:53Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T06:54:53Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
+      "started_at": "2026-12-16T06:53:00Z",
+      "finished_at": "2026-12-16T06:53:00Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T06:53:00Z"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "markets": 13,
+    "verified_results": 1,
+    "training_games": 1,
+    "injury_reports_stored": 0,
+    "injury_rows_parsed": 0,
+    "preregistered": 6,
+    "ledger_entries": 0,
+    "resolved_trades": 0,
+    "upcoming_games": 0
+  },
+  "policy": {
+    "surfaces": "The projection surface publishes estimates with sources. The bet surface stays disabled until every gate in data/status.json passes. They are never mixed.",
+    "settlement": "A market is settled only from the official final score (gameStatus==3) with quarter scores that sum to the final total; otherwise it is left open and flagged.",
+    "ledger": "Each pick is hashed with the previous entry hash before tip and re-verified after settlement. A chain mismatch invalidates every later entry.",
+    "luck": "Teams outside the luck noise band (|z| <= 2.0) may not be the sole basis of a published strategy; such strategies are refused, not down-weighted.",
+    "estimators": "Two independent estimators are published separately; their disagreement is the headline confidence signal and the blend is shown underneath."
+  },
+  "environment_notes": [
+    "Kalshi demo only. No production key is used anywhere in this repository.",
+    "The demo private key pasted into the request must be rotated; it is not stored in the repo.",
+    "Authenticated steps require KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY repository secrets."
+  ]
+}
