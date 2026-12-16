@@ -4,7 +4,11 @@ import math
 import sys
 from pathlib import Path
 
-import pytest
+try:
+    import pytest
+except ImportError:  # validate.yml runs unittest with no pytest installed;
+    pytest = None    # these tests are pytest-style and never run there
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
