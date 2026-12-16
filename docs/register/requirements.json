@@ -1,0 +1,322 @@
+[
+  {
+    "id": "R01",
+    "area": "Kalshi",
+    "requirement": "Dashboard tracking live events until resolution with yes/no result",
+    "status": "Partial",
+    "notes": "Job captures open markets and settled results (code); not yet run live. Results shown on Live markets page.",
+    "source_ids": "S08"
+  },
+  {
+    "id": "R02",
+    "area": "Kalshi",
+    "requirement": "Simulated paper trades with demo-account key, portfolio tracking",
+    "status": "Partial",
+    "notes": "Paper fill engine written and tested; no strategy is frozen, so no trades are placed.",
+    "source_ids": "S05,S09"
+  },
+  {
+    "id": "R03",
+    "area": "Kalshi",
+    "requirement": "Price chart (time x, contract price y) with selectable window",
+    "status": "Done (UI)",
+    "notes": "Live markets page draws the chart from snapshots; resolution is the snapshot cadence.",
+    "source_ids": "S08"
+  },
+  {
+    "id": "R04",
+    "area": "Kalshi",
+    "requirement": "Current liquidity: contracts available at each price",
+    "status": "Partial",
+    "notes": "Order-book depth parsed (yes bids, yes asks derived from no bids). Needs a live run.",
+    "source_ids": "S09"
+  },
+  {
+    "id": "R05",
+    "area": "Kalshi",
+    "requirement": "Flag moves >= $0.10 with linked cause",
+    "status": "Partial",
+    "notes": "Moves detected. Cause attribution is left UNATTRIBUTED until a verified source is added.",
+    "source_ids": "S08"
+  },
+  {
+    "id": "R06",
+    "area": "Kalshi",
+    "requirement": "Events grouped by topic, topics kept separate",
+    "status": "Partial",
+    "notes": "Group-by-event_ticker is implemented in the table layout; topic taxonomy not defined.",
+    "source_ids": ""
+  },
+  {
+    "id": "R07",
+    "area": "NBA",
+    "requirement": "Refresh official schedule, standings, team stats, injury report per slate",
+    "status": "Blocked",
+    "notes": "Only the injury report archiver exists. Schedule/standings/stats ingestion not built; official endpoints not verified.",
+    "source_ids": "S13,S16,S17"
+  },
+  {
+    "id": "R08",
+    "area": "NBA",
+    "requirement": "Per-game official result feed; settle only after verified finals",
+    "status": "Blocked",
+    "notes": "No feed. Results page shows an empty, labelled table.",
+    "source_ids": "S16"
+  },
+  {
+    "id": "R09",
+    "area": "NBA",
+    "requirement": "Store every injury PDF with timestamp; diff consecutive reports",
+    "status": "Done (code), Unverified run",
+    "notes": "Archiver stores sha256, retrieval time and diffs text. Sandbox cannot reach ak-static.cms.nba.com; will run in GitHub Actions.",
+    "source_ids": "S13,S14"
+  },
+  {
+    "id": "R10",
+    "area": "Model",
+    "requirement": "Pre-registration file per strategy, frozen before first bet",
+    "status": "Done (code)",
+    "notes": "Freeze + hash verification + bet refusal implemented and tested. No strategy registered yet.",
+    "source_ids": ""
+  },
+  {
+    "id": "R11",
+    "area": "Model",
+    "requirement": "Tamper-evident ledger; publish hash before tip; verify after settlement",
+    "status": "Done (code)",
+    "notes": "Hash-chain ledger with verify; git history provides publish time. Verify output stored each run.",
+    "source_ids": ""
+  },
+  {
+    "id": "R12",
+    "area": "Site",
+    "requirement": "Split projection (publishable) and bet (gated) surfaces",
+    "status": "Done",
+    "notes": "projection.html and bet.html are separate; bet.html stays locked until gates pass.",
+    "source_ids": ""
+  },
+  {
+    "id": "R13",
+    "area": "Model",
+    "requirement": "Two independent estimators; publish disagreement as headline",
+    "status": "Partial",
+    "notes": "Disagreement function implemented. Estimators not built (no verified inputs).",
+    "source_ids": ""
+  },
+  {
+    "id": "R14",
+    "area": "Model",
+    "requirement": "Pin home-court advantage to measured home-win rate",
+    "status": "Done (code)",
+    "notes": "pinned_home_win_rate implemented; measurement needs official results (R08).",
+    "source_ids": "S16"
+  },
+  {
+    "id": "R15",
+    "area": "Model",
+    "requirement": "Team luck as z-score; refuse strategies leaning on teams outside noise band",
+    "status": "Done (code)",
+    "notes": "luck_z and gate implemented; no team data yet.",
+    "source_ids": ""
+  },
+  {
+    "id": "R16",
+    "area": "Model",
+    "requirement": "Rest, back-to-back, 3-in-4 from official schedule",
+    "status": "Done (code)",
+    "notes": "rest_flags implemented and tested; needs official schedule (R07).",
+    "source_ids": "S16"
+  },
+  {
+    "id": "R17",
+    "area": "Model",
+    "requirement": "Travel distance from sourced arena coordinates",
+    "status": "Blocked",
+    "notes": "Haversine implemented. Coordinate table left blank (unverified).",
+    "source_ids": "S18"
+  },
+  {
+    "id": "R18",
+    "area": "Model",
+    "requirement": "Minutes redistribution: top-8 shares and replacement shares",
+    "status": "Done (code)",
+    "notes": "Implemented and tested; needs player minutes data.",
+    "source_ids": ""
+  },
+  {
+    "id": "R19",
+    "area": "Site",
+    "requirement": "Headline = estimator disagreement, blend underneath",
+    "status": "Not started",
+    "notes": "Depends on R13.",
+    "source_ids": ""
+  },
+  {
+    "id": "R20",
+    "area": "Model",
+    "requirement": "Price parlays with measured rho; show naive product next to it",
+    "status": "Done (code)",
+    "notes": "parlay_probability shows naive and correlated; rho withheld if unmeasured.",
+    "source_ids": ""
+  },
+  {
+    "id": "R21",
+    "area": "Site",
+    "requirement": "Rotation availability as its own column on picks page",
+    "status": "Not started",
+    "notes": "Bet surface locked; column to be added when picks exist.",
+    "source_ids": ""
+  },
+  {
+    "id": "R22",
+    "area": "Model",
+    "requirement": "Market-anchored prior weighted by out-of-sample log-loss",
+    "status": "Done (code)",
+    "notes": "market_blend_weight implemented; needs out-of-sample predictions and closing lines.",
+    "source_ids": ""
+  },
+  {
+    "id": "R23",
+    "area": "Model",
+    "requirement": "Total = possessions x points-per-possession",
+    "status": "Done (code)",
+    "notes": "expected_total implemented and tested; inputs need official team stats.",
+    "source_ids": "S17"
+  },
+  {
+    "id": "R24",
+    "area": "Site",
+    "requirement": "Injury revision time and retrieval time in Injuries banner",
+    "status": "Done (UI)",
+    "notes": "Injuries page banner shows both; empty until first archive.",
+    "source_ids": "S14"
+  },
+  {
+    "id": "R25",
+    "area": "Model",
+    "requirement": "Settle sealed ledger from official finals at end of game day",
+    "status": "Blocked",
+    "notes": "Depends on R08.",
+    "source_ids": ""
+  },
+  {
+    "id": "R26",
+    "area": "Data",
+    "requirement": "Re-read the three official team-stat pages and re-cut inputs",
+    "status": "Blocked",
+    "notes": "Pages not verified in this sandbox.",
+    "source_ids": "S17"
+  },
+  {
+    "id": "R27",
+    "area": "Data",
+    "requirement": "Per-player game logs for injury-listed players",
+    "status": "Blocked",
+    "notes": "No official source verified.",
+    "source_ids": ""
+  },
+  {
+    "id": "R28",
+    "area": "Research",
+    "requirement": "Originate own NBA lines and signals; leaderboard of strategies",
+    "status": "Partial",
+    "notes": "Validation gates and leaderboard ranking implemented. No strategies registered.",
+    "source_ids": ""
+  },
+  {
+    "id": "R29",
+    "area": "Research",
+    "requirement": "Single bets, parlays, player-prop combos as bet types",
+    "status": "Partial",
+    "notes": "Bet types are in the pre-registration schema; no props data source verified.",
+    "source_ids": ""
+  },
+  {
+    "id": "R30",
+    "area": "Research",
+    "requirement": "Each strategy passes validation gates (CI, permutation, FDR, sample size)",
+    "status": "Done (code)",
+    "notes": "validation.evaluate implemented and tested.",
+    "source_ids": ""
+  },
+  {
+    "id": "R31",
+    "area": "Research",
+    "requirement": "Determine correlation values",
+    "status": "Partial",
+    "notes": "phi_correlation implemented; needs settled data.",
+    "source_ids": ""
+  },
+  {
+    "id": "R32",
+    "area": "Research",
+    "requirement": "Generate picks for every upcoming slate",
+    "status": "Blocked",
+    "notes": "No slate data or passing strategy.",
+    "source_ids": ""
+  },
+  {
+    "id": "R33",
+    "area": "Research",
+    "requirement": "Track how injuries affect rotation minutes and production",
+    "status": "Partial",
+    "notes": "Minutes redistribution implemented; production data not verified.",
+    "source_ids": ""
+  },
+  {
+    "id": "R34",
+    "area": "Site",
+    "requirement": "Executive summary",
+    "status": "Done",
+    "notes": "summary.html; states what is and is not known.",
+    "source_ids": ""
+  },
+  {
+    "id": "R35",
+    "area": "Site",
+    "requirement": "Suggestions section with review status",
+    "status": "Done",
+    "notes": "suggestions.html with status column.",
+    "source_ids": ""
+  },
+  {
+    "id": "R36",
+    "area": "Site",
+    "requirement": "Questions / information needed before decisions",
+    "status": "Done",
+    "notes": "questions.html lists open questions and how to close each.",
+    "source_ids": ""
+  },
+  {
+    "id": "R37",
+    "area": "Repo",
+    "requirement": "Line-by-line review of repository with links; flag irregularities",
+    "status": "Done",
+    "notes": "See review.html and COORDINATION.md.",
+    "source_ids": "S01-S20"
+  },
+  {
+    "id": "R38",
+    "area": "Repo",
+    "requirement": "Coordination board and handoff rules",
+    "status": "Done",
+    "notes": "COORDINATION.md updated with claims, log, PR link.",
+    "source_ids": ""
+  },
+  {
+    "id": "R39",
+    "area": "Repo",
+    "requirement": "Use GitHub only (no Vercel/Supabase/Linear/Notion/Google connectors)",
+    "status": "Done (policy)",
+    "notes": "Conflicts with the connector list in the request; logged in Limitations.",
+    "source_ids": ""
+  },
+  {
+    "id": "R40",
+    "area": "Ops",
+    "requirement": "Scheduled job: refresh, gates, rebuild only after freshness/provenance checks",
+    "status": "Partial",
+    "notes": "run_job.py writes status per step; freshness gate not yet enforced for schedule data.",
+    "source_ids": ""
+  }
+]

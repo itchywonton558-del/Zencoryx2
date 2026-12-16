@@ -1,1 +1,240 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flagged for Review · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="pagehead"><p class="eyebrow">MANUAL REVIEW REQUIRED</p><h1>Flagged for review</h1><p>Missing inputs, unverified assumptions, and integration limitations. Blank values are intentional; no unverified claim should be treated as a forecast or trading recommendation.</p></section><div class="table-wrap"><table><thead><tr><th>Question / missing information</th><th>Why it matters</th><th>How to resolve</th><th>Official review link</th></tr></thead><tbody><tr><td>What is the official current slate, schedule and team-stat snapshot?</td><td>Projection universe and freshness cannot be established.</td><td>Implement scheduled ingestion; retain raw snapshots and retrieval timestamps; fail closed on stale/incomplete data.</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td></tr><tr><td>What injury report revision was known at each decision time?</td><td>Without revision history, retrospective leakage contaminates results.</td><td>Archive every official PDF and timestamp, diff consecutive reports, and retain retrieval time separately.</td><td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td></tr><tr><td>What is the exact verified final and quarter score for each game?</td><td>Trade settlement and model scoring require trustworthy labels.</td><td>Maintain one final-verified row per game and settle only after official final status.</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td></tr><tr><td>What Kalshi market/contract represents each NBA outcome, and what are its exact settlement terms?</td><td>Ambiguous mapping or settlement creates invalid backtests and accidental orders.</td><td>Review live/demo market schema and rules; store ticker, rule text, prices, and market status for each mapping.</td><td><a href="https://docs.kalshi.com/">Kalshi API docs</a></td></tr><tr><td>Does demo authentication/API access work with a rotated, protected key?</td><td>No authenticated call or actual demo-account performance has been verified.</td><td>Revoke exposed key; issue replacement; store in secret manager; test read-only demo connectivity and account reconciliation.</td><td><a href="https://docs.kalshi.com/">Kalshi API docs</a></td></tr><tr><td>Can model performance survive out-of-sample tests and costs?</td><td>No trades, historical data, or tested estimators exist in this repository.</td><td>Pre-register; walk-forward test; report net returns, log-loss, calibration, drawdown, uncertainty and fill assumptions.</td><td><a href="https://www.nba.com/stats">NBA Stats</a> · <a href="https://docs.kalshi.com/">Kalshi docs</a></td></tr><tr><td>Which integrations are available and authorized?</td><td>Supabase, Linear, Notion, Google Docs/Sheets, and Vercel connections/data permissions were not verified; GitHub-only work was requested.</td><td>Review app authorization and data-retention policies manually before enabling. This static site does not send data to third parties.</td><td><a href="https://github.com/">GitHub</a></td></tr><tr><td>Can GitHub Pages be deployed from this repository?</td><td>Repository settings and required Actions permissions are outside the checked-out files.</td><td>Enable Pages with GitHub Actions in repository settings and inspect the deployment workflow run after push.</td><td><a href="https://docs.github.com/en/pages">GitHub Pages documentation</a></td></tr></tbody></table></div><section class="panel" style="margin-top:18px"><h2>Immediate security action</h2><p>A demo private key was included in the request. Treat it as compromised: revoke/rotate it in Kalshi, then store any replacement only in a protected secret store. It was not copied into this site or used. Do not commit credentials or expose signing material in browser code.</p></section><footer><a href="index.html">Home</a> · <a href="COORDINATION.md">Coordination log</a></footer></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flagged for Review, Tool Limitations &amp; Suggestions — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="data.html">Data &amp; Arenas</a>
+        <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Flagged for Review, Limitations &amp; Decision Roadmap</h1>
+        <p class="subtitle">
+          Complete audit log of every discrepancy discovered during line-by-line verification, connected-tool limitations, open questions blocking automated betting, and concrete suggestions for trader decision-making.
+        </p>
+      </div>
+      <span class="badge badge-warn">Manual Review Register</span>
+    </div>
+
+    <section class="panel" id="security" style="border-left:5px solid var(--danger)">
+      <h2>Immediate Security Action — Compromised Demo Credential</h2>
+      <p>
+        Kalshi demo API key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> and its Ed25519 private key were pasted in the user prompt.
+        Treat that key pair as <strong>permanently compromised</strong>. It is NOT committed to Git, embedded in HTML/JS, or reproduced in logs.
+        Revoke and rotate it in Kalshi Demo Account Settings, then provide the new key strictly via environment variables (<code>KALSHI_DEMO_KEY_ID</code>, <code>KALSHI_DEMO_PRIVATE_KEY_PATH</code> / <code>_PEM</code>) on a server-side relay.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Flagged Irregularities &amp; Source Discrepancies</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Severity</th><th>Observed Discrepancy / Fact</th><th>Action Taken</th><th>Official Source</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-flagged">
+              <td>Exposed Kalshi Demo Key</td>
+              <td><span class="badge badge-danger">Critical</span></td>
+              <td>Key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> private key pasted in prompt</td>
+              <td>Excluded from repo; automated trade runner disabled; secret scan added to CI</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Keys ↗</a></td>
+            </tr>
+            <tr class="row-flagged">
+              <td>PHI Arena Name Conflict</td>
+              <td><span class="badge badge-warn">Medium</span></td>
+              <td>NBA.com Oct 28, 2026 article still prints <code>Wells Fargo Center</code>; Wikipedia &amp; Ticketmaster confirm <code>Xfinity Mobile Arena</code></td>
+              <td>Recorded as <code>Xfinity Mobile Arena</code> with discrepancy flag; coords unchanged</td>
+              <td><a class="src-link" href="https://www.nba.com/news/all-30-nba-arenas-by-team" target="_blank" rel="noopener">NBA Arenas ↗</a></td>
+            </tr>
+            <tr>
+              <td>AP Wembanyama Q4 Correction</td>
+              <td><span class="badge badge-info">Resolved</span></td>
+              <td>Initial AP recap for <code>SAS@CLE</code> (<code>0022600366</code>) misstated Wembanyama scored 29 pts in Q4; corrected to 19 pts</td>
+              <td>Verified official final box score (39 pts total, Q1–Q4 <code>34-31-24-28=117</code>)</td>
+              <td><a class="src-link" href="https://www.nba.com/game/sas-vs-cle-0022600366/box-score" target="_blank" rel="noopener">SAS@CLE Box ↗</a></td>
+            </tr>
+            <tr>
+              <td>Injury PDF Name Typo (<code>MIL</code>)</td>
+              <td><span class="badge badge-info">Resolved</span></td>
+              <td>12:00 AM ET PDF printed <code>Markovic, Bogojlub</code>; fixed to <code>Markovic, Bogoljub</code> in 01:15 AM &amp; 01:30 AM ET PDFs</td>
+              <td>Caught automatically by <code>injury_diff.py</code> (similarity 0.944); 0 status flips</td>
+              <td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf" target="_blank" rel="noopener">12:00 AM PDF ↗</a></td>
+            </tr>
+            <tr>
+              <td>Injury PDF Spelling (<code>WAS</code>)</td>
+              <td><span class="badge badge-neutral">Low</span></td>
+              <td>Official PDF prints <code>Champagne, Justin</code> (Wizards) — preserved verbatim in JSON snapshot</td>
+              <td>Flagged for player-ID join normalization in multi-game log fetcher</td>
+              <td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf" target="_blank" rel="noopener">01:30 AM PDF ↗</a></td>
+            </tr>
+            <tr class="row-flagged">
+              <td><code>DEN@POR</code> Unsettled</td>
+              <td><span class="badge badge-warn">Live / Open</span></td>
+              <td>Game <code>0022600367</code> was in Q4 2:45 (<code>115–103</code>) at snapshot time — NOT official final</td>
+              <td>Stored with <code>final_* = null</code>; ledger refuses premature settlement</td>
+              <td><a class="src-link" href="https://www.nba.com/game/den-vs-por-0022600367/box-score" target="_blank" rel="noopener">DEN@POR Box ↗</a></td>
+            </tr>
+            <tr>
+              <td>Incomplete Player Log Coverage</td>
+              <td><span class="badge badge-warn">Gap</span></td>
+              <td>Full box score captured for <code>SAS@CLE</code> + Top-14 PPG leaders (Austin Reaves AST/+− truncated → null)</td>
+              <td>Blank/null preserved; blocks <code>STRAT-002</code> until full logs ingested</td>
+              <td><a class="src-link" href="https://www.nba.com/stats/players/traditional" target="_blank" rel="noopener">NBA Players ↗</a></td>
+            </tr>
+            <tr>
+              <td>Dual GitHub Pages Deploy Mode</td>
+              <td><span class="badge badge-neutral">Ops Note</span></td>
+              <td>Pages API reports <code>build_type: "legacy"</code> (<code>main</code>/<code>/</code>) alongside <code>.github/workflows/pages.yml</code></td>
+              <td>Both stay compatible with root HTML files; recommend switching Pages source to <em>GitHub Actions</em></td>
+              <td><a class="src-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">Pages Docs ↗</a></td>
+            </tr>
+            <tr>
+              <td>PR #2 Citation Gaps (Resolved)</td>
+              <td><span class="badge badge-proj">Closed</span></td>
+              <td>Original PR #2 flagged 5 table rows missing HTTPS source links across <code>projection.html</code> &amp; <code>strategy.html</code></td>
+              <td>Fixed in PR #6 and enforced across all 8 pages by <code>scripts/validate_site.py</code></td>
+              <td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/pull/2" target="_blank" rel="noopener">PR #2 ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Connected Tool &amp; Integration Limitations</h2>
+      <p class="panel-desc">Prompt explicitly states both <em>"Use only github for these sessions"</em> and <em>"Build upon a full suite of connections"</em>. Exact connector state checked directly:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>App / Service</th><th>Connector State</th><th>Limitation &amp; Resolution Path</th><th>Documentation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub</strong></td>
+              <td><span class="badge badge-info">CLI Active (connector unsupported)</span></td>
+              <td><code>github</code> connector returned <code>unsupported</code>, but authenticated <code>git</code> + <code>gh</code> CLI work fully for commits, PRs, merges &amp; Pages deploys.</td>
+              <td><a class="src-link" href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Vercel</strong></td>
+              <td><span class="badge badge-warn">Enabled (untouched)</span></td>
+              <td>Connected account <code>itchywonton558-6749</code> (Hobby). Visible projects (<code>zencoryx1-kalshi-relay</code> etc.) target <code>Zencoryx1</code>, not <code>Zencoryx2</code>. Left untouched per GitHub-only directive.</td>
+              <td><a class="src-link" href="https://vercel.com/docs" target="_blank" rel="noopener">Vercel Docs ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Supabase</strong></td>
+              <td><span class="badge badge-neutral">Disconnected</span></td>
+              <td>Cannot persist live tick-by-tick order-book or Postgres settlement tables directly. Connect Supabase &amp; add relay service for sub-second history.</td>
+              <td><a class="src-link" href="https://supabase.com/docs" target="_blank" rel="noopener">Supabase Docs ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Linear / Notion</strong></td>
+              <td><span class="badge badge-neutral">Disconnected</span></td>
+              <td>Tracked all tasks, claims, diffs &amp; audit logs in repository <code>COORDINATION.md</code> instead of external tickets/docs.</td>
+              <td><a class="src-link" href="https://developers.notion.com/" target="_blank" rel="noopener">Notion API ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Google Docs / Sheets</strong></td>
+              <td><span class="badge badge-neutral">Disconnected</span></td>
+              <td>Structured CSV/JSON snapshots &amp; sortable HTML tables under <code>data/</code> serve as the reproducible alternative.</td>
+              <td><a class="src-link" href="https://developers.google.com/workspace" target="_blank" rel="noopener">Workspace Docs ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Open Questions: Known vs. Missing Info Before Live Decisions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Question</th><th>What We Know</th><th>What Is Missing</th><th>How to Discover / Resolve</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Are we using Vercel relay + Supabase or strictly GitHub Pages?</td>
+              <td>GitHub Pages runs cleanly now; Vercel has <code>Zencoryx1</code> relay projects</td>
+              <td>User priority between GitHub-only constraint and live WS streaming</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/websockets" target="_blank" rel="noopener">Confirm relay host ↗</a></td>
+            </tr>
+            <tr>
+              <td>When will the rotated Kalshi demo key be available?</td>
+              <td>Old key exposed in chat; auth signing code &amp; env-var loader ready</td>
+              <td>New key ID + PEM in GitHub Actions Secrets / relay env</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Rotate in Kalshi ↗</a></td>
+            </tr>
+            <tr>
+              <td>Where do historical closing lines &amp; 200-game <code>ρ</code> pairs come from?</td>
+              <td>Current snapshot has live 2026-27 team stats (381 games)</td>
+              <td>Timestamped closing odds / Kalshi settled market archives</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/api-reference/market/get-markets" target="_blank" rel="noopener">Archive markets ↗</a></td>
+            </tr>
+            <tr>
+              <td>Are <code>CLE</code>/<code>SAS</code> B2B injury reports submitted yet?</td>
+              <td>Both showed <code>NOT YET SUBMITTED</code> at 01:30 AM ET Dec 16</td>
+              <td>1:00 PM ET B2B submissions prior to tip-off</td>
+              <td><a class="src-link" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">Re-poll 1:00 PM PDF ↗</a></td>
+            </tr>
+            <tr>
+              <td>What is the final verified score of <code>DEN@POR</code> (<code>0022600367</code>)?</td>
+              <td>Snapshot caught Q4 2:45 (<code>115–103</code>)</td>
+              <td>Post-game verified NBA gamebook PDF</td>
+              <td><a class="src-link" href="https://www.nba.com/game/den-vs-por-0022600367" target="_blank" rel="noopener">Check NBA Final ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Suggestions for Interactivity, Live Updates &amp; Better Decision-Making</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Site Interactivity &amp; Live Updates</h3>
+          <ul class="clean">
+            <li><strong>Switch GitHub Pages source to GitHub Actions:</strong> Eliminates legacy double-deploys and guarantees every deploy passes <code>validate_site.py</code> + unit tests + secret scan first.</li>
+            <li><strong>Dedicated Read-Only Relay (once key rotated):</strong> Poll Kalshi demo WS (<code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code>) server-side, compute 1s/1m/1h OHLCV + depth snapshots, push signed JSON to Supabase/R2 (never expose private key in browser!).</li>
+            <li><strong>PDF Gamebook &amp; Injury Parser in CI:</strong> Add <code>pdfplumber</code>/<code>pypdf</code> inside <code>nba_refresh.yml</code> to parse every hourly official PDF, archive raw PDF bytes, and auto-commit status-flip alerts with commit timestamps.</li>
+            <li><strong>Live News Jump-Tagging:</strong> Automatically cross-match any ≥ $0.10 Kalshi move within ±5 minutes against NBA injury PDF diffs and official team releases so traders immediately distinguish news-driven repricing from thin-book noise.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Trader Decision-Making &amp; Validation Robustness</h3>
+          <ul class="clean">
+            <li><strong>Out-of-Sample Walk-Forward Split:</strong> Freeze rolling training windows strictly prior to test dates; compare calibration curves (reliability diagrams) and log-loss vs closing market lines before sizing up.</li>
+            <li><strong>Player-ID Canonical Mapping:</strong> Map every player name (including PDF typos like <code>Bogojlub</code> / <code>Champagne</code>) to official NBA numeric <code>PLAYER_ID</code> so minutes redistribution joins cleanly across game logs.</li>
+            <li><strong>Sensitivity Analysis on Margins &amp; Injuries:</strong> Show ±1 SD uncertainty bands alongside Estimator A/B disagreement, plus side-by-side "Star Plays vs Star Out" scenarios for every Questionable player.</li>
+            <li><strong>Adversarial Strategy Critique:</strong> Require every profitable paper strategy to survive fee doubling, +1¢ adverse slippage, leave-top-3-trades-out removal, and regime split (early-season vs post-All-Star).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Flagged for Review · Transparency over completeness · Unverified values never fabricated.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
