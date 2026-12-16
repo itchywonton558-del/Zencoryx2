@@ -149,7 +149,7 @@
             <td>No upload of repository secrets from this environment</td>
             <td><code>gh secret list</code> → <code>HTTP 403 Resource not accessible by integration</code></td>
             <td>Public-endpoint pipelines only; the shadow ledger never needs a key</td>
-            <td>Operator adds the two secrets</td>
+            <td>Operator adds the two secrets <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-02</code></td>
@@ -157,7 +157,7 @@
             <td>Demo private key was committed to this public repo (PR #51, commit <code>04f1195</code>) and later scrubbed from the working tree</td>
             <td><code>config/kalshi_demo_credentials.env</code> — <code>KALSHI_PRIVATE_KEY</code> is now empty; git history still contains it</td>
             <td>Scrubbed value; authenticated calls fail closed with 401; secret scanner blocks new key material</td>
-            <td><strong>Rotate the key</strong> — history cannot be un-published</td>
+            <td><strong>Rotate the key</strong> — history cannot be un-published <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-03</code></td>
@@ -165,7 +165,7 @@
             <td>No outbound network except GitHub/PyPI/npm from the authoring sandbox</td>
             <td>All fetches happen on Actions runners; artifacts carry <code>retrieved_at</code> + HTTP status</td>
             <td>Fetchers run in CI; the site reads committed JSON only</td>
-            <td>None needed — this is the intended architecture</td>
+            <td>None needed — this is the intended architecture <a class="src-link" href="https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-04</code></td>
@@ -173,7 +173,7 @@
             <td>Vercel demo relay never built successfully</td>
             <td>Production builds of <code>main</code> returned <code>readyState ERROR</code> (<code>vercel.json</code> schema rejected a non-schema <code>note</code> key; fixed in PR #65); older previews also ERROR. After the fix, preview deployments are <code>READY</code> (<code>dpl_F58ySF5u…</code>, <code>dpl_8c1uFmWz…</code>), so the remaining gap is a production rebuild on the next <code>main</code> push. The repo's Vercel status check on PRs also reports <code>upgradeToPro=build-rate-limit</code> on the Hobby plan</td>
             <td>GitHub Pages remains the published surface; the relay is optional infrastructure</td>
-            <td>Fix the build or retire the project; keep the key in Vercel env, never in git</td>
+            <td>Fix the build or retire the project; keep the key in Vercel env, never in git <a class="src-link" href="https://vercel.com/docs/concepts/projects/project-configuration" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-05</code></td>
@@ -181,7 +181,7 @@
             <td>Supabase / Linear / Notion / Google Docs / Google Sheets unavailable</td>
             <td><code>list_connector_tools</code> returned <code>disconnected</code> for each, twice this session</td>
             <td>Everything is git-native: JSON data, Markdown docs, HTML pages</td>
-            <td>Reconnect in Arena settings if cross-tool sync is wanted</td>
+            <td>Reconnect in Arena settings if cross-tool sync is wanted <a class="src-link" href="https://supabase.com/docs" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-06</code></td>
@@ -189,7 +189,7 @@
             <td>Kalshi Pro Canvas is behind a login wall</td>
             <td><code>pro.kalshi.com/canvas</code> requires an authenticated browser session; the sandbox cannot reach it at all</td>
             <td>Canvas-style trending topics are reconstructed from public <code>events</code>/<code>markets</code> data on the <a href="live.html">Live Markets</a> page</td>
-            <td>Reviewer can compare the reconstruction with the real Canvas while signed in</td>
+            <td>Reviewer can compare the reconstruction with the real Canvas while signed in <a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-07</code></td>
@@ -197,7 +197,7 @@
             <td>A source link on the site is a recorded claim, not a re-fetch</td>
             <td><a href="verification.html">Verified Data</a> counts every row's source by host and lists what has none</td>
             <td>Every pipeline artifact stores <code>source_url</code> + <code>retrieved_at</code> + HTTP status at fetch time</td>
-            <td>Re-fetch from a network with access to nba.com/kalshi.com to confirm live</td>
+            <td>Re-fetch from a network with access to nba.com/kalshi.com to confirm live <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/verification.html" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
         </tbody>
       </table>
@@ -220,4 +220,4 @@
     </footer>
   </main>
 </body>
-</html>
+</html><a href="register.html">Register</a>

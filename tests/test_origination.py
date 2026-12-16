@@ -204,3 +204,42 @@ def test_workflows_are_valid_yaml_and_keep_the_origination_triggers():
     assert any("Fallback rebuild" in (n or "") for n in names)
     verify = [step.get("run", "") for step in wf["jobs"]["verify"]["steps"]]
     assert any("origination_build.py" in r for r in verify)
+
+
+def test_live_shaped_strings_do_not_break_the_board():
+    """The demo API returns fixed-point strings for volume/open interest/depth."""
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc).isoformat()
+    games = verified_data.upcoming_slate()
+    if not games:
+        pytest.skip("no un-played game")
+    g = games[0]
+    from datetime import date as _date
+
+    d = _date.fromisoformat(g["date"])
+    mon = [m for m, i in engine.MONTHS.items() if i == d.month][0]
+    event = f"KXNBAGAME-{str(d.year)[2:]}{mon}{d.day:02d}{g['away_team']}{g['home_team']}"
+    quote = {
+        "market_ticker": f"{event}-{g['home_team']}",
+        "event_ticker": event,
+        "series": "KXNBAGAME",
+        "yes_sub_title": g["home_team"],
+        "yes_bid": "0.4100",
+        "yes_ask": "0.4300",
+        "last_price": "0.42",
+        "volume": "1187.00",
+        "open_interest": "649.66",
+        "contracts_at_yes_touch": "649.66",
+        "retrieved_at": now,
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+        "status": "active",
+    }
+    quotes = {"quotes": [quote], "generated_at": now, "mode": "test"}
+    board = engine.build_board(quotes, history=[])
+    assert board["topics"]
+    lines = engine.build_lines(quotes=quotes)
+    pick = engine.evaluate_moneyline_pick(lines["games"][0], "home")
+    gates = {g_["gate"]: g_["pass"] for g_ in pick["gates"]}
+    assert gates["market_quote"] is True
+    assert gates["top_of_book_depth"] is True
