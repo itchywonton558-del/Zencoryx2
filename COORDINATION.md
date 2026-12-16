@@ -321,4 +321,11 @@
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Independent shadow-strategy integrity and settlement audit; targeted fixes/tests if warranted | in progress | arena/0c0dc63c-zencoryx2 | `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `audit/SHADOW_INTEGRITY.md`, `COORDINATION.md` |
+| Independent shadow-strategy integrity and settlement audit; targeted fixes/tests if warranted | needs review | arena/0c0dc63c-zencoryx2 | `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `audit/SHADOW_INTEGRITY.md`, `COORDINATION.md` |
+
+### Session arena/0c0dc63c-zencoryx2 — shadow integrity audit (2026-12-16)
+
+- Status: needs review. Scope `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `audit/SHADOW_INTEGRITY.md`, `COORDINATION.md`. Requested integration owner to publish open findings on Flagged for Review; shared site files not edited.
+- Corrected simulated executions to use only matching best-price book liquidity and cap total premium plus fee; reject future quote timestamps and failed books. Added a fail-closed publication lock: demo exchange P&L and a small unadjusted z-score do not establish skill. Historical fills not rewritten. No demo orders placed.
+- Verification: synthetic offline shadow tests and full suite (see audit); official Kalshi/NBA links in audit provided for manual verification because those hosts were not reachable from this sandbox. Critical unresolved: demo settlement is not conditioned on verified dated NBA finals; exposed credential requires revocation; latest legacy GitHub Pages build API reports errored even though an earlier Actions deployment succeeded. See audit for provenance and limitations.
+- Coordination: the initial branch pull from main hit conflicts because the checkout was shallow; aborted that rebase without accepting either side, fetched full history, and pushed the claim to this session's fixed branch. No other session's files were discarded.

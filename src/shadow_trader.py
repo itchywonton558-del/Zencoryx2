@@ -24,7 +24,7 @@ Usage:
   python -m src.shadow_trader --verify    # verify ledger chain only
 """
 from __future__ import annotations
-import argparse, hashlib, json, re, sys
+import argparse, hashlib, json, math, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -283,6 +283,29 @@ def _depth(book, side, levels=3):
     return round(total, 2)
 
 
+
+def _touch_depth(book, side, expected_bid):
+    """Contracts available at the quoted touch, not at worse prices.
+
+    Quotes and books are fetched separately. Fail closed if their touch prices
+    disagree instead of assuming a stale or deeper ladder fills at the quote.
+    """
+    rows = []
+    for row in (book or {}).get(side, []):
+        try:
+            price, count = float(row[0]), float(row[1])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if math.isfinite(price) and math.isfinite(count) and 0 < price < 1 and count > 0:
+            rows.append((price, count))
+    if not rows or not math.isfinite(expected_bid):
+        return 0.0
+    best = max(price for price, _ in rows)
+    if abs(best - expected_bid) > 0.00001:
+        return 0.0
+    return sum(count for price, count in rows if abs(price - best) <= 0.00001)
+
+
 def _sk2_imbalance(q, levels=3):
     """SK2 depth imbalance for a quote, or None when no book is available."""
     if not q or not q.get("book_ok"):
@@ -522,21 +545,20 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
             reject("market_not_verified")
             continue
         age = _age_min(q.get("quoted_at", ""), now)
-        if age is None or age > QUOTE_MAX_AGE_MIN:
+        if age is None or age < 0 or age > QUOTE_MAX_AGE_MIN:
             reject("stale_quote")
             continue
+        if not q.get("book_ok"):
+            reject("no_verified_book")
+            continue
         book_l = q.get("book") or {}
-        # visible depth on the side we would cross
+        # Only the touch can fill at the quoted price; deeper levels cost more.
         if s["side"] == "yes":
             price = q.get("yes_ask")
-            depth = _depth(book_l, "no_bids")   # NO bids == YES asks (sell side)
-            if depth <= 0 and q.get("yes_ask_size"):
-                depth = q["yes_ask_size"]
+            depth = _touch_depth(book_l, "no_bids", 1 - price) if price is not None else 0
         else:
             price = round(1 - q["yes_bid"], 4) if q.get("yes_bid") is not None else None
-            depth = _depth(book_l, "yes_bids")
-            if depth <= 0 and q.get("yes_bid_size"):
-                depth = q["yes_bid_size"]
+            depth = _touch_depth(book_l, "yes_bids", q["yes_bid"]) if price is not None else 0
         if price is None or price <= 0 or price >= 1:
             reject("invalid_price")
             continue
@@ -548,6 +570,12 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
         risk_budget = book.get("balance", STARTING_BALANCE) * RISK_FRAC
         contracts = int(risk_budget // price)
         contracts = min(contracts, int(depth))
+        if contracts < 1:
+            reject("size_below_1_after_caps")
+            continue
+        # The cap applies to total cost including fees, not just premium.
+        while contracts > 0 and contracts * price + kalshi_taker_fee(contracts, price) > risk_budget + 1e-9:
+            contracts -= 1
         if contracts < 1:
             reject("size_below_1_after_caps")
             continue
@@ -678,11 +706,14 @@ def build_report(book) -> dict:
         st["z_score"] = _zscore(st.pop("pnls"))
         st["z_note"] = ("|z| >= 2 needed before any publishable claim; "
                         "n < 10 = insufficient sample regardless of z")
-        st["publishable"] = bool(st["settled"] >= 10 and st["z_score"] is not None
-                                 and abs(st["z_score"]) >= 2 and st["pnl"] > 0)
+        # These descriptive checks do not establish out-of-sample skill,
+        # independence, multiple-testing control, or official-final agreement.
+        # Never elevate a demo-settlement shadow result to a validated strategy.
+        st["publishable"] = False
         st["gates"] = {"min_10_settled": st["settled"] >= 10,
                        "z_at_least_2": st["z_score"] is not None and abs(st["z_score"]) >= 2,
-                       "positive_net": st["pnl"] > 0}
+                       "positive_net": st["pnl"] > 0,
+                       "robustness_validation_complete": False}
 
     # equity path in settlement order
     equity, path, peak, maxdd = book.get("balance", STARTING_BALANCE), [], 0.0, 0.0
@@ -715,7 +746,7 @@ def build_report(book) -> dict:
                         "realized_rate": round(a["out"] / a["n"], 3)}
                        for b, a in sorted(bins.items())]
 
-    flags = []
+    flags = ["Publication locked: descriptive sample and z-score checks are not a verified out-of-sample robustness test; demo settlement may disagree with official NBA results."]
     for s, st in by_strategy.items():
         if st["settled"] < 10:
             flags.append(f"{s}: only {st['settled']} settled trade(s) — sample below publishable minimum (10); treat all results as provisional.")
@@ -726,7 +757,7 @@ def build_report(book) -> dict:
     for s in STRATEGIES:
         if s not in by_strategy and s == "SK3_MODEL_VALUE":
             flags.append("SK3_MODEL_VALUE idle until data/projections.json exists (NBA feed gates currently failing) — fail closed, nothing invented.")
-    flags.append("Four single-game strategies (SK1-SK4) are tested simultaneously — multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.")
+    flags.append("Four single-game strategies (SK1-SK4) are tested simultaneously — multiple-testing is disclosed but not corrected. Descriptive n and z checks alone cannot establish skill.")
     flags.append("Parlay (S3) and player-prop combo (S4) execution remains blocked: needs measured rho from settled samples and mapped combo/prop markets — see strategy.html.")
     flags.append("Shadow mode: simulated fills against live demo quotes; no orders are sent to the exchange and no demo-account credentials are used.")
 

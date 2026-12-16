@@ -166,7 +166,7 @@ class TestExecution(ShadowTestCase):
                 "book_ok": True, "status": "active", "result": "",
                 "event_ticker": "KXNBAGAME-26DEC16SACOKC",
                 "yes_bid": 0.40, "yes_ask": 0.42,
-                "book": {"yes_bids": [[0.41, 500]], "no_bids": [[0.57, 500]]},
+                "book": {"yes_bids": [[0.40, 500]], "no_bids": [[0.58, 500]]},
                 "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/T1"}
         base.update(kw)
         return base
@@ -186,6 +186,25 @@ class TestExecution(ShadowTestCase):
         self.assertEqual(book["balance"], round(1000.0 - t["cost"], 4))
         self.assertEqual(t["prev_hash"], "genesis")
         self.assertEqual(len(t["entry_hash"]), 64)
+
+    def test_touch_depth_and_total_cost_cap(self):
+        book = self.fresh_book()
+        q = self._quote(book={"yes_bids": [[0.40, 500]],
+                              "no_bids": [[0.57, 1000], [0.58, 3]]})
+        sig = {"strategy_id": "SK1_JUMP_FADE", "ticker": "T1", "side": "yes", "model_prob": 0.60}
+        trade = st.execute(book, [sig], {"T1": q}, book["attempts"])[0]
+        self.assertEqual(trade["contracts"], 3)
+        book = self.fresh_book()
+        trade = st.execute(book, [sig], {"T1": self._quote()}, book["attempts"])[0]
+        self.assertLessEqual(trade["cost"], 20.0)
+
+    def test_mismatched_touch_and_future_quote_rejected(self):
+        sig = {"strategy_id": "SK1_JUMP_FADE", "ticker": "T1", "side": "yes", "model_prob": 0.60}
+        book = self.fresh_book()
+        q = self._quote(book={"no_bids": [[0.57, 100]]})
+        self.assertEqual(st.execute(book, [sig], {"T1": q}, book["attempts"]), [])
+        q = self._quote(quoted_at=(datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat())
+        self.assertEqual(st.execute(book, [sig], {"T1": q}, book["attempts"]), [])
 
     def test_rejects_non_positive_ev(self):
         book = self.fresh_book()
@@ -220,9 +239,9 @@ class TestExecution(ShadowTestCase):
 class TestSettlement(ShadowTestCase):
     def _open_trade(self, book, side="yes"):
         q = {"ticker": "KXNBAGAME-26DEC16SACOKC-OKC", "market_ok": True,
-             "quoted_at": now_iso(), "status": "active", "result": "",
+             "quoted_at": now_iso(), "book_ok": True, "status": "active", "result": "",
              "yes_bid": 0.70, "yes_ask": 0.72, "source_url": "src",
-             "book": {"yes_bids": [[0.69, 300]], "no_bids": [[0.31, 300]]}}
+             "book": {"yes_bids": [[0.70, 300]], "no_bids": [[0.28, 300]]}}
         sig = {"strategy_id": "SK2_DEPTH_IMBALANCE", "ticker": q["ticker"],
                "side": side, "model_prob": 0.75 if side == "yes" else 0.40,
                "detail": {}}
@@ -322,7 +341,7 @@ class TestLedger(ShadowTestCase):
         q = {"ticker": "T1", "quoted_at": now_iso(), "market_ok": True,
              "book_ok": True, "status": "active", "result": "",
              "yes_bid": 0.40, "yes_ask": 0.42,
-             "book": {"yes_bids": [[0.41, 500]], "no_bids": [[0.57, 500]]},
+             "book": {"yes_bids": [[0.40, 500]], "no_bids": [[0.58, 500]]},
              "source_url": "s"}
         sig = {"strategy_id": "SK1_JUMP_FADE", "ticker": "T1", "side": "yes",
                "model_prob": 0.60, "detail": {}}
@@ -347,6 +366,19 @@ class TestLedger(ShadowTestCase):
 
 
 class TestReport(ShadowTestCase):
+    def test_descriptive_positive_results_cannot_unlock_publication(self):
+        book = self.fresh_book()
+        for i in range(20):
+            t = {"strategy_id": "SK1_JUMP_FADE", "category": "single", "ticker": f"T{i}",
+                 "contracts": 10, "fee": 0.1, "cost": 5.0, "status": "open", "side": "yes"}
+            st.append_trade(book, t)
+            st.settle_trade(book, t, i != 0, {"settled_at": now_iso()})
+        strategy = st.build_report(book)["by_strategy"]["SK1_JUMP_FADE"]
+        self.assertTrue(strategy["gates"]["min_10_settled"])
+        self.assertTrue(strategy["gates"]["z_at_least_2"])
+        self.assertFalse(strategy["publishable"])
+        self.assertFalse(strategy["gates"]["robustness_validation_complete"])
+
     def test_gates_block_premature_publishing(self):
         book = self.fresh_book()
         for i in range(3):
