@@ -43,6 +43,8 @@ CANDIDATES = [
      "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600366.json", {"User-Agent": CHROME}),
     ("injury report page (chrome)", "https://www.nba.com/players/injury-report", {"User-Agent": CHROME}),
     ("official.nba.com injury page", "https://official.nba.com/nba-injury-report/", {"User-Agent": CHROME}),
+    ("injury PDF host (ak-static)", "https://ak-static.cms.nba.com/referee/injury/"
+     "Injury-Report_2026-12-16_12_00AM.pdf", {"User-Agent": CHROME}),
     ("kalshi demo markets", "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1", {}),
     ("espn scoreboard (secondary)", "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", {}),
 ]

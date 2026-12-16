@@ -611,6 +611,20 @@ class TestFailurePublishing(unittest.TestCase):
             status = json.loads((data / "status.json").read_text())
             self.assertEqual(status["last_error"]["stage"], "ingest")
 
+    def test_injury_links_parsed_from_escaped_and_json_html(self):
+        from engine import config, nba
+        html = ('<a href="https:\/\/ak-static.cms.nba.com\/referee\/injury\/'
+                'Injury-Report_2026-12-16_12_00AM.pdf">x</a>'
+                '{"pdf":"https://ak-static.cms.nba.com/referee/injury/'
+                'Injury-Report_2026-12-15_05_30PM.pdf"}')
+        names = [m.group(0) for m in nba.INJURY_LINK_RE.finditer(html)]
+        self.assertEqual(len(names), 2)
+        m = nba.INJURY_LINK_RE.finditer(html).__next__()
+        url = (f"{config.NBA_INJURY_PDF_HOST}/Injury-Report_{m.group(1)}_"
+               f"{m.group(2)}_{m.group(3)}{m.group(4).upper()}.pdf")
+        self.assertEqual(url, "https://ak-static.cms.nba.com/referee/injury/"
+                               "Injury-Report_2026-12-16_12_00AM.pdf")
+
     def test_http_retries_a_403_under_a_different_profile(self):
         import threading
         from http.server import BaseHTTPRequestHandler, HTTPServer
