@@ -274,6 +274,8 @@
   nav link to the new sub-site: `zencoryx/` (Zencoryx trading loop &
   dashboard). Not edited here to respect root `*.html` ownership.
 
+
+| Mission integration: canonical live Kalshi dashboard aggregating verified snapshots (interactive time-window price chart, depth, ≥$0.10 jumps), two-estimator disagreement headline, sealed pre-registration + hash-chained paper ledger, scheduled GitHub Actions refresh that fetches Kalshi demo public data in CI and places signed demo orders ONLY when repo secrets + ALLOW_DEMO_TRADES are present (never a committed key), executive summary / questions / suggestions / limitations pages | in progress | arena/80cab560-zencoryx2 | `mission/**`, `.github/workflows/mission-ci.yml`, `.github/workflows/mission-refresh.yml`, one additive nav link in `index.html`, additive `README.md` section, `COORDINATION.md` (this claim). Read-only use of committed data in `data/`, `desk/data/`, `zencoryx/data/`; no edits to root sub-sites owned by other sessions. |
 ## Session log (arena/d42f622d-zencoryx2) — End-to-End System & Integration
 
 - 2026-12-16 — Integration session : Verified, unified, and integrated full end-to-end NBA line origination, Kalshi simulated paper-trading, live interactive dashboard, rotation models, and tamper-evident ledger across all project surfaces:

@@ -1,0 +1,71 @@
+{
+  "document": "mission_strategy_preregistration_v1",
+  "frozen_at_utc": "2026-12-16T00:00:00Z",
+  "note": "Create-only. Freeze this file (SHA-256 recorded by mission/pipeline/build.py in mission/data/dashboard.json) BEFORE the first mission paper/demo bet. Any threshold change requires a new versioned file; editing this one after trades exist fails verification.",
+  "surface_rule": "projection surface publishes estimates only. bet surface is gated by validation gates in mission/README.md. Paper/simulated fills are labelled SIMULATED and are never pooled with signed Kalshi demo fills.",
+  "fee_model": {
+    "formula_taker": "ceil(M * 0.07 * C * P * (1-P)) to 6 decimal dollars",
+    "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "docs_url": "https://docs.kalshi.com/getting_started/fee_rounding"
+  },
+  "risk_caps": {
+    "max_risk_per_trade_usd": 20.0,
+    "max_contracts_per_trade": 20,
+    "starting_paper_bankroll_usd": 1000.0,
+    "max_open_positions_per_ticker_strategy": 1
+  },
+  "strategies": [
+    {
+      "strategy_id": "M1_JUMP_FADE",
+      "title": "Fade sharp moves >= $0.10 within 15 minutes",
+      "signal": "Consecutive price points for a ticker <=15 min apart with |delta| >= 0.10. Buy the opposite side of the jump (fade).",
+      "thresholds": {"min_jump_usd": 0.10, "max_gap_minutes": 15, "min_edge_after_fees_usd": 0.0},
+      "universe": "Open KXNBAGAME markets present in the latest committed/live Kalshi demo snapshot with at least 2 price points.",
+      "settlement_rule": "Kalshi official market result (yes/no). no_result = void, stake returned, pnl 0. Cross-check winner against verified NBA final when available; mismatch flags the trade UNVERIFIED_CONFLICT and blocks publishing.",
+      "claim": "Sharp moves overshoot in thin demo books; fading 1-minute closes mean-reverts before tip. NULL if settled z is not >= 2."
+    },
+    {
+      "strategy_id": "M2_DEPTH_IMBALANCE",
+      "title": "Follow order-book depth imbalance >= 0.35",
+      "signal": "imbalance = |yes_bid_size - yes_ask_size| / (yes_bid_size + yes_ask_size) >= 0.35, total size >= 100 contracts, spread <= 0.10. Buy the side with greater displayed size.",
+      "thresholds": {"min_abs_imbalance": 0.35, "min_total_size": 100, "max_spread_usd": 0.10},
+      "universe": "Open KXNBAGAME markets with yes_bid_size/yes_ask_size in the snapshot.",
+      "settlement_rule": "Same as M1.",
+      "claim": "Displayed depth predicts near-term direction better than mid price alone. NULL if settled z is not >= 2."
+    },
+    {
+      "strategy_id": "M3_MODEL_VS_MARKET",
+      "title": "Two-estimator blend vs market mid, edge >= 5c after fees",
+      "signal": "model_prob = blend home_win_prob from the two independent estimators in data/site_bundle.json (possessions x PPP; EB-shrunk traditional/opponent). Headline is their disagreement; blend used only underneath. Trade YES-home if model-market >= 0.05 net of fee, NO-home if <= -0.05 net of fee. Blocked when either team is outside the luck noise band (|z| >= 1.65) or rotation availability is NOT YET SUBMITTED for either team.",
+      "thresholds": {"min_edge_after_fees_usd": 0.05, "max_abs_luck_z": 1.65},
+      "universe": "Dec 16, 2026 projections (13 games) joined to KXNBAGAME tickers by date+away+home codes; ticker must exist in the market snapshot.",
+      "settlement_rule": "Kalshi official result for the home ticker; cross-checked against verified NBA final (quarters sum to final) when present.",
+      "claim": "Blend beats the demo mid out-of-sample after fees. NULL until n>=10 settled and |z|>=2."
+    },
+    {
+      "strategy_id": "M4_TOTAL_POSSPPP",
+      "title": "Possessions x PPP total vs mapped KXNBATOTAL contract",
+      "signal": "Projected total = projected possessions x (adjusted home PPP + adjusted away PPP) from Estimator A. Trade only a mapped KXNBATOTAL strike contract whose implied probability differs by >= 0.05 after fees.",
+      "thresholds": {"min_edge_after_fees_usd": 0.05, "requires_mapped_strike": true},
+      "universe": "BLOCKED until KXNBATOTAL strikes are mapped from live snapshot with verified strike parsing. No trades while blocked.",
+      "settlement_rule": "Kalshi official result for the mapped total contract.",
+      "claim": "Possession model totals beat strike-implied probabilities. NULL while blocked."
+    },
+    {
+      "strategy_id": "M5_PARLAY_RHO",
+      "title": "Correlated parlay pricing (rho measured, naive printed alongside)",
+      "signal": "Two-leg parlay from M3-eligible legs. Publish naive product p1*p2 AND rho-adjusted price. Execution blocked until rho is measured from >=30 settled correlated leg pairs.",
+      "thresholds": {"min_settled_pairs_for_rho": 30, "execution_blocked_until_rho_measured": true},
+      "universe": "Same-game or same-slate leg pairs with both legs settled in the sample used to estimate rho.",
+      "settlement_rule": "All legs must win for payout; single-leg loss settles the parlay as a loss. Void leg = repriced as single.",
+      "claim": "Naive products misprice correlated NBA legs. Do not execute until rho is measured."
+    }
+  ],
+  "validation_gates_for_publishing": {
+    "min_settled_trades": 10,
+    "min_abs_z": 2.0,
+    "net_pnl_after_fees_must_be_positive": true,
+    "max_drawdown_usd": 250.0,
+    "multiple_testing_disclosure": "M1-M5 are tested simultaneously; per-strategy gates apply and the family-wise false-positive risk is disclosed on the dashboard."
+  }
+}

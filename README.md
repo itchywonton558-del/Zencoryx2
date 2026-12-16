@@ -86,3 +86,23 @@ python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 - Backtest on the labeled simulated feed (machinery validation, not
   real-market edge): `value_side` passes all gates; the other four are
   refused with explicit reasons.
+
+## Mission live dashboard (`mission/`, session `arena/80cab560-zencoryx2`)
+
+A single canonical integration page aggregating the repo's verified committed
+snapshots: interactive Kalshi demo price chart (x = time with 60s/5m/15m/1h/6h/24h/All
+windows, y = contract price, hover crosshair, 30s polling), liquidity/depth panel,
+events grouped by topic, ≥$0.10 sharp-move table with UNVERIFIED causes, two-estimator
+**projection surface** (disagreement headline, blend underneath, rotation-availability
+column, recomputed rest/B2B/3-in-4/travel, luck z-band, pinned HCA, possessions×PPP
+totals, naive-vs-rho parlay pricing), and a strictly separate **gated bet surface**
+(LOCKED until n≥10 + net>0 + |z|≥2 on settled trades). Five strategies (M1–M5) are frozen
+in `mission/strategies/preregistration.json` before any bet; fee-inclusive paper fills
+go to a tamper-evident hash-chained ledger (`mission/data/paper_ledger.jsonl`), settled
+only on official results cross-checked with verified NBA finals. The scheduled
+`mission-refresh` workflow fetches live Kalshi demo data in GitHub Actions every 30 min
+and attempts at most one capped (≤10 contracts, M3 YES, ≥7c edge) signed demo order
+**only** on explicit dispatch with repo secrets + `ALLOW_DEMO_TRADES=1` — never a
+committed key (the chat-pasted demo key is treated as compromised; rotate it, then set
+`KALSHI_DEMO_KEY_ID`/`KALSHI_DEMO_PRIVATE_KEY` as Actions secrets). See `mission/README.md`.
+Live: https://itchywonton558-del.github.io/Zencoryx2/mission/
