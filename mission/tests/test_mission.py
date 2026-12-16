@@ -96,6 +96,14 @@ class TestGatesAndSignals(unittest.TestCase):
         self.assertGreater(abs(g["z_score"]), 2.0)
         self.assertTrue(g["publishable"])
 
+    def test_signal_id_is_stable_across_quote_refreshes(self):
+        first = mission_build.make_trade("M2_DEPTH_IMBALANCE", "KXNBAGAME-26DEC16WASBOS-BOS",
+                                         "YES", 0.50, "2026-12-16T10:00:00Z")
+        later = mission_build.make_trade("M2_DEPTH_IMBALANCE", "KXNBAGAME-26DEC16WASBOS-BOS",
+                                         "YES", 0.48, "2026-12-16T10:30:00Z")
+        self.assertEqual(first["signal_id"], later["signal_id"])
+        self.assertNotEqual(first["quote_ts"], later["quote_ts"])
+
     def test_m3_blocked_by_luck_band(self):
         markets = [{"ticker": "KXNBAGAME-26DEC16PHIWAS-PHI", "series_ticker": "KXNBAGAME",
                     "yes_bid": 0.60, "yes_ask": 0.62, "no_bid": 0.38, "no_ask": 0.40, "mid": 0.61,
@@ -110,10 +118,30 @@ class TestGatesAndSignals(unittest.TestCase):
 
 
 class TestLedger(unittest.TestCase):
+    def test_fold_collapses_legacy_open_duplicates_without_mutating_chain(self):
+        base = {"strategy": "M3_MODEL_VS_MARKET", "ticker": "KXNBAGAME-26DEC16WASBOS-BOS",
+                "side": "YES", "status": "OPEN", "contracts": 20, "stake_usd": 10.0,
+                "pnl_usd": None, "settled_at": None}
+        first = dict(base, signal_id="legacy|one|10:00", quote_ts="10:00")
+        duplicate = dict(base, signal_id="legacy|two|10:30", quote_ts="10:30")
+        entries = []
+        for seq, payload in enumerate((first, duplicate), start=1):
+            prev = entries[-1]["entry_hash"] if entries else "0" * 64
+            body = {"seq": seq, "prev_hash": prev, "kind": "paper_trade", "payload": payload}
+            entries.append(dict(body, entry_hash=mission_build.sha256_hex(body)))
+        original_hashes = [e["entry_hash"] for e in entries]
+        folded, attempts = mission_build.fold_trades(entries)
+        self.assertEqual(len(folded), 1)
+        self.assertEqual(folded[0]["signal_id"], first["signal_id"])
+        self.assertEqual(folded[0]["legacy_duplicate_count_collapsed"], 1)
+        self.assertEqual(attempts, [])
+        self.assertEqual([e["entry_hash"] for e in entries], original_hashes)
+        self.assertTrue(mission_build.verify_ledger(entries)["ok"])
+
     def test_append_idempotent_and_tamper_detected(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "ledger.jsonl"
-            trade = {"signal_id": "M1|T|YES|2026-12-16T00:00:00Z", "strategy": "M1_JUMP_FADE"}
+            trade = {"signal_id": "M1|T|YES", "strategy": "M1_JUMP_FADE"}
             self.assertEqual(mission_build.append_entries(path, [("paper_trade", trade)]), 1)
             self.assertEqual(mission_build.append_entries(path, [("paper_trade", trade)]), 0)
             entries = mission_build.read_ledger(path)
@@ -145,6 +173,10 @@ class TestRealDashboardIntegration(unittest.TestCase):
         self.assertGreaterEqual(d["counts"]["markets"], 60)
         self.assertEqual(d["counts"]["projections"], 13)
         self.assertEqual(d["counts"]["verified_finals"], 5)
+        self.assertEqual(d["counts"]["paper_open"], 10)
+        self.assertEqual(d["counts"]["paper_legacy_open_duplicates_collapsed"], 13)
+        open_keys = [(t["strategy"], t["ticker"]) for t in d["portfolio_paper"]["open_trades"]]
+        self.assertEqual(len(open_keys), len(set(open_keys)), "open portfolio violates frozen position cap")
         for m in d["markets"]:
             self.assertTrue(m.get("source_url"), m.get("ticker"))
             self.assertTrue(m.get("topic"))

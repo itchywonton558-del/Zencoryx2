@@ -27,13 +27,10 @@ jobs:
             url="$1"; marker="$2"
             code=$(curl -sS -o /tmp/page.html -w '%{http_code}' --max-time 30 "$url" || echo 000)
             if [ "$code" != "200" ]; then
-              echo "::error title=pages verify::$url returned HTTP $code"; fail=1; return
+              echo "::error title=pages verify::$url returned HTTP $code"; fail=1; return 0
             fi
-            # -F -e: the marker may start with '-' (e.g. the CSS custom property
-            # "--accent"), which plain `grep -q "$marker"` parses as an option and
-            # then reports a false "missing marker" on a 200 response.
-            if ! grep -q -F -e "$marker" /tmp/page.html; then
-              echo "::error title=pages verify::$url is 200 but missing marker '$marker'"; fail=1; return
+            if ! grep -qF -- "$marker" /tmp/page.html; then
+              echo "::error title=pages verify::$url is 200 but missing marker '$marker'"; fail=1; return 0
             fi
             echo "OK  $url  ($(wc -c < /tmp/page.html) bytes)"
           }
