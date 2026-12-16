@@ -479,14 +479,46 @@ def diff_injury_rows(prev: list[dict], curr: list[dict]) -> dict:
 
 
 INJURY_INDEX_RE = re.compile(r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2}_\d{2}[AP]M)\.pdf")
+# The canonical index page redirects to www.nba.com/players/injury-report (which lists
+# the PDFs); official.nba.com/.../nba-injury-report/ is kept as a first attempt.
+INJURY_INDEX_FALLBACK_URL = "https://www.nba.com/players/injury-report"
+# Shown in an archived response so a reader knows which revision was targeted.
+INJURY_DEFAULT_REVISION = ("2026-12-16", "01_30AM")
+
+
+def revision_minutes(tok: str) -> int:
+    """Chronological minutes since midnight for a filename time token.
+
+    Tokens look like '12_00AM', '01_30AM', '12_45PM'. Plain lexicographic sorting
+    puts '12_45AM' *after* '11_00AM' (and 12-hour labels wrap), so it must not be
+    used to pick the latest report.
+    """
+    hh, rest = tok.split("_", 1)
+    mm, ampm = rest[:2], rest[2:]
+    h = int(hh) % 12 + (12 if ampm == "PM" else 0)
+    return h * 60 + int(mm)
 
 
 def revision_label(date_str: str, tok: str) -> str:
-    """'2026-12-16' + '01_30AM' -> '2026-12-16T01:30:00 ET (filename timestamp)'"""
+    """'2026-12-16' + '01_30AM' -> '2026-12-16T01:30:00 ET'."""
     hh, rest = tok.split("_", 1)
     mm, ampm = rest[:2], rest[2:]
     h = int(hh) % 12 + (12 if ampm == "PM" else 0)
     return f"{date_str}T{h:02d}:{mm}:00 ET"
+
+
+def select_injury_picks(html: str) -> list[tuple[str, str]]:
+    """Return the two chronologically latest (date, time-token) PDFs in an index page.
+
+    Returns [] when the page carries no Injury-Report links (caller records that
+    as an error and falls back — never silently pretends the fallback is latest).
+    """
+    found = INJURY_INDEX_RE.findall(html)
+    if not found:
+        return []
+    latest_date = max(d for d, _ in found)
+    times = sorted({t for d, t in found if d == latest_date}, key=revision_minutes)
+    return [(latest_date, t) for t in times[-2:]]
 
 
 def fetch_injury_reports():
@@ -494,17 +526,31 @@ def fetch_injury_reports():
     archive them (bytes + sha256 + timestamps), parse, and diff consecutive reports."""
     out_dir = OUT / "injury_pdfs"
     out_dir.mkdir(parents=True, exist_ok=True)
-    page = http_get(NBA_INJURY_PAGE)
-    manifest, revisions, pdf_prov = [], [], []
-    meta: dict = {"index_page_url": NBA_INJURY_PAGE, "retrieved_at_utc": page["retrieved_at_utc"], "ok": False}
-    if page["ok"]:
-        found = INJURY_INDEX_RE.findall(page["body"].decode("utf-8", "replace"))
-        # keep latest date, two most recent times
-        latest_date = max((d for d, _ in found), default="2026-12-16")
-        times = sorted({t for d, t in found if d == latest_date})
-        picks = [(latest_date, t) for t in times[-2:]] or [("2026-12-16", "01_30AM")]
-    else:
-        picks = [("2026-12-16", "01_30AM")]
+    manifest, revisions, pdf_prov, index_attempts = [], [], [], []
+    picks: list[tuple[str, str]] = []
+    index_page_url, index_retrieved = None, None
+    for index_url in (NBA_INJURY_PAGE, INJURY_INDEX_FALLBACK_URL):
+        page = http_get(index_url)
+        index_attempts.append({"source_url": index_url, "retrieved_at_utc": page["retrieved_at_utc"],
+                               "ok": page["ok"], "http_status": page["status"], "error": page.get("error")})
+        if not page["ok"]:
+            continue
+        picks = select_injury_picks(page["body"].decode("utf-8", "replace"))
+        if picks:
+            index_page_url, index_retrieved = index_url, page["retrieved_at_utc"]
+            break
+    fallback_used = not picks
+    if fallback_used:
+        # Fail-visible fallback: mark the metadata so the dashboard shows this is a
+        # fixed default, not a freshly scraped latest report.
+        picks = [INJURY_DEFAULT_REVISION]
+    meta: dict = {"index_page_url": index_page_url or NBA_INJURY_PAGE,
+                  "index_attempts": index_attempts,
+                  "index_page_retrieved_at_utc": index_retrieved,
+                  "fallback_revision_used": fallback_used,
+                  "fallback_pdf_url": (f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{INJURY_DEFAULT_REVISION[0]}_{INJURY_DEFAULT_REVISION[1]}.pdf"
+                                       if fallback_used else None),
+                  "ok": False}
     team_names = official_team_names()
     for d, t in picks:
         url = f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{d}_{t}.pdf"
