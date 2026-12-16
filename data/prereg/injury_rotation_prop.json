@@ -1,0 +1,28 @@
+{
+  "spec": {
+    "id": "injury_rotation_prop",
+    "name": "Injury rotation player-prop combo",
+    "signal": "For a player-prop market: when the official injury report lists the player OUT/DOUBTFUL and the minutes-redistribution model projects the replacement to lose >= prop_line worth of production, buy the UNDER side if its price <= prop_threshold. Requires official injury feed + player game logs.",
+    "thresholds": {
+      "prop_threshold": 0.55,
+      "min_projected_drop": 1.0,
+      "require_official_feed": true
+    },
+    "universe": {
+      "series": "NBA",
+      "kinds": [
+        "player_prop"
+      ],
+      "requires": [
+        "injury_report",
+        "player_gamelog"
+      ]
+    },
+    "settlement_rule": "Kalshi player-prop settlement from the official boxscore stat line (stat >= line -> OVER). Stats from NBA official boxscore only.",
+    "legs": 1,
+    "category": "player_prop_combo",
+    "created_at": "2026-12-16T07:09:13.325552+00:00"
+  },
+  "sha256": "9da21d443a3d92608d367b79fccd91c4fb5d26cee4abf56861310d0b340a29c5",
+  "frozen_at": "2026-12-16T07:09:13.325591+00:00"
+}

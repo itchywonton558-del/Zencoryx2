@@ -71,7 +71,7 @@ class SimFeed:
             }
             # moneyline-style yes/no market: YES = home wins
             ml = _ticker(self.rng, "HOMEREF")
-            p_home = SIM_HOME_WIN_RATE + self.rng.uniform(-0.12, 0.12)
+            p_home = SIM_HOME_WIN_RATE + self.rng.uniform(-0.15, 0.30)
             self._add_market(ml, ev_ticker, f"{home[1]} ML (home)",
                              base_price=p_home, kind="moneyline",
                              topic=f"NBA/{home[0]}@{away[0]}", day=day)
@@ -99,8 +99,9 @@ class SimFeed:
                                  topic=f"NBA/PROPS/{stat.upper()}",
                                  day=day, meta={"stat": stat.lower()})
 
-        # history for backtests: resolved markets over previous ~60 days
-        for d in range(60, 0, -3):
+        # history for backtests: resolved markets over previous ~90 days
+        # (every 2 days -> ~45 events, enough joint history for rho >= 30)
+        for d in range(90, 0, -2):
             day = self.now - dt.timedelta(days=d)
             home, away = self.rng.sample(TEAMS, 2)
             ev_ticker = f"NBA-{day:%Y%m%d}-{home[0]}-{away[0]}-HIST"
@@ -118,13 +119,33 @@ class SimFeed:
                 "results": {"home_won": resolved},
                 "simulated": True,
             }
+            topic = f"NBA/{home[0]}@{away[0]}"
             ml = _ticker(self.rng, "HISTREF")
             base = SIM_HOME_WIN_RATE + self.rng.uniform(-0.1, 0.1)
             m = self._add_market(ml, ev_ticker, f"{home[1]} ML (home)",
                                  base_price=base, kind="moneyline",
-                                 topic=f"NBA/{home[0]}@{away[0]}", day=day, resolved=True)
+                                 topic=topic, day=day, resolved=True)
             m["result"] = "yes" if resolved else "no"
             m["result_price"] = 100 if resolved else 0
+            # spread outcome: home covers more often when home wins (rho > 0)
+            sp_t = _ticker(self.rng, "HISTCOVER")
+            sp_m = self._add_market(sp_t, ev_ticker, f"{home[1]} cover",
+                                    base_price=self.rng.uniform(0.4, 0.6),
+                                    kind="spread", topic=topic, day=day,
+                                    resolved=True)
+            p_cover = 0.62 if resolved else 0.35
+            sp_res = self.rng.random() < p_cover
+            sp_m["result"] = "yes" if sp_res else "no"
+            sp_m["result_price"] = 100 if sp_res else 0
+            # total outcome: mildly independent of winner
+            tot_t = _ticker(self.rng, "HISTOVER")
+            tot_m = self._add_market(tot_t, ev_ticker, "Over",
+                                     base_price=self.rng.uniform(0.4, 0.6),
+                                     kind="total", topic=topic, day=day,
+                                     resolved=True)
+            tot_res = self.rng.random() < 0.5
+            tot_m["result"] = "yes" if tot_res else "no"
+            tot_m["result_price"] = 100 if tot_res else 0
 
     def _add_market(self, ticker: str, ev: str, title: str, base_price: float,
                     kind: str, topic: str, day: dt.datetime, meta: dict | None = None,
