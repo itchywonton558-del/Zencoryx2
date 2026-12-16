@@ -122,11 +122,10 @@ def render_index(report: dict, data: dict) -> str:
     z1, z2, z3 = r["H-Z1"], r["H-Z2"], r["H-Z3"]
     z4, z5 = r.get("H-Z4", {}), r.get("H-Z5", {})
     n_hyp = len([k for k in ("H-Z1", "H-Z2", "H-Z3", "H-Z4", "H-Z5") if k in r])
-    prov = report.get("provenance", {})
-    cs = prov.get("collect_summary.json", {}) or {}
-    summary = cs.get("summary", {}) if isinstance(cs, dict) else {}
+    summary = report.get("capture_summary") or {}
+    n_markets = len(data.get("markets", []))
     kpis = [
-        (summary.get("events_sampled", len(data.get("markets", []))), "events sampled"),
+        (summary.get("events_sampled", n_markets // 2 or n_markets), "events sampled"),
         (summary.get("hourly_markets", len(data.get("hourly", {}))), "hourly series"),
         (summary.get("minute_markets", len(data.get("minute", {}))), "1-minute series"),
         (z1["stats"]["n"], "H-Z1 paper trades"),
