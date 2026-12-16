@@ -19,8 +19,9 @@ def gates(snapshot_manifest, finals_count, luck_z, prereg_ok, eval_report, cfg=N
     ages = [_age_hours(m.get("retrieved_at", "")) for m in fetched]
     add("freshness", fetched and all(a is not None and a <= cfg["max_snapshot_age_h"] for a in ages),
         f"{len(fetched)} ok / {len(snapshot_manifest)} feeds; max age h={max([a for a in ages if a is not None], default=None)} (limit {cfg['max_snapshot_age_h']})")
-    add("provenance", all(m.get("source_url") and m.get("retrieved_at") for m in snapshot_manifest),
-        "every snapshot carries source_url + retrieved_at" if snapshot_manifest else "no snapshots yet")
+    # Fail closed: an empty manifest proves nothing, so it must not pass.
+    add("provenance", bool(snapshot_manifest) and all(m.get("source_url") and m.get("retrieved_at") for m in snapshot_manifest),
+        "every snapshot carries source_url + retrieved_at" if snapshot_manifest else "no snapshots yet — cannot verify provenance")
     add("finals_verified", finals_count >= cfg["min_finals"], f"{finals_count} verified finals (need >={cfg['min_finals']})")
     add("preregistration_frozen", prereg_ok, "frozen hash matches" if prereg_ok else "missing/mismatched preregistration")
     # Missing or malformed team z-scores are unknown, not evidence that every
