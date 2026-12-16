@@ -261,16 +261,48 @@ class KalshiClient:
         """Historical/settled markets for a series (used by the backtester)."""
         return self.get(f"/series/{series_ticker}/markets", params=params or {})
 
+    # Demo/prod route shapes verified empirically: bare /portfolio, /orders,
+    # /positions return 404 "page not found"; the working routes are nested
+    # under /portfolio/* (cross-checked against src/kalshi_client.py and
+    # scripts/kalshi_paper_runner.py on main).
+    def get_balance(self) -> tuple[Any, Provenance]:
+        return self.get("/portfolio/balance")
+
     def get_portfolio(self) -> tuple[Any, Provenance]:
-        return self.get("/portfolio")
+        """Account snapshot: balance + positions + open orders + fills."""
+        out: dict[str, Any] = {}
+        last_prov = None
+        for name, fn in [("balance", self.get_balance),
+                         ("positions", lambda: self.get_positions()),
+                         ("orders", lambda: self.get_orders()),
+                         ("fills", lambda: self.get_fills())]:
+            try:
+                data, prov = fn()
+                out[name] = data
+                last_prov = prov
+            except KalshiHTTPError as exc:
+                out[name] = {"error": str(exc)}
+        if last_prov is None:
+            last_prov = Provenance(url=self.base_url + "/portfolio/*", method="GET",
+                                   status=0, retrieved_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                   elapsed_ms=0, response_sha256="", base_url=self.base_url,
+                                   ok=False, error="all portfolio routes failed")
+        return out, last_prov
 
     def get_orders(self, params: Optional[dict] = None) -> tuple[Any, Provenance]:
-        return self.get("/orders", params=params or {})
+        return self.get("/portfolio/orders", params=params or {})
 
     def get_positions(self, params: Optional[dict] = None) -> tuple[Any, Provenance]:
-        return self.get("/positions", params=params or {})
+        return self.get("/portfolio/positions", params=params or {})
+
+    def get_fills(self, params: Optional[dict] = None) -> tuple[Any, Provenance]:
+        return self.get("/portfolio/fills", params=params or {})
+
+    def get_settlements(self, params: Optional[dict] = None) -> tuple[Any, Provenance]:
+        return self.get("/portfolio/settlements", params=params or {})
 
     def get_trades(self, params: Optional[dict] = None) -> tuple[Any, Provenance]:
+        """Account trade log (portfolio-scoped), NOT the public market tape."""
         return self.get("/trades", params=params or {})
 
     def create_order(

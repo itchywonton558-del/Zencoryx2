@@ -195,11 +195,13 @@ def main() -> int:
         time.sleep(SLEEP_BETWEEN_CALLS)
 
     # -------------------------------------------------------------- portfolio
+    # Authenticated demo-account routes (nested /portfolio/* — bare paths 404).
     portfolio: dict[str, Any] = {}
-    for name, fn in [("portfolio", client.get_portfolio),
+    for name, fn in [("balance", client.get_balance),
                      ("positions", lambda: client.get_positions({"limit": 200})),
                      ("orders", lambda: client.get_orders({"limit": 200})),
-                     ("trades", lambda: client.get_trades({"limit": 200}))]:
+                     ("fills", lambda: client.get_fills({"limit": 200})),
+                     ("settlements", lambda: client.get_settlements({"limit": 200}))]:
         try:
             data, p = fn()
             portfolio[name] = data
@@ -208,6 +210,30 @@ def main() -> int:
             portfolio[name] = {"error": str(exc)}
             run_errors.append(f"{name}: {exc}")
         time.sleep(SLEEP_BETWEEN_CALLS)
+
+    # Market tape route probe: /markets/{t}/trades 404s on demo for many
+    # tickers; record which known variant actually exists so the dashboard can
+    # pick a working one instead of guessing.
+    tape_probe = []
+    probe_ticker = (deep[0].get("ticker") if deep else None)
+    if probe_ticker:
+        variants = [
+            f"/markets/{probe_ticker}/trades",
+            "/trades",
+            f"/markets/{probe_ticker}/trade-history",
+        ]
+        for path in variants:
+            try:
+                data, p = client.get(path, params={"ticker": probe_ticker, "limit": 5})
+                tape_probe.append({"path": path, "status": p.status, "ok": True,
+                                   "count": len(data.get("trades") or [])})
+            except KalshiHTTPError as exc:
+                tape_probe.append({"path": path, "status": exc.status, "ok": False})
+            time.sleep(SLEEP_BETWEEN_CALLS)
+    manifest.append(write_artifact(f"{OUT_DIR}/tape_probe.json", tape_probe,
+                                   {"url": "derived", "method": "PROBE", "status": 200,
+                                    "retrieved_at": utcnow(), "response_sha256": "",
+                                    "base_url": client.base_url}))
 
     # -------------------------------------------------------- latest snapshot
     snapshot = {
@@ -229,7 +255,7 @@ def main() -> int:
                                    "open_interest", "result", "close_time")}
             for m in deep
         ],
-        "portfolio": portfolio.get("portfolio", {}),
+        "portfolio": portfolio,
         "errors": run_errors,
         "elapsed_s": round(time.time() - t0, 1),
     }
