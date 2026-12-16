@@ -2,6 +2,7 @@
 passes. Projection surface stays safe regardless (estimates + disagreement)."""
 from __future__ import annotations
 from datetime import datetime, timezone
+import math
 
 def _age_hours(iso_ts, now=None):
     try:
@@ -22,8 +23,29 @@ def gates(snapshot_manifest, finals_count, luck_z, prereg_ok, eval_report, cfg=N
         "every snapshot carries source_url + retrieved_at" if snapshot_manifest else "no snapshots yet")
     add("finals_verified", finals_count >= cfg["min_finals"], f"{finals_count} verified finals (need >={cfg['min_finals']})")
     add("preregistration_frozen", prereg_ok, "frozen hash matches" if prereg_ok else "missing/mismatched preregistration")
-    outside = [t for t, v in (luck_z or {}).items() if v.get("outside_noise_band")]
-    add("luck_band", not outside, f"teams outside |z|>={cfg['z_band']}: {outside or 'none'}")
+    # Missing or malformed team z-scores are unknown, not evidence that every
+    # team is inside the noise band. Fail closed and recompute the band from z.
+    luck_rows = luck_z if isinstance(luck_z, dict) else {}
+    valid_luck = {}
+    invalid_luck = []
+    for team, values in luck_rows.items():
+        z = values.get("z") if isinstance(values, dict) else None
+        if isinstance(z, bool) or not isinstance(z, (int, float)) or not math.isfinite(z):
+            invalid_luck.append(team)
+        else:
+            valid_luck[team] = float(z)
+    required_teams = cfg.get("required_luck_teams", [])
+    missing_luck = sorted(set(required_teams) - set(valid_luck))
+    outside = sorted(team for team, z in valid_luck.items() if abs(z) >= cfg["z_band"])
+    if not valid_luck:
+        luck_detail = "unavailable: no finite per-team luck z-scores"
+    elif invalid_luck or missing_luck:
+        luck_detail = f"unavailable: invalid z-scores={sorted(invalid_luck)}, missing required teams={missing_luck}"
+    elif outside:
+        luck_detail = f"teams outside |z|>={cfg['z_band']}: {outside}"
+    else:
+        luck_detail = f"{len(valid_luck)} finite team z-scores within |z|<{cfg['z_band']}"
+    add("luck_band", bool(valid_luck) and not invalid_luck and not missing_luck and not outside, luck_detail)
     add("sample_size", (eval_report or {}).get("n", 0) >= cfg["min_n"], f"OOS n={(eval_report or {}).get('n', 0)} (need >={cfg['min_n']})")
     beats = (eval_report or {}).get("beats_market_logloss")
     add("beats_market_oos", beats is True, f"model logloss vs market: beats_market={beats} (None = market baseline unavailable)")

@@ -1,6 +1,6 @@
 # NBA strategy hypotheses and robustness protocol
 
-**Status: design only — no strategy is registered, tested, profitable, or approved.** This document supplements the repository's offline pre-registration and fixed-fee paper-simulation utility with NBA-specific falsifiable model hypotheses and the additional walk-forward, uncertainty, multiple-testing, model-disagreement, minutes-redistribution, market-prior, correlation, and luck gates that the utility does not implement. It does not claim that the code is live or production-ready. No usable historical dataset, current market universe, verified fills, or authenticated demo account is present. All parameters marked `UNSET` are hard blockers, not invitations to pick convenient values after seeing results.
+**Status: design supplement — no strategy has passed validation, been shown profitable, or been approved for betting.** The repository now includes an offline pre-registration/paper-simulation utility and four frozen candidate strategy configurations (S1–S4) in `strategies/frozen/`; these are strategy-level research specs, not individually published pre-tip picks, verified market mappings, trade records, or proof of performance. Their thresholds and rules are frozen proposal values, not empirically powered or validated. This document adds NBA-specific falsifiable model hypotheses and the walk-forward, uncertainty, multiple-testing, model-disagreement, minutes-redistribution, market-prior, correlation, and luck gates not covered by the minimal offline simulator. No verified market universe, official historical dataset, live fills, or authenticated demo-account read is available. Fields still marked `UNSET` are hard blockers, not invitations to pick values after seeing results.
 
 Reviewed official reference pages on 2026-12-16 UTC:
 
@@ -10,7 +10,7 @@ Reviewed official reference pages on 2026-12-16 UTC:
 
 ## Executive decision
 
-There is not enough evidence to make a bet or claim an edge. The repository has no ingested schedule/statistics/injury archive, Kalshi market snapshots, historical fills, official result ledger, model output, or backtest. Do not enable automated paper orders from this design. First resolve data permissions, secure a demo-only backend and replacement key, establish exact market/settlement mappings, and preserve time-stamped pre-game data. The API key disclosed in the request must be treated as compromised and revoked; it is never included or used here.
+There is not enough evidence to make a bet or claim an edge. The repository now has model/pipeline code and synthetic test runs, but the current reports show zero verified feeds/finals, no mapped Kalshi market, no historical fills, and no actual official-data strategy evaluation. Synthetic fixture scores are not NBA evidence. Do not enable automated paper orders until data rights, secret handling, market/settlement mapping, and point-in-time sources are verified. The API key disclosed in the request must be treated as compromised and revoked; it is never included or used here.
 
 The work is a leaderboard experiment, not a pick generator yet. A strategy may enter rankings only after its version, universe, signal, thresholds, fee/slippage treatment, outcome definition, and exact market settlement rule are frozen before its first paper order. The test is judged against the market and simple baselines on untouched future data, with uncertainty and all tried variants visible.
 
@@ -27,22 +27,22 @@ H1 is the primary proposed experiment because it has an observable information t
 
 ## Frozen pre-registration record
 
-Before the first paper order for a strategy, create an immutable, versioned record with these fields. Every `UNSET` must be resolved and reviewed before the strategy can pass the entry gate.
+The repository has four candidate configurations; the table below distinguishes the existence of frozen artifacts from missing evidence. It does not replace `strategies/frozen/` or claim the artifacts are valid picks. The candidate rules require independent review and source-backed data before evaluation.
 
 | Field | Required value | Current value | Source basis |
 |---|---|---|---|
-| Strategy ID / version / owner | Stable identifier, code hash, and independent reviewer | UNSET | [GitHub repository](https://github.com/itchywonton558-del/Zencoryx2) |
-| Hypothesis and primary outcome | One primary claim and one primary metric; secondary analyses explicitly labeled | Candidate hypotheses above; no primary registered | [NBA Stats](https://www.nba.com/stats) |
-| Eligible universe | Exact season/type, games, Kalshi market tickers/series, side, and exclusions | UNSET; no verified market list | [NBA schedule](https://www.nba.com/schedule) · [Kalshi API](https://docs.kalshi.com/) |
-| Signal | Source fields, transformation, direction, event time and observation cutoff | UNSET; design only | [NBA injury reports](https://official.nba.com/nba-injury-report-2026-27-season/) · [NBA Stats](https://www.nba.com/stats) |
-| Thresholds and abstention rules | Numeric boundaries, freshness limits, minimum support, and fail-closed cases | UNSET; no data/power analysis | [NBA schedule](https://www.nba.com/schedule) · [NBA injury reports](https://official.nba.com/nba-injury-report-2026-27-season/) |
-| Estimator definitions | Two independent model specifications, feature versions, training window and random seeds | UNSET | [NBA traditional stats](https://www.nba.com/stats/teams/traditional) · [NBA advanced stats](https://www.nba.com/stats/teams/advanced) · [NBA opponent stats](https://www.nba.com/stats/teams/opponent) |
-| Market prior and blend | Snapshot convention, probability conversion, fit window, optimization objective, locked weight | UNSET | [Kalshi API environments](https://docs.kalshi.com/getting_started/api_environments) |
-| Exact settlement | Archived contract text/version, resolution source, treatment of postponements/cancellations/voids/ties | UNSET; no market selected | [Kalshi API docs](https://docs.kalshi.com/) · [NBA scores](https://www.nba.com/scores) |
-| Costs / execution | Kalshi fees, order type, limit-price rule, fill assumptions, spread, slippage and missed-order treatment | UNSET; no demo fills | [Kalshi API environments](https://docs.kalshi.com/getting_started/api_environments) · [Kalshi orderbook](https://docs.kalshi.com/websockets/orderbook-updates) |
-| Evaluation | Chronological splits, embargo, primary metrics, uncertainty method, multiplicity correction | UNSET; protocol below is proposed, cut dates need data | [NBA Stats FAQ](https://www.nba.com/stats/help/faq) |
-| Risk limits | Per-market/game/day exposure, maximum drawdown, stop conditions and demo-only guard | UNSET | [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys) |
-| Hash / timestamp | Canonical serialized record, SHA-256 digest published before tip, trusted timestamp | Not implemented | [GitHub repository](https://github.com/itchywonton558-del/Zencoryx2) |
+| Strategy ID / version / owner | Stable identifier, code hash, and independent reviewer | S1–S4 frozen candidate configs exist; independent review not recorded. | [Repository strategy specs](https://github.com/itchywonton558-del/Zencoryx2/tree/main/strategies/frozen) |
+| Hypothesis and primary outcome | One primary claim and one primary metric; secondary analyses explicitly labeled | S1–S4 candidate hypotheses exist; none has passed an official-data evaluation or been qualified as a winner. | [NBA Stats](https://www.nba.com/stats) |
+| Eligible universe | Exact season/type, games, Kalshi market tickers/series, side, and exclusions | Configs target NBA regular-season games, but the Kalshi series/ticker map is empty and contract coverage is unverified. | [NBA schedule](https://www.nba.com/schedule) · [Kalshi API](https://docs.kalshi.com/) |
+| Signal | Source fields, transformation, direction, event time and observation cutoff | Candidate signal expressions are frozen in S1–S4; no point-in-time official inputs have been evaluated. | [NBA injury reports](https://official.nba.com/nba-injury-report-2026-27-season/) · [NBA Stats](https://www.nba.com/stats) |
+| Thresholds and abstention rules | Numeric boundaries, freshness limits, minimum support, and fail-closed cases | Candidate thresholds are frozen, but not power-analysed or empirically validated; minimum evidence/freshness gates remain incomplete. | [NBA schedule](https://www.nba.com/schedule) · [NBA injury reports](https://official.nba.com/nba-injury-report-2026-27-season/) |
+| Estimator definitions | Two independent model specifications, feature versions, training window and random seeds | Two estimator paths exist in code; independent-feature audit and official-data validation remain outstanding. | [NBA traditional stats](https://www.nba.com/stats/teams/traditional) · [NBA advanced stats](https://www.nba.com/stats/teams/advanced) · [NBA opponent stats](https://www.nba.com/stats/teams/opponent) |
+| Market prior and blend | Snapshot convention, probability conversion, fit window, optimization objective, locked weight | Blend code/spec exists; no verified point-in-time market snapshots or historical out-of-sample weight evidence. | [Kalshi API environments](https://docs.kalshi.com/getting_started/api_environments) |
+| Exact settlement | Archived contract text/version, resolution source, treatment of postponements/cancellations/voids/ties | Candidate NBA final-score rule text exists; no mapped Kalshi contract has been checked against its exact rule. | [Kalshi API docs](https://docs.kalshi.com/) · [NBA scores](https://www.nba.com/scores) |
+| Costs / execution | Kalshi fees, order type, limit-price rule, fill assumptions, spread, slippage and missed-order treatment | Simulator has cost assumptions, but actual fee schedule, account fills, slippage and liquidity are not verified. | [Kalshi API environments](https://docs.kalshi.com/getting_started/api_environments) · [Kalshi orderbook](https://docs.kalshi.com/websockets/orderbook-updates) |
+| Evaluation | Chronological splits, embargo, primary metrics, uncertainty method, multiplicity correction | Synthetic tests exist; no official-data holdout result. Power, uncertainty and all-trial selection review remain blockers. | [NBA Stats FAQ](https://www.nba.com/stats/help/faq) |
+| Risk limits | Per-market/game/day exposure, maximum drawdown, stop conditions and demo-only guard | Candidate caps are recorded; live/demo account risk and portfolio controls are not exercised. | [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys) |
+| Hash / timestamp | Canonical serialized record, SHA-256 digest published before tip, trusted timestamp | Strategy-config hashes/timestamps exist; no per-pick digest has been verified as publicly published before tip. | [Repository strategy specs](https://github.com/itchywonton558-del/Zencoryx2/tree/main/strategies/frozen) |
 
 No live-trading key, production endpoint, real-money order, or automatic order placement belongs in this protocol. The first execution mode, if approved, is an isolated demo account only.
 
@@ -98,6 +98,11 @@ Estimate correlations only from paired, point-in-time-compatible outcomes and re
 - Settle only after the final score is verified and the precise contract rule is satisfied. Show the settlement stamp, official final/quarter scores, contract resolution source, exchange settlement, reconciliation time, and any mismatch. Keep a failed/void/uncertain resolution unresolved for review.
 - Rank only strategies that pass every gate. Present net P&L and uncertainty next to sample size, calibration, drawdown, concentration, fill rate, turnover and all-in costs. Raw win rate and streaks do not establish skill. Do not award a leaderboard result based on a team effect that fails the preregistered noise-band rule.
 
+## Post-merge review flags
+
+- The deployed portfolio page currently renders `Balance $1000.00` from `data/paper.json`, whose `starting_balance` and `balance` are both a configured 1000.0 with no trades. It is not a verified Kalshi account balance; the page also says demo-account reads require environment credentials. Keep the account balance blank until retrieved from the demo API or label the $1,000 clearly as a configurable local paper-ledger seed. This is an ambiguity requiring site-owner review, not a performance result. References: [portfolio page](https://github.com/itchywonton558-del/Zencoryx2/blob/main/portfolio.html), [paper seed file](https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json), [Kalshi API environment docs](https://docs.kalshi.com/getting_started/api_environments).
+- Strategy-specific candidate hashes and timestamps are stored for S1–S4. This is not proof that an individual pick/hash was published before tip. The site must keep the two concepts distinct.
+
 ## Open questions and required discovery
 
 | Blocker | Why it matters | Discovery action | Official manual-review source |
@@ -111,7 +116,7 @@ Estimate correlations only from paired, point-in-time-compatible outcomes and re
 
 ## Current verification record
 
-- Sources above were checked on official NBA/Kalshi domains; this confirms page content was reviewable at that time only. It does **not** verify any live data values, data-use permission, model output, current Kalshi event, market settlement, fill or edge.
-- Official schedule, standings, injury-report policy/current PDF links, scores, traditional/advanced/opponent stats and key Kalshi API mechanics were manually reviewed. No NBA data were ingested, no player logs or injury PDFs were archived/diffed, and no model inputs were recut.
-- `rho`, home win rate, team luck z-scores, rotation shares, market blend weights, forecasts, return, slippage and all threshold/sample-size gates remain blank/unknown. No strategy has passed a gate.
+- Official pages above were checked on official NBA/Kalshi domains; this confirms page content was reviewable at that time only. It does **not** verify any live data values, data-use permission, model output, current Kalshi event, market settlement, fill or edge.
+- Official schedule, standings, injury-report policy/current PDF links, scores, traditional/advanced/opponent stats and key Kalshi API mechanics were manually reviewed. No NBA data were ingested, no player logs or injury PDFs were archived/diffed, and no model inputs were recut by this research-only task.
+- The repo's S1–S4 candidates have frozen config hashes, but `rho`, home win rate, team luck z-scores, verified rotation shares, measured market blend weights, actual forecasts, net returns, fill-adjusted slippage, and per-pick pre-tip hashes remain unknown/unverified. No strategy has passed a gate.
 - This protocol is research scaffolding. It does not place orders, connect to Vercel/Supabase/Linear/Notion/Google Docs/Sheets, or authenticate to Kalshi.
