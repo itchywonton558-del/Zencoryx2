@@ -314,7 +314,7 @@
     verifyBtn.addEventListener("click", function () {
       var ldata = readPageData("ledger-data");
       if (!ldata || !window.crypto || !window.crypto.subtle) {
-        verifyOut.textContent = "WebCrypto unavailable in this browser context; verify offline with `python3 -m pipeline.build_site --verify-ledger`.";
+        verifyOut.textContent = "WebCrypto unavailable in this browser context; verify offline with `cd evidence && python3 -m pipeline.build_site --verify-ledger`.";
         return;
       }
       Promise.all(ldata.entries.map(function (e) {

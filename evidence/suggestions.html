@@ -42,7 +42,7 @@
       <div class="card">
         <h2>Making the Site More Live &amp; Interactive</h2>
         <ul class="clean-list">
-          <li><strong>Game-day 15-min injury &amp; odds cron (GitHub-only):</strong> Tighten <code>.github/workflows/refresh-data.yml</code> during NBA slate windows (16:00–05:00 UTC) to archive raw injury PDFs, diff status transitions, and rebuild only when gates pass.</li>
+          <li><strong>Game-day refresh &amp; non-destructive mount (`evidence/`):</strong> This dashboard is mounted under <code>evidence/</code> (alongside the root dashboard, <code>canvas/</code>, <code>lab/</code>, and <code>desk/</code>) so parallel-session work stays intact. Its workflow <code>.github/workflows/evidence-refresh.yml</code> is <code>workflow_dispatch</code>-only to avoid a fourth competing cron writer to <code>main</code> (alongside <code>refresh.yml</code>, <code>nba_refresh.yml</code>, and <code>desk-refresh.yml</code>).</li>
           <li><strong>CORS-free read-only quote &amp; WebSocket relay:</strong> Static GitHub Pages cannot keep Kalshi WebSockets open or bypass browser CORS reliably. A tiny stateless read-only proxy (zero trading keys) would power true second-by-second live charts.</li>
           <li><strong>Full 30-team rotation &amp; player-log ingestion:</strong> Expand <code>pipeline/ingest.py</code> to pull all 30 <code>TeamID</code> pages so every matchup on <code>projection.html</code> displays exact top-8 availability rather than injury counts alone.</li>
           <li><strong>Automated post-game settlement &amp; calibration tracking:</strong> Run a 10:00 UTC daily job matching official NBA finals (<code>game_status == 3</code>) against yesterday's SHA-256 ledger, updating a cumulative OOS log-loss &amp; Brier chart.</li>
@@ -76,8 +76,8 @@
   </main>
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong>Zencoryx2</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
-      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
+      <div><strong>Zencoryx2 · Evidence</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
+      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="../index.html">&larr; Main site</a> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
     </div>
   </footer>
   <script src="assets/app.js" defer></script>

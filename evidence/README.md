@@ -6,7 +6,9 @@ Static GitHub Pages dashboard and zero-dependency Python 3.11 pipeline for 2026-
 
 ## Live Site & Pages
 
-All 11 static pages live at the repository root (generated deterministically by `python3 -m pipeline.build_site`, offline-safe with zero external JS/CSS CDNs):
+Mounted cleanly under `evidence/` (non-destructive alongside the repo root dashboard, `canvas/`, `lab/`, and `desk/`). Live URL: `https://itchywonton558-del.github.io/Zencoryx2/evidence/`.
+
+All 11 static pages live inside `evidence/` (generated deterministically by `cd evidence && python3 -m pipeline.build_site`, offline-safe with zero external JS/CSS CDNs):
 
 | Page | Purpose |
 | --- | --- |
@@ -34,13 +36,15 @@ All 11 static pages live at the repository root (generated deterministically by 
 ## Local Commands (Python 3.11+ Stdlib Only)
 
 ```bash
+cd evidence
+
 # Build data/ledger.json, data/generated/dashboard.json, and all 11 HTML pages
 python3 -m pipeline.build_site
 
 # Verify canonical SHA-256 ledger digests offline
 python3 -m pipeline.build_site --verify-ledger
 
-# Run unit tests
+# Run unit tests (stdlib unittest only)
 python3 -m unittest discover -s tests -v
 
 # Validate required pages, local links/assets, and per-row HTTPS source links
@@ -65,8 +69,7 @@ Configured Kalshi endpoints:
 
 ## Workflows & Known Caveats
 
-- `.github/workflows/pages.yml` — Deploys static root to GitHub Pages on push to `main`. *(Note: repo Pages `build_type` is currently `legacy` alongside this workflow; switching Settings → Pages → Source to **GitHub Actions** removes concurrent duplicate runs.)*
-- `.github/workflows/validate.yml` — Runs `scripts/validate_site.py` and `git diff --check`.
-- `.github/workflows/test-pipeline.yml` — Runs `unittest`, deterministic build + `--verify-ledger`, and site validation.
-- `.github/workflows/refresh-data.yml` — Scheduled (`0 1,10,17,21 * * *` UTC) and manual data refresh that archives the latest 15-min NBA injury PDF, patches live scoreboard & matching Kalshi quotes, checks provenance gates, and aborts without writing on any `FAIL`.
-- See `COORDINATION.md` for parallel-session task claims and PR merge logs.
+- `.github/workflows/evidence-ci.yml` — Scoped to `evidence/**`; runs stdlib `unittest`, deterministic rebuild + `--verify-ledger`, `evidence/scripts/validate_site.py`, and `node --check`.
+- `.github/workflows/evidence-refresh.yml` — Manual (`workflow_dispatch`-only, defaulting to `dry_run=true`) refresher so it does not compete with the three existing scheduled cron writers (`refresh.yml`, `nba_refresh.yml`, `desk-refresh.yml`).
+- `.github/workflows/pages.yml` — Root workflow deploying the static repository (including `evidence/`) to GitHub Pages on push to `main`. *(Note: repo Pages `build_type` is currently `legacy` alongside this workflow; switching Settings → Pages → Source to **GitHub Actions** removes concurrent duplicate runs.)*
+- See `../COORDINATION.md` for parallel-session task claims, cross-repo audit findings, and PR merge logs.

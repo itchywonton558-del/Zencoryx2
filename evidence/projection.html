@@ -37,7 +37,7 @@
 
     <div class="callout callout-blue">
       <strong>Important transparency note on priors</strong>
-      <p>Estimator A uses <code>margin_sigma = 12.0</code> (standard NBA prior, not yet OOS-fitted). Estimator B uses Dean Oliver Four Factors + Beta(4,4) home/road splits + uncalibrated schedule priors (B2B &minus;1.5, 3-in-4 &minus;0.8, travel &ge;1,500 mi &minus;0.5). Neither estimator adjusts for individual player injuries yet — inspect the dedicated <strong>Rotation Availability</strong> column before interpreting any number (e.g., SAS @ TOR, CLE @ ORL, LAL @ MIN).</p>
+      <p>Estimator A uses <code>margin_sigma = 12.0</code> (standard NBA prior, not yet OOS-fitted). Estimator B uses offensive Four Factors (eFG%, TOV%, OREB%, FT/FGA) + Beta(4,4) home/road splits + uncalibrated schedule priors (B2B &minus;1.5, 3-in-4 &minus;0.8, travel &ge;1,500 mi &minus;0.5), which makes it intentionally more conservative on sharp defensive mismatches. Neither estimator adjusts for individual player injuries yet — inspect the dedicated <strong>Rotation Availability</strong> column before interpreting any number (e.g., SAS @ TOR, CLE @ ORL, LAL @ MIN).</p>
     </div>
 
     <section class="card">
@@ -102,8 +102,8 @@
   </main>
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong>Zencoryx2</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
-      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
+      <div><strong>Zencoryx2 · Evidence</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
+      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="../index.html">&larr; Main site</a> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
     </div>
   </footer>
   <script src="assets/app.js" defer></script>

@@ -79,7 +79,7 @@ def main() -> int:
             digest = hashlib.sha256(pdf_bytes).hexdigest()
             print(f"[ingest] Downloaded {pdf_url} ({len(pdf_bytes)} bytes, sha256={digest[:16]}...)")
             if not args.dry_run:
-                pdf_dir = Path("data/injuries/pdfs")
+                pdf_dir = Path(__file__).resolve().parent.parent / "data" / "injuries" / "pdfs"
                 pdf_dir.mkdir(parents=True, exist_ok=True)
                 out_path = pdf_dir / f"Injury-Report_{stamp}.pdf"
                 out_path.write_bytes(pdf_bytes)
@@ -87,7 +87,7 @@ def main() -> int:
             print(f"[ingest] WARN: Could not fetch candidate PDF {pdf_url}: {exc}")
 
     # Load existing workspace data, patch refreshed official scoreboard/status, and gate-check
-    data_dir = Path("data")
+    data_dir = Path(__file__).resolve().parent.parent / "data"
     standings = json.loads((data_dir / "standings.json").read_text())
     team_stats = json.loads((data_dir / "team_stats.json").read_text())
     arenas = json.loads((data_dir / "arenas.json").read_text())
