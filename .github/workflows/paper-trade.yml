@@ -1,0 +1,112 @@
+name: paper-trade
+
+# Automated DEMO paper trading: refreshes the Kalshi snapshot, settles open
+# picks (Kalshi result + official-final cross-check), generates gated signals
+# with the two estimators, seals picks in the tamper-evident ledger BEFORE the
+# order, and places simulated orders on the Kalshi demo account.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */2 * * *'    # every 2 hours
+  push:
+    branches: ['main', 'arena/**', 'session-**']
+    paths:
+      - 'tools/paper_trade.py'
+      - '.github/workflows/paper-trade.yml'
+
+concurrency:
+  group: kalshi-sync-${{ github.ref }}   # serializes with kalshi-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Load demo credentials
+        run: |
+          set -a
+          . config/kalshi_demo_credentials.env
+          set +a
+          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
+          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+
+      - name: Unit tests (Ed25519 signing)
+        run: python kalshi/test_client.py
+
+      - name: Refresh Kalshi snapshot
+        run: |
+          set -o pipefail
+          mkdir -p data/kalshi data/paper
+          python tools/kalshi_sync.py 2>&1 | tee -a data/kalshi/last_run.log
+
+      - name: Run paper trader (gated demo orders)
+        run: |
+          set -o pipefail
+          python tools/paper_trade.py 2>&1 | tee -a data/paper/last_run.log
+
+      - name: Order-path self-test (auth health check, cancel immediately)
+        run: |
+          set -o pipefail
+          python tools/paper_trade.py --self-test-order 2>&1 | tee -a data/paper/last_run.log
+
+      - name: Verify ledger chain
+        run: |
+          python - <<'PY' 2>&1 | tee -a data/paper/last_run.log
+          import json, hashlib, sys
+          path = "data/paper/ledger.jsonl"
+          prev, problems = "", []
+          n = 0
+          try:
+              for line in open(path, encoding="utf-8"):
+                  line = line.strip()
+                  if not line: continue
+                  e = json.loads(line); n += 1
+                  body = {k: v for k, v in e.items() if k not in ("entry_hash","prev_hash")}
+                  expect = hashlib.sha256(e.get("prev_hash","").encode() + json.dumps(body, sort_keys=True, separators=(",",":")).encode()).hexdigest()
+                  if e.get("prev_hash") != prev: problems.append(f"link@{n}")
+                  if e.get("entry_hash") != expect: problems.append(f"hash@{n}")
+                  prev = e.get("entry_hash","")
+          except FileNotFoundError:
+              print("no ledger yet (0 picks) — OK before first bet")
+              sys.exit(0)
+          print(f"ledger entries={n} problems={problems}")
+          sys.exit(1 if problems else 0)
+          PY
+
+      - name: Commit paper-trading state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/paper data/kalshi || true
+          if git diff --cached --quiet; then
+            echo "No changes; skipping commit."
+            exit 0
+          fi
+          git commit -m "data(paper): demo trades $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" || echo "rebase attempt $i failed (continuing)"
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              echo "pushed"; exit 0
+            fi
+            echo "retry $i"; sleep 5
+          done
+          echo "push failed after retries"; git status; exit 1

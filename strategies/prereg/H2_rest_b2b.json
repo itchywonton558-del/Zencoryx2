@@ -1,0 +1,22 @@
+{
+  "id": "H2",
+  "name": "Rest disadvantage under-priced (B2B / 3-in-4)",
+  "status": "preregistered",
+  "frozen_at": "2026-12-16T07:45:00Z",
+  "hypothesis_ref": "strategies/hypotheses.md#h2--rest-disadvantage-under-priced-by-the-market",
+  "signal": {
+    "condition": "rest state (B2B or 3-in-4) computed from official schedule drives >=5pp of the |E1 - market| gap AND estimators agree in direction (disagreement <= 6pp) AND |model - market| >= 5c",
+    "action": "BUY the side our E1 model favors (or NO when model favors the longshot)",
+    "size_contracts": 5
+  },
+  "thresholds": {"min_edge_cents": 5, "max_disagreement_pp": 6, "min_top_of_book_depth": 50, "min_rest_gap_days_b2b": 1},
+  "universe": "2026-27 regular-season NBA games with an open KXNBAGAME market, demo account",
+  "settlement_rule": "Same as H1: official final score with verified quarter sums; Kalshi result cross-check.",
+  "kill_criteria": [
+    "n < 100 => no claim",
+    "z within +/-1.96 => reject",
+    "strategy PnL leaning on any team with |luck z| >= 2.5 => refuse publication",
+    "home-court must be pinned to measured home-win rate (not fitted) or gate fails"
+  ],
+  "gates_required": ["prereg_frozen", "min_sample", "luck_band", "home_court_pinned", "disagreement_gate", "freshness_nba_results", "freshness_nba_schedule"]
+}

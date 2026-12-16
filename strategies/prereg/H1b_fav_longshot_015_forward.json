@@ -1,0 +1,37 @@
+{
+  "id": "H1b",
+  "name": "Favorite-longshot 0.15 (FORWARD-ONLY validation)",
+  "status": "preregistered_forward_only",
+  "frozen_at": "2026-12-16T07:58:00Z",
+  "derived_from": {
+    "in_sample_backtest": "data/backtest_h1.json",
+    "discovery_note": "The 0.15 threshold cell showed net-of-fee z=2.71 on 344 settled KXNBAGAME markets IN-SAMPLE (close-price entry). This pre-registration is written AFTER seeing that result, so the backtest CANNOT validate it — validation is exclusively FORWARD out-of-sample paper trading. This is declared to prevent goalpost-moving.",
+    "parent_prereg": "strategies/prereg/H1_fav_longshot.json (H1 at 0.12 did NOT clear its kill criterion: net z=1.56 < 1.96)"
+  },
+  "hypothesis_ref": "strategies/hypotheses.md#h1--favoritelongshot-bias-in-nba-game-markets",
+  "signal": {
+    "market": "Kalshi NBA single-game winner series KXNBAGAME",
+    "condition": "YES ask <= 0.15 AND estimators agree (disagreement <= 8pp) AND model edge >= 3c net of fee AND NO-ask depth >= 50 AND >= 2h to close",
+    "action": "BUY NO at ask",
+    "size_contracts": 5
+  },
+  "thresholds": {
+    "longshot_max_yes_price": 0.15,
+    "min_edge_vs_model_cents": 3,
+    "max_estimator_disagreement_pp": 8,
+    "min_no_depth": 50
+  },
+  "universe": "2026-27 regular-season KXNBAGAME markets, demo account, FORWARD from frozen_at",
+  "settlement_rule": "Official NBA final score (verified quarter sums) is the settlement authority; Kalshi market.result is a cross-check; disagreement => flag, no publish.",
+  "validation_plan": {
+    "window": ">= 100 forward settled picks or 60 days, whichever later",
+    "success_gate": "forward net ROI z >= 1.96 vs fee-inclusive break-even AND forward Brier beats market-implied baseline",
+    "reporting": "data/paper/ + strategies/backtests/H1b_forward_report.json updated by paper-trade runs"
+  },
+  "kill_criteria": [
+    "forward z < 1.96 at n>=100 => reject (in-sample discovery does not count)",
+    "any tamper of this file (REGISTER.json hash) => all H1b picks void",
+    "luck band: refuse publication if >=30% of PnL comes from teams with |luck z| >= 2.5"
+  ],
+  "gates_required": ["prereg_frozen", "forward_only", "min_sample_forward", "luck_band", "disagreement_gate", "freshness_kalshi"]
+}
