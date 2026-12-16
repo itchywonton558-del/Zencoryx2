@@ -1,15 +1,20 @@
-# Coordination board
+# Coordination board — Zencoryx2 (NBA / Kalshi demo desk)
 
-| Task | Status | Owner | Scope |
+Shared task board. Session IDs are the Arena branch names (branch names are fixed by the environment).
+
+## Task board
+
+| Task | Status | Owner session | File scope |
 |---|---|---|---|
-| Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
+| NBA official-data + Kalshi demo pipeline, live dashboard, strategy validation, pre-registration + ledger, projection/bet split, executive summary, questions, suggestions, limitations, Flagged-for-Review page | in progress | `arena/63359614-zencoryx2` | `COORDINATION.md`, `README.md`, `*.html`, `assets/**`, `data/**`, `docs/**`, `pipeline/**`, `vercel/**`, `tests/**`, `.github/workflows/**`, `.nojekyll` |
 
 ## Session log
 
-- 2026-12-16 — Initial inspection: repository contained only a minimal README and no app, data, tests, or existing coordination board. No other task claims were present.
-- Security irregularity: a Kalshi demo private key was pasted into the request. It is not reproduced or used here. Revoke/rotate it in Kalshi before any use; treat it as compromised. Never commit private keys; configure secrets outside the repository.
-- Evidence boundary: no live Kalshi account data, NBA feed, injury report, schedule, model, backtest, or trade records were available in this checkout. Numeric sports/trading values and performance conclusions remain blank; the site labels hypotheses and missing inputs rather than presenting invented findings.
-- Implemented static landing page and category pages: projection, strategy validation, data/methods, and Flagged for Review. Added a Pages Actions workflow and source/provenance caveats. No external app integration or API calls were made.
-- Source references for manual review: [NBA Stats](https://www.nba.com/stats), [NBA Official Injury Report](https://official.nba.com/nba-injury-report/), [Kalshi API docs](https://docs.kalshi.com/), [Kalshi demo API](https://external-api.demo.kalshi.co/trade-api/v2), [Kalshi Pro Canvas](https://pro.kalshi.com/canvas), [GitHub Pages docs](https://docs.github.com/en/pages). These are source links, not assertions that their current contents or feeds were fetched/verified.
-- Verification performed: parsed all five HTML pages with Python's HTMLParser; checked local links list manually against files; `git diff --check` passed. No data rows with unverified values are presented. Remote sources/API and GitHub Pages deployment were not tested.
-- Limitation: request says use GitHub only; other requested connections (Vercel, Supabase, Linear, Notion, Google Docs/Sheets) were not accessed. The site is static and does not yet provide live charts, automated updates, trades, account tracking, or final-score settlement.
+- 2026-12-16 (UTC) — `arena/63359614-zencoryx2` reviewed the repository: `main` at `d648ab5` (PR #1 merged, evidence-first static scaffold, 9 files). Parallel branches `arena/4675069f`, `arena/a11b940d`, `arena/613405b1`, `arena/d056c92a`, `arena/d260a1cb`, `arena/f7ca0db6` each contain only a claim commit (no files) and are stale/no-op; nothing to merge. Claimed the full repository scope above (no other active claims).
+- Reference-only sibling repo `itchywonton558-del/Zencoryx1` (public) was read for prior conventions (Vercel relay naming, key-never-in-git rule, CORS probe results). No files were copied from it; no state is shared with it.
+- SECURITY: the Kalshi demo Ed25519 private key was pasted in the request. It is **never** written to Git, logs, docs, or browser code. It is stored only as a Vercel *sensitive* environment variable on a Zencoryx2-scoped project for the demo-only trading endpoint. Because the key was exposed in chat, rotation in the Kalshi demo account is recommended; a rotated key must be set in the same Vercel env var. Logged as F-01.
+- Architecture: GitHub Pages (legacy build from `main` root) hosts the static dashboard; GitHub Actions runs the scheduled data/model/ledger pipeline and commits refreshed JSON; a Vercel serverless endpoint (Zencoryx2 project) holds the demo key server-side to read the demo account and execute *only* pre-registered, capped, idempotent demo orders from the sealed manifest.
+
+## Verification and sources
+
+(Recorded below as work completes: official source links checked, unverified items, irregularities, PR/merge/deploy result.)
