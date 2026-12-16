@@ -16,15 +16,15 @@ jobs:
       - name: Run poller + tests
         run: |
           set +e
-          python3 .probe/verify_poller.py > .probe/run.log 2>&1
-          python3 -m unittest discover -s tests > .probe/tests.log 2>&1
-          echo "tests_exit=$?" >> .probe/tests.log
-          tail -c 800 .probe/run.log
+          python3 .probe/verify_poller.py > .probe/run.txt 2>&1
+          python3 -m unittest discover -s tests > .probe/tests.txt 2>&1
+          echo "tests_exit=$?" >> .probe/tests.txt
+          tail -c 800 .probe/run.txt
       - name: Commit probe output
         if: always()
         run: |
           git config user.name "probe-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add .probe/poll_check.txt .probe/tests.log 2>/dev/null || true
+          git add .probe/poll_check.txt .probe/tests.txt 2>/dev/null || true
           git diff --cached --quiet || git commit -m "probe: live poller verification output [skip ci]"
           for i in 1 2 3 4; do git pull --rebase origin arena/49780710-zencoryx2 && git push origin HEAD:arena/49780710-zencoryx2 && break || sleep 6; done
