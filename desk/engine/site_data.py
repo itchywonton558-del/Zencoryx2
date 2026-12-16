@@ -61,9 +61,17 @@ def upsert_series(existing: dict, ticker: str, points: list[list]) -> dict:
 
 
 def detect_jumps(series: dict, *, threshold: float = JUMP_THRESHOLD) -> list[dict]:
+    """Detect moves >= threshold. Accepts a bare {ticker: row} map or a wrapped site payload."""
     jumps: list[dict] = []
-    for ticker, row in (series or {}).items():
-        points = row.get("points") or []
+    payload = series or {}
+    if isinstance(payload.get("series"), dict):
+        payload = payload["series"]
+    for ticker, row in payload.items():
+        if not isinstance(row, dict):
+            continue
+        points = [p for p in (row.get("points") or []) if isinstance(p, (list, tuple)) and len(p) > 1]
+        if not points:
+            continue
         prev = None
         for p in points:
             price = p[1] if len(p) > 1 else None
