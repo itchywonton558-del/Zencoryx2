@@ -613,7 +613,7 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Mission paper-ledger duplicate-position defect: enforce the frozen pre-registration cap `max_open_positions_per_ticker_strategy=1` in `mission/`, collapse historical duplicate open positions for the portfolio/gates view (chain untouched), record the verified Vercel relay root cause + 402 quota block in the mission limitations, add regression tests | done (PR pending) | arena/38e4df42-zencoryx2 | `mission/pipeline/build.py`, `mission/tests/test_mission.py`, `mission/content.json`, `mission/app.js`, `mission/README.md`, `mission/data/dashboard.json` (rebuilt), `COORDINATION.md` (this claim + log). No other session owns `mission/**` (verified open PRs #7/#26/#31/#72/#73/#84/#85/#86/#87 touch no `mission/` files at claim time). |
+| Mission paper-ledger duplicate-position defect: enforce the frozen pre-registration cap `max_open_positions_per_ticker_strategy=1` in `mission/`, collapse historical duplicate open positions for the portfolio/gates view (chain untouched), record the verified Vercel relay root cause + 402 quota block in the mission limitations, add regression tests | done (PR #91 merged) | arena/38e4df42-zencoryx2 | `mission/pipeline/build.py`, `mission/tests/test_mission.py`, `mission/content.json`, `mission/app.js`, `mission/README.md`, `mission/data/dashboard.json` (rebuilt), `COORDINATION.md` (this claim + log). No other session owns `mission/**` (verified open PRs #7/#26/#31/#72/#73/#84/#85/#86/#87 touch no `mission/` files at claim time). |
 
 ## Session log (`arena/38e4df42-zencoryx2`) — mission duplicate-position and Vercel relay audit
 
@@ -683,3 +683,6 @@ the first forward datapoint this repository will have. Nothing about profitabili
   twice and each time only `COORDINATION.md` conflicted (resolved as a union — both blocks kept).
   Also note: scheduled `kalshi-sync` bot commits land on open PR branches; the branch was rebased onto
   the latest `main` and force-pushed over them (their data refresh is re-produced on `main`).
+
+- **PR #91 merged** at 2026-12-16T16:20:17Z (merge commit `724afdd150c9ea4a36d1a4e5ddea9ce102d7981f`): https://github.com/itchywonton558-del/Zencoryx2/pull/91 . Mission CI, root `test`, and `validate` passed. The Vercel check alone failed with the account-level Hobby build-rate-limit status; this same quota prevented the manual relay deploy as detailed above.
+- **Pages verification:** static site deploy run `49844647601` succeeded on the merge push; `Verify published Pages` run `49844807237` succeeded for merge commit `724afdd1`. Fetched live `mission/data/dashboard.json` and confirmed 10 open positions, 13 collapsed legacy duplicates, 23 intact chained entries, and unchanged head hash. Latest independent Pages build was still running at 16:21:43Z (commit `8734e864`); deployed dashboard JSON already serves the corrected content. Relay quota/redeploy remains unresolved and explicitly flagged.
