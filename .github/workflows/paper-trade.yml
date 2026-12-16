@@ -13,7 +13,7 @@ on:
     branches: ['main', 'arena/**', 'session-**']
     paths:
       - 'tools/paper_trade.py'
-      - '.github/workflows/paper-trade.yml
+      - '.github/workflows/paper-trade.yml'
 
 concurrency:
   group: kalshi-sync-${{ github.ref }}   # serializes with kalshi-sync
