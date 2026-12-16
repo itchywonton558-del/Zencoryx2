@@ -16,9 +16,12 @@
         <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
         <a href="kalshi.html">Kalshi Demo</a>
         <a href="injuries.html">Injuries &amp; Logs</a>
-        <a href="strategy.html">Strategy Lab</a>
+        <a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a>
         <a href="data.html">Data &amp; Arenas</a>
+        <a href="nbaref/index.html">NBA Reference</a>
+        <a href="questions.html">Questions &amp; Answers</a>
         <a href="review.html">Flagged &amp; Review</a>
+        <a href="audit.html">Official-Source Audit</a>
       </nav>
     </div>
   </header>
@@ -29,10 +32,15 @@
         <h1>Flagged for Review, Limitations &amp; Decision Roadmap</h1>
         <p class="subtitle">
           Complete audit log of every discrepancy discovered during line-by-line verification, connected-tool limitations, open questions blocking automated betting, and concrete suggestions for trader decision-making.
+          The full machine-checked audit (tests, provenance spot-checks, CI evidence, irregularities V-01…V-14) is in
+          <a href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/audit/VERIFICATION_REPORT.md" target="_blank" rel="noopener">audit/VERIFICATION_REPORT.md ↗</a>;
+          the decision-by-decision Q&amp;A register is <a href="questions.html">Questions &amp; Answers</a>.
         </p>
       </div>
       <span class="badge badge-warn">Manual Review Register</span>
     </div>
+
+    <div class="banner banner-warn"><strong>F-12 / F-13:</strong> The local paper seed is not an observed Kalshi account balance; a raw luck-gate pass with no per-team z-scores is not evidence of a passing gate. <a href="audit.html">Open the line-by-line official-source audit →</a></div>
 
     <section class="panel" id="security" style="border-left:5px solid var(--danger)">
       <h2>Immediate Security Action — Compromised Demo Credential</h2>
@@ -51,6 +59,34 @@
             <tr><th>Item</th><th>Severity</th><th>Observed Discrepancy / Fact</th><th>Action Taken</th><th>Official Source</th></tr>
           </thead>
           <tbody>
+            <tr class="row-flagged" id="f12">
+              <td>F-12 — Local paper seed vs. demo balance</td>
+              <td><span class="badge badge-warn">Label corrected; account unobserved</span></td>
+              <td><code>data/paper.json</code> sets a local starting balance and balance of <code>1000.0</code>; it contained no trades at audit time. This is not an authenticated Kalshi balance.</td>
+              <td><a href="portfolio.html">Portfolio</a> now labels the seed and ledger separately; the account balance stays blank unless a verified demo response is published.</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi auth ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json" target="_blank" rel="noopener">Paper artifact ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f13">
+              <td>F-13 — Missing per-team luck z-scores</td>
+              <td><span class="badge badge-warn">Flagged for Review</span></td>
+              <td><span id="luck-audit">Flagged for Review — at audit time, raw status reported pass but published 0/30 finite per-team z-scores; this is not proof that the gate passed.</span> <span class="subtext">Status artifact timestamp: <span id="luck-audit-built"></span></span></td>
+              <td>The validator was fixed to fail closed on missing scores; the published pipeline still passes an empty map. The site does not infer a passing gate from absence.</td>
+              <td><a class="src-link" href="https://www.nba.com/standings" target="_blank" rel="noopener">NBA standings ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/validate.py" target="_blank" rel="noopener">Gate code ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f20">
+              <td>F-20 — Dashboard fixture has wrong Dec 16 game IDs</td>
+              <td><span class="badge badge-danger">Flagged for Review</span></td>
+              <td><code>data/dashboard_data.json</code> labels <code>0022600412–0022600415</code> as Dec 16 games. The IDs resolve to Dec 21: SAC@ORL, POR@BKN, CHI@MIA, PHX@MIN. Do not use those fixture projections as Dec 16 picks.</td>
+              <td>Reported to the data owner; upstream table data was not edited. <a href="audit.html#game-ids">See the four official ID cross-checks →</a></td>
+              <td><a class="src-link" href="https://www.nba.com/schedule?date=2026-12-16" target="_blank" rel="noopener">NBA Dec 16 schedule ↗</a> · <a class="src-link" href="https://www.nba.com/game/sac-vs-orl-0022600412" target="_blank" rel="noopener">NBA ID 0412 ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f21">
+              <td>F-21 — Denver/Portland final snapshot is stale</td>
+              <td><span class="badge badge-warn">Flagged for Review</span></td>
+              <td>The historical root artifact still says <code>IN_PROGRESS</code>; the official box score is final: Denver 120, Portland 111. Quarters: <code>24–32–34–30</code> vs. <code>26–19–28–38</code>.</td>
+              <td>Verified independently; root data was not changed. The audit publishes a separate final cross-check, not a trade settlement.</td>
+              <td><a class="src-link" href="https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600367.json" target="_blank" rel="noopener">NBA box score JSON ↗</a> · <a class="src-link" href="https://www.nba.com/game/den-vs-por-0022600367/box-score" target="_blank" rel="noopener">NBA box score ↗</a></td>
+            </tr>
             <tr class="row-flagged">
               <td>Exposed Kalshi Demo Key</td>
               <td><span class="badge badge-danger">Critical</span></td>
@@ -72,12 +108,12 @@
               <td>Verified official final box score (39 pts total, Q1–Q4 <code>34-31-24-28=117</code>)</td>
               <td><a class="src-link" href="https://www.nba.com/game/sas-vs-cle-0022600366/box-score" target="_blank" rel="noopener">SAS@CLE Box ↗</a></td>
             </tr>
-            <tr>
-              <td>Injury PDF Name Typo (<code>MIL</code>)</td>
-              <td><span class="badge badge-info">Resolved</span></td>
-              <td>12:00 AM ET PDF printed <code>Markovic, Bogojlub</code>; fixed to <code>Markovic, Bogoljub</code> in 01:15 AM &amp; 01:30 AM ET PDFs</td>
-              <td>Caught automatically by <code>injury_diff.py</code> (similarity 0.944); 0 status flips</td>
-              <td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf" target="_blank" rel="noopener">12:00 AM PDF ↗</a></td>
+            <tr class="row-flagged" id="f22">
+              <td>F-22 — Injury PDF name drift (<code>MIL</code>)</td>
+              <td><span class="badge badge-warn">Flagged for Review</span></td>
+              <td>Directly fetched reports print <code>Bogoljub</code> at 12:00 AM, <code>Bogojlub</code> at 01:15 AM, <code>Bogoljub</code> at 01:30/01:45 AM and <code>Bogojub</code> at 02:00 AM ET. Status remained Out in those rows.</td>
+              <td>Preserve the official spelling at each revision; do not infer a status change from a name typo.</td>
+              <td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf" target="_blank" rel="noopener">01:15 PDF ↗</a> · <a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_00AM.pdf" target="_blank" rel="noopener">02:00 PDF ↗</a></td>
             </tr>
             <tr>
               <td>Injury PDF Spelling (<code>WAS</code>)</td>
@@ -87,10 +123,10 @@
               <td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf" target="_blank" rel="noopener">01:30 AM PDF ↗</a></td>
             </tr>
             <tr class="row-flagged">
-              <td><code>DEN@POR</code> Unsettled</td>
-              <td><span class="badge badge-warn">Live / Open</span></td>
-              <td>Game <code>0022600367</code> was in Q4 2:45 (<code>115–103</code>) at snapshot time — NOT official final</td>
-              <td>Stored with <code>final_* = null</code>; ledger refuses premature settlement</td>
+              <td><code>DEN@POR</code> — historical live snapshot</td>
+              <td><span class="badge badge-warn">Superseded by official final</span></td>
+              <td>The historical repository snapshot caught Q4 2:45 (<code>115–103</code>); that was not a final. The later official box score is Denver 120, Portland 111.</td>
+              <td>Historical snapshot remains untouched; see F-21 for the verified final and quarter sums.</td>
               <td><a class="src-link" href="https://www.nba.com/game/den-vs-por-0022600367/box-score" target="_blank" rel="noopener">DEN@POR Box ↗</a></td>
             </tr>
             <tr>
@@ -107,7 +143,7 @@
               <td>Both stay compatible with root HTML files; recommend switching Pages source to <em>GitHub Actions</em></td>
               <td><a class="src-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">Pages Docs ↗</a></td>
             </tr>
-            <tr>
+                                    <tr>
               <td>PR #2 Citation Gaps (Resolved)</td>
               <td><span class="badge badge-proj">Closed</span></td>
               <td>Original PR #2 flagged 5 table rows missing HTTPS source links across <code>projection.html</code> &amp; <code>strategy.html</code></td>
@@ -197,9 +233,9 @@
             </tr>
             <tr>
               <td>What is the final verified score of <code>DEN@POR</code> (<code>0022600367</code>)?</td>
-              <td>Snapshot caught Q4 2:45 (<code>115–103</code>)</td>
-              <td>Post-game verified NBA gamebook PDF</td>
-              <td><a class="src-link" href="https://www.nba.com/game/den-vs-por-0022600367" target="_blank" rel="noopener">Check NBA Final ↗</a></td>
+              <td>Official box score: Denver 120, Portland 111; quarter sums match.</td>
+              <td>The repository’s historical live snapshot remains stale; data owner to reconcile, not edited here.</td>
+              <td><a class="src-link" href="https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600367.json" target="_blank" rel="noopener">NBA Final JSON ↗</a></td>
             </tr>
           </tbody>
         </table>
@@ -245,15 +281,15 @@
               <td><b>F-12</b></td>
               <td>Balance shown on early Portfolio drafts came from <code>data/paper.json</code> seed capital ($1,000), not from any account</td>
               <td>Calling seed capital a "balance" is a false claim about money; it is a starting ledger value</td>
-              <td>Portfolio page now labels it <em>seed balance</em> and states the ledger value; real balance only via the token-gated relay (<a class="src-link" href="data/paper.json" target="_blank" rel="noopener">paper.json</a> · <a class="src-link" href="https://docs.kalshi.com/api-reference/portfolio/get-balance" target="_blank" rel="noopener">Kalshi balance API ↗</a>)</td>
-              <td><span class="badge badge-proj">Resolved</span></td>
+              <td>Portfolio page labels the <em>local paper seed</em> and ledger value; no account balance is inferred. Real balance requires a verified token-gated response (<a class="src-link" href="data/paper.json" target="_blank" rel="noopener">paper.json</a> · <a class="src-link" href="https://docs.kalshi.com/api-reference/portfolio/get-balance" target="_blank" rel="noopener">Kalshi balance API ↗</a>)</td>
+              <td><span class="badge badge-warn">Label fixed; account unobserved</span></td>
             </tr>
             <tr>
               <td><b>F-13</b></td>
               <td>Luck gate let strategies through when a team's luck z-score was unavailable</td>
               <td>Missing noise-band data is not evidence of being inside the band; failed open</td>
-              <td>Fail closed in PR #18 — a team without a luck score now blocks the strategy. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/pull/18" target="_blank" rel="noopener">PR #18 ↗</a></td>
-              <td><span class="badge badge-proj">Resolved</span></td>
+              <td>Fail closed in PR #18 — a team without a luck score now blocks the strategy. The published pipeline/status still requires review: see <a href="#f13">F-13</a> for the raw pass without scores. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/pull/18" target="_blank" rel="noopener">PR #18 ↗</a></td>
+              <td><span class="badge badge-warn">Validator fixed; artifact flagged</span></td>
             </tr>
             <tr>
               <td><b>F-14</b></td>
@@ -292,7 +328,7 @@
             </tr>
             <tr>
               <td><b>F-19</b></td>
-              <td>Bet surface remains LOCKED (gates: freshness, finals_verified 0/20, sample_size, beats_market_oos, net_profitable_after_fees fail; provenance, preregistration_frozen, luck_band pass)</td>
+              <td>Bet surface remains LOCKED (gates: freshness, finals_verified 0/20, sample_size, beats_market_oos, net_profitable_after_fees fail; provenance, preregistration_frozen pass; raw luck_band pass flagged in F-13 for missing scores)</td>
               <td>No strategy has beaten the market anchor out of sample net of fees on official data; publishing picks now would be a false claim.</td>
               <td>Accumulate ≥20 verified finals and a walk-forward fold before any pick can publish (see Picks and <code>data/status.json</code>). <a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></td>
               <td><span class="badge badge-warn">Locked by design</span></td>
@@ -317,6 +353,6 @@
     Flagged for Review · Transparency over completeness · Unverified values never fabricated.
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js"></script><script src="audit/review.js"></script>
 </body>
 </html>

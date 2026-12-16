@@ -1,16 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Portfolio — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
-<title>Portfolio · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="portfolio.html" class="active">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
-<main>
-<section class="pagehead"><p class="eyebrow">PAPER / KALSHI DEMO ACCOUNT</p><h1>Portfolio performance.</h1><p>Simulated trades execute only through the gated bet surface, at quoted prices plus the verified Kalshi taker fee, categorised by strategy and type (single / parlay / player-prop combo). Demo-account reads (balance/positions/fills) require env credentials — never browser keys.</p></section>
-<div class="callout" id="portfolio-summary">Loading <code>data/paper.json</code>…</div>
-<div class="banner banner-info"><strong>Demo account reads</strong> — balance, positions, orders, fills and settlements of the Kalshi DEMO account are served by the server-side relay at <code>https://zencoryx2-demo-relay.vercel.app/api/demo?action=health</code> (read-only public actions: <code>markets</code>, <code>events</code>, <code>market</code>, <code>orderbook</code>; token-gated account actions: <code>balance</code>, <code>positions</code>, <code>orders</code>, <code>fills</code>, <code>settlements</code>). The signing key lives only in Vercel environment variables — never in this repository or the browser. <em>Deployment status is tracked in <a href="review.html#live-capture">Flagged for Review (F-14)</a>.</em></div>
-<canvas id="equity-chart" class="chart"></canvas>
-<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Category</th><th>Ticker / selection</th><th>Entry price · fee</th><th>Status · PnL</th><th>Settlement source</th></tr></thead><tbody id="trade-rows"></tbody></table></div>
-<p class="small">Demo API: <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · Auth docs: <a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a>. Trading stays locked unless <code>ALLOW_DEMO_TRADES=1</code> AND gates pass.</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Local paper-ledger portfolio and explicitly unobserved Kalshi demo account values — NBA Decision Lab">
+  <title>Portfolio · NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate &amp; Results</a><a href="injuries.html">Injuries &amp; Minutes</a><a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a><a href="portfolio.html" class="active">Portfolio</a><a href="data.html">Data &amp; Methods</a><a href="suggestions.html">Suggestions</a><a href="questions.html">Questions &amp; Answers</a><a href="nbaref/index.html">NBA Reference</a><a href="review.html">Flagged for Review</a><a href="audit.html">Official-Source Audit</a>
+    </nav>
+  </div></header>
+  <main class="container">
+    <section class="page-header"><div>
+      <p class="kpi-label">PAPER / KALSHI DEMO — READ ONLY</p>
+      <h1>Portfolio performance</h1>
+      <p class="subtitle">This page distinguishes a configurable local paper-ledger seed from a real demo-account response. It does not submit orders, and it does not present simulated balances as observed account funds.</p>
+    </div><a class="btn" href="review.html#f12">Review F-12 / F-13 →</a></section>
 
-<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
-never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
-<script src="app.js"></script><script src="dash.js"></script></body></html>
+    <div class="banner banner-warn" id="portfolio-summary" aria-live="polite">Local paper ledger only — not a Kalshi account balance.</div>
+
+    <section class="panel">
+      <h2>Local ledger vs. Kalshi demo account</h2>
+      <p class="panel-desc">A link documents the API; it is not evidence of an authenticated balance. Unknown values are intentionally blank, not zero.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Metric</th><th>Value</th><th>What it means</th><th>Source / limitation</th></tr></thead>
+        <tbody>
+          <tr><td>Local paper-ledger starting seed</td><td id="paper-seed" class="num"></td><td>Configured repository seed; not deposited funds.</td><td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json">Paper artifact ↗</a></td></tr>
+          <tr><td>Local paper-ledger balance (reported)</td><td id="paper-ledger" class="num"></td><td>Value from the local ledger; it is not an observed Kalshi account balance.</td><td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json">Paper artifact ↗</a></td></tr>
+          <tr class="row-flagged"><td>Kalshi demo account balance</td><td id="paper-account" class="num"></td><td id="paper-account-label">Not observed — blank by design</td><td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys">Kalshi authentication ↗</a></td></tr>
+          <tr><td>Local paper trades recorded</td><td id="paper-trade-count" class="num"></td><td>Artifact count only; does not establish profitability.</td><td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json">Paper artifact ↗</a></td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" id="paper-note">No account data has been observed in this session.</p>
+    </section>
+
+    <div class="banner banner-info"><strong>Demo account relay (separate from the local ledger)</strong> — balance, positions, orders, fills and settlements require a server-side relay and credentials; no authenticated account response was observed by this audit. The upstream relay scaffold is tracked in <a href="review.html#live-capture">F-14</a>. <a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi authentication ↗</a> · <a href="https://external-api.demo.kalshi.co/trade-api/v2">Demo API ↗</a></div>
+
+    <section class="panel">
+      <h2>Paper trades / settlement evidence</h2>
+      <div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Category</th><th>Ticker / selection</th><th>Entry price · fee</th><th>Status · PnL</th><th>Settlement source</th></tr></thead><tbody id="trade-rows"><tr><td colspan="6">No paper trades are recorded in the current local artifact.</td></tr></tbody></table></div>
+      <canvas id="equity-chart" class="chart" aria-label="No observed account equity history" hidden></canvas><p class="small">No equity chart is plotted without timestamped observations. An empty trade history is not a performance result. <a href="https://docs.kalshi.com/getting_started/api_environments">Kalshi demo and production are separate environments ↗</a>.</p>
+    </section>
+
+    <section class="panel"><h2>Execution boundary</h2><p>Trading remains gated. No live or simulated order was placed by this audit; no private key is loaded into this page. The compromised key previously exposed in chat should be revoked/rotated; never paste its replacement into chat or a repository.</p><p><a class="btn" href="audit.html">Official-source audit →</a> <a class="btn" href="review.html">Flagged for Review →</a></p></section>
+  </main>
+  <footer class="site-footer">Research dashboard · Paper/demo only · Unknown values stay blank. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer>
+  <script src="app.js"></script><script src="audit/review.js"></script>
+</body>
+</html>

@@ -19,6 +19,7 @@ from engine.util import normal_ppf, sha256_obj
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS = ROOT / "data" / "snapshots"
+FIXTURES = SNAPSHOTS / "fixtures"   # immutable: the ingestion snapshot cache rotates
 
 
 class TestFees(unittest.TestCase):
@@ -48,8 +49,8 @@ class TestFees(unittest.TestCase):
 
 class TestKalshiParsing(unittest.TestCase):
     def setUp(self):
-        self.book = json.loads((SNAPSHOTS / "kalshi-orderbook-20261216T014900Z.json").read_text())
-        self.markets = json.loads((SNAPSHOTS / "kalshi-markets-20261216T014900Z.json").read_text())
+        self.book = json.loads((FIXTURES / "orderbook.json").read_text())
+        self.markets = json.loads((FIXTURES / "markets.json").read_text())
 
     def test_orderbook_best_prices(self):
         parsed = kalshi.parse_orderbook(self.book)
@@ -117,7 +118,7 @@ class TestSigning(unittest.TestCase):
 
 class TestNBAFeed(unittest.TestCase):
     def setUp(self):
-        self.raw = json.loads((SNAPSHOTS / "nba-scoreboard-20261216T014456Z.json").read_text())
+        self.raw = json.loads((FIXTURES / "scoreboard.json").read_text())
         self.board = nba.parse_scoreboard(self.raw)
 
     def test_parse_scoreboard(self):
@@ -580,6 +581,17 @@ class TestConfigIntegrity(unittest.TestCase):
 class TestFailurePublishing(unittest.TestCase):
     """A failing stage must leave evidence behind, never the previous green record."""
 
+    def test_series_bundle_unwraps_any_depth(self):
+        from engine import site_data
+        row = {"points": [[1, 0.5], [2, 0.6]], "updated_at": "t"}
+        bare = {"KXTEST-A": row}
+        one = {"series": bare, "note": "x"}
+        two = {"series": one, "note": "y"}
+        for payload in (bare, one, two):
+            self.assertEqual(site_data.unwrap_series(payload), bare)
+        self.assertEqual(site_data.unwrap_series({"note": "x"}), {})
+        self.assertEqual(site_data.unwrap_series(None), {})
+
     def test_detect_jumps_accepts_wrapped_and_junk_payloads(self):
         from engine import site_data
         wrapped = {"series": {"KXTEST-A": {"points": [[1, 0.50], [2, 0.62]]}}, "note": "site bundle"}
@@ -610,6 +622,70 @@ class TestFailurePublishing(unittest.TestCase):
             self.assertFalse(log["runs"][0]["ok"])
             status = json.loads((data / "status.json").read_text())
             self.assertEqual(status["last_error"]["stage"], "ingest")
+
+    def test_injury_table_parser_reads_the_verified_layout(self):
+        from engine.nba import parse_injury_text
+        fixture = (
+            "12/16/2026 07:00 (ET) CLE@ORL Cleveland Cavaliers  NOT YET SUBMITTED\n"
+            "12/16/2026 07:00 (ET) CLE@ORL Orlando Magic Banchero, Paolo Out Injury/Illness - Right High Ankle Sprain\n"
+            "GSW@IND Golden State Warriors Porzingis, Kristaps Out Not With Team\n"
+            "GSW@IND Indiana Pacers Haliburton, Tyrese Questionable Injury/Illness - Right Calf Tightness\n"
+            "Jackson, Quenton Out Injury/Illness - Left 5th Metatarsal Fracture\n"
+            "BKN@TOR Toronto Raptors Jackson-Davis, Trayce Out G League - On Assignment\n"
+            "WAS@BOS Boston Celtics White, Derrick Doubtful Rest\n"
+        )
+        rows = parse_injury_text(fixture)
+        self.assertEqual(len(rows), 7)
+        by_player = {r["player"]: r for r in rows if r["player"]}
+        self.assertEqual(by_player["Banchero, Paolo"]["team"], "ORL")
+        self.assertEqual(by_player["Banchero, Paolo"]["status"], "Out")
+        self.assertIn("Ankle Sprain", by_player["Banchero, Paolo"]["reason"])
+        self.assertEqual(by_player["Porzingis, Kristaps"]["reason"], "Not With Team")
+        self.assertEqual(by_player["Jackson-Davis, Trayce"]["team"], "TOR")
+        self.assertEqual(by_player["White, Derrick"]["reason"], "Rest")
+        carried = by_player["Jackson, Quenton"]
+        self.assertTrue(carried["team_inferred"], "a row with no team cell must be marked carried")
+        self.assertEqual(rows[0]["status"], "Not Submitted")
+        self.assertFalse(any(r["verified"] for r in rows), "machine rows are never verified")
+
+    def test_candle_window_is_clamped_not_rejected(self):
+        from engine import kalshi
+        start, end = 1_000_000, 1_000_000 + 60 * 60 * 24 * 30   # 30 days of 1-minute candles
+        s2, e2 = kalshi.clamp_window(start, end, 1)
+        self.assertEqual(e2, end)
+        self.assertLessEqual((e2 - s2) // 1, kalshi.MAX_CANDLE_PERIODS)
+        short = kalshi.clamp_window(end - 600, end, 1)
+        self.assertEqual(short, (end - 600, end), "a legal window must be left alone")
+
+    def test_injury_state_tolerates_a_missing_or_partial_file(self):
+        import tempfile
+        from unittest import mock
+        from engine import cli
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "injuries.json"
+            path.write_text(json.dumps({"parse_error": "no pypdf", "note": "legacy shape"}))
+            with mock.patch.object(cli, "INJURIES", path):
+                state = cli.injury_state()
+            self.assertEqual(state["reports"], [])
+            self.assertEqual(state["latest_parse"], [])
+            self.assertEqual(state["changes"], [])
+            path.write_text("{not json")
+            with mock.patch.object(cli, "INJURIES", path):
+                self.assertEqual(cli.injury_state()["reports"], [])
+
+    def test_injury_links_parsed_from_escaped_and_json_html(self):
+        from engine import config, nba
+        html = ('<a href="https:\/\/ak-static.cms.nba.com\/referee\/injury\/'
+                'Injury-Report_2026-12-16_12_00AM.pdf">x</a>'
+                '{"pdf":"https://ak-static.cms.nba.com/referee/injury/'
+                'Injury-Report_2026-12-15_05_30PM.pdf"}')
+        names = [m.group(0) for m in nba.INJURY_LINK_RE.finditer(html)]
+        self.assertEqual(len(names), 2)
+        m = nba.INJURY_LINK_RE.finditer(html).__next__()
+        url = (f"{config.NBA_INJURY_PDF_HOST}/Injury-Report_{m.group(1)}_"
+               f"{m.group(2)}_{m.group(3)}{m.group(4).upper()}.pdf")
+        self.assertEqual(url, "https://ak-static.cms.nba.com/referee/injury/"
+                               "Injury-Report_2026-12-16_12_00AM.pdf")
 
     def test_http_retries_a_403_under_a_different_profile(self):
         import threading

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool limitations — Zencoryx2</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">Zencoryx2</div>
+  <div class="sub">NBA lines · strategy research · Kalshi paper trading</div>
+  <div class="sec">Overview</div>
+  <a href="index.html">Home</a>
+  <a href="executive-summary.html">Executive summary</a>
+  <div class="sec">Trading</div>
+  <a href="dashboard.html">Live dashboard</a>
+  <a href="picks.html">Picks</a>
+  <a href="strategies.html">Strategies &amp; gates</a>
+  <a href="performance.html">Performance</a>
+  <div class="sec">Evidence</div>
+  <a href="data.html">Data &amp; sources</a>
+  <a href="flagged.html">Flagged for review</a>
+  <div class="sec">Review</div>
+  <a href="suggestions.html">Suggestions</a>
+  <a href="questions.html">Open questions</a>
+  <a href="limitations.html" class="active">Tool limitations</a>
+  <a href="coordination.html">Coordination log</a>
+</nav>
+<main>
+  <h1>Limitations of the connected tools</h1>
+  <p class="lede">Manual-review section: what each requested integration
+  can and cannot do in this project right now, and what that blocks.</p>
+
+  <div class="table-wrap">
+  <table class="data">
+    <caption>Connected-apps status for this session (verified via the
+    connector inventory, 2026-12-16)</caption>
+    <thead><tr><th>Tool</th><th>Status</th><th>What works</th><th>Limitation / what it blocks</th><th>Workaround in place</th><th>Reference</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><b>GitHub</b></td>
+      <td><span class="badge badge-ok">CONNECTED</span></td>
+      <td>Repo push/pull, PRs, Issues, Checks, Releases, Actions, Pages
+      deploys — used for all coordination and the site deploy.</td>
+      <td>None material. Note: GitHub Actions IPs may be rejected by
+      stats.nba.com (403) — recorded as a feed failure, never substituted.</td>
+      <td><a href="https://github.com" target="_blank" rel="noopener">github.com</a></td>
+      <td>Scheduled workflow retries and logs failures with source
+      links.</td>
+    </tr>
+    <tr>
+      <td><b>Vercel</b></td>
+      <td><span class="badge badge-ok">CONNECTED</span></td>
+      <td>Projects, deployments, env vars, domains, webhooks — full tool
+      inventory available (validated credential surface includes
+      list_projects / create_deployment).</td>
+      <td>Not used as the primary host: the requirement is a GitHub Pages
+      site for this repo. Vercel would need its own project + domain
+      decision (an open question). Deploy via Vercel would duplicate the
+      Pages pipeline and risk two divergent copies of the site.</td>
+      <td>GitHub Pages is the single source of truth. Vercel remains
+      available for a future preview/hosting split; do not deploy both
+      without an owner decision.</td>
+      <td><a href="https://github.com" target="_blank" rel="noopener">github.com</a> · <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a></td>
+    </tr>
+    <tr>
+      <td><b>Supabase</b></td>
+      <td><span class="badge badge-warn">NOT CONNECTED</span></td>
+      <td>—</td>
+      <td>No connector session, so no Postgres/auth/realtime could be used.
+      Blocks: server-side persistence of trades, user accounts, realtime
+      price websockets backed by a DB.</td>
+      <td>All state lives in repo files (data/*.json, JSONL ledger) which
+      are hash-chained and diffable in git — arguably better for the
+      tamper-evidence requirement. Revisit if concurrent writers appear.</td>
+      <td><a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a></td>
+    </tr>
+    <tr>
+      <td><b>Linear</b></td>
+      <td><span class="badge badge-warn">NOT CONNECTED</span></td>
+      <td>—</td>
+      <td>No issue tracker integration. Blocks: automatic tickets for
+      flagged items and suggestion follow-up.</td>
+      <td>COORDINATION.md is the task board; the Flagged-for-Review page
+      is the ticket queue; suggestions page has an adoption log column by
+      convention.</td>
+      <td><a href="https://linear.app" target="_blank" rel="noopener">linear.app</a> · <a href="coordination.html">task board</a></td>
+    </tr>
+    <tr>
+      <td><b>Notion</b></td>
+      <td><span class="badge badge-warn">NOT CONNECTED</span></td>
+      <td>—</td>
+      <td>No workspace access. Blocks: mirrored research docs, database
+      views of strategies.</td>
+      <td>The site's Strategies / Questions pages serve as the doc surface;
+      everything ships in-repo so it reviews with the code.</td>
+      <td><a href="https://www.notion.so" target="_blank" rel="noopener">notion.so</a></td>
+    </tr>
+    <tr>
+      <td><b>Google Docs</b></td>
+      <td><span class="badge badge-warn">NOT CONNECTED</span></td>
+      <td>—</td>
+      <td>No document API session. Blocks: shared narrative docs,
+      commenting with outside reviewers.</td>
+      <td>Executive summary + suggestions + questions pages are the
+      narrative layer, versioned in git with reviewable diffs.</td>
+      <td><a href="https://docs.google.com" target="_blank" rel="noopener">docs.google.com</a></td>
+    </tr>
+    <tr>
+      <td><b>Google Sheets</b></td>
+      <td><span class="badge badge-warn">NOT CONNECTED</span></td>
+      <td>—</td>
+      <td>No sheets API session. Blocks: analyst-friendly spreadsheets of
+      picks/results, manual override rows.</td>
+      <td>All tables render on this site from JSON artifacts; CSV export
+      can be added to tools/build_site.py without any Google dependency.</td>
+      <td><a href="https://sheets.google.com" target="_blank" rel="noopener">sheets.google.com</a></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Environment limitations (this build)</h2>
+  <div class="table-wrap">
+  <table class="data">
+    <thead><tr><th>Limitation</th><th>Impact</th><th>Status</th><th>Reference</th></tr></thead>
+    <tbody>
+    <tr><td>Build sandbox egress limited to github.com / npm / pypi</td>
+        <td>Live Kalshi + NBA fetches fail here; dashboard shows labeled
+        SIMULATED data; official tables show "no data retrieved".</td>
+        <td><span class="badge badge-warn">WORKAROUND</span> — scheduled
+        GitHub Actions run the collectors with full network; every failure
+        is logged with its official source link.</td>
+        <td><a href="flagged.html">flagged items</a> · <a href="https://trading-api.readme.io/reference" target="_blank" rel="noopener">Kalshi API docs</a></td></tr>
+    <tr><td>Only the demo (paper) Kalshi key exists in this project</td>
+        <td>Everything is paper/simulated by design; no live money path
+        exists in the code.</td>
+        <td><span class="badge badge-ok">BY DESIGN</span></td>
+        <td><a href="https://trading-api.readme.io/reference/authentication" target="_blank" rel="noopener">auth docs</a></td></tr>
+    <tr><td>Secrets hygiene: the Ed25519 private key is gitignored
+        (secrets/kalshi_demo_key.pem or env var)</td>
+        <td>CI runs that need the key must inject it as a secret; local
+        runs read the file.</td>
+        <td><span class="badge badge-ok">ENFORCED</span> — see
+        .gitignore</td>
+        <td><a href="https://github.com" target="_blank" rel="noopener">github.com</a></td></tr>
+    <tr><td>News/causal attribution for sharp moves</td>
+        <td>No verified news feed wired; cause links stay UNVERIFIED.</td>
+        <td><span class="badge badge-warn">OPEN</span> — see suggestions
+        and flagged pages.</td>
+        <td><a href="suggestions.html">suggestions</a> ·
+        <a href="flagged.html">flagged</a> ·
+        <a href="https://www.nba.com/news" target="_blank" rel="noopener">nba.com/news</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Log of attempted resolutions</h2>
+  <ul>
+    <li>Supabase/Linear/Notion/Google gaps were re-checked against the
+    session's connector inventory before publishing this page — they are
+    off, not broken; enabling them in Arena unlocks the workarounds'
+    replacements.</li>
+    <li>Network failures against official NBA/Kalshi endpoints are retried
+    by the scheduled workflow and recorded in
+    <code>data/provenance/latest_manifest.json</code> — no silent
+    fallback to unofficial data.</li>
+    <li>Fee-rate, arena coordinates, scale priors: each is a declared
+    constant with a Flagged entry rather than a silently assumed
+    number.</li>
+  </ul>
+
+  <footer>Connected-apps statuses reflect this session's connector
+  inventory; re-verify after enabling any app.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+  "passed": false,
+  "required": [
+    "schedule",
+    "standings",
+    "team_stats_traditional",
+    "team_stats_opponent",
+    "team_stats_advanced",
+    "injury_report"
+  ],
+  "failures": [
+    {
+      "feed": "schedule",
+      "reason": "failed: HTTP 403 for https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json age=Noneh limit=26h",
+      "source": "https://www.nba.com/schedule"
+    },
+    {
+      "feed": "standings",
+      "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0) age=Noneh limit=12h",
+      "source": "https://www.nba.com/standings"
+    },
+    {
+      "feed": "team_stats_traditional",
+      "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0) age=Noneh limit=26h",
+      "source": "https://www.nba.com/stats/teams/traditional"
+    },
+    {
+      "feed": "team_stats_opponent",
+      "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0) age=Noneh limit=26h",
+      "source": "https://www.nba.com/stats/teams/opponent"
+    },
+    {
+      "feed": "team_stats_advanced",
+      "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0) age=Noneh limit=26h",
+      "source": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "feed": "injury_report",
+      "reason": "failed: HTTP 403 for https://cdn.nba.com/static/json/liveData/injury_report/injuryReport.json age=Noneh limit=18h",
+      "source": "https://official.nba.com/nba-injury-report-2026-27-season/"
+    }
+  ],
+  "checked_at": "2026-12-16T09:20:52.646786+00:00",
+  "records": [
+    {
+      "feed": "schedule",
+      "source_name": "NBA official schedule",
+      "source_page": "https://www.nba.com/schedule",
+      "source_json": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+      "retrieved_at": "2026-12-16T09:19:52.180854+00:00",
+      "status": "failed",
+      "http_status": null,
+      "sha256": null,
+      "age_hours": null,
+      "freshness_limit_h": 26,
+      "passed": false,
+      "error": "HTTP 403 for https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+      "notes": "",
+      "payload_keys": []
+    },
+    {
+      "feed": "standings",
+      "source_name": "NBA official standings",
+      "source_page": "https://www.nba.com/standings",
+      "source_json": "https://stats.nba.com/stats/leaguestandingsv3",
+      "retrieved_at": "2026-12-16T09:20:07.289154+00:00",
+      "status": "failed",
+      "http_status": null,
+      "sha256": null,
+      "age_hours": null,
+      "freshness_limit_h": 12,
+      "passed": false,
+      "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0)",
+      "notes": "",
+      "payload_keys": []
+    },
+    {
+      "feed": "team_stats_traditional",
+      "source_name": "NBA team stats \u2014 traditional",
+      "source_page": "https://www.nba.com/stats/teams/traditional",
+      "source_json": "https://stats.nba.com/stats/teamstats",
+      "retrieved_at": "2026-12-16T09:20:22.330764+00:00",
+      "status": "failed",
+      "http_status": null,
+      "sha256": null,
+      "age_hours": null,
+      "freshness_limit_h": 26,
+      "passed": false,
+      "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0)",
+      "notes": "",
+      "payload_keys": []
+    },
+    {
+      "feed": "team_stats_opponent",
+      "source_name": "NBA team stats \u2014 opponent",
+      "source_page": "https://www.nba.com/stats/teams/opponent",
+      "source_json": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Opponent",
+      "retrieved_at": "2026-12-16T09:20:37.401910+00:00",
+      "status": "failed",
+      "http_status": null,
+      "sha256": null,
+      "age_hours": null,
+      "freshness_limit_h": 26,
+      "passed": false,
+      "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0)",
+      "notes": "",
+      "payload_keys": []
+    },
+    {
+      "feed": "team_stats_advanced",
+      "source_name": "NBA team stats \u2014 advanced",
+      "source_page": "https://www.nba.com/stats/teams/advanced",
+      "source_json": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Advanced",
+      "retrieved_at": "2026-12-16T09:20:52.443943+00:00",
+      "status": "failed",
+      "http_status": null,
+      "sha256": null,
+      "age_hours": null,
+      "freshness_limit_h": 26,
+      "passed": false,
+      "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=15.0)",
+      "notes": "",
+      "payload_keys": []
+    },
+    {
+      "feed": "injury_report",
+      "source_name": "NBA official injury report",
+      "source_page": "https://official.nba.com/nba-injury-report-2026-27-season/",
+      "source_json": "https://cdn.nba.com/static/json/liveData/injury_report/injuryReport.json",
+      "retrieved_at": "2026-12-16T09:20:52.579065+00:00",
+      "status": "failed",
+      "http_status": null,
+      "sha256": null,
+      "age_hours": null,
+      "freshness_limit_h": 18,
+      "passed": false,
+      "error": "HTTP 403 for https://cdn.nba.com/static/json/liveData/injury_report/injuryReport.json",
+      "notes": "",
+      "payload_keys": []
+    },
+    {
+      "feed": "schedule",
+      "source_name": "NBA official schedule",
+      "source_page": "https://www.nba.com/schedule",
+      "source_json": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+      "retrieved_at": "2026-12-16T09:20:52.646034+00:00",
+      "status": "failed",
+      "http_status": null,
+      "sha256": null,
+      "age_hours": null,
+      "freshness_limit_h": 26,
+      "passed": false,
+      "error": "HTTP 403 for https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+      "notes": "",
+      "payload_keys": []
+    }
+  ]
+}

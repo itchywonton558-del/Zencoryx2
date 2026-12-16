@@ -79,6 +79,30 @@
       "why": "It is the only way to publish promptly without pretending an unverified number is true.",
       "effort": "low",
       "status": "implemented"
+    },
+    {
+      "id": "SG-LIVE-1",
+      "area": "Integration",
+      "suggestion": "Link this desk from the repository root navigation (or promote it to the root) once the other sessions' dashboards settle.",
+      "why": "The desk is published at /desk/ and is not linked from the root page, so a reader landing on the site sees the older static dashboard.",
+      "effort": "low",
+      "status": "proposed"
+    },
+    {
+      "id": "SG-LIVE-2",
+      "area": "Data",
+      "suggestion": "Run the ingest on a self-hosted runner (or a licensed feed) so official scoreboard, schedule and box scores stop failing at 403.",
+      "why": "Everything downstream of official finals - ratings, projections, settlement by box score - is blocked by egress policy, not by code.",
+      "effort": "high",
+      "status": "proposed"
+    },
+    {
+      "id": "SG-LIVE-3",
+      "area": "Data",
+      "suggestion": "Keep the weekly reachability probe and publish it, so a change in CDN policy is noticed as a diff instead of a silent data outage.",
+      "why": "The probe is what turned 'the pipeline is broken' into 'the CDN blocks runners'.",
+      "effort": "low",
+      "status": "implemented"
     }
   ],
   "changelog": [
@@ -107,7 +131,7 @@
       "change": "Rebuilt the site as a dashboard: live board with time-axis price charts, liquidity ladder, strategies, portfolio, validation, injuries, results, questions, suggestions, limitations and a flagged-for-review page."
     }
   ],
-  "count": 10,
-  "generated_at": "2026-12-16T07:21:18Z",
+  "count": 13,
+  "generated_at": "2026-12-16T08:11:44Z",
   "how_to_review": "Each suggestion has a status. 'proposed' means it is a decision for a human; 'implemented' means the code and data path exist in this repository."
 }

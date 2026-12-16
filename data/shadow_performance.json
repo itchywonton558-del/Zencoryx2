@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-16T08:37:21.638167+00:00",
+  "mode": "shadow-simulated",
+  "starting_balance": 1000.0,
+  "balance": 1000.0,
+  "open_trades": 0,
+  "settled_trades": 0,
+  "total_pnl": 0,
+  "total_fees": 0,
+  "equity_path": [
+    1000.0
+  ],
+  "max_drawdown": 0.0,
+  "equity_path_note": "settled PnL only, in settlement order (open-position cost is excluded until settlement); balance includes open-position cost",
+  "by_strategy": {},
+  "by_category": {},
+  "signal_attempts": {},
+  "calibration_sk3": null,
+  "ledger_verify": {
+    "ok": true,
+    "entries": 0,
+    "problems": []
+  },
+  "flags": [
+    "No settled trades yet \u2014 performance cannot be evaluated until mapped markets resolve.",
+    "SK3_MODEL_VALUE idle until data/projections.json exists (NBA feed gates currently failing) \u2014 fail closed, nothing invented.",
+    "Four single-game strategies (SK1-SK4) are tested simultaneously \u2014 multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.",
+    "Parlay (S3) and player-prop combo (S4) execution remains blocked: needs measured rho from settled samples and mapped combo/prop markets \u2014 see strategy.html.",
+    "Shadow mode: simulated fills against live demo quotes; no orders are sent to the exchange and no demo-account credentials are used."
+  ],
+  "source_urls": {
+    "kalshi_demo_api": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "kalshi_fee_schedule": "https://docs.kalshi.com/trading/fees",
+    "nba_schedule": "https://www.nba.com/schedule",
+    "nba_injury_report": "https://official.nba.com/nba-injury-report/"
+  }
+}

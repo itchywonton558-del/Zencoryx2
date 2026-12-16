@@ -1,0 +1,29 @@
+{
+  "id": "H1",
+  "name": "Favorite-longshot bias (buy NO on longshots)",
+  "status": "preregistered",
+  "frozen_at": "2026-12-16T07:45:00Z",
+  "hypothesis_ref": "strategies/hypotheses.md#h1--favoritelongshot-bias-in-nba-game-markets",
+  "signal": {
+    "market": "Kalshi NBA single-game winner series KXNBAGAME",
+    "condition": "YES ask <= 0.12 (longshot) and market has >= 2h to close and top-of-book NO depth >= 50 contracts",
+    "action": "BUY NO at ask",
+    "size_contracts": 5
+  },
+  "thresholds": {
+    "longshot_max_yes_price": 0.12,
+    "min_edge_vs_model_cents": 3,
+    "max_estimator_disagreement_pp": 8,
+    "min_no_depth": 50
+  },
+  "universe": "Current-season (2026-27) regular-season Kalshi NBA single-game winner markets, demo account only",
+  "settlement_rule": "Settle YES iff official NBA final score (cdn.nba.com/boxscore, gameStatus=3, quarter sums verified) awards the game to the YES side; cross-check Kalshi market.result; disagreement => flag, no publish. PnL per contract = settlement_value - price_paid (cents), fees excluded and separately reported.",
+  "kill_criteria": [
+    "n < 100 settled => no profitability claim (report insufficient_n)",
+    "buy-NO ROI z-score vs break-even within +/-1.96 after n>=100 => reject as luck",
+    "out-of-sample Brier not better than market-implied baseline => reject",
+    "per-team luck |z| >= 2.5 for teams driving >=30% of PnL => refuse publication"
+  ],
+  "gates_required": ["prereg_frozen", "min_sample", "luck_band", "disagreement_gate", "freshness_kalshi", "freshness_nba_results"],
+  "notes": "Entry in backtest = last_price_dollars close-price approximation; live trading uses real ask. Fees not modeled in backtest."
+}

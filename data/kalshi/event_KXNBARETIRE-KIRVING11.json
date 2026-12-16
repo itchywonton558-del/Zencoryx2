@@ -1,0 +1,341 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-16T08:48:04Z",
+  "elapsed_ms": 85,
+  "response_sha256": "767607a0e21ebb1d291831f87c08dd274bec4e52289660eb0458905e319b9ab2",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "",
+   "event_ticker": "KXNBARETIRE-KIRVING11",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-07-25T19:38:44.906416Z",
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Retirement"
+   },
+   "series_ticker": "KXNBARETIRE",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "Sports Illustrated",
+     "url": "https://www.si.com"
+    },
+    {
+     "name": "Fox Sports",
+     "url": "https://foxsports.com"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "NBC Sports",
+     "url": "https://www.nbcsports.com"
+    },
+    {
+     "name": "CBS Sports",
+     "url": "https://www.cbssports.com"
+    },
+    {
+     "name": "The Athletic",
+     "url": "https://theathletic.com"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com/"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com"
+    },
+    {
+     "name": "ABC",
+     "url": "https://abcnews.go.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    }
+   ],
+   "sub_title": "Kyrie Irving",
+   "title": "Kyrie Irving: Retirement"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-10-20T19:20:51Z",
+    "created_time": "2026-05-27T18:17:34.60606Z",
+    "custom_strike": {
+     "basketball_player": "c397aaf3-768c-48f2-9a6a-83d15e153123"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2026-27 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KIRVING11",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0200",
+    "latest_expiration_time": "2026-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2026-27 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-11-15T15:00:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-05-27T18:46:27Z",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "no",
+    "rules_primary": "If Kyrie Irving announces his retirement from the NBA before the 2026-27 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "settlement_ts": "2026-10-20T19:53:38.857678Z",
+    "settlement_value_dollars": "0.0000",
+    "status": "finalized",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KIRVING11-2627",
+    "title": "Will Kyrie Irving announce his retirement before the 2026-27 NBA season?",
+    "updated_time": "2026-10-20T19:53:38.96284Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.18",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2026-27 season"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-11-15T04:59:00Z",
+    "created_time": "2026-05-27T18:17:34.60606Z",
+    "custom_strike": {
+     "basketball_player": "c397aaf3-768c-48f2-9a6a-83d15e153123"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2027-28 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KIRVING11",
+    "exchange_index": 0,
+    "expected_expiration_time": "2027-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0200",
+    "latest_expiration_time": "2027-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2027-28 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2027-11-15T15:00:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-05-27T18:46:27Z",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Kyrie Irving announces his retirement from the NBA before the 2027-28 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KIRVING11-2728",
+    "title": "Will Kyrie Irving announce his retirement before the 2027-28 NBA season?",
+    "updated_time": "2026-05-27T18:46:27.403511Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.18",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2027-28 season"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2028-11-15T04:59:00Z",
+    "created_time": "2026-05-27T18:17:34.60606Z",
+    "custom_strike": {
+     "basketball_player": "c397aaf3-768c-48f2-9a6a-83d15e153123"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2028-29 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KIRVING11",
+    "exchange_index": 0,
+    "expected_expiration_time": "2028-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0200",
+    "latest_expiration_time": "2028-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2028-29 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2028-11-15T15:00:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-05-27T18:46:27Z",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Kyrie Irving announces his retirement from the NBA before the 2028-29 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KIRVING11-2829",
+    "title": "Will Kyrie Irving announce his retirement before the 2028-29 NBA season?",
+    "updated_time": "2026-05-27T18:46:27.403511Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.18",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2028-29 season"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2029-11-15T04:59:00Z",
+    "created_time": "2026-05-27T18:17:34.60606Z",
+    "custom_strike": {
+     "basketball_player": "c397aaf3-768c-48f2-9a6a-83d15e153123"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2029-30 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KIRVING11",
+    "exchange_index": 0,
+    "expected_expiration_time": "2029-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0200",
+    "latest_expiration_time": "2029-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2029-30 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2029-11-15T15:00:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-05-27T18:46:27Z",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Kyrie Irving announces his retirement from the NBA before the 2029-30 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KIRVING11-2930",
+    "title": "Will Kyrie Irving announce his retirement before the 2029-30 NBA season?",
+    "updated_time": "2026-05-27T18:46:27.403511Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.18",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2029-30 season"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2030-11-15T04:59:00Z",
+    "created_time": "2026-05-27T18:17:34.60606Z",
+    "custom_strike": {
+     "basketball_player": "c397aaf3-768c-48f2-9a6a-83d15e153123"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2030-31 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KIRVING11",
+    "exchange_index": 0,
+    "expected_expiration_time": "2029-11-15T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.9000",
+    "latest_expiration_time": "2030-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2030-31 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2030-11-15T15:00:00Z",
+    "open_interest_fp": "0.01",
+    "open_time": "2026-05-27T18:46:27Z",
+    "previous_price_dollars": "0.9000",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Kyrie Irving announces his retirement from the NBA before the 2030-31 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KIRVING11-3031",
+    "title": "Will Kyrie Irving announce his retirement before the 2030-31 NBA season?",
+    "updated_time": "2026-05-27T18:46:27.403511Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.19",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2030-31 season"
+   }
+  ]
+ }
+}

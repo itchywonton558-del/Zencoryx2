@@ -196,9 +196,7 @@ def rest_features(games: list[dict], team: str, on_date: str) -> dict:
 # --------------------------------------------------------------------------------------------
 def cmd_ingest(args) -> dict:
     run = Run("ingest")
-    raw_series = read_json(SERIES) or {}
-    series = raw_series.get("series") if isinstance(raw_series.get("series"), dict) else raw_series
-    series = {k: v for k, v in (series or {}).items() if isinstance(v, dict)}
+    series = site_data.unwrap_series(read_json(SERIES) or {})
     client = kalshi.KalshiClient()
 
     market_rows: list[dict] = []
@@ -212,28 +210,50 @@ def cmd_ingest(args) -> dict:
                 "kalshi markets", f"{client.base}/markets", 200, now_iso(),
                 {"markets": []})
             return "no open KXNBA* markets in this environment right now"
+        # Candles only exist for markets that actually trade; prop markets are usually empty,
+        # so prioritise the most active contracts instead of the first page order.
+        def _activity(m: dict) -> float:
+            return float(m.get("volume") or 0) + float(m.get("open_interest") or 0)
+
+        by_activity = sorted(raw, key=_activity, reverse=True)
         books = {}
-        for m in raw[:10]:
+        for m in by_activity[:10]:
             try:
                 books[m["ticker"]] = client.orderbook(m["ticker"], depth=5)
             except Exception as exc:
                 run.step(f"orderbook {m['ticker']}", False, "unavailable", error=str(exc)[:200])
         now = epoch_s()
-        start = now - 6 * 3600
-        for m in raw[:6]:
-            try:
-                candles = client.candlesticks(m["series_ticker"], m["ticker"], start, now, 1)
-                site_data.upsert_series(series, m["ticker"],
-                                        site_data.to_series_points(candles))
-            except Exception as exc:
-                run.step(f"candlesticks {m['ticker']}", False, "unavailable", error=str(exc)[:200])
+        tracked = 0
+        # Minute candles exist only where contracts traded; a market with no prints still has
+        # hourly candles from quote updates, so fall back before giving up on it.
+        windows = ((6 * 3600, 1), (7 * 86400, 60))
+        for m in by_activity[:14]:
+            points: list[list] = []
+            for span, interval in windows:
+                try:
+                    candles = client.candlesticks(m["series_ticker"], m["ticker"],
+                                                  now - span, now, interval)
+                except Exception as exc:
+                    run.step(f"candlesticks {m['ticker']}", False, "unavailable",
+                             error=str(exc)[:200])
+                    continue
+                points = site_data.to_series_points(candles)
+                if points:
+                    break
+            if points:
+                site_data.upsert_series(series, m["ticker"], points)
+                tracked += 1
+            else:
+                run.step(f"candlesticks {m['ticker']}", True, "no prints in window")
         market_rows.extend(site_data.market_row(m, book=books.get(m["ticker"])) for m in raw)
         snapshot("kalshi-markets", {"markets": raw})
         last = client.calls[-1] if client.calls else {}
         run.prov["kalshi markets"] = meta_for(
             "kalshi markets", f"{client.base}/markets", last.get("status", 200),
             last.get("retrieved_at"), {"markets": market_rows})
-        return f"{len(market_rows)} open NBA markets, {len(books)} books, {len(series)} series tracked"
+        points = sum(len(v.get("points") or []) for v in series.values())
+        return (f"{len(market_rows)} open NBA markets, {len(books)} books, "
+                f"{tracked} series with candles ({points} points)")
 
     run.guard("kalshi markets + books + candles", _markets, source="https://docs.kalshi.com/api-reference/market/get-markets")
 
@@ -288,7 +308,7 @@ def cmd_ingest(args) -> dict:
         run.prov["nba injury report index"] = meta
         if not links:
             raise RuntimeError(meta.get("error") or "no injury-report links found")
-        existing = read_json(INJURIES) or {"reports": [], "latest_parse": [], "changes": []}
+        existing = injury_state()
         known = {(r.get("url"), r.get("sha256")) for r in existing.get("reports", [])}
         stored = 0
         parsed_rows: list[dict] = []
@@ -897,7 +917,7 @@ def cmd_build(args) -> dict:
     site_data.write_site(DATA, "slate.json", slate)
     site_data.write_site(DATA, "injuries.json", injuries)
     site_data.write_site(DATA, "markets.json", markets)
-    series_payload = read_json(SERIES) or {}
+    series_payload = site_data.unwrap_series(read_json(SERIES) or {})
     site_data.write_site(DATA, "series.json", {"series": series_payload,
                                                "note": "one point per tracked contract per minute"})
     site_data.write_site(DATA, "jumps.json", read_json(DATA / "jumps.json") or
@@ -957,6 +977,20 @@ def cmd_demo(args) -> dict:
     write_json(demo_dir / "status.json", {"synthetic": True, "note": "synthetic UI fixture"})
     print(f"wrote synthetic fixture: {len(series)} series, {len(jumps)} jumps")
     return {"series": len(series), "jumps": len(jumps)}
+
+
+def injury_state() -> dict:
+    """Load data/injuries.json and guarantee the keys the ingest path appends to."""
+    state = read_json(INJURIES)
+    if not isinstance(state, dict):
+        state = {}
+    state.setdefault("reports", [])
+    state.setdefault("latest_parse", [])
+    state.setdefault("changes", [])
+    state["reports"] = [r for r in state["reports"] if isinstance(r, dict)]
+    state["latest_parse"] = [r for r in state["latest_parse"] if isinstance(r, dict)]
+    state["changes"] = [c for c in state["changes"] if isinstance(c, dict)]
+    return state
 
 
 def _record_stage_failure(stage: str, exc: BaseException) -> None:

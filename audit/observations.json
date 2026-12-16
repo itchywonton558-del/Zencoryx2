@@ -1,0 +1,59 @@
+{
+  "dataset": "official_source_cross_checks",
+  "checked_at_utc": "2026-12-16T07:22:28Z",
+  "scope": "Independent, point-in-time public-source cross-checks; no authenticated account access, order, or strategy-profitability claim.",
+  "source_policy": "Every data row below links an official HTTPS source. A link alone is not verification; checked observations are distinguished from missing data.",
+  "review_flags": {"F-12": "Configured local paper seed vs. unobserved demo account", "F-13": "Raw luck pass without finite per-team z-scores", "F-20": "Wrong Dec 16 fixture IDs; provisional F-15 renamed after PR #35", "F-21": "Stale Denver/Portland final snapshot; provisional F-16 renamed after PR #35", "F-22": "Injury PDF name drift; provisional F-17 renamed after PR #35"},
+  "sources": [
+    {"id": "nba_schedule", "url": "https://www.nba.com/schedule?date=2026-12-16", "checked": true, "scope": "Dec 16 schedule, 13 games; Dec 15 finals also displayed"},
+    {"id": "nba_standings", "url": "https://www.nba.com/standings", "checked": true, "scope": "2026-27 standings, 30 teams"},
+    {"id": "nba_traditional", "url": "https://www.nba.com/stats/teams/traditional", "checked": true, "scope": "Official traditional team statistics page"},
+    {"id": "nba_opponent", "url": "https://www.nba.com/stats/teams/opponent", "checked": true, "scope": "Official opponent team statistics page"},
+    {"id": "nba_advanced", "url": "https://www.nba.com/stats/teams/advanced", "checked": true, "scope": "Official advanced team statistics page"},
+    {"id": "nba_injuries", "url": "https://www.nba.com/players/injury-report", "checked": true, "scope": "Official revision index and reporting cadence"},
+    {"id": "kalshi_environments", "url": "https://docs.kalshi.com/getting_started/api_environments", "checked": true, "scope": "Demo and production are separate; credentials are environment-specific"},
+    {"id": "kalshi_auth", "url": "https://docs.kalshi.com/getting_started/api_keys", "checked": true, "scope": "Authentication and server-side private-key handling"},
+    {"id": "kalshi_orderbook", "url": "https://docs.kalshi.com/api-reference/market/get-market-orderbook", "checked": true, "scope": "YES/NO bids; fixed-point order book format"},
+    {"id": "kalshi_websocket", "url": "https://docs.kalshi.com/getting_started/quick_start_websockets", "checked": true, "scope": "WebSocket authentication and public/private channel classification"},
+    {"id": "kalshi_demo_series", "url": "https://demo-api.kalshi.co/trade-api/v2/series/KXNBAGAME", "checked": true, "scope": "Public NBA Game series; unauthenticated"},
+    {"id": "kalshi_demo_events", "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=1", "checked": true, "scope": "Public demo events; unauthenticated snapshot, not continuous"}
+  ],
+  "finals": [
+    {"game_id": "0022600366", "date": "2026-12-15", "away": "SAS", "home": "CLE", "status": "FINAL", "nba_game_status": 3, "final_away": 117, "final_home": 113, "quarters_away": [34, 31, 24, 28], "quarters_home": [34, 25, 28, 26], "source_url": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600366.json", "page_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score", "source_meta_time": "2026-12-16 01:24:08.072237", "verified": true},
+    {"game_id": "0022600367", "date": "2026-12-15", "away": "DEN", "home": "POR", "status": "FINAL", "nba_game_status": 3, "final_away": 120, "final_home": 111, "quarters_away": [24, 32, 34, 30], "quarters_home": [26, 19, 28, 38], "source_url": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600367.json", "page_url": "https://www.nba.com/game/den-vs-por-0022600367/box-score", "source_meta_time": "2026-12-16 01:59:55.087022", "verified": true}
+  ],
+  "schedule_dec16": [
+    {"game_id": "0022600368", "date": "2026-12-16", "tip_et": "19:00", "away": "WAS", "home": "BOS", "source_url": "https://www.nba.com/game/was-vs-bos-0022600368"},
+    {"game_id": "0022600369", "date": "2026-12-16", "tip_et": "19:00", "away": "LAC", "home": "CHA", "source_url": "https://www.nba.com/game/lac-vs-cha-0022600369"},
+    {"game_id": "0022600370", "date": "2026-12-16", "tip_et": "19:00", "away": "PHX", "home": "DET", "source_url": "https://www.nba.com/game/phx-vs-det-0022600370"},
+    {"game_id": "0022600371", "date": "2026-12-16", "tip_et": "19:00", "away": "GSW", "home": "IND", "source_url": "https://www.nba.com/game/gsw-vs-ind-0022600371"},
+    {"game_id": "0022600372", "date": "2026-12-16", "tip_et": "19:00", "away": "CLE", "home": "ORL", "source_url": "https://www.nba.com/game/cle-vs-orl-0022600372"},
+    {"game_id": "0022600373", "date": "2026-12-16", "tip_et": "19:30", "away": "DAL", "home": "BKN", "source_url": "https://www.nba.com/game/dal-vs-bkn-0022600373"},
+    {"game_id": "0022600374", "date": "2026-12-16", "tip_et": "19:30", "away": "SAS", "home": "TOR", "source_url": "https://www.nba.com/game/sas-vs-tor-0022600374"},
+    {"game_id": "0022600375", "date": "2026-12-16", "tip_et": "20:00", "away": "UTA", "home": "CHI", "source_url": "https://www.nba.com/game/uta-vs-chi-0022600375"},
+    {"game_id": "0022600376", "date": "2026-12-16", "tip_et": "20:00", "away": "MIA", "home": "MEM", "source_url": "https://www.nba.com/game/mia-vs-mem-0022600376"},
+    {"game_id": "0022600377", "date": "2026-12-16", "tip_et": "20:00", "away": "NYK", "home": "NOP", "source_url": "https://www.nba.com/game/nyk-vs-nop-0022600377"},
+    {"game_id": "0022600378", "date": "2026-12-16", "tip_et": "20:00", "away": "SAC", "home": "OKC", "source_url": "https://www.nba.com/game/sac-vs-okc-0022600378"},
+    {"game_id": "0022600379", "date": "2026-12-16", "tip_et": "20:30", "away": "MIL", "home": "HOU", "source_url": "https://www.nba.com/game/mil-vs-hou-0022600379"},
+    {"game_id": "0022600380", "date": "2026-12-16", "tip_et": "21:30", "away": "LAL", "home": "MIN", "source_url": "https://www.nba.com/game/lal-vs-min-0022600380"}
+  ],
+  "id_mismatches": [
+    {"game_id": "0022600412", "stored_matchup": "CLE @ BOS", "stored_date": "2026-12-16", "official_matchup": "SAC @ ORL", "official_date": "2026-12-21", "source_url": "https://www.nba.com/game/sac-vs-orl-0022600412", "schedule_url": "https://www.nba.com/schedule?date=2026-12-16"},
+    {"game_id": "0022600413", "stored_matchup": "NYK @ MEM", "stored_date": "2026-12-16", "official_matchup": "POR @ BKN", "official_date": "2026-12-21", "source_url": "https://www.nba.com/game/por-vs-bkn-0022600413", "schedule_url": "https://www.nba.com/schedule?date=2026-12-16"},
+    {"game_id": "0022600414", "stored_matchup": "OKC @ DEN", "stored_date": "2026-12-16", "official_matchup": "CHI @ MIA", "official_date": "2026-12-21", "source_url": "https://www.nba.com/game/chi-vs-mia-0022600414", "schedule_url": "https://www.nba.com/schedule?date=2026-12-16"},
+    {"game_id": "0022600415", "stored_matchup": "LAL @ GSW", "stored_date": "2026-12-16", "official_matchup": "PHX @ MIN", "official_date": "2026-12-21", "source_url": "https://www.nba.com/game/phx-vs-min-0022600415", "schedule_url": "https://www.nba.com/schedule?date=2026-12-16"}
+  ],
+  "injury_name_revisions": [
+    {"team": "MIL", "report_et": "2026-12-16T00:00:00-05:00", "name_as_printed": "Markovic, Bogoljub", "status": "Out", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf"},
+    {"team": "MIL", "report_et": "2026-12-16T01:15:00-05:00", "name_as_printed": "Markovic, Bogojlub", "status": "Out", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf"},
+    {"team": "MIL", "report_et": "2026-12-16T01:30:00-05:00", "name_as_printed": "Markovic, Bogoljub", "status": "Out", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"team": "MIL", "report_et": "2026-12-16T01:45:00-05:00", "name_as_printed": "Markovic, Bogoljub", "status": "Out", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_45AM.pdf"},
+    {"team": "MIL", "report_et": "2026-12-16T02:00:00-05:00", "name_as_printed": "Markovic, Bogojub", "status": "Out", "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_00AM.pdf"}
+  ],
+  "limitations": [
+    {"id": "account", "value": null, "status": "Flagged for Review", "note": "No authenticated Kalshi demo balance, positions, or fills were observed. The exposed key was not used.", "source_url": "https://docs.kalshi.com/getting_started/api_keys"},
+    {"id": "trades", "value": null, "status": "Flagged for Review", "note": "No order or paper trade was placed by this audit; no profitability claim.", "source_url": "https://docs.kalshi.com/getting_started/quick_start_create_order"},
+    {"id": "continuous_feed", "value": null, "status": "Flagged for Review", "note": "Public snapshots are not a continuous feed; seconds/minutes/hours history and jump causality were not inferred here.", "source_url": "https://docs.kalshi.com/getting_started/quick_start_websockets"},
+    {"id": "luck_gate", "value": null, "status": "Flagged for Review", "note": "The published status artifact reports a pass but does not publish finite per-team luck z-scores; this audit does not treat absence as a pass.", "source_url": "https://www.nba.com/standings"}
+  ]
+}

@@ -29,7 +29,14 @@ EXEC_SUMMARY = [
             "scores from the same payload.",
             "Real Kalshi demo NBA markets exist for the 2026-12-16 SAC@OKC game; a real order book was "
             "captured (YES 0.13 bid, three levels of 561.88 contracts).",
-            "The official injury-report index and PDF URL pattern were confirmed from NBA.com.",
+            "Scheduled runs reach the demo API every 40 minutes: open NBA contracts including game "
+            "series that actually trade, order books for the ten most active, and candlestick series for "
+            "the most active contracts. The counts live in data/markets.json and data/series.json rather "
+            "than in this sentence, so they cannot go stale here.",
+            "The official injury-report page and its PDF host (ak-static.cms.nba.com) both answer from a "
+            "runner: four revisions stored with hashes and 27 player rows parsed from the 12/16/26 "
+            "12:00 AM ET report.",
+            "Contract price charts are drawn from Kalshi candlesticks, not from synthetic data.",
         ],
     },
     {
@@ -38,6 +45,10 @@ EXEC_SUMMARY = [
             "Paper orders on the demo account need repository secrets the agent's GitHub integration "
             "cannot create (the Actions secrets API returned 403). Until they exist, the bet surface "
             "stays disabled and no trade is invented.",
+            "Measured from the runner on 2026-12-16: cdn.nba.com answers HTTP 403 (Access Denied) and "
+            "stats.nba.com times out, so the scoreboard, season schedule, box scores and team-stat cuts "
+            "cannot be refreshed from GitHub-hosted runners. The official injury page, its PDF host and "
+            "the Kalshi demo API do answer, so the injury, market and chart surfaces are live.",
             "stats.nba.com team/player endpoints could not be probed from the authoring sandbox. The "
             "pipeline probes them on every run and publishes the HTTP status; an unverified endpoint "
             "blocks the bet surface rather than silently degrading the model.",
@@ -416,3 +427,82 @@ LIMITATIONS = [
         "source": "https://docs.github.com/en/actions",
     },
 ]
+
+
+# ---------------------------------------------------------------------------------------------
+# Additions measured on 2026-12-16 from the runner (see data/probe.json for the raw evidence).
+# ---------------------------------------------------------------------------------------------
+QUESTIONS.extend([
+    {
+        "id": "Q-LIVE-1",
+        "question": "How do we obtain official NBA finals while the CDN blocks runner egress?",
+        "have": "cdn.nba.com returns 403 Access Denied and stats.nba.com times out from GitHub runners; "
+                "the same CDN answers a normal browser, so the block is on datacenter clients.",
+        "missing": "An official path that a runner may use: a self-hosted runner on a residential "
+                   "connection, a licensed NBA data feed, or an official mirror.",
+        "how_to_resolve": "Run the ingest on a self-hosted runner, or add a licensed feed with a documented "
+                          "licence, and confirm one stored final has quarter scores summing to the final.",
+        "status": "blocked",
+        "source": "desk/data/probe.json",
+    },
+    {
+        "id": "Q-LIVE-2",
+        "question": "Is the exchange's own resolution an acceptable truth source for settlement?",
+        "have": "Ledger settlement records truth_source: official_box_score or exchange_resolution, and the "
+                "site shows which one settled each market.",
+        "missing": "A written policy decision on whether exchange_resolution may count toward the 100-pick "
+                   "promotion sample, or only toward bookkeeping.",
+        "how_to_resolve": "Decide the rule, write it into the strategy pre-registration, and let the gate "
+                          "count only picks settled by the approved source.",
+        "status": "open",
+        "source": "https://docs.kalshi.com/api-reference/market/get-market",
+    },
+])
+
+SUGGESTIONS.extend([
+    {
+        "id": "SG-LIVE-1",
+        "area": "Integration",
+        "suggestion": "Link this desk from the repository root navigation (or promote it to the root) once "
+                      "the other sessions' dashboards settle.",
+        "why": "The desk is published at /desk/ and is not linked from the root page, so a reader landing on "
+               "the site sees the older static dashboard.",
+        "effort": "low",
+        "status": "proposed",
+    },
+    {
+        "id": "SG-LIVE-2",
+        "area": "Data",
+        "suggestion": "Run the ingest on a self-hosted runner (or a licensed feed) so official scoreboard, "
+                      "schedule and box scores stop failing at 403.",
+        "why": "Everything downstream of official finals - ratings, projections, settlement by box score - "
+               "is blocked by egress policy, not by code.",
+        "effort": "high",
+        "status": "proposed",
+    },
+    {
+        "id": "SG-LIVE-3",
+        "area": "Data",
+        "suggestion": "Keep the weekly reachability probe and publish it, so a change in CDN policy is "
+                      "noticed as a diff instead of a silent data outage.",
+        "why": "The probe is what turned 'the pipeline is broken' into 'the CDN blocks runners'.",
+        "effort": "low",
+        "status": "implemented",
+    },
+])
+
+LIMITATIONS.extend([
+    {
+        "tool": "NBA CDN (cdn.nba.com) and stats.nba.com",
+        "connected": "no",
+        "used_for": "Scoreboard, season schedule, box scores, team/player stat cuts.",
+        "limitation": "Both refuse the GitHub runner: cdn.nba.com returns HTTP 403 Access Denied for every "
+                      "user agent tried and stats.nba.com times out (measured 2026-12-16T07:17Z, stored in "
+                      "data/probe.json).",
+        "impact": "Ratings, projections and box-score settlement stay gated; only the one captured official "
+                  "final can be used until an allowed egress exists.",
+        "workaround": "The official injury page and its PDF host do answer, so injury data is live; the "
+                      "gate table names the blocked feeds instead of hiding them.",
+        "source": "desk/data/probe.json",
+    },
+])

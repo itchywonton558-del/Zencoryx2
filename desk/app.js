@@ -748,12 +748,16 @@ RENDER.injuries = async (root) => {
       { empty: "No diff yet: the pipeline needs at least two stored reports." }),
       esc(inj.verification || "Parsed rows are machine-extracted unless a gate says otherwise."))}
     ${section("Machine-extracted rows", table(
-      [{ label: "Team" }, { label: "Status" }, { label: "Reason" }, { label: "Verified" }, { label: "Raw line" }],
-      latest.slice(0, 60).map((r) => ({ cells: [esc(r.team), tag(r.status === "Out" ? "bad" : "warn", r.status),
-        esc(r.reason || "—"), r.verified ? tag("ok", "verified") : tag("warn", "machine only"),
-        `<span class="small">${esc((r.raw_line || "").slice(0, 160))}</span>`] })),
-      { empty: "No parsed rows. pypdf is required, and the PDF layout has not been verified yet." }),
-      "These rows are excluded from the bet gate until a human confirms them against the PDF.")}
+      [{ label: "Team" }, { label: "Player" }, { label: "Status" }, { label: "Reason" }, { label: "Game" }, { label: "Source" }],
+      latest.slice(0, 80).map((r) => ({ cells: [
+        `${esc(r.team || "—")}${r.team_inferred ? ' <span class="small">(carried)</span>' : ""}`,
+        esc(r.player || "—"),
+        tag(r.status === "Out" ? "bad" : r.status === "Available" ? "ok" : "warn", r.status || "—"),
+        `<span class="small">${esc((r.reason || "—").slice(0, 90))}</span>`,
+        `<span class="small">${esc([r.game_date, r.game_time, r.matchup].filter(Boolean).join(" · "))}</span>`,
+        src(reports[0] && reports[0].url, "PDF")] })),
+      { empty: "No parsed rows yet: pypdf must be installed and the report table must be readable." }),
+      "Parsed from the official PDF table; a carried team means the cell was blank in a wrapped row. Excluded from the bet gate until a human confirms.")}
     ${section("Minutes redistribution model", `<p>For each team the top eight players by minute share are explicit. When a
       player is unavailable, their minutes move to the survivors proportionally, and replacement production is valued at a
       stated ratio of the missing player's per-minute impact.</p>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open questions — Zencoryx2</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">Zencoryx2</div>
+  <div class="sub">NBA lines · strategy research · Kalshi paper trading</div>
+  <div class="sec">Overview</div>
+  <a href="index.html">Home</a>
+  <a href="executive-summary.html">Executive summary</a>
+  <div class="sec">Trading</div>
+  <a href="dashboard.html">Live dashboard</a>
+  <a href="picks.html">Picks</a>
+  <a href="strategies.html">Strategies &amp; gates</a>
+  <a href="performance.html">Performance</a>
+  <div class="sec">Evidence</div>
+  <a href="data.html">Data &amp; sources</a>
+  <a href="flagged.html">Flagged for review</a>
+  <div class="sec">Review</div>
+  <a href="suggestions.html">Suggestions</a>
+  <a href="questions.html" class="active">Open questions</a>
+  <a href="limitations.html">Tool limitations</a>
+  <a href="coordination.html">Coordination log</a>
+</nav>
+<main>
+  <h1>Open questions</h1>
+  <p class="lede">What must be answered — and from which official source — before any decision can reasonably be made from this information.</p>
+<div class="table-wrap"><table class="data"><caption>Open questions — decisions that cannot reasonably be made until these are answered</caption><thead><tr><th>Area</th><th>Question</th><th>Current answer / gap</th><th>Source</th></tr></thead><tbody><tr><td>Data</td><td>Which official source wins when schedule and boxscore disagree on a final score?</td><td class='small'>Neither is auto-trusted: the game is held as UNVERIFIED and not settled until both agree (implemented). Needs a human ruling if they stay in conflict.</td><td><a href="https://www.nba.com/games" target="_blank" rel="noopener">source</a></td></tr><tr><td>Data</td><td>Are stats.nba.com endpoints reliable from GitHub Actions IPs?</td><td class='small'>Unknown until a scheduled run completes — first run will answer; failures are recorded, not hidden.</td><td><a href="https://www.nba.com/stats/teams/traditional" target="_blank" rel="noopener">source</a></td></tr><tr><td>Fees</td><td>What is the exact current Kalshi fee formula for demo trades?</td><td class='small'>Not confirmed this session (network-restricted). PnL uses 0.07*p*(1-p)/contract and is flagged until verified.</td><td><a href="https://kalshi.com/fees" target="_blank" rel="noopener">source</a></td></tr><tr><td>Strategy</td><td>What sample size is required before a strategy may be published as &#x27;profitable&#x27;?</td><td class='small'>Gates require &gt;=20 settled trades AND a bootstrap 90% CI of mean PnL strictly above zero. Review whether 20 is enough for your risk tolerance (raise min_n in gates.py).</td><td><a href="https://kalshi.com/leaderboard" target="_blank" rel="noopener">source</a></td></tr><tr><td>Strategy</td><td>How is parlay correlation handled when joint history is thin?</td><td class='small'>Rho is measured (phi) from resolved pairs; below 30 joint outcomes NO parlay is priced or traded. Confirm 30 is acceptable.</td><td><a href="https://trading-api.readme.io/reference/getmarkets" target="_blank" rel="noopener">source</a></td></tr><tr><td>Risk</td><td>What is the max bankroll share per strategy?</td><td class='small'>Not yet gated — currently flat size of 10 contracts per signal. A portfolio-level correlation/cap gate is open work.</td><td><a href="https://kalshi.com/fees" target="_blank" rel="noopener">source</a></td></tr><tr><td>Ops</td><td>Who reviews the Flagged for Review page and how often?</td><td class='small'>Unowned. Needs a cadence (e.g., weekly) and an owner recorded in COORDINATION.md.</td><td><span class="badge badge-warn">no official source — FLAGGED</span></td></tr><tr><td>Live</td><td>Should live trading (vs paper) ever be enabled in this repo?</td><td class='small'>Out of scope for this build: only the demo/paper path exists. Any live decision needs explicit human approval — never automated.</td><td><a href="https://trading-api.readme.io/reference/postorders" target="_blank" rel="noopener">source</a></td></tr><tr><td>News</td><td>Which news sources are trusted for sharp-move causal attribution?</td><td class='small'>None wired yet; cause links stay UNVERIFIED. Needs a whitelist decision (e.g., NBA official news only).</td><td><a href="https://www.nba.com/news" target="_blank" rel="noopener">source</a></td></tr><tr><td>Model</td><td>Should home-court advantage be re-measured per season?</td><td class='small'>Currently pinned to the measured home-win rate of available verified finals (rolling). Confirm per-season vs rolling window.</td><td><a href="https://www.nba.com/standings" target="_blank" rel="noopener">source</a></td></tr></tbody></table></div>
+  <footer>Built from repo <code>itchywonton558-del/Zencoryx2</code> ·
+  every table row links to an official source · unverified values stay
+  blank and flagged.</footer>
+</main>
+</div>
+</body>
+</html>

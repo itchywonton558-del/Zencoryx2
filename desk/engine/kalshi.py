@@ -31,6 +31,17 @@ from .config import KALSHI_ENV, KALSHI_KEY_ID, KALSHI_KEY_PEM, KALSHI_REST
 from .util import count, money, now_iso
 
 
+MAX_CANDLE_PERIODS = 4900  # documented hard limit is 5,000; stay under it
+
+
+def clamp_window(start_ts: int, end_ts: int, period_interval: int = 1) -> tuple[int, int]:
+    """Trim the start so a request never exceeds the documented period limit."""
+    interval = max(1, int(period_interval))
+    if (end_ts - start_ts) // interval > MAX_CANDLE_PERIODS:
+        start_ts = end_ts - MAX_CANDLE_PERIODS * interval
+    return int(start_ts), int(end_ts)
+
+
 class KalshiError(RuntimeError):
     pass
 
@@ -252,17 +263,24 @@ class KalshiClient:
             raise KalshiError(f"exchange/status failed: {resp.status} {resp.error}")
         return resp.json()
 
-    def markets(self, **params: Any) -> dict:
+    def markets(self, *, status: str = "open", limit: int = 200, cursor: str | None = None,
+                series_ticker: str | None = None) -> dict:
+        params: dict[str, Any] = {"status": status, "limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        if series_ticker:
+            params["series_ticker"] = series_ticker
         resp = self._call("GET", "/markets", params)
         if not resp.ok:
             raise KalshiError(f"markets failed: {resp.status} {resp.error}")
         return resp.json()
 
     def iter_markets(self, *, status: str = "open", limit: int = 200,
-                     max_pages: int = 6) -> Iterator[dict]:
+                     max_pages: int = 6, series_ticker: str | None = None) -> Iterator[dict]:
         cursor = None
         for _ in range(max_pages):
-            payload = self.markets(status=status, limit=limit, cursor=cursor)
+            payload = self.markets(status=status, limit=limit, cursor=cursor,
+                                   series_ticker=series_ticker)
             for m in payload.get("markets", []):
                 yield m
             cursor = payload.get("cursor") or ""
@@ -286,8 +304,7 @@ class KalshiClient:
 
     def candlesticks(self, series_ticker: str, ticker: str, start_ts: int, end_ts: int,
                      period_interval: int = 1) -> dict:
-        if (end_ts - start_ts) // period_interval > 5000:
-            raise KalshiError("candlestick window exceeds the documented 5,000-period limit")
+        start_ts, end_ts = clamp_window(start_ts, end_ts, period_interval)
         resp = self._call("GET", f"/series/{series_ticker}/markets/{ticker}/candlesticks",
                           {"start_ts": start_ts, "end_ts": end_ts,
                            "period_interval": period_interval})
@@ -366,7 +383,8 @@ class KalshiClient:
         return out
 
     # -- discovery --------------------------------------------------------------------------
-    def nba_markets(self, *, prefixes: tuple[str, ...] = ("KXNBA",), max_pages: int = 6) -> list[dict]:
+    def nba_markets(self, *, prefixes: tuple[str, ...] = ("KXNBA",), max_pages: int = 6,
+                    series: tuple[str, ...] = ("KXNBAGAME",)) -> list[dict]:
         """Open markets whose ticker prefix looks like an NBA series.
 
         The prefix set is a *policy* filter, not an API contract: Kalshi publishes sports series
@@ -375,6 +393,15 @@ class KalshiClient:
         """
         found: list[dict] = []
         seen: set[str] = set()
+        # Query the series we care about directly: a generic open-market scan is dominated by
+        # combinatorial markets and never reaches the game contracts that actually trade.
+        for series_ticker in series:
+            for raw in self.iter_markets(status="open", max_pages=max_pages,
+                                         series_ticker=series_ticker):
+                ticker = raw.get("ticker", "")
+                if ticker and ticker not in seen:
+                    seen.add(ticker)
+                    found.append(normalize_market(raw))
         for raw in self.iter_markets(status="open", max_pages=max_pages):
             ticker = raw.get("ticker", "")
             if any(ticker.startswith(p) for p in prefixes) and ticker not in seen:

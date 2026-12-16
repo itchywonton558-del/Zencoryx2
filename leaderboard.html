@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Strategy leaderboard — NBA Decision Lab: simulated (shadow) trades against live Kalshi demo quotes, gated by sample size and z-score">
+<title>Leaderboard · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="leaderboard.html" class="active">Leaderboard</a><a href="portfolio.html">Portfolio</a><a href="data.html">Data &amp; Methods</a><a href="suggestions.html">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">SHADOW (SIMULATED) TRADING · LIVE KALSHI DEMO QUOTES</p>
+<h1>Strategy leaderboard.</h1>
+<p>Automated simulated trades test frozen strategy hypotheses end to end: fresh public demo-API quotes → signal → fee-inclusive simulated fill → hash-chained ledger (entry hash published before settlement) → settlement from the exchange's own result, cross-checked against verified NBA finals. <strong>No orders are sent and no account credentials are used.</strong> A strategy is only publishable with ≥ 10 settled trades, |z| ≥ 2 and positive net PnL — everything else stays provisional.</p></section>
+
+<div class="callout" id="lb-summary">Loading <code>data/shadow_performance.json</code>…</div>
+
+<canvas id="lb-equity" class="chart" height="220"></canvas>
+<p class="small" id="lb-equity-note"></p>
+
+<section class="grid">
+<article class="panel"><h3>Leaderboard by strategy</h3>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Settled</th><th>Hit rate</th><th>Net PnL</th><th>Fees paid</th><th>z-score</th><th>Gates</th><th>Status</th></tr></thead><tbody id="lb-strategy-rows"></tbody></table></div>
+<p class="small">Gates: n ≥ 10 settled · |z| ≥ 2 (results outside the noise band) · net PnL &gt; 0. z is the settlement-PnL t-statistic per strategy.</p></article>
+
+<article class="panel"><h3>By trade category</h3>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Settled</th><th>Wins</th><th>Net PnL</th></tr></thead><tbody id="lb-category-rows"></tbody></table></div>
+<p class="small">Single-game binaries are testable now. Parlay and player-prop combo execution stays blocked until measured rho (from settled samples) and mapped combo/prop markets exist — see <a href="strategy.html">Strategy Lab</a>.</p></article>
+</section>
+
+<article class="panel"><h3>Recent trades</h3>
+<div class="table-wrap"><table><thead><tr><th>Entered (UTC)</th><th>Strategy</th><th>Market · side</th><th>Contracts @ price</th><th>Fee</th><th>Model prob · EV</th><th>Status</th><th>Settlement</th></tr></thead><tbody id="lb-trade-rows"></tbody></table></div>
+<p class="small">Every row is written by <code>src/shadow_trader.py</code>; settlement cites the Kalshi demo market result (and the verified NBA final when available) — never inferred.</p></article>
+
+<article class="panel"><h3>Honesty flags &amp; pending work</h3><ul id="lb-flags" class="tick-list"></ul></article>
+
+<div class="callout"><strong>Sources.</strong> Kalshi demo REST API: <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · Auth/signing: <a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a> · Fees: <a href="https://docs.kalshi.com/trading/fees">Kalshi fee schedule</a> · NBA schedule: <a href="https://www.nba.com/schedule">nba.com/schedule</a> · NBA injury report: <a href="https://official.nba.com/nba-injury-report/">official.nba.com</a> · Engine: <a href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/shadow_trader.py">src/shadow_trader.py</a> · Ledger chain verified client-side on load.</div>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank — never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script>
+(function () {
+  function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function fmt(v, d){ return (v==null||isNaN(v)) ? "—" : Number(v).toFixed(d==null?2:d); }
+  function srcLink(url, label){ return url ? '<a href="'+esc(url)+'">'+esc(label||"source")+'</a>' : '<span class="small">unverified</span>'; }
+
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  // Canonical form identical to _canonical() in src/shadow_trader.py:
+  // numbers use the shortest round-trip form (2.0 and 2 both -> "2"),
+  // keys sorted, compact separators. Keeps browser hash verification in
+  // exact agreement with the Python ledger.
+  function stable(o){
+    if (o===null || o===undefined) return "null";
+    if (typeof o==="boolean") return o?"true":"false";
+    if (typeof o==="number") return String(o);
+    if (typeof o==="string") return JSON.stringify(o);
+    if (Array.isArray(o)) return "["+o.map(stable).join(",")+"]";
+    return "{"+Object.keys(o).sort().map(k=>JSON.stringify(k)+":"+stable(o[k])).join(",")+"}";
+  }
+  async function verifyChain(trades){
+    let prev="genesis", problems=[];
+    for (let i=0;i<trades.length;i++){
+      const t=trades[i];
+      if (!t.entry_hash){ problems.push("seq "+i+": missing entry_hash"); prev=null; continue; }
+      if (t.prev_hash!==prev) problems.push("seq "+i+": prev_hash mismatch");
+      const pre={}; for (const k in t){ if (!["entry_hash","prev_hash","status","settlement","settlement_hash"].includes(k)) pre[k]=t[k]; }
+      const expect = await sha256Hex(stable({prev: t.prev_hash||"genesis", trade: pre}));
+      if (expect!==t.entry_hash) problems.push("seq "+i+": entry_hash mismatch");
+      if (t.settlement){
+        const e2 = await sha256Hex(stable({entry: t.entry_hash, settlement: t.settlement}));
+        if (e2!==t.settlement_hash) problems.push("seq "+i+": settlement_hash mismatch");
+      }
+      prev=t.entry_hash;
+    }
+    return {ok: problems.length===0, entries: trades.length, problems: problems};
+  }
+
+  function drawEquity(path){
+    const c=document.getElementById("lb-equity"); if(!c) return;
+    const dpr=window.devicePixelRatio||1, W=c.clientWidth||800, H=220;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+"px"; c.style.height=H+"px";
+    const g=c.getContext("2d"); g.scale(dpr,dpr); g.clearRect(0,0,W,H);
+    if(!path||path.length<2){ g.fillStyle="#888"; g.fillText("No settled trades yet — equity curve appears after the first settlement.", 16, 30); return; }
+    const min=Math.min.apply(null,path), max=Math.max.apply(null,path);
+    const pad=30, span=(max-min)||1;
+    g.strokeStyle="#ddd"; g.strokeRect(pad,10,W-2*pad,H-20);
+    g.beginPath();
+    path.forEach((v,i)=>{
+      const x=pad+(W-2*pad)*i/(path.length-1);
+      const y=10+(H-20)*(1-(v-min)/span);
+      i?g.lineTo(x,y):g.moveTo(x,y);
+    });
+    g.strokeStyle="#2b6cb0"; g.lineWidth=2; g.stroke();
+    g.fillStyle="#666"; g.font="11px sans-serif";
+    g.fillText("$"+max.toFixed(2), 4, 20); g.fillText("$"+min.toFixed(2), 4, H-14);
+    g.fillText("equity over settlements →", W-160, H-4);
+  }
+
+  async function load(){
+    try{
+      const [perf, book] = await Promise.all([
+        fetch("data/shadow_performance.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("data/shadow_trades.json",{cache:"no-store"}).then(r=>r.ok?r.json():null)
+      ]);
+      if(!perf){ document.getElementById("lb-summary").innerHTML="No performance report yet — the scheduled <code>shadow-trading</code> job publishes <code>data/shadow_performance.json</code> on its first successful run."; return; }
+      const trades = (book&&book.trades)||[];
+      const v = await verifyChain(trades);
+      document.getElementById("lb-summary").innerHTML =
+        "<strong>Mode:</strong> "+esc(perf.mode||"shadow-simulated")+
+        " · <strong>Balance:</strong> $"+fmt(perf.balance)+
+        " (start $"+fmt(perf.starting_balance)+")"+
+        " · <strong>Settled:</strong> "+esc(perf.settled_trades)+
+        " · <strong>Open:</strong> "+esc(perf.open_trades)+
+        " · <strong>Net PnL:</strong> $"+fmt(perf.total_pnl)+
+        " · <strong>Fees:</strong> $"+fmt(perf.total_fees)+
+        " · <strong>Ledger chain:</strong> "+(v.ok?("verified ("+v.entries+" entries)"):("<span style='color:#b00020'>FAILED — "+esc(v.problems.join("; "))+"</span>"))+
+        " · <strong>Report:</strong> "+srcLink(null,"")+" generated "+esc(perf.generated_at||"");
+
+      const srows=(perf.by_strategy||{});
+      const keys=Object.keys(srows);
+      document.getElementById("lb-strategy-rows").innerHTML = keys.length? keys.map(k=>{
+        const s=srows[k];
+        const gates=Object.entries(s.gates||{}).map(([g,ok])=>(ok?"✓ ":"✗ ")+esc(g)).join("<br>");
+        return "<tr><td><strong>"+esc(k)+"</strong></td><td>"+esc(s.settled)+"</td><td>"+(s.hit_rate==null?"—":Math.round(s.hit_rate*100)+"%")+
+          "</td><td>$"+fmt(s.pnl)+"</td><td>$"+fmt(s.fees)+"</td><td>"+(s.z_score==null?"—":esc(s.z_score))+
+          "</td><td class='small'>"+gates+"</td><td>"+(s.publishable?"<strong>publishable</strong>":"provisional")+"</td></tr>";
+      }).join("") : "<tr><td colspan='8' class='small'>No settled trades yet — strategies appear as their markets resolve.</td></tr>";
+
+      const crows=perf.by_category||{};
+      const catKeys=Object.keys(crows).length?Object.keys(crows):["single","parlay","player-prop"];
+      document.getElementById("lb-category-rows").innerHTML = catKeys.map(k=>{
+        const c=crows[k]||{settled:0,wins:0,pnl:null};
+        return "<tr><td>"+esc(k)+"</td><td>"+esc(c.settled||0)+"</td><td>"+esc(c.wins||0)+"</td><td>"+(c.pnl==null?"—":"$"+fmt(c.pnl))+"</td></tr>";
+      }).join("");
+
+      const recent=trades.slice().reverse().slice(0,50);
+      document.getElementById("lb-trade-rows").innerHTML = recent.length? recent.map(t=>{
+        const s=t.settlement||{};
+        const settle = t.status==="settled"
+          ? ("$"+fmt(s.pnl)+" · "+esc(s.exchange_result||"")+" ("+srcLink(s.settlement_source_url,"exchange")+(s.nba_cross_check? " · NBA: "+esc(s.nba_cross_check.nba_winner)+" "+(s.nba_cross_check.agrees_with_exchange===true?"✓":(s.nba_cross_check.agrees_with_exchange===false?"✗ mismatch":"?"))+" "+srcLink(s.nba_cross_check.nba_source_url,"final"):"")+")")
+          : "<span class='small'>open</span>";
+        return "<tr><td class='small'>"+esc((t.entry_at||"").slice(0,19).replace("T"," "))+"</td><td>"+esc(t.strategy_id)+
+          "</td><td>"+esc(t.market_title||t.ticker)+" · <strong>"+esc((t.side||"").toUpperCase())+"</strong></td><td>"+
+          esc(t.contracts)+" @ $"+fmt(t.entry_price,2)+"</td><td>$"+fmt(t.fee,4)+
+          "</td><td>"+fmt(t.model_prob,3)+" · $"+fmt(t.ev_at_entry)+
+          "</td><td>"+esc(t.status)+"</td><td>"+settle+"</td></tr>";
+      }).join("") : "<tr><td colspan='8' class='small'>No trades recorded yet.</td></tr>";
+
+      document.getElementById("lb-flags").innerHTML = (perf.flags||[]).map(f=>"<li>"+esc(f)+"</li>").join("");
+      drawEquity(perf.equity_path);
+      const note=document.getElementById("lb-equity-note");
+      if(note) note.textContent = perf.equity_path_note||"";
+    }catch(e){
+      document.getElementById("lb-summary").innerHTML="Failed to load report: "+esc(e.message);
+    }
+  }
+  load();
+})();
+</script></body></html>
