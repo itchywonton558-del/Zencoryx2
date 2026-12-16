@@ -9,6 +9,13 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # every 15 min, offset from refresh.yml
   workflow_dispatch:
+  # Redundant trigger: GitHub's cron scheduler can be delayed for long
+  # stretches on busy/new repos, so also run after every completed data
+  # refresh. The job is independent and idempotent (deduped prints, one
+  # open position per ticker+strategy), so overlapping triggers are safe.
+  workflow_run:
+    workflows: ["Refresh NBA data + Kalshi demo poller"]
+    types: [completed]
 permissions:
   contents: write
 concurrency:
