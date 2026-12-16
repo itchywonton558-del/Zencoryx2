@@ -55,6 +55,22 @@ class TerminalEngineTests(unittest.TestCase):
         snapshot["books"][0]["contracts_at_no_touch"] = 1
         self.assertFalse(engine.exploratory_gate(snapshot, candidates[0], now)["pass"])
 
+    def test_market_cap_keeps_active_and_recent_settled(self):
+        rows = [{"ticker": f"A{i}", "series": "KXNBAGAME", "status": "active"} for i in range(3)]
+        rows += [{"ticker": f"S{i}", "series": "KXNBAGAME", "status": "finalized", "settlement_ts": f"2026-12-16T00:{i//60:02d}:{i%60:02d}Z"} for i in range(300)]
+        out = engine.cap_markets(rows)
+        self.assertEqual(len(out), 253)
+        self.assertTrue(all(r["status"] == "active" for r in out[:3]))
+        self.assertEqual(out[3]["ticker"], "S299")
+
+    def test_official_injury_index_extracts_pdf_urls(self):
+        from nbaref.fetch import extract_page_props
+        from nbaref.parse import injury_index
+        raw = (engine.ROOT / "data/nba/raw/official_injury_page.html").read_bytes()
+        idx = injury_index(extract_page_props(raw) or {})
+        self.assertGreater(len(idx["reports"]), 30)
+        self.assertTrue(idx["reports"][-1]["url"].endswith(".pdf"))
+
     def test_fee_rounds_up_to_centicent(self):
         self.assertEqual(engine.taker_fee(.5), .0175)
         self.assertEqual(engine.taker_fee(.1), .0063)

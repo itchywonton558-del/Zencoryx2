@@ -545,6 +545,20 @@ def refresh_nba_from_repo(snapshot, root=ROOT):
     return snapshot
 
 
+def cap_markets(markets):
+    active, historical = [], defaultdict(list)
+    for market in markets:
+        if market.get("status") in ("active", "open"):
+            active.append(market)
+        else:
+            historical[market.get("series") or "unknown"].append(market)
+    limits = {"KXNBAGAME": 250, "KXNBATOTAL": 100, "KXNBASPREAD": 100, "KXNBAPTS": 100}
+    for series, rows in historical.items():
+        rows.sort(key=lambda m: dt(m.get("settlement_ts") or m.get("close_time") or m.get("retrieved_at")) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+        active.extend(rows[:limits.get(series, 100)])
+    return active
+
+
 def refresh_injury_archive(snapshot, fetch=request):
     """GitHub Actions only: archive the latest official injury PDF, never infer rows."""
     result = fetch(NBA_INJURY, headers={"Accept": "text/html,application/json,*/*", "User-Agent": "Mozilla/5.0 Zencoryx-NBA-Research/1.0"})
@@ -553,8 +567,16 @@ def refresh_injury_archive(snapshot, fetch=request):
         snapshot.setdefault("nba_refresh_provenance", []).append(provenance)
         snapshot["nba_refresh_provenance"] = snapshot["nba_refresh_provenance"][-100:]
         return snapshot
-    raw = (result.get("raw") or b"").decode("utf-8", "replace").replace("\\/", "/")
-    urls = sorted(set(re.findall(r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[0-9_AMP]+\.pdf", raw)))
+    raw_bytes = result.get("raw") or b""
+    raw = raw_bytes.decode("utf-8", "replace").replace("\\/", "/")
+    from nbaref.fetch import extract_page_props
+    from nbaref.parse import injury_index
+    idx = injury_index(extract_page_props(raw_bytes) or {})
+    urls = [r.get("url") for r in idx.get("reports", []) if r.get("url")]
+    if not urls:
+        urls = sorted(set(re.findall(r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[0-9_AMP]+\.pdf", raw)))
+    if idx.get("last_updated"):
+        provenance["index_last_updated"] = idx["last_updated"]
     if not urls:
         provenance["error"] = "no official injury PDF URL in index"
         snapshot.setdefault("nba_refresh_provenance", []).append(provenance)
@@ -617,7 +639,8 @@ def public_refresh(snapshot):
     if raw_markets:
         merged = {m["ticker"]: m for m in snapshot.get("markets", []) if m.get("ticker")}
         merged.update({m["ticker"]: m for m in raw_markets})
-        snapshot["markets"] = list(merged.values())
+        snapshot["markets"] = cap_markets(list(merged.values()))
+        snapshot["refresh_counts"] = {"fetched_markets": len(raw_markets), "published_markets": len(snapshot["markets"])}
         snapshot["captured_at"] = utcnow()
     elif snapshot.get("markets"):
         snapshot["mode"] = "github-snapshot-fallback"
