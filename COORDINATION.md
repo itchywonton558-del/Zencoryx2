@@ -3,6 +3,7 @@
 | Task | Status | Owner | Scope |
 |---|---|---|---|
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
+| Offline strategy experiment and tamper-evident pick ledger | in progress | arena/8e8187a2-zencoryx2 | research/, tests/, COORDINATION.md |
 
 ## Session log
 
