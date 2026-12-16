@@ -264,3 +264,19 @@
   nav link to the new sub-site: `zencoryx/` (Zencoryx trading loop &
   dashboard). Not edited here to respect root `*.html` ownership.
 
+
+| Kalshi open-market capture repair (series-scoped) + H1b forward execution + signal-stage diagnostics + unsigned-mode simulated fills | in progress | arena/49f91986-zencoryx2 | `tools/kalshi_sync.py`, `tools/paper_trade.py`, `tests/test_paper_trade.py` (new), `data/kalshi/**`, `data/paper/**`, `.github/workflows/paper-trade.yml`, `COORDINATION.md` |
+
+## Session log (49f91986) — signal generation end-to-end
+
+- **Root cause found (2026-12-16)**: `data/kalshi/events.json` contains exactly **4000** events = `max_pages=20 × limit=200` cap, so the
+  `/events?status=open` pagination is TRUNCATED and `KXNBAGAME` game events fall outside the window. `tools/kalshi_sync.py` then builds
+  `latest_snapshot.json` markets only from event details of the top-20 NBA events found in that truncated list, which is why
+  `data/kalshi/latest_snapshot.json` currently holds **0 KXNBAGAME markets** (only KXNBARETIRE/KXNBAEUROPEANNOUNCE/KXNBACITYEXPAND props)
+  and `tools/paper_trade.py` reports `applied <= 8pp to 0 candidate(s)`. Game markets DO exist open (e.g. `KXNBAGAME-26DEC16WASBOS-WAS`,
+  volume 93,720 per desk-refresh log; `data/kalshi/markets_open.json` holds 207 open NBA markets but 0 KXNBAGAME because it is also stale
+  from a run that took the event-details path).
+- **Auth state**: portfolio routes now return `HTTP 401 token_authentication_failure` (key blanked in PR #62). `gh secret list` returns 403
+  from this session, so repo secrets cannot be inspected or set here. This session does NOT use the chat-pasted key (standing instruction:
+  compromised, never commit or use). Paper trading therefore runs **unsigned** against public endpoints and must fail closed on order
+  placement while still tracking performance via clearly-labelled simulated fills.
