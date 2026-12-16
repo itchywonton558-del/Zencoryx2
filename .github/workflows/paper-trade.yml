@@ -40,31 +40,40 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Load demo credentials
-        run: |
-          set -a
-          . config/kalshi_demo_credentials.env
-          set +a
-          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
-
       - name: Unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
 
       - name: Refresh Kalshi snapshot
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
           mkdir -p data/kalshi data/paper
           python tools/kalshi_sync.py 2>&1 | tee -a data/kalshi/last_run.log
 
       - name: Run paper trader (gated demo orders)
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
+          if [ -z "$KALSHI_API_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "Demo orders skipped: configure rotated credentials as GitHub Actions secrets. Public data and offline tests remain available." | tee -a data/paper/last_run.log
+            exit 0
+          fi
           python tools/paper_trade.py 2>&1 | tee -a data/paper/last_run.log
 
       - name: Order-path self-test (auth health check, cancel immediately)
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
+          if [ -z "$KALSHI_API_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "Order-path self-test skipped: no rotated demo credentials are configured." | tee -a data/paper/last_run.log
+            exit 0
+          fi
           python tools/paper_trade.py --self-test-order 2>&1 | tee -a data/paper/last_run.log
 
       - name: Verify ledger chain

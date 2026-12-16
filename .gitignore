@@ -38,7 +38,6 @@ canvas-app/dist/
 .idea/
 .vscode/
 
-# NOTE (flagged for review): config/kalshi_demo_credentials.env holds the
-# operator's DEMO-only Kalshi key and is committed ON PURPOSE so the paper
-# pipeline runs with zero manual input (Actions secrets API is 403 for this
-# session's token). See that file's header and site/flagged for remediation.
+# Local-only Kalshi credentials (never commit, including demo credentials).
+config/kalshi_demo_credentials.env
+config/*.env

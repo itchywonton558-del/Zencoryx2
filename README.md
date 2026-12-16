@@ -9,7 +9,7 @@ Evidence-first 2026-27 NBA projection engine, official injury-report diff archiv
 1. **Strict surface separation:** `projection.html` (safe to publish, descriptive modeling) is strictly separated from `bet.html` (fail-closed, gated — 0 active picks until validation gates pass).
 2. **Line-by-line provenance:** Every data file and table row links an official HTTPS source (`nba.com`, `ak-static.cms.nba.com`, `kalshi.com`, `docs.kalshi.com`). Unverified/truncated values remain blank/null and flagged on `review.html`.
 3. **Zero external runtime dependencies:** Primary 8-page dashboard (`index`, `projection`, `bet`, `kalshi`, `injuries`, `strategy`, `data`, `review`), `style.css`, `app.js`, inline SVG charts, and `src/nba_lab/` run completely offline using Python 3.11+ stdlib only.
-4. **Secret hygiene:** A Kalshi demo private key pasted in chat (`6a77cab2-a10a-41ff-a364-14c9a32fee8d`) is treated as compromised, excluded from Git/frontend, and scanned by CI. Live signing loads credentials strictly from environment variables (`KALSHI_DEMO_KEY_ID`, `KALSHI_DEMO_PRIVATE_KEY_PATH` / `_PEM`).
+4. **Secret hygiene:** A Kalshi demo credential was disclosed in chat, and repository notes document prior exposure in Git history. This change removes the checked-in credential artifact; history is not rewritten and this does not revoke the credential. Kalshi workflows accept credentials only from GitHub Actions secrets; authenticated paper orders are skipped when those secrets are absent. Rotate/revoke the exposed key in Kalshi Demo settings before configuring replacement secrets. No authenticated demo trade is claimed by this repository state.
 
 ## Integrated Repository Architecture
 

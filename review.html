@@ -45,9 +45,8 @@
     <section class="panel" id="security" style="border-left:5px solid var(--danger)">
       <h2>Immediate Security Action — Compromised Demo Credential</h2>
       <p>
-        Kalshi demo API key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> and its Ed25519 private key were pasted in the user prompt.
-        Treat that key pair as <strong>permanently compromised</strong>. It is NOT committed to Git, embedded in HTML/JS, or reproduced in logs.
-        Revoke and rotate it in Kalshi Demo Account Settings, then provide the new key strictly via environment variables (<code>KALSHI_DEMO_KEY_ID</code>, <code>KALSHI_DEMO_PRIVATE_KEY_PATH</code> / <code>_PEM</code>) on a server-side relay.
+        A Kalshi demo credential was disclosed in chat; repository notes also document prior exposure in Git history. Treat the credential as <strong>compromised</strong>. The checked-in credential file is removed in this update, but Git history is not rewritten and removal does not revoke or rotate the key.
+        Revoke/rotate it in Kalshi Demo Account Settings before configuring replacement values as GitHub Actions secrets (<code>KALSHI_API_KEY_ID</code> and <code>KALSHI_PRIVATE_KEY</code>). The sync workflow uses public access without those secrets; authenticated paper orders and the order-path test explicitly skip when either secret is absent.
       </p>
     </section>
 
@@ -90,8 +89,8 @@
             <tr class="row-flagged">
               <td>Exposed Kalshi Demo Key</td>
               <td><span class="badge badge-danger">Critical</span></td>
-              <td>Key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> private key pasted in prompt</td>
-              <td>Excluded from repo; automated trade runner disabled; secret scan added to CI</td>
+              <td>Demo key identifier and private key were disclosed in chat; repository history documents a prior credential artifact. Git history may retain earlier sensitive content.</td>
+              <td>Current credential artifact removed; tracked-file secret scanning has no credential allowlist. Live authenticated orders remain skipped until a rotated key is stored as GitHub Actions secrets; revoke/rotation is not confirmed from this GitHub-only session.</td>
               <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Keys ↗</a></td>
             </tr>
             <tr class="row-flagged">
@@ -321,9 +320,9 @@
             </tr>
             <tr class="row-flagged">
               <td><b>F-18</b></td>
-              <td>Kalshi demo key id appears in <code>data/site_bundle.json</code> (<code>kalshi_status.reason</code>) and legacy page banners</td>
-              <td>Key <em>id</em> is not secret material, but advertising which key is live (and that it was exposed) is unnecessary.</td>
-              <td>Key must still be revoked/rotated per F-01 (see <a href="#security">security panel above</a>); scrub the id from bundle text in a follow-up. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+              <td>A demo key identifier is still present in some historical/public snapshot artifacts and the published bundle; current credentials config is now blank.</td>
+              <td>The identifier alone is not an authentication secret. The private key disclosure is the critical exposure; repository history may retain it.</td>
+              <td>Key rotation remains unverified and is required before authenticated orders. The current workflows no longer read this identifier or any tracked key file; old generated artifacts remain flagged rather than rewritten. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
               <td><span class="badge badge-warn">Open — follow-up</span></td>
             </tr>
             <tr>

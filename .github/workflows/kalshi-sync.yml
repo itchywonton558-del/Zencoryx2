@@ -40,19 +40,15 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Load demo credentials
-        run: |
-          set -a
-          . config/kalshi_demo_credentials.env
-          set +a
-          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-          # Keep the PEM on one line; the client normalizes it.
-          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
-
       - name: Run unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
 
       - name: Fetch Kalshi demo data
+        # Credentials are optional for public market data and must only come
+        # from GitHub Actions secrets. No checked-in/local credential fallback.
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
           mkdir -p data/kalshi

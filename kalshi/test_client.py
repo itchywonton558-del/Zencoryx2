@@ -27,29 +27,22 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from kalshi.client import load_private_key, sign_message, verify_message
 
-# REMOVED 2026-12-16: the operator's demo key was embedded here and is
-# PUBLIC in git history — rotate it (see config/kalshi_demo_credentials.env).
-# Tests use KALSHI_PRIVATE_KEY from the environment when present, otherwise a
-# freshly generated throwaway key (same Ed25519 types, not the account key).
-DEMO_KEY_ID = "6a77cab2-a10a-41ff-a364-14c9a32fee8d"  # public identifier only
+# Tests use generated throwaway keys only; never load account credentials.
 
 
-def _key_from_env_or_demo():
-    pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
-    if pem:
-        return load_private_key(pem)
+def _test_key():
     return Ed25519PrivateKey.generate()
 
 
-def test_demo_key_loads_as_ed25519():
-    key = _key_from_env_or_demo()
+def test_generated_key_loads_as_ed25519():
+    key = _test_key()
     assert isinstance(key, Ed25519PrivateKey), f"got {type(key)}"
     # Raw seed round-trip proves it is a well-formed Ed25519 key (32-byte seed).
     assert len(key.private_bytes_raw()) == 32
 
 
 def test_sign_verify_roundtrip():
-    key = _key_from_env_or_demo()
+    key = _test_key()
     pub = key.public_key()
     ts = "1765881600"
     msg_path = "/trade-api/v2/markets/NBA-261216-NYL-BOS?limit=100"
@@ -65,7 +58,7 @@ def test_message_format_is_exact():
     scripts/kalshi_paper_runner.py and canvas-app/api/kalshi.ts on main, and was
     validated live against /portfolio/balance after the newline/seconds variant
     returned INCORRECT_API_KEY_SIGNATURE."""
-    key = _key_from_env_or_demo()
+    key = _test_key()
     pub = key.public_key()
     ts, method, path, body = "1765881600000", "POST", "/trade-api/v2/portfolio/orders", '{"a":1}'
     sig = sign_message(key, ts, method, path, body)
@@ -95,7 +88,7 @@ def test_timestamp_is_milliseconds():
 
 
 def test_signature_changes_when_any_field_changes():
-    key = _key_from_env_or_demo()
+    key = _test_key()
     base = sign_message(key, "1765881600", "GET", "/x", "")
     assert base != sign_message(key, "1765881601", "GET", "/x", ""), "timestamp must matter"
     assert base != sign_message(key, "1765881600", "POST", "/x", ""), "method must matter"
@@ -104,7 +97,7 @@ def test_signature_changes_when_any_field_changes():
 
 
 def test_deterministic_for_identical_inputs():
-    key = _key_from_env_or_demo()
+    key = _test_key()
     a = sign_message(key, "1765881600", "GET", "/x", "")
     b = sign_message(key, "1765881600", "GET", "/x", "")
     assert a == b, "Ed25519 signatures must be deterministic"
@@ -122,20 +115,11 @@ def test_single_line_pem_normalizes():
 
 
 def test_wrong_key_fails_verification():
-    key = _key_from_env_or_demo()
+    key = _test_key()
     other = Ed25519PrivateKey.generate()
     sig = sign_message(key, "1765881600", "GET", "/x", "")
     assert not verify_message(other.public_key(), sig, "1765881600", "GET", "/x", ""), \
         "signature from a different key must NOT verify (negative control)"
-
-
-def test_key_id_format():
-    # UUID shown in the operator's demo credentials (format check only).
-    import re
-
-    assert re.fullmatch(
-        r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", DEMO_KEY_ID
-    ), "key id must be a lowercase UUID"
 
 
 def _standalone():
