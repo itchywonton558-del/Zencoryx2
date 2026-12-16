@@ -37,8 +37,14 @@ Run `python3 scripts/validate_site.py` to check required pages, local links, and
 ## Parallel offline toolkit (PR #11, preserved)
 `research/strategy_engine.py` is an independent offline, CSV-driven validation/paper-simulation engine with its own tests (`tests/test_strategy_engine.py`) and site validator (`scripts/validate_site.py`). Both toolkits are retained; they share the same fail-closed, provenance-first rules.
 
+## Kalshi Canvas Terminal & Verified Dec 16, 2026 Quant Workspace (PR #14, additive)
+- **Live SPA:** [`/Zencoryx2/canvas/`](https://itchywonton558-del.github.io/Zencoryx2/canvas/) (compiled static bundle in `canvas/`).
+- **Source & Data:** `canvas-app/` (isolated from root `src/*.py`, `data/*.json`, and `*.html` so all PR #1–#13 workflows remain untouched).
+- Includes verified 2026–27 seed datasets (30 arenas, 30 teams NBA.com + BRef Four Factors, 12 verified finals + `DEN@POR` pending, 32-game Dec 16–19 slate, injury PDF diffs, Dec 15 `SAS@CLE` box logs), pinned HCA (`51.05%` → `+0.33 pts`), Pythagorean luck gate (`PHI z=+1.93`), July 7, 2026 Kalshi fee math, frozen pre-registrations `S1`–`S5`, tamper-evident 14-entry SHA-256 ledger, and 12-page React/TS/Vite/Tailwind terminal inspired by `pro.kalshi.com/canvas`.
+- CI gate: `.github/workflows/canvas-ci.yml`.
+
 ## Verified Dec 16, 2026 Snapshot Lab (`lab/`, PR #16, non-destructive)
-Because GitHub/sandbox egress can block `stats.nba.com`, `lab/` adds a **complete, primary-source-verified Dec 16, 2026 snapshot** and standalone 9-page zero-CDN dashboard (`lab/index.html`) without modifying any root `src/`, `strategies/`, `research/`, or `tools/` files:
+Because GitHub/sandbox egress can block `stats.nba.com`, `lab/` adds a **complete, primary-source-verified Dec 16, 2026 snapshot** and standalone 9-page zero-CDN dashboard (`lab/index.html`) without modifying any root `src/`, `strategies/`, `research/`, `tools/`, `canvas/`, or `canvas-app/` files:
 - All 30/30 verbatim 2026-27 NBA team stats (`lab/data/team_stats.json`) & measured HCA (`51.05%`, `194–186`, Wilson 95% CI `[46.0%, 56.0%]`, `PHI` luck z-score `+2.06`)
 - All 30/30 Wikipedia-verified NBA arenas & coordinates (`lab/data/arenas.json`), flagging `PHI` Xfinity Mobile Arena, `PHX` Mortgage Matchup Center, and `LAC` Intuit Dome renames
 - Official Dec 16 13-game slate (`0022600368`–`0022600380`), Dec 14–15 verified finals (`DEN@POR` Q4 2:45 `in_progress` held from settlement; `SAS@CLE` Wembanyama Q4 `29 vs 19` flagged)

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "dataset": "rotation_minutes_redistribution",
+    "retrieved_at_utc": "2026-12-16T06:51:30Z",
+    "methodology": "Top-8 minutes shares (sum of 240 team regulation minutes = 100%) with explicit replacement-share allocation when an injury-report player is ruled Out. Only games backed by official verified box scores show realized shares; remaining teams show null / UNVERIFIED pending multi-game player-log ingestion.",
+    "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+  },
+  "verified_snapshots": [
+    {
+      "team": "SAS",
+      "game_id": "0022600366",
+      "date": "2026-12-15",
+      "out_players": ["Harper, Dylan"],
+      "top8_minutes": [
+        {"player": "Devin Vassell", "min": 36.10, "share_pct": 15.04},
+        {"player": "Stephon Castle", "min": 35.82, "share_pct": 14.92},
+        {"player": "Julian Champagnie", "min": 32.10, "share_pct": 13.38},
+        {"player": "Victor Wembanyama", "min": 30.98, "share_pct": 12.91},
+        {"player": "Carter Bryant", "min": 26.28, "share_pct": 10.95},
+        {"player": "Tobias Harris", "min": 21.58, "share_pct": 8.99},
+        {"player": "Tarris Reed Jr.", "min": 18.15, "share_pct": 7.56},
+        {"player": "Jordan McLaughlin", "min": 15.37, "share_pct": 6.40}
+      ],
+      "top8_total_pct": 90.15,
+      "replacement_bench_pct": 9.85,
+      "game_flow_impact": "With Harper Out, primary ball-handling consolidated in Castle (14 AST, +3) & McLaughlin (4 AST, +9 in 15:22); Wembanyama closed Q4 (39 PTS).",
+      "status": "VERIFIED_SINGLE_GAME",
+      "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    },
+    {
+      "team": "CLE",
+      "game_id": "0022600366",
+      "date": "2026-12-15",
+      "out_players": ["Austin, Zack"],
+      "top8_minutes": [
+        {"player": "Donovan Mitchell", "min": 36.42, "share_pct": 15.17},
+        {"player": "James Harden", "min": 35.88, "share_pct": 14.95},
+        {"player": "Evan Mobley", "min": 35.27, "share_pct": 14.69},
+        {"player": "Jarrett Allen", "min": 31.92, "share_pct": 13.30},
+        {"player": "Sam Merrill", "min": 30.37, "share_pct": 12.65},
+        {"player": "Peyton Watson", "min": 21.00, "share_pct": 8.75},
+        {"player": "Meleek Thomas", "min": 16.65, "share_pct": 6.94},
+        {"player": "Norchad Omier", "min": 14.83, "share_pct": 6.18}
+      ],
+      "top8_total_pct": 92.64,
+      "replacement_bench_pct": 7.36,
+      "game_flow_impact": "Mobley cleared from Questionable (35:16); starters carried 70.77% of total minutes while bench units (-10 Watson, -8 Thomas) absorbed negative net rating.",
+      "status": "VERIFIED_SINGLE_GAME",
+      "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+    }
+  ],
+  "rotation_availability_policy": {
+    "status": "PENDING_SEASON_LOGS",
+    "redistribution_rule": "When a starter is downgraded Out, redistribute 55% to primary positional backup, 25% to secondary wing/guard, 20% to replacement-level bench (default ORtg/DRtg delta uncalibrated until season player-log backfill completes)."
+  }
+}

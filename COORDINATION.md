@@ -5,6 +5,7 @@
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
 | Offline strategy pre-registration, data gates, paper simulation, and tamper-evident ledger toolkit | done | arena/29e9c16a-zencoryx2 | research/strategy_engine.py, research/README.md, tests/test_strategy_engine.py, .github/workflows/validate.yml, COORDINATION.md |
 | NBA model hypotheses and robustness protocol supplement | done | arena/d056c92a-zencoryx2 | `research/strategy-preregistration.md`, `COORDINATION.md` |
+| Kalshi Canvas React/TS terminal & verified Dec 16, 2026 NBA seed workspace (additive under `canvas-app/` + built `canvas/`) | done | arena/f7c87d64-zencoryx2 | `canvas-app/`, `canvas/`, `.github/workflows/canvas-ci.yml`, `README.md`, `.gitignore`, `COORDINATION.md` |
 
 ## Session log
 

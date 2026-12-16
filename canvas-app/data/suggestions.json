@@ -1,0 +1,71 @@
+{
+  "updated_at_utc": "2026-12-16T06:55:00Z",
+  "suggestions": [
+    {
+      "id": "SUG-001",
+      "area": "Live Interactivity (Canvas)",
+      "priority": "HIGH",
+      "status": "PROPOSED",
+      "title": "Direct Kalshi Demo WebSocket streaming via authenticated Vercel Edge/Node proxy",
+      "detail": "Static GitHub Pages cannot attach Ed25519 signing headers without exposing the key. Routing WS/REST through a dedicated Zencoryx2 Vercel serverless relay (keeping keys server-side) enables true sub-second price updates, live order-book depth ladders, and real-time >=$0.10 jump alerts.",
+      "decision_benefit": "Replaces OFFLINE REPLAY snapshots with live bid/ask/depth execution awareness."
+    },
+    {
+      "id": "SUG-002",
+      "area": "UX & Decision Clarity",
+      "priority": "HIGH",
+      "status": "SHIPPED_V1",
+      "title": "Headline Estimator Disagreement Meter + Hard Projection/Bet Separation",
+      "detail": "Displays |Est A - Est B| disagreement as the headline badge and keeps blended probability subordinate underneath. Dedicated nav tabs visually separate safe-to-publish Projections from Gated Bets so unvalidated picks never leak into trade execution.",
+      "decision_benefit": "Prevents overconfidence on single-point model predictions and stops premature betting on uncalibrated edges."
+    },
+    {
+      "id": "SUG-003",
+      "area": "Quantitative Modeling",
+      "priority": "HIGH",
+      "status": "PROPOSED",
+      "title": "Empirical Multi-Book Vig-Free Line Collector (Pinnacle/Sharp + DraftKings)",
+      "detail": "Add optional ODDS_API_KEY integration inside nba-refresh.yml to capture power-devigged sharp consensus alongside Kalshi implied mids, enabling true closing-line-value (CLV) tracking and OOS log-loss anchoring.",
+      "decision_benefit": "Upgrades market-anchored prior from single-book ESPN/DK reference to sharp market consensus."
+    },
+    {
+      "id": "SUG-004",
+      "area": "Quantitative Modeling",
+      "priority": "MEDIUM",
+      "status": "PROPOSED",
+      "title": "Exact NBA Player On/Off RAPM + Replacement Share Backfill",
+      "detail": "Automate daily box-score & play-by-play ingestion to fit regularized minutes redistribution weights per team when starters move Questionable -> Out, replacing the default 55/25/20 heuristic.",
+      "decision_benefit": "Sharper player-prop pricing (KXNBAPTS/REB/AST) and faster reaction to 5:30 PM ET injury PDF dumps."
+    },
+    {
+      "id": "SUG-005",
+      "area": "Live Interactivity (Charts)",
+      "priority": "MEDIUM",
+      "status": "SHIPPED_V1",
+      "title": "S/M/H Timeframe Zoom + >=$0.10 Price-Jump Event Annotations",
+      "detail": "Interactive price chart with selectable Seconds / Minutes / Hours ranges, horizontal hover crosshair, contract depth ladder, and clickable official source links pinned directly on every >=$0.10 move.",
+      "decision_benefit": "Lets traders immediately distinguish fundamental news (injury downgrade, FOMC surprise) from thin-book noise."
+    },
+    {
+      "id": "SUG-006",
+      "area": "Risk & Governance",
+      "priority": "MEDIUM",
+      "status": "PROPOSED",
+      "title": "Kalshi Demo Shard-3 Balance Guard + Automated Stop-Loss / Daily Drawdown Breaker",
+      "detail": "Because NBA markets reside on Kalshi exchange shard 3, add pre-trade balance checks and an automatic circuit breaker halting demo orders if daily realized+MTM drawdown exceeds 5% of bankroll.",
+      "decision_benefit": "Prevents silent order rejections and enforces disciplined bankroll survival."
+    },
+    {
+      "id": "SUG-007",
+      "area": "Automation & Alerting",
+      "priority": "LOW",
+      "status": "PROPOSED",
+      "title": "GitHub Actions Injury Diff Digest & Ledger Hash Anchoring",
+      "detail": "Post automatic GitHub Issue comments (or commit tags) whenever a HIGH/CRITICAL injury flip occurs or a game-day Merkle root settles, providing immutable external timestamping.",
+      "decision_benefit": "Strengthens tamper-evident auditability without needing paid SaaS services."
+    }
+  ],
+  "changelog": [
+    {"version": "1.0.0", "date": "2026-12-16", "note": "Initial end-to-end verified NBA analytics, tamper-evident ledger, pre-registered S1-S5 strategies, GitHub Actions workflows, and Kalshi Pro Canvas-inspired dashboard."}
+  ]
+}

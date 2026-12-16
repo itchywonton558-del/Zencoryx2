@@ -1,0 +1,13 @@
+{
+  "audited_at_utc": "2026-12-16T06:45:00Z",
+  "tools": [
+    {"name": "GitHub (git + gh CLI)", "status": "ACTIVE", "scope": "Primary repo, PRs, Actions CI/CD, scheduled jobs, GitHub Pages hosting", "limitations": "Public repo (isPrivate: false) — NEVER store private keys or raw tokens in tracked files. Use GitHub Actions Secrets.", "source_url": "https://github.com/itchywonton558-del/Zencoryx2"},
+    {"name": "Vercel Connector", "status": "ENABLED_DORMANT", "scope": "Team: vercx (hobby plan). Existing Zencoryx1 projects untouched.", "limitations": "Not used as primary host per 'Use only github for these sessions'; optional api/kalshi.ts relay scaffold included for future authenticated WS/REST proxy.", "source_url": "https://vercel.com/docs"},
+    {"name": "Supabase Connector", "status": "DISCONNECTED", "scope": "Not connected in Arena session", "limitations": "Persistence uses JSON/JSONL committed cleanly in Git repo instead of Postgres.", "source_url": "https://supabase.com/docs"},
+    {"name": "Linear Connector", "status": "DISCONNECTED", "scope": "Not connected in Arena session", "limitations": "Task board maintained in COORDINATION.md and GitHub PRs.", "source_url": "https://linear.app/docs"},
+    {"name": "Notion Connector", "status": "DISCONNECTED", "scope": "Not connected in Arena session", "limitations": "Documentation, methodology, Q&A, and review logs published directly on the GitHub Pages site.", "source_url": "https://developers.notion.com"},
+    {"name": "Google Docs Connector", "status": "DISCONNECTED", "scope": "Not connected in Arena session", "limitations": "Executive summary and research notes rendered in-app and in Markdown repo files.", "source_url": "https://developers.google.com/docs"},
+    {"name": "Google Sheets Connector", "status": "DISCONNECTED", "scope": "Not connected in Arena session", "limitations": "All dashboard tables include native one-click CSV download directly in the browser.", "source_url": "https://developers.google.com/sheets"},
+    {"name": "Sandbox Outbound Egress", "status": "RESTRICTED", "scope": "Build container egress allowlist: github.com, api.github.com, codeload.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org", "limitations": "Live calls to demo-api.kalshi.co, external-api.demo.kalshi.co, nba.com, and ak-static.cms.nba.com execute in GitHub Actions workflows (nba-refresh.yml, kalshi-demo-bot.yml), not inside this build sandbox.", "source_url": "https://docs.kalshi.com/getting_started/api_environments"}
+  ]
+}
