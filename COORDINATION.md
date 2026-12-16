@@ -321,6 +321,14 @@
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Audit shadow-trading settlement and strategy validation for correctness; fix verified defects | in progress | arena/122b0475-zencoryx2 | `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `COORDINATION.md` |
+| Audit shadow-trading settlement and strategy validation for correctness; fix verified defects | done (limitations below require review) | arena/122b0475-zencoryx2 | `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `COORDINATION.md` |
 
 - arena/122b0475: claim rebase conflicted in COORDINATION.md after main advanced; resolved by retaining both logs and claim.
+
+### Session arena/122b0475 — shadow settlement safety audit
+
+- Found that shadow positions settled solely on a demo yes/no result, even when NBA finals were missing or disagreed, and the join ignored date and game ID. Corrected to require matching game ID/date/teams, a marked verified final, non-tied integer scores with matching quarter totals, an official NBA URL, an unambiguous mapped team, and agreement with the exchange result. The verified flag and source URL remain upstream assertions; they do not prove independent retrieval. Disagreements remain open for review.
+- Map rebuilds now retain prior mappings for still-open positions. A position already orphaned without a prior mapping cannot be safely reconstructed automatically. Pre-existing historical settlements are not rewritten or independently validated by this change.
+- Fee-inclusive risk now stays inside the 2% cap. Descriptive z-scores and n=10 do not establish robust profit: claims remain gated until out-of-sample, dependence-aware, multiple-testing-adjusted validation exists. Existing frozen SK1–SK4 settlement descriptions remain unchanged for historical integrity; this is a stricter safety override, not a new pre-registered strategy. Reviewers should version and re-register before interpreting future results as the original experiment.
+- Verified offline: 71 unittest tests pass (one skip); site validator passes; no shadow positions were present in the checked-in ledger at audit time. The sources checked are [NBA schedule](https://www.nba.com/schedule) (game IDs and final/scheduled distinctions) and [Kalshi demo documentation](https://docs.kalshi.com/getting_started/demo_env) (mock funds, potentially non-representative demo behavior). Synthetic tests exercise missing/incorrect finals, mismatched scores, contradictory results, duplicate mappings, repeat settlement and retained mappings; they do not verify live API execution or actual profits.
+- Remaining critical limitation: the pasted demo credential was exposed in public history and must be revoked/rotated. No order was placed or signed with it in this session. This shadow path simulates fills and does not send demo orders. Official data freshness, automatic demo trading, pre-tip external timestamping, parlay/prop validation, UI integration and full repo-wide line-by-line verification remain incomplete. Root leaderboard and Flagged for Review owners: please expose these findings and update displayed validation criteria; this session did not edit your files.

@@ -3,8 +3,8 @@
 End-to-end test loop for strategy hypotheses (no real funds, no orders sent):
 fresh public quotes -> frozen-parameter signals -> fee-inclusive simulated
 fills -> hash-chained ledger (entry_hash published at entry, before
-settlement) -> settlement from the exchange's own resolution, cross-checked
-against verified NBA finals when available -> performance report with
+settlement) -> settlement only when the exchange result agrees with a
+verified, game-matched NBA final -> performance report with
 per-strategy sample gates and z-scores.
 
 Strategies (frozen parameters — pre-registered in code, see STRATEGIES):
@@ -198,6 +198,22 @@ def build_map(cli) -> dict:
                              {"ticker": f"{et}-{home}", "team": home, "role": "home"}]}
         events.append(entry)
         tickers += [f"{et}-{away}", f"{et}-{home}"]
+    # Rebuilding from only open exchange events must not orphan open positions.
+    # Retain their existing game mapping for result polling; do not invent one.
+    previous = _load_or(MAP_FILE, {}) or {}
+    open_tickers = {t.get("ticker") for t in
+                    (_load_or(TRADES_FILE, {}) or {}).get("trades", [])
+                    if t.get("status") == "open"}
+    known_events = {e["event_ticker"] for e in events}
+    for old in previous.get("events", []):
+        if old.get("event_ticker") in known_events:
+            continue
+        held = [m.get("ticker") for m in old.get("markets", [])
+                if m.get("ticker") in open_tickers]
+        if held:
+            events.append(old)
+            tickers.extend(held)
+            known_events.add(old.get("event_ticker"))
     out = {
         "dataset": "kalshi_demo_nba_market_map",
         "season": sched.get("season", "2026-27"),
@@ -548,6 +564,9 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
         risk_budget = book.get("balance", STARTING_BALANCE) * RISK_FRAC
         contracts = int(risk_budget // price)
         contracts = min(contracts, int(depth))
+        # Fee is part of capital at risk, not an amount on top of the cap.
+        while contracts > 0 and contracts * price + kalshi_taker_fee(contracts, price) > risk_budget:
+            contracts -= 1
         if contracts < 1:
             reject("size_below_1_after_caps")
             continue
@@ -581,59 +600,83 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
 # settlement (exchange result, cross-checked with verified NBA finals)
 # ---------------------------------------------------------------------------
 def nba_finals() -> dict:
-    """(away,home) -> verified winner team from data/game_results.json."""
-    f = DATA / "game_results.json"
-    if not f.exists():
-        return {}
-    rows = (_load_or(f, {}) or {}).get("games") or []
+    """Index structurally valid verified finals by game ID, date and teams.
+
+    The verified flag is provenance supplied by the upstream feed, not proof
+    that this function independently fetched the source. Fail closed on gaps.
+    """
+    rows = (_load_or(DATA / "game_results.json", {}) or {}).get("games") or []
     out = {}
+    duplicates = set()
     for g in rows:
-        if g.get("verified_final") and g.get("status") == "FINAL":
-            winner = g.get("away") if (g.get("final_away") or 0) > (g.get("final_home") or 0) else g.get("home")
-            out[(g.get("away"), g.get("home"))] = {
-                "winner": winner, "score": f"{g.get('final_away')}-{g.get('final_home')}",
-                "source_url": g.get("source_url"), "game_id": g.get("game_id")}
+        key = (g.get("game_id"), g.get("date"), g.get("away"), g.get("home"))
+        if not all(key) or g.get("verified_final") is not True or g.get("status") != "FINAL":
+            continue
+        away, home = g.get("final_away"), g.get("final_home")
+        qa, qh = g.get("quarters_away"), g.get("quarters_home")
+        valid_score = lambda x: type(x) is int and x >= 0
+        if (not valid_score(away) or not valid_score(home) or away == home
+                or not isinstance(qa, list) or not isinstance(qh, list)
+                or len(qa) < 4 or len(qa) != len(qh)
+                or not all(valid_score(x) for x in qa + qh)
+                or sum(qa) != away or sum(qh) != home):
+            continue
+        from urllib.parse import urlparse
+        u = urlparse(g.get("source_url") or "")
+        if u.scheme != "https" or u.hostname not in ("nba.com", "www.nba.com", "cdn.nba.com", "stats.nba.com"):
+            continue
+        if key in out:
+            duplicates.add(key)
+            continue
+        out[key] = {"winner": g["away"] if away > home else g["home"],
+                    "score": f"{away}-{home}", "source_url": g["source_url"],
+                    "game_id": g["game_id"]}
+    for key in duplicates:
+        out.pop(key, None)
     return out
 
 
 def settle_all(book, quotes_by_ticker, map_events) -> int:
     finals = nba_finals()
-    ev_by_ticker_role = {}
+    mappings = {}
+    ambiguous = set()
     for ev in map_events:
         for mk in ev.get("markets", []):
-            ev_by_ticker_role[mk["ticker"]] = ev
+            ticker = mk.get("ticker")
+            if not ticker:
+                continue
+            if ticker in mappings:
+                ambiguous.add(ticker)
+            mappings[ticker] = (ev, mk)
     settled = 0
     for t in book.get("trades", []):
-        if t.get("status") != "open":
+        if t.get("status") != "open" or t.get("ticker") in ambiguous:
             continue
-        q = quotes_by_ticker.get(t["ticker"])
-        if not q or not q.get("market_ok"):
-            continue
+        q = quotes_by_ticker.get(t.get("ticker")) or {}
         result = (q.get("result") or "").lower()
-        status = (q.get("status") or "").lower()
-        if result not in ("yes", "no") and status not in ("final", "settled", "expired"):
+        if not q.get("market_ok") or result not in ("yes", "no"):
             continue
-        if result not in ("yes", "no"):
-            continue  # final without an explicit result: wait for explicit result
+        mapping = mappings.get(t.get("ticker"))
+        if not mapping:
+            continue
+        ev, mk = mapping
+        key = (ev.get("nba_game_id"), ev.get("date"), ev.get("away"), ev.get("home"))
+        nba = finals.get(key)
+        team = mk.get("team")
+        if not nba or team not in (ev.get("away"), ev.get("home")):
+            continue
         outcome_yes = result == "yes"
+        if (team == nba["winner"]) != outcome_yes:
+            continue  # Demo resolutions can be premature or disagree with reality.
         settlement = {
-            "settled_at": now_iso(),
-            "exchange_result": result,
-            "settlement_source": "Kalshi demo market result",
+            "settled_at": now_iso(), "exchange_result": result,
+            "settlement_source": "Kalshi demo market result, verified against NBA final",
             "settlement_source_url": q.get("source_url"),
             "exchange_rules": q.get("rules_primary"),
+            "nba_cross_check": {"nba_winner": nba["winner"], "nba_score": nba["score"],
+                                "nba_source_url": nba["source_url"],
+                                "nba_game_id": nba["game_id"], "agrees_with_exchange": True},
         }
-        # cross-check against verified NBA final when available
-        ev = ev_by_ticker_role.get(t["ticker"])
-        if ev:
-            nba = finals.get((ev.get("away"), ev.get("home")))
-            if nba:
-                expected_yes = (t["ticker"].endswith("-" + nba["winner"])) if nba.get("winner") else None
-                settlement["nba_cross_check"] = {
-                    "nba_winner": nba["winner"], "nba_score": nba["score"],
-                    "nba_source_url": nba["source_url"],
-                    "agrees_with_exchange": (expected_yes == outcome_yes) if expected_yes is not None else None,
-                }
         settle_trade(book, t, outcome_yes, settlement)
         settled += 1
     return settled
@@ -676,13 +719,14 @@ def build_report(book) -> dict:
     for s, st in by_strategy.items():
         st["hit_rate"] = round(st["wins"] / st["settled"], 3) if st["settled"] else None
         st["z_score"] = _zscore(st.pop("pnls"))
-        st["z_note"] = ("|z| >= 2 needed before any publishable claim; "
-                        "n < 10 = insufficient sample regardless of z")
-        st["publishable"] = bool(st["settled"] >= 10 and st["z_score"] is not None
-                                 and abs(st["z_score"]) >= 2 and st["pnl"] > 0)
+        st["z_note"] = ("Exploratory, unadjusted statistic only; correlated trades, "
+                        "multiple testing and selection invalidate a standalone profitability claim.")
+        # No out-of-sample, dependence-aware multiple-testing validation exists here.
+        st["publishable"] = False
         st["gates"] = {"min_10_settled": st["settled"] >= 10,
-                       "z_at_least_2": st["z_score"] is not None and abs(st["z_score"]) >= 2,
-                       "positive_net": st["pnl"] > 0}
+                       "z_at_least_2": st["z_score"] is not None and st["z_score"] >= 2,
+                       "positive_net": st["pnl"] > 0,
+                       "robust_out_of_sample_validation": False}
 
     # equity path in settlement order
     equity, path, peak, maxdd = book.get("balance", STARTING_BALANCE), [], 0.0, 0.0
@@ -726,7 +770,7 @@ def build_report(book) -> dict:
     for s in STRATEGIES:
         if s not in by_strategy and s == "SK3_MODEL_VALUE":
             flags.append("SK3_MODEL_VALUE idle until data/projections.json exists (NBA feed gates currently failing) — fail closed, nothing invented.")
-    flags.append("Four single-game strategies (SK1-SK4) are tested simultaneously — multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.")
+    flags.append("Four strategies are tested simultaneously; no profitability claim is publishable until dependence-aware, multiple-testing-adjusted out-of-sample validation is implemented.")
     flags.append("Parlay (S3) and player-prop combo (S4) execution remains blocked: needs measured rho from settled samples and mapped combo/prop markets — see strategy.html.")
     flags.append("Shadow mode: simulated fills against live demo quotes; no orders are sent to the exchange and no demo-account credentials are used.")
 

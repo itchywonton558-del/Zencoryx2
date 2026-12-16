@@ -70,6 +70,17 @@ class TestMap(ShadowTestCase):
                          "https://www.nba.com/game/sac-vs-okc-0022600378")
         self.assertTrue(st.MAP_FILE.exists())
 
+    def test_rebuild_retains_mapping_for_open_positions_only(self):
+        held = {"event_ticker": "OLD", "date": "2026-12-15", "away": "SAC", "home": "OKC",
+                "nba_game_id": "game1", "markets": [{"ticker": "OLD-OKC", "team": "OKC"}]}
+        st.MAP_FILE.write_text(json.dumps({"events": [held]}))
+        st.TRADES_FILE.write_text(json.dumps({"trades": [{"ticker": "OLD-OKC", "status": "open"}]}))
+        result = st.build_map(FakeCLI([]))
+        self.assertEqual(result["tickers"], ["OLD-OKC"])
+        self.assertEqual(result["events"], [held])
+        st.TRADES_FILE.write_text(json.dumps({"trades": [{"ticker": "OLD-OKC", "status": "settled"}]}))
+        self.assertEqual(st.build_map(FakeCLI([]))["events"], [])
+
 
 class TestSignals(ShadowTestCase):
     def _quote(self, **kw):
@@ -235,14 +246,15 @@ class TestSettlement(ShadowTestCase):
         # exchange says YES (OKC won) and NBA verified final agrees
         (self.data / "game_results.json").write_text(json.dumps({
             "games": [{"away": "SAC", "home": "OKC", "status": "FINAL",
-                       "verified_final": True, "final_away": 108, "final_home": 121,
+                       "verified_final": True, "date": "2026-12-16", "final_away": 108, "final_home": 121,
+                       "quarters_away": [27, 27, 27, 27], "quarters_home": [30, 30, 30, 31],
                        "source_url": "https://www.nba.com/game/sac-vs-okc-0022600378",
                        "game_id": "0022600378"}]}))
         q = {"ticker": "KXNBAGAME-26DEC16SACOKC-OKC", "market_ok": True,
              "status": "final", "result": "yes", "yes_bid": 0.99, "yes_ask": 1.0,
              "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/X"}
         evs = [{"event_ticker": "KXNBAGAME-26DEC16SACOKC", "away": "SAC", "home": "OKC",
-                "markets": [{"ticker": "KXNBAGAME-26DEC16SACOKC-SAC", "team": "SAC"},
+                "date": "2026-12-16", "nba_game_id": "0022600378", "markets": [{"ticker": "KXNBAGAME-26DEC16SACOKC-SAC", "team": "SAC"},
                             {"ticker": "KXNBAGAME-26DEC16SACOKC-OKC", "team": "OKC"}]}]
         n = st.settle_all(book, {q["ticker"]: q}, evs)
         self.assertEqual(n, 1)
@@ -254,18 +266,42 @@ class TestSettlement(ShadowTestCase):
         v = st.verify_chain(book)
         self.assertTrue(v["ok"], v["problems"])
 
-    def test_settles_no_result_paying_no_side(self):
+    def test_no_settlement_without_verified_final_or_mapping(self):
         book = self.fresh_book()
         self._open_trade(book, side="no")
         q = {"ticker": "KXNBAGAME-26DEC16SACOKC-OKC", "market_ok": True,
              "status": "final", "result": "no", "source_url": "s"}
-        n = st.settle_all(book, {q["ticker"]: q}, [])
-        self.assertEqual(n, 1)
-        t = book["trades"][0]
-        # side=no, exchange result=no -> win
-        self.assertGreater(t["settlement"]["pnl"], 0)
-        self.assertEqual(book["balance"],
-                         round(1000.0 - t["cost"] + t["contracts"], 4))
+        self.assertEqual(st.settle_all(book, {q["ticker"]: q}, []), 0)
+        self.assertEqual(book["trades"][0]["status"], "open")
+
+    def test_wrong_game_bad_quarters_and_disagreement_block_settlement(self):
+        book = self.fresh_book()
+        self._open_trade(book)
+        ticker = "KXNBAGAME-26DEC16SACOKC-OKC"
+        q = {"ticker": ticker, "market_ok": True, "result": "yes", "status": "final"}
+        ev = {"date": "2026-12-16", "nba_game_id": "game1", "away": "SAC", "home": "OKC",
+              "markets": [{"ticker": ticker, "team": "OKC"}]}
+        game = {"game_id": "game1", "date": "2026-12-16", "away": "SAC", "home": "OKC",
+                "status": "FINAL", "verified_final": True, "final_away": 100, "final_home": 110,
+                "quarters_away": [25, 25, 25, 25], "quarters_home": [27, 27, 28, 28],
+                "source_url": "https://www.nba.com/game/test"}
+        def write():
+            (self.data / "game_results.json").write_text(json.dumps({"games": [game]}))
+        write()
+        ev["nba_game_id"] = "different"
+        self.assertEqual(st.settle_all(book, {ticker: q}, [ev]), 0)
+        ev["nba_game_id"] = "game1"
+        game["quarters_home"] = [27, 27, 28, 27]
+        write()
+        self.assertEqual(st.settle_all(book, {ticker: q}, [ev]), 0)
+        game["quarters_home"] = [27, 27, 28, 28]
+        write()
+        q["result"] = "no"
+        self.assertEqual(st.settle_all(book, {ticker: q}, [ev]), 0)
+        q["result"] = "yes"
+        self.assertEqual(st.settle_all(book, {ticker: q}, [ev, ev]), 0)
+        self.assertEqual(st.settle_all(book, {ticker: q}, [ev]), 1)
+        self.assertEqual(st.settle_all(book, {ticker: q}, [ev]), 0)
 
     def test_no_settlement_without_explicit_result(self):
         book = self.fresh_book()
@@ -369,6 +405,19 @@ class TestReport(ShadowTestCase):
         self.assertTrue(any("insufficient" in f or "below publishable" in f
                             for f in rep["flags"]))
         self.assertTrue(rep["ledger_verify"]["ok"], rep["ledger_verify"])
+
+    def test_profitable_small_sample_never_claims_robust_validation(self):
+        book = self.fresh_book()
+        for i in range(12):
+            trade = {"strategy_id": "SK1_JUMP_FADE", "category": "single", "ticker": str(i),
+                     "side": "yes", "contracts": 2, "cost": 0.5 + i * 0.01,
+                     "fee": 0.01, "status": "open"}
+            st.append_trade(book, trade)
+            st.settle_trade(book, trade, True, {"settled_at": now_iso()})
+        strategy = st.build_report(book)["by_strategy"]["SK1_JUMP_FADE"]
+        self.assertTrue(strategy["gates"]["positive_net"])
+        self.assertFalse(strategy["gates"]["robust_out_of_sample_validation"])
+        self.assertFalse(strategy["publishable"])
 
 
 if __name__ == "__main__":
