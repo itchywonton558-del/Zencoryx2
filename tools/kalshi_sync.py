@@ -238,8 +238,13 @@ def main() -> int:
         print(f"merged open game markets: NBA markets now {len(markets)}, "
               f"NBA events now {len(nba_events)}")
 
-    # Orderbook + trade tape for the most liquid markets.
-    deep = markets[:MAX_MARKET_DEEP]
+    # Orderbook + trade tape for the most liquid markets. Game-winner markets
+    # (KXNBAGAME — the H1/H5/H6 trading universe) always come FIRST: the raw
+    # volume sort buried them under hundreds of player-prop markets and the
+    # snapshot ended up with zero game markets (BUGFIX session arena/7d5520b3).
+    game_first = [m for m in markets if (m.get("ticker") or "").startswith("KXNBAGAME")]
+    rest = [m for m in markets if not (m.get("ticker") or "").startswith("KXNBAGAME")]
+    deep = (game_first[:80] + rest[:MAX_MARKET_DEEP])[:120]
     for m in deep:
         ticker = m.get("ticker")
         if not ticker:
