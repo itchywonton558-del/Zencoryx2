@@ -31,11 +31,12 @@ SECRET_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{36}"),
 ]
 
-# Tightened 2026-12-16: config/kalshi_demo_credentials.env and kalshi/test_client.py
-# were audited with zero secret-pattern hits (PR #62 scrubbed key material from HEAD).
-# Only gitignored local-only .env remains exempt; all tracked files now fail closed.
+# Only allow the local .env file, which is gitignored and never included in
+# published artifacts. No tracked file is exempt: a secret-pattern match in
+# any repository file must fail validation. Historical public-key exposure is
+# documented for manual review, but is not a reason to suppress future matches.
 SECRET_ALLOWLIST = {
-    ".env",                    # local-only, gitignored, never committed
+    ".env",
 }
 
 
@@ -87,8 +88,7 @@ def scan_secrets(root: Path) -> list[str]:
             continue
         rel = str(p.relative_to(root))
         if rel in SECRET_ALLOWLIST:
-            print(f"WARNING: secret-pattern match ALLOWED BY EXCEPTION "
-                  f"(demo-only key, flagged for review): {rel}")
+            # Local-only .env is gitignored and never published; skip quietly.
             continue
         try:
             text = p.read_text(encoding="utf-8")

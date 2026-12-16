@@ -4,7 +4,7 @@ Run:  .venv/bin/python -m pytest kalshi/test_client.py -q
   or: .venv/bin/python kalshi/test_client.py   (standalone, no pytest needed)
 
 These tests prove:
-  1. the demo private key (Ed25519) loads and yields a matching public key;
+  1. a generated throwaway Ed25519 private key loads and yields a matching public key;
   2. sign -> verify round-trips for the exact Kalshi message format;
   3. the message format is timestamp\\nMETHOD\\npath?query\\nbody (order fixed);
   4. signatures are deterministic for identical inputs (Ed25519 property) and
@@ -41,7 +41,7 @@ def _key_from_env_or_demo():
     return Ed25519PrivateKey.generate()
 
 
-def test_demo_key_loads_as_ed25519():
+def test_throwaway_or_environment_key_loads_as_ed25519():
     key = _key_from_env_or_demo()
     assert isinstance(key, Ed25519PrivateKey), f"got {type(key)}"
     # Raw seed round-trip proves it is a well-formed Ed25519 key (32-byte seed).
