@@ -16,8 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Run the stratlab loop (collect -> backtest -> report -> build)
         env:
-          STRATLAB_EVENT_SAMPLE: ${{ vars.STRATLAB_EVENT_SAMPLE || '40' }}
-          STRATLAB_MIN_SAMPLE: ${{ vars.STRATLAB_MIN_SAMPLE || '20' }}
+          STRATLAB_EVENT_SAMPLE: ${{ vars.STRATLAB_EVENT_SAMPLE || '100' }}
+          STRATLAB_MIN_SAMPLE: ${{ vars.STRATLAB_MIN_SAMPLE || '50' }}
         run: |
           python3 -m stratlab_src.run
       - name: Verify the ledger chain
