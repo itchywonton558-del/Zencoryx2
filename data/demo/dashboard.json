@@ -1,0 +1,143 @@
+{
+ "generated_at": "2026-12-16T16:36:24Z",
+ "performance": {
+  "generated_at": "2026-12-16T16:36:24Z",
+  "mode": "kalshi-demo-live (real demo-account orders, play money)",
+  "tested_family": [
+   "SK1_JUMP_FADE",
+   "SK2_DEPTH_IMBALANCE",
+   "SK3_MODEL_VALUE",
+   "SK4_LONGSHOT_EXTREME",
+   "H1B_FAV_LONGSHOT_015"
+  ],
+  "multiple_testing_note": "5 strategies are tested simultaneously (SK1-SK4 frozen in src/shadow_trader.py, H1b frozen in strategies/prereg/). Any publishable claim must survive the per-strategy gates AND this disclosed family size.",
+  "z_definition": "z = sum(pnl + fees) / sqrt(sum(stake^2 * p * (1-p))) against the break-even null that the executable price is the true probability; formula published on demo/index.html.",
+  "overall": {
+   "n": 0,
+   "wins": 0,
+   "losses": 0,
+   "stake_cents": 0,
+   "fees": 0,
+   "net_cents": 0,
+   "roi": null,
+   "z": null
+  },
+  "by_strategy": {},
+  "by_category": {},
+  "open_picks": 0,
+  "settled_picks": 0,
+  "equity_series_points": 0,
+  "account": {
+   "balance": null,
+   "portfolio_value": null,
+   "auth_ok": null,
+   "retrieved_at": null
+  },
+  "route": {
+   "route": "legacy",
+   "updated_at": "2026-12-16T16:32:52Z",
+   "evidence": {
+    "switched_at": "2026-12-16T16:32:52Z",
+    "from": "v2",
+    "status": 200
+   },
+   "note": "Which order-write route the demo exchange accepted; discovered by the self-test, never assumed."
+  },
+  "self_test": {
+   "at": null,
+   "order_ok": null,
+   "route": null,
+   "cancel_ok": null,
+   "skipped": null,
+   "reason": null,
+   "error": null
+  },
+  "ledger": {
+   "entries": 0,
+   "chain_ok": true,
+   "problems": []
+  },
+  "last_run": {
+   "at": null,
+   "tickers": null,
+   "markets_ok": null,
+   "signals": null,
+   "route": null
+  },
+  "flags": [
+   {
+    "id": "D-01",
+    "severity": "high",
+    "text": "Authenticated demo balance unavailable this run — orders/settlements cannot be reconciled."
+   },
+   {
+    "id": "D-04",
+    "severity": "medium",
+    "text": "No verified order route yet (self-test skipped or pending). Strategy orders may fail until proven."
+   },
+   {
+    "id": "D-05",
+    "severity": "medium",
+    "text": "Credential is passed as a masked workflow_dispatch input because gh secret set / secrets+variables APIs return HTTP 403 for this integration. Dispatch inputs are stored on the run object; the key also remains in public git history from an earlier commit. ROTATION is the operator remediation."
+   },
+   {
+    "id": "D-06",
+    "severity": "medium",
+    "text": "Fee model is src/market.py kalshi_taker_fee (0.07*p*(1-p) rounded up, labelled verified against the Kalshi fee schedule 2026-07-07). Every settled pick also records the EXACT fee returned by the exchange in fills; any divergence is visible per row."
+   },
+   {
+    "id": "D-07",
+    "severity": "low",
+    "text": "Parlay (S3) and player-prop combo (S4) execution is blocked pending measured rho and mapped combo markets — single-game strategies only."
+   },
+   {
+    "id": "D-08",
+    "severity": "low",
+    "text": "SK3_MODEL_VALUE stays idle until data/projections.json exists (NBA feed gates) — fail closed, nothing invented."
+   },
+   {
+    "id": "D-09",
+    "severity": "medium",
+    "text": "Orders are going through the LEGACY /portfolio/orders route after the v2 route was rejected; see data/demo/route.json evidence."
+   }
+  ]
+ },
+ "trades": [],
+ "equity": {},
+ "sources": {
+  "kalshi_demo_api": {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "used_for": "Authenticated portfolio, orders, fills, settlements; public markets, order books, trade prints, events.",
+   "retrieved_at": "2026-12-16T16:36:24Z"
+  },
+  "kalshi_create_order_v2": {
+   "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+   "used_for": "V2 order payload shape (POST /portfolio/events/orders)."
+  },
+  "kalshi_fees": {
+   "url": "https://docs.kalshi.com/trading/fees",
+   "used_for": "Taker fee model (see D-06 flag)."
+  },
+  "nba_schedule": {
+   "url": "https://www.nba.com/schedule",
+   "used_for": "Official schedule join for event tickers."
+  },
+  "nba_injury_report": {
+   "url": "https://www.nba.com/players/injury-report",
+   "used_for": "Injury context (H3 gating, not executed by this executor)."
+  },
+  "kalshi_canvas": {
+   "url": "https://pro.kalshi.com/canvas",
+   "used_for": "Trending-event discovery context."
+  }
+ },
+ "last_run": {},
+ "auth": {
+  "at": null,
+  "auth_ok": null,
+  "balance": null,
+  "portfolio_value": null,
+  "retrieved_at": null,
+  "response_sha256": null
+ }
+}
