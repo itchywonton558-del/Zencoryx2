@@ -1,0 +1,35 @@
+name: quant-ci
+
+on:
+  pull_request:
+    paths:
+      - "quant/**"
+      - ".github/workflows/quant-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quant/**"
+      - ".github/workflows/quant-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rebuild quant data bundles
+        run: python3 quant/pipeline/analyze.py
+      - name: Build quant static site
+        run: python3 quant/pipeline/build_site.py
+      - name: Verify links, zero CDNs, row sources, ledger & secrets
+        run: python3 quant/scripts/check_site.py
+      - name: Run quant unit tests
+        run: python3 -m unittest discover -s quant/tests -v
+      - name: Dry-run demo executor guard
+        run: python3 quant/pipeline/demo_executor.py

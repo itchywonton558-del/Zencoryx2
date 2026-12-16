@@ -1,0 +1,904 @@
+{
+  "generated_at_utc": "2026-12-16T16:00:00Z",
+  "summary": {
+    "nbaref_verified_games": 383,
+    "nbaref_date_range": [
+      "2026-10-20",
+      "2026-12-15"
+    ],
+    "kxnbagame_settled_markets": 2657,
+    "paired_completed_games": 1274,
+    "matched_markets_vs_official": 766,
+    "matched_games_vs_official": 383,
+    "winner_mismatches_vs_official": 0,
+    "unmatched_in_verified_window": 0,
+    "premature_settlement_markets": 6,
+    "premature_settlement_games": 3,
+    "regime_switch_date": "2026-12-02",
+    "verdict": "H1_REPORT_CLOSE_PRICE_EDGE_FALSIFIED_AS_REGIME_MIXED_GARBAGE_TIME",
+    "overround_distribution": {
+      "|ov|>8c": 460,
+      "3c<|ov|<=8c": 245,
+      "1c<|ov|<=3c": 461,
+      "|ov|<=1c": 108
+    },
+    "overround_min": -0.9,
+    "overround_median": 0.02,
+    "overround_max": 0.98
+  },
+  "series_audits": [
+    {
+      "series": "KXNBAGAME",
+      "markets_count": 2657,
+      "unique_events": 1329,
+      "zero_volume_count": 84,
+      "scalar_or_void": 4,
+      "priced_count": 2571,
+      "extreme_pct": 25.0,
+      "close_date_min": "2025-12-26",
+      "close_date_max": "2026-12-16",
+      "retrieved_at": "2026-12-16T15:50:42Z",
+      "response_sha256": "7a13926c1e38337f9728ad65e5916a04a6fd75248867e86d3e65eebc99e75854",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsItoa_ygYQ6IPWRRIbS1hOQkFHQU1FLTI1REVDMjlOWUtOT1AtTllL&limit=200&series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "series": "KXNBASPREAD",
+      "markets_count": 5000,
+      "unique_events": 151,
+      "zero_volume_count": 716,
+      "scalar_or_void": 0,
+      "priced_count": 4284,
+      "extreme_pct": 61.8,
+      "close_date_min": "2026-11-21",
+      "close_date_max": "2026-12-16",
+      "retrieved_at": "2026-12-16T15:50:53Z",
+      "response_sha256": "4582686940a934d02e150293e12e20fe2c99cf8a875c8ff64cc8922807160556",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIv-uD2AYQgPXvwgMSHktYTkJBU1BSRUFELTI2Tk9WMjFQT1JOWUstTllLNw&limit=200&series_ticker=KXNBASPREAD&status=settled"
+    },
+    {
+      "series": "KXNBATOTAL",
+      "markets_count": 5000,
+      "unique_events": 169,
+      "zero_volume_count": 1146,
+      "scalar_or_void": 0,
+      "priced_count": 3854,
+      "extreme_pct": 53.0,
+      "close_date_min": "2026-11-18",
+      "close_date_max": "2026-12-16",
+      "retrieved_at": "2026-12-16T15:51:03Z",
+      "response_sha256": "66b62ddabc8d4082df8f5e9730cb00a3f89a2a4ef89e6248b5d9f5063dd4cd43",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIxs_51wYQgLKzmAMSHEtYTkJBVE9UQUwtMjZOT1YxOUxBQ1NBUy0yMzg&limit=200&series_ticker=KXNBATOTAL&status=settled"
+    }
+  ],
+  "premature_settlements": [
+    {
+      "ticker": "KXNBAGAME-26DEC17PORIND-POR",
+      "event_ticker": "KXNBAGAME-26DEC17PORIND",
+      "scheduled_date_et": "2026-12-17",
+      "close_time_utc": "2026-12-15T01:16:40Z",
+      "occurrence_utc": "2026-12-18T03:00:00Z",
+      "demo_result": "no",
+      "last_price": 0.56,
+      "volume": 51.0,
+      "source_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec17porind"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC17PORIND-IND",
+      "event_ticker": "KXNBAGAME-26DEC17PORIND",
+      "scheduled_date_et": "2026-12-17",
+      "close_time_utc": "2026-12-15T01:16:40Z",
+      "occurrence_utc": "2026-12-18T03:00:00Z",
+      "demo_result": "yes",
+      "last_price": 0.45,
+      "volume": 4.0,
+      "source_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec17porind"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC17ATLDEN-DEN",
+      "event_ticker": "KXNBAGAME-26DEC17ATLDEN",
+      "scheduled_date_et": "2026-12-17",
+      "close_time_utc": "2026-12-15T01:16:40Z",
+      "occurrence_utc": "2026-12-18T05:00:00Z",
+      "demo_result": "yes",
+      "last_price": 0.6,
+      "volume": 99.0,
+      "source_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec17atlden"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC17ATLDEN-ATL",
+      "event_ticker": "KXNBAGAME-26DEC17ATLDEN",
+      "scheduled_date_et": "2026-12-17",
+      "close_time_utc": "2026-12-15T01:16:40Z",
+      "occurrence_utc": "2026-12-18T05:00:00Z",
+      "demo_result": "no",
+      "last_price": 0.43,
+      "volume": 46.0,
+      "source_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec17atlden"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC17DALPHI-PHI",
+      "event_ticker": "KXNBAGAME-26DEC17DALPHI",
+      "scheduled_date_et": "2026-12-17",
+      "close_time_utc": "2026-12-15T01:16:40Z",
+      "occurrence_utc": "2026-12-18T03:00:00Z",
+      "demo_result": "yes",
+      "last_price": 0.63,
+      "volume": 361.49,
+      "source_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec17dalphi"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC17DALPHI-DAL",
+      "event_ticker": "KXNBAGAME-26DEC17DALPHI",
+      "scheduled_date_et": "2026-12-17",
+      "close_time_utc": "2026-12-15T01:16:40Z",
+      "occurrence_utc": "2026-12-18T03:00:00Z",
+      "demo_result": "no",
+      "last_price": 0.43,
+      "volume": 276.0,
+      "source_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec17dalphi"
+    }
+  ],
+  "mismatches": [],
+  "monthly_regime": [
+    {
+      "month": "2025-12",
+      "games": 14,
+      "extreme_count": 3,
+      "extreme_pct": 21.4,
+      "median_volume": 90589.0,
+      "median_overround": 0.04,
+      "brier": 0.1164,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-01",
+      "games": 236,
+      "extreme_count": 70,
+      "extreme_pct": 29.7,
+      "median_volume": 159820.5,
+      "median_overround": 0.04,
+      "brier": 0.1449,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-02",
+      "games": 166,
+      "extreme_count": 36,
+      "extreme_pct": 21.7,
+      "median_volume": 304299.5,
+      "median_overround": 0.02,
+      "brier": 0.1341,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-03",
+      "games": 229,
+      "extreme_count": 65,
+      "extreme_pct": 28.4,
+      "median_volume": 515761.0,
+      "median_overround": 0.03,
+      "brier": 0.1051,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-04",
+      "games": 144,
+      "extreme_count": 60,
+      "extreme_pct": 41.7,
+      "median_volume": 387523.4,
+      "median_overround": 0.045,
+      "brier": 0.1036,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-05",
+      "games": 31,
+      "extreme_count": 13,
+      "extreme_pct": 41.9,
+      "median_volume": 746079.4,
+      "median_overround": 0.01,
+      "brier": 0.1271,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-06",
+      "games": 5,
+      "extreme_count": 1,
+      "extreme_pct": 20.0,
+      "median_volume": 5065698.7,
+      "median_overround": 0.01,
+      "brier": 0.2713,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-10",
+      "games": 154,
+      "extreme_count": 17,
+      "extreme_pct": 11.0,
+      "median_volume": 33423.2,
+      "median_overround": 0.01,
+      "brier": 0.1912,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-11",
+      "games": 215,
+      "extreme_count": 15,
+      "extreme_pct": 7.0,
+      "median_volume": 17302.9,
+      "median_overround": 0.01,
+      "brier": 0.1806,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "month": "2026-12",
+      "games": 80,
+      "extreme_count": 69,
+      "extreme_pct": 86.2,
+      "median_volume": 169875.4,
+      "median_overround": 0.01,
+      "brier": 0.0315,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ],
+  "daily_transition": [
+    {
+      "date": "2026-11-27",
+      "games": 11,
+      "extreme_count": 1,
+      "extreme_pct": 9.1,
+      "median_volume": 16280.0,
+      "median_overround": 0.02,
+      "brier": 0.1932,
+      "regime": "pre_dec2",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-11-28",
+      "games": 5,
+      "extreme_count": 0,
+      "extreme_pct": 0.0,
+      "median_volume": 11968.0,
+      "median_overround": 0.18,
+      "brier": 0.2303,
+      "regime": "pre_dec2",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-11-29",
+      "games": 10,
+      "extreme_count": 2,
+      "extreme_pct": 20.0,
+      "median_volume": 12466.3,
+      "median_overround": 0.03,
+      "brier": 0.2153,
+      "regime": "pre_dec2",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-11-30",
+      "games": 7,
+      "extreme_count": 1,
+      "extreme_pct": 14.3,
+      "median_volume": 20838.9,
+      "median_overround": 0.0,
+      "brier": 0.1097,
+      "regime": "pre_dec2",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-01",
+      "games": 8,
+      "extreme_count": 1,
+      "extreme_pct": 12.5,
+      "median_volume": 24949.1,
+      "median_overround": 0.105,
+      "brier": 0.211,
+      "regime": "pre_dec2",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-02",
+      "games": 11,
+      "extreme_count": 11,
+      "extreme_pct": 100.0,
+      "median_volume": 18855.8,
+      "median_overround": 0.01,
+      "brier": 0.0004,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-03",
+      "games": 3,
+      "extreme_count": 3,
+      "extreme_pct": 100.0,
+      "median_volume": 15359.2,
+      "median_overround": 0.01,
+      "brier": 0.0006,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-04",
+      "games": 2,
+      "extreme_count": 2,
+      "extreme_pct": 100.0,
+      "median_volume": 32305.1,
+      "median_overround": 0.01,
+      "brier": 0.0004,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-05",
+      "games": 2,
+      "extreme_count": 2,
+      "extreme_pct": 100.0,
+      "median_volume": 16345.4,
+      "median_overround": 0.01,
+      "brier": 0.0004,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-06",
+      "games": 7,
+      "extreme_count": 6,
+      "extreme_pct": 85.7,
+      "median_volume": 8219.3,
+      "median_overround": 0.01,
+      "brier": 0.0449,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-07",
+      "games": 4,
+      "extreme_count": 4,
+      "extreme_pct": 100.0,
+      "median_volume": 287991.0,
+      "median_overround": -0.005,
+      "brier": 0.0016,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-08",
+      "games": 2,
+      "extreme_count": 1,
+      "extreme_pct": 50.0,
+      "median_volume": 1801520.1,
+      "median_overround": 0.01,
+      "brier": 0.0218,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-10",
+      "games": 13,
+      "extreme_count": 12,
+      "extreme_pct": 92.3,
+      "median_volume": 383943.0,
+      "median_overround": 0.0,
+      "brier": 0.0072,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-11",
+      "games": 1,
+      "extreme_count": 1,
+      "extreme_pct": 100.0,
+      "median_volume": 1756431.1,
+      "median_overround": -0.01,
+      "brier": 0.0001,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-12",
+      "games": 8,
+      "extreme_count": 8,
+      "extreme_pct": 100.0,
+      "median_volume": 383682.5,
+      "median_overround": 0.01,
+      "brier": 0.0326,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-13",
+      "games": 6,
+      "extreme_count": 6,
+      "extreme_pct": 100.0,
+      "median_volume": 175503.7,
+      "median_overround": 0.0,
+      "brier": 0.0008,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-14",
+      "games": 11,
+      "extreme_count": 10,
+      "extreme_pct": 90.9,
+      "median_volume": 411153.6,
+      "median_overround": 0.0,
+      "brier": 0.0089,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "date": "2026-12-15",
+      "games": 2,
+      "extreme_count": 2,
+      "extreme_pct": 100.0,
+      "median_volume": 823554.3,
+      "median_overround": -0.01,
+      "brier": 0.0009,
+      "regime": "dec2_plus_ingame",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ],
+  "calibration_2627_tight_pre_dec2": [
+    {
+      "bin": "(0.00, 0.15]",
+      "n": 7,
+      "mean_prob": 0.0945,
+      "actual_home_win": 0.0,
+      "gap": -0.0945,
+      "wilson_ci95": [
+        0.0,
+        0.3543
+      ],
+      "z": -0.85,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.15, 0.35]",
+      "n": 33,
+      "mean_prob": 0.2518,
+      "actual_home_win": 0.2121,
+      "gap": -0.0397,
+      "wilson_ci95": [
+        0.1068,
+        0.3775
+      ],
+      "z": -0.52,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.35, 0.50]",
+      "n": 39,
+      "mean_prob": 0.424,
+      "actual_home_win": 0.3333,
+      "gap": -0.0907,
+      "wilson_ci95": [
+        0.2063,
+        0.4902
+      ],
+      "z": -1.15,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.50, 0.65]",
+      "n": 66,
+      "mean_prob": 0.5764,
+      "actual_home_win": 0.4848,
+      "gap": -0.0916,
+      "wilson_ci95": [
+        0.3685,
+        0.6029
+      ],
+      "z": -1.51,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.65, 0.85]",
+      "n": 68,
+      "mean_prob": 0.7543,
+      "actual_home_win": 0.7794,
+      "gap": 0.0251,
+      "wilson_ci95": [
+        0.6674,
+        0.8615
+      ],
+      "z": 0.48,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.85, 1.00]",
+      "n": 16,
+      "mean_prob": 0.9035,
+      "actual_home_win": 0.9375,
+      "gap": 0.034,
+      "wilson_ci95": [
+        0.7167,
+        0.9889
+      ],
+      "z": 0.46,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ],
+  "calibration_2526_tight": [
+    {
+      "bin": "(0.00, 0.15]",
+      "n": 48,
+      "mean_prob": 0.0757,
+      "actual_home_win": 0.0208,
+      "gap": -0.0549,
+      "wilson_ci95": [
+        0.0037,
+        0.109
+      ],
+      "z": -1.44,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.15, 0.35]",
+      "n": 50,
+      "mean_prob": 0.2497,
+      "actual_home_win": 0.1,
+      "gap": -0.1497,
+      "wilson_ci95": [
+        0.0435,
+        0.2136
+      ],
+      "z": -2.45,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.35, 0.50]",
+      "n": 22,
+      "mean_prob": 0.4194,
+      "actual_home_win": 0.4545,
+      "gap": 0.0351,
+      "wilson_ci95": [
+        0.2692,
+        0.6534
+      ],
+      "z": 0.33,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.50, 0.65]",
+      "n": 35,
+      "mean_prob": 0.5762,
+      "actual_home_win": 0.4857,
+      "gap": -0.0905,
+      "wilson_ci95": [
+        0.3299,
+        0.6443
+      ],
+      "z": -1.08,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.65, 0.85]",
+      "n": 54,
+      "mean_prob": 0.7623,
+      "actual_home_win": 0.9074,
+      "gap": 0.1451,
+      "wilson_ci95": [
+        0.8009,
+        0.9598
+      ],
+      "z": 2.51,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.85, 1.00]",
+      "n": 65,
+      "mean_prob": 0.9139,
+      "actual_home_win": 1.0,
+      "gap": 0.0861,
+      "wilson_ci95": [
+        0.9442,
+        1.0
+      ],
+      "z": 2.48,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ],
+  "calibration_dec2_plus": [
+    {
+      "bin": "(0.00, 0.15]",
+      "n": 34,
+      "mean_prob": 0.0232,
+      "actual_home_win": 0.0,
+      "gap": -0.0232,
+      "wilson_ci95": [
+        0.0,
+        0.1015
+      ],
+      "z": -0.9,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.15, 0.35]",
+      "n": 2,
+      "mean_prob": 0.2585,
+      "actual_home_win": 0.0,
+      "gap": -0.2585,
+      "wilson_ci95": [
+        0.0,
+        0.6576
+      ],
+      "z": -0.84,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.35, 0.50]",
+      "n": 1,
+      "mean_prob": 0.4455,
+      "actual_home_win": 1.0,
+      "gap": 0.5545,
+      "wilson_ci95": [
+        0.2065,
+        1.0
+      ],
+      "z": 1.12,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.50, 0.65]",
+      "n": 1,
+      "mean_prob": 0.5077,
+      "actual_home_win": 0.0,
+      "gap": -0.5077,
+      "wilson_ci95": [
+        0.0,
+        0.7935
+      ],
+      "z": -1.02,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.65, 0.85]",
+      "n": 1,
+      "mean_prob": 0.7,
+      "actual_home_win": 1.0,
+      "gap": 0.3,
+      "wilson_ci95": [
+        0.2065,
+        1.0
+      ],
+      "z": 0.65,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "bin": "(0.85, 1.00]",
+      "n": 33,
+      "mean_prob": 0.9822,
+      "actual_home_win": 1.0,
+      "gap": 0.0178,
+      "wilson_ci95": [
+        0.8957,
+        1.0
+      ],
+      "z": 0.77,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ],
+  "h1_falsification": [
+    {
+      "label": "Naive pooled (reproduces H1_report)",
+      "threshold": 0.1,
+      "n": 243,
+      "dates": 119,
+      "mean_yes_price": 0.0437,
+      "yes_settle_rate": 0.0288,
+      "no_hit_rate": 0.9712,
+      "mean_taker_fee": 0.0029,
+      "gross_roi_per_ct": 0.0149,
+      "net_roi_per_ct": 0.012,
+      "stress_plus_1c_roi": 0.0046,
+      "stress_plus_2c_roi": -0.0007,
+      "stress_fee_1_5x_roi": 0.0105,
+      "naive_z_net": 0.943,
+      "date_block_ci95_net": [
+        -0.01168,
+        0.03234
+      ],
+      "date_block_p": 0.295,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.376
+    },
+    {
+      "label": "Naive pooled (H1 preregistered)",
+      "threshold": 0.12,
+      "n": 278,
+      "dates": 127,
+      "mean_yes_price": 0.0526,
+      "yes_settle_rate": 0.0288,
+      "no_hit_rate": 0.9712,
+      "mean_taker_fee": 0.0034,
+      "gross_roi_per_ct": 0.0238,
+      "net_roi_per_ct": 0.0204,
+      "stress_plus_1c_roi": 0.0128,
+      "stress_plus_2c_roi": 0.0069,
+      "stress_fee_1_5x_roi": 0.0187,
+      "naive_z_net": 1.572,
+      "date_block_ci95_net": [
+        -0.00219,
+        0.03967
+      ],
+      "date_block_p": 0.076,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.228
+    },
+    {
+      "label": "Naive pooled (H1 discovery cell)",
+      "threshold": 0.15,
+      "n": 345,
+      "dates": 147,
+      "mean_yes_price": 0.0697,
+      "yes_settle_rate": 0.029,
+      "no_hit_rate": 0.971,
+      "mean_taker_fee": 0.0044,
+      "gross_roi_per_ct": 0.0407,
+      "net_roi_per_ct": 0.0363,
+      "stress_plus_1c_roi": 0.0283,
+      "stress_plus_2c_roi": 0.0217,
+      "stress_fee_1_5x_roi": 0.034,
+      "naive_z_net": 2.727,
+      "date_block_ci95_net": [
+        0.01524,
+        0.05452
+      ],
+      "date_block_p": 0.003,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.015
+    },
+    {
+      "label": "Dec 2\u201315 ONLY (live/end-of-game regime)",
+      "threshold": 0.15,
+      "n": 67,
+      "dates": 13,
+      "mean_yes_price": 0.0206,
+      "yes_settle_rate": 0.0,
+      "no_hit_rate": 1.0,
+      "mean_taker_fee": 0.0014,
+      "gross_roi_per_ct": 0.0206,
+      "net_roi_per_ct": 0.0192,
+      "stress_plus_1c_roi": 0.0125,
+      "stress_plus_2c_roi": 0.0111,
+      "stress_fee_1_5x_roi": 0.0185,
+      "naive_z_net": 1.144,
+      "date_block_ci95_net": [
+        0.01661,
+        0.02247
+      ],
+      "date_block_p": 0.0,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.0
+    },
+    {
+      "label": "Pre-Dec 2 deduped (stale/async mixed)",
+      "threshold": 0.15,
+      "n": 277,
+      "dates": 134,
+      "mean_yes_price": 0.0814,
+      "yes_settle_rate": 0.0361,
+      "no_hit_rate": 0.9639,
+      "mean_taker_fee": 0.0051,
+      "gross_roi_per_ct": 0.0453,
+      "net_roi_per_ct": 0.0402,
+      "stress_plus_1c_roi": 0.032,
+      "stress_plus_2c_roi": 0.0241,
+      "stress_fee_1_5x_roi": 0.0376,
+      "naive_z_net": 2.521,
+      "date_block_ci95_net": [
+        0.01214,
+        0.06205
+      ],
+      "date_block_p": 0.005,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.02
+    },
+    {
+      "label": "2025-26 tight |ov|<=3c (still Brier 0.094)",
+      "threshold": 0.15,
+      "n": 114,
+      "dates": 67,
+      "mean_yes_price": 0.083,
+      "yes_settle_rate": 0.0088,
+      "no_hit_rate": 0.9912,
+      "mean_taker_fee": 0.0052,
+      "gross_roi_per_ct": 0.0742,
+      "net_roi_per_ct": 0.069,
+      "stress_plus_1c_roi": 0.06,
+      "stress_plus_2c_roi": 0.0516,
+      "stress_fee_1_5x_roi": 0.0663,
+      "naive_z_net": 2.75,
+      "date_block_ci95_net": [
+        0.04655,
+        0.08549
+      ],
+      "date_block_p": 0.0,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.0
+    },
+    {
+      "label": "2026-27 Oct\u2013Dec 1 tight |ov|<=3c (cleanest)",
+      "threshold": 0.15,
+      "n": 25,
+      "dates": 20,
+      "mean_yes_price": 0.1012,
+      "yes_settle_rate": 0.04,
+      "no_hit_rate": 0.96,
+      "mean_taker_fee": 0.0063,
+      "gross_roi_per_ct": 0.0612,
+      "net_roi_per_ct": 0.0549,
+      "stress_plus_1c_roi": 0.0458,
+      "stress_plus_2c_roi": 0.0368,
+      "stress_fee_1_5x_roi": 0.0517,
+      "naive_z_net": 0.936,
+      "date_block_ci95_net": [
+        -0.0408,
+        0.10355
+      ],
+      "date_block_p": 0.188,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.376
+    }
+  ],
+  "fav_bins_tight_pre_dec2": [
+    {
+      "fav_band": "[0.50, 0.60)",
+      "all_n": 94,
+      "all_mean_p": 0.5489,
+      "all_win_rate": 0.4574,
+      "all_net_roi": -0.1088,
+      "s2627_n": 61,
+      "s2627_win_rate": 0.5082,
+      "s2627_net_roi": -0.0568,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "fav_band": "[0.60, 0.70)",
+      "all_n": 100,
+      "all_mean_p": 0.6417,
+      "all_win_rate": 0.63,
+      "all_net_roi": -0.0278,
+      "s2627_n": 62,
+      "s2627_win_rate": 0.5968,
+      "s2627_net_roi": -0.0597,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "fav_band": "[0.70, 0.80)",
+      "all_n": 108,
+      "all_mean_p": 0.7465,
+      "all_win_rate": 0.8333,
+      "all_net_roi": 0.0736,
+      "s2627_n": 50,
+      "s2627_win_rate": 0.74,
+      "s2627_net_roi": -0.0175,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "fav_band": "[0.80, 0.90)",
+      "all_n": 107,
+      "all_mean_p": 0.8447,
+      "all_win_rate": 0.972,
+      "all_net_roi": 0.1181,
+      "s2627_n": 40,
+      "s2627_win_rate": 0.95,
+      "s2627_net_roi": 0.1056,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "fav_band": "[0.90, 1.00)",
+      "all_n": 94,
+      "all_mean_p": 0.945,
+      "all_win_rate": 0.9894,
+      "all_net_roi": 0.0407,
+      "s2627_n": 16,
+      "s2627_win_rate": 0.9375,
+      "s2627_net_roi": 0.0059,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ]
+}
