@@ -128,6 +128,11 @@ STRATEGIES = {
                                  "SK5 cannot satisfy H1b's publication gate and never stands in for it",
         "max_contracts": 1,
         "max_open_positions": 4,
+        # Addendum SK5-ADD-01 (written after the first two fills, disclosed):
+        # the two tickers of a game event are complementary outcomes, so a
+        # single event must never yield two open positions.
+        "dedupe_by_event": True,
+        "rule_version": "SK5-ADD-01",
     },
 }
 CATEGORIES = {"single": "single", "parlay": "parlay", "prop": "player-prop"}
@@ -598,9 +603,13 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
     open_keys = {(t.get("ticker"), t.get("strategy_id")) for t in book.get("trades", [])
                  if t.get("status") == "open"}
     open_by_strategy = {}
+    open_events = {}
     for t in book.get("trades", []):
         if t.get("status") == "open":
             open_by_strategy[t["strategy_id"]] = open_by_strategy.get(t["strategy_id"], 0) + 1
+            ev = t.get("event_ticker")
+            if ev:
+                open_events.setdefault(t["strategy_id"], set()).add(ev)
     now = datetime.now(timezone.utc)
     for s in signals:
         sid = s["strategy_id"]
@@ -618,6 +627,11 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
         max_open = cfg.get("max_open_positions")
         if max_open is not None and open_by_strategy.get(sid, 0) >= max_open:
             reject("max_open_positions_reached")
+            continue
+        _q = quotes_by_ticker.get(s["ticker"]) or {}
+        if cfg.get("dedupe_by_event") and _q.get("event_ticker") \
+                and _q["event_ticker"] in open_events.get(sid, set()):
+            reject("event_already_open")
             continue
         q = quotes_by_ticker.get(s["ticker"])
         if not q or not q.get("market_ok"):
@@ -674,9 +688,13 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
             "quote_age_min": round(age, 1),
             "entry_at": now_iso(), "status": "open", "mode": "shadow-simulated",
         }
+        if cfg.get("rule_version"):
+            trade["rule_version"] = cfg["rule_version"]
         append_trade(book, trade)
         book["balance"] = round(book.get("balance", STARTING_BALANCE) - cost, 4)
         open_keys.add((s["ticker"], sid))
+        if q.get("event_ticker"):
+            open_events.setdefault(sid, set()).add(q["event_ticker"])
         st["traded"] += 1
         placed.append(trade)
     return placed
@@ -837,6 +855,10 @@ def build_report(book) -> dict:
                  "prior is in-sample by construction; only forward settled results may be cited, and its "
                  "results can never be used to claim H1b passed. Pre-registration: "
                  "strategies/prereg/SK5_fav_longshot_demo_calibration.json.")
+    flags.append("SK5 pre-addendum fills: 2 positions were opened at 15:56:42Z on one event "
+                 "(KXNBAGAME-26DEC16MILHOU, both complementary tickers, the same 'HOU wins' outcome) "
+                 "because execute() deduped per ticker, not per event. Disclosed in addendum SK5-ADD-01; "
+                 "the event-dedupe rule applies to every fill after it. Both fills count toward SK5 n.")
     flags.append("SK4_LONGSHOT_EXTREME buys the longshot with a +3c prior, which points the opposite way "
                  "from the measured bias in data/backtest_h1.json (longshot side settled YES 2.91% at mean "
                  "price 4.37%). SK4 stays frozen at its original thresholds; if it ever fires its results "

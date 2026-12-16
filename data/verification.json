@@ -1,0 +1,5506 @@
+{
+ "generated_at": "2026-12-16T15:58:09Z",
+ "methodology": "Every .json/.jsonl file under data/ is parsed and walked. A 'row' is any mapping inside a list. Each row's URL-valued keys are classified by host: OFFICIAL_HOSTS (NBA league properties + Kalshi exchange properties) satisfy the policy; anything else is third-party and is flagged, not accepted. Rows with no URL are counted as unverified. No value is ever inferred or filled in by this script \u2014 it only counts, classifies and lists.",
+ "official_hosts": [
+  "ak-static.cms.nba.com",
+  "api.elections.kalshi.com",
+  "cdn.nba.com",
+  "data.nba.com",
+  "demo-api.kalshi.co",
+  "docs.kalshi.com",
+  "external-api.demo.kalshi.co",
+  "kalshi.com",
+  "nba.com",
+  "nbaevents.api.nba.com",
+  "official.nba.com",
+  "pro.kalshi.com",
+  "stats.nba.com",
+  "trading-api.kalshi.com",
+  "www.kalshi.com",
+  "www.nba.com"
+ ],
+ "internal_record_policy": {
+  "prefixes": [
+   "data/ledger/",
+   "data/paper/",
+   "data/prereg/",
+   "data/runs/"
+  ],
+  "files": [
+   "data/data_manifest.json",
+   "data/live_snapshot.json",
+   "data/manifest.json",
+   "data/paper.json",
+   "data/provenance/sources.json",
+   "data/shadow_performance.json",
+   "data/shadow_trades.json",
+   "data/status.json",
+   "data/verification.json"
+  ],
+  "why": "engine state / decision records (ledger chain, paper book, pre-registrations, run outputs). Trust comes from the hash chain and the gates, not from a per-row URL, so they are listed as internal_record rather than counted as unverified data claims."
+ },
+ "critical_files": [
+  "data/schedule_rolling_slate.json",
+  "data/site_bundle.json",
+  "data/standings_2026-12-16.json",
+  "data/team_stats_traditional_2026-12-16.json"
+ ],
+ "critical_files_unverified": [],
+ "generator": {
+  "script": "scripts/verify_sources.py",
+  "script_sha256": "0f1a902dff3cd9c6ba007177502707588b40d9134b18d8549f07a4912c40b5bd"
+ },
+ "totals": {
+  "files": 203,
+  "rows": 103396,
+  "rows_with_source": 2888,
+  "rows_official": 2794,
+  "rows_third_party_only": 94,
+  "rows_without_source": 100508
+ },
+ "status_counts": {
+  "partial_rows": 13,
+  "unverified": 31,
+  "verified_rows": 6,
+  "verified_document": 144,
+  "internal_record": 9
+ },
+ "files": [
+  {
+   "file": "data/arenas.json",
+   "bytes": 8190,
+   "sha256": "b9c524f1c7262243a7ba0f91985b606c832a03418846c10f6ccbfa91cb2793c6",
+   "rows": 30,
+   "rows_with_source": 30,
+   "rows_official": 28,
+   "rows_third_party_only": 2,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://www.nba.com/news/all-30-nba-arenas-by-team"
+   ],
+   "third_party_hosts": [
+    "en.wikipedia.org",
+    "www.kaggle.com",
+    "www.latlong.net"
+   ],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "2 row(s) cite only third-party hosts for provenance (en.wikipedia.org, www.kaggle.com, www.latlong.net) \u2014 not an official source"
+   ]
+  },
+  {
+   "file": "data/backtest_h1.json",
+   "bytes": 9051,
+   "sha256": "c2770caf3f5589fe3f795facb09ef7f517e6ddfddb5b7f37573920e293f88e30",
+   "rows": 6,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 6,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:44:37Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "6 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/backtest_report.json",
+   "bytes": 1800,
+   "sha256": "e880d47fb6deb14a33d7b65d7c02be79420e61f82b904fc9ef53e6804199956b",
+   "rows": 8,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 8,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:48:44.612476+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "8 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/dashboard/live.json",
+   "bytes": 98282,
+   "sha256": "53e030dd19c27bf77f02440c12685592a201808d90979cf659f3aed54ef67732",
+   "rows": 1292,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 1292,
+   "official_urls": [],
+   "third_party_hosts": [
+    "trading-api.readme.io"
+   ],
+   "reference_hosts": [
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T09:16:51.753340+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "1292 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/dashboard_data.json",
+   "bytes": 128602,
+   "sha256": "46f3607e8f7b20d76c31bacdabb93a33148e706814e39e8c545cbd4869ccf8bb",
+   "rows": 823,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 823,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "csrc.nist.gov",
+    "docs.kalshi.com",
+    "official.nba.com",
+    "pro.kalshi.com",
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:57:11.969407+00:00",
+    "2026-12-16T06:57:11.969415+00:00",
+    "2026-12-16T06:57:11.969626+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "823 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/data_manifest.json",
+   "bytes": 3382,
+   "sha256": "77220434d686cc50ffd65dc80e4b96ddc06502fbdc976000a31f9e6f040d0d39",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/game_results.json",
+   "bytes": 3307,
+   "sha256": "927d203ab3b674b82ba24405ffc587919ed30272f8172d080bf3b5e8e132dd21",
+   "rows": 6,
+   "rows_with_source": 6,
+   "rows_official": 6,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://nba.com/game/0022600364-timberwolves-vs-jazz-salt-lake-city-ut-12-14-2026",
+    "https://www.nba.com/game/den-vs-por-0022600367/box-score",
+    "https://www.nba.com/game/nop-vs-lal-0022600365",
+    "https://www.nba.com/game/phi-vs-orl-0022600357",
+    "https://www.nba.com/game/sas-vs-cle-0022600366",
+    "https://www.nba.com/game/was-vs-bos-0022600358"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "statsdmz.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_rows",
+   "notes": []
+  },
+  {
+   "file": "data/injury_reports/Injury-Report_2026-12-16_01_15AM.json",
+   "bytes": 28113,
+   "sha256": "cc341ba2bbf4990ae634ffbe26f1ebf2a9d050cb436420b60644ae14e7de774d",
+   "rows": 122,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 122,
+   "official_urls": [
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:48:30Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "122 row(s) have no per-row URL; the file records its source once at document level (https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf)"
+   ]
+  },
+  {
+   "file": "data/injury_reports/Injury-Report_2026-12-16_01_30AM.json",
+   "bytes": 28113,
+   "sha256": "1e769a8b3a84d95e945cc983dce92cac66358643ebca4b577ecbdeee16cf2b5a",
+   "rows": 122,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 122,
+   "official_urls": [
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:49:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "122 row(s) have no per-row URL; the file records its source once at document level (https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf)"
+   ]
+  },
+  {
+   "file": "data/injury_reports/Injury-Report_2026-12-16_12_00AM.json",
+   "bytes": 28113,
+   "sha256": "5a7d828d75af83919bc829274fb096e1aaab63b60b42d060aeda9d850298fda2",
+   "rows": 122,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 122,
+   "official_urls": [
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:48:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "122 row(s) have no per-row URL; the file records its source once at document level (https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf)"
+   ]
+  },
+  {
+   "file": "data/injury_reports/diff_latest.json",
+   "bytes": 3697,
+   "sha256": "700263a302c5443e25f9461136aa870f306d6ebc4ba311212e6e8246676109e1",
+   "rows": 14,
+   "rows_with_source": 5,
+   "rows_official": 5,
+   "rows_third_party_only": 0,
+   "rows_without_source": 9,
+   "official_urls": [
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf",
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:48:00Z",
+    "2026-12-16T06:48:30Z",
+    "2026-12-16T06:49:00Z"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "9 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/kalshi/api_probe.json",
+   "bytes": 2785,
+   "sha256": "8a374376c03d6eac549cee2e2ced581d487b13246fb7c2554c62595e7e9ca44d",
+   "rows": 12,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 12,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status | https://demo-api.kalshi.co/trade-api/v2/exchange/status"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "demo-api.kalshi.co",
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:49:51Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "12 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/exchange/status | https://demo-api.kalshi.co/trade-api/v2/exchange/status)"
+   ]
+  },
+  {
+   "file": "data/kalshi/balance.json",
+   "bytes": 849,
+   "sha256": "3a86f3556eb5421b8edb3c9a8f5a0901340a9fe8a38532e75bc7fe310539023c",
+   "rows": 5,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 5,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:18:16Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "5 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance)"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBACITYEXPAND-01JAN30.json",
+   "bytes": 23809,
+   "sha256": "6778950d5fc3175e21ccc759ab188a795fd7fc664e5cd396497dec09e7689ab7",
+   "rows": 25,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 25,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 18,
+   "retrieved_at": [
+    "2026-12-16T15:49:59Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "25 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30)",
+    "18 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBAEUROPEANNOUNCE-26.json",
+   "bytes": 15183,
+   "sha256": "201709044a47dde0c36650fbee47708ce57be7fd75527f5a81678868761db5e8",
+   "rows": 17,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 17,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAEUROPEANNOUNCE-26"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 14,
+   "retrieved_at": [
+    "2026-12-16T15:49:59Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "17 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAEUROPEANNOUNCE-26)",
+    "14 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBARETIRE-DGREEN23.json",
+   "bytes": 10788,
+   "sha256": "1e8d0941cd0d71285cf88a117dc356e79fdaf1eab30619b5724af4d5570124bc",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:50:01Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBARETIRE-KDURANT7.json",
+   "bytes": 10816,
+   "sha256": "9e1384db4e6a5f7b13bceb8f2bfb2a61e2a89b3788f958cca3ef30abbf7c0f8c",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:50:01Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBARETIRE-KIRVING11.json",
+   "bytes": 12972,
+   "sha256": "42e145179e776f2df2e24de8cbd46165b358c08500fedbc7bf1b780f9df3b470",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:50:01Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBARETIRE-KLEONARD2.json",
+   "bytes": 12983,
+   "sha256": "8bb1883d7e14709e7c1f0cda9b32a68d81aa9b5d4ed42535a96f5587b9bb27af",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBARETIRE-LJAMES23.json",
+   "bytes": 8526,
+   "sha256": "d5da2a8a1dbb29c1b576fbd55090cf0f746077d27aa3188bd07d4dabfb4a9a0a",
+   "rows": 19,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 19,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-LJAMES23"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "19 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-LJAMES23)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBARETIRE-SCURRY30.json",
+   "bytes": 10780,
+   "sha256": "1920dd4129afab1b1d795e1b3c008f5c11060a949639c49e338c3c48b4988a76",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBASTADIUM-30MAY01PHI.json",
+   "bytes": 4591,
+   "sha256": "304f70cedd913038e85363993a61e0163c7b693b520c0f0c3444ac7214f42bda",
+   "rows": 16,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 16,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBASTADIUM-30MAY01PHI"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 28,
+   "retrieved_at": [
+    "2026-12-16T15:49:58Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "16 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBASTADIUM-30MAY01PHI)",
+    "28 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXNBATEAM-30.json",
+   "bytes": 2829,
+   "sha256": "9566219ebdb74ae6856110644a256cb362bf285fee7e3fc5fb7794b59984e4e5",
+   "rows": 5,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 5,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAM-30"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 2,
+   "retrieved_at": [
+    "2026-12-16T15:49:59Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "5 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAM-30)",
+    "2 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXSHEINBAUMOUT-26OCT.json",
+   "bytes": 19797,
+   "sha256": "0d3dd65fa24fa43fde78eb46ca86e03e99e0bd58e435d769f96fad024cf49029",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXSHEINBAUMOUT-26OCT"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 22,
+   "retrieved_at": [
+    "2026-12-16T07:34:36Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXSHEINBAUMOUT-26OCT)",
+    "22 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/event_KXSPORTSOWNERLBJ-30.json",
+   "bytes": 4062,
+   "sha256": "4542959f99f05ee8b5dbb709228c8ec82d421ea83500154b0de217dde30987f9",
+   "rows": 22,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 22,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXSPORTSOWNERLBJ-30"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 40,
+   "retrieved_at": [
+    "2026-12-16T15:49:58Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "22 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXSPORTSOWNERLBJ-30)",
+    "40 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/events.json",
+   "bytes": 4300172,
+   "sha256": "d17b5b9fcd644b5b46102819e65cf7daa6f8c58307aa7af92085382b7372ba7e",
+   "rows": 35374,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 35374,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdLWS0yOE5PVjA3S1lIMDQ4&limit=200&status=open"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 62748,
+   "retrieved_at": [
+    "2026-12-16T15:49:58Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "35374 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events?cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdLWS0yOE5PVjA3S1lIMDQ4&limit=200&status=open)",
+    "62748 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/fills.json",
+   "bytes": 3542,
+   "sha256": "5eda41f63dc2b8a4d12601a06b303ce01d85136d9f4f1e9e939b9b95507ea871",
+   "rows": 5,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 5,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills?limit=200"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:18:17Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "5 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills?limit=200)"
+   ]
+  },
+  {
+   "file": "data/kalshi/latest_snapshot.json",
+   "bytes": 34552,
+   "sha256": "aaef86e0f050921566b5365352e940630f27d38550112713218746f0838b0aca",
+   "rows": 51,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 51,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co",
+    "kalshi.com"
+   ],
+   "malformed_urls": [
+    "derived"
+   ],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:13Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "51 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/kalshi/manifest.json",
+   "bytes": 34180,
+   "sha256": "527e92172a753701bfe412a2829af7096a63d31a8cc086cdd932358414b6b393",
+   "rows": 74,
+   "rows_with_source": 74,
+   "rows_official": 72,
+   "rows_third_party_only": 2,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBA3PEAT-27OKC",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACOMPETE-BSIM27JUL",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAEUROPEANNOUNCE-26",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAFIRST50PTS-27",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAMEHIGHSCORE-27",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBALASTTOLOSE-27",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPLAYERHIGHSCORE-27",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-LJAMES23",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-RWESTBROOK18",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBASTADIUM-30MAY01PHI",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAM-30",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAMANNOUNCE-26LJAMES23",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAWINSTREAK-27",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXSPORTSOWNERLBJ-30",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdLWS0yOE5PVjA3S1lIMDQ4&limit=200&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01DEC26/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01FEB27/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN27/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN28/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN29/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN30/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2627/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2728/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2829/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2627/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2728/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [
+    "derived"
+   ],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:11Z",
+    "2026-12-16T15:51:12Z",
+    "2026-12-16T15:51:13Z"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "2 row(s) cite only third-party hosts for provenance (unnamed) \u2014 not an official source"
+   ]
+  },
+  {
+   "file": "data/kalshi/markets_open.json",
+   "bytes": 537406,
+   "sha256": "8694c54027cad57aa9d45c5441d2b62da855bcd9a48a751fb4e9bb2475d198ab",
+   "rows": 414,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 414,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIw9WI2QYQqN-atwESI0tYTkFTREFRMTAwVS0yNkRFQzE3SDExMDAtVDI1MTg5Ljk5&limit=200&status=open"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:37Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "414 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIw9WI2QYQqN-atwESI0tYTkFTREFRMTAwVS0yNkRFQzE3SDExMDAtVDI1MTg5Ljk5&limit=200&status=open)"
+   ]
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7.json",
+   "bytes": 474,
+   "sha256": "83647022a1c4bb9f9fc249ac078e2f29a27299760dc8bf602053fd3ed303152a",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:39Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35.json",
+   "bytes": 476,
+   "sha256": "20f7f61e4bf15f6204d72e8f2cf4a93b0d7a3201ad937e2105f27553d6875c4e",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:38Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91.json",
+   "bytes": 475,
+   "sha256": "97bef9de09d7793748b7e68034139e609451845342bd7967ad5d829b2281a203",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:38Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33.json",
+   "bytes": 474,
+   "sha256": "315d05422131a883d7507edbbde561122b3620181dcbc4f0f8980693da19aec2",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:37Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2.json",
+   "bytes": 477,
+   "sha256": "51f7528e60fe7e9fae41ef18deee1bf67d4df6805193530f9ee0582dda5cf40a",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:41Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4.json",
+   "bytes": 477,
+   "sha256": "d361b6484bb06a84e4048a3795ed889a598fa645a8cb1b91fe6d78726b832963",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:40Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6.json",
+   "bytes": 477,
+   "sha256": "3b9295e68e7e271a59d0648aff1acebbf32af9f0f7d46e0a62a731ca317203aa",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:40Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01DEC26.json",
+   "bytes": 467,
+   "sha256": "a0c3d8405e83ddeb398e52ff82d3fa1003e3773f5cee7945917cbf518ca6c81a",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01DEC26/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:08Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01FEB27.json",
+   "bytes": 467,
+   "sha256": "19802d21b23f1a5981079689253fd24c714b6e919b0d673b8f90023d2d83db07",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01FEB27/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:09Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN27.json",
+   "bytes": 467,
+   "sha256": "ffcbee7dfbcc6f5375af0b315006bf3fa82a6c96a3084ee85b7f6ee9a6103900",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN27/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:08Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN28.json",
+   "bytes": 467,
+   "sha256": "0f7d126bc10bc0ea88a7b407175132b397926a9fb997f06e26a818e63279eaef",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN28/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:10Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN29.json",
+   "bytes": 467,
+   "sha256": "b5447ccc66a7bccfc07ff9ab765e8dafc37f06d5d5497630155a85913cb5b9cc",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN29/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:10Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN30.json",
+   "bytes": 467,
+   "sha256": "df73b9797e10d3fcae044bb02e9c7191b3aaf8ef00c4df483f3c08cdeb93746f",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN30/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:11Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01NOV26.json",
+   "bytes": 467,
+   "sha256": "e7b2060f751993858282e3efb9ac5188a5e2a6c433654802374580e5c0f5aac8",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:07Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-15OCT26.json",
+   "bytes": 467,
+   "sha256": "44e9bafc7bce57ac81c52ac29846bed96fe79cecdf0a915a6163471444f7135b",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:07Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27APR01.json",
+   "bytes": 466,
+   "sha256": "7ebd04018b155762fd163672d863885c9267d28a9b74bffd7e8d351790b3c147",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:04Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27JAN01.json",
+   "bytes": 466,
+   "sha256": "30fd2de8e7bf8785d4962b2524977ef89f12f7d818541cef66f78043c4160b00",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:03Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27JUL01.json",
+   "bytes": 466,
+   "sha256": "4ac293f27f049766a3606daacd46857d09fcde188952fc84fd8272ea131f5101",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:05Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27OCT01.json",
+   "bytes": 466,
+   "sha256": "924216077fb8c62cbb980215875a8fc2233e1675fa8602e0a73d6db9b6ceca6a",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:05Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-28JAN01.json",
+   "bytes": 466,
+   "sha256": "f95ef60f72f60c43f73d937c5f59a18af87a95b515404e9d696c554ebe8bc455",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:06Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAREB-26DEC15DENPOR-DENAGORDON32-10.json",
+   "bytes": 474,
+   "sha256": "724f38c379ba26e6a3f8adbc844397e707c96d204c290e8f61622a78115562a7",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENAGORDON32-10/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:44Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAREB-26DEC15DENPOR-DENCBRAUN0-10.json",
+   "bytes": 472,
+   "sha256": "8f21cb920c72cb6b9cafa33d87a939d8bb6eafb5d3add5e03238ca93c8b34cd6",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-10/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:43Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12.json",
+   "bytes": 472,
+   "sha256": "491b40f1b126ab53a3cf3060a8ed26cd5793ad0c5b5053d35814b2ef9237ba18",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:43Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAREB-26DEC15DENPOR-PORJMORANT1-10.json",
+   "bytes": 473,
+   "sha256": "c419982f3879b565e4c0f3f24022d05d9c517825643af67db8c5fa27f256218e",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:42Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12.json",
+   "bytes": 476,
+   "sha256": "8e70d0391ec82d6d817eb572596b4f3a9993e50b1dca2a8528d1af3b7767df37",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:41Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-DGREEN23-2627.json",
+   "bytes": 461,
+   "sha256": "747767d565399e69d45dcde6d5436f056582b59c2c70619028e0b21a8190ede0",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2627/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:25Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-DGREEN23-2728.json",
+   "bytes": 461,
+   "sha256": "e84b087ff4b04ce6ed4868a15b4964996dfd5e73679569f0806e4a698a664b2d",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2728/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:25Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-DGREEN23-2829.json",
+   "bytes": 461,
+   "sha256": "d1cc47a8bb3df781c7b1d034304fb14646973f930c8498716d88203a7a85ba57",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2829/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:26Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2627.json",
+   "bytes": 461,
+   "sha256": "02e5287e4ec614682f80a0eb546e50e26624d80de6d06a8f693bbb09e029a2fe",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2627/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:22Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2728.json",
+   "bytes": 461,
+   "sha256": "b3b5290ffafa7b083fad130dfaa0de39b3057445184b4b9d7aea4e5719c778b2",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2728/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:23Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2829.json",
+   "bytes": 461,
+   "sha256": "dea2dfc7dec1fd78fedc8b73d25044bd452ae267f9a3404a879b8d278aa23e23",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2829/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:24Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2930.json",
+   "bytes": 461,
+   "sha256": "6e40c9dd6463e981e4ea6d4d51f2c05f6c658fbf2602a5e28938679ff878823d",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2930/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:24Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2627.json",
+   "bytes": 462,
+   "sha256": "985222aea8edeed227c71e3b88fe19a3aae24e8fbe729bebb549cc3573b1df79",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2627/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:19Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2728.json",
+   "bytes": 462,
+   "sha256": "206fd7338f6892e64d39c35baba6577f85c7b13f9b8d3340992e7fb3dbf93b3d",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2728/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:20Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2829.json",
+   "bytes": 462,
+   "sha256": "beca188aaca9e0e8ffc547dcaac2cfec1b73cb75386ae836ec79740e00c0f5ce",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2829/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:20Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2930.json",
+   "bytes": 462,
+   "sha256": "7c3b778ea069ab1f23e442ba1a6540b7c0369b91ded69096438447d0ac21f4fc",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2930/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:21Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-3031.json",
+   "bytes": 462,
+   "sha256": "474efe634e849ba04c9da5b105543db7b9ece99a8a2069137c6bf41a38c4db28",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-3031/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:22Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2627.json",
+   "bytes": 462,
+   "sha256": "da5fdcb9af911cc3c7a3ccaf197be9458d3b4e4269ab255792b256605f46b704",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2627/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:16Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2728.json",
+   "bytes": 462,
+   "sha256": "21f2c1f8de3fa21c971b3c93f1c8c9a966a9423f879fb79151841bdf112d16d2",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2728/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:17Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2829.json",
+   "bytes": 462,
+   "sha256": "a26c28968c3ccbe36db303ed89f810ab54343d742ec753f658ee910be237c9c1",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2829/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:17Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2930.json",
+   "bytes": 462,
+   "sha256": "201f2ee4f30d34b4b9c1301e855102f9acdfce193c13d8caf8d72307a116e202",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2930/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:18Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-3031.json",
+   "bytes": 462,
+   "sha256": "5025078e83b95a91142b106aa16b8db5927209f93d0101bd070bc704a3171598",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-3031/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:19Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-LJAMES23-2728.json",
+   "bytes": 461,
+   "sha256": "0290c582afe0457d9c7cd8c7be6556516dd415338cb50b5cf4c4ac5a06bf15b8",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-LJAMES23-2728/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:14Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-LJAMES23-2829.json",
+   "bytes": 461,
+   "sha256": "91ef9cca16ce639ba0a137197250a6e28b4e60f5577df3cb421091ca98b8c9bc",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-LJAMES23-2829/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:15Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-LJAMES23-2930.json",
+   "bytes": 461,
+   "sha256": "85651ed4dd63148d9ab32da0722d14d20a37eecbea38ac5ccb885ebb05dfe024",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-LJAMES23-2930/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:15Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2627.json",
+   "bytes": 461,
+   "sha256": "1dffa85efe68cd8fd2adb3c50c0da3e12f40be4dd34ef17fa178fccb2eaac5a6",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2627/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:12Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2728.json",
+   "bytes": 461,
+   "sha256": "09a64191b0ef3d878db1a67185bf339e0167dce45aaad6002fe3fdd565f01e1b",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2728/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:12Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2829.json",
+   "bytes": 461,
+   "sha256": "c0dd7faa3a02adb3a19a0bfdfa54f20c43916922c245ba286d558a390f3d99ed",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2829/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:13Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2930.json",
+   "bytes": 461,
+   "sha256": "4da6819cb2117559206e0ae2471dba108194071efb59849a1fc4f7f978bf1835",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2930/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:13Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS20.json",
+   "bytes": 725,
+   "sha256": "9dc8d1a1ef4c11adb9ca454347632469511deb11d73bbf5bac42fbb6d25c03d4",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS20/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:25:03Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS22.json",
+   "bytes": 725,
+   "sha256": "e0d0fbf7fedfb86d77d603f47a2c39cfccd6c855283551a2d9914d3bb9961bb6",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS22/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:25:02Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS24.json",
+   "bytes": 725,
+   "sha256": "473383608d072e7309f045e9fab2b2256462df7c18a1c2303a7c812d92fa26d5",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS24/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:25:01Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS26.json",
+   "bytes": 725,
+   "sha256": "3d39f2d264bf7a017eb73d68a793a1a4050b9b61a3e8f0fc07198895f48062fc",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS26/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:25:01Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS28.json",
+   "bytes": 683,
+   "sha256": "0df82e1bf4cbfecb83987f3c2c6841e8b4c8c1c458da1629be369c3cfd09ab27",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS28/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:25:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS3.json",
+   "bytes": 724,
+   "sha256": "14d2a6c4ba6defba49ea7e9c86937e7f521ceb42bae503b6a869a5e4fc9d68d1",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS3/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:59Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS4.json",
+   "bytes": 724,
+   "sha256": "63373a8f90dc0f3185806d94048796f16ef3b058736eb69652e2779002868099",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS4/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:59Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS5.json",
+   "bytes": 724,
+   "sha256": "6c2b053f88a06c1a1c2b7d75e30f5e4754120f973ccda0036b2e3d9e000e1e94",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS5/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:58Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS6.json",
+   "bytes": 724,
+   "sha256": "80086eb883f540cefb97bdc8e04335b51b80a35a8a958b253d0027f8c797ac2f",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS6/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:57Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS7.json",
+   "bytes": 724,
+   "sha256": "411a58ad70180c7ef3cbbe8c4b9fef9c25305b31225bd16e7a91ce6b2e40dd14",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS7/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:57Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS8.json",
+   "bytes": 724,
+   "sha256": "50f1a89c814cafdb5d41bd59bc01f7fc3b9f455b8eb531523ca7416f877bde8a",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS8/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:56Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR11.json",
+   "bytes": 725,
+   "sha256": "6a34bf17c8ecdb0275caa6efdd12dbfb8d4e3da433ac5dff5f7997432ec4f13b",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR11/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:55Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR13.json",
+   "bytes": 725,
+   "sha256": "1a6e2acc15c81a1fa50799fa788ccc092bfd03f357952c2e6712f869200e0e70",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR13/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:55Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR15.json",
+   "bytes": 725,
+   "sha256": "7ad84a8a6464987bdac831d0d94bd6d57146579fb22d7ab25830df8ccaa6eda2",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR15/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:54Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR17.json",
+   "bytes": 725,
+   "sha256": "01137fb5ed13edb436d81bef49af480946cef01332aa31c68d0a69a79b05bfa1",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR17/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:53Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR19.json",
+   "bytes": 766,
+   "sha256": "39a74f40b33570bf92498a47300d7c665cc5b590ac36ec1f47a9790eacf2acff",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR19/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:53Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR2.json",
+   "bytes": 724,
+   "sha256": "7a9ecd80f2011a50c35fce08975141194251af865fff916aa7d501f1e83e735c",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR2/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:52Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR21.json",
+   "bytes": 725,
+   "sha256": "5957c229939068ab43cd363ca92399e8c6a54c2d59b199dedcad25e62bab7d88",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR21/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:51Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR23.json",
+   "bytes": 725,
+   "sha256": "57712c11d34c61b8b87d67c232e55984be584b2efdc6109e295db4c65a852f07",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR23/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:51Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR25.json",
+   "bytes": 725,
+   "sha256": "9301fb8176ea534c3bad54e28a53cb707256dc37e7ae7a12dda03a9cbe44b88c",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR25/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:50Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR27.json",
+   "bytes": 683,
+   "sha256": "bc5432a6bc24b253c1f41ed4b6bbe05b9fff6d9fd9ebca3298e823cdabc8fc6d",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR27/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:49Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR3.json",
+   "bytes": 724,
+   "sha256": "e5da7f95e0abb87e20c06d6cfa5f20f6f69dbc99a538b4752c491e59c172ca3c",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR3/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:49Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR4.json",
+   "bytes": 724,
+   "sha256": "30c5712f7875c5cccd673baf307385ee290db911fa56f201b63b812f8e907f1b",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR4/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:48Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR5.json",
+   "bytes": 724,
+   "sha256": "41459e9c6f157c62dbb884fddc34a7355cbf4cf351e2ef0065e0cec631e26f63",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR5/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:47Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR6.json",
+   "bytes": 724,
+   "sha256": "696291debd0e3916de95e3f534616ffb8272a7beaa3000fc003ee3774dae225a",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR6/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:47Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR7.json",
+   "bytes": 724,
+   "sha256": "78f02a1cbe8808f0a4f15ff9b5de8dc355b8433c3d5bce024623ace3afd99a7e",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR7/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:46Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-TOR9.json",
+   "bytes": 765,
+   "sha256": "bdb94f113374d7b31b22e42c69243e79409867df1edbab153dbfdf2492aefedd",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-TOR9/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:45Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBASTADIUM-30MAY01PHI-Y.json",
+   "bytes": 461,
+   "sha256": "82bc18fdda11303d715f51c2dc9672f3ecbb2eadf388fb43f72c87e20be28cf6",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:01Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBATEAM-30.json",
+   "bytes": 789,
+   "sha256": "1177f7bae23ebfd5fd60c4333bc58809967b639cb1ea891ced188abf75f3ec26",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:03Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXNBATEAMTOTAL-26DEC15DENPOR-POR96.json",
+   "bytes": 470,
+   "sha256": "bfc471499b45ae41848d2d5fdf2593226a3384ddf8ed06ba29c730c094760d52",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAMTOTAL-26DEC15DENPOR-POR96/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:24:45Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXSHEINBAUMOUT-26OCT-27JUL01.json",
+   "bytes": 464,
+   "sha256": "d2d8b0f63d6b8b00bbee3593cc7cfb2a71fbce320d19d95d4a98e93dedc4ef4b",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-27JUL01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:34:39Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXSHEINBAUMOUT-26OCT-28JAN01.json",
+   "bytes": 464,
+   "sha256": "bee7243821a3a248199c8f4136cc2a4524ce4ddf167c1514eaa320a3326628ba",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JAN01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:34:40Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXSHEINBAUMOUT-26OCT-28JUL01.json",
+   "bytes": 464,
+   "sha256": "935ab2cce0c9a04b03e6f1b4844da729ea5635b3f736a5006d2b79d84cb33706",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JUL01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:34:41Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXSHEINBAUMOUT-26OCT-29JAN01.json",
+   "bytes": 464,
+   "sha256": "b9ce63cf659144b1d01cf999ce9bc76365fb273a349d80f80e897892b128f9cf",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JAN01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:34:41Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXSHEINBAUMOUT-26OCT-29JUL01.json",
+   "bytes": 508,
+   "sha256": "276bc4a7cb8b5504369b1cf3c796d926b35602f5daa03d782c0bb708a14a78cf",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JUL01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:34:42Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXSHEINBAUMOUT-26OCT-30JAN01.json",
+   "bytes": 464,
+   "sha256": "455a6953ce3e911e8e2db3d017fb46adcbf74c4340ab694be39fafad8e61ef94",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-30JAN01/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:34:42Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orderbook_KXSPORTSOWNERLBJ-30.json",
+   "bytes": 580,
+   "sha256": "ca5522bb835cd875b62d56a8b4a7ebcde299d98a20dbd5794864e7d82d2ad076",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:02Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/orders.json",
+   "bytes": 4029,
+   "sha256": "8b681913c523f40970659d7a5df060147e249fa8a06c9d8a19e63031ed547169",
+   "rows": 4,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 4,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders?limit=200"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:18:17Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "4 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders?limit=200)"
+   ]
+  },
+  {
+   "file": "data/kalshi/positions.json",
+   "bytes": 1736,
+   "sha256": "38eb03450dcd3c7e711242833745414ef1062e50bc69ada6a2c82fcf0e8bbc4c",
+   "rows": 4,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 4,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions?limit=200"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:18:16Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "4 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions?limit=200)"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXCOACHOUTNBADATE-27MBRO.json",
+   "bytes": 9254,
+   "sha256": "aa6a4b2a2f492d47873358e49093fb2a40486c73c555733d97128a90edd6dc3d",
+   "rows": 19,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 19,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXCOACHOUTNBADATE-27MBRO"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 22,
+   "retrieved_at": [
+    "2026-12-16T07:35:44Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "19 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXCOACHOUTNBADATE-27MBRO)",
+    "22 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXCOACHOUTNBADATE-27NNUR.json",
+   "bytes": 9270,
+   "sha256": "c284507525b6244c72caee23c6ff9538ea685354615bc42301f4bac19c235123",
+   "rows": 19,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 19,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXCOACHOUTNBADATE-27NNUR"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 22,
+   "retrieved_at": [
+    "2026-12-16T07:35:44Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "19 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXCOACHOUTNBADATE-27NNUR)",
+    "22 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXCOACHOUTNBADATE-27SKER.json",
+   "bytes": 9273,
+   "sha256": "eab36a724a86679aa2c5fe5892d73bccaf3cee575a69106eb93b9ac622c576b3",
+   "rows": 19,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 19,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXCOACHOUTNBADATE-27SKER"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 22,
+   "retrieved_at": [
+    "2026-12-16T07:35:43Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "19 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXCOACHOUTNBADATE-27SKER)",
+    "22 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBA3PEAT-27OKC.json",
+   "bytes": 3057,
+   "sha256": "d8385d55042fc544c5e990e5cbf36d9d747e970094aaf172e4f68abfa46aff6c",
+   "rows": 4,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 4,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBA3PEAT-27OKC"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:09Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "4 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBA3PEAT-27OKC)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBACITYEXPAND-01JAN30.json",
+   "bytes": 23809,
+   "sha256": "afea9193253b50d3a49a942091c0b4b6282b743feabe23d983aa2185c488e8e8",
+   "rows": 25,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 25,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 18,
+   "retrieved_at": [
+    "2026-12-16T15:51:07Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "25 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30)",
+    "18 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBACOMPETE-BSIM27JUL.json",
+   "bytes": 3256,
+   "sha256": "618ea257e4d6e1f64957ca77f2ef24add595cfa0504c3965bad7863a546a5b4c",
+   "rows": 4,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 4,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACOMPETE-BSIM27JUL"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:10Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "4 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACOMPETE-BSIM27JUL)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBAFIRST50PTS-27.json",
+   "bytes": 148414,
+   "sha256": "14f845dc356c00f99d9f6683de78ec238f44695a2ebb0d30b43dd5823a11c13c",
+   "rows": 102,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 102,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAFIRST50PTS-27"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:12Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "102 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAFIRST50PTS-27)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBAGAMEHIGHSCORE-27.json",
+   "bytes": 21174,
+   "sha256": "ffff3d1d5001dcd0f5ee5e59338859f85be6eee091f0d4298ae2c1fa57756064",
+   "rows": 20,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 20,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAMEHIGHSCORE-27"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:12Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "20 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAMEHIGHSCORE-27)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBALASTTOLOSE-27.json",
+   "bytes": 91035,
+   "sha256": "bfe0bd790ded28c4fe92e2d6c71b9138aa79bde816dfbf53fd5a30413826717e",
+   "rows": 62,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 62,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBALASTTOLOSE-27"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:10Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "62 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBALASTTOLOSE-27)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBAONE3PT-27.json",
+   "bytes": 31437,
+   "sha256": "077f7911f9608acc962263d6284406a144cdf349ce288af4734aca0506d7745c",
+   "rows": 28,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 28,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:11Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "28 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBAPLAYERHIGHSCORE-27.json",
+   "bytes": 55333,
+   "sha256": "fd93523321459b1239a9ba0ec772e680044cb412f6f788ded046166ba999842a",
+   "rows": 48,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 48,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPLAYERHIGHSCORE-27"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:11Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "48 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPLAYERHIGHSCORE-27)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBARETIRE-DGREEN23.json",
+   "bytes": 10788,
+   "sha256": "5a56417d5c5f3b09d6465bf05ad4415ad77370d6aac1afff06e4aa9e4e47f234",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:51:09Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBARETIRE-KDURANT7.json",
+   "bytes": 10816,
+   "sha256": "73204501448d80ea48d2bd6d809af78df08f93bb5541667a467052194433ec26",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:51:09Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBARETIRE-KIRVING11.json",
+   "bytes": 12972,
+   "sha256": "a1dc43f1df47da27a32c34c8a3282a8a9b6eb3b19a6cb10c9ce69fcde3406997",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:51:08Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBARETIRE-KLEONARD2.json",
+   "bytes": 12983,
+   "sha256": "080f2cfb9df352ea3c1c8693715822ac93c3a45571e67a4e0d99da022c55dccb",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:51:08Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBARETIRE-RWESTBROOK18.json",
+   "bytes": 11208,
+   "sha256": "ae547ec5d4e248fbc794346e6d8c8db5ee1879192f2a7859348ce8d4b1a34dc9",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-RWESTBROOK18"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:51:08Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-RWESTBROOK18)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBARETIRE-SCURRY30.json",
+   "bytes": 10780,
+   "sha256": "3c4496de507349d922b29056850ca71b8ef2df3ef341a132359576c9eff608e1",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 26,
+   "retrieved_at": [
+    "2026-12-16T15:51:07Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30)",
+    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBATEAMANNOUNCE-26LJAMES23.json",
+   "bytes": 63682,
+   "sha256": "641d8a606947e3f626ebd618bae9680cd7facbbca3e1d75861b28f56d282d3ce",
+   "rows": 69,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 69,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAMANNOUNCE-26LJAMES23"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 34,
+   "retrieved_at": [
+    "2026-12-16T15:51:11Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "69 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAMANNOUNCE-26LJAMES23)",
+    "34 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXNBAWINSTREAK-27.json",
+   "bytes": 21148,
+   "sha256": "f4d23e95063340b66779b6e5a9909e4ab9e71b22f46d5cfedc26ceb6532ce499",
+   "rows": 20,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 20,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAWINSTREAK-27"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T15:51:10Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "20 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAWINSTREAK-27)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_event_KXWNBACOMPETE-EKAN27DEC.json",
+   "bytes": 3375,
+   "sha256": "c502e024b347d246821d0020f1b5f749fdb85b0b5e6a9ec2a330b5b7ce9ba8d8",
+   "rows": 4,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 4,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXWNBACOMPETE-EKAN27DEC"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4,
+   "retrieved_at": [
+    "2026-12-16T07:35:43Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "4 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXWNBACOMPETE-EKAN27DEC)",
+    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_nba_markets.json",
+   "bytes": 30878620,
+   "sha256": "5e4ab0e91f49e092bbd9aa3fac0a6680126c1ccea5178fad42066139edf326a5",
+   "rows": 25738,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 25738,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwI9OuI2QYQgJfw2gMSHktYVVNES1JXQUgtMjZERUMxNjA4MDAtMTM1Mi4wMA&limit=200&status=settled"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:37Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "25738 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwI9OuI2QYQgJfw2gMSHktYVVNES1JXQUgtMjZERUMxNjA4MDAtMTM1Mi4wMA&limit=200&status=settled)"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBAGAME.json",
+   "bytes": 5543776,
+   "sha256": "b15961d4c6bee3ba5ab3253feae9f3243403cabaccfa6cd3a1273d54ce80dad9",
+   "rows": 5314,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 5314,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsItoa_ygYQ6IPWRRIbS1hOQkFHQU1FLTI1REVDMjlOWUtOT1AtTllL&limit=200&series_ticker=KXNBAGAME&status=settled"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:42Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "5314 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsItoa_ygYQ6IPWRRIbS1hOQkFHQU1FLTI1REVDMjlOWUtOT1AtTllL&limit=200&series_ticker=KXNBAGAME&status=settled)"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBASPREAD.json",
+   "bytes": 12535853,
+   "sha256": "cb8ce809b9e12a1a0377cd4264d430328c52719b32cf269030b6d9d6f143128f",
+   "rows": 10000,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 10000,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIv-uD2AYQgPXvwgMSHktYTkJBU1BSRUFELTI2Tk9WMjFQT1JOWUstTllLNw&limit=200&series_ticker=KXNBASPREAD&status=settled"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:53Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "10000 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIv-uD2AYQgPXvwgMSHktYTkJBU1BSRUFELTI2Tk9WMjFQT1JOWUstTllLNw&limit=200&series_ticker=KXNBASPREAD&status=settled)"
+   ]
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBATOTAL.json",
+   "bytes": 12242827,
+   "sha256": "f3c93966db8b08ae2aa25fa0c6b1e323c393ea5746e3f0afda216d222f427170",
+   "rows": 10000,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 10000,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIxs_51wYQgLKzmAMSHEtYTkJBVE9UQUwtMjZOT1YxOUxBQ1NBUy0yMzg&limit=200&series_ticker=KXNBATOTAL&status=settled"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:03Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "10000 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIxs_51wYQgLKzmAMSHEtYTkJBVE9UQUwtMjZOT1YxOUxBQ1NBUy0yMzg&limit=200&series_ticker=KXNBATOTAL&status=settled)"
+   ]
+  },
+  {
+   "file": "data/kalshi/settlements.json",
+   "bytes": 419,
+   "sha256": "7f7912093a0a330e212adbef0a2d5f4b530b30a1769a613df76d78d6816f9913",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/settlements?limit=200"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:18:17Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/kalshi/tape_probe.json",
+   "bytes": 494,
+   "sha256": "aa56f28a470588c16b8f6e43328b2212a102856c4df466ff1e31028b2991dbbb",
+   "rows": 3,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 3,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [
+    "derived"
+   ],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:50:29Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "3 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/kalshi_series_map.json",
+   "bytes": 19515,
+   "sha256": "43298c1c44944859565fd590b6c095e846be1d04d776e51ab0b32bc88898c875",
+   "rows": 89,
+   "rows_with_source": 29,
+   "rows_official": 29,
+   "rows_third_party_only": 0,
+   "rows_without_source": 60,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=50",
+    "https://www.nba.com/game/chi-vs-dal-0022600398",
+    "https://www.nba.com/game/chi-vs-sas-0022600395",
+    "https://www.nba.com/game/cle-vs-det-0022600389",
+    "https://www.nba.com/game/cle-vs-orl-0022600372",
+    "https://www.nba.com/game/dal-vs-bkn-0022600373",
+    "https://www.nba.com/game/gsw-vs-ind-0022600371",
+    "https://www.nba.com/game/gsw-vs-tor-0022600390",
+    "https://www.nba.com/game/hou-vs-mem-0022600391",
+    "https://www.nba.com/game/lac-vs-cha-0022600369",
+    "https://www.nba.com/game/lac-vs-mia-0022600385",
+    "https://www.nba.com/game/lal-vs-den-0022600399",
+    "https://www.nba.com/game/lal-vs-min-0022600380",
+    "https://www.nba.com/game/lal-vs-min-0022600393",
+    "https://www.nba.com/game/mia-vs-mem-0022600376",
+    "https://www.nba.com/game/mil-vs-hou-0022600379",
+    "https://www.nba.com/game/nyk-vs-nop-0022600377",
+    "https://www.nba.com/game/nyk-vs-was-0022600386",
+    "https://www.nba.com/game/okc-vs-cha-0022600384",
+    "https://www.nba.com/game/orl-vs-atl-0022600397",
+    "https://www.nba.com/game/orl-vs-bkn-0022600388",
+    "https://www.nba.com/game/phx-vs-det-0022600370",
+    "https://www.nba.com/game/phx-vs-mil-0022600392",
+    "https://www.nba.com/game/por-vs-cha-0022600396",
+    "https://www.nba.com/game/sac-vs-nop-0022600394",
+    "https://www.nba.com/game/sac-vs-okc-0022600378",
+    "https://www.nba.com/game/sas-vs-tor-0022600374",
+    "https://www.nba.com/game/uta-vs-bos-0022600387",
+    "https://www.nba.com/game/uta-vs-chi-0022600375",
+    "https://www.nba.com/game/was-vs-bos-0022600368",
+    "https://www.nba.com/schedule"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z",
+    "2026-12-16T15:56:12.260898+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "60 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ledger/chain.jsonl",
+   "bytes": 31934,
+   "sha256": "a452fc2dca3d27a692462c84f329d4ad977aaf460adc9a002e2448e6926d4ad6",
+   "rows": 59,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 59,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "59 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ledger/preregistrations/STRAT-001_market_anchor_totals.json",
+   "bytes": 1699,
+   "sha256": "e204f6ab9c4540e523e802a9de6adce0894ec27c8f217c98df525d0ce3256df9",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/ledger/preregistrations/STRAT-002_injury_minutes_redistribution.json",
+   "bytes": 1586,
+   "sha256": "09c488c9138c64e25469c7ca9619adcea692d9cc60798a8e63b44d17df520a44",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/ledger/preregistrations/STRAT-003_correlated_parlay_pricing.json",
+   "bytes": 1519,
+   "sha256": "3cb062320640bba2e21ad2a7238c046f622c25a6d7f7e5e4700f2473ced5b054",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/ledger/preregistrations/STRAT-004_favorite_longshot_kalshi_demo.json",
+   "bytes": 1540,
+   "sha256": "4aa9d71c14569c487d11b18efd8f5000c07c06706f76ea911ea170a0a74a63f6",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/ledger/published_hashes.json",
+   "bytes": 4217,
+   "sha256": "7c074aeabe808b5d0e27dc4637573519ba7e1157efc79c2dac5630310cefeb53",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/ledger/sealed_picks.jsonl",
+   "bytes": 6410,
+   "sha256": "e4336b841c14b772ff7523b81c311831f13eea731f3167e1e05e775e4056aa67",
+   "rows": 13,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 13,
+   "official_urls": [
+    "https://www.nba.com/game/cle-vs-orl-0022600372",
+    "https://www.nba.com/game/dal-vs-bkn-0022600373",
+    "https://www.nba.com/game/gsw-vs-ind-0022600371",
+    "https://www.nba.com/game/lac-vs-cha-0022600369",
+    "https://www.nba.com/game/lal-vs-min-0022600380",
+    "https://www.nba.com/game/mia-vs-mem-0022600376",
+    "https://www.nba.com/game/mil-vs-hou-0022600379",
+    "https://www.nba.com/game/nyk-vs-nop-0022600377",
+    "https://www.nba.com/game/phx-vs-det-0022600370",
+    "https://www.nba.com/game/sac-vs-okc-0022600378",
+    "https://www.nba.com/game/sas-vs-tor-0022600374",
+    "https://www.nba.com/game/uta-vs-chi-0022600375",
+    "https://www.nba.com/game/was-vs-bos-0022600368"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "13 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ledger/settlements.jsonl",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/live-capture/capture_status.json",
+   "bytes": 5782,
+   "sha256": "bf10b728f2563c00b2cb9fd448fa67d53dacf5fd23359e39d5bcd47b9118282b",
+   "rows": 13,
+   "rows_with_source": 13,
+   "rows_official": 9,
+   "rows_third_party_only": 4,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&with_nested_markets=true&limit=100",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled&with_nested_markets=true&limit=100",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open&with_nested_markets=true&limit=100",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=settled&with_nested_markets=true&limit=100",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open&with_nested_markets=true&limit=100",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=settled&with_nested_markets=true&limit=100",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open&with_nested_markets=true&limit=100",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=settled&with_nested_markets=true&limit=100"
+   ],
+   "third_party_hosts": [
+    "site.api.espn.com"
+   ],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:37+00:00",
+    "2026-12-16T15:51:38+00:00",
+    "2026-12-16T15:51:39+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "4 row(s) cite only third-party hosts for provenance (site.api.espn.com) \u2014 not an official source"
+   ]
+  },
+  {
+   "file": "data/live-capture/desk_snapshot.json",
+   "bytes": 202911,
+   "sha256": "c73a36e7a8bfd138907c78b5596ef9e491847f2476b7bb9c11c1a89387e661b8",
+   "rows": 770,
+   "rows_with_source": 205,
+   "rows_official": 190,
+   "rows_third_party_only": 15,
+   "rows_without_source": 565,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-BKN/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-DAL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-CHA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-LAC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-MIN/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MEM/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MIA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-HOU/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-MIL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NOP/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NYK/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-DET/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-PHX/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-CHI/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-UTA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-CHI/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-SAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CLEDET-CLE/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CLEDET-DET/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-GSW/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-TOR/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18NYKWAS-NYK/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18NYKWAS-WAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-CHA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-OKC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18ORLBKN-BKN/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18ORLBKN-ORL/orderbook"
+   ],
+   "third_party_hosts": [
+    "site.api.espn.com"
+   ],
+   "reference_hosts": [
+    "ak-static.cms.nba.com",
+    "kalshi.com",
+    "official.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:39+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "15 row(s) cite only third-party hosts for provenance (site.api.espn.com) \u2014 not an official source",
+    "565 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/live-capture/kalshi_flow_events.json",
+   "bytes": 236,
+   "sha256": "6552015b6ec7f42e3ca298f0864feb5cc9db7da3a6e1c20b137ca09886cb9ed9",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/live-capture/kalshi_nba_markets.json",
+   "bytes": 1717612,
+   "sha256": "730335047534925e5cd50a77363e28a09cd48ec7290fa9ccb39441dd1792bf6b",
+   "rows": 3540,
+   "rows_with_source": 1180,
+   "rows_official": 1180,
+   "rows_third_party_only": 0,
+   "rows_without_source": 2360,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=settled"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "kalshi.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 4720,
+   "retrieved_at": [
+    "2026-12-16T15:51:36+00:00",
+    "2026-12-16T15:51:37+00:00",
+    "2026-12-16T15:51:38+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "2360 row(s) carry no source URL \u2014 blank, not inferred",
+    "4720 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+   ]
+  },
+  {
+   "file": "data/live-capture/kalshi_orderbooks.json",
+   "bytes": 29647,
+   "sha256": "1d878c7ab3358c2afbdf424c9b2fb0c4802eee9b13af8e0b70dd334a6981f591",
+   "rows": 40,
+   "rows_with_source": 40,
+   "rows_official": 40,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-BKN/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-DAL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-CHA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-LAC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-MIN/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MEM/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MIA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-HOU/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-MIL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NOP/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NYK/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-DET/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-PHX/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-CHI/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-UTA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-CHI/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-SAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CLEDET-CLE/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CLEDET-DET/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-GSW/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-TOR/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18NYKWAS-NYK/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18NYKWAS-WAS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-CHA/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-OKC/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18ORLBKN-BKN/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18ORLBKN-ORL/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18UTABOS-BOS/orderbook",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18UTABOS-UTA/orderbook"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:40+00:00",
+    "2026-12-16T15:51:41+00:00",
+    "2026-12-16T15:51:42+00:00"
+   ],
+   "parse_error": null,
+   "status": "verified_rows",
+   "notes": []
+  },
+  {
+   "file": "data/live-capture/kalshi_price_history.json",
+   "bytes": 190625,
+   "sha256": "3fdba11dec13091ceaccc9653d22fc8b865f6996db208eb503ef7514ca778192",
+   "rows": 1078,
+   "rows_with_source": 231,
+   "rows_official": 231,
+   "rows_third_party_only": 0,
+   "rows_without_source": 847,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "kalshi.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "847 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/live-capture/kalshi_resolutions.json",
+   "bytes": 170437,
+   "sha256": "8b459c1bc1c546a4c239c287e92e10b207f8b7becfdc66444482f47ecdb4127c",
+   "rows": 362,
+   "rows_with_source": 362,
+   "rows_official": 362,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=settled"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "verified_rows",
+   "notes": []
+  },
+  {
+   "file": "data/live-capture/nba_injury_latest.json",
+   "bytes": 48746,
+   "sha256": "72dba12839aa3499f6420ad81441eed8a2cee40cc839383e51afa6a4895bdef7",
+   "rows": 236,
+   "rows_with_source": 1,
+   "rows_official": 1,
+   "rows_third_party_only": 0,
+   "rows_without_source": 235,
+   "official_urls": [
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "ak-static.cms.nba.com",
+    "official.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:39+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "235 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/live-capture/nba_live_scoreboard.json",
+   "bytes": 23462,
+   "sha256": "61a92af14e9f1e3bba51a4a00cd36b505efb237684f953e579f83821916448d9",
+   "rows": 32,
+   "rows_with_source": 32,
+   "rows_official": 0,
+   "rows_third_party_only": 32,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [
+    "site.api.espn.com"
+   ],
+   "reference_hosts": [
+    "site.api.espn.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:39+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "32 row(s) cite only third-party hosts for provenance (site.api.espn.com) \u2014 not an official source"
+   ]
+  },
+  {
+   "file": "data/live-capture/site_refresh.json",
+   "bytes": 203482,
+   "sha256": "6ae5bda83ea29d36ab267e6839d8391b5ef7104ad4187c27329a0d0f6532eae3",
+   "rows": 635,
+   "rows_with_source": 305,
+   "rows_official": 290,
+   "rows_third_party_only": 15,
+   "rows_without_source": 330,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open"
+   ],
+   "third_party_hosts": [
+    "site.api.espn.com"
+   ],
+   "reference_hosts": [
+    "ak-static.cms.nba.com",
+    "kalshi.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:51:39+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "15 row(s) cite only third-party hosts for provenance (site.api.espn.com) \u2014 not an official source",
+    "330 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/live_snapshot.json",
+   "bytes": 163,
+   "sha256": "3b8c46a80a9c1d29dcdd1542d1de297414bedfea1395b8caef230b445b14daca",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/manifest.json",
+   "bytes": 3150,
+   "sha256": "11687858ad8db73f80b1621baebe9c6e079d2fcb1a5013975d79693bd13109df",
+   "rows": 6,
+   "rows_with_source": 6,
+   "rows_official": 6,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://stats.nba.com/stats/commonallplayers?LeagueID=00&Season=2026-27&IsOnlyCurrentSeason=1",
+    "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Advanced&AheadBehind=&Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=",
+    "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Base&AheadBehind=&Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=",
+    "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Opponent&AheadBehind=&Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=",
+    "https://stats.nba.com/stats/leaguegamefinder?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PlayerOrTeam=T&Sorter=DATE",
+    "https://stats.nba.com/stats/leaguestandingsv3?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&SeasonYear="
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:09:31.252849+00:00",
+    "2026-12-16T07:09:31.282872+00:00",
+    "2026-12-16T07:09:37.377689+00:00"
+   ],
+   "parse_error": null,
+   "status": "verified_rows",
+   "notes": []
+  },
+  {
+   "file": "data/models_output.json",
+   "bytes": 150045,
+   "sha256": "0215e772f72a6032d3478577ba71a00ae5fab758aec7a7aa3633f2d87014432d",
+   "rows": 108,
+   "rows_with_source": 53,
+   "rows_official": 53,
+   "rows_third_party_only": 0,
+   "rows_without_source": 55,
+   "official_urls": [
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "https://www.nba.com/game/atl-vs-den-0022600383",
+    "https://www.nba.com/game/chi-vs-dal-0022600398",
+    "https://www.nba.com/game/chi-vs-sas-0022600395",
+    "https://www.nba.com/game/cle-vs-det-0022600389",
+    "https://www.nba.com/game/cle-vs-orl-0022600372",
+    "https://www.nba.com/game/dal-vs-bkn-0022600373",
+    "https://www.nba.com/game/dal-vs-phi-0022600382",
+    "https://www.nba.com/game/gsw-vs-ind-0022600371",
+    "https://www.nba.com/game/gsw-vs-tor-0022600390",
+    "https://www.nba.com/game/hou-vs-mem-0022600391",
+    "https://www.nba.com/game/lac-vs-cha-0022600369",
+    "https://www.nba.com/game/lac-vs-mia-0022600385",
+    "https://www.nba.com/game/lal-vs-den-0022600399",
+    "https://www.nba.com/game/lal-vs-min-0022600380",
+    "https://www.nba.com/game/lal-vs-min-0022600393",
+    "https://www.nba.com/game/mia-vs-mem-0022600376",
+    "https://www.nba.com/game/mil-vs-hou-0022600379",
+    "https://www.nba.com/game/nyk-vs-nop-0022600377",
+    "https://www.nba.com/game/nyk-vs-was-0022600386",
+    "https://www.nba.com/game/okc-vs-cha-0022600384",
+    "https://www.nba.com/game/orl-vs-atl-0022600397",
+    "https://www.nba.com/game/orl-vs-bkn-0022600388",
+    "https://www.nba.com/game/phx-vs-det-0022600370",
+    "https://www.nba.com/game/phx-vs-mil-0022600392",
+    "https://www.nba.com/game/por-vs-cha-0022600396",
+    "https://www.nba.com/game/por-vs-ind-0022600381",
+    "https://www.nba.com/game/sac-vs-nop-0022600394",
+    "https://www.nba.com/game/sac-vs-okc-0022600378",
+    "https://www.nba.com/game/sas-vs-cle-0022600366/box-score",
+    "https://www.nba.com/game/sas-vs-tor-0022600374",
+    "https://www.nba.com/game/uta-vs-bos-0022600387",
+    "https://www.nba.com/game/uta-vs-chi-0022600375",
+    "https://www.nba.com/game/was-vs-bos-0022600368"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "kalshi.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "55 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/nba/gates.json",
+   "bytes": 2665,
+   "sha256": "40781272371fcaa41077df7a5abe26d16758d59ace5c5e5cd3db2b658ef9a33a",
+   "rows": 9,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 9,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [
+    "derived"
+   ],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:15:00Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "9 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/nba/manifest.json",
+   "bytes": 2652,
+   "sha256": "4d1f52e86b036610951b88e99f0e8bd364089459877a275ebea8459c4afa9157",
+   "rows": 9,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 9,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [
+    "derived"
+   ],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:15:00Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "9 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/nba/reachability.json",
+   "bytes": 3285,
+   "sha256": "fec7c42f9855afca83d3c2c4085715625d7e08154075b77f24c3c2a686ee4ad9",
+   "rows": 11,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 11,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "ak-static.cms.nba.com",
+    "cdn.nba.com",
+    "external-api.demo.kalshi.co",
+    "official.nba.com",
+    "stats.nba.com",
+    "www.nba.com"
+   ],
+   "malformed_urls": [
+    "derived from probe fetches"
+   ],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:07:42Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "11 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/paper.json",
+   "bytes": 162,
+   "sha256": "a6a0c3c57009877ed3d855213370d749263e297891273a307124b4122c31b1a9",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/paper/equity.json",
+   "bytes": 534,
+   "sha256": "c270ad89e82153813554779e050bde76b6b23e025335d5710484a4053f40ea25",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:49:21Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/paper/signals.json",
+   "bytes": 583,
+   "sha256": "ba2949429c0d2e673af0257ade7e7fd0a7cbde032ad4c5548b615ea7e60ce5db",
+   "rows": 4,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 4,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:49:21Z"
+   ],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "4 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/paper/trades.json",
+   "bytes": 85,
+   "sha256": "787cbec0573f844c3708808788d5a42ef38ed31cc5139e85be49af0480ad459b",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T08:49:21Z"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/player_game_logs.json",
+   "bytes": 9708,
+   "sha256": "c18e02df6aaaafa061c1576bfcd86e03b022339d12652fef5b09a99a59d9e16a",
+   "rows": 34,
+   "rows_with_source": 34,
+   "rows_official": 34,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://www.nba.com/game/sas-vs-cle-0022600366/box-score",
+    "https://www.nba.com/stats/players/traditional"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_rows",
+   "notes": []
+  },
+  {
+   "file": "data/prereg/disagreement_scout.json",
+   "bytes": 818,
+   "sha256": "a713b8a6e4db6f83150b7ab161916944ee776945852628a936f148837531c086",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/prereg/fade_heavy_favorite.json",
+   "bytes": 864,
+   "sha256": "830618c2e7177bb518afe3a303ef9062aa3cb5a564e5795d0a3a4e91fa054df4",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/prereg/injury_rotation_prop.json",
+   "bytes": 1105,
+   "sha256": "0bb1f799362c99b802f9fa9a12369aaa1b41c5bfa926b0e6e22f97c906c9710e",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/prereg/rho_aware_parlay.json",
+   "bytes": 1036,
+   "sha256": "726ba0b8f507a71cef994fbdbb234d7883f59caf3f612861be3705ec891ae2a8",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/prereg/value_side.json",
+   "bytes": 1048,
+   "sha256": "ffe41cb98ae229a49a7841df18357ad744fbf8b4ad41991738bc2f6bcf7e5350",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/provenance/latest_manifest.json",
+   "bytes": 5996,
+   "sha256": "aa0addefbd9ddf60949e868ad60935a20bf7c34fa07130df8b0548722f74284c",
+   "rows": 13,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 13,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "official.nba.com",
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T09:20:52.443943+00:00",
+    "2026-12-16T09:20:52.579065+00:00",
+    "2026-12-16T09:20:52.646034+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "13 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/provenance/sources.json",
+   "bytes": 3429,
+   "sha256": "c6a882944863e6f491401f7c2135153261454137d9f92afe6c1822bb8d50bea7",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/results.json",
+   "bytes": 274,
+   "sha256": "2f23bd2800d8177993062c641dab502601b1767eabd6b2ad096c7ee172dbcc02",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://stats.nba.com/stats/leaguegamefinder via https://www.nba.com/stats"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/runs/backtests/latest.json",
+   "bytes": 18850,
+   "sha256": "ec990444229640b4ab6f49b3b24f77f4319eb0a0edddaa82c3a9073f5acee5a7",
+   "rows": 79,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 79,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "79 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/runs/collect_summary.json",
+   "bytes": 6343,
+   "sha256": "b8b496f3b210317dcd4105557069cb07ca400b9f62ed99b270584b8d9ee2dd12",
+   "rows": 13,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 13,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "official.nba.com",
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T09:20:52.443943+00:00",
+    "2026-12-16T09:20:52.579065+00:00",
+    "2026-12-16T09:20:52.646034+00:00"
+   ],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "13 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/runs/portfolio.json",
+   "bytes": 58,
+   "sha256": "0c655811b91fc79f1dcbe284de9939baccdbdd8f7d29adae065c5ae75e9b7bcc",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/runs/predictions.json",
+   "bytes": 238,
+   "sha256": "ea51f447dd98aa44a12f23c229a4a5c028bc8a000c2cac596427fbfc11b36577",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/runs/report.json",
+   "bytes": 4028,
+   "sha256": "29f7556ace84626de8e0d366dcf017a6f0da72677710d038d293c89c43a1ca8e",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T09:20:53.570298+00:00",
+    "2026-12-16T09:20:53.570426+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/runs/signals.json",
+   "bytes": 1179,
+   "sha256": "e4c48fbb3276e68c8bb7f00e96011f1cfc5010d8bf03f4447ad85125845ea670",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T09:20:53.055642+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/runs/trades.json",
+   "bytes": 16748,
+   "sha256": "bf16eb8d0ba7f3bf4d926ba7335154c3f749f3679a78daa0867de7e2570cb95f",
+   "rows": 32,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 32,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "32 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/schedule_rolling_slate.json",
+   "bytes": 10102,
+   "sha256": "79f9c49d426a030d2ba9a8f10579fada60013aa2631ea4db9a60149d280bf26f",
+   "rows": 45,
+   "rows_with_source": 45,
+   "rows_official": 38,
+   "rows_third_party_only": 7,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://nba.com/game/0022600364-timberwolves-vs-jazz-salt-lake-city-ut-12-14-2026",
+    "https://www.nba.com/game/atl-vs-den-0022600383",
+    "https://www.nba.com/game/chi-vs-dal-0022600398",
+    "https://www.nba.com/game/chi-vs-sas-0022600395",
+    "https://www.nba.com/game/cle-vs-det-0022600389",
+    "https://www.nba.com/game/cle-vs-orl-0022600372",
+    "https://www.nba.com/game/dal-vs-bkn-0022600373",
+    "https://www.nba.com/game/dal-vs-phi-0022600382",
+    "https://www.nba.com/game/den-vs-por-0022600367",
+    "https://www.nba.com/game/gsw-vs-ind-0022600371",
+    "https://www.nba.com/game/gsw-vs-tor-0022600390",
+    "https://www.nba.com/game/hou-vs-mem-0022600391",
+    "https://www.nba.com/game/lac-vs-cha-0022600369",
+    "https://www.nba.com/game/lac-vs-mia-0022600385",
+    "https://www.nba.com/game/lal-vs-den-0022600399",
+    "https://www.nba.com/game/lal-vs-min-0022600380",
+    "https://www.nba.com/game/lal-vs-min-0022600393",
+    "https://www.nba.com/game/mia-vs-mem-0022600376",
+    "https://www.nba.com/game/mil-vs-hou-0022600379",
+    "https://www.nba.com/game/nop-vs-lal-0022600365",
+    "https://www.nba.com/game/nyk-vs-nop-0022600377",
+    "https://www.nba.com/game/nyk-vs-was-0022600386",
+    "https://www.nba.com/game/okc-vs-cha-0022600384",
+    "https://www.nba.com/game/orl-vs-atl-0022600397",
+    "https://www.nba.com/game/orl-vs-bkn-0022600388",
+    "https://www.nba.com/game/phi-vs-orl-0022600357",
+    "https://www.nba.com/game/phx-vs-det-0022600370",
+    "https://www.nba.com/game/phx-vs-mil-0022600392",
+    "https://www.nba.com/game/por-vs-cha-0022600396",
+    "https://www.nba.com/game/por-vs-ind-0022600381",
+    "https://www.nba.com/game/sac-vs-nop-0022600394",
+    "https://www.nba.com/game/sac-vs-okc-0022600378",
+    "https://www.nba.com/game/sas-vs-cle-0022600366",
+    "https://www.nba.com/game/sas-vs-tor-0022600374",
+    "https://www.nba.com/game/uta-vs-bos-0022600387",
+    "https://www.nba.com/game/uta-vs-chi-0022600375",
+    "https://www.nba.com/game/was-vs-bos-0022600358",
+    "https://www.nba.com/game/was-vs-bos-0022600368",
+    "https://www.nba.com/schedule"
+   ],
+   "third_party_hosts": [
+    "www.cbssports.com"
+   ],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "7 row(s) cite only third-party hosts for provenance (www.cbssports.com) \u2014 not an official source"
+   ]
+  },
+  {
+   "file": "data/shadow_performance.json",
+   "bytes": 2463,
+   "sha256": "e850e9704bc8de803bd5c72f8432f80adc1318b578b6a7a6940074c04f22877b",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:56:42.982126+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/shadow_quotes.json",
+   "bytes": 972283,
+   "sha256": "05496db079f28b4903dbec6cf7250ce566223fd04020bb67ea87c88ac29a9812",
+   "rows": 4734,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 4734,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:56:33.883322Z",
+    "2026-12-16T15:56:34.421259Z",
+    "2026-12-16T15:56:42.958598+00:00"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "4734 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2)"
+   ]
+  },
+  {
+   "file": "data/shadow_run_status.json",
+   "bytes": 114,
+   "sha256": "7ef6d2a8deaee8b7574de3f367fa0730a6c83dd682f01289577c770d7b80603f",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/shadow_trades.json",
+   "bytes": 14284,
+   "sha256": "1aacfc04b33a38804eb8c8443a4537c2aafdc283ea882fbd146f4271761e8ec8",
+   "rows": 60,
+   "rows_with_source": 2,
+   "rows_official": 2,
+   "rows_third_party_only": 0,
+   "rows_without_source": 58,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-HOU",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-MIL"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:56:42.981337+00:00",
+    "2026-12-16T15:56:42.981339+00:00"
+   ],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "58 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/site_bundle.json",
+   "bytes": 362459,
+   "sha256": "84f6bf8c77e2f2ef885bbf78342092eb41ae5eb3950d5a7f3f30fe75367dc3f8",
+   "rows": 684,
+   "rows_with_source": 229,
+   "rows_official": 212,
+   "rows_third_party_only": 17,
+   "rows_without_source": 455,
+   "official_urls": [
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf",
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
+    "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
+    "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled",
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "https://nba.com/game/0022600364-timberwolves-vs-jazz-salt-lake-city-ut-12-14-2026",
+    "https://www.nba.com/game/atl-vs-den-0022600383",
+    "https://www.nba.com/game/chi-vs-dal-0022600398",
+    "https://www.nba.com/game/chi-vs-sas-0022600395",
+    "https://www.nba.com/game/cle-vs-det-0022600389",
+    "https://www.nba.com/game/cle-vs-orl-0022600372",
+    "https://www.nba.com/game/dal-vs-bkn-0022600373",
+    "https://www.nba.com/game/dal-vs-phi-0022600382",
+    "https://www.nba.com/game/den-vs-por-0022600367/box-score",
+    "https://www.nba.com/game/gsw-vs-ind-0022600371",
+    "https://www.nba.com/game/gsw-vs-tor-0022600390",
+    "https://www.nba.com/game/hou-vs-mem-0022600391",
+    "https://www.nba.com/game/lac-vs-cha-0022600369",
+    "https://www.nba.com/game/lac-vs-mia-0022600385",
+    "https://www.nba.com/game/lal-vs-den-0022600399",
+    "https://www.nba.com/game/lal-vs-min-0022600380",
+    "https://www.nba.com/game/lal-vs-min-0022600393",
+    "https://www.nba.com/game/mia-vs-mem-0022600376",
+    "https://www.nba.com/game/mil-vs-hou-0022600379",
+    "https://www.nba.com/game/nop-vs-lal-0022600365",
+    "https://www.nba.com/game/nyk-vs-nop-0022600377",
+    "https://www.nba.com/game/nyk-vs-was-0022600386",
+    "https://www.nba.com/game/okc-vs-cha-0022600384",
+    "https://www.nba.com/game/orl-vs-atl-0022600397",
+    "https://www.nba.com/game/orl-vs-bkn-0022600388",
+    "https://www.nba.com/game/phi-vs-orl-0022600357",
+    "https://www.nba.com/game/phx-vs-det-0022600370",
+    "https://www.nba.com/game/phx-vs-mil-0022600392",
+    "https://www.nba.com/game/por-vs-cha-0022600396",
+    "https://www.nba.com/game/por-vs-ind-0022600381",
+    "https://www.nba.com/game/sac-vs-nop-0022600394",
+    "https://www.nba.com/game/sac-vs-okc-0022600378",
+    "https://www.nba.com/game/sas-vs-cle-0022600366",
+    "https://www.nba.com/game/sas-vs-cle-0022600366/box-score"
+   ],
+   "third_party_hosts": [
+    "en.wikipedia.org",
+    "site.api.espn.com",
+    "www.latlong.net"
+   ],
+   "reference_hosts": [
+    "ak-static.cms.nba.com",
+    "kalshi.com",
+    "pro.kalshi.com",
+    "statsdmz.nba.com",
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:49:00Z",
+    "2026-12-16T06:50:00Z",
+    "2026-12-16T15:51:39+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "17 row(s) cite only third-party hosts for provenance (en.wikipedia.org, site.api.espn.com, www.latlong.net) \u2014 not an official source",
+    "455 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/standings_2026-12-16.json",
+   "bytes": 8337,
+   "sha256": "12da443072c934fd698fa9a98503d2dd6ee0797c5c27288fe243d9b74a57561f",
+   "rows": 30,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 30,
+   "official_urls": [
+    "https://www.nba.com/standings"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "30 row(s) have no per-row URL; the file records its source once at document level (https://www.nba.com/standings)"
+   ]
+  },
+  {
+   "file": "data/status.json",
+   "bytes": 2246,
+   "sha256": "b608573ebc5633918ddc2eb1bb788295047b0af61d2c703a2437d377c94db233",
+   "rows": 8,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 8,
+   "official_urls": [
+    "https://www.nba.com/schedule"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:09:37.488506+00:00"
+   ],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "8 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/team_stats_advanced_2026-12-16.json",
+   "bytes": 10314,
+   "sha256": "18dfdfbcfc6b9c785b86c1bdc1e1c97a91b10cc24c7e67c6b8ffe59cb1a14574",
+   "rows": 30,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 30,
+   "official_urls": [
+    "https://www.nba.com/stats/teams/advanced"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "30 row(s) have no per-row URL; the file records its source once at document level (https://www.nba.com/stats/teams/advanced)"
+   ]
+  },
+  {
+   "file": "data/team_stats_opponent_2026-12-16.json",
+   "bytes": 9891,
+   "sha256": "92d6c33fbc964488d4b82d2b8fe8b49a244ca161b3e6c58390c9fdbad1077957",
+   "rows": 30,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 30,
+   "official_urls": [
+    "https://www.nba.com/stats/teams/opponent"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "30 row(s) have no per-row URL; the file records its source once at document level (https://www.nba.com/stats/teams/opponent)"
+   ]
+  },
+  {
+   "file": "data/team_stats_snapshot.json",
+   "bytes": 3146,
+   "sha256": "74def6d88941c6d57e15113d00a418c1b9dbe25fd784671111650ec609960747",
+   "rows": 6,
+   "rows_with_source": 6,
+   "rows_official": 6,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://stats.nba.com/stats/commonallplayers?LeagueID=00&Season=2026-27&IsOnlyCurrentSeason=1",
+    "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Advanced&AheadBehind=&Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=",
+    "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Base&AheadBehind=&Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=",
+    "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Opponent&AheadBehind=&Conference=&DateFrom=&DateTo=&Division=&GameScope=&GameSegment=&LastNGames=0&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=PerGame&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=",
+    "https://stats.nba.com/stats/leaguegamefinder?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PlayerOrTeam=T&Sorter=DATE",
+    "https://stats.nba.com/stats/leaguestandingsv3?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&SeasonYear="
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:09:31.252849+00:00",
+    "2026-12-16T07:09:31.282872+00:00",
+    "2026-12-16T07:09:37.377689+00:00"
+   ],
+   "parse_error": null,
+   "status": "verified_rows",
+   "notes": []
+  },
+  {
+   "file": "data/team_stats_traditional_2026-12-16.json",
+   "bytes": 10757,
+   "sha256": "e1f8aea2560f511b3565e0aee29e546ab699b4a2844fe2a21c3bfc53d249a63a",
+   "rows": 30,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 30,
+   "official_urls": [
+    "https://www.nba.com/stats/teams/traditional"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T06:50:00Z"
+   ],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": [
+    "30 row(s) have no per-row URL; the file records its source once at document level (https://www.nba.com/stats/teams/traditional)"
+   ]
+  },
+  {
+   "file": "data/ticks.json",
+   "bytes": 237,
+   "sha256": "f1f7fd11af2a3971fff7faf3c92862c39b1ca89c8f08de51dd903627e5741769",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "verified_document",
+   "notes": []
+  },
+  {
+   "file": "data/verification.json",
+   "bytes": 184408,
+   "sha256": "b485d67fd8be3147604af797f9ff102f0013634e2fb17ff999be8c2b33c83fe0",
+   "rows": 202,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 202,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:57:23Z"
+   ],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "202 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  }
+ ]
+}

@@ -226,8 +226,10 @@ class TestSK5FavLongshot(ShadowTestCase):
         book = self.fresh_book()
         cap = st.STRATEGIES["SK5_FAV_LONGSHOT_CALIBRATION"]["thresholds"]["max_open_positions"]
         for i in range(cap + 2):
-            t = f"KXNBAGAME-26DEC16G{i:02d}XXX-XXX"
-            q = self._quote(ticker=t)
+            # distinct events: the per-event dedupe (SK5-ADD-01) is a separate rule
+            ev = f"KXNBAGAME-26DEC16E{i:02d}XXX"
+            t = ev + "-XXX"
+            q = self._quote(ticker=t, event_ticker=ev)
             sigs = st.signal_sk5({t: q})
             st.execute(book, sigs, {t: q}, book["attempts"])
         opens = [x for x in book["trades"] if x["status"] == "open"]
@@ -449,3 +451,41 @@ class TestReport(ShadowTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSK5Addendum01(ShadowTestCase):
+    """SK5-ADD-01: one open position per event (two game tickers are one outcome)."""
+
+    FUTURE = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat().replace("+00:00", "Z")
+
+    def _q(self, ticker, event, yes_bid, yes_ask):
+        return {"ticker": ticker, "quoted_at": now_iso(), "market_ok": True,
+                "book_ok": True, "status": "active", "result": "",
+                "event_ticker": event, "title": ticker, "close_time": self.FUTURE,
+                "yes_bid": yes_bid, "yes_ask": yes_ask,
+                "book": {"yes_bids": [[yes_bid, 30]], "no_bids": [[round(1 - yes_ask, 4), 30]]},
+                "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/" + ticker}
+
+    def test_second_ticker_of_same_event_is_rejected(self):
+        book = self.fresh_book()
+        ev = "KXNBAGAME-26DEC16MILHOU"
+        qs = {
+            ev + "-MIL": self._q(ev + "-MIL", ev, 0.10, 0.12),   # YES longshot -> buy NO (HOU wins)
+            ev + "-HOU": self._q(ev + "-HOU", ev, 0.88, 0.90),   # NO longshot -> buy YES (HOU wins)
+        }
+        sigs = st.signal_sk5(qs)
+        self.assertEqual(len(sigs), 2)          # the signal layer sees both sides
+        placed = st.execute(book, sigs, qs, book["attempts"])
+        self.assertEqual(len(placed), 1)        # the execution layer opens ONE
+        self.assertIn("event_already_open",
+                      book["attempts"]["SK5_FAV_LONGSHOT_CALIBRATION"]["rejected"])
+        self.assertEqual(placed[0]["rule_version"], "SK5-ADD-01")
+        self.assertTrue(st.verify_chain(book)["ok"])
+
+    def test_different_events_still_both_open(self):
+        book = self.fresh_book()
+        e1, e2 = "KXNBAGAME-26DEC16MILHOU", "KXNBAGAME-26DEC16SACOKC"
+        qs = {e1 + "-MIL": self._q(e1 + "-MIL", e1, 0.10, 0.12),
+              e2 + "-SAC": self._q(e2 + "-SAC", e2, 0.11, 0.13)}
+        placed = st.execute(book, st.signal_sk5(qs), qs, book["attempts"])
+        self.assertEqual(len(placed), 2)
