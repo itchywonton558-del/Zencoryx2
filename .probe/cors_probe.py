@@ -25,40 +25,24 @@ def hdrs(h):
             "Cache-Control", "Vary", "Content-Type"]
     return {k: h.get(k) for k in keys if h.get(k)}
 
+
 now = int(time.time())
-checks = [
-    ("markets-open", "/markets?series_ticker=KXNBAGAME&status=open&limit=2"),
-    ("events-open", "/events?series_ticker=KXNBAGAME&status=open&limit=2"),
-    ("markets-settled", "/markets?series_ticker=KXNBAGAME&status=settled&limit=2"),
-    ("orderbook", "/markets/KXNBAGAME-26DEC16WASBOS-BOS/orderbook?depth=10"),
-    ("candles-game", "/series/KXNBAGAME/markets/KXNBAGAME-26DEC16WASBOS-BOS/candlesticks?start_ts=%d&end_ts=%d&period_interval=1" % (now-3600, now)),
-    ("candles-total", "/series/KXNBATOTAL/markets/KXNBATOTAL-26DEC16WASBOS/candlesticks?start_ts=%d&end_ts=%d&period_interval=1" % (now-3600, now)),
-    ("markets-total-open", "/markets?series_ticker=KXNBATOTAL&status=open&limit=2"),
-    ("markets-pts-open", "/markets?series_ticker=KXNBAPTS&status=open&limit=2"),
-    ("markets-2h-open", "/markets?series_ticker=KXNBA2H&status=open&limit=2"),
-    ("markets-spread-open", "/markets?series_ticker=KXNBASPREAD&status=open&limit=2"),
-]
-for name, path in checks:
-    st, h, body = get(path)
-    info = {"name": name, "status": st, "headers": hdrs(h), "bytes": len(body)}
-    try:
-        d = json.loads(body) if body else {}
-        if "markets" in d: info["n_markets"] = len(d["markets"])
-        if "events" in d: info["n_events"] = len(d["events"])
-        if "orderbook_fp" in d: info["ob_yes"] = len(d["orderbook_fp"].get("yes_dollars") or []); info["ob_no"] = len(d["orderbook_fp"].get("no_dollars") or [])
-        if "candlesticks" in d:
-            cs = d["candlesticks"] or []
-            info["n_candles"] = len(cs)
-            if cs: info["candle_sample"] = {"end_period_ts": cs[-1].get("end_period_ts"), "yes_bid": (cs[-1].get("yes_bid") or {}).get("close_dollars"), "yes_ask": (cs[-1].get("yes_ask") or {}).get("close_dollars")}
-    except Exception:
-        info["parse_error"] = True
-    OUT.append(info)
-    OUT.append("")
-
-# Also check what the candlestick endpoint returns for a market with no candle data / bad ticker -> error shape
-st, h, body = get("/markets/KXNBAGAME-26DEC16WASBOS-BOS/orderbook?depth=10", origin=None)
-OUT.append({"name": "orderbook-no-origin", "status": st, "headers": hdrs(h)})
-OUT.append({"name": "now_utc", "value": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))})
-
-open(".probe/cors.txt", "w").write("\n".join(json.dumps(x) if isinstance(x, dict) else x for x in OUT) + "\n")
-print("written")
+OUT = []
+for origin in ["https://example.com", "https://abc-123.e2b.app", "https://itchywonton558-del.github.io", "http://localhost:8000", None]:
+    st, h, body = get("/markets?series_ticker=KXNBAGAME&status=open&limit=1", origin=origin)
+    OUT.append(json.dumps({"origin_sent": origin, "status": st, "acao": h.get("Access-Control-Allow-Origin"), "acac": h.get("Access-Control-Allow-Credentials"), "vary": h.get("Vary")}))
+# does the candlestick path 404 shape matter? check real total ticker candle
+st, d = 0, None
+req = urllib.request.Request(B + "/markets?series_ticker=KXNBATOTAL&status=open&limit=1", headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0 probe"})
+with urllib.request.urlopen(req, timeout=25) as r:
+    d = json.loads(r.read())
+tk = d["markets"][0]["ticker"]
+OUT.append(json.dumps({"total_ticker_sample": tk, "title": d["markets"][0].get("title")}))
+st, h, body = get("/series/KXNBATOTAL/markets/%s/candlesticks?start_ts=%d&end_ts=%d&period_interval=1" % (tk, now-3600, now), origin="https://itchywonton558-del.github.io")
+info = {"candles_total_real": {"status": st, "acao": h.get("Access-Control-Allow-Origin"), "bytes": len(body)}}
+if st == 200:
+    cs = json.loads(body).get("candlesticks") or []
+    info["candles_total_real"]["n"] = len(cs)
+OUT.append(json.dumps(info))
+open(".probe/cors2.txt", "w").write("\n".join(OUT) + "\n")
+print("done")
