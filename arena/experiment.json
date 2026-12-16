@@ -1,0 +1,241 @@
+{
+  "generated_at_utc": "2026-12-16T07:29:45Z",
+  "kind": "OFFICIAL_FINAL_RETROSPECTIVE_AND_FORWARD_RESEARCH_ONLY",
+  "source_hash": "afd6cfe25c42dcba9173ce1ad69edd47c97ef8767165ecb042d5130e27a6fe75",
+  "research_hash": "2541681fd8d4c3b212e48fd1c50bab034f9ea5430bf6884a40f8e7704ce2d55e",
+  "strategies": [
+    {
+      "id": "A-HOME-60",
+      "hash": "efc870e437c709fedf00780830d87a0c9dd093687b4d9adab1105e1cf479a99f"
+    },
+    {
+      "id": "A-HOME-50",
+      "hash": "072cdfa3e45850cac2aead60e9306ebaa027c4a02a01ea84a90b56d89fbce5ce"
+    },
+    {
+      "id": "A-PARLAY",
+      "hash": "539fc49af066bdfe4674cb9b85f2bb6b693b9d70f9f04f106fd605497239ff0a"
+    },
+    {
+      "id": "A-PROP",
+      "hash": "db3a2605e53b68465debd4e3a2e77aeddd576fd38d5ce5f7dc9b6c0c898066da"
+    }
+  ],
+  "single": {
+    "A-HOME-60": {
+      "n": 6,
+      "home_wins": 3,
+      "probability": 0.6,
+      "log_loss": 0.713558,
+      "brier": 0.26
+    },
+    "A-HOME-50": {
+      "n": 6,
+      "home_wins": 3,
+      "probability": 0.5,
+      "log_loss": 0.693147,
+      "brier": 0.25
+    }
+  },
+  "pairs": [
+    {
+      "legs": [
+        "PHI@ORL",
+        "WAS@BOS"
+      ],
+      "outcomes": [
+        1,
+        1
+      ],
+      "source_url": "https://www.nba.com/game/phi-vs-orl-0022600357",
+      "extra_source": "https://www.nba.com/game/was-vs-bos-0022600358",
+      "naive_probability": 0.36,
+      "rho": null
+    },
+    {
+      "legs": [
+        "MIN@UTA",
+        "NOP@LAL"
+      ],
+      "outcomes": [
+        0,
+        1
+      ],
+      "source_url": "https://www.nba.com/game/min-vs-uta-0022600364",
+      "extra_source": "https://www.nba.com/game/nop-vs-lal-0022600365",
+      "naive_probability": 0.36,
+      "rho": null
+    },
+    {
+      "legs": [
+        "SAS@CLE",
+        "DEN@POR"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366",
+      "extra_source": "https://www.nba.com/game/den-vs-por-0022600367",
+      "naive_probability": 0.36,
+      "rho": null
+    }
+  ],
+  "paper": {
+    "starting_balance": 100.0,
+    "ending_balance": 99.895,
+    "net": -0.105,
+    "trades": [
+      {
+        "game_id": "0022600357",
+        "matchup": "PHI@ORL",
+        "category": "single",
+        "selection": "ORL YES (fixture)",
+        "outcome": "WIN",
+        "contracts": 1,
+        "quote": 0.5,
+        "fee": 0.0175,
+        "gross": 0.5,
+        "net": 0.4825,
+        "balance": 100.4825,
+        "source_url": "https://www.nba.com/game/phi-vs-orl-0022600357",
+        "status": "SETTLED_FIXTURE"
+      },
+      {
+        "game_id": "0022600358",
+        "matchup": "WAS@BOS",
+        "category": "single",
+        "selection": "BOS YES (fixture)",
+        "outcome": "WIN",
+        "contracts": 1,
+        "quote": 0.5,
+        "fee": 0.0175,
+        "gross": 0.5,
+        "net": 0.4825,
+        "balance": 100.965,
+        "source_url": "https://www.nba.com/game/was-vs-bos-0022600358",
+        "status": "SETTLED_FIXTURE"
+      },
+      {
+        "game_id": "0022600364",
+        "matchup": "MIN@UTA",
+        "category": "single",
+        "selection": "UTA YES (fixture)",
+        "outcome": "LOSS",
+        "contracts": 1,
+        "quote": 0.5,
+        "fee": 0.0175,
+        "gross": -0.5,
+        "net": -0.5175,
+        "balance": 100.4475,
+        "source_url": "https://www.nba.com/game/min-vs-uta-0022600364",
+        "status": "SETTLED_FIXTURE"
+      },
+      {
+        "game_id": "0022600365",
+        "matchup": "NOP@LAL",
+        "category": "single",
+        "selection": "LAL YES (fixture)",
+        "outcome": "WIN",
+        "contracts": 1,
+        "quote": 0.5,
+        "fee": 0.0175,
+        "gross": 0.5,
+        "net": 0.4825,
+        "balance": 100.93,
+        "source_url": "https://www.nba.com/game/nop-vs-lal-0022600365",
+        "status": "SETTLED_FIXTURE"
+      },
+      {
+        "game_id": "0022600366",
+        "matchup": "SAS@CLE",
+        "category": "single",
+        "selection": "CLE YES (fixture)",
+        "outcome": "LOSS",
+        "contracts": 1,
+        "quote": 0.5,
+        "fee": 0.0175,
+        "gross": -0.5,
+        "net": -0.5175,
+        "balance": 100.4125,
+        "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366",
+        "status": "SETTLED_FIXTURE"
+      },
+      {
+        "game_id": "0022600367",
+        "matchup": "DEN@POR",
+        "category": "single",
+        "selection": "POR YES (fixture)",
+        "outcome": "LOSS",
+        "contracts": 1,
+        "quote": 0.5,
+        "fee": 0.0175,
+        "gross": -0.5,
+        "net": -0.5175,
+        "balance": 99.895,
+        "source_url": "https://www.nba.com/game/den-vs-por-0022600367",
+        "status": "SETTLED_FIXTURE"
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "seq": 1,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "payload": {
+        "game_id": "0022600368",
+        "matchup": "WAS@BOS",
+        "published_at_utc": "2026-12-16T07:20:51Z",
+        "tip_utc": "2026-12-17T00:00:00Z",
+        "strategy_id": "A-HOME-60",
+        "strategy_hash": "efc870e437c709fedf00780830d87a0c9dd093687b4d9adab1105e1cf479a99f",
+        "home_probability": 0.6,
+        "benchmark_probability": 0.5,
+        "surface": "research_only",
+        "source_url": "https://www.nba.com/game/was-vs-bos-0022600368"
+      },
+      "record_hash": "a5cc93ecc9831ac325aa7276bccfc87e377959815be7bf879c4f5eb039fba839"
+    },
+    {
+      "seq": 2,
+      "prev_hash": "a5cc93ecc9831ac325aa7276bccfc87e377959815be7bf879c4f5eb039fba839",
+      "payload": {
+        "game_id": "0022600380",
+        "matchup": "LAL@MIN",
+        "published_at_utc": "2026-12-16T07:20:51Z",
+        "tip_utc": "2026-12-17T02:30:00Z",
+        "strategy_id": "A-HOME-60",
+        "strategy_hash": "efc870e437c709fedf00780830d87a0c9dd093687b4d9adab1105e1cf479a99f",
+        "home_probability": 0.6,
+        "benchmark_probability": 0.5,
+        "surface": "research_only",
+        "source_url": "https://www.nba.com/game/lal-vs-min-0022600380"
+      },
+      "record_hash": "9967690672b8f159e33784a9490260ba4dda351a06ed1363ac988716f6342925"
+    },
+    {
+      "seq": 3,
+      "prev_hash": "9967690672b8f159e33784a9490260ba4dda351a06ed1363ac988716f6342925",
+      "payload": {
+        "game_id": "0022600399",
+        "matchup": "LAL@DEN",
+        "published_at_utc": "2026-12-16T07:20:51Z",
+        "tip_utc": "2026-12-20T02:00:00Z",
+        "strategy_id": "A-HOME-60",
+        "strategy_hash": "efc870e437c709fedf00780830d87a0c9dd093687b4d9adab1105e1cf479a99f",
+        "home_probability": 0.6,
+        "benchmark_probability": 0.5,
+        "surface": "research_only",
+        "source_url": "https://www.nba.com/game/lal-vs-den-0022600399"
+      },
+      "record_hash": "68ef8718995556416d897723d7dd2a467fb6d62aa117b07285b3cb760501dffe"
+    }
+  ],
+  "ledger_verification": {
+    "valid": true,
+    "count": 3,
+    "head_hash": "68ef8718995556416d897723d7dd2a467fb6d62aa117b07285b3cb760501dffe"
+  },
+  "market_validation": null,
+  "warning": "The six audited finals are retrospective. No market baseline, live/demo trades, out-of-sample market edge, player-prop evaluation, or reliable parlay rho is claimed. Forward records are research only; no betting picks."
+}
