@@ -68,4 +68,8 @@ jobs:
           PY
 
       - name: Unit tests (no network required)
-        run: python3 -m unittest discover -s tests
+        # pytest is needed because several test modules in tests/ import it;
+        # nothing here reaches the network.
+        run: |
+          pip install --quiet pytest
+          python3 -m unittest discover -s tests
