@@ -1,0 +1,98 @@
+{
+  "schedule": {
+    "name": "NBA official schedule",
+    "page": "https://www.nba.com/schedule",
+    "json": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+    "operator": "NBA"
+  },
+  "standings": {
+    "name": "NBA official standings",
+    "page": "https://www.nba.com/standings",
+    "json": "https://stats.nba.com/stats/leaguestandingsv3",
+    "operator": "NBA"
+  },
+  "team_stats_traditional": {
+    "name": "NBA team stats \u2014 traditional",
+    "page": "https://www.nba.com/stats/teams/traditional",
+    "json": "https://stats.nba.com/stats/teamstats",
+    "operator": "NBA"
+  },
+  "team_stats_opponent": {
+    "name": "NBA team stats \u2014 opponent",
+    "page": "https://www.nba.com/stats/teams/opponent",
+    "json": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Opponent",
+    "operator": "NBA"
+  },
+  "team_stats_advanced": {
+    "name": "NBA team stats \u2014 advanced",
+    "page": "https://www.nba.com/stats/teams/advanced",
+    "json": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Advanced",
+    "operator": "NBA"
+  },
+  "injury_report": {
+    "name": "NBA official injury report",
+    "page": "https://official.nba.com/nba-injury-report-2026-27-season/",
+    "json": "https://cdn.nba.com/static/json/liveData/injury_report/injuryReport.json",
+    "operator": "NBA"
+  },
+  "scoreboard": {
+    "name": "NBA live scoreboard (final scores)",
+    "page": "https://www.nba.com/games",
+    "json": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+    "operator": "NBA"
+  },
+  "boxscore": {
+    "name": "NBA official boxscore (quarter scores)",
+    "page": "https://www.nba.com/games",
+    "json": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{gameId}.json",
+    "operator": "NBA"
+  },
+  "player_gamelog": {
+    "name": "NBA player game log",
+    "page": "https://www.nba.com/stats/player/gamelog",
+    "json": "https://stats.nba.com/stats/playergamelog",
+    "operator": "NBA"
+  },
+  "arena_coordinates": {
+    "name": "NBA arena directory (for travel-distance table)",
+    "page": "https://www.nba.com/arena-guide",
+    "json": "",
+    "operator": "NBA"
+  },
+  "kalshi_markets": {
+    "name": "Kalshi REST Trade API \u2014 markets",
+    "page": "https://trading-api.readme.io/reference/getmarkets",
+    "json": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+    "operator": "Kalshi"
+  },
+  "kalshi_orderbook": {
+    "name": "Kalshi REST Trade API \u2014 order book",
+    "page": "https://trading-api.readme.io/reference/getmarketorderbook",
+    "json": "https://external-api.demo.kalshi.co/trade-api/v2/markets/{ticker}/orderbook",
+    "operator": "Kalshi"
+  },
+  "kalshi_candlesticks": {
+    "name": "Kalshi REST Trade API \u2014 candlesticks",
+    "page": "https://trading-api.readme.io/reference/getmarketcandlesticks",
+    "json": "https://external-api.demo.kalshi.co/trade-api/v2/markets/{ticker}/candlesticks",
+    "operator": "Kalshi"
+  },
+  "kalshi_canvas": {
+    "name": "Kalshi Pro Canvas (trending events)",
+    "page": "https://pro.kalshi.com/canvas",
+    "json": "",
+    "operator": "Kalshi"
+  },
+  "kalshi_leaderboard": {
+    "name": "Kalshi leaderboard",
+    "page": "https://kalshi.com/leaderboard",
+    "json": "",
+    "operator": "Kalshi"
+  },
+  "kalshi_fees": {
+    "name": "Kalshi fee schedule",
+    "page": "https://kalshi.com/fees",
+    "json": "",
+    "operator": "Kalshi"
+  }
+}

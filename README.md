@@ -50,3 +50,39 @@ Because GitHub/sandbox egress can block `stats.nba.com`, `lab/` adds a **complet
 
 Mounted cleanly under `evidence/` ([`/Zencoryx2/evidence/`](https://itchywonton558-del.github.io/Zencoryx2/evidence/)) by `arena/20999152-zencoryx2` without modifying any root dashboard, `src/`, `data/`, `canvas/`, `lab/`, or `desk/` files. Adds real-fetched Kalshi Trade API v2 fixed-point microstructure (`13/13` Dec 16 `KXNBAGAME` production quotes, demo vs prod `LAL@MIN` liquidity comparison, `3` depth-10 `orderbook_fp` snapshots, `25` `SASTOR-SAS` trades, `32` `SASCLE-SAS` 1-min Q4 closes with `5` verified `≥ $0.10` jumps, `25` hourly candles, `KXNBATOTAL-26DEC16CLEORL` & `KXNFLGAME` topic-separated samples), the premature Kalshi demo settlement anomaly catch (`26DEC17PORIND-IND` & `26DEC17ATLDEN-DEN` finalized `yes` on Dec 15 before Dec 17 tip), verified `LAL`/`MIN`/`ORL` top-12 rotation minutes with an interactive redistribution simulator, `5` injured-player NBA.com boxscore logs (`29` games), Dec 12–17 schedule (`43` games), `17`-entry SHA-256 ledger (`0` bets) with WebCrypto verification, `14` stdlib `unittest` checks, and `evidence-ci.yml` + `workflow_dispatch`-only `evidence-refresh.yml` (no competing cron writer).
 - Run `cd evidence && python3 -m pipeline.build_site --verify-ledger && python3 -m unittest discover -s tests -v && python3 scripts/validate_site.py`.
+
+---
+
+## Zencoryx sub-site & trading loop (session `arena/a5a7472a-zencoryx2`)
+
+An additional self-contained research + paper-trading surface mounted under
+**`zencoryx/`** (built output; source in `site/pages`, `site/assets`,
+`tools/build_zencoryx_site.py`) so it never overwrites the root dashboard:
+
+```bash
+python -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m zencoryx e2e        # collect → freeze → predict → signals → trade → settle → backtest → report → verify
+.venv/bin/python -m pytest tests/test_core.py -q   # 20 tests
+.venv/bin/python tools/build_zencoryx_site.py      # build zencoryx/
+.venv/bin/python tools/check_links.py              # link + source-row check on zencoryx/
+```
+
+- **Two independent estimators** (Elo with home-court pinned to the
+  measured home-win rate; possessions × PPP) — disagreement is the
+  headline signal, OOS-log-loss-weighted blend underneath, market-anchored
+  prior, per-team luck z-band, minutes-redistribution model.
+- **5 pre-registered strategies** (SHA-256 frozen before first bet),
+  hash-chained pick ledger (publish before tip, verify after settlement),
+  8 validation gates + robustness critique; rho-aware parlay pricing with
+  the naive product printed alongside.
+- **Automated paper/demo loop** — Kalshi demo API when reachable
+  (Ed25519), clearly labeled SIMULATED fallback offline; fees included;
+  trades categorized by strategy / market kind / topic / team.
+- **Pages under `zencoryx/`**: executive summary, live dashboard (price
+  chart with 15m/1h/6h/24h/7d windows, liquidity depth, ≥$0.10 sharp-move
+  table with UNVERIFIED cause flags), picks, strategies & gates,
+  performance, data & sources, Flagged for Review, suggestions, open
+  questions, tool limitations, coordination log.
+- Backtest on the labeled simulated feed (machinery validation, not
+  real-market edge): `value_side` passes all gates; the other four are
+  refused with explicit reasons.

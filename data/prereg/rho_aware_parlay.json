@@ -1,0 +1,23 @@
+{
+  "spec": {
+    "id": "rho_aware_parlay",
+    "name": "Rho-aware two-leg parlay",
+    "signal": "Pair two legs from the same topic; price the parlay with the measured correlation rho (Gaussian copula) and buy only when parlay_fair_price <= market_parlay_price - parlay_edge_min. The naive product is always printed next to the rho price.",
+    "thresholds": {
+      "parlay_edge_min": 0.05,
+      "max_rho": 0.9,
+      "min_leg_edge": 0.02
+    },
+    "universe": {
+      "series": "NBA",
+      "legs": 2,
+      "pairing": "same event or same topic"
+    },
+    "settlement_rule": "Kalshi settles each leg independently at its official outcome; parlay pays only if BOTH legs win (product payoff $1 if both settle YES on bought-YES legs; mixed sides handled per leg). Fees applied per leg at settlement.",
+    "legs": 2,
+    "category": "parlay",
+    "created_at": "2026-12-16T07:09:13.325472+00:00"
+  },
+  "sha256": "c5a6c4c951d30922f0c1bc1e6f6dec857adb204f3b88735a01c4cdfbc23c226d",
+  "frozen_at": "2026-12-16T07:09:13.325507+00:00"
+}

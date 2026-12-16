@@ -37,6 +37,14 @@ jobs:
           python3 scripts/validate_site.py
           python3 tools/check_site.py
 
+      - name: Build Zencoryx sub-site (tests + build + link/source check)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pytest tests/test_core.py -q
+          python tools/build_zencoryx_site.py
+          python tools/check_links.py
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

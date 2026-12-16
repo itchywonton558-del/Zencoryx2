@@ -1,0 +1,24 @@
+{
+  "spec": {
+    "id": "disagreement_scout",
+    "name": "Disagreement scout (pass when estimators fight)",
+    "signal": "Take the value side only when disagreement is LOW (<= 0.04) and edge >= 0.08; high disagreement = no trade. This strategy exists to prove the disagreement gate adds selectivity.",
+    "thresholds": {
+      "edge_min": 0.08,
+      "max_disagreement": 0.04
+    },
+    "universe": {
+      "series": "NBA",
+      "kinds": [
+        "moneyline"
+      ],
+      "status": "active"
+    },
+    "settlement_rule": "Standard Kalshi settlement on the moneyline market.",
+    "legs": 1,
+    "category": "single_bet",
+    "created_at": "2026-12-16T07:09:13.325374+00:00"
+  },
+  "sha256": "b7e7325ccb53ba762775bb5ae1de62d32b7be3a84a43a0944d9fc17b9ae7f55e",
+  "frozen_at": "2026-12-16T07:09:13.325423+00:00"
+}

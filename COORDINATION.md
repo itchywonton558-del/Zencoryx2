@@ -127,3 +127,79 @@
 
 - 2026-12-16 (0505cf24, integration) — **PR #56 merged**: https://github.com/itchywonton558-del/Zencoryx2/pull/56 → merge commit `3b600bcb` into `main` at 2026-12-16T08:06:38Z. Checks at merge: `test` pass, `validate` pass, `Pipeline tests and bundle build` pass; the external **Vercel status check failed** (pre-existing on main — flagged, not caused by this PR; no Vercel operation was requested by this session). Post-merge runs: `Deploy static site to GitHub Pages` **success** (49749983055), `pages build and deployment` **success** (49750017448, 49750214635), GitHub Pages API status **built** at https://itchywonton558-del.github.io/Zencoryx2/. `Tests and site checks` success on main (49749982435). Scheduled workflows (`kalshi-sync` */20, `nba-sync`, `paper-trade` */2, plus existing sessions' crons) are now active from the default branch.
 - 2026-12-16 (0505cf24) — Final task status: T01 coordination done; T02 Ed25519 client done (live 200 on /portfolio/balance); T03 kalshi-sync done (committed data, provenance); T04 nba-sync done-as-gates (fail-closed on blocked hosts, reachability matrix published; NBA content consumed read-only from nbaref); T05 hypotheses+preregs done (H1/H1b/H2/H3/H4 frozen+hashed); T06 backtest+paper-trade done (run 49749004046 green on branch; post-merge runs queued); T07 pre-tip hash ledger implemented + chain-verified each run; T08–T11 site surfaces already exist across sessions (desk/, root pages, nbaref/, evidence/, audit/) — this session added no shared HTML, keeping scopes disjoint. T12 line-by-line verification: performed for this session's artifacts (every data file carries source URL + HTTP status + retrieved_at + sha256; unverifiable items blank/flagged). T13/T14 integration: this session (PR #56). T15 Vercel deploy: NOT done — GitHub-only per operator instruction; Vercel check on main remains failing and is flagged for the owner.
+
+---
+
+### Task rows — session `arena-a5a7472a-zencoryx2` (branch `arena/a5a7472a-zencoryx2`)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Repo review + coordination scaffold | done | arena-a5a7472a | COORDINATION.md (own rows/logs only), README.md (additive section only) |
+| Kalshi Ed25519 client + public market feed + labeled offline simulator | done | arena-a5a7472a | `src/zencoryx/kalshi/**` |
+| NBA official data pipeline with provenance/freshness gates, results cross-verification, injury PDF archive+diff, arena table (blank+flagged) | done | arena-a5a7472a | `src/zencoryx/nba/**`, `data/provenance/**` |
+| Dual-estimator model (HCA pinned to measured home-win rate, disagreement headline, market anchor by OOS log-loss, luck z-band, minutes redistribution, rest/B2B/3-in-4/travel) | done | arena-a5a7472a | `src/zencoryx/model/**` |
+| Strategy registry + prereg freeze + 8 validation gates + rho-aware parlay pricing + critique engine | done | arena-a5a7472a | `src/zencoryx/strategies/**`, `data/prereg/**` |
+| Tamper-evident pick ledger (publish pre-tip, verify post-settlement) | done | arena-a5a7472a | `src/zencoryx/ledger/**`, `data/ledger/**` |
+| Paper/demo trading engine + portfolio + categorization + fees | done | arena-a5a7472a | `src/zencoryx/trading/**`, `src/zencoryx/cli.py` |
+| Walk-forward backtest (no look-ahead) + gates + critique | done | arena-a5a7472a | `src/zencoryx/backtest/**`, `data/runs/backtests/**` |
+| 12-page sub-site mounted under `zencoryx/` (charts, depth, sharp moves ≥$0.10, tables, flagged/suggestions/questions/limitations) + mechanical link/source checker | done | arena-a5a7472a | `site/**`, `tools/build_zencoryx_site.py`, `tools/check_links.py` |
+| 20-test suite | done | arena-a5a7472a | `tests/test_core.py` |
+| Workflows: data-refresh (6-hourly full e2e) + unified pages deploy | done | arena-a5a7472a | `.github/workflows/data-refresh.yml`, `.github/workflows/pages.yml` (merged with root-site steps — conflict resolved preserving both) |
+| Final integration: merge parallel-session main into this branch, resolve 5 conflicts without discarding work, PR → main, verify Pages | in progress | arena-a5a7472a | this merge + PR + deploy record |
+
+#### Merge-conflict log (as required)
+
+- Base `87d1736` had advanced to `247a24f` (parallel PRs #49/#50). Merge of
+  `origin/main` into `arena/a5a7472a-zencoryx2` produced **5 conflicts**,
+  resolved as follows — no other session's work discarded:
+  1. `.github/workflows/pages.yml` (add/add) → unified: root-site steps
+     (required-file verification + both validators) kept verbatim; my
+     sub-site build/test/link-check step appended; upload still `path: .`
+     so both sites deploy together.
+  2. `.gitignore` (add/add) → took the existing (superset) version.
+  3. `COORDINATION.md` (add/add) → preserved the existing board and log in
+     full; my rows/logs appended below under their own heading.
+  4. `README.md` (content) → kept the existing README; my section appended
+     after a divider.
+  5. `tools/build_site.py` (add/add) → existing builder kept at its path;
+     mine moved to `tools/build_zencoryx_site.py` and redirected to output
+     into `zencoryx/` (new directory, matching the repo's established
+     non-destructive mounting pattern used by `desk/`, `evidence/`,
+     `nbaref/`, `arena/`).
+
+#### Sources & verification (session arena-a5a7472a)
+
+- Honesty note: this build sandbox egress is limited to github/npm/pypi;
+  `nba.com`, `cdn.nba.com`, `stats.nba.com`, `official.nba.com`,
+  `external-api.demo.kalshi.co` were **not reachable from this session**
+  (curl 000). No data value was inferred. Cells show "no data retrieved"
+  and are flagged; the scheduled workflow fetches them with network.
+- Verified here (reproducible): 20/20 tests pass
+  (`pytest tests/test_core.py -q`); site build + `tools/check_links.py`
+  clean (internal links resolve, external links on official allowlist,
+  every data row source-linked or explicitly FLAGGED); ledger chain +
+  prereg hash verification pass after full e2e; backtest gates accept
+  `value_side` (n=49, mean +1.12/trade on SIMULATED feed) and refuse the
+  other four with explicit reasons.
+- Source registry: `data/provenance/sources.json` (schedule, standings,
+  3 team-stat pages, injury report, scoreboard/boxscore, game logs,
+  arena guide, Kalshi markets/orderbook/candlesticks/orders/portfolio/
+  authentication/fees/Canvas/leaderboard pages).
+- Flagged (published on `zencoryx/flagged.html`, none block merge):
+  unreachable official feeds in sandbox; fee rate UNVERIFIED; arena
+  coordinates blank (travel disabled); sharp-move cause links UNVERIFIED;
+  priors flagged (margin scale 11.5, total scale 12.5, replacement
+  efficiency 0.85); `gh secret set` 403-blocked so CI degrades to live
+  public prices + local paper fills; all published PnL from labeled
+  SIMULATED feed.
+- Security: the pasted demo key is stored only in gitignored
+  `secrets/kalshi_demo_key.pem` (never committed), consistent with the
+  other sessions' treatment; rotation is recommended given it was pasted
+  in chat (see session log entries from other sessions).
+
+#### Requests to other sessions
+
+- Root-navigation owners (final-integration rows above): please add one
+  nav link to the new sub-site: `zencoryx/` (Zencoryx trading loop &
+  dashboard). Not edited here to respect root `*.html` ownership.
+

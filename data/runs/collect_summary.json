@@ -1,0 +1,161 @@
+{
+  "gates": {
+    "passed": false,
+    "required": [
+      "schedule",
+      "standings",
+      "team_stats_traditional",
+      "team_stats_opponent",
+      "team_stats_advanced",
+      "injury_report"
+    ],
+    "failures": [
+      {
+        "feed": "schedule",
+        "reason": "failed: network: HTTPSConnectionPool(host='cdn.nba.com', port=443): Max retries exceeded with url: /static/json/staticData/scheduleLeagueV2.json (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)'))) age=Noneh limit=26h",
+        "source": "https://www.nba.com/schedule"
+      },
+      {
+        "feed": "standings",
+        "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguestandingsv3?Season=2026-27&SeasonType=Regular+Season (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)'))) age=Noneh limit=12h",
+        "source": "https://www.nba.com/standings"
+      },
+      {
+        "feed": "team_stats_traditional",
+        "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguedashteamstats?MeasureType=Base&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)'))) age=Noneh limit=26h",
+        "source": "https://www.nba.com/stats/teams/traditional"
+      },
+      {
+        "feed": "team_stats_opponent",
+        "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguedashteamstats?MeasureType=Opponent&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)'))) age=Noneh limit=26h",
+        "source": "https://www.nba.com/stats/teams/opponent"
+      },
+      {
+        "feed": "team_stats_advanced",
+        "reason": "failed: network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguedashteamstats?MeasureType=Advanced&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)'))) age=Noneh limit=26h",
+        "source": "https://www.nba.com/stats/teams/advanced"
+      },
+      {
+        "feed": "injury_report",
+        "reason": "failed: network: HTTPSConnectionPool(host='cdn.nba.com', port=443): Max retries exceeded with url: /static/json/liveData/injury_report/injuryReport.json (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)'))) age=Noneh limit=18h",
+        "source": "https://official.nba.com/nba-injury-report-2026-27-season/"
+      }
+    ],
+    "checked_at": "2026-12-16T07:20:26.184924+00:00",
+    "records": [
+      {
+        "feed": "schedule",
+        "source_name": "NBA official schedule",
+        "source_page": "https://www.nba.com/schedule",
+        "source_json": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+        "retrieved_at": "2026-12-16T07:20:26.022255+00:00",
+        "status": "failed",
+        "http_status": null,
+        "sha256": null,
+        "age_hours": null,
+        "freshness_limit_h": 26,
+        "passed": false,
+        "error": "network: HTTPSConnectionPool(host='cdn.nba.com', port=443): Max retries exceeded with url: /static/json/staticData/scheduleLeagueV2.json (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)')))",
+        "notes": "",
+        "payload_keys": []
+      },
+      {
+        "feed": "standings",
+        "source_name": "NBA official standings",
+        "source_page": "https://www.nba.com/standings",
+        "source_json": "https://stats.nba.com/stats/leaguestandingsv3",
+        "retrieved_at": "2026-12-16T07:20:26.055549+00:00",
+        "status": "failed",
+        "http_status": null,
+        "sha256": null,
+        "age_hours": null,
+        "freshness_limit_h": 12,
+        "passed": false,
+        "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguestandingsv3?Season=2026-27&SeasonType=Regular+Season (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)')))",
+        "notes": "",
+        "payload_keys": []
+      },
+      {
+        "feed": "team_stats_traditional",
+        "source_name": "NBA team stats \u2014 traditional",
+        "source_page": "https://www.nba.com/stats/teams/traditional",
+        "source_json": "https://stats.nba.com/stats/teamstats",
+        "retrieved_at": "2026-12-16T07:20:26.086061+00:00",
+        "status": "failed",
+        "http_status": null,
+        "sha256": null,
+        "age_hours": null,
+        "freshness_limit_h": 26,
+        "passed": false,
+        "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguedashteamstats?MeasureType=Base&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)')))",
+        "notes": "",
+        "payload_keys": []
+      },
+      {
+        "feed": "team_stats_opponent",
+        "source_name": "NBA team stats \u2014 opponent",
+        "source_page": "https://www.nba.com/stats/teams/opponent",
+        "source_json": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Opponent",
+        "retrieved_at": "2026-12-16T07:20:26.108068+00:00",
+        "status": "failed",
+        "http_status": null,
+        "sha256": null,
+        "age_hours": null,
+        "freshness_limit_h": 26,
+        "passed": false,
+        "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguedashteamstats?MeasureType=Opponent&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)')))",
+        "notes": "",
+        "payload_keys": []
+      },
+      {
+        "feed": "team_stats_advanced",
+        "source_name": "NBA team stats \u2014 advanced",
+        "source_page": "https://www.nba.com/stats/teams/advanced",
+        "source_json": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Advanced",
+        "retrieved_at": "2026-12-16T07:20:26.128626+00:00",
+        "status": "failed",
+        "http_status": null,
+        "sha256": null,
+        "age_hours": null,
+        "freshness_limit_h": 26,
+        "passed": false,
+        "error": "network: HTTPSConnectionPool(host='stats.nba.com', port=443): Max retries exceeded with url: /stats/leaguedashteamstats?MeasureType=Advanced&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)')))",
+        "notes": "",
+        "payload_keys": []
+      },
+      {
+        "feed": "injury_report",
+        "source_name": "NBA official injury report",
+        "source_page": "https://official.nba.com/nba-injury-report-2026-27-season/",
+        "source_json": "https://cdn.nba.com/static/json/liveData/injury_report/injuryReport.json",
+        "retrieved_at": "2026-12-16T07:20:26.154843+00:00",
+        "status": "failed",
+        "http_status": null,
+        "sha256": null,
+        "age_hours": null,
+        "freshness_limit_h": 18,
+        "passed": false,
+        "error": "network: HTTPSConnectionPool(host='cdn.nba.com', port=443): Max retries exceeded with url: /static/json/liveData/injury_report/injuryReport.json (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)')))",
+        "notes": "",
+        "payload_keys": []
+      },
+      {
+        "feed": "schedule",
+        "source_name": "NBA official schedule",
+        "source_page": "https://www.nba.com/schedule",
+        "source_json": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+        "retrieved_at": "2026-12-16T07:20:26.184400+00:00",
+        "status": "failed",
+        "http_status": null,
+        "sha256": null,
+        "age_hours": null,
+        "freshness_limit_h": 26,
+        "passed": false,
+        "error": "network: HTTPSConnectionPool(host='cdn.nba.com', port=443): Max retries exceeded with url: /static/json/staticData/scheduleLeagueV2.json (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:992)')))",
+        "notes": "",
+        "payload_keys": []
+      }
+    ]
+  },
+  "n_records": 7
+}

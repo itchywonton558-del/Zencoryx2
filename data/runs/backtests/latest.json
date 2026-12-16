@@ -1,0 +1,539 @@
+{
+  "run_at": "2026-12-16T08:15:47.537626+00:00",
+  "mode": "simulated",
+  "seed_note": "",
+  "n_events_total": 180,
+  "burn_in": 60,
+  "n_events_evaluated": 120,
+  "measured_home_win_rate_warmup": 0.4167,
+  "loss_window": {
+    "kind": {
+      "moneyline": 120,
+      "spread": 120,
+      "total": 120
+    }
+  },
+  "strategies": {
+    "value_side": {
+      "passed": true,
+      "gates": [
+        {
+          "id": "G1",
+          "name": "sample size",
+          "passed": true,
+          "detail": "49 settled trades (need >= 20)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G2",
+          "name": "profitability (bootstrap 90% CI of mean PnL > 0)",
+          "passed": true,
+          "detail": "mean=1.118, CI=[0.075, 2.203]",
+          "severity": "blocker"
+        },
+        {
+          "id": "G3",
+          "name": "max drawdown",
+          "passed": true,
+          "detail": "max drawdown 18.65 (limit 50.0)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G4",
+          "name": "subperiod consistency",
+          "passed": true,
+          "detail": "thirds mean pnl: 2.861, -0.006, 0.536",
+          "severity": "blocker"
+        },
+        {
+          "id": "G5",
+          "name": "parameter sensitivity (edge +/-20%)",
+          "passed": true,
+          "detail": "base=1.118, loosen=1.157, tighten=-0.212 (n_tight=11, sem=1.434) [WARNING: tightened subset at/below zero - inspect]",
+          "severity": "blocker"
+        },
+        {
+          "id": "G6",
+          "name": "luck band (no team outside |z|>2 dominates PnL)",
+          "passed": true,
+          "detail": "outside-band teams: ['PHI']; worst contributor PHI share=0.04 (limit 0.33)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G7",
+          "name": "pre-registration integrity",
+          "passed": true,
+          "detail": "prereg hash unchanged since freeze",
+          "severity": "blocker"
+        },
+        {
+          "id": "G8",
+          "name": "PnL net of fees",
+          "passed": true,
+          "detail": "fees included in PnL",
+          "severity": "blocker"
+        }
+      ],
+      "n_trades": 49,
+      "total_pnl": 54.79,
+      "mean_pnl": 1.1182,
+      "critique": [
+        {
+          "severity": "high",
+          "point": "Only 49 trades: even a passing bootstrap CI has wide tails; regime shift could reverse the sign with more data."
+        },
+        {
+          "severity": "medium",
+          "point": "Simulated fills may understate real slippage; Kalshi order-book depth at touch is not guaranteed at size."
+        },
+        {
+          "severity": "medium",
+          "point": "If backtest data is SIMULATED, results validate the machinery only \u2014 they say nothing about real-market edge."
+        },
+        {
+          "severity": "medium",
+          "point": "Model probabilities inherit feed quality: an unverified injury or lineup leaks straight into the edge estimate."
+        },
+        {
+          "severity": "low",
+          "point": "Fee model is a declared constant pending verification against the official fee schedule; fee drift changes ROI."
+        },
+        {
+          "severity": "low",
+          "point": "Multiple strategies on one bankroll: portfolio-level correlation between strategies is not yet gated."
+        },
+        {
+          "severity": "info",
+          "point": "Settlement follows official outcomes only; suspended or voided markets (Kalshi rule 4.x) must be excluded from PnL \u2014 verify void handling before scaling size."
+        }
+      ],
+      "strategy": "value_side",
+      "strategy_name": "Value side (estimator agreement required)",
+      "prereg_sha256": "7552b8febe9a288d5b669daeeb729f9fe2e5bbd73508eaaca1eff93e96c568a3",
+      "sample_skip_notes": [
+        "disagreement 0.080 > gate",
+        "disagreement 0.081 > gate",
+        "disagreement 0.082 > gate",
+        "disagreement 0.083 > gate",
+        "disagreement 0.084 > gate"
+      ]
+    },
+    "fade_heavy_favorite": {
+      "passed": false,
+      "gates": [
+        {
+          "id": "G1",
+          "name": "sample size",
+          "passed": false,
+          "detail": "4 settled trades (need >= 20)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G2",
+          "name": "profitability",
+          "passed": false,
+          "detail": "too few trades to bootstrap",
+          "severity": "blocker"
+        },
+        {
+          "id": "G3",
+          "name": "max drawdown",
+          "passed": true,
+          "detail": "max drawdown 4.24 (limit 50.0)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G4",
+          "name": "subperiod consistency",
+          "passed": false,
+          "detail": "too few trades for subperiod split",
+          "severity": "blocker"
+        },
+        {
+          "id": "G5",
+          "name": "parameter sensitivity (edge +/-20%)",
+          "passed": true,
+          "detail": "base=0.938, loosen=3.570, tighten=3.570 (n_tight=2, sem=4.422)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G6",
+          "name": "luck band (no team outside |z|>2 dominates PnL)",
+          "passed": true,
+          "detail": "outside-band teams: ['PHI']; worst contributor None share=0.00 (limit 0.33)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G7",
+          "name": "pre-registration integrity",
+          "passed": true,
+          "detail": "prereg hash unchanged since freeze",
+          "severity": "blocker"
+        },
+        {
+          "id": "G8",
+          "name": "PnL net of fees",
+          "passed": true,
+          "detail": "fees included in PnL",
+          "severity": "blocker"
+        }
+      ],
+      "n_trades": 4,
+      "total_pnl": 3.75,
+      "mean_pnl": 0.9382,
+      "critique": [
+        {
+          "severity": "high",
+          "point": "Only 4 trades: even a passing bootstrap CI has wide tails; regime shift could reverse the sign with more data."
+        },
+        {
+          "severity": "blocker",
+          "point": "Failed gates: sample size; profitability; subperiod consistency"
+        },
+        {
+          "severity": "medium",
+          "point": "Simulated fills may understate real slippage; Kalshi order-book depth at touch is not guaranteed at size."
+        },
+        {
+          "severity": "medium",
+          "point": "If backtest data is SIMULATED, results validate the machinery only \u2014 they say nothing about real-market edge."
+        },
+        {
+          "severity": "medium",
+          "point": "Model probabilities inherit feed quality: an unverified injury or lineup leaks straight into the edge estimate."
+        },
+        {
+          "severity": "low",
+          "point": "Fee model is a declared constant pending verification against the official fee schedule; fee drift changes ROI."
+        },
+        {
+          "severity": "low",
+          "point": "Multiple strategies on one bankroll: portfolio-level correlation between strategies is not yet gated."
+        },
+        {
+          "severity": "info",
+          "point": "Settlement follows official outcomes only; suspended or voided markets (Kalshi rule 4.x) must be excluded from PnL \u2014 verify void handling before scaling size."
+        }
+      ],
+      "strategy": "fade_heavy_favorite",
+      "strategy_name": "Fade heavy favorite (NO on >= 80c favorite with model disagreement)",
+      "prereg_sha256": "f0d83e44f2cb085ed4c7d3f4d2a8f824f8dab0faa3d6edcaa0970c88600bb0ae",
+      "sample_skip_notes": []
+    },
+    "disagreement_scout": {
+      "passed": false,
+      "gates": [
+        {
+          "id": "G1",
+          "name": "sample size",
+          "passed": false,
+          "detail": "3 settled trades (need >= 20)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G2",
+          "name": "profitability",
+          "passed": false,
+          "detail": "too few trades to bootstrap",
+          "severity": "blocker"
+        },
+        {
+          "id": "G3",
+          "name": "max drawdown",
+          "passed": true,
+          "detail": "max drawdown 3.45 (limit 50.0)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G4",
+          "name": "subperiod consistency",
+          "passed": false,
+          "detail": "too few trades for subperiod split",
+          "severity": "blocker"
+        },
+        {
+          "id": "G5",
+          "name": "parameter sensitivity (edge +/-20%)",
+          "passed": false,
+          "detail": "base=-0.087, loosen=-3.147, tighten=-3.147 (n_tight=1, sem=0.000) [WARNING: tightened subset at/below zero - inspect]",
+          "severity": "blocker"
+        },
+        {
+          "id": "G6",
+          "name": "luck band (no team outside |z|>2 dominates PnL)",
+          "passed": true,
+          "detail": "outside-band teams: ['PHI']; worst contributor None share=0.00 (limit 0.33)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G7",
+          "name": "pre-registration integrity",
+          "passed": true,
+          "detail": "prereg hash unchanged since freeze",
+          "severity": "blocker"
+        },
+        {
+          "id": "G8",
+          "name": "PnL net of fees",
+          "passed": true,
+          "detail": "fees included in PnL",
+          "severity": "blocker"
+        }
+      ],
+      "n_trades": 3,
+      "total_pnl": -0.26,
+      "mean_pnl": -0.087,
+      "critique": [
+        {
+          "severity": "high",
+          "point": "Only 3 trades: even a passing bootstrap CI has wide tails; regime shift could reverse the sign with more data."
+        },
+        {
+          "severity": "blocker",
+          "point": "Failed gates: sample size; profitability; subperiod consistency; parameter sensitivity (edge +/-20%)"
+        },
+        {
+          "severity": "medium",
+          "point": "Simulated fills may understate real slippage; Kalshi order-book depth at touch is not guaranteed at size."
+        },
+        {
+          "severity": "medium",
+          "point": "If backtest data is SIMULATED, results validate the machinery only \u2014 they say nothing about real-market edge."
+        },
+        {
+          "severity": "medium",
+          "point": "Model probabilities inherit feed quality: an unverified injury or lineup leaks straight into the edge estimate."
+        },
+        {
+          "severity": "low",
+          "point": "Fee model is a declared constant pending verification against the official fee schedule; fee drift changes ROI."
+        },
+        {
+          "severity": "low",
+          "point": "Multiple strategies on one bankroll: portfolio-level correlation between strategies is not yet gated."
+        },
+        {
+          "severity": "info",
+          "point": "Settlement follows official outcomes only; suspended or voided markets (Kalshi rule 4.x) must be excluded from PnL \u2014 verify void handling before scaling size."
+        }
+      ],
+      "strategy": "disagreement_scout",
+      "strategy_name": "Disagreement scout (pass when estimators fight)",
+      "prereg_sha256": "b7e7325ccb53ba762775bb5ae1de62d32b7be3a84a43a0944d9fc17b9ae7f55e",
+      "sample_skip_notes": [
+        "disagreement 0.041 > gate",
+        "disagreement 0.042 > gate",
+        "disagreement 0.045 > gate",
+        "disagreement 0.046 > gate",
+        "disagreement 0.048 > gate"
+      ]
+    },
+    "rho_aware_parlay": {
+      "passed": false,
+      "gates": [
+        {
+          "id": "G1",
+          "name": "sample size",
+          "passed": false,
+          "detail": "12 settled trades (need >= 20)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G2",
+          "name": "profitability (bootstrap 90% CI of mean PnL > 0)",
+          "passed": false,
+          "detail": "mean=1.238, CI=[-0.646, 3.682]",
+          "severity": "blocker"
+        },
+        {
+          "id": "G3",
+          "name": "max drawdown",
+          "passed": true,
+          "detail": "max drawdown 5.06 (limit 50.0)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G4",
+          "name": "subperiod consistency",
+          "passed": true,
+          "detail": "thirds mean pnl: -1.343, 1.191, 3.866",
+          "severity": "blocker"
+        },
+        {
+          "id": "G5",
+          "name": "parameter sensitivity (edge +/-20%)",
+          "passed": true,
+          "detail": "base=1.238, loosen=1.553, tighten=-1.316 (n_tight=1, sem=0.000) [WARNING: tightened subset at/below zero - inspect]",
+          "severity": "blocker"
+        },
+        {
+          "id": "G6",
+          "name": "luck band (no team outside |z|>2 dominates PnL)",
+          "passed": true,
+          "detail": "outside-band teams: ['PHI']; worst contributor PHI share=0.15 (limit 0.33)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G7",
+          "name": "pre-registration integrity",
+          "passed": true,
+          "detail": "prereg hash unchanged since freeze",
+          "severity": "blocker"
+        },
+        {
+          "id": "G8",
+          "name": "PnL net of fees",
+          "passed": true,
+          "detail": "fees included in PnL",
+          "severity": "blocker"
+        }
+      ],
+      "n_trades": 12,
+      "total_pnl": 14.86,
+      "mean_pnl": 1.238,
+      "critique": [
+        {
+          "severity": "high",
+          "point": "Only 12 trades: even a passing bootstrap CI has wide tails; regime shift could reverse the sign with more data."
+        },
+        {
+          "severity": "blocker",
+          "point": "Failed gates: sample size; profitability (bootstrap 90% CI of mean PnL > 0)"
+        },
+        {
+          "severity": "medium",
+          "point": "Simulated fills may understate real slippage; Kalshi order-book depth at touch is not guaranteed at size."
+        },
+        {
+          "severity": "medium",
+          "point": "If backtest data is SIMULATED, results validate the machinery only \u2014 they say nothing about real-market edge."
+        },
+        {
+          "severity": "medium",
+          "point": "Model probabilities inherit feed quality: an unverified injury or lineup leaks straight into the edge estimate."
+        },
+        {
+          "severity": "low",
+          "point": "Fee model is a declared constant pending verification against the official fee schedule; fee drift changes ROI."
+        },
+        {
+          "severity": "low",
+          "point": "Multiple strategies on one bankroll: portfolio-level correlation between strategies is not yet gated."
+        },
+        {
+          "severity": "info",
+          "point": "Settlement follows official outcomes only; suspended or voided markets (Kalshi rule 4.x) must be excluded from PnL \u2014 verify void handling before scaling size."
+        }
+      ],
+      "strategy": "rho_aware_parlay",
+      "strategy_name": "Rho-aware two-leg parlay",
+      "prereg_sha256": "c5a6c4c951d30922f0c1bc1e6f6dec857adb204f3b88735a01c4cdfbc23c226d",
+      "sample_skip_notes": []
+    },
+    "injury_rotation_prop": {
+      "passed": false,
+      "gates": [
+        {
+          "id": "G1",
+          "name": "sample size",
+          "passed": false,
+          "detail": "0 settled trades (need >= 20)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G2",
+          "name": "profitability",
+          "passed": false,
+          "detail": "too few trades to bootstrap",
+          "severity": "blocker"
+        },
+        {
+          "id": "G3",
+          "name": "max drawdown",
+          "passed": true,
+          "detail": "max drawdown 0.0 (limit 50.0)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G4",
+          "name": "subperiod consistency",
+          "passed": false,
+          "detail": "too few trades for subperiod split",
+          "severity": "blocker"
+        },
+        {
+          "id": "G5",
+          "name": "parameter sensitivity",
+          "passed": false,
+          "detail": "edges not recorded on trades - cannot test",
+          "severity": "blocker"
+        },
+        {
+          "id": "G6",
+          "name": "luck band (no team outside |z|>2 dominates PnL)",
+          "passed": true,
+          "detail": "outside-band teams: ['PHI']; worst contributor None share=0.00 (limit 0.33)",
+          "severity": "blocker"
+        },
+        {
+          "id": "G7",
+          "name": "pre-registration integrity",
+          "passed": true,
+          "detail": "prereg hash unchanged since freeze",
+          "severity": "blocker"
+        },
+        {
+          "id": "G8",
+          "name": "PnL net of fees",
+          "passed": true,
+          "detail": "fees included in PnL",
+          "severity": "blocker"
+        }
+      ],
+      "n_trades": 0,
+      "total_pnl": 0,
+      "mean_pnl": 0.0,
+      "critique": [
+        {
+          "severity": "high",
+          "point": "Only 0 trades: even a passing bootstrap CI has wide tails; regime shift could reverse the sign with more data."
+        },
+        {
+          "severity": "blocker",
+          "point": "Failed gates: sample size; profitability; subperiod consistency; parameter sensitivity"
+        },
+        {
+          "severity": "medium",
+          "point": "Simulated fills may understate real slippage; Kalshi order-book depth at touch is not guaranteed at size."
+        },
+        {
+          "severity": "medium",
+          "point": "If backtest data is SIMULATED, results validate the machinery only \u2014 they say nothing about real-market edge."
+        },
+        {
+          "severity": "medium",
+          "point": "Model probabilities inherit feed quality: an unverified injury or lineup leaks straight into the edge estimate."
+        },
+        {
+          "severity": "low",
+          "point": "Fee model is a declared constant pending verification against the official fee schedule; fee drift changes ROI."
+        },
+        {
+          "severity": "low",
+          "point": "Multiple strategies on one bankroll: portfolio-level correlation between strategies is not yet gated."
+        },
+        {
+          "severity": "info",
+          "point": "Settlement follows official outcomes only; suspended or voided markets (Kalshi rule 4.x) must be excluded from PnL \u2014 verify void handling before scaling size."
+        }
+      ],
+      "strategy": "injury_rotation_prop",
+      "strategy_name": "Injury rotation player-prop combo",
+      "prereg_sha256": "9da21d443a3d92608d367b79fccd91c4fb5d26cee4abf56861310d0b340a29c5",
+      "sample_skip_notes": [
+        "official injury feed unavailable \u2014 strategy requires injury_report + player_gamelog; no trade (never guessed)"
+      ]
+    }
+  },
+  "disclaimer": "SIMULATED feed backtests validate the machinery; real-market edge requires live Kalshi data."
+}

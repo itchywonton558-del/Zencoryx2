@@ -1,0 +1,68 @@
+name: Scheduled data refresh & paper trading
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours, off the hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Restore Kalshi demo key (from repo secret)
+        env:
+          KALSHI_DEMO_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_DEMO_PRIVATE_KEY_PEM }}
+        run: |
+          if [ -n "$KALSHI_DEMO_PRIVATE_KEY_PEM" ]; then
+            mkdir -p secrets
+            printf '%s\n' "$KALSHI_DEMO_PRIVATE_KEY_PEM" > secrets/kalshi_demo_key.pem
+            echo "demo key restored"
+          else
+            echo "no demo key secret set — trading steps run in local-paper mode"
+          fi
+
+      - name: Tests
+        run: pytest tests/ -q
+
+      - name: Full loop (collect → freeze → predict → signals → trade → settle → backtest → report → verify)
+        id: e2e
+        run: |
+          set +e
+          python -m zencoryx e2e
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          # rc=2 means the official-data freshness gate is closed (a feed is
+          # down or stale) — that is a recorded, visible state, not a crash.
+          if [ "$rc" -gt 2 ]; then exit $rc; fi
+
+      - name: Build site (proves pages pipeline still green)
+        run: |
+          python tools/build_site.py
+          python tools/check_links.py
+
+      - name: Commit refreshed artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git add data/ || true
+          if git diff --cached --quiet; then
+            echo "no data changes"
+            exit 0
+          fi
+          git commit -m "data: scheduled refresh $(date -u +%FT%TZ) (e2e rc=${{ steps.e2e.outputs.rc }})"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
