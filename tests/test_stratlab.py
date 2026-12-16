@@ -183,6 +183,38 @@ class TestBacktest(unittest.TestCase):
             self.assertGreaterEqual(out["n"], 1)
             self.assertGreater(out["rate"], 0.5)
 
+    def test_hz4_calibration(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            markets, hourly = [], {}
+            # 30 markets at mid 0.5 that settle exactly as priced -> calibrated
+            for i in range(30):
+                t = f"M{i}"
+                markets.append({"ticker": t, "event_ticker": f"E{i}",
+                                "result": "yes" if i % 2 else "no"})
+                hourly[t] = {"event_ticker": f"E{i}",
+                             "points": [[1, 0.5, 0.5, 0.4, 0.6, 0.5, 0.5, 0.5]]}
+            self._write(d, markets, hourly, {})
+            out = backtest.hz4(backtest.load(d))
+            self.assertEqual(out["n"], 30)
+            self.assertFalse(out["any_survives"])
+            self.assertEqual(out["critique"]["status"], "pass")
+
+    def test_hz5_forward_underdog(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            markets, hourly = [], {}
+            for i in range(10):
+                t = f"M{i}"
+                markets.append({"ticker": t, "event_ticker": f"E{i}", "result": "yes"})
+                hourly[t] = {"event_ticker": f"E{i}",
+                             "points": [[1, 0.2, 0.2, 0.1, 0.3, 0.2, 0.2, 0.2]]}
+            self._write(d, markets, hourly, {})
+            out = backtest.hz5(backtest.load(d))
+            self.assertEqual(out["stats"]["n"], 10)
+            self.assertEqual(out["stats"]["win_rate"], 1.0)
+            self.assertTrue(out["hypothesis"]["thresholds"]["forward_only"])
+
     def test_hz3_brier(self):
         with tempfile.TemporaryDirectory() as td:
             d = Path(td)
