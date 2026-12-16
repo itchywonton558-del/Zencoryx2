@@ -11,8 +11,9 @@ from __future__ import annotations
 
 import json
 import math
+import time
 from pathlib import Path
-from statistics import mean
+from statistics import NormalDist, mean
 
 from . import gates
 from .fees import taker_fee_dollars
@@ -24,6 +25,8 @@ DATA = ROOT / "stratlab" / "data"
 MIN_N_Z1 = 30
 MIN_N_Z2 = 100
 MIN_N_Z3 = 30
+MIN_N_Z4 = 30
+MIN_N_Z5 = 30
 
 
 def load(data_dir: Path | None = None) -> dict:
@@ -35,11 +38,10 @@ def load(data_dir: Path | None = None) -> dict:
 
 
 # --------------------------------------------------------------------------------------------
-# H-Z1 — favorite-longshot bias at the first print
+# Shared helpers
 # --------------------------------------------------------------------------------------------
-def hz1(data: dict) -> dict:
-    h = HYPOTHESES["H-Z1"]
-    thr = h["thresholds"]
+def _rows(data: dict) -> list[dict]:
+    """One row per settled market with a T0 print."""
     rows = []
     for m in data["markets"]:
         result = m.get("result")
@@ -49,68 +51,78 @@ def hz1(data: dict) -> dict:
         if not s or not s.get("points"):
             continue
         p0 = s["points"][0]
-        ts, close, mid, yb, ya = p0[0], p0[1], p0[2], p0[3], p0[4]
-        outcome = 1 if result == "yes" else 0
         rows.append({"ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
-                     "ts": ts, "close": close, "mid": mid, "yes_bid": yb, "yes_ask": ya,
-                     "outcome": outcome, "result": result})
+                     "ts": p0[0], "close": p0[1], "mid": p0[2],
+                     "yes_bid": p0[3], "yes_ask": p0[4],
+                     "outcome": 1 if result == "yes" else 0, "result": result})
     rows.sort(key=lambda r: r["ts"])
+    return rows
 
-    longs = [r for r in rows if r["mid"] is not None and r["mid"] <= thr["t0_max_mid"]
-             and r["yes_bid"] is not None]
-    shorts = [r for r in rows if r["mid"] is not None and r["mid"] >= 1 - thr["t0_max_mid"]
-              and r["yes_ask"] is not None]
 
-    def eval_bucket(bucket, side):
-        trades = []
-        for r in bucket:
-            if side == "no":
-                price = 1.0 - r["yes_bid"]
-                win = 1 if r["outcome"] == 0 else 0
-                payoff = 1.0 - r["outcome"]
-            else:
-                price = r["yes_ask"]
-                win = r["outcome"]
-                payoff = float(r["outcome"])
-            fee = taker_fee_dollars(1, price)
-            pnl = payoff - (price + fee)
-            trades.append({"ticker": r["ticker"], "event_ticker": r["event_ticker"],
-                           "ts": r["ts"], "side": side.upper(), "price": round(price, 4),
-                           "fee": fee, "pnl": round(pnl, 4), "win": win,
-                           "implied": round(price, 4)})
-        return trades
+def _paper_trades(rows: list[dict], side: str, thresh: float, keep) -> list[dict]:
+    trades = []
+    for r in rows:
+        mid = r["mid"]
+        if mid is None or not keep(mid, thresh):
+            continue
+        if side == "no":
+            if r["yes_bid"] is None:
+                continue
+            price = 1.0 - r["yes_bid"]
+            payoff = 1.0 - r["outcome"]
+            win = 1 if r["outcome"] == 0 else 0
+        else:
+            if r["yes_ask"] is None:
+                continue
+            price = r["yes_ask"]
+            payoff = float(r["outcome"])
+            win = r["outcome"]
+        fee = taker_fee_dollars(1, price)
+        pnl = payoff - (price + fee)
+        trades.append({"ticker": r["ticker"], "event_ticker": r["event_ticker"],
+                       "ts": r["ts"], "side": side.upper(), "price": round(price, 4),
+                       "fee": fee, "pnl": round(pnl, 4), "win": win,
+                       "implied": round(price, 4)})
+    return trades
 
-    trades = eval_bucket(longs, "no")
-    control = eval_bucket(shorts, "yes")
 
-    def stats(trades_list, min_n):
-        n = len(trades_list)
-        if n == 0:
-            return {"n": 0, "net_roi": None, "gross_roi": None, "z": None,
-                    "oos_roi": None, "win_rate": None, "ci": None, "luck": None,
-                    "boot": None, "implied": None, "n_oos": 0}
-        pnls = [t["pnl"] for t in trades_list]
-        wins = sum(t["win"] for t in trades_list)
-        implied = mean(t["implied"] for t in trades_list)
-        gross = mean(t["pnl"] + t["fee"] for t in trades_list)
-        net = mean(pnls)
-        z = gates.binom_z(wins, n, implied)
-        ci = gates.binom_ci(wins, n)
-        boot = gates.bootstrap_mean_ci(pnls)
-        _, tail = gates.time_split(pnls, 0.7)
-        oos = mean(tail) if tail else None
-        luck = gates.luck_z([t["win"] - t["implied"] for t in trades_list])
-        return {"n": n, "net_roi": round(net, 4), "gross_roi": round(gross, 4),
-                "z": round(z, 2) if z is not None else None,
-                "oos_roi": round(oos, 4) if oos is not None else None,
-                "win_rate": round(wins / n, 4),
-                "ci": [round(ci[0], 4), round(ci[1], 4)] if ci else None,
-                "luck": round(luck, 2) if luck is not None else None,
-                "boot": boot, "implied": round(implied, 4),
-                "n_oos": len(tail)}
+def _stats(trades: list[dict], min_n: int) -> dict:
+    n = len(trades)
+    base = {"n": n, "net_roi": None, "gross_roi": None, "z": None, "oos_roi": None,
+            "win_rate": None, "ci": None, "luck": None, "boot": None, "implied": None,
+            "n_oos": 0}
+    if n == 0:
+        return base
+    pnls = [t["pnl"] for t in trades]
+    wins = sum(t["win"] for t in trades)
+    implied = mean(t["implied"] for t in trades)
+    gross = mean(t["pnl"] + t["fee"] for t in trades)
+    net = mean(pnls)
+    z = gates.binom_z(wins, n, implied)
+    ci = gates.binom_ci(wins, n)
+    boot = gates.bootstrap_mean_ci(pnls)
+    _, tail = gates.time_split(pnls, 0.7)
+    oos = mean(tail) if tail else None
+    luck = gates.luck_z([t["win"] - t["implied"] for t in trades])
+    return {"n": n, "net_roi": round(net, 4), "gross_roi": round(gross, 4),
+            "z": round(z, 2) if z is not None else None,
+            "oos_roi": round(oos, 4) if oos is not None else None,
+            "win_rate": round(wins / n, 4),
+            "ci": [round(ci[0], 4), round(ci[1], 4)] if ci else None,
+            "luck": round(luck, 2) if luck is not None else None,
+            "boot": boot, "implied": round(implied, 4), "n_oos": len(tail)}
 
-    s = stats(trades, MIN_N_Z1)
-    sc = stats(control, MIN_N_Z1)
+
+# --------------------------------------------------------------------------------------------
+# H-Z1 — favorite-longshot bias at the first print (buy NO on T0 <= 0.15)
+# --------------------------------------------------------------------------------------------
+def hz1(data: dict) -> dict:
+    h = HYPOTHESES["H-Z1"]
+    thr = h["thresholds"]
+    rows = _rows(data)
+    trades = _paper_trades(rows, "no", thr["t0_max_mid"], lambda m, t: m <= t)
+    control = _paper_trades(rows, "yes", 1 - thr["t0_max_mid"], lambda m, t: m >= t)
+    s, sc = _stats(trades, MIN_N_Z1), _stats(control, MIN_N_Z1)
     critique = gates.critique(
         "H-Z1 favorite-longshot (buy NO at T0)", n=s["n"], net_roi=s["net_roi"],
         z=s["z"], oos_roi=s["oos_roi"], gross_roi=s["gross_roi"], min_n=MIN_N_Z1,
@@ -120,7 +132,7 @@ def hz1(data: dict) -> dict:
             f"n={sc['n']}, net ROI={sc['net_roi']}",
             "settlement truth = Kalshi demo market result; official NBA finals cross-check "
             "is not wired into this lab yet (flagged)",
-            f"fee model: {HYPOTHESES['H-Z1']['fees']}",
+            f"fee model: {h['fees']}",
         ])
     return {"hypothesis": h, "bucket": f"mid <= {thr['t0_max_mid']}", "stats": s,
             "control": sc, "critique": critique, "trades": trades,
@@ -133,10 +145,8 @@ def hz1(data: dict) -> dict:
 def hz2(data: dict) -> dict:
     h = HYPOTHESES["H-Z2"]
     thr = h["thresholds"]
-    jump = thr["jump"]
-    lb = thr["lookback_minutes"]
-    fwd = thr["forward_minutes"]
-    events = []
+    jump, lb, fwd = thr["jump"], thr["lookback_minutes"], thr["forward_minutes"]
+    events: list[dict] = []
     xs: list[float] = []
     ys: list[float] = []
     for tick, s in data["minute"].items():
@@ -144,8 +154,7 @@ def hz2(data: dict) -> dict:
         closes = [p[1] for p in pts]
         if len(closes) < lb + fwd + 1:
             continue
-        hits = 0
-        total = 0
+        hits = total = 0
         for i in range(lb, len(closes) - fwd):
             move = closes[i] - closes[i - lb]
             if abs(move) < jump:
@@ -164,7 +173,6 @@ def hz2(data: dict) -> dict:
     rate = hits / n if n else None
     z = gates.binom_z(hits, n, 0.5) if n else None
     ci = gates.binom_ci(hits, n) if n else None
-    # Pearson correlation between move size and forward return
     corr = None
     if len(xs) > 2:
         mx, my = mean(xs), mean(ys)
@@ -184,7 +192,8 @@ def hz2(data: dict) -> dict:
             f" of {len(events)}",
             "this is a price-path test, not a funded strategy; fees are not applied",
         ])
-    return {"hypothesis": h, "n": n, "hits": hits, "rate": round(rate, 4) if rate is not None else None,
+    return {"hypothesis": h, "n": n, "hits": hits,
+            "rate": round(rate, 4) if rate is not None else None,
             "z": round(z, 2) if z is not None else None,
             "ci": [round(ci[0], 4), round(ci[1], 4)] if ci else None,
             "corr": corr, "events": per_event, "critique": critique}
@@ -195,7 +204,9 @@ def hz2(data: dict) -> dict:
 # --------------------------------------------------------------------------------------------
 def hz3(data: dict) -> dict:
     h = HYPOTHESES["H-Z3"]
-    t0, fin, outcomes = [], [], []
+    t0: list[float] = []
+    fin: list[float] = []
+    outcomes: list[int] = []
     for m in data["markets"]:
         if m.get("result") not in ("yes", "no"):
             continue
@@ -203,29 +214,20 @@ def hz3(data: dict) -> dict:
         if not s or not s.get("points"):
             continue
         pts = s["points"]
-        p0, pl = pts[0], pts[-1]
-        if p0[1] is None or pl[1] is None:
+        if pts[0][1] is None or pts[-1][1] is None:
             continue
-        t0.append(p0[1])
-        fin.append(pl[1])
+        t0.append(pts[0][1])
+        fin.append(pts[-1][1])
         outcomes.append(1 if m["result"] == "yes" else 0)
     n = len(outcomes)
-    b0 = gates.brier(t0, outcomes)
-    b1 = gates.brier(fin, outcomes)
-    ll0 = gates.logloss(t0, outcomes)
-    ll1 = gates.logloss(fin, outcomes)
+    b0, b1 = gates.brier(t0, outcomes), gates.brier(fin, outcomes)
+    ll0, ll1 = gates.logloss(t0, outcomes), gates.logloss(fin, outcomes)
     ok = b1 is not None and b0 is not None and b1 <= b0
     b0s = f"{b0:.4f}" if b0 is not None else "n/a"
     b1s = f"{b1:.4f}" if b1 is not None else "n/a"
-    if n < MIN_N_Z3:
-        status = "insufficient_data"
-    elif ok:
-        status = "pass"
-    else:
-        status = "rejected"
+    status = "insufficient_data" if n < MIN_N_Z3 else ("pass" if ok else "rejected")
     critique = {
-        "name": "H-Z3 closing-line value benchmark",
-        "status": status,
+        "name": "H-Z3 closing-line value benchmark", "status": status,
         "findings": [
             {"gate": "sample_size", "ok": n >= MIN_N_Z3, "detail": f"n={n} (min {MIN_N_Z3})"},
             {"gate": "efficiency_null", "ok": ok if n else None,
@@ -240,13 +242,81 @@ def hz3(data: dict) -> dict:
             "null_holds": ok, "critique": critique}
 
 
+# --------------------------------------------------------------------------------------------
+# H-Z4 — first-print calibration across buckets (Bonferroni)
+# --------------------------------------------------------------------------------------------
+def hz4(data: dict) -> dict:
+    h = HYPOTHESES["H-Z4"]
+    thr = h["thresholds"]
+    rows = _rows(data)
+    m_b = len(thr["buckets"])
+    zcrit = NormalDist().inv_cdf(1 - thr["alpha"] / (2 * m_b))
+    buckets = []
+    for lo, hi in thr["buckets"]:
+        b = [r for r in rows if lo <= (r["mid"] if r["mid"] is not None else r["close"]) < hi]
+        n = len(b)
+        if n == 0:
+            buckets.append({"lo": lo, "hi": hi, "n": 0, "implied": None,
+                            "empirical": None, "z": None, "survives": False})
+            continue
+        imp = mean((r["mid"] if r["mid"] is not None else r["close"]) for r in b)
+        emp = mean(r["outcome"] for r in b)
+        se = math.sqrt(imp * (1 - imp) / n)
+        z = (emp - imp) / se if se else None
+        buckets.append({"lo": lo, "hi": hi, "n": n, "implied": round(imp, 4),
+                        "empirical": round(emp, 4),
+                        "z": round(z, 2) if z is not None else None,
+                        "survives": bool(z is not None and abs(z) >= zcrit)})
+    n = len(rows)
+    any_survives = any(b["survives"] for b in buckets)
+    if n < MIN_N_Z4:
+        status = "insufficient_data"
+    elif any_survives:
+        status = "rejected"
+    else:
+        status = "pass"
+    findings = [
+        {"gate": "sample_size", "ok": n >= MIN_N_Z4, "detail": f"n={n} (min {MIN_N_Z4})"},
+        {"gate": "calibration_null", "ok": (not any_survives) if n >= MIN_N_Z4 else None,
+         "detail": f"max |z| = {max((abs(b['z']) for b in buckets if b['z'] is not None), default=None)} "
+                   f"vs Bonferroni threshold {zcrit:.2f} (alpha={thr['alpha']}, m={m_b})"},
+    ]
+    return {"hypothesis": h, "n": n, "zcrit": round(zcrit, 3), "buckets": buckets,
+            "any_survives": any_survives,
+            "critique": {"name": "H-Z4 first-print calibration", "status": status,
+                         "findings": findings,
+                         "failed": [] if status == "pass" else ["calibration_null"],
+                         "missing": [] if n >= MIN_N_Z4 else ["sample_size"]}}
+
+
+# --------------------------------------------------------------------------------------------
+# H-Z5 — first-print underdog value (forward-only)
+# --------------------------------------------------------------------------------------------
+def hz5(data: dict) -> dict:
+    h = HYPOTHESES["H-Z5"]
+    thr = h["thresholds"]
+    rows = _rows(data)
+    trades = _paper_trades(rows, "yes", thr["t0_max_mid"], lambda m, t: m <= t)
+    s = _stats(trades, MIN_N_Z5)
+    critique = gates.critique(
+        "H-Z5 first-print underdog (forward-only)", n=s["n"], net_roi=s["net_roi"],
+        z=s["z"], oos_roi=s["oos_roi"], gross_roi=s["gross_roi"], min_n=MIN_N_Z5,
+        luck=s["luck"],
+        extra=[
+            "FORWARD-ONLY: the 0.30 threshold was chosen after inspecting the first capture; "
+            "this sample is the in-sample discovery cell and is not validation",
+            f"fee model: {h['fees']}",
+        ])
+    return {"hypothesis": h, "bucket": f"mid <= {thr['t0_max_mid']}", "stats": s,
+            "critique": critique, "trades": trades, "universe_n": len(rows)}
+
+
 def run(data_dir: Path | None = None) -> dict:
     data = load(data_dir)
     return {
         "generated_at": _now(),
-        "H-Z1": hz1(data),
-        "H-Z2": hz2(data),
-        "H-Z3": hz3(data),
+        "H-Z1": hz1(data), "H-Z2": hz2(data), "H-Z3": hz3(data),
+        "H-Z4": hz4(data), "H-Z5": hz5(data),
         "meta": {"markets": len(data["markets"]),
                  "hourly_series": len(data["hourly"]),
                  "minute_series": len(data["minute"])},
@@ -254,7 +324,6 @@ def run(data_dir: Path | None = None) -> dict:
 
 
 def _now() -> str:
-    import time
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 

@@ -657,7 +657,7 @@ def detect_sharp_moves(
         key = (m["market_ticker"], m["from_t"])
         if key not in dedup or abs(m["delta"]) > abs(dedup[key]["delta"]):
             dedup[key] = m
-    return sorted(dedup.values(), key=lambda m: -abs(m["delta"]))
+    return sorted(dedup.values(), key=lambda m: -abs(_num(m["delta"]) or 0.0))
 
 
 def annotate_moves(moves: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -736,7 +736,7 @@ def largest_moves(history: List[Dict[str, Any]], window_minutes: int = 360, limi
                 "window_minutes": window_minutes,
             }
         )
-    rows.sort(key=lambda r: -r["range"])
+    rows.sort(key=lambda r: -(_num(r["range"]) or 0.0))
     return rows[:limit]
 
 

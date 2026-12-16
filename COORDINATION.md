@@ -670,3 +670,45 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
   `register.html` nav link plus the HTTPS reference links its INT rows were missing, so the validator's
   "every static table row needs an HTTPS source link" rule passes again. Findings that were only in this
   session's version are preserved in `docs/register/recheck_1129a608.json` and in `register.html`.
+### Final state — session `arena/b8a44c75-zencoryx2` (closed 16:2xZ)
+
+| PR | Merged | Merge commit | Contents |
+|---|---|---|---|
+| [#79](https://github.com/itchywonton558-del/Zencoryx2/pull/79) | 2026-12-16T16:10:21Z | `afe7b02a3a99` | SK5 forward arm + first real simulated fills, addendum SK5-ADD-01, source-verification register + `verification.html`, corrected `connections.html`, re-measured executive summary, F-23…F-28, SUG-14…20, leaderboard roster + rejection diagnostics, silent-failure fix |
+| [#84](https://github.com/itchywonton558-del/Zencoryx2/pull/84) | 2026-12-16T16:17:55Z | `184d115511c5` | repair of three JSON files corrupted by an over-broad merge resolver (self-reported in the incident note above), `pytest` in the register job, merge/deploy record |
+| [#92](https://github.com/itchywonton558-del/Zencoryx2/pull/92) | 2026-12-16T16:21:06Z | `24158ecfaec4` | `Verify published Pages`: false "missing marker" on markers beginning with `-`, plus live checks for `verification.html`, the executive summary, `connections.html` and the leaderboard roster |
+
+**Published site verified, not assumed.** GitHub Pages API: `status=built`,
+https://itchywonton558-del.github.io/Zencoryx2/. `Deploy static site to GitHub Pages` succeeded after each
+merge, and the post-deploy checker **`Verify published Pages` ended green on `main`** (run at 16:22:49Z),
+which is a real HTTP fetch of the live URLs from a runner — including this session's
+`/verification.html`. `Source verification register` also passes on `main` (drift gate + `--strict`).
+
+**What the site now says that it could not say before**
+
+- 214 data files, 110,446 row-level records, **4,304 rows on official NBA/Kalshi hosts**, 40 files without an
+  official source — listed by name, not summarised away.
+- 2 simulated fills, 0 settled, balance $998.2062, fees $0.0138, hash chain `89ee79f02a44…` verified in the
+  browser on every load of `leaderboard.html`.
+- 102 local unit tests OK; 13 pages checked with 0 failures; `validate_site.py` ALL PASS.
+
+**Open items left deliberately open (all published, none blocking):** F-23…F-28; INT-01…INT-07; SUG-18/19/20.
+The two SK5 positions resolve with tonight's MIL@HOU final; the next scheduled `shadow-trading` run settles
+them from the exchange result and the leaderboard picks up PnL, hit rate and z-score automatically — that is
+the first forward datapoint this repository will have. Nothing about profitability is claimed before then.
+
+### Merge record — session `arena/73f23653-zencoryx2` (PR #89)
+
+- **PR #89 merged** 2026-12-16T16:21:42Z → merge commit `8734e864de49129bf5b0bbdc025a5e9a34b7b74e` on `main`
+  ([PR #89](https://github.com/itchywonton558-del/Zencoryx2/pull/89)).
+- Checks at merge: `validate` ✓ · `test` ✓ · `register` ✓ (the repo-wide Vercel check still resolves to
+  `upgradeToPro=build-rate-limit` on the Hobby plan — not caused by this PR).
+- `main` `Tests and site checks` succeeded on the merge commit; `Deploy static site to GitHub Pages`
+  completed successfully on `3025d7f` (the merge commit's Pages run was superseded by a newer push).
+- Post-merge state verified on `origin/main`: `data/status.json` = **LOCKED 2/8**, `luck_band` FAIL
+  (`unavailable: no finite per-team luck z-scores`); `src/validate.py` provenance fails closed on an
+  empty manifest.
+- Merge friction: `main` receives automated data commits every few minutes; the PR was `CONFLICTING`
+  twice and each time only `COORDINATION.md` conflicted (resolved as a union — both blocks kept).
+  Also note: scheduled `kalshi-sync` bot commits land on open PR branches; the branch was rebased onto
+  the latest `main` and force-pushed over them (their data refresh is re-produced on `main`).

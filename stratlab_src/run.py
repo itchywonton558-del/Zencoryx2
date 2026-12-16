@@ -33,8 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     rep = report.build()
     site = build_site.build()
     out = {"collect": summary, "ledger": rep["ledger"]["verify"],
-           "verdicts": {k: rep["results"][k]["critique"]["status"]
-                        for k in ("H-Z1", "H-Z2", "H-Z3")},
+           "verdicts": {k: v["critique"]["status"] for k, v in rep["results"].items()
+                        if k.startswith("H-")},
            "site": site}
     print(json.dumps(out, indent=1, default=str))
     return 0

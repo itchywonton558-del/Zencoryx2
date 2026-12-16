@@ -25,10 +25,10 @@ DATA = ROOT / "stratlab" / "data"
 
 SERIES = "KXNBAGAME"
 # Bounded, reproducible universe. Sample = most recent settled EVENTS (both markets each).
-EVENT_SAMPLE = int(os.environ.get("STRATLAB_EVENT_SAMPLE", "40"))
-MIN_MARKET_SAMPLE = int(os.environ.get("STRATLAB_MIN_SAMPLE", "20"))
+EVENT_SAMPLE = int(os.environ.get("STRATLAB_EVENT_SAMPLE", "100"))
+MIN_MARKET_SAMPLE = int(os.environ.get("STRATLAB_MIN_SAMPLE", "50"))
 MIN_WINDOW_S = int(os.environ.get("STRATLAB_MIN_WINDOW_S", str(6 * 3600)))
-MAX_PAGES = int(os.environ.get("STRATLAB_MAX_PAGES", "12"))
+MAX_PAGES = int(os.environ.get("STRATLAB_MAX_PAGES", "14"))
 
 
 def write_json(path: Path, payload: dict) -> None:
