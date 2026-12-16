@@ -35,9 +35,10 @@ cannot beat the gates is not published, however good its story sounds.
 
 Robustness critique hooks built in: per-strategy z-score and drawdown
 inputs, fee-inclusive fills (`ceil(M·0.07·C·P·(1−P))`, official schedule
-https://kalshi.com/docs/kalshi-fee-schedule.pdf), stale-quote and
-duplicate-signal idempotency, settlement only on explicit exchange result
-cross-checked against verified NBA finals (quarters re-summed), luck
+https://kalshi.com/docs/kalshi-fee-schedule.pdf), stable signal identity and
+one-open-position-per-strategy/ticker enforcement, settlement only on
+explicit exchange result cross-checked against verified NBA finals (quarters
+re-summed), luck
 noise-band exclusion per team, and a hash-chained ledger (buy hashes are
 committed before tip; tampering breaks `--verify-ledger`).
 
@@ -110,9 +111,11 @@ Full table on the dashboard's Limitations section. Short version:
 GitHub Actions is the only live runner used here (GitHub-only session
 constraint); Vercel is connected and a `zencoryx2-demo-relay` project
 exists for this repo (root `vercel/`, server-side env vars set), but its
-latest deployments are in ERROR state pending redeploy after the
-`vercel.json` schema fix — so GitHub Pages is canonical and relay health
-must be verified at `/api/demo?action=health` before relying on it;
+latest production deployment predates the `vercel.json` schema fix and
+Vercel git auto-deploy is disabled. A manual deploy attempt was blocked by
+Vercel's `api-deployments-free-per-day` quota (HTTP 402, retry after 24h),
+so GitHub Pages is canonical and the relay health must be verified at
+`/api/demo?action=health` after the quota resets before relying on it;
 Supabase/Linear/Notion/Google services are not
 connected in this session and are not needed (registers are versioned
 JSON in-repo); Kalshi Pro Canvas is linked as context, data comes from
