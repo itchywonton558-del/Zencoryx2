@@ -133,6 +133,15 @@ def normalise_from_capture() -> Dict[str, Any]:
 
 
 def fetch_live(max_books: int = 60) -> Dict[str, Any]:
+    """Live public fetch, seeded with the repository's committed capture.
+
+    The demo exchange's event listing covers roughly 31 upcoming games (Dec 19–24 at
+    the time of writing) and no longer exposes moneyline markets for the games
+    tipping tonight, while the repository's ``probe.yml`` capture — same public
+    endpoints, refreshed every few minutes — does. Seeding with that capture keeps
+    tonight's slate priced, with per-row ``retrieved_at`` and ``source_url`` intact so
+    the freshness gate still decides eligibility on real timestamps.
+    """
     import requests  # imported lazily so the sandbox path needs no network stack
 
     session = requests.Session()
@@ -140,16 +149,36 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
     quotes: List[Dict[str, Any]] = []
     fetched_at = _now()
     seen: set = set()
+    position: Dict[str, int] = {}
+    seeded = 0
+    try:
+        captured = normalise_from_capture()
+        for q in captured.get("quotes", []):
+            if (q.get("status") or "").lower() in {"settled", "finalized", "closed"}:
+                continue
+            if q.get("market_ticker") and q["market_ticker"] not in seen:
+                seen.add(q["market_ticker"])
+                position[q["market_ticker"]] = len(quotes)
+                quotes.append(q)
+        seeded = len(quotes)
+    except SystemExit:  # no capture on disk; live-only
+        seeded = 0
     sources: List[str] = []
 
-    def _collect(market: Dict[str, Any], series: str) -> None:
+    def _collect(market: Dict[str, Any], series: str) -> bool:
         ticker = market.get("ticker")
-        if not ticker or ticker in seen:
-            return
+        if not ticker:
+            return False
         if (market.get("status") or "").lower() in {"settled", "finalized", "closed"}:
-            return
-        seen.add(ticker)
-        quotes.append(
+            return False
+        if ticker in seen:
+            # a live row supersedes the seeded capture row for the same contract
+            existing = quotes[position[ticker]]
+            if existing.get("capture_file") == "live fetch":
+                return False
+        else:
+            seen.add(ticker)
+        quote = (
             {
                 "market_ticker": ticker,
                 "event_ticker": market.get("event_ticker"),
@@ -170,6 +199,14 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
                 "capture_file": "live fetch",
             }
         )
+        if ticker in position:
+            if quotes[position[ticker]].get("capture_file") == "live fetch":
+                return False
+            quotes[position[ticker]] = quote
+            return True
+        position[ticker] = len(quotes)
+        quotes.append(quote)
+        return True
 
     # Route 1 (authoritative): /events with nested markets. Plain /markets?series_ticker=
     # only returns a slice of the catalogue on the demo API — measured 439 rows across
@@ -182,6 +219,7 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
         # while the games tipping tonight sit under "open"/"unopened", so stopping at
         # the first non-empty status silently hides the live slate.
         for status in ("active", "open", "unopened"):
+            added = 0
             cursor = None
             pages = 0
             while pages < 10:
@@ -206,14 +244,14 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
                 for ev in events:
                     for market in ev.get("markets") or []:
                         market.setdefault("event_ticker", ev.get("event_ticker"))
-                        before = len(quotes)
-                        _collect(market, series)
-                        event_rows += len(quotes) - before
+                        if _collect(market, series):
+                            event_rows += 1
+                            added += 1
                 cursor = body.get("cursor")
                 pages += 1
                 if not cursor:
                     break
-            route_counts.append(f"{series}/{status}: {len(quotes) - before_series} new")
+            route_counts.append(f"{series}/{status}: {added} rows")
     if event_rows:
         sources.append(f"{DEMO_BASE}/events?series_ticker=<series>&with_nested_markets=true")
 

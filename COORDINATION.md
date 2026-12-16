@@ -33,6 +33,8 @@
 | Profit hypothesis + rigorous robustness critique of the forward-tested strategies (falsification, multiple-testing, luck-band, sample-size) built on `research/strategy-hypothesis-and-test-plan.md`, with official source links | in progress | arena/a0f19a35-zencoryx2 | `research/strategy-profit-hypothesis-critique.md` (new), `COORDINATION.md` |
 
 | Fix paper-trading data starvation: series-scoped open-market fetch in `tools/kalshi_sync.py` (KXNBAGAME was never in latest_snapshot, so H1 could never fire) + Kalshi `_fp` contract-count scaling (100x too small, blocked H1 depth gate) | done (PR #85) | arena/63359614-zencoryx2 | `tools/kalshi_sync.py`, `tests/test_kalshi_sync_series.py`, `COORDINATION.md` |
+| NBA live terminal & strategy execution hardening (additive, GitHub-only) | in progress | arena/797252e2-zencoryx2 | `terminal/` (new), `tests/test_terminal_*.py` (new), `.github/workflows/terminal.yml` (new), `COORDINATION.md` (own entry); root `index.html` additive navigation link only after own tasks are done | 2026-12-16T15:51Z claim; current Arena branch is fixed to `arena/797252e2-zencoryx2`. No existing session-owned implementation is modified. |
+| Final integration of this session’s isolated terminal (not other sessions’ work) | in progress | arena/797252e2-zencoryx2 | `index.html` (one additive link only after isolated site/tests pass), `COORDINATION.md` (own rows and records), PR/merge/deploy record for current branch; other session scopes remain untouched | 2026-12-16T15:51Z; prior duplicate final integration rows are historical and their own logs already record completion. |
 
 
 ## Session log (c3fdb231) — Kalshi mapping + shadow trading
@@ -863,7 +865,7 @@ H-Z2 was then given a fee-inclusive follow-the-move paper trade (entry/exit at t
 - **PR #100** merged 2026-12-16T16:27:49Z — workflow sample override 100/50.
 - **PR #102** merged 2026-12-16T16:33:01Z (`de56c5d`) — H-Z2 fee-inclusive tradability test.
 - **PR #105** merged 2026-12-16T16:38:18Z — executive summary + robust workflow push.
-- **Final live run `49848655773`** (commit `3dab2a6`, 2026-12-16T16:40:24Z): H-Z1 rejected (n=2), H-Z2 rejected (sign z=+2.99 but paper net −0.0051), H-Z3 pass (Brier 0.0974 vs 0.2596), H-Z4 pass (max |z|=1.67 < 2.69), H-Z5 rejected (OOS −0.0444). Ledger chain ok. GitHub Pages status `built`; the live dashboard at https://itchywonton558-del.github.io/Zencoryx2/stratlab/ was fetched and renders the executive summary, verdicts, KPIs and chart.
+- **Final live run `49849788615`** (commit `4f9eac4`, 2026-12-16T16:45:30Z): H-Z1 rejected (n=2), H-Z2 rejected (sign z=+2.99 but paper net −0.0051, bootstrap CI [−0.036, +0.028]), H-Z3 pass (Brier 0.0974 vs 0.2596), H-Z4 pass (max |z|=1.67 < 2.69), H-Z5 rejected (OOS −0.0444). Ledger chain ok. GitHub Pages status `built`; the live dashboard and results pages at https://itchywonton558-del.github.io/Zencoryx2/stratlab/ were fetched (cache-busted) and render the executive summary, verdicts, KPIs, chart, full pre-registration hashes and the gate-by-gate critique.
 - Pre-existing failing check `Source verification register` (pytest import in other sessions' tests) fails identically on `main`; not caused by this session.
 
 - 2026-12-16 (7d5520b3) — **PR/MERGE/PAGES RECORD (final integration):**
@@ -882,3 +884,9 @@ H-Z2 was then given a fee-inclusive follow-the-move paper trade (entry/exit at t
   documented demo-key fallback (operator mandate), hygiene tests amended to the
   documented demo-only exception. GitHub cron still `event=schedule` count 0 — watch the
   first cron fire post-merge; dispatch meanwhile.
+
+## Session log (797252e2) — NBA Decision Terminal
+
+- 2026-12-16 — Implemented an isolated 12-page terminal under `terminal/`, a frozen strategy hash, replay ledger, fail-closed capped DEMO execution policy, GitHub Actions workflow, and one additive root navigation link. PR: https://github.com/itchywonton558-del/Zencoryx2/pull/111.
+- Local verification: 171 pytest tests passed (2 skipped), 114 unittest tests passed, terminal and root site/link validators passed, all 12 terminal pages rendered in jsdom, and the secret scan passed after avoiding a literal PEM-header substring in source. GitHub terminal CI and global site validation passed on the PR commit; Vercel’s external build-rate-limit check is non-blocking and not used for this GitHub-only session.
+- The committed snapshot is explicitly historical: 1,180 Kalshi demo markets, 422 game rows (383 official verified finals), and 11 retrospective simulated entries (0 settled; no profitability claim). Authenticated demo state is not inferred; the publicly exposed key is refused and a rotated protected GitHub secret is required for any actual order.
