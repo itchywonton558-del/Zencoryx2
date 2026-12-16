@@ -37,7 +37,7 @@
  },
  "note": "paper cash is simulated; kalshi_demo_balance is the real demo-account API value when reachable",
  "previous_paper_observation": {
-  "generated_at": "2026-12-16T16:35:15Z",
+  "generated_at": "2026-12-16T16:36:57Z",
   "paper_start_cash_cents": 100000,
   "paper_cash_cents": 100000,
   "realized_pnl_cents": 0,
@@ -57,5 +57,29 @@
     "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance -> HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}"
    }
   }
- }
+ },
+ "prior_paper_observations": [
+  {
+   "generated_at": "2026-12-16T16:35:15Z",
+   "paper_start_cash_cents": 100000,
+   "paper_cash_cents": 100000,
+   "realized_pnl_cents": 0,
+   "demo_realized_pnl_cents": 0,
+   "open_exposure_cents": 0,
+   "open_picks": 0,
+   "settled_picks": 0,
+   "demo_open_picks": 0,
+   "demo_settled_picks": 0,
+   "kalshi_demo_balance": {
+    "error": "no rotated demo credentials in environment"
+   },
+   "note": "paper cash is simulated; demo account balance and demo PnL are separate and never pooled",
+   "previous_demo_balance_observation": {
+    "observed_at": "2026-12-16T16:29:50Z",
+    "value": {
+     "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance -> HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}"
+    }
+   }
+  }
+ ]
 }
