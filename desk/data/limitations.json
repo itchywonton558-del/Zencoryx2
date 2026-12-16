@@ -1,0 +1,114 @@
+{
+  "limitations": [
+    {
+      "tool": "GitHub",
+      "connected": "yes",
+      "used_for": "Repository, Actions workflow definitions, Pages publishing, coordination board.",
+      "limitation": "The session's GitHub integration can push branches and open pull requests but cannot create Actions secrets (HTTP 403 on the secrets API) and cannot enable Pages itself.",
+      "impact": "The demo-account trading half of the pipeline cannot authenticate until a repository admin adds the two secrets.",
+      "workaround": "Public market data, NBA feeds, modelling, gates, ledger and the site all run without secrets. Status is published so the gap is visible, not hidden.",
+      "source": "https://docs.github.com/en/rest/actions/secrets"
+    },
+    {
+      "tool": "GitHub Pages",
+      "connected": "yes",
+      "used_for": "Static hosting of the dashboard from the main branch root.",
+      "limitation": "Publishes on push to main and does not run server code; JSON snapshots must be committed by a workflow.",
+      "impact": "Live updates lag the exchange by one workflow cycle (15 minutes or the schedule you set).",
+      "workaround": "Every page shows the snapshot timestamp and the age of each feed; stale data is labelled stale rather than presented as current.",
+      "source": "https://docs.github.com/en/pages"
+    },
+    {
+      "tool": "GitHub Actions",
+      "connected": "yes",
+      "used_for": "Scheduled ingest, settlement, paper trading, tests.",
+      "limitation": "Scheduled workflows run only on the default branch, can be delayed during peak load, and are disabled after 60 days of repository inactivity.",
+      "impact": "A quiet repository stops refreshing without an error.",
+      "workaround": "The site displays the last successful run time; the freshness gates turn red when the pipeline stops.",
+      "source": "https://docs.github.com/en/actions/learn-github-actions/events-that-trigger-workflows"
+    },
+    {
+      "tool": "Vercel",
+      "connected": "yes (available, not used for the published site)",
+      "used_for": "Nothing yet. The request asked to build on the connected tools, but the site is published from GitHub Pages so a single source of truth serves the data snapshots.",
+      "limitation": "A Vercel deployment would not share the repository snapshot files unless the project is connected to this repo; the connector exposes projects/deployments/env vars but not the Kalshi secret rotation path.",
+      "impact": "None today; a duplicate deployment could drift from Pages.",
+      "workaround": "If a Vercel mirror is wanted, connect the project to this repository so both hosts read the same committed data/*.json.",
+      "source": "https://vercel.com/docs"
+    },
+    {
+      "tool": "Supabase",
+      "connected": "no",
+      "used_for": "Not used. The pipeline writes JSON snapshots into the repository instead.",
+      "limitation": "No database means no server-side query, no row-level security, and no time-series indexing beyond the JSON files.",
+      "impact": "History is bounded by what is committed; deep tick history would bloat the repo.",
+      "workaround": "Keep a rolling window in data/series.json; move to a database before long-horizon tick storage.",
+      "source": "https://supabase.com/docs"
+    },
+    {
+      "tool": "Linear",
+      "connected": "no",
+      "used_for": "Not used. Work tracking lives in COORDINATION.md and the Suggestions page.",
+      "limitation": "No issue-level assignment, SLA or notification; parallelism is coordinated by a markdown table only.",
+      "impact": "Two sessions could still collide on a file if they ignore the board.",
+      "workaround": "COORDINATION.md task scopes stay non-overlapping and each claim is committed before work starts.",
+      "source": "https://linear.app/docs"
+    },
+    {
+      "tool": "Notion",
+      "connected": "no",
+      "used_for": "Not used. The executive summary and question register are pages in this site.",
+      "limitation": "No rich document editing or comment threads for reviewers.",
+      "impact": "Review decisions land in the repository, not in a workspace doc.",
+      "workaround": "Suggestions and questions are versioned in git, which is a stricter audit trail.",
+      "source": "https://www.notion.so/help"
+    },
+    {
+      "tool": "Google Docs / Sheets",
+      "connected": "no",
+      "used_for": "Not used. All tables are generated from data/*.json into HTML.",
+      "limitation": "No spreadsheet collaboration; a reviewer cannot pivot the raw table in place.",
+      "impact": "Manual analysis means downloading JSON or CSV.",
+      "workaround": "Each table page links the underlying JSON so it can be pulled into a spreadsheet.",
+      "source": "https://workspace.google.com/products/docs/"
+    },
+    {
+      "tool": "Kalshi Pro Canvas",
+      "connected": "linked only",
+      "used_for": "Referenced as market/trend context, linked from the Live board.",
+      "limitation": "Behind a login; no public API was documented in the pages read, so nothing is scraped or asserted about its signals.",
+      "impact": "Trend context is a manual click, not a data input.",
+      "workaround": "The Live board surfaces the underlying price series itself; Canvas is a convenience link, never a signal source.",
+      "source": "https://pro.kalshi.com/canvas"
+    },
+    {
+      "tool": "Kalshi demo API",
+      "connected": "public endpoints yes, authenticated endpoints blocked",
+      "used_for": "Market data, order book, candlesticks (public). Balance, positions, orders (signed).",
+      "limitation": "Demo liquidity is simulated; fills there do not prove a production edge. The demo key pasted into the request must be rotated.",
+      "impact": "Paper results are indicative only and are labelled as such.",
+      "workaround": "Every result page prints the demo-environment caveat next to the number.",
+      "source": "https://docs.kalshi.com/getting_started/api_environments"
+    },
+    {
+      "tool": "stats.nba.com",
+      "connected": "unknown",
+      "used_for": "Team traditional/opponent/advanced and player game logs (probed per run).",
+      "limitation": "The endpoint shape was not verified in-session and the host may block datacenter IPs.",
+      "impact": "The model falls back to score-based estimators; the bet surface stays blocked.",
+      "workaround": "The probe result is published as a gate with its HTTP status on every run.",
+      "source": "https://www.nba.com/stats"
+    },
+    {
+      "tool": "Agent sandbox network",
+      "connected": "restricted",
+      "used_for": "Authoring and offline tests only.",
+      "limitation": "Outbound sockets are limited to GitHub and package registries, so the pipeline could not be executed end to end from the session that wrote it.",
+      "impact": "First live proof happens in Actions, not locally.",
+      "workaround": "Offline unit tests cover parsing, fees, models, ledger and gates; live verification is recorded in COORDINATION.md with run links.",
+      "source": "https://docs.github.com/en/actions"
+    }
+  ],
+  "count": 12,
+  "generated_at": "2026-12-16T06:56:14Z"
+}

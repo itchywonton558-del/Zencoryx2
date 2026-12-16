@@ -1,0 +1,92 @@
+name: Desk refresh — ingest, settle, model, paper trade
+
+# Full pipeline for desk/ (the NBA Decision Lab). Public feeds need no credentials.
+# Authenticated demo steps run only when the repository secrets exist and paper trading is enabled.
+
+on:
+  schedule:
+    - cron: "10,40 * * * *"   # live board refresh
+    - cron: "25 11 * * *"     # daily full slate (schedule, injuries, stats)
+  workflow_dispatch:
+    inputs:
+      enable_paper_trading:
+        description: "Place orders on the Kalshi demo account (requires repository secrets)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desk-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: desk
+    env:
+      KALSHI_ENV: demo
+      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      ENABLE_PAPER_TRADING: ${{ (github.event_name == 'workflow_dispatch' && inputs.enable_paper_trading) && '1' || '0' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install runtime deps
+        run: pip install -r requirements.txt
+      - name: Report which authenticated steps can run
+        run: |
+          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
+            echo "Kalshi demo credentials present."
+          else
+            echo "::warning::KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY are not set. Public market data, NBA feeds, models, gates and the site still run; demo orders cannot be placed and the balance read is skipped."
+          fi
+      - name: Run pipeline
+        run: python -m engine.cli all
+      - name: Verify ledger chain
+        run: python -m engine.cli verify
+      - name: Summarise gates
+        run: |
+          python - <<'PY'
+          import json
+          s = json.load(open("data/status.json"))
+          lines = [f"### Desk gates: {s['gates_passed']}/{s['gates_total']}",
+                   f"- projection surface: `{s['surfaces']['projection']['enabled']}`",
+                   f"- bet surface: `{s['surfaces']['bet']['enabled']}`", ""]
+          lines += [f"- {'PASS' if g['passed'] else 'BLOCKED'} `{g['id']}` — {g['detail']}" for g in s['gates']]
+          open("gates.md", "w").write("\n".join(lines) + "\n")
+          PY
+      - name: Publish step summary
+        run: cat gates.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit refreshed snapshots
+        run: |
+          git config user.name "nba-decision-lab-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "No data change this run."
+          else
+            git commit -m "desk: refresh data $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Keep the run record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desk-run-${{ github.run_id }}
+          path: |
+            desk/data/status.json
+            desk/data/runlog.json
+            desk/gates.md
+          if-no-files-found: warn
+          retention-days: 14

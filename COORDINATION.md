@@ -54,6 +54,61 @@
 - 2026-12-16 — Integrated `origin/main` (`3bea37a`, PR #10/#11/#12/#13) cleanly into `arena/4716ed14-zencoryx2`: preserved all non-overlapping modules (`src/*.py`, `research/`, `strategies/`, `docs/`, `tools/`, `tests/test_{engine,kalshi_signing,strategy_engine}.py`, `live/picks/portfolio/slate/suggestions.html`, `.github/workflows/{refresh,tests}.yml`) alongside the verified 2026-27 real-data engine (`src/nba_lab/`), JCS-parity SHA-256 ledger (`63f2fd72...`), and cohesive 8-page dashboard. Unified `.gitignore`, `README.md`, `COORDINATION.md`, and `.github/workflows/pages.yml` (runs both `scripts/validate_site.py` and `tools/check_site.py`).
 - 2026-12-16 — `arena/5c731318-zencoryx2` non-destructive integration (`lab/`): Preserved all merged `main` files (PRs #6, #8, #9, #10, #11, #12, #13) and open PRs (#7, #14, #15) untouched. Mounted the complete primary-source-verified Dec 16, 2026 NBA Decision Lab under `lab/` (9 zero-CDN HTML pages, 30/30 team stats, 30/30 Wikipedia-verified arenas incl. `PHI` Xfinity Mobile Arena rename, Dec 16 13-game slate, Dec 14–15 scores incl. `DEN@POR` Q4 2:45 settlement refusal & `SAS@CLE` Wembanyama Q4 `29 vs 19` typo, Dec 16 `01:30 AM ET` injury PDF + `Champagnie→Champagne` drift alert, BOS Derrick White minutes redistribution, 8 ESPN logs, 4 frozen SHA-256 pre-registrations, 14-row tamper-evident ledger, stdlib Python 3.11 pipeline, 13 unit tests, and `.github/workflows/lab-ci.yml`). Note: `main`'s `data/team_stats_snapshot.json` currently has `rows: []` due to sandbox egress blocking `stats.nba.com`; `lab/` supplies the verified Dec 16 snapshot immediately while keeping root `src/` / `research/` / `tools/` intact. Zero committed keys or pasted demo key IDs (`REV-01` tracks rotation); `Zencoryx1` Vercel projects untouched.
 
+<<<<<<< HEAD
 - 2026-12-16 — Fail-closed gate follow-up: `luck_band` now requires finite team z-scores, computes the configured noise-band comparison from the z-value rather than trusting a stale boolean, and rejects missing or malformed values (optionally also missing configured required teams). Synthetic regression covers empty, null, beyond-band, and contradictory-flag cases. Verification: 27 local unit tests passed, one optional Ed25519 test skipped because `cryptography` is not installed locally; `scripts/validate_site.py`, Python compilation, and `git diff --check` passed. No live data, API request, trade, or official-data gate pass was produced. The older `src.pipeline` currently supplies an empty luck map, so its correct result is now an explicit failure/locked bet surface until z-scores are actually computed. The shared `review.html` remains untouched pending final integration while parallel site PRs are open.
 
 - Post-deployment review flags for final site integration (do not present as verified account/model values): F-12 — `data/paper.json` sets a local `starting_balance`/`balance` seed of 1000.0 and the portfolio page renders “Balance $1000.00” while also saying demo account reads require credentials. It is not an observed Kalshi account balance; relabel as configured local paper-ledger seed or leave blank until API retrieval. References: [portfolio rendering](https://github.com/itchywonton558-del/Zencoryx2/blob/main/app.js), [paper seed](https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json), [Kalshi API environments](https://docs.kalshi.com/getting_started/api_environments). F-13 — `src/pipeline.py` calls `gates(..., luck, ...)` with `luck = {}` and the old `src/validate.py` passed `luck_band` when `outside` was empty; published status therefore showed the gate passed despite no per-team z-scores. PR #18 now blocks missing/malformed scores, though the refreshed site artifact and second pipeline path require review. References: [gate code](https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/validate.py), [pipeline](https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/pipeline.py), [status output](https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json). Add both F-12/F-13 to the review UI during final integration; no shared pages edited here.
+=======
+| NBA Decision Lab: verified Kalshi demo client, two-estimator model layer, publication gates, sealed pick ledger, paper trading, 14-page provenance dashboard (mounted under `desk/` to avoid overwriting the root dashboard) | done — PR open | arena/b840ef08-zencoryx2 | `desk/**`, `.github/workflows/desk-ci.yml`, `.github/workflows/desk-refresh.yml`, this file (append-only entry) |
+
+## Session log (b840ef08) — NBA Decision Lab
+
+- **Scope decision (non-destructive mount).** This session started before `main` gained the root dashboard, `lab/`,
+  `canvas-app/` and `src/`. Rather than overwrite files owned by `arena/dbebf16d-zencoryx2` and
+  `arena/4716ed14-zencoryx2` (both still listed `in progress`), all of this session's output is mounted under `desk/`:
+  `desk/engine/`, `desk/tests/`, `desk/data/`, `desk/*.html`, `desk/app.js`, `desk/style.css`. No root file is modified
+  by this PR except this append-only entry. Promotion/integration is left to the final integration session.
+- **Promotion request for the integration owner:** link `desk/index.html` from the root navigation when the root
+  dashboard's own work settles, and decide which dashboard is canonical. Until then the desk is reachable directly at
+  `https://itchywonton558-del.github.io/Zencoryx2/desk/`.
+- **Built:** Kalshi demo client (Ed25519 request signing, fixed-point `*_dollars`/`*_fp` parsing, bid-only book with
+  best-bid-last ordering and book-derived executable price, V2 fixed-point order bodies, candlesticks, fee model from
+  the official schedule); official NBA scoreboard + season schedule + injury-report index with PDF archival, SHA-256,
+  retrieval timestamps and consecutive-report diffs; two independent estimators (form-weighted ridge and pace/efficiency
+  marginals) with pinned home-court advantage (`sigma * Phi^-1(home_win_rate)`, not fitted), possessions x
+  points-per-possession totals, explicit top-8 minutes redistribution with replacement shares, rest/back-to-back/3-in-4
+  from the official schedule and arena-coordinate travel; luck as per-team z-score; tetrachoric parlay rho printed
+  beside the naive product; pre-registration freeze hashes; hash-chained pick ledger; 14 publication gates; walk-forward
+  backtest with calibration, bootstrap intervals and Benjamini-Hochberg; paper execution (demo broker, or a recorded
+  quote simulator that labels every simulated fill) and settlement only from quarter-verified official finals.
+- **Site:** 14 pages — overview, live board (canvas price chart with 15m/1h/6h/24h/All windows, hover tooltip,
+  >= $0.10 jump markers with candidate-cause links, order-book liquidity ladder), projections, strategies, portfolio,
+  validation, injuries, results, questions, suggestions, flagged-for-review, sources, methods, limits. Every table row
+  carries a source link or an explicit "no source" marker; unverified values are blank and listed on the review page.
+  `?demo=1` swaps in a clearly-labelled synthetic UI fixture; it never mixes with real data.
+- **Verification (this branch):** `python -m unittest discover -s tests` — 75 offline tests pass (fees, signing,
+  parsers, models, gates, ledger, paper, site links, secrets scan). `node --check app.js` passes. `node
+  tests/render_check.mjs` renders all 14 pages plus both `?demo=1` variants headlessly with zero JS errors. `python -m
+  engine.cli verify` recomputes the ledger chain (0 entries, head all-zero — nothing sealed yet, which is correct
+  before a strategy clears its gates). `seed -> project -> build` runs offline; `project` refuses on a 1-game sample by
+  design ("need >= 8 completed games and >= 30 decided games to pin home-court advantage").
+- **Live reads performed this session (public, unauthenticated):** Kalshi demo catalog
+  `KXNBAGAME-26DEC16SACOKC` — OKC 0.85/0.86 (volume 2930.81, OI 417.79), SAC 0.13/0.15 (volume 4470.12, OI 579.91);
+  order book for `-SAC` shows NO 0.83/0.84/0.85 x 561.88 and YES 0.11/0.12/0.13 x 561.88, i.e. a 0.02 spread between
+  the book-implied ask and the market object's quote — the site records both rather than picking one. NBA scoreboard
+  payload captured; one final verified from quarter scores: SAS 117 @ CLE 113 (`0022600366`).
+- **Blocked, needs the repository owner (cannot be done from this session):**
+  1. `gh secret set` / `list` and `GET /actions/secrets/public-key` all return 403 "Resource not accessible by
+     integration". Without `KALSHI_API_KEY_ID` + `KALSHI_PRIVATE_KEY` the demo balance cannot be read and no demo order
+     can be placed. `ENABLE_PAPER_TRADING` defaults to 0 and the workflow warns instead of pretending.
+  2. Rotate the pasted demo private key. It appears nowhere in this repository (`tests` include a scan that fails the
+     build if key material is ever committed).
+  3. `stats.nba.com` endpoints could not be reached from the authoring sandbox, so their response shape is unverified
+     and no stat model is published; the gate stays blocked until a run with egress succeeds.
+- **Irregularity noticed:** the pre-existing `engine/__pycache__` directory at the repository root (untracked) is
+  build residue; `desk/.gitignore` covers the equivalent under `desk/`. Removed locally, nothing tracked was deleted.
+- **Sources:** [Kalshi demo API](https://external-api.demo.kalshi.co/trade-api/v2), [Kalshi docs](https://docs.kalshi.com/),
+  [fee schedule](https://kalshi.com/fee-schedule), [NBA scoreboard](https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json),
+  [NBA schedule](https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json),
+  [NBA injury report](https://www.nba.com/players/injury-report), [Kalshi Pro Canvas](https://pro.kalshi.com/canvas).
+>>>>>>> bfa4a32 (feat(desk): verified NBA/Kalshi paper-trading engine and 14-page provenance dashboard)
