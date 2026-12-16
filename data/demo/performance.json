@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:36:24Z",
+ "generated_at": "2026-12-16T17:16:38Z",
  "mode": "kalshi-demo-live (real demo-account orders, play money)",
  "tested_family": [
   "SK1_JUMP_FADE",
@@ -24,28 +24,19 @@
  "by_category": {},
  "open_picks": 0,
  "settled_picks": 0,
- "equity_series_points": 0,
+ "equity_series_points": 1,
  "account": {
-  "balance": null,
-  "portfolio_value": null,
-  "auth_ok": null,
-  "retrieved_at": null
+  "balance": 256435.0,
+  "portfolio_value": 560.0,
+  "auth_ok": true,
+  "retrieved_at": "2026-12-16T17:16:38Z"
  },
- "route": {
-  "route": "legacy",
-  "updated_at": "2026-12-16T16:32:52Z",
-  "evidence": {
-   "switched_at": "2026-12-16T16:32:52Z",
-   "from": "v2",
-   "status": 200
-  },
-  "note": "Which order-write route the demo exchange accepted; discovered by the self-test, never assumed."
- },
+ "route": {},
  "self_test": {
-  "at": null,
-  "order_ok": null,
-  "route": null,
-  "cancel_ok": null,
+  "at": "2026-12-16T17:15:48Z",
+  "order_ok": true,
+  "route": "v2",
+  "cancel_ok": false,
   "skipped": null,
   "reason": null,
   "error": null
@@ -56,23 +47,13 @@
   "problems": []
  },
  "last_run": {
-  "at": null,
-  "tickers": null,
-  "markets_ok": null,
-  "signals": null,
-  "route": null
+  "at": "2026-12-16T17:16:38Z",
+  "tickers": 62,
+  "markets_ok": 62,
+  "signals": {},
+  "route": "v2"
  },
  "flags": [
-  {
-   "id": "D-01",
-   "severity": "high",
-   "text": "Authenticated demo balance unavailable this run — orders/settlements cannot be reconciled."
-  },
-  {
-   "id": "D-04",
-   "severity": "medium",
-   "text": "No verified order route yet (self-test skipped or pending). Strategy orders may fail until proven."
-  },
   {
    "id": "D-05",
    "severity": "medium",
@@ -92,11 +73,6 @@
    "id": "D-08",
    "severity": "low",
    "text": "SK3_MODEL_VALUE stays idle until data/projections.json exists (NBA feed gates) — fail closed, nothing invented."
-  },
-  {
-   "id": "D-09",
-   "severity": "medium",
-   "text": "Orders are going through the LEGACY /portfolio/orders route after the v2 route was rejected; see data/demo/route.json evidence."
   }
  ]
 }

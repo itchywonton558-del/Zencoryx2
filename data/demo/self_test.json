@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-16T17:15:48Z",
+ "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
+ "purpose": "auth/order-path health check (not a strategy trade)",
+ "order_ok": true,
+ "route": "v2",
+ "http_status": 201,
+ "response": {
+  "client_order_id": "DB8-SELF-1082c0f884",
+  "fill_count": "0.00",
+  "order_id": "01a27fda-6588-7f45-ab4e-413eb377c0a8",
+  "remaining_count": "1.00",
+  "ts_ms": 1797441349163
+ },
+ "client_order_id": "DB8-SELF-1082c0f884",
+ "cancel_ok": false,
+ "cancel_error": "DELETE https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8 -> HTTP 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}"
+}
