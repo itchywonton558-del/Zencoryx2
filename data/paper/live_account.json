@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:37:49Z",
+ "generated_at": "2026-12-16T16:41:02Z",
  "mode": "kalshi-demo-live",
  "sources": {
   "balance": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
@@ -17,13 +17,39 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:37:49Z",
+   "retrieved_at": "2026-12-16T16:41:03Z",
    "response_sha256": "a436668af284f6203787200abcdb5f9b96e58b761e65a86c49e456452a23bb67"
   },
   "orders_recent": {
    "data": {
     "cursor": "",
     "orders": [
+     {
+      "action": "buy",
+      "book_side": "bid",
+      "client_order_id": "SELFTEST-acf724c6",
+      "created_time": "2026-12-16T16:41:02.739884Z",
+      "exchange_index": 0,
+      "fill_count_fp": "0.00",
+      "initial_count_fp": "1.00",
+      "last_update_time": "2026-12-16T16:41:02.845405Z",
+      "maker_fees_dollars": "0.000000",
+      "maker_fill_cost_dollars": "0.000000",
+      "no_price_dollars": "0.9900",
+      "order_id": "01a27fba-8d30-77bc-9bff-500e6063e659",
+      "outcome_side": "yes",
+      "remaining_count_fp": "0.00",
+      "self_trade_prevention_type": "taker_at_cross",
+      "side": "yes",
+      "status": "canceled",
+      "subaccount_number": 0,
+      "taker_fees_dollars": "0.000000",
+      "taker_fill_cost_dollars": "0.000000",
+      "ticker": "KXNBAGAME-26DEC19LALDEN-LAL",
+      "type": "limit",
+      "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+      "yes_price_dollars": "0.0100"
+     },
      {
       "action": "buy",
       "book_side": "bid",
@@ -134,8 +160,8 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:37:49Z",
-   "response_sha256": "2285ed666c304951f2a7950fe894a46b406f9c1d8213e4fd3f78136c9d683956"
+   "retrieved_at": "2026-12-16T16:41:03Z",
+   "response_sha256": "1755b26d9ae739ede4684dd1887d1a7885123b8c613f94b9d216fca0f1cbdbb0"
   },
   "positions": {
    "data": {
@@ -188,7 +214,7 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:37:49Z",
+   "retrieved_at": "2026-12-16T16:41:03Z",
    "response_sha256": "3ba43af7e1a25d050cad84f7a579426fc26f16b20eca0e724607f518eedd2ca5"
   },
   "fills": {
@@ -299,7 +325,7 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:37:49Z",
+   "retrieved_at": "2026-12-16T16:41:03Z",
    "response_sha256": "8d742168465639feff32a3aa8b8aa0d5157993856c6633fb7134ba9ebd96ac48"
   }
  },
