@@ -64,17 +64,29 @@ jobs:
 
       - name: Commit data/relay
         run: |
+          set -uo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/relay
-          if git diff --cached --quiet; then
-            echo "No snapshot change this run."
-          else
+          ok=""
+          for i in 1 2 3 4 5; do
+            # If a concurrent run (or another session) pushed between our
+            # build and push, the rebase conflicts on data/relay/*.json
+            # (different generated_at). Recover by taking the remote branch
+            # and rebuilding the snapshot fresh on top of it.
+            if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              echo "pull --rebase conflicted (attempt $i) — resetting and rebuilding"
+              git rebase --abort 2>/dev/null || true
+              git fetch origin "${GITHUB_REF_NAME}"
+              git reset --hard "origin/${GITHUB_REF_NAME}"
+              python3 relay/build_snapshot.py || true
+            fi
+            git add data/relay
+            if git diff --cached --quiet; then
+              echo "No snapshot change this run."
+              ok=1; break
+            fi
             git commit -m "chore(relay): snapshot $(date -u +%FT%TZ) [skip ci]"
-            ok=""
-            for i in 1 2 3 4 5; do
-              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
-              sleep 15
-            done
-            if [ -z "$ok" ]; then echo "::error::relay snapshot push failed after 5 attempts"; exit 1; fi
-          fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then ok=1; break; fi
+            sleep 15
+          done
+          if [ -z "$ok" ]; then echo "::error::relay snapshot push failed after 5 attempts"; exit 1; fi
