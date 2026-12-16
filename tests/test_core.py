@@ -4,7 +4,11 @@ import math
 import sys
 from pathlib import Path
 
-import pytest
+try:
+    import pytest
+except ImportError:  # validate.yml runs unittest with no pytest installed;
+    pytest = None    # these tests are pytest-style and never run there
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -45,6 +49,7 @@ def test_sharp_move_detector_threshold():
 
 # ---------------------------------------------------------- provenance
 def test_offline_collectors_fail_gates_honestly(tmp_path):
+    pytest.importorskip("requests")  # CI minimal step has no network deps
     from zencoryx.nba.collectors import NbaCollector
     from zencoryx.nba.provenance import evaluate_gates
     c = NbaCollector(store_dir=tmp_path)

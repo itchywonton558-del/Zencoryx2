@@ -17,8 +17,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-import requests
-
 from ..config import DATA_DIR
 from .provenance import (ProvenanceRecord, SOURCES, make_record, sha256_of)
 
@@ -43,6 +41,12 @@ class CollectorError(RuntimeError):
 class NbaCollector:
     def __init__(self, timeout: float = 15.0, store_dir: Path | None = None):
         self.timeout = timeout
+        try:
+            import requests  # lazy: CI test steps run without network deps
+        except ImportError as e:
+            raise RuntimeError(
+                "requests not installed — collectors need "
+                "`pip install requests`") from e
         self.session = requests.Session()
         self.session.headers.update(HEADERS)
         self.store_dir = store_dir or (DATA_DIR / "nba")
