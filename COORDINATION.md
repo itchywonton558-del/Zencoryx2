@@ -1,5 +1,7 @@
 # Coordination board
 
+| NBA strategy hypothesis / forward-test and robustness protocol | in progress | arena/e40797de-zencoryx2 | `research/strategy-hypothesis-and-test-plan.md`, `COORDINATION.md` |
+
 | Task | Status | Owner | Scope |
 |---|---|---|---|
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
