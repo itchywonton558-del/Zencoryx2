@@ -1,0 +1,50 @@
+name: NBA Rolling Refresh & Ledger Settlement
+
+on:
+  schedule:
+    # Run every 6 hours (ET pre-slate, injury-report windows, post-final settlement)
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install optional ingestion packages
+        run: pip install -r requirements.txt
+
+      - name: Refresh official finals & archive latest NBA injury PDF
+        run: python3 scripts/nba_ingest.py
+
+      - name: Re-run quantitative model (pinned HCA, disagreement, luck, Poss×PPP, travel)
+        run: python3 scripts/model.py
+
+      - name: Settle sealed ledger commitments from VERIFIED_FINAL rows only
+        run: python3 scripts/settle_ledger.py
+
+      - name: Recompute strategy leaderboard & fee-drag benchmarks
+        run: python3 scripts/backtest_and_rank.py
+
+      - name: Verify freshness, provenance, ledger chain & zero-secret gates
+        run: python3 scripts/validate_gates.py
+
+      - name: Commit updated data snapshots if changed
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore(data): automated NBA refresh, injury archive & ledger settlement"
+            git push
+          else
+            echo "No data changes to commit."
+          fi

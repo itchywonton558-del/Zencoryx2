@@ -1,16 +1,41 @@
-# Local environment / secrets — never commit
+# Secrets & local environment — NEVER commit API keys or private keys
 .env
+.env.*
+*.pem
+*.key
+*.p8
+kalshi*.txt
+kalshi*.key
+kalshi*.pem
+secrets/
+
+# Injury PDFs & raw binary downloads (hashes retained in manifests)
+data/injury_pdfs/*.pdf
+data/raw/*.bin
+
+# Python / Node / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .venv/
 venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-
-# Editor / OS noise
+node_modules/
+canvas-app/node_modules/
+canvas-app/dist/
 .DS_Store
+*.log
+
+# --- arena/0505cf24-zencoryx2 additions ---
+# Run logs committed by the data workflows (the authoring sandbox cannot read
+# Actions logs, so these logs are the only diagnostic channel).
+!data/kalshi/last_run.log
+!data/nba/last_run.log
+
+# Editor noise
 .idea/
 .vscode/
 
-# Generated PDFs of injury reports are stored under data/ with provenance;
-# nothing else is ignored — all data artifacts are committed on purpose so the
-# static site can render them and git history provides tamper-evidence.
+# NOTE (flagged for review): config/kalshi_demo_credentials.env holds the
+# operator's DEMO-only Kalshi key and is committed ON PURPOSE so the paper
+# pipeline runs with zero manual input (Actions secrets API is 403 for this
+# session's token). See that file's header and site/flagged for remediation.

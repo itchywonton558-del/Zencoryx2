@@ -1,0 +1,27 @@
+name: Verified Dec 16 Decision Lab CI
+
+on:
+  push:
+    branches: ["main", "arena/**"]
+    paths: ["lab/**", ".github/workflows/lab-ci.yml"]
+  pull_request:
+    paths: ["lab/**", ".github/workflows/lab-ci.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify_lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build deterministic lab data bundle
+        run: python3 lab/scripts/build_site.py
+      - name: Run lab unit tests (13 tests)
+        run: python3 -m unittest discover -s lab/tests -v
+      - name: Run lab integrity, secret & surface separation audit
+        run: python3 lab/scripts/check_site.py

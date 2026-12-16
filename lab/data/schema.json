@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "datasets": {
+    "arenas": {
+      "path": "data/arenas.json",
+      "primary_key": "team",
+      "required_fields": ["team", "team_name", "team_id", "arena", "city", "lat", "lon", "source_url", "coord_source_url"],
+      "expected_rows": 30
+    },
+    "team_stats": {
+      "path": "data/team_stats.json",
+      "primary_key": "team",
+      "required_fields": ["team", "team_id", "gp", "w", "l", "home_w", "home_l", "road_w", "road_l", "off_rtg", "def_rtg", "net_rtg", "pace", "pts", "opp_pts", "source_url"],
+      "expected_rows": 30
+    },
+    "verified_slate": {
+      "path": "data/verified_slate.json",
+      "primary_key": "game_id",
+      "required_fields": ["game_id", "date", "tip_et", "away", "home", "status", "source_url"],
+      "freshness_sla_minutes": 360
+    },
+    "games": {
+      "path": "data/games.json",
+      "primary_key": "game_id",
+      "required_fields": ["game_id", "date", "away", "home", "status", "away_score", "home_score", "quarter_scores", "source_url"],
+      "settlement_rule": "Settle strictly when status == 'Final' and quarter sum equals final score."
+    },
+    "injuries": {
+      "path": "data/injuries/2026-12-16_0130AM_ET.json",
+      "required_fields": ["revision_time_et", "retrieved_at_utc", "source_url", "entries"],
+      "diff_rule": "Compare adjacent archived PDF parses keyed by (game_date, matchup, team, normalized_player_name)."
+    },
+    "preregistrations": {
+      "path": "data/preregistrations/*.json",
+      "required_fields": ["strategy_id", "frozen_at_utc", "signal", "thresholds", "universe", "decision_time", "exact_settlement_rule", "sha256_hash", "gate_status"]
+    },
+    "ledger": {
+      "path": "data/ledger/picks.jsonl",
+      "required_fields": ["seq", "prev_hash", "record_type", "timestamp_utc", "payload", "sha256_hash"],
+      "tamper_rule": "Each entry's sha256_hash covers canonical JSON of seq, prev_hash, record_type, timestamp_utc, payload."
+    }
+  }
+}

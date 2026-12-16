@@ -1,3 +1,6 @@
-cryptography>=42.0
-requests>=2.31
+# Optional runtime dependencies for live authenticated Kalshi REST/WebSocket access.
+# The core pipeline, math models, ledger, validator, and unit tests use Python 3.11+ stdlib only.
+cryptography>=42.0.0
+requests>=2.31.0
+websockets>=12.0
 pypdf>=4.0

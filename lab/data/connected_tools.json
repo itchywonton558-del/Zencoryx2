@@ -1,0 +1,69 @@
+{
+  "checked_at_utc": "2026-12-16T06:46:00Z",
+  "user_policy": "Use only GitHub for these sessions (do not modify or deploy Zencoryx1 Vercel projects).",
+  "tools": [
+    {
+      "name": "GitHub",
+      "slug": "github",
+      "status": "active_via_cli",
+      "connector_state": "unsupported",
+      "limitation": "Arena connector slug 'github' is unsupported; git and gh CLI are authenticated as itchywonton558-del. Repository secrets endpoint returned HTTP 403 (Resource not accessible by integration).",
+      "manual_action": "Audit Actions secrets manually in GitHub repo settings when rotating Kalshi credentials.",
+      "source_url": "https://docs.github.com/en/pages"
+    },
+    {
+      "name": "Vercel",
+      "slug": "vercel",
+      "status": "enabled_unused_by_policy",
+      "connector_state": "enabled",
+      "limitation": "Connected to team 'vercx' (hobby plan). Existing projects belong to Zencoryx1; zero Zencoryx2 project exists. Intentionally not modified per GitHub-only session constraint.",
+      "manual_action": "Keep unused unless user explicitly lifts the GitHub-only restriction and specifies target project.",
+      "source_url": "https://vercel.com/docs"
+    },
+    {
+      "name": "Supabase",
+      "slug": "supabase",
+      "status": "disconnected",
+      "connector_state": "disconnected",
+      "limitation": "Cannot store historical snapshots, tick-level Kalshi orderbook history, or append-only DB ledger rows remotely.",
+      "manual_action": "Connect Supabase if you want Postgres time-series persistence beyond GitHub JSON/JSONL artifacts.",
+      "source_url": "https://supabase.com/docs"
+    },
+    {
+      "name": "Linear",
+      "slug": "linear",
+      "status": "disconnected",
+      "connector_state": "disconnected",
+      "limitation": "Cannot auto-file data-quality discrepancy tickets (e.g., Wembanyama recap mismatch, PHI arena rename).",
+      "manual_action": "Connect Linear or keep tracking issues via GitHub Issues / review.html.",
+      "source_url": "https://linear.app/docs"
+    },
+    {
+      "name": "Notion",
+      "slug": "notion",
+      "status": "disconnected",
+      "connector_state": "disconnected",
+      "limitation": "Cannot mirror executive memos or strategy pre-registration dossiers to a Notion workspace.",
+      "manual_action": "Connect Notion if desired; canonical copies live in data/preregistrations/ and GitHub Pages.",
+      "source_url": "https://developers.notion.com/"
+    },
+    {
+      "name": "Google Docs",
+      "slug": "google_docs",
+      "status": "disconnected",
+      "connector_state": "disconnected",
+      "limitation": "Cannot export narrative daily slate briefs to Google Docs automatically.",
+      "manual_action": "Connect Google Docs if collaborative editing outside GitHub PRs is needed.",
+      "source_url": "https://developers.google.com/docs/api"
+    },
+    {
+      "name": "Google Sheets",
+      "slug": "google_sheets",
+      "status": "disconnected",
+      "connector_state": "disconnected",
+      "limitation": "Cannot sync tabular slate/ledger exports to Sheets automatically.",
+      "manual_action": "Download data/*.json or CSV exports locally, or connect Google Sheets.",
+      "source_url": "https://developers.google.com/sheets/api"
+    }
+  ]
+}

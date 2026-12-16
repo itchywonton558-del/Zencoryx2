@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projection Surface — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="data.html">Data &amp; Arenas</a>
+        <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Projection Surface <span class="badge badge-proj">Safe to Publish · No Bets</span></h1>
+        <p class="subtitle">
+          Descriptive model outputs only — <strong>never wager picks</strong>. Two independent estimators produce every row:
+          <strong>Estimator A</strong> (Possessions × PPP from NBA Advanced ratings) and <strong>Estimator B</strong> (EB-shrunk Traditional/Opponent scoring).
+          <strong>Estimator disagreement is the headline primary confidence signal;</strong> the 50/50 blend sits underneath.
+        </p>
+      </div>
+      <a class="btn" href="bet.html">View Gated Bet Surface →</a>
+    </div>
+
+    <div class="banner banner-proj">
+      <strong>Pinned Home-Court Advantage &amp; Market Anchor Status:</strong>
+      <span id="hca-banner">Loading league baselines…</span>
+      Totals are strictly modeled as <code>projected_possessions × (home_ppp + away_ppp)</code> in Estimator A — never averaged scoring totals.
+      Market-anchored prior is currently <strong>BLOCKED</strong> (no verified closing lines or 150-game OOS log-loss history ingested yet).
+    </div>
+
+    <section class="panel">
+      <h2>Estimator Disagreement Visual — 2026-12-16 Slate (13 Games)</h2>
+      <p class="panel-desc">Max disagreement across projected total and margin between Estimator A and Estimator B. Green ≤ 1.5 pts (high agreement), amber 1.5–3.5 pts, red &gt; 3.5 pts (high disagreement).</p>
+      <div class="chart-box" id="disagreement-chart">Loading chart…</div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#0d6e4f"></span>HIGH_AGREEMENT (≤ 1.5 pts)</span>
+        <span class="legend-item"><span class="swatch" style="background:#d97706"></span>MODERATE (1.5–3.5 pts)</span>
+        <span class="legend-item"><span class="swatch" style="background:#b91c1c"></span>HIGH_DISAGREEMENT (&gt; 3.5 pts)</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2026-12-16 Official Slate (13 Games) <span class="badge badge-info">Pre-Tip SHA-256 Sealed</span></h2>
+      <div class="controls">
+        <input type="search" id="filter-proj" placeholder="Filter team (e.g., BOS, LAL, PHI)…" />
+        <select id="filter-tier">
+          <option value="ALL">All disagreement tiers</option>
+          <option value="HIGH_AGREEMENT">High Agreement (≤1.5)</option>
+          <option value="MODERATE_DISAGREEMENT">Moderate (1.5–3.5)</option>
+          <option value="HIGH_DISAGREEMENT">High Disagreement (&gt;3.5)</option>
+        </select>
+        <button id="toggle-slate" class="active" data-slate="dec16">Dec 16 (13)</button>
+        <button id="toggle-slate-next" data-slate="next">Dec 17–19 (19)</button>
+      </div>
+      <div class="table-wrap">
+        <table id="proj-table">
+          <thead>
+            <tr>
+              <th>Date / Tip ET</th>
+              <th>Matchup &amp; Arena</th>
+              <th>Headline Disagreement (ΔTot / ΔMgn)</th>
+              <th class="num">Blend Total &amp; Home Margin (Underneath)</th>
+              <th>Est A (Poss×PPP) vs Est B (EB Box)</th>
+              <th>Rotation Availability (Own Col)</th>
+              <th>Rest / B2B / Travel</th>
+              <th>Luck Gate &amp; Anchor</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="proj-tbody">
+            <tr><td colspan="9">Loading verified projection rows…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:0.65rem">
+        Note: Injury status counts reflect the <code>2026-12-16 01:30 AM ET</code> official NBA PDF (excluding G-League / Two-Way assignments from the injury count).
+        <code>CLE</code> and <code>SAS</code> are B2B teams with <code>NOT YET SUBMITTED</code> status at snapshot time. Travel miles use sourced Haversine great-circle arena coordinates only when the team's prior game falls inside the Dec 14–19 rolling window.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Methodology Notes &amp; Reference Sources</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Formula / Rule</th><th>Official Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Estimator A (Poss × PPP)</td>
+              <td><code>proj_poss = (pace_H × pace_A) / league_pace</code>; <code>home_ppp = (OffRtg_H × DefRtg_A) / league_ortg / 100</code></td>
+              <td><a class="src-link" href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">NBA Team Advanced ↗</a></td>
+            </tr>
+            <tr>
+              <td>Estimator B (EB Box-Score)</td>
+              <td>15% Empirical-Bayes shrinkage of team PPG &amp; OppPPG toward league average, multiplicative scoring ratio</td>
+              <td><a class="src-link" href="https://www.nba.com/stats/teams/traditional" target="_blank" rel="noopener">NBA Team Traditional ↗</a></td>
+            </tr>
+            <tr>
+              <td>Pinned HCA</td>
+              <td><code>Φ⁻¹(home_win_rate) × 13.0</code> directly measured from standings — never freely fitted</td>
+              <td><a class="src-link" href="https://www.nba.com/standings" target="_blank" rel="noopener">NBA Standings ↗</a></td>
+            </tr>
+            <tr>
+              <td>Travel &amp; Fatigue</td>
+              <td>Great-circle Haversine distance across 30 sourced arenas + B2B / 3-in-4 flags from rolling slate</td>
+              <td><a class="src-link" href="https://www.nba.com/news/all-30-nba-arenas-by-team" target="_blank" rel="noopener">NBA 30 Arenas ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Projection Surface ONLY — completely separated from the gated Bet Surface. Every row cites an official HTTPS source.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let bundleData = null;
+    let activeSlate = "dec16";
+
+    function tierBadge(tier) {
+      if (tier === "HIGH_AGREEMENT") return `<span class="badge badge-proj">HIGH AGREE</span>`;
+      if (tier === "MODERATE_DISAGREEMENT") return `<span class="badge badge-warn">MODERATE</span>`;
+      return `<span class="badge badge-danger">HIGH DISAGREE</span>`;
+    }
+
+    function renderChart(rows) {
+      const w = 920, h = 250, padL = 46, padR = 20, padT = 18, padB = 64;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxVal = Math.max(5.0, ...rows.map((r) => Math.max(r.headline_disagreement.total_pts, r.headline_disagreement.margin_pts)));
+      const bw = plotW / rows.length;
+      const yOf = (v) => padT + plotH - (v / maxVal) * plotH;
+
+      const bars = rows.map((r, i) => {
+        const val = Math.max(r.headline_disagreement.total_pts, r.headline_disagreement.margin_pts);
+        const col = r.headline_disagreement.tier === "HIGH_AGREEMENT" ? "#0d6e4f"
+          : (r.headline_disagreement.tier === "MODERATE_DISAGREEMENT" ? "#d97706" : "#b91c1c");
+        const x = padL + i * bw + bw * 0.16;
+        const barW = bw * 0.68;
+        const y = yOf(val);
+        return `
+          <g>
+            <title>${NBALab.esc(r.matchup)}: ΔTot=${r.headline_disagreement.total_pts}, ΔMgn=${r.headline_disagreement.margin_pts} (${r.headline_disagreement.tier})</title>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${(padT + plotH - y).toFixed(1)}" rx="3" fill="${col}" opacity="0.88" />
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">${val.toFixed(1)}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(28 ${(x + barW / 2).toFixed(1)} ${padT + plotH + 16})">${NBALab.esc(r.matchup)}</text>
+          </g>`;
+      }).join("");
+
+      const grid = [0, 1.5, 3.5, Math.ceil(maxVal)].map((g) => {
+        const y = yOf(g);
+        return `<line x1="${padL}" x2="${w - padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${g === 1.5 || g === 3.5 ? '#94a3b8' : '#e5e7eb'}" stroke-dasharray="${g === 1.5 || g === 3.5 ? '4,3' : ''}" />
+                <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#6b7280">${g.toFixed(1)}</text>`;
+      }).join("");
+
+      document.getElementById("disagreement-chart").innerHTML =
+        `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Estimator disagreement bar chart">
+           ${grid}
+           ${bars}
+           <text x="12" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" fill="#4b5563" transform="rotate(-90 12 ${padT + plotH / 2})">Max |Est A - Est B| (pts)</text>
+         </svg>`;
+    }
+
+    function renderRows() {
+      if (!bundleData) return;
+      const q = document.getElementById("filter-proj").value.trim().toUpperCase();
+      const tier = document.getElementById("filter-tier").value;
+      const srcRows = activeSlate === "dec16" ? bundleData.projections_dec16 : bundleData.projections_dec17_19;
+      const filtered = srcRows.filter((r) => {
+        if (q && !r.matchup.includes(q) && !r.arena.toUpperCase().includes(q)) return false;
+        if (tier !== "ALL" && r.headline_disagreement.tier !== tier) return false;
+        return true;
+      });
+      const tbody = document.getElementById("proj-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9">No games match current filter.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map((r) => {
+        const d = r.headline_disagreement;
+        const b = r.blend;
+        const fa = r.fatigue.away, fh = r.fatigue.home;
+        const ra = r.rotation_availability.away, rh = r.rotation_availability.home;
+        const fatStr = (f) => {
+          const bits = [];
+          if (f.rest_days === null) bits.push("rest:—");
+          else bits.push(`rest:${f.rest_days}d`);
+          if (f.is_b2b) bits.push('<span class="badge badge-warn">B2B</span>');
+          if (f.is_3_in_4) bits.push('<span class="badge badge-danger">3-in-4</span>');
+          if (f.travel_miles !== null) bits.push(`${f.travel_miles}mi`);
+          return `${NBALab.esc(f.team)}: ${bits.join(" ")}`;
+        };
+        const luckHtml = r.luck_flags.length
+          ? `<span class="badge badge-danger">LUCK GATE: ${NBALab.esc(r.luck_flags.join(", "))}</span>`
+          : `<span class="badge badge-proj">In Band</span>`;
+        return `
+          <tr class="${r.luck_flags.length ? 'row-flagged' : ''}">
+            <td><strong>${NBALab.esc(r.date)}</strong><span class="subtext">${NBALab.esc(r.tip_et)} ET · ${NBALab.esc(r.game_id)}</span></td>
+            <td><strong>${NBALab.esc(r.matchup)}</strong><span class="subtext">${NBALab.esc(r.arena)}${r.arena_flag ? ' *' : ''}</span></td>
+            <td>${tierBadge(d.tier)}<span class="subtext mono">ΔTot ${d.total_pts.toFixed(2)} · ΔMgn ${d.margin_pts.toFixed(2)} · Δp ${(d.win_prob_delta*100).toFixed(1)}%</span></td>
+            <td class="num"><strong>${b.total.toFixed(1)}</strong><span class="subtext">${NBALab.esc(r.home)} ${NBALab.numFmt(b.home_margin, 2, true)} (${(b.home_win_prob*100).toFixed(1)}%)</span></td>
+            <td><span class="subtext mono">A: ${r.estimator_a.total.toFixed(1)} / ${NBALab.numFmt(r.estimator_a.home_margin, 1, true)} (${r.estimator_a.projected_possessions} poss)</span><span class="subtext mono">B: ${r.estimator_b.total.toFixed(1)} / ${NBALab.numFmt(r.estimator_b.home_margin, 1, true)}</span></td>
+            <td><span class="subtext"><strong>${NBALab.esc(r.away)}:</strong> ${NBALab.esc(ra.status)}</span><span class="subtext"><strong>${NBALab.esc(r.home)}:</strong> ${NBALab.esc(rh.status)}</span></td>
+            <td><span class="subtext">${fatStr(fa)}</span><span class="subtext">${fatStr(fh)}</span></td>
+            <td>${luckHtml}<span class="subtext">Anchor: BLOCKED (no close line)</span></td>
+            <td>${NBALab.srcLink(r.source_url, "NBA Game")}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    NBALab.loadBundle().then((b) => {
+      bundleData = b;
+      const h = b.pinned_hca;
+      const bl = b.baselines;
+      document.getElementById("hca-banner").textContent =
+        `Measured home win rate ${h.home_wins}-${h.home_losses} = ${(h.measured_home_win_rate*100).toFixed(2)}% (pinned +${h.pinned_hca_pts.toFixed(3)} pts @ SD=13.0) · League pace ${bl.league_pace.toFixed(2)}, ORtg ${bl.league_ortg.toFixed(2)}, PPP ${bl.league_ppp.toFixed(4)}.`;
+      renderChart(b.projections_dec16);
+      renderRows();
+    });
+
+    document.getElementById("filter-proj").addEventListener("input", renderRows);
+    document.getElementById("filter-tier").addEventListener("change", renderRows);
+    const btn16 = document.getElementById("toggle-slate");
+    const btnNext = document.getElementById("toggle-slate-next");
+    btn16.addEventListener("click", () => {
+      activeSlate = "dec16"; btn16.classList.add("active"); btnNext.classList.remove("active"); renderRows();
+    });
+    btnNext.addEventListener("click", () => {
+      activeSlate = "next"; btnNext.classList.add("active"); btn16.classList.remove("active"); renderRows();
+    });
+  </script>
+</body>
+</html>

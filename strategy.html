@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strategy Lab &amp; Correlated Parlay Pricer — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="data.html">Data &amp; Arenas</a>
+        <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Strategy Lab, Frozen Pre-Registrations &amp; Parlay Pricer</h1>
+        <p class="subtitle">
+          Every hypothesis is frozen in a JSON pre-registration file under <code>data/ledger/preregistrations/</code> before the first bet is placed.
+          Correlated combos are priced with measured Gaussian-copula <code>ρ</code> alongside naive independence <code>p₁·p₂</code> and Kalshi <code>KXMVE M=2</code> taker fees.
+        </p>
+      </div>
+      <span class="badge badge-info">4 Pre-Registered · 0 Promoted</span>
+    </div>
+
+    <section class="panel">
+      <h2>Interactive Correlated Parlay / Combo Pricer (<code>ρ</code> vs Naive Independence)</h2>
+      <p class="panel-desc">
+        Demonstrates mathematically why pricing same-game combos as <code>p₁ × p₂</code> fails whenever legs share correlation <code>ρ ≠ 0</code> — and how Kalshi's July 7, 2026 <code>KXMVE</code> fee multiplier (<code>M=2</code> taker / <code>M=1</code> maker) erodes naive edge.
+      </p>
+      <div class="controls">
+        <label>Leg 1 prob (p₁): <strong id="p1-val">0.55</strong> <input id="p1-sl" type="range" min="0.10" max="0.90" step="0.01" value="0.55" /></label>
+        <label>Leg 2 prob (p₂): <strong id="p2-val">0.55</strong> <input id="p2-sl" type="range" min="0.10" max="0.90" step="0.01" value="0.55" /></label>
+        <label>Correlation (ρ): <strong id="rho-val">+0.30</strong> <input id="rho-sl" type="range" min="-0.80" max="0.80" step="0.05" value="0.30" /></label>
+      </div>
+      <div class="grid grid-4">
+        <div class="card"><div class="kpi-label">Naive Product (p₁ × p₂)</div><div class="kpi-value" id="out-naive">30.25%</div><div class="kpi-note">Assumes ρ = 0 (wrong for SGP)</div></div>
+        <div class="card"><div class="kpi-label">Correlated Prob (ρ)</div><div class="kpi-value" id="out-corr">—</div><div class="kpi-note" id="out-lift">Lift vs naive</div></div>
+        <div class="card"><div class="kpi-label">KXMVE Taker Fee (M=2)</div><div class="kpi-value" id="out-tfee">—</div><div class="kpi-note">Breakeven ask: <span id="out-be-t">—</span></div></div>
+        <div class="card"><div class="kpi-label">KXMVE Maker Fee (M=1)</div><div class="kpi-value" id="out-mfee">—</div><div class="kpi-note">Breakeven bid: <span id="out-be-m">—</span></div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">ρ</th>
+              <th class="num">Naive p₁·p₂</th>
+              <th class="num">Correlated P(ρ)</th>
+              <th class="num">Lift %</th>
+              <th class="num">KXMVE Taker M=2</th>
+              <th class="num">KXMVE Maker M=1</th>
+              <th class="num">Breakeven Ask (Taker)</th>
+              <th>Fee Schedule</th>
+            </tr>
+          </thead>
+          <tbody id="parlay-tbody"><tr><td colspan="8">Loading reference grid…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Frozen Pre-Registration Files (<code>data/ledger/preregistrations/</code>)</h2>
+      <p class="panel-desc">Frozen at <code>2026-12-16T06:50:00Z</code> before any settled wager. Editing thresholds after settlement invalidates out-of-sample status and requires a new strategy ID.</p>
+      <div id="prereg-container">Loading pre-registrations…</div>
+    </section>
+
+    <section class="panel">
+      <h2>Research Hypotheses &amp; Source References</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Hypothesis</th><th>Status</th><th>Official Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>STRAT-001</code></td>
+              <td>Possessions × PPP totals anchored to closing line by OOS log-loss weight <code>w*</code></td>
+              <td><span class="badge badge-warn">BLOCKED (no close line)</span></td>
+              <td><a class="src-link" href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">NBA Team Advanced ↗</a></td>
+            </tr>
+            <tr>
+              <td><code>STRAT-002</code></td>
+              <td>Official injury-report flips redistribute top-8 minutes and shift margin/totals before market adjusts</td>
+              <td><span class="badge badge-warn">BLOCKED (logs incomplete)</span></td>
+              <td><a class="src-link" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">NBA Injury Report ↗</a></td>
+            </tr>
+            <tr>
+              <td><code>STRAT-003</code></td>
+              <td>Correlated <code>KXMVE</code> combos misprice <code>ρ</code> relative to naive product net of <code>M=2</code> fees</td>
+              <td><span class="badge badge-warn">BLOCKED (no ρ matrix)</span></td>
+              <td><a class="src-link" href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener">Kalshi Fee PDF ↗</a></td>
+            </tr>
+            <tr>
+              <td><code>STRAT-004</code></td>
+              <td>Unconfirmed ≥ $0.10 Kalshi demo price jumps without news link mean-revert net of spread/fees</td>
+              <td><span class="badge badge-warn">BLOCKED (key rotation)</span></td>
+              <td><a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Kalshi Pro Canvas ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Strategy Research Lab · Pre-registered before first bet · Zero fabricated backtest curves.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function updateParlay() {
+      const p1 = parseFloat(document.getElementById("p1-sl").value);
+      const p2 = parseFloat(document.getElementById("p2-sl").value);
+      const rho = parseFloat(document.getElementById("rho-sl").value);
+      document.getElementById("p1-val").textContent = p1.toFixed(2);
+      document.getElementById("p2-val").textContent = p2.toFixed(2);
+      document.getElementById("rho-val").textContent = (rho >= 0 ? "+" : "") + rho.toFixed(2);
+      const naive = p1 * p2;
+      const joint = NBALab.bivariateNormalCdf(NBALab.normPpf(p1), NBALab.normPpf(p2), rho);
+      const lift = ((joint / naive) - 1) * 100;
+      const tfee = NBALab.kalshiFee(1, joint, 2, 0.07);
+      const mfee = NBALab.kalshiFee(1, joint, 1, 0.0175);
+      document.getElementById("out-naive").textContent = `${(naive * 100).toFixed(2)}%`;
+      document.getElementById("out-corr").textContent = `${(joint * 100).toFixed(2)}%`;
+      document.getElementById("out-lift").textContent = `${lift >= 0 ? "+" : ""}${lift.toFixed(2)}% vs naive`;
+      document.getElementById("out-tfee").textContent = `$${tfee.toFixed(4)}`;
+      document.getElementById("out-be-t").textContent = `$${Math.max(0, joint - tfee).toFixed(4)}`;
+      document.getElementById("out-mfee").textContent = `$${mfee.toFixed(4)}`;
+      document.getElementById("out-be-m").textContent = `$${Math.max(0, joint - mfee).toFixed(4)}`;
+    }
+    ["p1-sl", "p2-sl", "rho-sl"].forEach((id) => document.getElementById(id).addEventListener("input", updateParlay));
+    updateParlay();
+
+    NBALab.loadBundle().then((b) => {
+      document.getElementById("parlay-tbody").innerHTML = b.parlay_rho_reference_grid.map((r) => `
+        <tr>
+          <td class="num mono">${NBALab.numFmt(r.rho, 2, true)}</td>
+          <td class="num mono">${(r.naive_independence_prob * 100).toFixed(2)}%</td>
+          <td class="num mono"><strong>${(r.correlated_prob_rho * 100).toFixed(2)}%</strong></td>
+          <td class="num mono ${r.correlation_lift_pct > 0 ? 'pos' : (r.correlation_lift_pct < 0 ? 'neg' : '')}">${NBALab.numFmt(r.correlation_lift_pct, 2, true)}%</td>
+          <td class="num mono">$${r.kxmve_taker_fee_usd_per_contract.toFixed(4)}</td>
+          <td class="num mono">$${r.kxmve_maker_fee_usd_per_contract.toFixed(4)}</td>
+          <td class="num mono">$${r.breakeven_ask_taker.toFixed(4)}</td>
+          <td>${NBALab.srcLink("https://kalshi.com/docs/kalshi-fee-schedule.pdf", "Fee PDF")}</td>
+        </tr>`).join("");
+
+      document.getElementById("prereg-container").innerHTML = b.preregistrations.map((s) => `
+        <details>
+          <summary><code>${NBALab.esc(s.strategy_id)}</code> — ${NBALab.esc(s.title)} <span class="badge badge-warn">${NBALab.esc(s.status)}</span></summary>
+          <p class="small"><strong>Signal:</strong> ${NBALab.esc(s.signal)}</p>
+          <p class="small"><strong>Universe:</strong> ${NBALab.esc(s.universe)}</p>
+          <p class="small"><strong>Settlement rule:</strong> ${NBALab.esc(s.settlement_rule)}</p>
+          <p class="small"><strong>Thresholds:</strong> <code>${NBALab.esc(JSON.stringify(s.thresholds))}</code></p>
+          <p class="small"><strong>Fee model:</strong> ${NBALab.esc(s.fee_model.series_prefix)} (taker M=${s.fee_model.taker_multiplier}, maker M=${s.fee_model.maker_multiplier}) · ${NBALab.srcLink(s.fee_model.source_url, "Fee PDF")}</p>
+        </details>`).join("");
+    });
+  </script>
+</body>
+</html>

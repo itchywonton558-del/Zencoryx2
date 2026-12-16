@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Live Trading Pro Canvas (SIMULATED REPLAY)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="banner banner-amber" style="position:sticky;top:52px;z-index:30;font-weight:600">
+      <div>&#9888; SIMULATED REPLAY — NOT LIVE KALSHI MARKET DATA. Demonstrates Kalshi Pro Canvas 2/3-col tiled layout, dockable blotter, reciprocal <code>orderbook_fp</code> depth, and <code>≥ $0.10</code> jump context tagging.</div>
+      <span class="badge b-amber">DEMO REPLAY ONLY</span>
+    </div>
+
+    <div class="toolbar flex-between">
+      <div class="toolbar" style="margin:0">
+        <div class="seg" id="topic-tabs"></div>
+        <div class="seg" id="axis-tabs">
+          <button data-axis="seconds">Seconds</button>
+          <button data-axis="minutes">Minutes</button>
+          <button data-axis="hours" class="active">Hours</button>
+        </div>
+        <button class="btn" id="btn-play">&#9654; Play Replay</button>
+        <button class="btn" id="btn-reset">Reset</button>
+      </div>
+      <div class="toolbar" style="margin:0">
+        <span class="xsmall muted">Canvas Layout:</span>
+        <div class="seg" id="layout-toggle">
+          <button data-cols="2" class="active">2-Col</button>
+          <button data-cols="3">3-Col</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="canvas-shell" class="canvas-shell cols-2">
+      <!-- Tile 1: Chart -->
+      <section class="panel" style="min-width:0">
+        <div class="panel-head">
+          <div>
+            <h2 id="chart-title">KXNBAGAME-26DEC16SASTOR-SAS — Simulated Price Series</h2>
+            <span class="xsmall muted">Y-axis pinned strictly to <code>$0.00 – $1.00</code> binary contract price · Diamond markers = <code>|Δp| ≥ $0.10</code></span>
+          </div>
+          <span class="badge b-cyan mono" id="live-price-pill">$0.52</span>
+        </div>
+        <div id="replay-chart" class="svg-wrap"></div>
+        <div id="jump-list" class="mt-2"></div>
+      </section>
+
+      <!-- Tile 2: Reciprocal Orderbook -->
+      <section class="panel" style="min-width:0">
+        <div class="panel-head">
+          <h2>Orderbook (<code>orderbook_fp</code>)</h2>
+          <div class="seg" id="ob-mode">
+            <button data-mode="2sided" class="active">2-Sided</button>
+            <button data-mode="1sided">1-Sided</button>
+            <button data-mode="maker">Maker</button>
+            <button data-mode="taker">Taker</button>
+          </div>
+        </div>
+        <div id="ob-container"></div>
+        <p class="xsmall muted mt-1">Kalshi API returns bid-only arrays (ascending). Every YES ask shown is derived reciprocally as <code>1.00 − NO bid</code>. Source: <a href="https://docs.kalshi.com/api-reference/market/get-market-orderbook" target="_blank" rel="noopener noreferrer">Kalshi orderbook docs ↗</a></p>
+      </section>
+
+      <!-- Tile 3 (visible in 3-col mode): Inline Disabled Ticket -->
+      <section class="panel" id="ticket-panel" style="display:none;min-width:0">
+        <div class="panel-head">
+          <h2>Execution Ticket (Disabled)</h2>
+          <span class="badge b-rose">SERVER-ONLY SIGNING</span>
+        </div>
+        <p class="small muted">Browser JavaScript NEVER holds Ed25519/RSA-PSS private keys. Live Demo/Prod order signing runs exclusively inside <code>scripts/kalshi_client.py</code> via env vars after gates clear.</p>
+        <div class="kv small mt-1">
+          <dt>Target Ticker</dt><dd class="mono" id="tk-ticker">KXNBAGAME-26DEC16SASTOR-SAS</dd>
+          <dt>Auth Headers</dt><dd class="mono xsmall">KALSHI-ACCESS-{KEY,TIMESTAMP,SIGNATURE}</dd>
+          <dt>Demo REST</dt><dd class="mono xsmall">external-api.demo.kalshi.co</dd>
+          <dt>Live WS</dt><dd class="mono xsmall">external-api-ws.demo.kalshi.co</dd>
+        </div>
+        <button class="btn mt-2" style="width:100%" disabled>Submit Order — Locked (Simulated Replay)</button>
+      </section>
+    </div>
+
+    <!-- Dockable Bottom Blotter -->
+    <section class="panel blotter-dock">
+      <div class="panel-head">
+        <div class="seg" id="blotter-tabs">
+          <button data-tab="orders" class="active">Orders (0)</button>
+          <button data-tab="fills">Fills (0)</button>
+          <button data-tab="ledger">Verified Ledger Chain</button>
+        </div>
+        <span class="xsmall muted">Dockable Pro Canvas Blotter · Reference: <a href="https://kalshi.com/pro/help/canvas-workspace" target="_blank" rel="noopener noreferrer">kalshi.com/pro/help/canvas-workspace ↗</a></span>
+      </div>
+      <div id="blotter-body"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("live.html");
+    const D = window.ZENCORYX_DATA;
+    const sim = D.simulated_replay;
+
+    let state = { topic: sim.topics[0], axis: "hours", obMode: "2sided", cols: 2, blotter: "orders", step: null, timer: null };
+
+    // Topic tabs
+    document.getElementById("topic-tabs").innerHTML = sim.topics.map((t, i) =>
+      `<button data-topic="${t.id}" class="${i===0?"active":""}">${ZUI.esc(t.label)}</button>`
+    ).join("");
+    document.querySelectorAll("#topic-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#topic-tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.topic = sim.topics.find(t => t.id === btn.getAttribute("data-topic"));
+        document.getElementById("chart-title").textContent = `${state.topic.ticker} — Simulated Price Series`;
+        document.getElementById("tk-ticker").textContent = state.topic.ticker;
+        renderChart();
+      });
+    });
+
+    document.querySelectorAll("#axis-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#axis-tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.axis = btn.getAttribute("data-axis");
+        state.step = null;
+        renderChart();
+      });
+    });
+
+    document.querySelectorAll("#layout-toggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#layout-toggle button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.cols = Number(btn.getAttribute("data-cols"));
+        const shell = document.getElementById("canvas-shell");
+        shell.className = "canvas-shell cols-" + state.cols;
+        document.getElementById("ticket-panel").style.display = state.cols === 3 ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll("#ob-mode button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ob-mode button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.obMode = btn.getAttribute("data-mode");
+        renderOrderbook();
+      });
+    });
+
+    document.querySelectorAll("#blotter-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#blotter-tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.blotter = btn.getAttribute("data-tab");
+        renderBlotter();
+      });
+    });
+
+    function renderChart() {
+      const ser = sim.series[state.axis];
+      const allPts = ser.points;
+      const offset = state.topic.id === "moneyline" ? 0 : (state.topic.id === "spread_total" ? -0.02 : -0.06);
+      const pts = allPts.slice(0, state.step == null ? allPts.length : state.step).map(p => ({
+        ...p, price: Math.max(0.01, Math.min(0.99, +(p.price + offset).toFixed(2)))
+      }));
+      const last = pts[pts.length - 1] || { price: 0.5 };
+      document.getElementById("live-price-pill").textContent = `$${last.price.toFixed(2)} (SIM)`;
+
+      const W = 740, H = 290, ml = 50, mr = 20, mt = 18, mb = 32;
+      const sx = i => ml + (i / Math.max(1, allPts.length - 1)) * (W - ml - mr);
+      const sy = v => mt + (1 - v) * (H - mt - mb); // $0.00 bottom, $1.00 top
+
+      const yTicks = [0, 0.25, 0.5, 0.75, 1.0].map(v => `
+        <line x1="${ml}" y1="${sy(v).toFixed(1)}" x2="${W-mr}" y2="${sy(v).toFixed(1)}" stroke="${v===0.5?"#334155":"#1c2738"}" stroke-dasharray="${v===0.5?"3 3":"none"}"/>
+        <text x="${ml-8}" y="${(sy(v)+3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">$${v.toFixed(2)}</text>`).join("");
+
+      const xTicks = allPts.map((p, i) => `<text x="${sx(i).toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#64748b" font-size="9.5" font-family="ui-monospace, monospace">${ZUI.esc(p.label)}</text>`).join("");
+      const poly = pts.map((p, i) => `${sx(i).toFixed(1)},${sy(p.price).toFixed(1)}`).join(" ");
+      const area = `${sx(0).toFixed(1)},${sy(0).toFixed(1)} ${poly} ${sx(pts.length-1).toFixed(1)},${sy(0).toFixed(1)}`;
+
+      const jumpTsSet = new Set(ser.jumps.map(j => j.ts));
+      const dots = pts.map((p, i) => {
+        const isJump = jumpTsSet.has(p.ts);
+        const col = isJump ? "#f59e0b" : "#22d3ee";
+        const tip = `[SIMULATED] ${p.label} · $${p.price.toFixed(2)}${isJump ? " · JUMP >= $0.10 (context only)" : ""}`;
+        return isJump
+          ? `<polygon data-tip="${ZUI.esc(tip)}" style="cursor:pointer" points="${sx(i).toFixed(1)},${(sy(p.price)-7).toFixed(1)} ${(sx(i)+7).toFixed(1)},${sy(p.price).toFixed(1)} ${sx(i).toFixed(1)},${(sy(p.price)+7).toFixed(1)} ${(sx(i)-7).toFixed(1)},${sy(p.price).toFixed(1)}" fill="${col}" stroke="#080c12" stroke-width="1.2"/>`
+          : `<circle data-tip="${ZUI.esc(tip)}" style="cursor:pointer" cx="${sx(i).toFixed(1)}" cy="${sy(p.price).toFixed(1)}" r="3.5" fill="${col}"/>`;
+      }).join("");
+
+      document.getElementById("replay-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+        <text x="${W/2}" y="14" text-anchor="middle" fill="rgba(245,158,11,0.7)" font-size="10" font-family="ui-monospace, monospace">SIMULATED REPLAY · NOT LIVE DATA</text>
+        ${yTicks}${xTicks}
+        <polygon points="${area}" fill="rgba(34,211,238,0.08)"/>
+        <polyline points="${poly}" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+        ${dots}
+      </svg>`;
+      ZUI.wireTooltips(document.getElementById("replay-chart"));
+
+      const jEl = document.getElementById("jump-list");
+      if (!ser.jumps.length) {
+        jEl.innerHTML = `<div class="xsmall muted">No simulated moves ≥ $0.10 in the <strong>${state.axis}</strong> window.</div>`;
+      } else {
+        jEl.innerHTML = `<div class="xsmall muted mb-1"><strong>Detected ≥ $0.10 Moves (${ser.jumps.length}):</strong></div>` + ser.jumps.map(j => `
+          <div class="small" style="padding:6px 8px;border:1px solid rgba(245,158,11,0.35);border-radius:6px;background:rgba(245,158,11,0.06);margin-bottom:5px">
+            <span class="badge b-amber">${j.direction} ${ZUI.fmtSigned(j.delta,2)}</span>
+            <strong class="mono">${ZUI.esc(j.label)}</strong> ($${j.from_price.toFixed(2)} → $${j.to_price.toFixed(2)})
+            ${j.context.map(c => `<div class="xsmall muted mt-1">• ${ZUI.esc(c.title)} <span class="badge b-slate">${ZUI.esc(c.relation)}</span> ${ZUI.srcLink(c.source_url, "ref")}</div>`).join("")}
+          </div>`).join("");
+      }
+    }
+
+    function renderOrderbook() {
+      const ob = sim.orderbook_fp;
+      const yesBids = ob.yes_dollars.map(([p,q]) => ({ p:+p, q:+q })).sort((a,b)=>b.p-a.p);
+      const yesAsks = ob.no_dollars.map(([p,q]) => ({ p:+(1 - (+p)).toFixed(2), q:+q })).sort((a,b)=>b.p-a.p);
+      const maxQ = Math.max(...yesBids.map(r=>r.q), ...yesAsks.map(r=>r.q));
+      const bestBid = yesBids[0].p, bestAsk = yesAsks[yesAsks.length-1].p;
+      const spread = (bestAsk - bestBid).toFixed(2);
+      const hdr = `<div class="ob-row muted xsmall" style="font-weight:700"><span>${state.obMode==="maker"?"Limit":"Price"}</span><span style="text-align:right">Qty</span><span style="text-align:right">${state.obMode==="taker"?"Fill Cost":"Total"}</span></div>`;
+      const rowHtml = (r, cls) => {
+        const pct = (r.q / maxQ) * 100;
+        const c3 = state.obMode === "taker" ? `$${(r.p * 100).toFixed(0)}/100` : `$${(r.p * r.q).toFixed(0)}`;
+        return `<div class="ob-row ${cls}"><div class="ob-bar" style="width:${pct.toFixed(1)}%"></div><span style="color:${cls==="ob-bid"?"var(--emerald)":"var(--rose)"}">$${r.p.toFixed(2)}</span><span style="text-align:right">${r.q}</span><span style="text-align:right" class="muted">${c3}</span></div>`;
+      };
+      if (state.obMode === "1sided") {
+        document.getElementById("ob-container").innerHTML = hdr + yesBids.map(r => rowHtml(r, "ob-bid")).join("") + `<div class="ob-spread">YES Bids Only · Best $${bestBid.toFixed(2)}</div>`;
+      } else {
+        document.getElementById("ob-container").innerHTML = hdr + yesAsks.map(r => rowHtml(r, "ob-ask")).join("") +
+          `<div class="ob-spread">Spread $${spread} · Mid $${((bestAsk+bestBid)/2).toFixed(2)} · <strong>SIM</strong></div>` +
+          yesBids.map(r => rowHtml(r, "ob-bid")).join("");
+      }
+    }
+
+    function renderBlotter() {
+      const el = document.getElementById("blotter-body");
+      if (state.blotter === "orders" || state.blotter === "fills") {
+        el.innerHTML = `<div class="muted small" style="padding:10px 0">Zero ${state.blotter} — execution is fail-closed locked (simulated replay mode, zero live API keys loaded).</div>`;
+      } else {
+        el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Seq</th><th>Type</th><th>Timestamp</th><th>Summary</th><th>SHA-256</th></tr></thead><tbody>` +
+          D.ledger.slice(-6).reverse().map(r => `<tr><td class="mono">#${r.seq}</td><td><span class="badge b-cyan">${ZUI.esc(r.record_type)}</span></td><td class="mono xsmall">${ZUI.esc(r.timestamp_utc)}</td><td class="xsmall muted">${ZUI.esc(r.payload.matchup || r.payload.strategy_id || r.payload.project)}</td><td class="mono xsmall">${ZUI.esc(r.sha256_hash.slice(0,16))}…</td></tr>`).join("") +
+          `</tbody></table></div>`;
+      }
+    }
+
+    document.getElementById("btn-play").addEventListener("click", () => {
+      if (state.timer) { clearInterval(state.timer); state.timer = null; document.getElementById("btn-play").textContent = "▶ Play Replay"; return; }
+      const total = sim.series[state.axis].points.length;
+      state.step = 2;
+      document.getElementById("btn-play").textContent = "❚❚ Pause";
+      state.timer = setInterval(() => {
+        renderChart();
+        if (state.step >= total) { clearInterval(state.timer); state.timer = null; document.getElementById("btn-play").textContent = "▶ Play Replay"; }
+        else state.step++;
+      }, 650);
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      document.getElementById("btn-play").textContent = "▶ Play Replay";
+      state.step = null;
+      renderChart();
+    });
+
+    renderChart();
+    renderOrderbook();
+    renderBlotter();
+  </script>
+</body>
+</html>

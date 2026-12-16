@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Injury Intelligence &amp; Minutes Redistribution</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Injury Intelligence &amp; Top-8 Minutes Redistribution</h1>
+      <p>Official NBA Injury Report snapshot <code>2026-12-16 01:30 AM ET</code> with PDF page-break continuation rows cleanly merged, automated diffing against the <code>12/15 08:30 PM ET</code> excerpt, Boston Celtics rotation redistribution modeling, and 8 ESPN player game logs.</p>
+    </div>
+
+    <div id="diff-alert" class="banner banner-amber"></div>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>BOS Top-8 Minutes Redistribution (Derrick White Doubtful — Rest)</h2>
+          <span class="badge b-cyan mono">Pool: 30.3 MPG → 240.0 min</span>
+        </div>
+        <div id="bos-chart" class="svg-wrap mb-1"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Player</th><th>Role</th><th class="r">Base MPG</th><th class="r">+ Added</th><th class="r">Proj. Min</th><th class="r">Share %</th></tr>
+            </thead>
+            <tbody id="bos-tbody"></tbody>
+          </table>
+        </div>
+        <p class="xsmall muted mt-1">Baseline roster MPG verbatim from <a href="https://www.nba.com/stats/team/1610612738/players-traditional" target="_blank" rel="noopener noreferrer">nba.com/stats/team/1610612738/players-traditional ↗</a>. Allocation rule: 75% of absent minutes redistribute proportionally to active top-8 (capped softly at 38.5 min), 25% to replacement bench, rescaled to 240.0 team minutes.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Official Revision Timeline &amp; Deadlines</h2>
+          <a href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener noreferrer" class="pill-link">NBA Index ↗</a>
+        </div>
+        <div id="rev-timeline" class="mb-2"></div>
+        <div class="panel-head">
+          <h3>8 Key Injury-Report Players (ESPN 2026-27 Logs)</h3>
+          <select id="player-sel"></select>
+        </div>
+        <div id="player-detail"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Complete Dec 16 Official Injury Report (<span id="inj-count"></span> rows)</h2>
+        <div class="toolbar" style="margin:0">
+          <select id="inj-team"><option value="">All teams</option></select>
+          <select id="inj-status">
+            <option value="">All statuses</option>
+            <option value="Out">Out</option>
+            <option value="Doubtful">Doubtful</option>
+            <option value="Questionable">Questionable</option>
+            <option value="Probable">Probable</option>
+            <option value="Available">Available</option>
+            <option value="NOT YET SUBMITTED">NOT YET SUBMITTED</option>
+          </select>
+          <input type="search" id="inj-search" placeholder="Search player or reason..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Tip (ET)</th><th>Matchup</th><th>Team</th><th>Player</th><th>Status</th><th>Reason (continuations merged)</th><th>Source</th></tr>
+          </thead>
+          <tbody id="inj-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("injuries.html");
+    const D = window.ZENCORYX_DATA;
+    const diff = D.injury_diff;
+    const anoms = diff.spelling_anomalies || [];
+
+    document.getElementById("diff-alert").innerHTML = anoms.length
+      ? `<div><strong>AUTOMATED DIFF ALERT (REV-05):</strong> Caught <code>${anoms.length}</code> fuzzy spelling drift(s) between <code>${ZUI.esc(diff.prev_revision_et)}</code> and <code>${ZUI.esc(diff.curr_revision_et)}</code>: ` +
+        anoms.map(a => `<strong>${ZUI.esc(a.prev_name)}</strong> → <strong>${ZUI.esc(a.curr_name)}</strong> (${a.team}, similarity ${a.similarity}, status unchanged: ${a.curr_status}). Always key historical joins by <code>player_id</code>.`).join(" ") +
+        `</div>${ZUI.srcLink(diff.curr_source_url, "01:30 AM PDF")}`
+      : `<div>No spelling drifts detected between latest PDF snapshots.</div>`;
+
+    // Revision timeline
+    document.getElementById("rev-timeline").innerHTML = D.injuries.archived_revisions.map(r => `
+      <div class="flex-between small" style="padding:5px 0;border-bottom:1px solid var(--border)">
+        <span class="mono">${ZUI.esc(r.revision_time_et)}</span>
+        ${ZUI.srcLink(r.url, "PDF")}
+      </div>`).join("") + `<p class="xsmall muted mt-1">01:15 AM vs 01:30 AM ET PDFs have 0 status diffs. <code>CLE</code> &amp; <code>SAS</code> remain <code>NOT YET SUBMITTED</code> (B2B2 deadline: 1:00 PM local game day).</p>`;
+
+    // BOS Minutes Redistribution table + SVG stacked bar
+    const bos = D.computed.bos_minutes_redistribution;
+    document.getElementById("bos-tbody").innerHTML = bos.rotation_rows.map(r => `<tr>
+      <td><strong>${ZUI.esc(r.player)}</strong></td>
+      <td><span class="badge ${r.role==="Top-8 Active"?"b-cyan":"b-slate"}">${ZUI.esc(r.role)}</span></td>
+      <td class="r mono">${ZUI.fmtNum(r.baseline_mpg,1)}</td>
+      <td class="r mono" style="color:var(--emerald)">+${ZUI.fmtNum(r.replacement_added_min,1)}</td>
+      <td class="r mono"><strong>${ZUI.fmtNum(r.projected_min,1)}</strong></td>
+      <td class="r mono muted">${ZUI.fmtNum(r.projected_share_pct,1)}%</td>
+    </tr>`).join("") + `<tr style="background:#0d131e"><td colspan="4"><strong>Total Team Minutes Check</strong></td><td class="r mono"><strong>${ZUI.fmtNum(bos.projected_minutes_sum,1)}</strong></td><td class="r mono">100.0%</td></tr>`;
+
+    const W = 540, rowH = 21, ml = 128, mr = 36, mt = 14, mb = 18;
+    const H = mt + mb + bos.rotation_rows.length * rowH;
+    const sx = m => (m / 42) * (W - ml - mr);
+    document.getElementById("bos-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">` +
+      bos.rotation_rows.map((r, i) => {
+        const y = mt + i * rowH;
+        const bw = sx(r.baseline_mpg), aw = sx(Math.max(0, r.projected_min - r.baseline_mpg));
+        const tip = `${r.player}: base ${r.baseline_mpg}m + ${ZUI.fmtNum(r.projected_min-r.baseline_mpg,1)}m → ${r.projected_min}m (${r.projected_share_pct}%)`;
+        return `<g data-tip="${ZUI.esc(tip)}" style="cursor:pointer">
+          <text x="${ml-6}" y="${y+13}" text-anchor="end" fill="#cbd5e1" font-size="9.5" font-family="ui-monospace, monospace">${ZUI.esc(r.player.split(" ").slice(-1)[0])}</text>
+          <rect x="${ml}" y="${y+3}" width="${bw.toFixed(1)}" height="12" fill="#22d3ee" rx="2"/>
+          <rect x="${(ml+bw).toFixed(1)}" y="${y+3}" width="${aw.toFixed(1)}" height="12" fill="#10b981" rx="2"/>
+          <text x="${(ml+bw+aw+5).toFixed(1)}" y="${y+13}" fill="#93a4bc" font-size="9" font-family="ui-monospace, monospace">${r.projected_min}m</text>
+        </g>`;
+      }).join("") +
+      `<text x="${ml}" y="${H-3}" fill="#64748b" font-size="9" font-family="ui-monospace, monospace">■ Baseline MPG   ■ Redistributed (+30.3m White pool)</text></svg>`;
+    ZUI.wireTooltips(document.getElementById("bos-chart"));
+
+    // ESPN Player logs
+    const pLogs = D.player_logs.injury_report_player_logs || [];
+    const pSel = document.getElementById("player-sel");
+    pSel.innerHTML = pLogs.map((p, i) => `<option value="${i}">${ZUI.esc(p.player)} (${ZUI.esc(p.team)})</option>`).join("");
+    function renderPlayer() {
+      const p = pLogs[Number(pSel.value)] || {};
+      const avg = p.season_avg || {};
+      const games = p.recent_games || [];
+      const src = p.source_url || "https://www.espn.com/nba/";
+      const kv = `<div class="flex-between mb-1"><div><strong>${ZUI.esc(p.player)}</strong> · ${ZUI.esc(p.team)} ${ZUI.statusBadge(p.injury_status_dec16 || "")}</div>${ZUI.srcLink(src, "ESPN Log")}</div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px">
+          <div class="card panel-tight"><div class="kpi-label">MIN</div><div class="mono" style="font-size:16px;font-weight:700">${avg.min != null ? avg.min : "—"}</div></div>
+          <div class="card panel-tight"><div class="kpi-label">PTS</div><div class="mono" style="font-size:16px;font-weight:700">${avg.pts != null ? avg.pts : "—"}</div></div>
+          <div class="card panel-tight"><div class="kpi-label">REB</div><div class="mono" style="font-size:16px;font-weight:700">${avg.reb != null ? avg.reb : "—"}</div></div>
+          <div class="card panel-tight"><div class="kpi-label">AST</div><div class="mono" style="font-size:16px;font-weight:700">${avg.ast != null ? avg.ast : "—"}</div></div>
+        </div>`;
+      if (!games.length) {
+        document.getElementById("player-detail").innerHTML = kv + `<div class="banner banner-amber small" style="margin:0">No verified 2026-27 game log rows retrieved (<code>recent_games: []</code>). Intentionally blank rather than fabricating logs. ${p.note ? ZUI.esc(p.note) : ""}</div>`;
+      } else {
+        document.getElementById("player-detail").innerHTML = kv + `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Opp</th><th>Res</th><th class="r">MIN</th><th class="r">PTS</th><th class="r">REB</th><th class="r">AST</th></tr></thead><tbody>` +
+          games.map(g => `<tr><td class="mono xsmall">${ZUI.esc(g.date)}</td><td class="mono small">${ZUI.esc(g.opp)}</td><td class="xsmall">${ZUI.esc(g.result || g.score || "—")}</td><td class="r mono">${g.min}</td><td class="r mono"><strong>${g.pts}</strong></td><td class="r mono">${g.reb}</td><td class="r mono">${g.ast}</td></tr>`).join("") +
+          `</tbody></table></div>`;
+      }
+    }
+    pSel.addEventListener("change", renderPlayer);
+    renderPlayer();
+
+    // Full Injury Report table
+    const entries = D.injuries.entries.filter(e => e.game_date === "2026-12-16");
+    const teamSel = document.getElementById("inj-team");
+    [...new Set(entries.map(e => e.team))].sort().forEach(t => {
+      const o = document.createElement("option"); o.value = t; o.textContent = t; teamSel.appendChild(o);
+    });
+    function renderInj() {
+      const t = teamSel.value, s = document.getElementById("inj-status").value, q = document.getElementById("inj-search").value.trim().toLowerCase();
+      const rows = entries.filter(e => {
+        if (t && e.team !== t) return false;
+        if (s && e.status !== s) return false;
+        if (q && !(`${e.player||""} ${e.reason||""} ${e.matchup} ${e.team}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById("inj-count").textContent = rows.length;
+      document.getElementById("inj-tbody").innerHTML = rows.map(e => `<tr class="${e.status==="NOT YET SUBMITTED"?"row-warn":(/Champagne/.test(e.player||"")?"row-alert":"")}">
+        <td class="mono xsmall">${ZUI.esc(e.game_date)}</td>
+        <td class="mono xsmall">${ZUI.esc(e.game_time_et)}</td>
+        <td class="mono small">${ZUI.esc(e.matchup)}</td>
+        <td><strong>${ZUI.esc(e.team)}</strong></td>
+        <td>${e.player ? ZUI.esc(e.player) : '<span class="dim">—</span>'}</td>
+        <td>${ZUI.statusBadge(e.status)}</td>
+        <td class="xsmall muted">${ZUI.esc(e.reason)}</td>
+        <td>${ZUI.srcLink(D.injuries.source_url, "PDF")}</td>
+      </tr>`).join("");
+    }
+    ["inj-team","inj-status"].forEach(id => document.getElementById(id).addEventListener("change", renderInj));
+    document.getElementById("inj-search").addEventListener("input", renderInj);
+    renderInj();
+  </script>
+</body>
+</html>
