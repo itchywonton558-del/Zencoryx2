@@ -302,6 +302,33 @@ class SyncCaptureTest(unittest.TestCase):
     def test_open_series_defaults_to_the_strategy_universe(self):
         self.assertIn("KXNBAGAME", ks.OPEN_SERIES)
 
+    def test_snapshot_row_keeps_fractional_contract_counts(self):
+        """`*_fp` is a fractional CONTRACT COUNT, not a value scaled by 100.
+
+        Dividing by 100 made a 254.80-contract touch read as 2.548, so the
+        frozen H1/H1b `min_no_depth: 50` gate could never pass.
+        """
+        raw = {"ticker": "T", "yes_bid_size_fp": 254.80,
+               "yes_ask_size_fp": 96.98, "volume_fp": 29974.00,
+               "open_interest_fp": 1087.67, "yes_ask_dollars": "0.4000",
+               "no_ask_dollars": "0.6100", "result": "", "close_time": "x"}
+        row = ks.snapshot_market_row(raw)
+        self.assertEqual(row["yes_bid_size"], 254.80)
+        self.assertEqual(row["no_ask_size"], 254.80)   # NO ask == YES bid
+        self.assertEqual(row["yes_ask_size"], 96.98)
+        self.assertEqual(row["volume"], 29974.00)
+        self.assertEqual(row["open_interest"], 1087.67)
+        self.assertAlmostEqual(row["yes_ask"], 0.4)
+        self.assertAlmostEqual(row["no_ask"], 0.61)
+
+    def test_snapshot_row_leaves_unconfirmed_values_blank(self):
+        row = ks.snapshot_market_row({"ticker": "T", "yes_ask_dollars": None,
+                                      "no_ask_dollars": "",
+                                      "volume_fp": "not-a-number"})
+        self.assertIsNone(row["yes_ask"])
+        self.assertIsNone(row["no_ask"])
+        self.assertIsNone(row["volume"])
+
 
 class LongshotSignalsDiagTest(unittest.TestCase):
     """`longshot_signals` must explain a zero-signal run stage by stage."""

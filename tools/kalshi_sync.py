@@ -27,7 +27,7 @@ import os
 import sys
 import time
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -148,6 +148,50 @@ def merge_by_key(dst: list, src: list, key: str) -> list:
         dst.append(it)
         seen.add(k)
     return dst
+
+
+def _num(v: Any) -> Optional[float]:
+    """Parse a Kalshi numeric field to float; None/'' -> None (never guessed)."""
+    if v is None or v == "":
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def snapshot_market_row(m: dict) -> dict:
+    """Normalise one raw Kalshi market object into a snapshot row.
+
+    UNIT CORRECTION (2026-12-16): ``*_fp`` fields are FRACTIONAL CONTRACT
+    COUNTS, not values scaled by 100. Kalshi returns fixed-point DOLLAR
+    strings (``yes_ask_dollars``) next to fractional contract counts
+    (``yes_ask_size_fp``, ``volume_fp``, ``open_interest_fp``). Dividing them
+    by 100 reported a 254.80-contract touch as 2.548 and made the frozen
+    ``min_no_depth: 50`` gate in H1/H1b unreachable — a permanent, silent
+    zero-signal state. Five other implementations in this repo already read
+    these fields raw (``desk/engine/kalshi.py::count``,
+    ``evidence/pipeline/ingest.py``, ``pipeline/live_capture.py``,
+    ``src/shadow_trader.py``, ``canvas-app/scripts/kalshi_client.py``), and
+    ``evidence/data.html`` documents them as "fractional contract counts".
+    """
+    # NO-ask size == YES-bid size (complementary books).
+    return {
+        "ticker": m.get("ticker"), "title": m.get("title"),
+        "event_ticker": m.get("event_ticker"), "status": m.get("status"),
+        "yes_bid": _num(m.get("yes_bid_dollars")),
+        "yes_ask": _num(m.get("yes_ask_dollars")),
+        "no_bid": _num(m.get("no_bid_dollars")),
+        "no_ask": _num(m.get("no_ask_dollars")),
+        "last_price": _num(m.get("last_price_dollars")),
+        "yes_bid_size": _num(m.get("yes_bid_size_fp")),
+        "yes_ask_size": _num(m.get("yes_ask_size_fp")),
+        "no_ask_size": _num(m.get("yes_bid_size_fp")),
+        "volume": _num(m.get("volume_fp")),
+        "open_interest": _num(m.get("open_interest_fp")),
+        "result": m.get("result"), "close_time": m.get("close_time"),
+        "close_time_dollars_note": None,
+    }
 
 
 def is_nba(event: dict) -> bool:
@@ -470,30 +514,8 @@ def main() -> int:
                  f"https://kalshi.com/markets/{e.get('event_ticker','')}"}
             for e in nba_events[:50]
         ],
-        "markets": [
-            {"ticker": m.get("ticker"), "title": m.get("title"),
-             "event_ticker": m.get("event_ticker"), "status": m.get("status"),
-             # API fields are *_dollars (0-1 scale) / *_fp (x100 fixed point).
-             "yes_bid": m.get("yes_bid_dollars"),
-             "yes_ask": m.get("yes_ask_dollars"),
-             "no_bid": m.get("no_bid_dollars"),
-             "no_ask": m.get("no_ask_dollars"),
-             "last_price": m.get("last_price_dollars"),
-             "yes_bid_size": (float(m["yes_bid_size_fp"]) / 100.0)
-                             if m.get("yes_bid_size_fp") is not None else None,
-             "yes_ask_size": (float(m["yes_ask_size_fp"]) / 100.0)
-                             if m.get("yes_ask_size_fp") is not None else None,
-             # NO-ask depth == YES-bid depth (complementary books).
-             "no_ask_size": (float(m["yes_bid_size_fp"]) / 100.0)
-                            if m.get("yes_bid_size_fp") is not None else None,
-             "volume": (float(m["volume_fp"]) / 100.0)
-                       if m.get("volume_fp") is not None else None,
-             "open_interest": (float(m["open_interest_fp"]) / 100.0)
-                              if m.get("open_interest_fp") is not None else None,
-             "result": m.get("result"), "close_time": m.get("close_time"),
-             "close_time_dollars_note": None}
-            for m in markets[:MAX_SNAPSHOT_MARKETS]
-        ],
+        "markets": [snapshot_market_row(m)
+                    for m in markets[:MAX_SNAPSHOT_MARKETS]],
         "portfolio": portfolio,
         "errors": run_errors,
         "elapsed_s": round(time.time() - t0, 1),
