@@ -13,8 +13,9 @@ Outputs (all under data/live-capture/):
   kalshi_flow_events.json large price jumps (>= $0.10), pre-move order-book liquidity, movement stats
   nba_live_scoreboard.json today's games from ESPN public scoreboard (with quarter scores)
   nba_injury_latest.json  single consistent official 2026-12-16 01:30 ET report + retrieval time
-  desk_snapshot.json      compact feed consumed by the dashboard
-  site_refresh.json       row-shaped copy for data/site_bundle.json.live_capture (final integration)
+  kalshi_orderbooks.json  order-book ladders + depth at touch for open KXNBAGAME contracts
+  desk_snapshot.json      compact feed consumed by the dashboard (includes embedded order-book depth)
+  site_refresh.json       row-shaped copy merged into data/site_bundle.json.live_capture by scripts/run_pipeline.py
 
 Official docs / sources:
   Kalshi REST demo  https://docs.kalshi.com/getting_started/api_environments
@@ -533,6 +534,87 @@ def fetch_injury_reports():
 
 
 # ----------------------------------------------------------------------------- main
+def fetch_orderbook(ticker: str):
+    """GET /markets/{ticker}/orderbook -> normalized ladders. Returns (book, prov)."""
+    url = f"{KALSHI_BASE}/markets/{ticker}/orderbook"
+    r = get_json(url)
+    prov = {"source_url": url, "retrieved_at_utc": r["retrieved_at_utc"], "ok": r["ok"], "http_status": r["status"], "error": r.get("error")}
+    if not r["ok"]:
+        return None, prov
+    ob = (r.get("json") or {}).get("orderbook_fp") or (r.get("json") or {}).get("orderbook") or {}
+    def ladder(key):
+        rows = ob.get(key) or []
+        out = []
+        for item in rows:
+            try:
+                price, qty = float(item[0]), float(item[1])
+            except (TypeError, ValueError, IndexError):
+                continue
+            out.append([round(price, 4), round(qty, 2)])
+        out.sort(key=lambda x: -x[0])
+        return out
+    yes_bids = ladder("yes_dollars") or ladder("yes")
+    no_bids = ladder("no_dollars") or ladder("no")
+    def depth_within(levels, cents=0.05):
+        if not levels:
+            return 0.0
+        top = levels[0][0]
+        return round(sum(q for px, q in levels if px >= top - cents), 2)
+    book = {
+        "market_ticker": ticker,
+        "yes_bids": yes_bids[:10], "no_bids": no_bids[:10],
+        "best_yes_bid": yes_bids[0][0] if yes_bids else None,
+        "best_no_bid": no_bids[0][0] if no_bids else None,
+        "implied_yes_ask": round(1 - no_bids[0][0], 4) if no_bids else None,
+        "implied_no_ask": round(1 - yes_bids[0][0], 4) if yes_bids else None,
+        "contracts_at_yes_touch": yes_bids[0][1] if yes_bids else 0.0,
+        "contracts_at_no_touch": no_bids[0][1] if no_bids else 0.0,
+        "yes_depth_within_5c": depth_within(yes_bids),
+        "no_depth_within_5c": depth_within(no_bids),
+        "retrieved_at_utc": r["retrieved_at_utc"], "source_url": url,
+    }
+    return book, prov
+
+
+def build_site_refresh(snapshot: dict, books: list, injury: dict, kpis: dict, gates: dict) -> dict:
+    """Row-shaped activation record merged into data/site_bundle.json under `live_capture` by
+    scripts/run_pipeline.py (and readable directly by the dashboard pages)."""
+    books_by_ticker = {b["market_ticker"]: b for b in books}
+    markets = []
+    for a in snapshot.get("active_game_markets", []):
+        b = books_by_ticker.get(a["market_ticker"], {})
+        markets.append({
+            "market_ticker": a["market_ticker"], "event_ticker": a["event_ticker"], "event_title": a.get("event_title"),
+            "contract": a.get("contract"), "yes_bid": a.get("yes_bid"), "yes_ask": a.get("yes_ask"),
+            "last_price": a.get("last_price"), "volume": a.get("volume"), "open_interest": a.get("open_interest"),
+            "implied_yes_ask": b.get("implied_yes_ask"), "contracts_at_yes_touch": b.get("contracts_at_yes_touch"),
+            "yes_depth_within_5c": b.get("yes_depth_within_5c"), "no_depth_within_5c": b.get("no_depth_within_5c"),
+            "close_time": a.get("close_time"), "source_url": a.get("source_url"),
+        })
+    return {
+        "generated_at_utc": snapshot.get("captured_at_utc"),
+        "capture_status_url": "data/live-capture/capture_status.json",
+        "desk_snapshot_url": "data/live-capture/desk_snapshot.json",
+        "price_history_url": "data/live-capture/kalshi_price_history.json",
+        "injury_url": "data/live-capture/nba_injury_latest.json",
+        "kpis": kpis,
+        "gates": {k: {"pass": v.get("pass"), "detail": v.get("detail")} for k, v in gates.items()},
+        "errors": snapshot.get("errors", []),
+        "markets": markets,
+        "settled": snapshot.get("settled_markets", []),
+        "price_history": snapshot.get("price_history", []),
+        "flow_events": snapshot.get("flow_events", []),
+        "scoreboard": snapshot.get("scoreboard", []),
+        "injury": {
+            "report_revision_et": injury["meta"].get("report_revision_et"),
+            "retrieved_at_utc": injury["meta"].get("retrieved_at_utc"),
+            "pdf_url": injury["meta"].get("pdf_url"), "rows": len(injury["rows"]),
+            "status_counts": kpis.get("injury_status_counts", {}),
+            "diff": (injury.get("diff") or {}).get("counts"),
+        },
+    }
+
+
 def main() -> int:
     errors, prov = [], []
     all_rows, open_rows, settled_rows = [], [], []
@@ -599,13 +681,22 @@ def main() -> int:
     flow = build_flow_events(history)
     resolutions = build_resolutions(all_rows)
 
-    all_rows_capped = all_rows[:1500]
+    # per-series caps so every series keeps rows (and the committed JSON stays small)
+    SERIES_CAP = {"KXNBAGAME": 400, "KXNBATOTAL": 500, "KXNBASPREAD": 250, "KXNBAPTS": 250}
+    capped, seen_series = [], {}
+    for r in all_rows:
+        st = r.get("series_ticker") or "?"
+        if seen_series.get(st, 0) >= SERIES_CAP.get(st, 200):
+            continue
+        seen_series[st] = seen_series.get(st, 0) + 1
+        capped.append(r)
     write("kalshi_nba_markets.json", {
         "captured_at_utc": now_iso(),
         "environment": "demo", "rest_base": KALSHI_BASE,
-        "series": NBA_SERIES, "count_total": len(all_rows), "count_written": len(all_rows_capped),
-        "note": "Capped at 1500 rows to keep the repository small; events outside the recent window are excluded from this capture (full data remains at the Kalshi demo API).",
-        "markets": all_rows_capped,
+        "series": NBA_SERIES, "count_total": len(all_rows), "count_written": len(capped),
+        "series_written": seen_series,
+        "note": "Per-series row caps keep the repository small; events outside the recent window are excluded from this capture (full data remains at the Kalshi demo API).",
+        "markets": capped,
     })
     write("kalshi_price_history.json", {"captured_at_utc": now_iso(), "series": ["KXNBAGAME"], "events": history})
     resolutions["settled"] = resolutions["settled"][:300]
@@ -701,8 +792,30 @@ def main() -> int:
         "scoreboard": [g for g in games if g.get("date") in (today_s, (today - timedelta(days=1)).isoformat())],
         "injury": {"meta": injury["meta"], "diagnostics": injury.get("diagnostics"), "rows": injury["rows"][:300], "diff": injury.get("diff"), "revisions": injury.get("revisions")},
     }
+    # Order-book liquidity for open KXNBAGAME contracts (contracts available at each price)
+    book_targets = [a["market_ticker"] for a in resolutions["active"]][:40]
+    books, book_prov = [], []
+    for t in book_targets:
+        b, pv = fetch_orderbook(t)
+        book_prov.append(pv)
+        if b:
+            books.append(b)
+    prov.extend(book_prov)
+    write("kalshi_orderbooks.json", {
+        "captured_at_utc": now_iso(), "count": len(books),
+        "note": "orderbook_fp ladders from the Kalshi DEMO API: yes_bids/no_bids are [price, contracts] sorted by price desc. implied_yes_ask = 1 - best no bid.",
+        "books": books,
+    })
+    book_by_ticker = {b["market_ticker"]: b for b in books}
+    for a in snapshot["active_game_markets"]:
+        b = book_by_ticker.get(a["market_ticker"])
+        if b:
+            a["book"] = {k: b[k] for k in ("best_yes_bid", "implied_yes_ask", "contracts_at_yes_touch", "contracts_at_no_touch", "yes_depth_within_5c", "no_depth_within_5c", "yes_bids", "no_bids")}
+            a["book_source_url"] = b["source_url"]
+    snapshot["orderbook_captured"] = len(books)
     write("desk_snapshot.json", snapshot)
-    print(json.dumps({"ok": True, "kpis": kpis, "gates": {k: v["pass"] for k, v in gates.items()}, "errors": errors}, indent=1))
+    write("site_refresh.json", build_site_refresh(snapshot, books, injury, kpis, gates))
+    print(json.dumps({"ok": True, "kpis": kpis, "gates": {k: v["pass"] for k, v in gates.items()}, "errors": errors, "orderbooks": len(books)}, indent=1))
     return 0
 
 
