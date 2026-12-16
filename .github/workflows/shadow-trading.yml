@@ -1,6 +1,6 @@
 name: Shadow trading — simulated strategy tests against live demo quotes
 # Rebuilds the verified Kalshi NBA market map, fetches fresh public demo
-# quotes + trade prints, runs the frozen strategy signals (SK1-SK4), records simulated
+# quotes + trade prints, runs the frozen strategy signals (SK1-SK5), records simulated
 # fills with fees into a hash-chained ledger, settles resolved markets
 # (cross-checked against verified NBA finals), and publishes the performance
 # report consumed by leaderboard.html. No orders are ever sent; no demo
@@ -32,8 +32,22 @@ jobs:
       - name: Install deps (signing + pytest-style test modules from other sessions)
         run: pip install cryptography pytest
       - name: Map + quote + simulated trade + settle + report
-        run: python -m src.shadow_trader --build-map
-        continue-on-error: true
+        # The exit status is recorded rather than swallowed: a hard error must
+        # still fail the run (declared at the end, after the data commit), but it
+        # must not prevent the diagnostics and any settled results from landing.
+        run: |
+          set -o pipefail
+          rc=0
+          python -m src.shadow_trader --build-map 2>&1 | tee -a data/shadow_last_run.log || rc=$?
+          RC="$rc" python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          json.dump({"exit_code": int(os.environ["RC"]),
+                     "recorded_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "command": "python -m src.shadow_trader --build-map"},
+                    open("data/shadow_run_status.json", "w"), indent=1)
+          print("shadow exit_code =", os.environ["RC"])
+          PY
       - name: Verify tamper-evident ledger chain
         run: python -m src.shadow_trader --verify
       - name: Unit tests
@@ -42,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kalshi_series_map.json data/shadow_trades.json data/shadow_quotes.json data/shadow_performance.json 2>/dev/null || true
+          git add data/kalshi_series_map.json data/shadow_trades.json data/shadow_quotes.json data/shadow_performance.json data/shadow_run_status.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No shadow data change this run."
           else
@@ -55,3 +69,17 @@ jobs:
             if [ -z "$ok" ]; then echo "::error::shadow data commit could not be pushed after 5 attempts"; exit 1; fi
           fi
           git log --oneline -2; git status --short | head
+
+      - name: Fail the run if the strategy loop reported an error
+        run: |
+          python - <<'PY'
+          import json, sys
+          try:
+              st = json.load(open("data/shadow_run_status.json"))
+          except Exception as exc:
+              print("::error::shadow run status missing:", exc); sys.exit(1)
+          if st.get("exit_code", 0) != 0:
+              print("::error::shadow trader exit_code =", st.get("exit_code"), "(see data/shadow_last_run.log)")
+              sys.exit(1)
+          print("shadow trader exit_code = 0 — data committed, no silent failure")
+          PY
