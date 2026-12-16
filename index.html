@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NBA Decision Lab — Executive Summary — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
+<title>NBA Decision Lab — Executive Summary · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html" class="active">Overview</a><a href="live.html">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="portfolio.html">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">EVIDENCE-FIRST · PAPER-TRADING ONLY</p><h1>Turn NBA questions into testable decisions.</h1><p>A working system, not a claim of edge: official-data ingestion with provenance, two independent estimators (disagreement is the headline), frozen pre-registrations, a tamper-evident ledger, walk-forward validation gates, and a gated Kalshi-demo paper-trading surface.</p></section>
+<section class="metrics" id="kpis"><article><span>Loading pipeline status…</span></article></section>
+<div class="callout" id="blockers"><strong>Status</strong>Reading <code>data/status.json</code>…</div>
+<section class="grid">
+<article class="panel"><p class="eyebrow">EXECUTIVE SUMMARY</p><h2>What can be concluded today?</h2>
+<p>Only this: the machinery exists and fails closed. Profitability cannot be claimed from this repository until official data flows through the pipeline on GitHub Actions, strategies survive walk-forward tests against the market baseline net of Kalshi fees, and paper trades settle from verified finals. Until then every number on this site is either sourced-and-timestamped from <code>data/*.json</code> or an explicit blank.</p>
+<p>Hypotheses (Strategy Lab) are frozen before their first bet. The projection surface (safe estimates) and the bet surface (gated) are separate pages and never mixed.</p></article>
+<article class="panel"><p class="eyebrow">HOW TO USE (60 SECONDS)</p><h2>Trader workflow</h2>
+<ol><li><a href="live.html">Live Markets</a> — event prices, liquidity, ≥$0.10 jump flags, resolution status.</li>
+<li><a href="projection.html">Projection</a> — Estimator A vs B; <b>disagreement first</b>, blend underneath.</li>
+<li><a href="injuries.html">Injuries</a> — report revision + retrieval times, diffs, minutes redistribution.</li>
+<li><a href="picks.html">Picks (gated)</a> — locked until all validation gates pass. No exceptions.</li>
+<li><a href="portfolio.html">Portfolio</a> — paper/demo performance by strategy and category.</li></ol>
+<a href="review.html">Open questions & blockers →</a></article></section>
+<section class="grid3">
+<article class="panel"><h3>Projection ≠ bet</h3><p>Estimates publish freely with uncertainty. Picks appear only when freshness, provenance, verified finals, frozen pre-registration, luck-band, sample-size, beats-market and net-of-fee gates all pass.</p></article>
+<article class="panel"><h3>Security</h3><p>A Kalshi demo private key was pasted in the original request. It is treated as compromised, was never used or committed, and must be revoked/rotated. Replacement keys live only in environment secrets. See <a href="review.html">Flagged F-01</a>.</p></article>
+<article class="panel"><h3>Limitations</h3><p>GitHub-only by instruction (Pages + Actions pipeline). Supabase / Linear / Notion / Google are not connected in this session; export-ready JSON/CSV-shaped data files are provided instead. Full log: <a href="data.html#integrations">Data & Methods</a>.</p></article></section>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
+never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script src="app.js"></script></body></html>

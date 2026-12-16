@@ -211,14 +211,22 @@ export function Layout({ active, onSelect, dark, onToggleDark, children }: Props
               </span>
             </div>
           </div>
-          <a
-            href="https://github.com/itchywonton558-del/Zencoryx2"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
-          >
-            GitHub Repo &rarr;
-          </a>
+          <div className="flex items-center gap-3 text-xs">
+            <a
+              href="/Zencoryx2/"
+              className="font-medium text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-white"
+            >
+              &larr; Main Lab
+            </a>
+            <a
+              href="https://github.com/itchywonton558-del/Zencoryx2"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+            >
+              GitHub Repo &rarr;
+            </a>
+          </div>
         </header>
 
         <main className="mx-auto max-w-[1440px] p-4 sm:p-6">{children}</main>

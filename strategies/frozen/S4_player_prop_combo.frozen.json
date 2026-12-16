@@ -1,0 +1,22 @@
+{
+  "strategy": {
+    "strategy_id": "S4-player-prop-combo",
+    "category": "player_prop_combo",
+    "hypothesis": "Player points+rebounds+assists over probability from player game logs x minutes redistribution beats market price net of fees.",
+    "signal": "model_over_prob - market_implied_prob >= 0.06 with redistributed minutes >= 28 projected",
+    "thresholds": {
+      "min_edge": 0.06,
+      "min_projected_minutes": 28
+    },
+    "universe": "Players on the official injury report OR directly affected by a teammate's redistribution; game logs fetched per player",
+    "settlement_rule": "Official player stat line in the verified box score vs the exact prop line in the mapped market's resolution text.",
+    "decision_time": ">=60 minutes before tip",
+    "controls": [
+      "opponent-adjusted rates from game logs",
+      "minutes uncertainty propagated (disagreement reported)"
+    ]
+  },
+  "frozen_at": "2026-12-16T06:48:10.596148+00:00",
+  "schema": "prereg-v1",
+  "prereg_hash": "b55e79da51a8079463b842eeff5b761c282db13ff7ecd0186e26b54896bf8cb9"
+}
