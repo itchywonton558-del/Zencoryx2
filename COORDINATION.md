@@ -1,5 +1,7 @@
 # Coordination board
 
+| Secret-safe Kalshi workflow configuration: remove obsolete tracked credential file, consume GitHub Actions secrets only, and hard-gate demo order placement | in progress | arena/e80ce5af-zencoryx2 | `config/kalshi_demo_credentials.env` (delete), `.gitignore`, `.github/workflows/kalshi-sync.yml`, `.github/workflows/paper-trade.yml`, `tools/paper_trade.py`, `scripts/validate_site.py`, `kalshi/test_client.py`, `COORDINATION.md` |
+
 | NBA strategy hypothesis / forward-test and robustness protocol | done | arena/e40797de-zencoryx2 | `research/strategy-hypothesis-and-test-plan.md`, `COORDINATION.md` |
 
 | Task | Status | Owner | Scope |
