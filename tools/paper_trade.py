@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kalshi.client import KalshiClient, KalshiHTTPError  # noqa: E402
 from tools.estimators import estimate_game, load_results  # noqa: E402
 from tools.demo_auth_gate import demo_ordering_enabled  # noqa: E402
+from tools.trade_guard import demo_orders_enabled  # noqa: E402
 
 OUT_DIR = "data/paper"
 SNAPSHOT = "data/kalshi/latest_snapshot.json"
@@ -357,7 +358,10 @@ def main() -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
     config = load_json(CONFIG_PATH) or {}
     auto_place_requested = bool(config.get("auto_place_demo_orders", False))
-    auto_place = auto_place_requested
+    auto_place = demo_orders_enabled(config)
+    if auto_place_requested and not auto_place:
+        print("demo order placement disabled: requires ENABLE_DEMO_TRADES=true "
+              "and both Kalshi credentials from protected environment variables")
     max_per_trade = int(config.get("max_contracts_per_trade", 5))
     max_exposure = int(config.get("max_open_exposure_cents", 5000))
     max_trades = int(config.get("max_trades_per_run", 3))
@@ -485,6 +489,12 @@ def self_test_order() -> int:
     far from the touch (buy YES @ 1c on a ~50c market), capture the response,
     cancel it immediately. Verifies Ed25519 POST signing end-to-end. Any fill
     risk is negligible and demo-only; result recorded in data/paper/self_test.json."""
+    if os.environ.get("ENABLE_DEMO_TRADES", "").strip().lower() != "true":
+        print("self-test SKIPPED: ENABLE_DEMO_TRADES is not explicitly true")
+        return 0
+    if not os.environ.get("KALSHI_API_KEY_ID", "").strip() or not os.environ.get("KALSHI_PRIVATE_KEY", "").strip():
+        print("self-test SKIPPED: both Kalshi credentials must come from protected environment variables")
+        return 0
     # Cooldown: one self-test per 6h keeps the demo order log readable.
     st_path = f"{OUT_DIR}/self_test.json"
     if os.path.exists(st_path):
