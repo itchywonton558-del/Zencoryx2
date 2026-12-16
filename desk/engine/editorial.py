@@ -29,9 +29,10 @@ EXEC_SUMMARY = [
             "scores from the same payload.",
             "Real Kalshi demo NBA markets exist for the 2026-12-16 SAC@OKC game; a real order book was "
             "captured (YES 0.13 bid, three levels of 561.88 contracts).",
-            "Scheduled runs now reach the demo API every 40 minutes: 281 open NBA contracts, game series "
-            "trading (WAS@BOS 93,720 contracts), order books for the ten most active, and candlestick "
-            "series for the fourteen most active (596 minute points in the last run).",
+            "Scheduled runs reach the demo API every 40 minutes: open NBA contracts including game "
+            "series that actually trade, order books for the ten most active, and candlestick series for "
+            "the most active contracts. The counts live in data/markets.json and data/series.json rather "
+            "than in this sentence, so they cannot go stale here.",
             "The official injury-report page and its PDF host (ak-static.cms.nba.com) both answer from a "
             "runner: four revisions stored with hashes and 27 player rows parsed from the 12/16/26 "
             "12:00 AM ET report.",

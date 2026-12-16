@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:06:51Z",
+  "generated_at": "2026-12-16T08:11:44Z",
   "environment": "demo",
   "gates": [
     {
@@ -16,7 +16,7 @@
       "id": "freshness:kalshi markets",
       "label": "Freshness: kalshi markets",
       "passed": true,
-      "detail": "age 3.3 min (limit 30 min)",
+      "detail": "age 8.2 min (limit 30 min)",
       "sources": [
         "https://external-api.demo.kalshi.co/trade-api/v2/markets"
       ],
@@ -39,7 +39,7 @@
       "id": "freshness:nba scoreboard",
       "label": "Freshness: nba scoreboard",
       "passed": true,
-      "detail": "age 0.0 min (limit 15 min)",
+      "detail": "age 4.9 min (limit 15 min)",
       "sources": [
         "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
       ],
@@ -62,7 +62,7 @@
       "id": "freshness:nba schedule",
       "label": "Freshness: nba schedule",
       "passed": true,
-      "detail": "age 3.2 min (limit 2160 min)",
+      "detail": "age 8.1 min (limit 2160 min)",
       "sources": [
         "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json"
       ],
@@ -82,7 +82,7 @@
       "id": "freshness:nba injury report",
       "label": "Freshness: nba injury report",
       "passed": true,
-      "detail": "age 3.2 min (limit 720 min)",
+      "detail": "age 8.1 min (limit 720 min)",
       "sources": [
         "https://www.nba.com/players/injury-report"
       ],
@@ -192,7 +192,7 @@
       "http_status": 403,
       "retrieved_at": "2026-12-16T08:06:51Z",
       "sha256": "0f8a9456c68a79b501c4342799c3add8247ba4e8ea967465f7e9f8aa5e4a8dcb",
-      "age_minutes": 0.0,
+      "age_minutes": 4.9,
       "error": "HTTP 403"
     },
     {
@@ -201,7 +201,7 @@
       "http_status": 200,
       "retrieved_at": "2026-12-16T08:03:34Z",
       "sha256": "c32b242b0cab2334a52f224ed704e3856a98e88c6c4a116039e10098940713e1",
-      "age_minutes": 3.3,
+      "age_minutes": 8.2,
       "error": null
     },
     {
@@ -210,7 +210,7 @@
       "http_status": 403,
       "retrieved_at": "2026-12-16T08:03:39Z",
       "sha256": "3dde21d75e8c39ef74889f9c601238ce7bca47c8bc5692afe7d7b17cc62fc387",
-      "age_minutes": 3.2,
+      "age_minutes": 8.1,
       "error": "HTTP 403"
     },
     {
@@ -219,7 +219,7 @@
       "http_status": 200,
       "retrieved_at": "2026-12-16T08:03:41Z",
       "sha256": "e01ddd13040b42f8f189d3bff730cdf2f12f7c5978091213d892dc4291f71f50",
-      "age_minutes": 3.2,
+      "age_minutes": 8.1,
       "error": null
     },
     {
@@ -228,7 +228,7 @@
       "http_status": 0,
       "retrieved_at": "2026-12-16T08:04:43Z",
       "sha256": null,
-      "age_minutes": 2.1,
+      "age_minutes": 7.0,
       "error": "network: The read operation timed out"
     },
     {
@@ -237,7 +237,7 @@
       "http_status": 0,
       "retrieved_at": "2026-12-16T08:05:45Z",
       "sha256": null,
-      "age_minutes": 1.1,
+      "age_minutes": 6.0,
       "error": "network: The read operation timed out"
     },
     {
@@ -246,44 +246,20 @@
       "http_status": 0,
       "retrieved_at": "2026-12-16T08:06:47Z",
       "sha256": null,
-      "age_minutes": 0.1,
+      "age_minutes": 5.0,
       "error": "network: The read operation timed out"
     }
   ],
   "last_run": {
-    "command": "paper",
+    "command": "build",
     "started_at": "2026-12-16T08:06:51Z",
     "finished_at": "2026-12-16T08:06:51Z",
     "ok": true,
     "steps": [
       {
-        "step": "pre-registration",
+        "step": "site bundles",
         "ok": true,
-        "detail": "0 newly frozen, 6 already frozen",
-        "source": "data/preregistrations/*.json",
-        "error": null,
-        "ts": "2026-12-16T08:06:51Z"
-      },
-      {
-        "step": "signal generation",
-        "ok": true,
-        "detail": "0 candidates across 6 strategies",
-        "source": null,
-        "error": null,
-        "ts": "2026-12-16T08:06:51Z"
-      },
-      {
-        "step": "ledger sealing",
-        "ok": true,
-        "detail": "0 picks sealed before execution",
-        "source": null,
-        "error": null,
-        "ts": "2026-12-16T08:06:51Z"
-      },
-      {
-        "step": "execution",
-        "ok": true,
-        "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
+        "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
         "source": null,
         "error": null,
         "ts": "2026-12-16T08:06:51Z"
@@ -291,6 +267,22 @@
     ]
   },
   "runs": [
+    {
+      "command": "build",
+      "started_at": "2026-12-16T08:06:51Z",
+      "finished_at": "2026-12-16T08:06:51Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T08:06:51Z"
+        }
+      ]
+    },
     {
       "command": "paper",
       "started_at": "2026-12-16T08:06:51Z",
@@ -509,30 +501,6 @@
           "step": "execution",
           "ok": true,
           "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T07:59:58Z"
-        }
-      ]
-    },
-    {
-      "command": "project",
-      "started_at": "2026-12-16T07:59:58Z",
-      "finished_at": "2026-12-16T07:59:58Z",
-      "ok": false,
-      "steps": [
-        {
-          "step": "training sample",
-          "ok": true,
-          "detail": "1 completed regular-season games",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T07:59:58Z"
-        },
-        {
-          "step": "ratings",
-          "ok": false,
-          "detail": "need >= 8 completed games and >= 30 decided games to pin home-court advantage; the official schedule feed supplies them over time",
           "source": null,
           "error": null,
           "ts": "2026-12-16T07:59:58Z"
