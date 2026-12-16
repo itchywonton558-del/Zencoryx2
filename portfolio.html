@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfolio — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
+<title>Portfolio · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="portfolio.html" class="active">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">PAPER / KALSHI DEMO ACCOUNT</p><h1>Portfolio performance.</h1><p>Simulated trades execute only through the gated bet surface, at quoted prices plus the verified Kalshi taker fee, categorised by strategy and type (single / parlay / player-prop combo). Demo-account reads (balance/positions/fills) require env credentials — never browser keys.</p></section>
+<div class="callout" id="portfolio-summary">Loading <code>data/paper.json</code>…</div>
+<canvas id="equity-chart" class="chart"></canvas>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Category</th><th>Ticker / selection</th><th>Entry price · fee</th><th>Status · PnL</th><th>Settlement source</th></tr></thead><tbody id="trade-rows"></tbody></table></div>
+<p class="small">Demo API: <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · Auth docs: <a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a>. Trading stays locked unless <code>ALLOW_DEMO_TRADES=1</code> AND gates pass.</p>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
+never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script src="app.js"></script></body></html>
