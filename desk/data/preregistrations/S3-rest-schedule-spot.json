@@ -1,0 +1,18 @@
+{
+  "strategy_id": "S3-rest-schedule-spot",
+  "name": "Rest, back-to-back and 3-in-4",
+  "hypothesis": "Rest disadvantage computed from the official schedule predicts a margin adjustment the market under-prices.",
+  "signal": "rest_days, back_to_back, three_in_four computed from official schedule timestamps",
+  "thresholds": {
+    "rest_gap_days": 1,
+    "min_edge": 0.03,
+    "travel": "requires a sourced arena-coordinate table (not loaded)"
+  },
+  "universe": "slate games where one side is on a back-to-back and the other is not",
+  "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+  "decision_time": "after the official schedule is refreshed, before tip",
+  "model_version": "2026.12.16-1",
+  "frozen_at": "2026-12-16T07:09:45Z",
+  "notes": "Frozen before the first simulated bet. Any change requires a new strategy id.",
+  "hash": "7eeaed8237749812dda86a95c535146bca819647110e64e727e01a5933e03ae4"
+}

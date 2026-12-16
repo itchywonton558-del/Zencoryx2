@@ -1,0 +1,17 @@
+{
+  "strategy_id": "S6-fade-luck",
+  "name": "Fade luck-driven teams",
+  "hypothesis": "Teams whose win total exceeds expectation by more than the noise band are overpriced by the market on subsequent games.",
+  "signal": "team luck z-score from published probabilities; trade against out-of-band teams",
+  "thresholds": {
+    "luck_band_z": 2.0,
+    "min_edge": 0.03
+  },
+  "universe": "games where exactly one side is outside the luck band",
+  "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+  "decision_time": "T-60 minutes to tip",
+  "model_version": "2026.12.16-1",
+  "frozen_at": "2026-12-16T07:09:45Z",
+  "notes": "Frozen before the first simulated bet. Any change requires a new strategy id.",
+  "hash": "e58fcb35b5b9259c4ff43b1d3afc3db13199ec05dfc23a59f5ce314c3d5c8612"
+}
