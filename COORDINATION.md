@@ -478,3 +478,66 @@ books disagree (`data/paper.json` vs `data/shadow_trades.json`) · F-28 SK4 poin
 All six are published on `review.html#integration-pass` with evidence links.
 
 - **PR #69 merged and Pages verified (session `arena/91447f64-zencoryx2`):** https://github.com/itchywonton558-del/Zencoryx2/pull/69 merged with merge commit `781cc2917d96177b3061c24be871f74f64950c67` at 2026-12-16T16:02:28Z. GitHub `test` and `validate` passed on the final PR head; the Vercel status check failed with the account build-rate-limit URL (non-blocking and outside this GitHub-only scope). `Deploy static site to GitHub Pages` run `49840628987` and `pages build and deployment` run `49840626808` both succeeded; Pages API subsequently reported `built` at https://itchywonton558-del.github.io/Zencoryx2/. Existing Node.js 20 deprecation warning is non-blocking. Current paper artifacts show 0 signals, 0 trade records, and no authenticated balance; the exposed key was not used and no demo order was placed.
+
+---
+
+## Task rows — session `arena/313b540d-zencoryx2` (branch `arena/313b540d-zencoryx2`, base `361dcb8`)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Integrity repair: real pre-registration hashes + derived (not asserted) validation gates; remove fabricated market anchor and hard-coded rotation strings from the line origination path | done (PR #74) | arena/313b540d | `src/tamper_ledger.py`, `src/line_originator.py`, `tests/test_integrity_repair.py`, `COORDINATION.md` |
+| New verified line-origination engine + strategy competition + live board site under `origination/` (own data namespace `data/origination/`) | done (PR #74) | arena/313b540d | `origination/**`, `tools/origination_build.py`, `tools/origination_refresh.py`, `tests/test_origination.py`, `data/origination/**`, `COORDINATION.md` |
+| Refresh + ship workflow for the above (schedule + dispatch + PR checks; verifies Pages deploy by fetching the live URL) | done (PR #74) | arena/313b540d | `.github/workflows/origination.yml`, `COORDINATION.md` |
+| Additive navigation entry to the new section from the root landing page + final PR/merge/Pages verification record | done (PR #74) | arena/313b540d | `index.html` (one nav link only), `COORDINATION.md`, PR records |
+
+Scope discipline: no other session's `desk/**`, `nbaref/**`, `zencoryx/**`, `lab/**`, `evidence/**`, `canvas-app/**`, `data/*.json` (root files) or `scripts/validate_site.py` are modified. Inputs are read **read-only**.
+
+### Session log (arena/313b540d-zencoryx2) — integrity repair + origination desk
+
+**Delivered:** a new verified-data origination section at `origination/` (13 pages, static,
+GitHub Pages compatible) plus repairs to the fabricated paths it depends on. Root navigation
+gained one additive link per page (`Origination Desk`); no other session's page content was
+edited.
+
+**Verification performed (all reproducible locally):**
+- `python -m pytest tests -q` → **126 passed** (14 new origination tests, 9 new integrity-repair
+  tests, rewritten `tests/test_nba_pipeline.py` that asserts against official artifacts instead
+  of literals).
+- `python tools/origination_check.py` → 13 pages, 0 errors, 1 warning (quote freshness — the
+  newest committed capture is ~8 h old, which is true and printed on the page).
+- `python scripts/validate_site.py` → ALL PASS; `python tools/check_site.py` → 0 failures.
+- `python tools/origination_build.py` → 13 slate games, 26 candidates, **0 eligible**, 0 sealed,
+  0 settled, ledger chain ok, gates: `quote_freshness` closed (480 min old vs 30 min limit).
+
+**Irregularities found and repaired** (each published on `origination/review.html` with a source
+link): F-31 placeholder pre-registration hashes (`sha256("")`) and asserted gate metrics in
+`src/tamper_ledger.py` → computed from the frozen spec + build-failing audit; F-32 fabricated
+sealed picks (game IDs 0022600408/09/12/13, invented quarter scores) → ledger starts empty,
+settlement refuses unverified finals; F-33 hard-coded team records/ratings and a non-existent
+"Dec 16 slate" in `src/nba_pipeline.py` (CLE 23-5 vs official 10-16) → verified loader over
+`nbaref/data/*`; F-34 manufactured market anchor (`blend*0.95+0.2`) → withheld without a measured
+closing-line log-loss; F-35 hard-coded rotation sentences → minutes-weighted rotation × official
+injury report; F-36 HCA literal 58.2 %/+2.85 enforced by a test → pinned to measured 50.92 %/+1.36;
+F-37 invented trades and synthetic P&L in `src/run_pipeline.py` → rewritten, writes only computed
+output.
+
+**Flagged, not fixed (owner action):** F-38 the demo Ed25519 key pasted in chat still needs
+rotation; F-39 zero `event=schedule` runs exist repo-wide (818 total runs) so freshness depends on
+dispatch/push; F-40 `gh secret set` is 403 for this token, so no authenticated demo call and no
+order placement (everything is simulated at quoted prices and labelled paper).
+
+**Inputs consumed read-only:** `nbaref/data/*` (official snapshot built 2026-12-16T07:38:31Z,
+3/3 gates pass), `data/live-capture/kalshi_nba_markets.json` (1 180 demo
+quotes captured 07:54:40Z), `desk/data/series.json` (641 candlestick points). No `desk/`,
+`zencoryx/`, `lab/`, `evidence/`, `canvas-app/` or root `data/*.json` file was modified except
+`data/dashboard_data.json`, which was regenerated by the rewritten `src/run_pipeline.py` to remove
+the fabricated portfolio.
+
+**New files:** `origination/**` (site + engine + README), `tools/origination_{refresh,build,site,check}.py`,
+`src/verified_data.py`, `tests/test_origination.py`, `tests/test_integrity_repair.py`,
+`data/origination/**`, `.github/workflows/origination.yml`.
+
+**Modified files (own scope):** `src/nba_pipeline.py`, `src/line_originator.py`,
+`src/tamper_ledger.py`, `src/run_pipeline.py`, `tests/test_nba_pipeline.py`, `data/dashboard_data.json`,
+`.github/workflows/validate.yml` (adds the pytest install its unittest step already required),
+root `*.html` (one additive nav link each), `COORDINATION.md`.
