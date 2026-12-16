@@ -343,8 +343,12 @@
 
 ## Session log (arena/b5573090-zencoryx2) — Forensic Kalshi×NBA Audit, Leak-Free Walk-Forward Quant Lab, Secret-Scan Tightening
 
-- **Status:** `in progress` (claimed 2026-12-16)
-- **Branch:** `arena/b5573090-zencoryx2` (single fixed working branch per session environment; rebased/ff-merged onto `origin/main` `c13aae6`).
+- **Status:** `merged & live-verified` (2026-12-16)
+- **PR #78 MERGED:** https://github.com/itchywonton558-del/Zencoryx2/pull/78 (merge commit `7a70467d7647fd80d635fc55fd93ef6713912047`, merged `2026-12-16T16:02:23Z`). Checks passed: `mission` (16s), `test` (14s), `validate` (11s), `verify` / `quant-ci` (14s). External `Vercel` preview check failed on repo-wide hobby build-rate-limit (no `vercel/**` changes in PR #78).
+- **GitHub Pages deploy verified:** `Deploy static site to GitHub Pages` run `49840609538` = `completed/success`; Pages API `status: built` (`2026-12-16T16:02:57Z`). Live pages fetched and verified at https://itchywonton558-del.github.io/Zencoryx2/quant/ and https://itchywonton558-del.github.io/Zencoryx2/quant/audit.html.
+- **Note on `scripts/validate_site.py`:** PR #70 (`18f0869`) merged just prior and already reduced `SECRET_ALLOWLIST` to `{".env"}`; merge resolution kept `origin/main`'s version verbatim.
+- **Verification on merged tree:** `validate_site.py` ALL PASS (10 pages, 30 teams, ledger, secret scan), `tools/check_site.py` 13 pages / 0 failures, `quant/scripts/check_site.py` 9 pages / 0 broken links / 0 CDN deps / 0 row-link gaps / 0 secrets / ledger OK, `tests/` 89 OK (1 skip: no `cryptography`), `mission/tests/` 16 OK, `quant/tests/` 14 OK.
+- **Branch:** `arena/b5573090-zencoryx2` (single fixed working branch per session environment; rebased/ff-merged onto `origin/main`).
 - **Scope (non-overlapping):** `quant/**` (new additive zero-CDN sub-site + Python 3.11+ stdlib pipeline + frozen pre-registrations + tamper-evident SHA-256 ledger + dry-run/fail-closed demo executor + tests + site/link/secret checker), `.github/workflows/quant-ci.yml`, `index.html` (one additive nav link to `quant/index.html`), `COORDINATION.md` (append-only).
 - **Focus:** No other session has cross-checked `data/kalshi/settled_series_KXNBAGAME.json` (2,657 markets) against `nbaref/data/results.json["verified"]` (383 official finals), identified the exact `2026-12-02` Kalshi demo regime shift & asynchronous last-print overround that invalidates `H1_report.md`'s close-price discovery cell, run a strictly pre-tip expanding-window two-estimator walk-forward backtest over all 383 verified box scores (`nbaref/data/box/*.json`) with date-block bootstrap + Holm correction + LOO sensitivity + execution stress tests, or priced real measured-`rho` parlays from `nbaref/data/prop_correlations.json` (`n=6,204`) alongside a unified governance/connectors/limitations/questions/review surface.
 
