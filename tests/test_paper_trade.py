@@ -119,7 +119,10 @@ class EvaluateLongshotTest(unittest.TestCase):
         pt.estimate_game = self._real
 
     def _eval(self, prereg, markets, p_fair, disagreement_pp):
-        pt.estimate_game = _fake_estimate(p_fair, disagreement_pp)
+        # These fixtures use the AWAY-side ticker (-CLE), so the fair value
+        # asserted as `p_fair` is the YES side's — the estimator's HOME
+        # probability is therefore its complement.
+        pt.estimate_game = _fake_estimate(1.0 - p_fair, disagreement_pp)
         return pt.evaluate_longshot(prereg["id"], prereg, markets, [])
 
     def test_signal_emitted_with_all_gates_recorded(self):
@@ -227,6 +230,194 @@ class EvaluateLongshotTest(unittest.TestCase):
                                places=3)
 
 
+class OrientationTest(unittest.TestCase):
+    """Ticker = AWAY + HOME (verified 29/29 vs data/kalshi_series_map.json).
+
+    The estimators must receive (home, away) in that order, and the market's
+    YES side must flip the fair value around the home probability. Getting this
+    backwards applies home-court advantage to the road team on every signal.
+    """
+
+    def setUp(self):
+        self._real = pt.estimate_game
+        self.seen = []
+
+    def tearDown(self):
+        pt.estimate_game = self._real
+
+    LENIENT = {
+        "id": "HT",
+        "thresholds": {"longshot_max_yes_price": 1.0,
+                       "min_edge_vs_model_cents": -1000,
+                       "max_estimator_disagreement_pp": 8,
+                       "min_no_depth": 1},
+        "signal": {"condition": "orientation probe", "size_contracts": 5},
+        "_file": "strategies/prereg/_orientation_probe.json",
+    }
+
+    def _run(self, ticker, p_home):
+        def _rec(home, away, results=None):
+            self.seen.append((home, away))
+            return _fake_estimate(p_home, 3.0)(home, away, results)
+        pt.estimate_game = _rec
+        sigs, stages = pt.evaluate_longshot("HT", self.LENIENT, [_market(ticker)],
+                                            [])
+        return sigs, stages
+
+    def test_estators_receive_home_first(self):
+        self._run("KXNBAGAME-26DEC16CLEORL-CLE", 0.60)
+        self.assertEqual(self.seen, [("ORL", "CLE")])   # ORL is the home team
+
+    def test_yes_side_flips_fair_value(self):
+        # Home team ORL priced at 0.60 -> its YES fair value is 0.60,
+        # the away side CLE's YES fair value is 0.40.
+        away_sigs, _ = self._run("KXNBAGAME-26DEC16CLEORL-CLE", 0.60)
+        home_sigs, _ = self._run("KXNBAGAME-26DEC16CLEORL-ORL", 0.60)
+        self.assertEqual(len(away_sigs), 1)
+        self.assertEqual(len(home_sigs), 1)
+        self.assertAlmostEqual(away_sigs[0]["p_fair_yes"], 0.40, places=6)
+        self.assertAlmostEqual(home_sigs[0]["p_fair_yes"], 0.60, places=6)
+        self.assertEqual(away_sigs[0]["yes_side"], "CLE")
+        self.assertEqual(home_sigs[0]["yes_side"], "ORL")
+        self.assertEqual(away_sigs[0]["p_fair_home"], 0.60)
+        self.assertEqual(home_sigs[0]["p_fair_home"], 0.60)
+
+    def test_unknown_yes_side_fails_closed(self):
+        # No -TEAM suffix: which side YES pays on is unknowable -> no trade.
+        sigs, stages = self._run("KXNBAGAME-26DEC16CLEORL", 0.60)
+        self.assertEqual(sigs, [])
+        self.assertEqual(stages["unknown_yes_side"], 1)
+        self.assertEqual(self.seen, [])   # not even evaluated
+
+
+class ValueSideTest(unittest.TestCase):
+    """VS — frozen data/prereg/value_side.json (edge >= 6c, agree <= 8pp)."""
+
+    VS = {"id": "VS",
+          "thresholds": {"edge_min": 0.06, "max_disagreement": 0.08,
+                         "price_bounds": [0.05, 0.95]},
+          "signal_size_contracts": 5,
+          "_file": "strategies/prereg/VS_value_side.json"}
+
+    def setUp(self):
+        self._real = pt.estimate_game
+
+    def tearDown(self):
+        pt.estimate_game = self._real
+
+    def _run(self, p_home, yes_ask=0.40, no_ask=0.61, disagreement=3.0,
+             ticker="KXNBAGAME-26DEC16CLEORL-CLE", occupied=None):
+        pt.estimate_game = _fake_estimate(p_home, disagreement)
+        return pt.evaluate_value_side(
+            self.VS, [_market(ticker, yes_ask=yes_ask, no_ask=no_ask)],
+            [], occupied=occupied)
+
+    def test_buys_yes_when_model_is_above_market(self):
+        # Away side CLE: p_home 0.45 -> p_fair_yes 0.55 vs market 0.40.
+        sigs, stages = self._run(p_home=0.45)
+        self.assertEqual(len(sigs), 1)
+        s = sigs[0]
+        self.assertEqual(s["side"], "yes")
+        self.assertEqual(s["price_cents"], 40)
+        self.assertAlmostEqual(s["edge_cents"], 15.0, places=6)
+        self.assertEqual(s["strategy"], "VS")
+        self.assertEqual(s["count"], 5)
+        self.assertEqual(stages["signal"], 1)
+
+    def test_buys_no_when_market_is_above_model(self):
+        # p_home 0.70 -> p_fair_yes 0.30 vs market 0.40 => fade YES.
+        # Economic NO edge = (1 - 0.30) - 0.61 = 9c; the spec's literal
+        # `market_yes - blend` would report 10c by crediting the 1c spread.
+        sigs, _ = self._run(p_home=0.70)
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["side"], "no")
+        self.assertEqual(sigs[0]["price_cents"], 61)
+        self.assertAlmostEqual(sigs[0]["edge_cents"], 9.0, places=6)
+        self.assertAlmostEqual(sigs[0]["edge_spec_formula_cents"], 10.0, places=6)
+
+    def test_spread_is_never_counted_as_edge(self):
+        # Book quoted 0.52 / 0.52 (4c spread), model 0.45 on the YES side.
+        # Literal spec formula: 0.52 - 0.45 = 7c -> would trade.
+        # Economic NO edge: (1 - 0.45) - 0.52 = 3c  -> must NOT trade.
+        sigs, stages = self._run(p_home=0.55, yes_ask=0.52, no_ask=0.52)
+        self.assertEqual(sigs, [])
+        self.assertEqual(stages["edge_below_min"], 1)
+
+    def test_max_disagreement_is_eight_points_not_0_08_points(self):
+        # The frozen spec stores 0.08 as a PROBABILITY. Comparing it raw to
+        # the estimators' percentage points would block every trade forever.
+        sigs_ok, _ = self._run(p_home=0.45, disagreement=5.0)
+        self.assertEqual(len(sigs_ok), 1)
+        sigs_blocked, stages = self._run(p_home=0.45, disagreement=9.0)
+        self.assertEqual(sigs_blocked, [])
+        self.assertEqual(stages["disagreement_above_max"], 1)
+
+    def test_edge_below_six_cents_is_no_trade(self):
+        # Model 0.45 vs market 0.44 -> only 1c of edge.
+        sigs, stages = self._run(p_home=0.55, yes_ask=0.44, no_ask=0.57)
+        self.assertEqual(sigs, [])
+        self.assertEqual(stages["edge_below_min"], 1)
+
+    def test_price_bounds_are_enforced(self):
+        # Edge clears (model 0.12 vs market 0.04 = 8c) but the 4c entry price
+        # sits outside the frozen [0.05, 0.95] bounds -> refuse, count it.
+        sigs, stages = self._run(p_home=0.88, yes_ask=0.04, no_ask=0.95)
+        self.assertEqual(sigs, [])
+        self.assertEqual(stages["price_out_of_bounds"], 1)
+        self.assertEqual(stages["edge_below_min"], 0)
+
+    def test_one_position_per_game_strategy(self):
+        # Occupancy is keyed on the GAME, because the two sides of a game
+        # (buy YES on GSW / buy NO on IND) are the same payoff.
+        sigs, stages = self._run(
+            p_home=0.45, occupied={("KXNBAGAME-26DEC16CLEORL", "VS")})
+        self.assertEqual(sigs, [])
+        self.assertEqual(stages["already_open_same_game"], 1)
+
+    def test_other_side_of_a_held_game_is_refused(self):
+        # Held: the -CLE side of CLE@ORL. The -ORL side must also be refused —
+        # it is the identical payoff and would double the fees.
+        pt.estimate_game = _fake_estimate(0.45, 3.0)
+        occupied = {("KXNBAGAME-26DEC16CLEORL", "VS")}
+        sigs, stages = pt.evaluate_value_side(
+            self.VS, [_market("KXNBAGAME-26DEC16CLEORL-ORL",
+                              yes_ask=0.60, no_ask=0.41)],
+            [], occupied=occupied)
+        self.assertEqual(sigs, [])
+        self.assertEqual(stages["already_open_same_game"], 1)
+
+    def test_both_sides_of_one_game_collapse_to_a_single_signal(self):
+        # Within a single run the second side must be refused too — otherwise
+        # GSW YES and IND NO (identical payoff) would both be bought.
+        pt.estimate_game = _fake_estimate(0.45, 3.0)
+        markets = [
+            _market("KXNBAGAME-26DEC16CLEORL-CLE", yes_ask=0.40, no_ask=0.61),
+            _market("KXNBAGAME-26DEC16CLEORL-ORL", yes_ask=0.60, no_ask=0.41),
+        ]
+        sigs, stages = pt.evaluate_value_side(self.VS, markets, [])
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(stages["signal"], 1)
+        self.assertEqual(stages["already_open_same_game"], 1)
+
+    def test_a_different_strategy_may_still_take_the_same_game(self):
+        # Occupancy is (game, strategy): H1 is not blocked by a VS position.
+        self.assertNotIn(("KXNBAGAME-26DEC16CLEORL", "H1"),
+                         {("KXNBAGAME-26DEC16CLEORL", "VS")})
+
+    def test_h4_sizing_halves_at_moderate_disagreement(self):
+        sigs, _ = self._run(p_home=0.45, disagreement=6.0)
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["count"], 2)
+        self.assertIn("half-floor", sigs[0]["h4_size_note"])
+
+    def test_non_moneyline_series_is_out_of_execution_scope(self):
+        pt.estimate_game = _fake_estimate(0.45, 3.0)
+        sigs, stages = pt.evaluate_value_side(
+            self.VS, [_market("KXNBASPREAD-26DEC16CLEORL-CLE-3")], [])
+        self.assertEqual(sigs, [])
+        self.assertEqual(stages["not_game_series"], 1)
+
+
 class StatusAccountingTest(unittest.TestCase):
     def test_every_position_status_is_settleable(self):
         """Regression: `order_placed` used to be missing, so placed demo
@@ -331,7 +522,7 @@ class SyncCaptureTest(unittest.TestCase):
 
 
 class LongshotSignalsDiagTest(unittest.TestCase):
-    """`longshot_signals` must explain a zero-signal run stage by stage."""
+    """`generate_signals` must explain a zero-signal run stage by stage."""
 
     def setUp(self):
         self._real = pt.estimate_game
@@ -352,7 +543,7 @@ class LongshotSignalsDiagTest(unittest.TestCase):
         snapshot = {"generated_at": pt.utcnow(),
                     "markets": [_market("KXNBARETIRE-SCURRY30-2627")]}
         prunes = {"H1": H1_PREREG, "H1b": H1B_PREREG}
-        signals, diag = pt.longshot_signals(prunes, [], snapshot)
+        signals, diag = pt.generate_signals(prunes, [], snapshot)
         self.assertEqual(signals, [])
         self.assertIn("universe_empty_no_game_markets", diag["blocked_reasons"])
         gates = {g["gate"]: g for g in diag["gates"]}
@@ -369,11 +560,12 @@ class LongshotSignalsDiagTest(unittest.TestCase):
         self.assertFalse(diag["strategy_status"]["H3"]["evaluable"])
 
     def test_present_universe_produces_signals_for_both_frozen_strategies(self):
-        pt.estimate_game = _fake_estimate(0.04, 3.0)
+        # Away-side fixture ticker: home prob = 1 - asserted YES fair value.
+        pt.estimate_game = _fake_estimate(0.96, 3.0)
         snapshot = {"generated_at": pt.utcnow(),
                     "markets": [_market("KXNBAGAME-26DEC16CLEORL-CLE")]}
         prunes = {"H1": H1_PREREG, "H1b": H1B_PREREG}
-        signals, diag = pt.longshot_signals(prunes, [], snapshot)
+        signals, diag = pt.generate_signals(prunes, [], snapshot)
         self.assertEqual(len(signals), 2)
         self.assertEqual({s["strategy"] for s in signals}, {"H1", "H1b"})
         self.assertNotIn("universe_empty_no_game_markets",
@@ -386,10 +578,10 @@ class LongshotSignalsDiagTest(unittest.TestCase):
         self.assertEqual(diag["strategy_stages"]["H1b"]["signal"], 1)
 
     def test_missing_prereg_is_reported_not_ignored(self):
-        pt.estimate_game = _fake_estimate(0.04, 3.0)
+        pt.estimate_game = _fake_estimate(0.96, 3.0)   # away-side fixture
         snapshot = {"generated_at": pt.utcnow(),
                     "markets": [_market("KXNBAGAME-26DEC16CLEORL-CLE")]}
-        signals, diag = pt.longshot_signals({"H1": H1_PREREG}, [], snapshot)
+        signals, diag = pt.generate_signals({"H1": H1_PREREG}, [], snapshot)
         self.assertEqual(len(signals), 1)
         self.assertIn("prereg_H1b_missing_or_tampered", diag["blocked_reasons"])
 

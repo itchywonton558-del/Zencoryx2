@@ -1,17 +1,1061 @@
 {
- "generated_at": "2026-12-16T16:11:09Z",
- "signals": [],
+ "generated_at": "2026-12-16T16:40:58Z",
+ "signals": [
+  {
+   "pick_id": "P-351d41df0cb7",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 41,
+   "count": 2,
+   "yes_ask": 0.41,
+   "no_ask": 0.6,
+   "no_ask_size": 120.0,
+   "yes_ask_size": 299.17,
+   "hours_to_close": 55.32,
+   "yes_side": "GSW",
+   "home": "IND",
+   "away": "GSW",
+   "p_fair_home": 0.4713,
+   "p_fair_yes": 0.5287,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 11.87,
+   "edge_gross_cents": 11.87,
+   "edge_spec_formula_cents": 11.87,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 10.17,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.7,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "IND",
+    "away": "GSW",
+    "E1": {
+     "available": true,
+     "p": 0.451,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4916,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 4.06,
+    "blend": {
+     "p": 0.4713,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 4.06pp"
+   },
+   "created_at": "2026-12-16T16:40:56Z",
+   "ledger_hash": "6ca17de6e0c26d202a326c6045cf71d3686fa0e1d8cd82d4238d00472f7b2e5d"
+  },
+  {
+   "pick_id": "P-a7a6895c39a3",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC16NYKNOP-NYK",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 32,
+   "count": 2,
+   "yes_ask": 0.7,
+   "no_ask": 0.32,
+   "no_ask_size": 320.44,
+   "yes_ask_size": 319.44,
+   "hours_to_close": 56.32,
+   "yes_side": "NYK",
+   "home": "NOP",
+   "away": "NYK",
+   "p_fair_home": 0.4194,
+   "p_fair_yes": 0.5806,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 9.94,
+   "edge_gross_cents": 9.94,
+   "edge_spec_formula_cents": 11.94,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 8.41,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.53,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "NOP",
+    "away": "NYK",
+    "E1": {
+     "available": true,
+     "p": 0.385,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4539,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 6.88,
+    "blend": {
+     "p": 0.4194,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 6.88pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z",
+   "ledger_hash": "0e2661e9511d60d4d0899a85a02a464ca23961ee6ef03a4ec89f7e0a28bf43a8"
+  },
+  {
+   "pick_id": "P-8d35e8bdae24",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC16SACOKC-SAC",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 16,
+   "count": 5,
+   "yes_ask": 0.16,
+   "no_ask": 0.85,
+   "no_ask_size": 134.63,
+   "yes_ask_size": 38.62,
+   "hours_to_close": 56.32,
+   "yes_side": "SAC",
+   "home": "OKC",
+   "away": "SAC",
+   "p_fair_home": 0.681,
+   "p_fair_yes": 0.319,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 15.9,
+   "edge_gross_cents": 15.9,
+   "edge_spec_formula_cents": 15.9,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 14.95,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 0.95,
+   "h4_size_note": "full (5)",
+   "estimators": {
+    "home": "OKC",
+    "away": "SAC",
+    "E1": {
+     "available": true,
+     "p": 0.6699,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.6922,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 2.23,
+    "blend": {
+     "p": 0.681,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 2.23pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z",
+   "ledger_hash": "05757f2c0438eb98988255c8a4a06335ccde9bc01f69a710de6558edb64d73d6"
+  },
+  {
+   "pick_id": "P-790335d75c79",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC16UTACHI-UTA",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 51,
+   "count": 5,
+   "yes_ask": 0.5,
+   "no_ask": 0.51,
+   "no_ask_size": 566.02,
+   "yes_ask_size": 566.02,
+   "hours_to_close": 56.32,
+   "yes_side": "UTA",
+   "home": "CHI",
+   "away": "UTA",
+   "p_fair_home": 0.5768,
+   "p_fair_yes": 0.4232,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 6.68,
+   "edge_gross_cents": 6.68,
+   "edge_spec_formula_cents": 7.68,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 4.93,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.75,
+   "h4_size_note": "full (5)",
+   "estimators": {
+    "home": "CHI",
+    "away": "UTA",
+    "E1": {
+     "available": true,
+     "p": 0.5783,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.5753,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 0.3,
+    "blend": {
+     "p": 0.5768,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 0.3pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z"
+  },
+  {
+   "pick_id": "P-30ed691df480",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC16MILHOU-MIL",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 12,
+   "count": 5,
+   "yes_ask": 0.12,
+   "no_ask": 0.89,
+   "no_ask_size": 292.51,
+   "yes_ask_size": 292.51,
+   "hours_to_close": 56.82,
+   "yes_side": "MIL",
+   "home": "HOU",
+   "away": "MIL",
+   "p_fair_home": 0.749,
+   "p_fair_yes": 0.251,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 13.1,
+   "edge_gross_cents": 13.1,
+   "edge_spec_formula_cents": 13.1,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 12.36,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 0.74,
+   "h4_size_note": "full (5)",
+   "estimators": {
+    "home": "HOU",
+    "away": "MIL",
+    "E1": {
+     "available": true,
+     "p": 0.7529,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.7451,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 0.78,
+    "blend": {
+     "p": 0.749,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 0.78pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z"
+  },
+  {
+   "pick_id": "P-9cca5b532a45",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC16LALMIN-LAL",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 44,
+   "count": 2,
+   "yes_ask": 0.44,
+   "no_ask": 0.59,
+   "no_ask_size": 281.96,
+   "yes_ask_size": 281.96,
+   "hours_to_close": 57.82,
+   "yes_side": "LAL",
+   "home": "MIN",
+   "away": "LAL",
+   "p_fair_home": 0.4862,
+   "p_fair_yes": 0.5138,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 7.38,
+   "edge_gross_cents": 7.38,
+   "edge_spec_formula_cents": 7.38,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 5.65,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.73,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "MIN",
+    "away": "LAL",
+    "E1": {
+     "available": true,
+     "p": 0.516,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4563,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 5.98,
+    "blend": {
+     "p": 0.4862,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 5.98pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z"
+  },
+  {
+   "pick_id": "P-33d38b7a300c",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC18NYKWAS-NYK",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 32,
+   "count": 5,
+   "yes_ask": 0.7,
+   "no_ask": 0.32,
+   "no_ask_size": 759.75,
+   "yes_ask_size": 759.75,
+   "hours_to_close": 103.32,
+   "yes_side": "NYK",
+   "home": "WAS",
+   "away": "NYK",
+   "p_fair_home": 0.4317,
+   "p_fair_yes": 0.5683,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 11.17,
+   "edge_gross_cents": 11.17,
+   "edge_spec_formula_cents": 13.17,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 9.64,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.53,
+   "h4_size_note": "full (5)",
+   "estimators": {
+    "home": "WAS",
+    "away": "NYK",
+    "E1": {
+     "available": true,
+     "p": 0.413,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4503,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 3.73,
+    "blend": {
+     "p": 0.4317,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 3.73pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z"
+  },
+  {
+   "pick_id": "P-99aa708e0166",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC18ORLBKN-ORL",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 37,
+   "count": 2,
+   "yes_ask": 0.64,
+   "no_ask": 0.37,
+   "no_ask_size": 660.6,
+   "yes_ask_size": 660.6,
+   "hours_to_close": 103.82,
+   "yes_side": "ORL",
+   "home": "BKN",
+   "away": "ORL",
+   "p_fair_home": 0.4501,
+   "p_fair_yes": 0.5499,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 8.01,
+   "edge_gross_cents": 8.01,
+   "edge_spec_formula_cents": 9.01,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 6.37,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.64,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "BKN",
+    "away": "ORL",
+    "E1": {
+     "available": true,
+     "p": 0.4107,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4894,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 7.88,
+    "blend": {
+     "p": 0.4501,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 7.88pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z"
+  },
+  {
+   "pick_id": "P-1ff963521df5",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC18CHISAS-CHI",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 22,
+   "count": 2,
+   "yes_ask": 0.22,
+   "no_ask": 0.8,
+   "no_ask_size": 558.04,
+   "yes_ask_size": 558.04,
+   "hours_to_close": 104.32,
+   "yes_side": "CHI",
+   "home": "SAS",
+   "away": "CHI",
+   "p_fair_home": 0.6467,
+   "p_fair_yes": 0.3533,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 13.33,
+   "edge_gross_cents": 13.33,
+   "edge_spec_formula_cents": 13.33,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 12.12,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.21,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "SAS",
+    "away": "CHI",
+    "E1": {
+     "available": true,
+     "p": 0.6838,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.6096,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 7.41,
+    "blend": {
+     "p": 0.6467,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 7.41pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z"
+  },
+  {
+   "pick_id": "P-1a58cfc9a61b",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC19LALDEN-LAL",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 48,
+   "count": 2,
+   "yes_ask": 0.48,
+   "no_ask": 0.56,
+   "no_ask_size": 435.93,
+   "yes_ask_size": 435.93,
+   "hours_to_close": 129.32,
+   "yes_side": "LAL",
+   "home": "DEN",
+   "away": "LAL",
+   "p_fair_home": 0.4505,
+   "p_fair_yes": 0.5495,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 6.95,
+   "edge_gross_cents": 6.95,
+   "edge_spec_formula_cents": 6.95,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 5.2,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.75,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "DEN",
+    "away": "LAL",
+    "E1": {
+     "available": true,
+     "p": 0.4295,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4715,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 4.21,
+    "blend": {
+     "p": 0.4505,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 4.21pp"
+   },
+   "created_at": "2026-12-16T16:40:57Z"
+  },
+  {
+   "pick_id": "P-0b76c6cd9c82",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC19CHIDAL-DAL",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 37,
+   "count": 5,
+   "yes_ask": 0.66,
+   "no_ask": 0.37,
+   "no_ask_size": 528.92,
+   "yes_ask_size": 528.92,
+   "hours_to_close": 128.32,
+   "yes_side": "DAL",
+   "home": "DAL",
+   "away": "CHI",
+   "p_fair_home": 0.5638,
+   "p_fair_yes": 0.5638,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 6.62,
+   "edge_gross_cents": 6.62,
+   "edge_spec_formula_cents": 9.62,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 4.98,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.64,
+   "h4_size_note": "full (5)",
+   "estimators": {
+    "home": "DAL",
+    "away": "CHI",
+    "E1": {
+     "available": true,
+     "p": 0.5829,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.5447,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 3.82,
+    "blend": {
+     "p": 0.5638,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 3.82pp"
+   },
+   "created_at": "2026-12-16T16:40:58Z"
+  },
+  {
+   "pick_id": "P-a7c9ad9a3813",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC21PHICHA-CHA",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 56,
+   "count": 5,
+   "yes_ask": 0.45,
+   "no_ask": 0.56,
+   "no_ask_size": 328.19,
+   "yes_ask_size": 328.19,
+   "hours_to_close": 175.32,
+   "yes_side": "CHA",
+   "home": "CHA",
+   "away": "PHI",
+   "p_fair_home": 0.3526,
+   "p_fair_yes": 0.3526,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 8.74,
+   "edge_gross_cents": 8.74,
+   "edge_spec_formula_cents": 9.74,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 7.01,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.73,
+   "h4_size_note": "full (5)",
+   "estimators": {
+    "home": "CHA",
+    "away": "PHI",
+    "E1": {
+     "available": true,
+     "p": 0.3357,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.3695,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 3.38,
+    "blend": {
+     "p": 0.3526,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 3.38pp"
+   },
+   "created_at": "2026-12-16T16:40:58Z"
+  },
+  {
+   "pick_id": "P-5a904064cd79",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC18HOUMEM-MEM",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 39,
+   "count": 2,
+   "yes_ask": 0.39,
+   "no_ask": 0.63,
+   "no_ask_size": 571.36,
+   "yes_ask_size": 571.36,
+   "hours_to_close": 104.32,
+   "yes_side": "MEM",
+   "home": "MEM",
+   "away": "HOU",
+   "p_fair_home": 0.4533,
+   "p_fair_yes": 0.4533,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 6.33,
+   "edge_gross_cents": 6.33,
+   "edge_spec_formula_cents": 6.33,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 4.66,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.67,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "MEM",
+    "away": "HOU",
+    "E1": {
+     "available": true,
+     "p": 0.4837,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4228,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 6.08,
+    "blend": {
+     "p": 0.4533,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 6.08pp"
+   },
+   "created_at": "2026-12-16T16:40:58Z"
+  },
+  {
+   "pick_id": "P-d61d37edc42d",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC18LALMIN-MIN",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 44,
+   "count": 2,
+   "yes_ask": 0.58,
+   "no_ask": 0.44,
+   "no_ask_size": 428.64,
+   "yes_ask_size": 428.64,
+   "hours_to_close": 104.32,
+   "yes_side": "MIN",
+   "home": "MIN",
+   "away": "LAL",
+   "p_fair_home": 0.4862,
+   "p_fair_yes": 0.4862,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 7.38,
+   "edge_gross_cents": 7.38,
+   "edge_spec_formula_cents": 9.38,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 5.65,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.73,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "MIN",
+    "away": "LAL",
+    "E1": {
+     "available": true,
+     "p": 0.516,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4563,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 5.98,
+    "blend": {
+     "p": 0.4862,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 5.98pp"
+   },
+   "created_at": "2026-12-16T16:40:58Z"
+  },
+  {
+   "pick_id": "P-3378478e70bd",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC18SACNOP-SAC",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 31,
+   "count": 2,
+   "yes_ask": 0.31,
+   "no_ask": 0.7,
+   "no_ask_size": 757.28,
+   "yes_ask_size": 757.28,
+   "hours_to_close": 104.32,
+   "yes_side": "SAC",
+   "home": "NOP",
+   "away": "SAC",
+   "p_fair_home": 0.5974,
+   "p_fair_yes": 0.4026,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 9.26,
+   "edge_gross_cents": 9.26,
+   "edge_spec_formula_cents": 9.26,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 7.76,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.5,
+   "h4_size_note": "half-floor (2 of 5)",
+   "estimators": {
+    "home": "NOP",
+    "away": "SAC",
+    "E1": {
+     "available": true,
+     "p": 0.5724,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.6225,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 5.01,
+    "blend": {
+     "p": 0.5974,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 5.01pp"
+   },
+   "created_at": "2026-12-16T16:40:58Z"
+  },
+  {
+   "pick_id": "P-e2f2f7d95b5e",
+   "strategy": "VS",
+   "prereg_file": "strategies/prereg/VS_value_side.json",
+   "ticker": "KXNBAGAME-26DEC18PHXMIL-MIL",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 34,
+   "count": 5,
+   "yes_ask": 0.34,
+   "no_ask": 0.68,
+   "no_ask_size": 526.61,
+   "yes_ask_size": 526.61,
+   "hours_to_close": 104.32,
+   "yes_side": "MIL",
+   "home": "MIL",
+   "away": "PHX",
+   "p_fair_home": 0.4025,
+   "p_fair_yes": 0.4025,
+   "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+   "edge_cents": 6.25,
+   "edge_gross_cents": 6.25,
+   "edge_spec_formula_cents": 6.25,
+   "edge_formula_note": "economic edge vs executable price; edge_spec_formula_cents is the literal spec formula and is never used to gate",
+   "edge_net_of_fee_cents": 4.67,
+   "edge_is_net_of_fee": false,
+   "fee_per_contract_cents": 1.58,
+   "h4_size_note": "full (5)",
+   "estimators": {
+    "home": "MIL",
+    "away": "PHX",
+    "E1": {
+     "available": true,
+     "p": 0.3925,
+     "reason": ""
+    },
+    "E2": {
+     "available": true,
+     "p": 0.4125,
+     "reason": ""
+    },
+    "estimators": {
+     "E1_meta": {
+      "name": "Schedule/Elo (results feed)",
+      "n_games": 383,
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     },
+     "E2_meta": {
+      "name": "Possessions x PPP (box scores)",
+      "home_win_rate_measured": 0.5091,
+      "home_court_pinned": true,
+      "source_url": "https://www.nba.com/game/<gameId>/box-score"
+     }
+    },
+    "disagreement_pp": 1.99,
+    "blend": {
+     "p": 0.4025,
+     "weight": "0.5/0.5 placeholder \u2014 OOS log-loss weight unmeasured (flagged)"
+    },
+    "headline": "estimator disagreement 1.99pp"
+   },
+   "created_at": "2026-12-16T16:40:58Z"
+  }
+ ],
  "gates": {
   "gates": [
    {
     "gate": "freshness_kalshi",
     "pass": true,
-    "detail": "snapshot age 0.0 min (limit 60)"
+    "detail": "snapshot age 19.7 min (limit 60)"
    },
    {
     "gate": "freshness_nba_results",
     "pass": true,
-    "detail": "source=nbaref/data/status.json age 8.5 h (limit 48)"
+    "detail": "source=nbaref/data/status.json age 9.0 h (limit 48)"
    },
    {
     "gate": "universe_present",
@@ -29,9 +1073,14 @@
     "detail": "H1b hash verified against REGISTER.json"
    },
    {
+    "gate": "prereg_frozen_VS",
+    "pass": true,
+    "detail": "VS hash verified against REGISTER.json"
+   },
+   {
     "gate": "disagreement_gate",
     "pass": true,
-    "detail": "H4 sizing applied (<=4pp full / 4-8pp half / >8pp none, cap 8.0pp) to 0 candidate(s) across 2 evaluable strategy(ies)"
+    "detail": "H4 sizing applied (<=4pp full / 4-8pp half / >8pp none, cap 8.0pp) to 16 candidate(s) across 3 evaluable strategy(ies)"
    },
    {
     "gate": "auth_mode",
@@ -45,31 +1094,49 @@
     "universe_markets": 400,
     "not_game_series": 338,
     "already_settled": 0,
+    "already_open_same_game": 0,
     "missing_yes_ask": 0,
     "above_longshot_max": 61,
-    "no_depth_below_min": 1,
+    "no_depth_below_min": 0,
     "close_time_unknown": 0,
     "under_2h_to_close": 0,
+    "unknown_yes_side": 0,
     "estimators_unavailable": 0,
     "disagreement_above_max": 0,
     "h4_size_zero": 0,
-    "edge_below_min": 0,
+    "edge_below_min": 1,
     "signal": 0
    },
    "H1b": {
     "universe_markets": 400,
     "not_game_series": 338,
     "already_settled": 0,
+    "already_open_same_game": 0,
     "missing_yes_ask": 0,
     "above_longshot_max": 61,
-    "no_depth_below_min": 1,
+    "no_depth_below_min": 0,
     "close_time_unknown": 0,
     "under_2h_to_close": 0,
+    "unknown_yes_side": 0,
     "estimators_unavailable": 0,
     "disagreement_above_max": 0,
     "h4_size_zero": 0,
-    "edge_below_min": 0,
+    "edge_below_min": 1,
     "signal": 0
+   },
+   "VS": {
+    "universe_markets": 400,
+    "not_game_series": 338,
+    "already_settled": 0,
+    "already_open_same_game": 14,
+    "missing_quote": 0,
+    "unknown_yes_side": 0,
+    "estimators_unavailable": 0,
+    "disagreement_above_max": 16,
+    "edge_below_min": 16,
+    "price_out_of_bounds": 0,
+    "h4_size_zero": 0,
+    "signal": 16
    }
   },
   "strategy_status": {
@@ -81,15 +1148,17 @@
      "universe_markets": 400,
      "not_game_series": 338,
      "already_settled": 0,
+     "already_open_same_game": 0,
      "missing_yes_ask": 0,
      "above_longshot_max": 61,
-     "no_depth_below_min": 1,
+     "no_depth_below_min": 0,
      "close_time_unknown": 0,
      "under_2h_to_close": 0,
+     "unknown_yes_side": 0,
      "estimators_unavailable": 0,
      "disagreement_above_max": 0,
      "h4_size_zero": 0,
-     "edge_below_min": 0,
+     "edge_below_min": 1,
      "signal": 0
     }
    },
@@ -101,16 +1170,37 @@
      "universe_markets": 400,
      "not_game_series": 338,
      "already_settled": 0,
+     "already_open_same_game": 0,
      "missing_yes_ask": 0,
      "above_longshot_max": 61,
-     "no_depth_below_min": 1,
+     "no_depth_below_min": 0,
      "close_time_unknown": 0,
      "under_2h_to_close": 0,
+     "unknown_yes_side": 0,
      "estimators_unavailable": 0,
      "disagreement_above_max": 0,
      "h4_size_zero": 0,
-     "edge_below_min": 0,
+     "edge_below_min": 1,
      "signal": 0
+    }
+   },
+   "VS": {
+    "evaluable": true,
+    "signals": 16,
+    "prereg_file": "strategies/prereg/VS_value_side.json",
+    "stages": {
+     "universe_markets": 400,
+     "not_game_series": 338,
+     "already_settled": 0,
+     "already_open_same_game": 14,
+     "missing_quote": 0,
+     "unknown_yes_side": 0,
+     "estimators_unavailable": 0,
+     "disagreement_above_max": 16,
+     "edge_below_min": 16,
+     "price_out_of_bounds": 0,
+     "h4_size_zero": 0,
+     "signal": 16
     }
    },
    "H2": {
@@ -133,7 +1223,8 @@
   "execution": {
    "auth_available": false,
    "auto_place": true,
-   "mode": "simulated_fill_unsigned"
+   "mode": "simulated_fill_unsigned",
+   "simulated_fills": 3
   }
  }
 }

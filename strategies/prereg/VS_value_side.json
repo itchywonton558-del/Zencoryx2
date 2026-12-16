@@ -1,0 +1,78 @@
+{
+  "id": "VS",
+  "name": "Value side (estimator agreement required)",
+  "status": "preregistered",
+  "frozen_at": "2026-12-16T16:29:12Z",
+  "frozen_before_first_bet": true,
+  "source_spec": {
+    "file": "data/prereg/value_side.json",
+    "source_spec_id": "value_side",
+    "source_created_at": "2026-12-16T07:09:13.324971+00:00",
+    "source_frozen_at": "2026-12-16T07:09:13.325081+00:00",
+    "source_sha256": "7552b8febe9a288d5b669daeeb729f9fe2e5bbd73508eaaca1eff93e96c568a3",
+    "provenance_note": "The signal/thresholds/universe/settlement rule below are a verbatim transcription of data/prereg/value_side.json, which was authored and sha256-frozen at 07:09:13Z on 2026-12-16 — before this project had placed ANY bet (data/paper/trades.json was empty at freeze time and still is). Nothing in this file was tuned after seeing a result."
+  },
+  "hypothesis_ref": "data/prereg/value_side.json#spec.signal",
+  "signal": "Buy YES when blend - market_yes >= edge_min; buy NO when market_yes - blend >= edge_min; ONLY when estimator disagreement <= max_disagreement (both estimators must roughly agree, otherwise pass).",
+  "thresholds": {
+    "edge_min": 0.06,
+    "max_disagreement": 0.08,
+    "price_bounds": [
+      0.05,
+      0.95
+    ]
+  },
+  "universe": {
+    "series": "NBA",
+    "kinds": [
+      "moneyline",
+      "spread",
+      "total"
+    ],
+    "status": "active",
+    "execution_scope_note": "The frozen universe names moneyline, spread and total. This runner EXECUTES the moneyline legs only: the two published estimators produce a team win probability, and no verified spread/total estimator exists yet, so spread/total legs are reported as not-evaluable rather than inferred (never infer)."
+  },
+  "settlement_rule": "Standard Kalshi settlement: YES pays $1 if the market's official outcome resolves YES else $0; entry cost = price paid; pnl = (settlement - price) * size - Kalshi fees at settlement. Cross-checked against the official NBA final (verified quarter sums) for game-winner markets; disagreement => flag, no publish.",
+  "signal_size_contracts": 5,
+  "execution_guards": [
+    "one open position per (ticker, strategy) — re-entry is refused and counted, so a 2-hourly job cannot concentrate the bankroll on one game",
+    "config caps: max_contracts_per_trade, max_open_exposure_cents, max_trades_per_run (strategies/config.json)",
+    "H4 disagreement sizing applied on top (<=4pp full, 4-8pp half with floor 2, >8pp none) — this can only REDUCE size, never increase it",
+    "close time and top-of-book depth are RECORDED on every pick even though this spec sets no gate for them",
+    "bid-ask spread is never counted as edge: the NO-side gate uses (1 - p_fair) - no_ask, not the literal market_yes - blend, so a2c spread cannot manufacture a2c edge",
+    "one position per (game, strategy): the two sides of a game are the same payoff and taking both would pay fees twice for identical exposure"
+  ],
+  "kill_criteria": [
+    "n < 100 settled => no profitability claim (report insufficient_n)",
+    "ROI z-score vs fee-inclusive break-even within +/-1.96 after n>=100 => reject as luck",
+    "out-of-sample Brier / log-loss not better than the market-implied baseline => reject",
+    "per-team luck |z| >= 2.5 for teams driving >=30% of PnL => refuse publication",
+    "any tamper of this file (REGISTER.json hash) => all VS picks void"
+  ],
+  "gates_required": [
+    "prereg_frozen",
+    "min_sample",
+    "luck_band",
+    "disagreement_gate",
+    "freshness_kalshi",
+    "freshness_nba_results",
+    "estimators_independent"
+  ],
+  "disclosures": {
+    "multiple_testing": "VS is evaluated alongside H1 and H1b in the same run (3 simultaneously tested strategies; H2 and H3 are preregistered but not evaluable right now). Family-wise error is not yet corrected for — any profitability claim must state this and apply a Holm correction across the tested family before publication.",
+    "oos_weight_unmeasured": "The market-anchored blend weight (S1) is unmeasured, so p_fair here is the unweighted 0.5/0.5 blend of E1 and E2, flagged as a placeholder in every signal.",
+    "not_financial_advice": "Kalshi demo environment only (play money)."
+  },
+  "amendments": [
+    {
+      "at": "2026-12-16T16:33:00Z",
+      "amended_before_first_committed_bet": true,
+      "committed_bets_at_amendment": 0,
+      "reason": "Dry-run of the frozen spec exposed two execution defects that would have inflated apparent edge. Both are corrections that make the gate STRICTER; no threshold value (edge_min 0.06, max_disagreement 0.08, price_bounds) was changed.",
+      "changes": [
+        "NO-side edge is evaluated against the EXECUTABLE price: edge = (1 - p_fair) - no_ask. The spec's literal 'market_yes - blend' equals that only when yes_ask + no_ask == 1; on a book with a 2c spread it credits the spread as edge. Both figures are recorded on every pick (edge_gross_cents = economic, edge_spec_formula_cents = literal).",
+        "One position per (game, strategy): the two sides of one game (e.g. GSW-IND: buy YES on GSW and buy NO on IND) are the SAME payoff, so taking both would double the fees for identical exposure. Re-entry on a game already held is refused and counted."
+      ]
+    }
+  ]
+}

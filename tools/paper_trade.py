@@ -47,6 +47,7 @@ LEDGER = f"{OUT_DIR}/ledger.jsonl"
 PREREG_FILES = {
     "H1": "strategies/prereg/H1_fav_longshot.json",
     "H1b": "strategies/prereg/H1b_fav_longshot_015_forward.json",
+    "VS": "strategies/prereg/VS_value_side.json",
 }
 
 START_PAPER_CASH_CENTS = 100_000  # $1,000.00 simulated bankroll
@@ -276,7 +277,9 @@ NON_POSITION_STATUSES = ("order_failed", "recorded_not_placed (auto_place off)")
 # schedule and H3 (injury-driven jump fade) needs consecutive official injury
 # report diffs — both feeds are currently gated upstream, so they are reported
 # as NOT EVALUABLE instead of being silently skipped.
-SNAPSHOT_ONLY_STRATEGIES = ("H1", "H1b")
+LONGSHOT_STRATEGIES = ("H1", "H1b")
+# Every strategy this runner can execute from a snapshot + verified results.
+SNAPSHOT_ONLY_STRATEGIES = LONGSHOT_STRATEGIES + ("VS",)
 BLOCKED_STRATEGIES: dict[str, list[str]] = {
     "H2": ["freshness_nba_schedule: official schedule fetch fails on runners "
            "(see data/nba/gates.json schedule_fetch) — rest/B2B/3-in-4 cannot "
@@ -321,7 +324,9 @@ def h4_size(disagreement_pp: Optional[float], base: int) -> int:
 
 
 def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
-                      results: list[dict]) -> tuple[list[dict], dict[str, int]]:
+                      results: list[dict],
+                      occupied: Optional[set] = None
+                      ) -> tuple[list[dict], dict[str, int]]:
     """Evaluate one frozen favourite-longshot pre-registration (H1 / H1b).
 
     Every gate is counted per stage so a zero-signal run is explainable rather
@@ -340,12 +345,17 @@ def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
 
     stages: dict[str, int] = {
         "universe_markets": len(markets), "not_game_series": 0,
-        "already_settled": 0, "missing_yes_ask": 0, "above_longshot_max": 0,
+        "already_settled": 0, "already_open_same_game": 0,
+        "missing_yes_ask": 0, "above_longshot_max": 0,
         "no_depth_below_min": 0, "close_time_unknown": 0,
-        "under_2h_to_close": 0, "estimators_unavailable": 0,
+        "under_2h_to_close": 0, "unknown_yes_side": 0,
+        "estimators_unavailable": 0,
         "disagreement_above_max": 0, "h4_size_zero": 0,
         "edge_below_min": 0, "signal": 0,
     }
+    # Games already held OR already taken earlier in this same evaluation —
+    # the two sides of one game are the same payoff, so both must be caught.
+    taken = set(occupied or ())
     out: list[dict] = []
     for m in markets:
         ticker = m.get("ticker") or ""
@@ -354,6 +364,11 @@ def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
             continue
         if m.get("result") in ("yes", "no"):
             stages["already_settled"] += 1
+            continue
+        # Execution guard: one position per (GAME, strategy).
+        event_key = ticker.rsplit("-", 1)[0]
+        if (event_key, strategy_id) in taken:
+            stages["already_open_same_game"] += 1
             continue
         yes_ask = m.get("yes_ask")
         if yes_ask is None:
@@ -378,18 +393,30 @@ def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
         if no_ask is None:
             stages["missing_yes_ask"] += 1
             continue
-        dp, th, ta = ticker_teams(ticker)
-        if not th or not ta:
+        # Ticker layout verified29/29 against the official schedule join in
+        # data/kalshi_series_map.json (e.g. KXNBAGAME-26DEC16CLEORL-CLE =
+        # AWAY CLE + HOME ORL, nba_source_url .../cle-vs-orl-...).
+        # ticker_teams therefore returns (date, AWAY, HOME).
+        dp, away, home = ticker_teams(ticker)
+        if not away or not home:
             stages["not_game_series"] += 1
             continue
-        est = estimate_game(th, ta, results)
+        side_team = ticker.rsplit("-", 1)[-1].upper()
+        if side_team not in (away.upper(), home.upper()):
+            # Cannot say which side YES pays on => fail closed, never guess.
+            stages["unknown_yes_side"] += 1
+            continue
+        est = estimate_game(home, away, results)   # home court to the REAL home
         if est.get("disagreement_pp") is None:
             stages["estimators_unavailable"] += 1
             continue
         if est["disagreement_pp"] > max_dis:
             stages["disagreement_above_max"] += 1
             continue
-        p_fair = est["blend"]["p"]
+        p_home = est["blend"]["p"]
+        # The market's YES pays on `side_team`, so fair value must follow the
+        # SIDE, not the estimator's default (home) orientation.
+        p_fair = p_home if side_team == home.upper() else round(1.0 - p_home, 4)
         edge_gross = (1.0 - p_fair) - float(no_ask)
         fee_per_ct = kalshi_taker_fee(1, float(no_ask))
         edge_net = edge_gross - fee_per_ct
@@ -402,6 +429,7 @@ def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
             stages["h4_size_zero"] += 1
             continue
         stages["signal"] += 1
+        taken.add((event_key, strategy_id))   # no second side of this game
         out.append({
             "pick_id": f"P-{uuid.uuid4().hex[:12]}",
             "strategy": strategy_id,
@@ -413,6 +441,9 @@ def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
             "yes_ask": yes_ask, "no_ask": no_ask,
             "no_ask_depth": no_depth,
             "hours_to_close": round(h2c, 2),
+            "yes_side": side_team, "home": home, "away": away,
+            "p_fair_home": p_home,
+            "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
             "p_fair_yes": p_fair,
             "edge_cents": round(edge_used * 100, 2),
             "edge_gross_cents": round(edge_gross * 100, 2),
@@ -427,9 +458,141 @@ def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
     return out, stages
 
 
-def longshot_signals(prunes: dict, results: list[dict],
-                     snapshot: dict) -> tuple[list[dict], dict]:
-    """Generate signals for every frozen snapshot-evaluable strategy (H1, H1b)."""
+def evaluate_value_side(prereg: dict, markets: list[dict], results: list[dict],
+                        occupied: Optional[set] = None
+                        ) -> tuple[list[dict], dict[str, int]]:
+    """VS — buy the side the estimators say is mispriced by >= edge_min,
+    but ONLY when the two estimators agree within max_disagreement.
+
+    Frozen verbatim from data/prereg/value_side.json (authored and sha256'd
+    2026-12-16T07:09:13Z, before this project's first bet; see
+    strategies/prereg/VS_value_side.json for the full provenance chain).
+    """
+    thr = prereg.get("thresholds") or {}
+    edge_min = float(thr.get("edge_min", 0.06))
+    # Spec stores disagreement as a probability (0.08); our estimators report
+    # percentage points (8.0) — convert explicitly rather than compare raw.
+    max_dis_pp = float(thr.get("max_disagreement", 0.08)) * 100.0
+    bounds = thr.get("price_bounds") or [0.05, 0.95]
+    lo, hi = float(bounds[0]), float(bounds[1])
+    base_size = int(prereg.get("signal_size_contracts", 5))
+
+    stages: dict[str, int] = {
+        "universe_markets": len(markets), "not_game_series": 0,
+        "already_settled": 0, "already_open_same_game": 0,
+        "missing_quote": 0, "unknown_yes_side": 0,
+        "estimators_unavailable": 0, "disagreement_above_max": 0,
+        "edge_below_min": 0, "price_out_of_bounds": 0,
+        "h4_size_zero": 0, "signal": 0,
+    }
+    # Games already held OR already taken earlier in this same evaluation.
+    taken = set(occupied or ())
+    out: list[dict] = []
+    for m in markets:
+        ticker = m.get("ticker") or ""
+        # Execution scope: moneyline only (see the frozen file's
+        # execution_scope_note — spread/total have no verified estimator).
+        if not ticker.upper().startswith("KXNBAGAME"):
+            stages["not_game_series"] += 1
+            continue
+        if m.get("result") in ("yes", "no"):
+            stages["already_settled"] += 1
+            continue
+        event_key = ticker.rsplit("-", 1)[0]
+        if (event_key, prereg.get("id", "VS")) in taken:
+            stages["already_open_same_game"] += 1
+            continue
+        yes_ask, no_ask = m.get("yes_ask"), m.get("no_ask")
+        if yes_ask is None or no_ask is None:
+            stages["missing_quote"] += 1
+            continue
+        yes_ask, no_ask = float(yes_ask), float(no_ask)
+        dp, away, home = ticker_teams(ticker)
+        if not away or not home:
+            stages["not_game_series"] += 1
+            continue
+        side_team = ticker.rsplit("-", 1)[-1].upper()
+        if side_team not in (away.upper(), home.upper()):
+            stages["unknown_yes_side"] += 1
+            continue
+        est = estimate_game(home, away, results)
+        if est.get("disagreement_pp") is None:
+            stages["estimators_unavailable"] += 1
+            continue
+        if est["disagreement_pp"] > max_dis_pp:
+            stages["disagreement_above_max"] += 1
+            continue
+        p_home = est["blend"]["p"]
+        p_fair = p_home if side_team == home.upper() else round(1.0 - p_home, 4)
+        # Economic edge against the EXECUTABLE price. For YES this is exactly
+        # the spec's `blend - market_yes`. For NO the spec's literal
+        # `market_yes - blend` equals `(1 - p_fair) - no_ask` ONLY when
+        # yes_ask + no_ask == 1; on a book quoted 0.61/0.41 (2c spread) the
+        # literal form credits the spread as edge. Gate on the economic
+        # figure (strictly <= the literal one) and record both.
+        edge_spec_yes = p_fair - yes_ask
+        edge_spec_no = yes_ask - p_fair
+        edge_yes = edge_spec_yes
+        edge_no = (1.0 - p_fair) - no_ask
+        if edge_yes >= edge_min:
+            side, entry, edge, edge_spec = "yes", yes_ask, edge_yes, edge_spec_yes
+        elif edge_no >= edge_min:
+            side, entry, edge, edge_spec = "no", no_ask, edge_no, edge_spec_no
+        else:
+            stages["edge_below_min"] += 1
+            continue
+        if not (lo <= entry <= hi):
+            stages["price_out_of_bounds"] += 1
+            continue
+        count = h4_size(est["disagreement_pp"], base_size)
+        if count <= 0:
+            stages["h4_size_zero"] += 1
+            continue
+        fee_per_ct = kalshi_taker_fee(1, entry)
+        h2c = hours_to_close(m.get("close_time"))
+        stages["signal"] += 1
+        taken.add((event_key, prereg.get("id", "VS")))   # one side per game
+        out.append({
+            "pick_id": f"P-{uuid.uuid4().hex[:12]}",
+            "strategy": prereg.get("id", "VS"),
+            "prereg_file": prereg.get("_file", ""),
+            "ticker": ticker,
+            "action": "buy", "side": side,
+            "price_cents": int(round(entry * 100)),
+            "count": count,
+            "yes_ask": yes_ask, "no_ask": no_ask,
+            "no_ask_size": m.get("no_ask_size"),
+            "yes_ask_size": m.get("yes_ask_size"),
+            "hours_to_close": round(h2c, 2) if h2c is not None else None,
+            "yes_side": side_team, "home": home, "away": away,
+            "p_fair_home": p_home, "p_fair_yes": p_fair,
+            "orientation": "ticker = AWAY+HOME (verified vs official schedule)",
+            "edge_cents": round(edge * 100, 2),
+            "edge_gross_cents": round(edge * 100, 2),
+            "edge_spec_formula_cents": round(edge_spec * 100, 2),
+            "edge_formula_note": ("economic edge vs executable price; "
+                                  "edge_spec_formula_cents is the literal "
+                                  "spec formula and is never used to gate"),
+            "edge_net_of_fee_cents": round((edge - fee_per_ct) * 100, 2),
+            "edge_is_net_of_fee": False,
+            "fee_per_contract_cents": round(fee_per_ct * 100, 4),
+            "h4_size_note": (f"full ({count})" if count == base_size
+                             else f"half-floor ({count} of {base_size})"),
+            "estimators": est,
+            "created_at": utcnow(),
+        })
+    return out, stages
+
+
+def generate_signals(prunes: dict, results: list[dict], snapshot: dict,
+                     occupied: Optional[set] = None
+                     ) -> tuple[list[dict], dict]:
+    """Generate signals for every frozen snapshot-evaluable strategy.
+
+    Currently evaluable: H1, H1b (favourite-longshot) and VS (value side).
+    H2/H3 are registered but not evaluable from these inputs and are reported
+    as such rather than silently skipped.
+    """
     diag: dict[str, Any] = {"gates": [], "blocked_reasons": [],
                             "strategy_stages": {}, "strategy_status": {}}
     snap_age = age_minutes(snapshot.get("generated_at", ""))
@@ -496,17 +659,22 @@ def longshot_signals(prunes: dict, results: list[dict],
         prereg["_file"] = PREREG_FILES.get(sid, "")
         diag["gates"].append({"gate": f"prereg_frozen_{sid}", "pass": True,
                               "detail": f"{sid} hash verified against REGISTER.json"})
-        # Stale inputs or a missing register block execution outright. An EMPTY
-        # universe does not: evaluating it still produces the stage counts that
-        # explain exactly where the candidates disappeared.
+        # Stale inputs block execution outright for every strategy. A MISSING
+        # prereg for some OTHER strategy does not (it was already reported
+        # above), and an EMPTY universe does not either: evaluating still
+        # produces the stage counts that explain where candidates vanished.
         hard = [b for b in diag["blocked_reasons"]
-                if b in ("freshness_kalshi", "freshness_nba_results")
-                or b.startswith("prereg_")]
+                if b in ("freshness_kalshi", "freshness_nba_results")]
         if hard:
             diag["strategy_status"][sid] = {
                 "evaluable": False, "blocked_reasons": list(hard)}
             continue
-        sigs, stages = evaluate_longshot(sid, prereg, markets, results)
+        if sid in LONGSHOT_STRATEGIES:
+            sigs, stages = evaluate_longshot(sid, prereg, markets, results,
+                                             occupied=occupied)
+        else:
+            sigs, stages = evaluate_value_side(prereg, markets, results,
+                                               occupied=occupied)
         diag["strategy_stages"][sid] = stages
         # Estimator availability is a hard gate for every strategy: if E1/E2
         # cannot be computed the pick must not be published (never guess).
@@ -601,7 +769,16 @@ def main() -> int:
         account_balance = {"error": str(exc)[:200]}
 
     # ---- signals + orders ----
-    signals, diag = longshot_signals(prunes, results, snapshot)
+    # Positions already held (open or settled) block re-entry on the same
+    # (GAME, strategy): the two sides of a game are one payoff, and the
+    # 2-hourly job must not concentrate the bankroll on a single game.
+    occupied = {(t["ticker"].rsplit("-", 1)[0], t.get("strategy"))
+                for t in trades
+                if t.get("ticker") and t.get("strategy")
+                and (t.get("status") in POSITION_STATUSES
+                     or t.get("pnl_cents") is not None)}
+    signals, diag = generate_signals(prunes, results, snapshot,
+                                     occupied=occupied)
     auth_available = client.private_key is not None
     diag["gates"].append({
         "gate": "auth_mode", "pass": True,
