@@ -13,3 +13,7 @@ Open `index.html` locally or deploy the repository root via GitHub Pages. A Page
 ## Source policy
 
 The data inventory links official NBA and Kalshi sources for review. A link is not evidence that the data was fetched or validated. Only publish a value after storing its source, retrieval/revision time, checks, and reproducible transformation. See [Flagged for review](review.html) and [Coordination](COORDINATION.md).
+
+## Offline site checks
+
+Run `python3 scripts/validate_site.py` to check required pages, local links, and HTTPS source links on multi-cell table rows. This check does not fetch or authenticate against linked services, so it cannot verify live facts or source availability. GitHub Actions runs it on pull requests and non-main branch pushes.
