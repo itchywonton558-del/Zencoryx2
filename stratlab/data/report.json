@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:11:21Z",
+ "generated_at": "2026-12-16T16:18:28Z",
  "mode": "DEMO / SIMULATED paper trading \u2014 no orders, no real funds",
  "hypotheses": {
   "freeze_date": "2026-12-16",
@@ -73,7 +73,7 @@
   "all_frozen": true
  },
  "results": {
-  "generated_at": "2026-12-16T16:11:21Z",
+  "generated_at": "2026-12-16T16:18:28Z",
   "H-Z1": {
    "hypothesis": {
     "id": "H-Z1",
@@ -100,17 +100,23 @@
    },
    "bucket": "mid <= 0.15",
    "stats": {
-    "n": 0,
-    "net_roi": null,
-    "gross_roi": null,
-    "z": null,
-    "oos_roi": null,
-    "win_rate": null,
-    "ci": null,
+    "n": 1,
+    "net_roi": 0.13,
+    "gross_roi": 0.14,
+    "z": 0.4,
+    "oos_roi": 0.13,
+    "win_rate": 1.0,
+    "ci": [
+     0.2065,
+     1.0
+    ],
     "luck": null,
-    "boot": null,
-    "implied": null,
-    "n_oos": 0
+    "boot": [
+     0.13,
+     0.13
+    ],
+    "implied": 0.86,
+    "n_oos": 1
    },
    "control": {
     "n": 0,
@@ -127,27 +133,32 @@
    },
    "critique": {
     "name": "H-Z1 favorite-longshot (buy NO at T0)",
-    "status": "insufficient_data",
+    "status": "rejected",
     "findings": [
      {
       "gate": "sample_size",
       "ok": false,
-      "detail": "n=0 (min 30)"
+      "detail": "n=1 (min 30)"
      },
      {
       "gate": "net_roi",
-      "ok": null,
-      "detail": "no observations"
+      "ok": true,
+      "detail": "net ROI/contract = +0.1300"
      },
      {
       "gate": "z_score",
-      "ok": null,
-      "detail": "not computable"
+      "ok": false,
+      "detail": "z = +0.40 (need >= 1.96)"
      },
      {
       "gate": "out_of_sample",
-      "ok": null,
-      "detail": "no out-of-sample tail"
+      "ok": true,
+      "detail": "OOS ROI/contract = +0.1300"
+     },
+     {
+      "gate": "fee_drag",
+      "ok": true,
+      "detail": "fees consume +0.0100 of +0.1400 gross"
      },
      {
       "gate": "note",
@@ -166,19 +177,29 @@
      }
     ],
     "failed": [
-     "sample_size"
+     "sample_size",
+     "z_score"
     ],
     "missing": [
-     "net_roi",
-     "z_score",
-     "out_of_sample",
      "note",
      "note",
      "note"
     ]
    },
-   "trades": [],
-   "universe_n": 0
+   "trades": [
+    {
+     "ticker": "KXNBAGAME-26DEC13LACSAS-LAC",
+     "event_ticker": "KXNBAGAME-26DEC13LACSAS",
+     "ts": 1796925600,
+     "side": "NO",
+     "price": 0.86,
+     "fee": 0.01,
+     "pnl": 0.13,
+     "win": 1,
+     "implied": 0.86
+    }
+   ],
+   "universe_n": 80
   },
   "H-Z2": {
    "hypothesis": {
@@ -204,21 +225,95 @@
     "preregistered_at": "2026-12-16",
     "sha256": "51c34141299927298991245363001f69e58ffd4a3ab95daacdd305fbb2483e7a"
    },
-   "n": 0,
-   "hits": 0,
-   "rate": null,
-   "z": null,
-   "ci": null,
-   "corr": null,
-   "events": [],
+   "n": 174,
+   "hits": 84,
+   "rate": 0.4828,
+   "z": -0.45,
+   "ci": [
+    0.4097,
+    0.5566
+   ],
+   "corr": -0.1707,
+   "events": [
+    {
+     "ticker": "KXNBAGAME-26DEC15SASCLE-SAS",
+     "n": 25,
+     "rate": 0.56
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC15SASCLE-CLE",
+     "n": 22,
+     "rate": 0.5
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14NOPLAL-NOP",
+     "n": 7,
+     "rate": 0.714
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14NOPLAL-LAL",
+     "n": 5,
+     "rate": 1.0
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14MINUTA-UTA",
+     "n": 8,
+     "rate": 0.25
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14MINUTA-MIN",
+     "n": 7,
+     "rate": 0.286
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14NYKHOU-NYK",
+     "n": 5,
+     "rate": 0.8
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14NYKHOU-HOU",
+     "n": 7,
+     "rate": 0.429
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14MIACHI-MIA",
+     "n": 5,
+     "rate": 0.4
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14MIACHI-CHI",
+     "n": 5,
+     "rate": 0.2
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14GSWMEM-MEM",
+     "n": 8,
+     "rate": 1.0
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14GSWMEM-GSW",
+     "n": 8,
+     "rate": 1.0
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14BKNDET-DET",
+     "n": 30,
+     "rate": 0.367
+    },
+    {
+     "ticker": "KXNBAGAME-26DEC14BKNDET-BKN",
+     "n": 32,
+     "rate": 0.25
+    }
+   ],
    "critique": {
     "name": "H-Z2 sharp-move continuation",
-    "status": "insufficient_data",
+    "status": "rejected",
     "findings": [
      {
       "gate": "sample_size",
-      "ok": false,
-      "detail": "n=0 (min 100)"
+      "ok": true,
+      "detail": "n=174 (min 100)"
      },
      {
       "gate": "net_roi",
@@ -227,8 +322,8 @@
      },
      {
       "gate": "z_score",
-      "ok": null,
-      "detail": "not computable"
+      "ok": false,
+      "detail": "z = -0.45 (need >= 1.96)"
      },
      {
       "gate": "out_of_sample",
@@ -238,17 +333,17 @@
      {
       "gate": "note",
       "ok": null,
-      "detail": "no events"
+      "detail": "continuation rate = 0.4828"
      },
      {
       "gate": "note",
       "ok": null,
-      "detail": "pearson(move, forward) = None"
+      "detail": "pearson(move, forward) = -0.1707"
      },
      {
       "gate": "note",
       "ok": null,
-      "detail": "events with a rate above 0.5: 0 of 0"
+      "detail": "events with a rate above 0.5: 6 of 14"
      },
      {
       "gate": "note",
@@ -257,11 +352,10 @@
      }
     ],
     "failed": [
-     "sample_size"
+     "z_score"
     ],
     "missing": [
      "net_roi",
-     "z_score",
      "out_of_sample",
      "note",
      "note",
@@ -290,55 +384,129 @@
     "preregistered_at": "2026-12-16",
     "sha256": "e485b9c410f337fcfb7fc4327ab0a334fb127ba0ff7e2c814351ea6f79c35f2a"
    },
-   "n": 0,
-   "brier_t0": null,
-   "brier_final": null,
-   "logloss_t0": null,
-   "logloss_final": null,
-   "null_holds": false,
+   "n": 80,
+   "brier_t0": 0.2473,
+   "brier_final": 0.0884,
+   "logloss_t0": 0.6926,
+   "logloss_final": 0.3104,
+   "null_holds": true,
    "critique": {
     "name": "H-Z3 closing-line value benchmark",
-    "status": "insufficient_data",
+    "status": "pass",
     "findings": [
      {
       "gate": "sample_size",
-      "ok": false,
-      "detail": "n=0 (min 30)"
+      "ok": true,
+      "detail": "n=80 (min 30)"
      },
      {
       "gate": "efficiency_null",
-      "ok": null,
-      "detail": "Brier(T0)=n/a vs Brier(final)=n/a"
+      "ok": true,
+      "detail": "Brier(T0)=0.2473 vs Brier(final)=0.0884"
      }
     ],
-    "failed": [
-     "efficiency_null"
-    ],
-    "missing": [
-     "sample_size"
-    ]
+    "failed": [],
+    "missing": []
    }
   },
   "meta": {
-   "markets": 0,
-   "hourly_series": 0,
-   "minute_series": 0
+   "markets": 80,
+   "hourly_series": 80,
+   "minute_series": 20
   }
  },
  "ledger": {
-  "entries": [],
+  "entries": [
+   {
+    "ticker": "KXNBAGAME-26DEC13LACSAS-LAC",
+    "event_ticker": "KXNBAGAME-26DEC13LACSAS",
+    "strategy": "H-Z1",
+    "side": "NO",
+    "price": 0.86,
+    "fee": 0.01,
+    "entry_ts": 1796925600,
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "c3b7dafa9fbd9eb2e9a89f747d0f21b63e3d1f101014af11801b61026d2bb6c9",
+    "settled": true,
+    "outcome": "win",
+    "pnl": 0.13,
+    "truth_source": "kalshi_demo_market_result",
+    "settle_hash": "5a646cafa4a58cb60586fabd489d42c526f699f37d23db86d30e1371e442d570",
+    "chain_hash": "027c3959108c4237eeb6ce72324225ce77b127074d6e5311b7a72ddcdb8f332f"
+   }
+  ],
   "verify": {
    "ok": true,
-   "entries": 0,
+   "entries": 1,
    "problems": []
   },
   "note": "entry_hash published at entry; settle_hash after settlement"
  },
  "provenance": {
-  "markets.json": null,
-  "candles_hourly.json": null,
-  "candles_minute.json": null,
-  "orderbooks.json": null
+  "markets.json": {
+   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME",
+   "method": "GET",
+   "calls": 14,
+   "ok": 14,
+   "errors": 0,
+   "retrieved_at": "2026-12-16T16:17:51Z",
+   "response_sha256": "3681f582d6548cee1382f5a991d4c722df75408012b28ded7eef95876b12145a",
+   "settled_markets_fetched": 2400,
+   "open_markets_fetched": 62,
+   "events_sampled": 40
+  },
+  "candles_hourly.json": {
+   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/{ticker}/candlesticks",
+   "method": "GET",
+   "calls": 94,
+   "ok": 94,
+   "errors": [],
+   "retrieved_at": "2026-12-16T16:18:14Z",
+   "response_sha256": "d3736ee7fad4f88fe2a1405cff7ad93175f5c425a3511df8cbbb05c4b056fe74",
+   "period_interval_minutes": 60,
+   "markets_requested": 80,
+   "markets_with_points": 80,
+   "error_count": 0
+  },
+  "candles_minute.json": {
+   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/{ticker}/candlesticks",
+   "method": "GET",
+   "calls": 114,
+   "ok": 114,
+   "errors": [],
+   "retrieved_at": "2026-12-16T16:18:20Z",
+   "response_sha256": "0d91003263625b3fee7e3b6c0eae17c6f944ac2af325ecaa05bd92bca4598158",
+   "period_interval_minutes": 1,
+   "window_seconds": 21600,
+   "markets_requested": 20,
+   "markets_with_points": 20,
+   "error_count": 0
+  },
+  "orderbooks.json": {
+   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/{ticker}/orderbook",
+   "method": "GET",
+   "calls": 154,
+   "ok": 154,
+   "errors": [],
+   "retrieved_at": "2026-12-16T16:18:28Z",
+   "response_sha256": "fbfaf9141948059f24751384b09177ab2227670db05d41eb4b4682f5e8fca7cf",
+   "markets_requested": 40,
+   "books": 40
+  },
+  "collect_summary.json": {
+   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "method": "GET",
+   "calls": 154,
+   "ok": 154,
+   "errors": 0,
+   "retrieved_at": "2026-12-16T16:18:28Z",
+   "response_sha256": "fbfaf9141948059f24751384b09177ab2227670db05d41eb4b4682f5e8fca7cf"
+  }
  },
  "sources": [
   {
