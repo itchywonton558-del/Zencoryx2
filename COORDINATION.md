@@ -1,5 +1,7 @@
 # Coordination board
 
+| Add explicit GitHub Actions demo-trading authorization on top of secret-only, HTTPS-demo, strategy, and risk gates | done | arena/e80ce5af-zencoryx2 | `.github/workflows/paper-trade.yml`, `tools/paper_trade.py`, `tools/trade_guard.py`, `tests/test_trade_guard.py`, `README.md`, `review.html`, `COORDINATION.md` |
+
 | NBA strategy hypothesis / forward-test and robustness protocol | done | arena/e40797de-zencoryx2 | `research/strategy-hypothesis-and-test-plan.md`, `COORDINATION.md` |
 
 | Task | Status | Owner | Scope |
@@ -583,3 +585,16 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
 - **How it was caught:** `json.load` over `data/**/*.json` during post-merge verification — a check that exists precisely because a silent parse error would otherwise surface as a blank table.
 - **Fix:** the three files (`data/paper/equity.json`, `trades.json`, `signals.json`) were restored byte-for-byte from `f9216b3` (last valid version, verified parseable), and the whole `data/` tree re-verified: `bad json: none`. The affected `data/kalshi/**` files had already been restored verbatim in the same pass.
 - **Lesson recorded:** data files are never resolved by a text heuristic; JSON is resolved by taking one side wholesale (`git checkout --theirs`). Recorded here rather than quietly fixed because the merge did reach `main`.
+
+## Session log (arena/e80ce5af-zencoryx2) — explicit demo authorization gate
+
+- Built on the merged credential remediation: the blank credential template remains for regression tests, workflows source only GitHub Actions secrets, and `demo_auth_gate` requires an HTTPS demo host. Added a separate `ENABLE_DEMO_TRADES=true` repository-variable gate so secret availability or strategy config alone cannot authorize an order. Applied it to the paper-trade runner and order-path self-test; the workflow reports the gate state. Public market sync remains available without credentials.
+- Signing tests use throwaway Ed25519 keys and never read account credentials. CI has no exception for the tracked template or signing-test fixture; the ignored local `.env` remains the sole scanner exception and has regression coverage.
+- Updated README and Flagged for Review to state that the old key remains compromised in public Git history, the tracked template is blank, owner rotation is required, and the explicit order flag must stay off until replacement credentials are provisioned and validated.
+- **Verification after PR #80/#79 integration:** isolated `.venv` with pytest/cryptography/requests: root unittest 107/107; Kalshi signing tests 9/9; pytest 165/165; `scripts/validate_site.py` PASS (10 pages); `tools/check_site.py` PASS (13 pages); Python compilation and `git diff --check` PASS. No credentials or direct NBA/Kalshi API requests were used by this agent.
+- **Automated run evidence:** branch paper-trade run [49842545402](https://github.com/itchywonton558-del/Zencoryx2/actions/runs/49842545402) passed and explicitly reported no rotated secrets; its order-path self-test did not place an order. The latest committed root paper record has 0 signals, 0 trade rows, $0 realized simulated P&L, and an unavailable authenticated balance. No demo order or profitability is established. The validate workflow also passed [run 49842545651](https://github.com/itchywonton558-del/Zencoryx2/actions/runs/49842545651).
+- **CI follow-up:** the concurrent source-register workflow exposed that main's new pytest-based tests were run without installing pytest; its unit-test step failed with `ModuleNotFoundError: pytest`. Added an explicit pytest install before that step; all unit tests pass in the isolated venv. This is required for the repo-wide checks to remain green after PR #74.
+- **Rebase/conflict notes:** preserved concurrent credential remediation including PR #80, blank-template regression tests, `.env`-only scanner exception, demo-host validation, PR #74 origination-desk changes, and all owner-review logs. Older branch snapshots were superseded by fresher main snapshots; the 16:12 UTC paper capture was retained because its provenance time was newer than the main capture. No concurrent source task was discarded.
+- **Official manual-review links:** [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys), [Kalshi demo environments](https://docs.kalshi.com/getting_started/api_environments), [GitHub Actions secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions). External content cannot be fetched in this GitHub-only sandbox; these are reviewer references, not live-verified source content.
+- **Open security action:** an authorized Kalshi account owner must revoke/rotate the exposed demo credential. The Git history remains public. Add the replacement only as protected Actions secrets, validate end-to-end, then decide whether to set `ENABLE_DEMO_TRADES=true`. Until then, no signed account balance or demo trades can be claimed.
+
