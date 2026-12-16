@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T23:11:52Z",
+ "generated_at": "2026-12-16T23:17:49Z",
  "mode": "kalshi-demo-live (real demo-account orders, play money)",
  "tested_family": [
   "SK1_JUMP_FADE",
@@ -24,22 +24,29 @@
  "by_category": {},
  "open_picks": 1,
  "settled_picks": 0,
- "equity_series_points": 60,
+ "equity_series_points": 61,
  "account": {
   "balance": 2553.1094,
   "portfolio_value": 14.55,
   "auth_ok": true,
-  "retrieved_at": "2026-12-16T23:11:51Z"
+  "retrieved_at": "2026-12-16T23:17:49Z"
  },
  "route": {
   "route": "v2",
-  "source": "self_test fallback (route.json not yet written)"
+  "updated_at": "2026-12-16T23:17:10Z",
+  "evidence": {
+   "self_test_at": "2026-12-16T23:17:10Z",
+   "order_id": "01a28125-38f0-7477-89bd-867b7e515726",
+   "status": "created_and_cancelled",
+   "cancel_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders/01a28125-38f0-7477-89bd-867b7e515726"
+  },
+  "note": "Which order-write route the demo exchange accepted; discovered by the self-test, never assumed."
  },
  "self_test": {
-  "at": "2026-12-16T17:15:48Z",
+  "at": "2026-12-16T23:17:10Z",
   "order_ok": true,
   "route": "v2",
-  "cancel_ok": false,
+  "cancel_ok": true,
   "skipped": null,
   "reason": null,
   "error": null
@@ -50,18 +57,13 @@
   "problems": []
  },
  "last_run": {
-  "at": "2026-12-16T23:11:51Z",
+  "at": "2026-12-16T23:17:48Z",
   "tickers": 68,
   "markets_ok": 68,
   "signals": {},
   "route": "v2"
  },
  "flags": [
-  {
-   "id": "D-10",
-   "severity": "medium",
-   "text": "Self-test order could not be cancelled (DELETE https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8 -> HTTP 410: {\"error\":{\"code\":) — a 1-cent resting order may remain open; each cycle retries via cancel_orphan_selftests()."
-  },
   {
    "id": "D-05",
    "severity": "medium",

@@ -1,28 +1,24 @@
 {
- "at": "2026-12-16T17:15:48Z",
+ "at": "2026-12-16T23:17:10Z",
  "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
  "purpose": "auth/order-path health check (not a strategy trade)",
  "order_ok": true,
  "route": "v2",
  "http_status": 201,
  "response": {
-  "client_order_id": "DB8-SELF-1082c0f884",
+  "client_order_id": "DB8-SELF-f7db0a39e3",
   "fill_count": "0.00",
-  "order_id": "01a27fda-6588-7f45-ab4e-413eb377c0a8",
+  "order_id": "01a28125-38f0-7477-89bd-867b7e515726",
   "remaining_count": "1.00",
-  "ts_ms": 1797441349163
+  "ts_ms": 1797463030615
  },
- "client_order_id": "DB8-SELF-1082c0f884",
- "cancel_ok": false,
- "cancel_error": "DELETE https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8 -> HTTP 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}",
- "orphan_cancels_at": "2026-12-16T17:34:30Z",
- "orphan_cancels": [
-  {
-   "order_id": "01a27fda-6588-7f45-ab4e-413eb377c0a8",
-   "client_order_id": "DB8-SELF-1082c0f884",
-   "cancelled": true,
-   "cancel_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8",
-   "http_status": 200
-  }
- ]
+ "client_order_id": "DB8-SELF-f7db0a39e3",
+ "cancel_ok": true,
+ "cancel_status": 200,
+ "cancel_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders/01a28125-38f0-7477-89bd-867b7e515726",
+ "cancel_response": {
+  "order_id": "01a28125-38f0-7477-89bd-867b7e515726",
+  "reduced_by": "1.00",
+  "ts_ms": 1797463030726
+ }
 }
