@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Kalshi DEMO Board (browser-direct) — NBA Decision Lab</title>
+  <meta name="description" content="Browser-direct live board for Kalshi DEMO NBA markets: 5-second polls of the public demo API, candlestick price chart with 60s/15m/1h/6h/24h windows, order-book liquidity ladders, >= $0.10 sharp-move annotations and YES/NO resolution table." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="kalshi-live.html" class="active">Live Demo Board</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="data.html">Data &amp; Arenas</a>
+        <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Live Kalshi DEMO Board <span class="badge badge-info">Browser-direct · 5 s poll</span></h1>
+        <p class="subtitle">
+          Reads the public Kalshi <strong>DEMO</strong> API (<code>https://external-api.demo.kalshi.co/trade-api/v2</code>)
+          straight from this page: topics (series) → events (games) → markets, a candlestick price chart
+          (X = time, windows 60s / 15m / 1h / 6h / 24h; Y = contract price $0–$1), the order-book liquidity ladder
+          (contracts available at each price), sharp-move flags (|Δ mid| ≥ $0.10) and the YES/NO resolution table.
+          Demo only — no credentials, no orders, no real money. Demo exchange results are not official NBA finals;
+          reconcile on the linked NBA game page.
+        </p>
+      </div>
+      <span class="badge badge-neutral" id="kl-status">connecting…</span>
+    </div>
+
+    <div class="banner banner-info" id="kl-direct-note">
+      <strong>Direct browser reads.</strong> The demo API answers this GitHub Pages origin with
+      <code>Access-Control-Allow-Origin</code> (verified 2026-12-16T07:24Z on the CI runner), so the page polls it
+      directly with plain GETs every 5 s — fresher than any committed snapshot. Values shown are exactly what the
+      demo API returned; nothing is interpolated. If the direct API is unreachable (offline / blocked), the board
+      falls back to the committed scheduled-poller snapshot and says so.
+    </div>
+    <div class="banner banner-warn hide" id="kl-fallback-banner" role="status"></div>
+
+    <section class="panel">
+      <h2>Controls</h2>
+      <div class="controls">
+        <label>Topic (series) <select id="kl-topic" aria-label="Topic series"></select></label>
+        <label>Market <select id="kl-ticker" aria-label="Market ticker"><option value="">Select a market…</option></select></label>
+        <span id="kl-windows" class="kl-window-group" role="group" aria-label="Chart time window">
+          <button type="button" data-w="60">60s</button>
+          <button type="button" data-w="900">15m</button>
+          <button type="button" data-w="3600" class="active">1h</button>
+          <button type="button" data-w="21600">6h</button>
+          <button type="button" data-w="86400">24h</button>
+        </span>
+        <span class="small" id="kl-updated">waiting for first poll…</span>
+      </div>
+      <p class="small">
+        Prices are dollar strings from the demo API (<code>yes_bid_dollars</code> / <code>yes_ask_dollars</code>).
+        Mid = (yes bid + yes ask) / 2 only when the book is real; an empty book (0.00 bid / 1.00 ask) has no mid
+        and is shown as “—”. Ticks are stored only when the mid changes — the price path is never interpolated.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 id="kl-chart-title">Price chart <span class="badge badge-neutral" id="kl-chart-badge">—</span></h2>
+      <div class="chart-box kl-chart-box">
+        <canvas id="kl-chart" class="kl-chart" height="300" aria-label="Contract price over time"></canvas>
+        <div id="kl-tooltip" class="kl-tooltip hide"></div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#0f4c81"></span>YES mid price ($0–$1)</span>
+        <span class="legend-item"><span class="swatch" style="background:#0f4c81;border-radius:50%"></span>5 s in-page observations</span>
+        <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>|Δ| ≥ $0.10 sharp move (up)</span>
+        <span class="legend-item"><span class="swatch" style="background:#1d4ed8"></span>|Δ| ≥ $0.10 sharp move (down)</span>
+      </div>
+      <p class="small" id="kl-chart-note">Select a market to load its candlesticks (1-minute buckets) plus live 5 s observations.</p>
+    </section>
+
+    <div class="grid grid-2">
+      <article class="panel">
+        <h2>Open contracts in this topic</h2>
+        <p class="panel-desc">Events grouped per topic; every row links to the demo API payload it came from and to the Kalshi market page.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Event · market</th><th>Status</th><th class="num">Yes bid</th><th class="num">Yes ask</th>
+                <th class="num">Mid</th><th class="num">At touch (bid / ask)</th><th class="num">Volume</th><th class="num">OI</th><th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="kl-market-rows"><tr><td colspan="9">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Order-book liquidity <span class="badge badge-neutral" id="kl-book-badge">—</span></h2>
+        <p class="panel-desc">Ladder from <code>orderbook_fp</code> (best level first). Implied best yes ask = 1 − best no bid.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="num">Yes bids: price</th><th class="num">contracts</th><th class="num">No bids: price</th><th class="num">contracts</th></tr>
+            </thead>
+            <tbody id="kl-book-rows"><tr><td colspan="4">Select a market…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="small" id="kl-book-note">Contracts available at price = resting size at each level as returned by the demo API.</p>
+      </article>
+    </div>
+
+    <section class="panel">
+      <h2>Sharp moves (|Δ mid| ≥ $0.10) <span class="badge badge-warn">Context only — never causation</span></h2>
+      <ul id="kl-jumps" class="kl-jumps"><li class="small">No move ≥ $0.10 observed yet in this browser session.</li></ul>
+      <p class="small">
+        A jump is a flag to investigate, not an explanation. Each entry links to the Kalshi market page, the exact
+        demo API payload, Kalshi Pro Canvas for context, and the official NBA game page when the event ticker joins
+        the committed rolling schedule.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Resolution (YES / NO) <span class="badge badge-neutral" id="kl-settled-badge">—</span></h2>
+      <p class="panel-desc">Markets the demo exchange has finalized (<code>status=finalized</code>, <code>result</code> yes/no) for this topic — most recent close first.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Market</th><th>Result</th><th class="num">Settlement value</th><th>Closed (UTC)</th><th>Source</th></tr>
+          </thead>
+          <tbody id="kl-settled-rows"><tr><td colspan="5">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="small">
+        “Result” is the demo exchange’s own <code>result</code> field, stored verbatim. Kalshi demo finals can appear
+        before the NBA’s official final — see the Flagged for Review page and reconcile on the NBA game page.
+      </p>
+    </section>
+
+    <div class="callout">
+      <strong>Endpoints used (public, unauthenticated)</strong>
+      <a href="https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&amp;status=open&amp;limit=100&amp;with_nested_markets=true">/events</a> ·
+      <a href="https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&amp;status=settled&amp;limit=200">/markets?status=settled</a> ·
+      <code>/markets/{ticker}/orderbook</code> ·
+      <code>/series/{series}/markets/{ticker}/candlesticks</code> ·
+      Docs <a href="https://docs.kalshi.com/getting_started/api_environments">docs.kalshi.com</a> ·
+      Committed poller snapshot <a href="data/ticks.json">data/ticks.json</a> ·
+      <a href="kalshi.html">Kalshi Demo Monitor (fees &amp; specs)</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Live Kalshi DEMO Board · Browser-direct public reads · Demo only, no orders, no credentials ·
+    values exactly as served by the demo API; unobserved values stay “—”.
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="kalshi-live.js"></script>
+</body>
+</html>
