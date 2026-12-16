@@ -1,0 +1,91 @@
+[
+  {
+    "strategy_id": "Q-H1",
+    "title": "Market-Anchored Estimator Disagreement (KXNBAGAME ML)",
+    "status": "FORWARD_GATED",
+    "frozen_at_utc": "2026-12-16T16:00:00Z",
+    "universe": "Kalshi KXNBAGAME binary winner contracts matched 1:1 to official NBA schedule",
+    "signal": "Both E1 (Elo pinned HCA) and E2 (Poss\u00d7PPP) agree vs executable ask; market-anchored EV >= +5c net of taker fee; spread <= 6c; touch depth >= 20; neither team |luck_z| >= 2.0",
+    "thresholds": {
+      "min_edge_net": 0.05,
+      "max_spread": 0.06,
+      "min_touch_depth": 20,
+      "luck_band": 2.0,
+      "max_risk_pct": 0.02,
+      "decision_cutoff": "T-60m"
+    },
+    "settlement_rule": "Kalshi market.result cross-checked against official NBA game_status==3 quarter-sum verified final; mismatches held for review",
+    "kill_criteria": "Pause/retire if forward n>=100 paired log-loss vs market 95% block-bootstrap CI includes 0, net ROI <= 0 after fees, or any single team/week drives >20% of PnL",
+    "official_source": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+    "prereg_sha256": "57a71642ad692ceb62fbe29104efeef2aadc205827e926c9a60e3c2a9e893c67"
+  },
+  {
+    "strategy_id": "Q-H2",
+    "title": "Favorite-Longshot Bias Audit (NO on Longshots <= $0.15)",
+    "status": "FALSIFIED_ON_CLOSE_PRICE_FORWARD_ONLY",
+    "frozen_at_utc": "2026-12-16T16:00:00Z",
+    "universe": "Kalshi KXNBAGAME contracts quoted T-60m pre-tip (excludes in-game & Dec 2+ garbage-time close prints)",
+    "signal": "Buy NO when executable pre-tip YES ask <= $0.15 with active two-sided book |sum-1|<=0.03",
+    "thresholds": {
+      "max_yes_price": 0.15,
+      "max_overround": 0.03,
+      "decision_cutoff": "T-60m",
+      "min_forward_n": 100
+    },
+    "settlement_rule": "Official NBA final cross-checked against Kalshi market.result",
+    "kill_criteria": "Prior H1_report close-price discovery cell (z=2.71) is falsified as regime-mixed garbage-time leakage. Must prove positive net ROI on >=100 T-60m forward prints.",
+    "official_source": "https://kalshi.com/fee-schedule",
+    "prereg_sha256": "776c515acc77382c9ff1d0d0109ac678e0be7239f0df4cf18c2177ab50c4b574"
+  },
+  {
+    "strategy_id": "Q-H3",
+    "title": "Schedule Fatigue & Travel Differential (B2B / 3-in-4 / >800mi)",
+    "status": "RESEARCH_GATED",
+    "frozen_at_utc": "2026-12-16T16:00:00Z",
+    "universe": "Regular-season games with asymmetric rest (one team B2B or 3-in-4 vs rested opponent)",
+    "signal": "Adjusted E1/E2 delta incorporating measured rest/travel penalty learned strictly on training folds",
+    "thresholds": {
+      "min_travel_miles": 800,
+      "min_edge_net": 0.05,
+      "min_forward_n": 100
+    },
+    "settlement_rule": "Official NBA verified final cross-checked with Kalshi market.result",
+    "kill_criteria": "Drop if B2B adjustment fails to reduce out-of-sample log loss on expanding walk-forward folds",
+    "official_source": "https://www.nba.com/schedule",
+    "prereg_sha256": "692f3d3edffcc7f8970ff22673d542a0d98b25572a3439be9fb84f65a834fb14"
+  },
+  {
+    "strategy_id": "Q-H4",
+    "title": "Possessions \u00d7 PPP Game Total (KXNBATOTAL)",
+    "status": "BLOCKED_STRIKE_MAP_PENDING",
+    "frozen_at_utc": "2026-12-16T16:00:00Z",
+    "universe": "Kalshi KXNBATOTAL full-game over/under strikes mapped 1:1 to official NBA games",
+    "signal": "Model total = expected_possessions \u00d7 (PPP_home + PPP_away), NEVER average of PPG averages; edge >= 4.0 pts & net fee-adjusted EV >= +5c",
+    "thresholds": {
+      "min_pts_edge": 4.0,
+      "min_edge_net": 0.05,
+      "mae_benchmark": 15.18
+    },
+    "settlement_rule": "Official NBA verified final total (incl. OT per Kalshi rules)",
+    "kill_criteria": "Blocked: current walk-forward MAE (15.21+) must beat league-avg baseline out-of-sample before enabling",
+    "official_source": "https://www.nba.com/stats/teams/advanced",
+    "prereg_sha256": "57feeaa87f2fb0b23dde1f2cf17c69399a56cdd6d014650104fa1220fb7bc5c6"
+  },
+  {
+    "strategy_id": "Q-H5",
+    "title": "Correlated Same-Game Parlay / Player Prop Combo (KXMVE)",
+    "status": "BLOCKED_KXMVE_MAPPING_AND_RHO_HOLDOUT",
+    "frozen_at_utc": "2026-12-16T16:00:00Z",
+    "universe": "Kalshi KXMVE NBA combo markets with mapped official player box-score legs",
+    "signal": "Gaussian copula joint prob priced with measured out-of-sample rho minus naive product; must clear M=2 KXMVE taker fee",
+    "thresholds": {
+      "min_pair_n": 100,
+      "kxmve_taker_mult": 2.0,
+      "min_edge_net": 0.06
+    },
+    "settlement_rule": "Official NBA box-score player stats cross-checked against Kalshi contract rules",
+    "kill_criteria": "Blocked until KXMVE leg tickers map 1:1 and out-of-sample rho stability passes holdout check",
+    "official_source": "https://kalshi.com/fee-schedule",
+    "prereg_sha256": "02fa29222b4e94776b005eb0415475b32498091c5d8290cedf84fbb26fc38b49"
+  }
+]
