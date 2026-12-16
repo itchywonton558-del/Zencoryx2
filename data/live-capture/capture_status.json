@@ -1,0 +1,202 @@
+{
+ "captured_at_utc": "2026-12-16T07:02:29+00:00",
+ "sources": {
+  "kalshi_demo_rest": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "kalshi_docs": "https://docs.kalshi.com/getting_started/api_environments",
+  "kalshi_fee_schedule": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+  "nba_official_injury_page": "https://official.nba.com/nba-injury-report/",
+  "espn_scoreboard": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+  "nba_stats_not_reachable_from_actions": "https://www.nba.com/stats"
+ },
+ "kpis": {
+  "kalshi_markets_open": 1082,
+  "kalshi_markets_settled_in_capture": 35504,
+  "kalshi_games_tracked": 332,
+  "price_observations": 332,
+  "jumps_ge_10c": 0,
+  "nba_games_today": 13,
+  "nba_games_live_now": 0,
+  "nba_games_final_in_window": 19,
+  "nba_games_upcoming_in_window": 13,
+  "injury_rows": 0,
+  "injury_status_counts": {},
+  "injury_report_revision_et": "2026-12-16T01:30:00-05:00",
+  "injury_report_retrieved_at_utc": "2026-12-16T07:02:29+00:00",
+  "kalshi_api_authenticated": false,
+  "demo_orders_placed": 0
+ },
+ "gates": {
+  "kalshi_public_read": {
+   "pass": true,
+   "detail": "Kalshi DEMO public market endpoints reachable"
+  },
+  "espn_scoreboard": {
+   "pass": true,
+   "detail": "ESPN public scoreboard reachable"
+  },
+  "official_injury_pdf": {
+   "pass": false,
+   "detail": "0 rows parsed from 2026-12-16 01:30 ET official PDF"
+  },
+  "real_price_history": {
+   "pass": true,
+   "detail": "332 real observations across 332 game events"
+  },
+  "authenticated_demo_account": {
+   "pass": false,
+   "detail": "Not wired here: key lives only in the Vercel relay env; demo account balance/orders read via /api/demo?action=..."
+  },
+  "bet_surface_unlock": {
+   "pass": false,
+   "detail": "LOCKED \u2014 gates from src/validate.py (freshness, finals_verified, sample_size, beats_market_oos, net_profitable_after_fees) are not met"
+  }
+ },
+ "errors": [],
+ "fetch_manifest": [
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:10+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:11+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled&with_nested_markets=true&limit=100&cursor=CgYI-Kiv2AYSF0tYTkJBR0FNRS0yNk5PVjI4UEhJSE9V",
+   "retrieved_at_utc": "2026-12-16T07:02:11+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled&with_nested_markets=true&limit=100&cursor=CgYI8LDl1wYSF0tYTkJBR0FNRS0yNk5PVjE0QktOTUVN",
+   "retrieved_at_utc": "2026-12-16T07:02:12+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:13+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=settled&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:14+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=settled&with_nested_markets=true&limit=100&cursor=CgYI0OKu2AYSGEtYTkJBVE9UQUwtMjZOT1YyOEJLTkNIQQ",
+   "retrieved_at_utc": "2026-12-16T07:02:15+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=settled&with_nested_markets=true&limit=100&cursor=CgYImNTg1wYSGEtYTkJBVE9UQUwtMjZOT1YxM09LQ0xBQw",
+   "retrieved_at_utc": "2026-12-16T07:02:16+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:17+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=settled&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:18+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=settled&with_nested_markets=true&limit=100&cursor=CgYI0OKu2AYSGUtYTkJBU1BSRUFELTI2Tk9WMjhCS05DSEE",
+   "retrieved_at_utc": "2026-12-16T07:02:19+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=settled&with_nested_markets=true&limit=100&cursor=CgYImNTg1wYSGUtYTkJBU1BSRUFELTI2Tk9WMTNPS0NMQUM",
+   "retrieved_at_utc": "2026-12-16T07:02:22+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:22+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=settled&with_nested_markets=true&limit=100",
+   "retrieved_at_utc": "2026-12-16T07:02:24+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=settled&with_nested_markets=true&limit=100&cursor=CgYI8Jqv2AYSFktYTkJBUFRTLTI2Tk9WMjhJTkRDSEk",
+   "retrieved_at_utc": "2026-12-16T07:02:25+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=settled&with_nested_markets=true&limit=100&cursor=CgYI4JTl1wYSFktYTkJBUFRTLTI2Tk9WMTRERU5OT1A",
+   "retrieved_at_utc": "2026-12-16T07:02:27+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213",
+   "retrieved_at_utc": "2026-12-16T07:02:28+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214",
+   "retrieved_at_utc": "2026-12-16T07:02:28+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
+   "retrieved_at_utc": "2026-12-16T07:02:28+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  },
+  {
+   "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
+   "retrieved_at_utc": "2026-12-16T07:02:28+00:00",
+   "ok": true,
+   "http_status": 200,
+   "error": null
+  }
+ ],
+ "unverified": [
+  "stats.nba.com team/player stats endpoints are blocked from Actions (TLS/403); screenshots in data/*.json come from prior verified captures, not re-fetched here.",
+  "No authenticated Kalshi demo account read happens in this script; balance/orders are read through the Vercel relay when its key is configured.",
+  "Cause of any >=$0.10 price move is not established automatically; review manually on Kalshi Pro Canvas."
+ ]
+}
