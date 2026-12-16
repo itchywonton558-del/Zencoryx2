@@ -7,65 +7,75 @@ permissions:
   contents: write
 jobs:
   probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: arena/ccf111af-zencoryx2
-      - name: Probe official hosts used by nbaref
+      - name: Probe www.nba.com __NEXT_DATA__ structures
         shell: bash
         run: |
           set +e
-          mkdir -p "nbaref/probe/${{ matrix.os }}"
-          python3 - "nbaref/probe/${{ matrix.os }}" <<'PY'
-          import hashlib, json, subprocess, sys, datetime, os
-          out = sys.argv[1]
+          mkdir -p nbaref/probe/next
+          python3 - <<'PY'
+          import gzip, hashlib, json, re, subprocess, datetime, os
           UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          NBAH = ["-H", "Referer: https://www.nba.com/", "-H", "Origin: https://www.nba.com"]
-          STATS = NBAH + ["-H", "x-nba-stats-origin: stats", "-H", "x-nba-stats-token: true"]
-          targets = [
-            ("www_standings", "https://www.nba.com/standings", []),
-            ("www_team_trad", "https://www.nba.com/stats/teams/traditional?Season=2026-27&SeasonType=Regular%20Season", []),
-            ("stats_dash", "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Base&PerMode=PerGame&Season=2026-27&SeasonType=Regular%20Season&LastNGames=0&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&Period=0&PlusMinus=N&Rank=N&TeamID=0", STATS),
-            ("cdn_scoreboard", "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json", NBAH),
-            ("cdn_box", "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600366.json", NBAH),
-            ("cdn_sched", "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json", NBAH),
-            ("injpdf_0500PM", "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_00PM.pdf", []),
-            ("injpdf_0130PM", "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_01_30PM.pdf", []),
-            ("injpdf_0600PM", "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_06_00PM.pdf", []),
-            ("census_geo", "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=100%20Legends%20Way%2C%20Boston%2C%20MA%2002114&benchmark=Public_AR_Current&format=json", []),
-            ("nrcan_geo", "https://geogratis.gc.ca/services/geolocation/en/locate?q=40%20Bay%20Street%2C%20Toronto", []),
-            ("arena_td", "https://www.tdgarden.com/", []),
-            ("arena_chase", "https://www.chasecenter.com/", []),
-            ("wikidata", "https://www.wikidata.org/wiki/Special:EntityData/Q1063486.json", []),
-            ("espn_sb", "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215", []),
-            ("kalshi_nba", "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&limit=3", []),
+          S = "Season=2026-27&SeasonType=Regular%20Season"
+          pages = [
+            ("standings", "https://www.nba.com/standings"),
+            ("team_trad", "https://www.nba.com/stats/teams/traditional?" + S),
+            ("team_opp", "https://www.nba.com/stats/teams/opponent?" + S),
+            ("team_adv", "https://www.nba.com/stats/teams/advanced?" + S),
+            ("team_box", "https://www.nba.com/stats/teams/boxscores?" + S),
+            ("player_box", "https://www.nba.com/stats/players/boxscores?" + S),
+            ("games_1215", "https://www.nba.com/games?date=2026-12-15"),
+            ("game_box", "https://www.nba.com/game/0022600366/box-score"),
+            ("schedule", "https://www.nba.com/schedule?cal=all&pd=false&region=1"),
+            ("injury_page", "https://www.nba.com/players/injury-report"),
+            ("team_page", "https://www.nba.com/team/1610612738/celtics"),
           ]
-          rows = []
-          for name, url, extra in targets:
-              body_path = os.path.join(out, name + ".body")
-              cmd = ["curl", "-sS", "-L", "-m", "30", "-A", UA, "-H", "Accept: */*", "-H", "Accept-Language: en-US,en;q=0.9", *extra, "-o", body_path, "-w", "%{http_code}", url]
-              try:
-                  r = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
-                  code, err = r.stdout.strip(), r.stderr.strip()[:300]
-              except Exception as e:
-                  code, err = "ERR", repr(e)[:300]
-              data = b""
-              if os.path.exists(body_path):
-                  data = open(body_path, "rb").read()
-                  os.remove(body_path)
-              open(os.path.join(out, name + ".head"), "wb").write(data[:700])
-              rows.append({"name": name, "url": url, "http": code, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "err": err,
-                           "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")})
-          with open(os.path.join(out, "summary.jsonl"), "w") as f:
-              for row in rows:
-                  f.write(json.dumps(row) + "\n")
-          for row in rows:
-              print(row["http"], row["bytes"], row["name"])
+          def shape(o, depth=0, maxd=4):
+              if depth >= maxd: return type(o).__name__
+              if isinstance(o, dict): return {k: shape(v, depth+1, maxd) for k, v in list(o.items())[:40]}
+              if isinstance(o, list): return [f"list[{len(o)}]", shape(o[0], depth+1, maxd) if o else None]
+              if isinstance(o, str): return "str:" + o[:60]
+              return o
+          summary = []
+          for name, url in pages:
+              r = subprocess.run(["curl", "-sS", "-L", "-m", "40", "-A", UA, "-H", "Accept-Language: en-US,en;q=0.9", "-w", "\n%{http_code} %{url_effective}", url], capture_output=True, timeout=60)
+              raw = r.stdout
+              tail = raw.rsplit(b"\n", 1)
+              body, meta = (tail[0], tail[1].decode(errors="replace")) if len(tail) == 2 else (raw, "")
+              m = re.search(rb'<script id="__NEXT_DATA__" type="application/json"[^>]*>(.*?)</script>', body, re.S)
+              rec = {"name": name, "url": url, "meta": meta, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "next_data": bool(m),
+                     "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
+              if m:
+                  try:
+                      nd = json.loads(m.group(1))
+                      pp = nd.get("props", {}).get("pageProps", {})
+                      rec["pageProps_shape"] = shape(pp, 0, 5)
+                      blob = json.dumps(pp).encode()
+                      rec["pageProps_bytes"] = len(blob)
+                      if len(blob) < 6_000_000:
+                          with gzip.open(f"nbaref/probe/next/{name}.json.gz", "wb") as f: f.write(blob)
+                  except Exception as e:
+                      rec["parse_error"] = repr(e)[:200]
+              summary.append(rec)
+              print(name, meta, len(body), bool(m), rec.get("pageProps_bytes"))
+          json.dump(summary, open("nbaref/probe/next/summary.json", "w"), indent=1)
+          # geocoder behaviour checks (probe only; values are not published)
+          geo = []
+          for q in ["1 Center Court, Cleveland, OH 44115", "601 Biscayne Blvd, Miami, FL 33132", "1901 W Madison St, Chicago, IL 60612", "4 Pennsylvania Plaza, New York, NY 10001"]:
+              u = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=" + subprocess.run(["python3","-c","import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))", q], capture_output=True, text=True).stdout.strip()
+              r = subprocess.run(["curl", "-sS", "-m", "30", u], capture_output=True, text=True)
+              geo.append({"q": q, "resp": r.stdout[:600]})
+          for q in ["40 Bay St, Toronto, ON", "40 Bay Street Toronto Ontario"]:
+              u = "https://geogratis.gc.ca/services/geolocation/en/locate?q=" + q.replace(" ", "%20")
+              r = subprocess.run(["curl", "-sS", "-m", "30", u], capture_output=True, text=True)
+              geo.append({"q": q, "resp": r.stdout[:600]})
+          r = subprocess.run(["curl", "-sS", "-I", "-m", "30", "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip"], capture_output=True, text=True)
+          geo.append({"q": "gazetteer_head", "resp": r.stdout[:600]})
+          json.dump(geo, open("nbaref/probe/next/geo.json", "w"), indent=1)
           PY
           exit 0
       - name: Commit probe results to this branch only
@@ -74,5 +84,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nbaref/probe
-          git commit -m "chore(probe-ccf111af): ${{ matrix.os }} egress results [skip ci]" || exit 0
+          git commit -m "chore(probe-ccf111af): next-data structures [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase origin arena/ccf111af-zencoryx2 && git push origin HEAD:arena/ccf111af-zencoryx2 && break; sleep $((i*4)); done
