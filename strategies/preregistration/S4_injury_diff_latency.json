@@ -1,0 +1,21 @@
+{
+  "strategy_id": "S4_injury_diff_latency",
+  "title": "Official Injury PDF Diff Repricing",
+  "category": "prop",
+  "series": ["KXNBAGAME", "KXNBAPTS", "KXNBAAST", "KXNBAREB"],
+  "frozen_before_first_bet": true,
+  "frozen_at_utc": "2026-12-16T06:55:00Z",
+  "signal": "Trigger review on HIGH/CRITICAL status flips detected by automated PDF-to-PDF diff of ak-static.cms.nba.com/referee/injury/*.pdf (e.g., Q->Out, D->Out) paired with explicit top-8 minutes redistribution.",
+  "thresholds": {
+    "allowed_change_types": ["STATUS_CHANGED"],
+    "min_severity": "HIGH",
+    "min_minutes_share_pct": 10.0,
+    "max_report_age_minutes": 180,
+    "min_oos_resolved_samples": 30
+  },
+  "universe": "Players listed in consecutive timestamped official NBA injury PDFs with verified 2026-27 season box-score game logs.",
+  "luck_gate": "Requires verified rotation minutes redistribution snapshot; refuses unverified player logs.",
+  "fee_model": "Kalshi July 7, 2026 schedule (M=1 taker).",
+  "exact_settlement_rule": "Player props settle strictly on official NBA box score stats; DNP/inactive follows Kalshi contract rules (fair-price or market terms).",
+  "status": "FROZEN_AWAITING_SEASON_LOGS"
+}

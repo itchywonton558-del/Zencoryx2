@@ -1,0 +1,22 @@
+{
+  "strategy_id": "S2_luck_neutral_rest_travel",
+  "title": "Luck-Neutral Rest / Back-to-Back / Travel Fade",
+  "category": "single",
+  "series": ["KXNBAGAME", "KXNBASPREAD"],
+  "frozen_before_first_bet": true,
+  "frozen_at_utc": "2026-12-16T06:55:00Z",
+  "signal": "Identify schedule-friction asymmetry (B2B, 3-in-4, road travel >= 1,000 mi great-circle between official arenas) where neither team sits outside the luck noise band.",
+  "thresholds": {
+    "min_rest_diff_days": 1,
+    "travel_distance_miles_flag": 1000,
+    "max_luck_z_abs": 1.5,
+    "max_estimator_disagreement_prob": 0.08,
+    "min_after_cost_ev": 0.025,
+    "min_oos_resolved_samples": 30
+  },
+  "universe": "2026-27 NBA regular-season matchups with verified prior-game venue coordinates from data/arenas.json.",
+  "luck_gate": "Hard exclude any side leaning on a team with |luck_z| > 1.50.",
+  "fee_model": "Kalshi July 7, 2026 schedule (M=1 taker, M=1 NBA designated maker).",
+  "exact_settlement_rule": "KXNBAGAME settles on official winner (OT incl.); KXNBASPREAD settles YES if selected team winning margin exceeds strike X.5 per official NBA final.",
+  "status": "FROZEN_AWAITING_OOS_SAMPLES"
+}

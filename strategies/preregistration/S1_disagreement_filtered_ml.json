@@ -1,0 +1,22 @@
+{
+  "strategy_id": "S1_disagreement_filtered_ml",
+  "title": "Disagreement-Filtered Two-Estimator Moneyline",
+  "category": "single",
+  "series": ["KXNBAGAME"],
+  "frozen_before_first_bet": true,
+  "frozen_at_utc": "2026-12-16T06:55:00Z",
+  "signal": "Compare |P_estA_efficiency - P_estB_srs| (disagreement) as headline confidence signal; trade only when disagreement <= 0.06 AND after-fee EV >= 0.03 vs executable ask.",
+  "thresholds": {
+    "max_estimator_disagreement_prob": 0.06,
+    "min_after_cost_ev": 0.03,
+    "min_edge_vs_market_prob": 0.035,
+    "max_kelly_fraction": 0.25,
+    "max_contracts_per_order": 10,
+    "min_oos_resolved_samples": 30
+  },
+  "universe": "2026-27 NBA regular-season pre-tip full-game moneyline contracts (KXNBAGAME), excluding teams outside luck z-score band [-1.5, +1.5] and games with unsubmitted injury reports.",
+  "luck_gate": "Refuse to publish Bet if either team has |luck_z| > 1.50 (measured Pythagorean vs actual wins).",
+  "fee_model": "Kalshi July 7, 2026 schedule: Taker roundup(1*0.07*C*P*(1-P)); Designated Maker roundup(1*0.0175*C*P*(1-P)).",
+  "exact_settlement_rule": "Resolves YES if selected team wins the official NBA game (OT included) verified via NBA.com/ESPN official final; cancelled/postponed >48h resolves per Kalshi fair-price rule.",
+  "status": "FROZEN_AWAITING_OOS_SAMPLES"
+}

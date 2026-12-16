@@ -1,0 +1,68 @@
+{
+  "updated_at_utc": "2026-12-16T06:55:00Z",
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "Kalshi Demo Live Connectivity",
+      "question": "Are live Kalshi Demo API credentials rotated and configured in GitHub Secrets?",
+      "what_we_know": "Official Demo REST/WS hosts and Ed25519 signing specification (RFC 8032, 30s timestamp window, path without query string) are verified and implemented in scripts/kalshi_client.py and api/kalshi.ts.",
+      "what_we_dont_know": "Whether the rotated replacement key is loaded into repository Secrets (KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY) and whether demo account balance has sufficient funds on exchange shard 3 (NBA).",
+      "decision_impact": "Blocks autonomous live order placement on demo-api.kalshi.co; dashboard runs cleanly in OFFLINE REPLAY mode until configured.",
+      "how_to_discover": "Rotate exposed key in Kalshi Profile Settings, add GitHub Secrets, and run workflow_dispatch on kalshi-demo-bot.yml to verify /portfolio/balance returns HTTP 200."
+    },
+    {
+      "id": "Q2",
+      "topic": "Market-Anchored Prior Weight",
+      "question": "What optimal blend weight w minimizes out-of-sample log-loss between our model and closing lines?",
+      "what_we_know": "Dec 16 DraftKings pre-game spreads/totals are available on ESPN Schedule, and Dec 16 01:17 AM ET SAS@TOR Kalshi mid (0.52) is verified.",
+      "what_we_dont_know": "Historical closing lines and >=30 settled OOS NBA games for 2026-27 to fit w empirically via log-loss minimization.",
+      "decision_impact": "Until fitted empirically, model outputs display unanchored Estimator A/B disagreement and reference market lines side by side rather than claiming calibrated shrinkage.",
+      "how_to_discover": "Run nba-refresh.yml daily to archive pre-tip Kalshi mid + DraftKings closing line + official final; enable w optimization once N>=30."
+    },
+    {
+      "id": "Q3",
+      "topic": "Same-Game Parlay Correlation (rho)",
+      "question": "What is the measured empirical correlation rho for NBA game+total and win+player-points combos?",
+      "what_we_know": "Fee schedule confirms KXMVE combos charge 2x base maker fee (M=2). Gaussian-copula pricing formula is implemented and displays naive product p1*p2 right beside correlated P_joint.",
+      "what_we_dont_know": "Empirical team/player correlation matrices fitted on 2026-27 settled outcomes (currently using explicitly labeled illustrative rho sensitivity slider / prior).",
+      "decision_impact": "All KXMVE combo rows stay GATED on the Bet surface until empirical rho is estimated from >=50 resolved observations.",
+      "how_to_discover": "Ingest historical box scores via nba_ingest.py across 2025-26/2026-27 and compute empirical tetrachoric correlations per leg pair."
+    },
+    {
+      "id": "Q4",
+      "topic": "Top-8 Minutes Redistribution & Rotation Availability",
+      "question": "How do ORtg/DRtg adjust when key injury-report players (Doncic, Edwards, Sengun, Kawhi, Lillard, Holmgren) sit?",
+      "what_we_know": "Official Dec 15 06:00 PM → 10:30 PM ET injury PDFs and diffs are archived, plus realized SAS@CLE box-score redistribution (Harper Out -> Castle 35:49 / McLaughlin 15:22).",
+      "what_we_dont_know": "Full 2026-27 season rolling game logs and on/off splits for the remaining 28 teams on Dec 16 slate.",
+      "decision_impact": "Rotation availability column clearly flags PENDING_SEASON_LOGS / Q/OUT counts from the 10:30 PM PDF instead of guessing player point adjustments.",
+      "how_to_discover": "Let nba-refresh.yml fetch NBA box scores & injury PDFs every slate cycle and persist rolling L10 minutes shares per team."
+    },
+    {
+      "id": "Q5",
+      "topic": "External Tool Connections (Supabase / Linear / Notion / Google Workspace)",
+      "question": "Should Zencoryx2 stay GitHub-only or add external storage/project tools later?",
+      "what_we_know": "User stated 'Use only github for these sessions' while also listing Vercel/Supabase/Linear/Notion/GDocs/GSheets. In Arena, only Vercel is enabled (Zencoryx1 projects present) and the other five are disconnected.",
+      "what_we_dont_know": "Whether the user wants a separate Zencoryx2 Vercel relay project deployed for low-latency browser WebSocket/REST proxying.",
+      "decision_impact": "Zero impact on GitHub Pages dashboard reliability; optional api/kalshi.ts + vercel.json are ready if user later connects secrets.",
+      "how_to_discover": "Check Vercel tab / Arena Connectors settings; never alter existing Zencoryx1 deployments."
+    },
+    {
+      "id": "Q6",
+      "topic": "2026-12-16 Official Morning Injury PDF",
+      "question": "Have SAS (and teams playing Dec 16 afternoon updates) submitted updated Dec 16 injury statuses?",
+      "what_we_know": "Latest indexed official PDF as of 06:46Z Dec 16 was 2026-12-15 10:30 PM ET, where SAS for Dec 16 @ TOR was listed NOT YET SUBMITTED.",
+      "what_we_dont_know": "Morning/afternoon Dec 16 PDF updates (01:30 PM / 05:00 PM / 06:00 PM ET revisions).",
+      "decision_impact": "SAS@TOR Bet gate blocks automatically until SAS submits an official injury report.",
+      "how_to_discover": "nba-refresh.yml polls ak-static.cms.nba.com/referee/injury/ across standard ET submission windows and commits diffs."
+    },
+    {
+      "id": "Q7",
+      "topic": "Official NBA Arena Elevation & Exact Tip-Time UTC",
+      "question": "Should altitude (e.g., Denver Ball Arena, Utah Delta Center) enter the rest/travel fatigue model?",
+      "what_we_know": "All 30 arena lat/lon coordinates and IANA timezones (incl. America/Phoenix no-DST) are verified; Haversine great-circle travel miles are computed directly.",
+      "what_we_dont_know": "Sourced elevation table (left null rather than estimated from memory).",
+      "decision_impact": "Minor — travel distance and rest/B2B/3-in-4 already operate; altitude can be added once linked to an authoritative USGS/venue table.",
+      "how_to_discover": "Import verified USGS/NOAA elevation dataset referencing arena lat/lon coordinates."
+    }
+  ]
+}

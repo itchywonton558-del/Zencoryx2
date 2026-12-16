@@ -1,0 +1,20 @@
+{
+  "strategy_id": "S5_correlated_parlay_copula",
+  "title": "Correlated Same-Game Combo (Gaussian Copula vs Naive)",
+  "category": "parlay",
+  "series": ["KXMVE"],
+  "frozen_before_first_bet": true,
+  "frozen_at_utc": "2026-12-16T06:55:00Z",
+  "signal": "Price every combo using Gaussian copula with measured correlation rho alongside the naive product p1 * p2; refuse any live bet while rho is marked uncalibrated/default.",
+  "thresholds": {
+    "require_measured_rho": true,
+    "min_joint_edge_after_fees": 0.04,
+    "max_contracts_per_combo": 5,
+    "min_oos_resolved_samples": 50
+  },
+  "universe": "Kalshi KXMVE NBA combo contracts (game + spread/total/player prop legs) with verified joint settlement histories.",
+  "luck_gate": "Excludes combos with any leg leaning on a luck-outlier team (|luck_z| > 1.50).",
+  "fee_model": "Kalshi July 7, 2026 schedule: KXMVE Combo Maker M=2 (2x base maker fee), Taker M=1.",
+  "exact_settlement_rule": "Resolves YES only if ALL legs in mve_selected_legs resolve YES under their respective Governing League official sources.",
+  "status": "FROZEN_AWAITING_EMPIRICAL_RHO"
+}
