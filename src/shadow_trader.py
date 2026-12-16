@@ -996,9 +996,11 @@ def run(build=False, verify_only=False):
     quotes = fetch_quotes(cli, tickers)
     capture_problems = quote_capture_problems(tickers, quotes)
     if capture_problems:
-        print(f"quote capture gate failed ({len(capture_problems)} issue(s)); refusing partial strategy run:")
+        summary = (f"shadow quote capture gate failed ({len(capture_problems)} issue(s)); "
+                   "refusing partial strategy run")
+        print(f"::error::{summary}")
         for problem in capture_problems:
-            print(f"  - {problem}")
+            print(f"::error::shadow capture detail: {problem}")
         print("No quote-history, trade-ledger, settlement, or performance artifacts were written.")
         return 2
     quotes_by_ticker = {q["ticker"]: q for q in quotes}

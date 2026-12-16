@@ -88,7 +88,8 @@ class TestQuoteCaptureGate(unittest.TestCase):
             result = st.main([])
 
         self.assertEqual(result, 2)
-        self.assertIn("refusing partial strategy run", output.getvalue())
+        self.assertIn("::error::shadow quote capture gate failed", output.getvalue())
+        self.assertIn("::error::shadow capture detail: T2: market request failed", output.getvalue())
         self.assertIn("No quote-history, trade-ledger", output.getvalue())
         for path, value in sentinels.items():
             self.assertEqual(path.read_text(), value)
