@@ -557,3 +557,21 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
 - **Subsequent rebase conflict log:** main advanced through PRs #78/#79 and the latest data refresh while this branch was open. Conflicts occurred in both Kalshi workflows, `.gitignore`, `tools/paper_trade.py`, `COORDINATION.md`, `README.md`, and `review.html`. Preserved the incoming `tools/demo_auth_gate.py` integration (HTTPS + demo host/path guard), secret-only workflow env, blank credential template, and the full `arena/91447f64` security audit; combined its more directly verified historical-commit finding with this session's GitHub secret-list 403 status, and retained our explicit workflow authentication diagnostics. The duplicate guard/tests were dropped in favor of the upstream guard and its regression suite. No main-side work was discarded.
 - **Final rebase conflict log:** main advanced through PR #82 during the final verification cycle; only `COORDINATION.md` conflicted. Retained the complete incoming `arena/91447f64` PR #69 merge/Pages record and this branch's verification/limitations log. Tests were rerun on the resulting base (`9736792`) and passed.
 - Official references for manual review (not live-fetched from this sandbox): [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys), [Kalshi demo environment](https://docs.kalshi.com/getting_started/demo_env), [GitHub Actions encrypted secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions), and [Kalshi demo REST API](https://external-api.demo.kalshi.co/trade-api/v2). Outbound source access is restricted here, so references are provided without claiming live endpoint verification.
+
+### Merge record — session `arena/b8a44c75-zencoryx2`
+
+- **PR #79 merged** 2026-12-16T16:10:21Z → merge commit `afe7b02a3a99` on `main`
+  ([PR #79](https://github.com/itchywonton558-del/Zencoryx2/pull/79)).
+- Checks at merge: `validate` ✓ · `test` ✓ · `register` ✓ (after the fix below) · `Mission CI` ✓.
+  The **Vercel** status check fails repo-wide on every PR and is not caused by this branch — the check
+  resolves to `upgradeToPro=build-rate-limit` on the Hobby plan and `zencoryx2-demo-relay` still has no
+  successful deployment. Recorded as INT-04 in `connections.html` and F-14/F-27 on `review.html`.
+- Merge friction to be aware of: `main` receives automated data commits every few minutes, so a PR is
+  `CONFLICTING` again within ~2–3 minutes. Conflicts were always nav/COORDINATION.md only and were resolved
+  as unions (both sides kept) — never by dropping another session's work: e.g. `origination/`, `mission/`
+  and `quant/` links were kept alongside `verification.html`.
+- **Post-merge fix:** `Source verification register` (run `49842400836`) failed on its own unit-test step
+  because `tests/` now contains modules that `import pytest`; the drift gate and `--strict` gate both passed.
+  Follow-up adds `pip install pytest` to that workflow.
+- **Pages:** `Deploy static site to GitHub Pages` succeeded on `main` (run `49842400826`); `pages` API status
+  verified `built` at https://itchywonton558-del.github.io/Zencoryx2/ .

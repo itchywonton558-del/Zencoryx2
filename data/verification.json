@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:05:51Z",
+ "generated_at": "2026-12-16T16:11:39Z",
  "methodology": "Every .json/.jsonl file under data/ is parsed and walked. A 'row' is any mapping inside a list. Each row's URL-valued keys are classified by host: OFFICIAL_HOSTS (NBA league properties + Kalshi exchange properties) satisfy the policy; anything else is third-party and is flagged, not accepted. Rows with no URL are counted as unverified. No value is ever inferred or filled in by this script \u2014 it only counts, classifies and lists.",
  "official_hosts": [
   "ak-static.cms.nba.com",
@@ -51,19 +51,19 @@
   "script_sha256": "0f1a902dff3cd9c6ba007177502707588b40d9134b18d8549f07a4912c40b5bd"
  },
  "totals": {
-  "files": 203,
-  "rows": 104029,
-  "rows_with_source": 2888,
-  "rows_official": 2794,
-  "rows_third_party_only": 94,
-  "rows_without_source": 101141
+  "files": 214,
+  "rows": 23140,
+  "rows_with_source": 4324,
+  "rows_official": 4232,
+  "rows_third_party_only": 92,
+  "rows_without_source": 18816
  },
  "status_counts": {
   "partial_rows": 13,
-  "unverified": 31,
-  "verified_rows": 6,
-  "verified_document": 144,
-  "internal_record": 9
+  "unverified": 115,
+  "verified_rows": 7,
+  "verified_document": 71,
+  "internal_record": 8
  },
  "files": [
   {
@@ -170,33 +170,31 @@
   },
   {
    "file": "data/dashboard_data.json",
-   "bytes": 128602,
-   "sha256": "46f3607e8f7b20d76c31bacdabb93a33148e706814e39e8c545cbd4869ccf8bb",
-   "rows": 823,
+   "bytes": 181038,
+   "sha256": "812e9eb9292ab52d7175269a99b0c130b0a9e0c6b9426f3bfb468614543098e5",
+   "rows": 299,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 823,
+   "rows_without_source": 299,
    "official_urls": [],
    "third_party_hosts": [],
    "reference_hosts": [
-    "csrc.nist.gov",
-    "docs.kalshi.com",
-    "official.nba.com",
-    "pro.kalshi.com",
+    "ak-static.cms.nba.com",
+    "external-api.demo.kalshi.co",
     "www.nba.com"
    ],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T06:57:11.969407+00:00",
-    "2026-12-16T06:57:11.969415+00:00",
-    "2026-12-16T06:57:11.969626+00:00"
+    "2026-12-16T07:54:45+00:00",
+    "2026-12-16T07:54:46+00:00",
+    "2026-12-16T15:56:37+00:00"
    ],
    "parse_error": null,
    "status": "unverified",
    "notes": [
-    "823 row(s) carry no source URL \u2014 blank, not inferred"
+    "299 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -362,30 +360,23 @@
   },
   {
    "file": "data/kalshi/api_probe.json",
-   "bytes": 2785,
-   "sha256": "78eeb0b4bacac514539a788a9d64e0f83d093937992d5aeb84ed9913551f81e7",
-   "rows": 12,
+   "bytes": 2923,
+   "sha256": "b0711df2fd0023f9fd77c02eb80c6f5834cd8f669ff897a5d8dffbc0289a975d",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 12,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status | https://demo-api.kalshi.co/trade-api/v2/exchange/status"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "demo-api.kalshi.co",
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:07Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 7 column 1 (char 232)",
+   "status": "unverified",
    "notes": [
-    "12 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/exchange/status | https://demo-api.kalshi.co/trade-api/v2/exchange/status)"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
@@ -417,282 +408,212 @@
   },
   {
    "file": "data/kalshi/event_KXNBACITYEXPAND-01JAN30.json",
-   "bytes": 23809,
-   "sha256": "bfc66f8c770538263be908f9ee98928adfff17de46f9fade7a978c12f4c8a8ca",
-   "rows": 25,
+   "bytes": 23855,
+   "sha256": "4355313920bd1b32c072ef19576dd7f4b700c16e816132cd4aa296e20875ad4e",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 25,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 18,
-   "retrieved_at": [
-    "2026-12-16T16:03:15Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 209)",
+   "status": "unverified",
    "notes": [
-    "25 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30)",
-    "18 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBAEUROPEANNOUNCE-26.json",
-   "bytes": 15183,
-   "sha256": "3d52720c17f5222687fb7718d5c8d59704f476e8182b7cc2c5ac26abda2c5544",
-   "rows": 17,
+   "bytes": 15229,
+   "sha256": "ba941b9535ac9dc919c333bcf7a6023badccd2141ff4ed67e09df7a13e68af7e",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 17,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAEUROPEANNOUNCE-26"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 14,
-   "retrieved_at": [
-    "2026-12-16T16:03:15Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 7 column 1 (char 188)",
+   "status": "unverified",
    "notes": [
-    "17 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAEUROPEANNOUNCE-26)",
-    "14 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBARETIRE-DGREEN23.json",
-   "bytes": 10788,
-   "sha256": "285b256919f727927c6d553ba1795b10eec2aaee5a0dd40d1f037cbbd20a2f31",
-   "rows": 21,
+   "bytes": 10834,
+   "sha256": "d8bddeefb3be72c901cc2fffb580541820415a484a2fba03b36b221482bcd12c",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 21,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:03:17Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 206)",
+   "status": "unverified",
    "notes": [
-    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBARETIRE-KDURANT7.json",
-   "bytes": 10816,
-   "sha256": "8b74caa664282cfe034883181e026d2f84e162fadd4f063b910b8ca0c72b5a77",
-   "rows": 21,
+   "bytes": 10862,
+   "sha256": "9119c1cd7fb7414c3d06e8400d362199e8b7bb2d12c98ed61b89e80a042ea8a8",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 21,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:03:17Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 206)",
+   "status": "unverified",
    "notes": [
-    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBARETIRE-KIRVING11.json",
-   "bytes": 12972,
-   "sha256": "ad6f56dc2726d7d474fc68caa1d6915c8ab3333024716ed4b474cac0b08faec4",
-   "rows": 23,
+   "bytes": 13018,
+   "sha256": "bdb0b0e1a988ac800c0803fd525df9c4e9089cf1023feeff79392dcbb49467a2",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 23,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:03:16Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 207)",
+   "status": "unverified",
    "notes": [
-    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBARETIRE-KLEONARD2.json",
-   "bytes": 12983,
-   "sha256": "4d896453338b3bb0ed5797d4b81272e91fff4c4aa10103e902ff0aa51be31f8f",
-   "rows": 23,
+   "bytes": 13029,
+   "sha256": "9350a75c5592bc9f5f283435afa982471c909790af87553f342d9e94a4e33009",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 23,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:03:16Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 207)",
+   "status": "unverified",
    "notes": [
-    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBARETIRE-LJAMES23.json",
-   "bytes": 8526,
-   "sha256": "449ebe2d6e7f218f39696ec00ddd606763d4916a64b0cbe179d6e5954dc846d3",
-   "rows": 19,
+   "bytes": 8572,
+   "sha256": "42257bc554a22f24b526c8c6cc970eaadb4aa1f3eb19e66f5ca05636d428f105",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 19,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-LJAMES23"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:03:16Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 206)",
+   "status": "unverified",
    "notes": [
-    "19 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-LJAMES23)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBARETIRE-SCURRY30.json",
-   "bytes": 10780,
-   "sha256": "18e22317e4c28d55a87eff096566cd13965a233f01049b78f5f9caca354020b5",
-   "rows": 21,
+   "bytes": 10826,
+   "sha256": "d4293ca190b327a4eabcfc8cb0317279ac6d5e473de335bc30b59de4b092fb10",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 21,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:03:16Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 206)",
+   "status": "unverified",
    "notes": [
-    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBASTADIUM-30MAY01PHI.json",
-   "bytes": 4591,
-   "sha256": "ea1c4f148435adbfe97766b39831a6c9d6ba81c863e082a5adf403e862e5515f",
-   "rows": 16,
+   "bytes": 4637,
+   "sha256": "c09c62a581660f4adfb3faa1526fdb0301e649fd27d8567eb213ed957914ce6f",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 16,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBASTADIUM-30MAY01PHI"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 28,
-   "retrieved_at": [
-    "2026-12-16T16:03:14Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 209)",
+   "status": "unverified",
    "notes": [
-    "16 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBASTADIUM-30MAY01PHI)",
-    "28 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/event_KXNBATEAM-30.json",
-   "bytes": 2829,
-   "sha256": "79aacb1b62f72c2add3c90dbed7bfd33f6669a3987b2b34687ab58e71dfe440c",
-   "rows": 5,
+   "bytes": 2875,
+   "sha256": "6178f6775491b333d722d684c9c543d7d52fe9a9da22ad94494114f214d443bf",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 5,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAM-30"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 2,
-   "retrieved_at": [
-    "2026-12-16T16:03:15Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 198)",
+   "status": "unverified",
    "notes": [
-    "5 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAM-30)",
-    "2 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
@@ -725,58 +646,44 @@
   },
   {
    "file": "data/kalshi/event_KXSPORTSOWNERLBJ-30.json",
-   "bytes": 4062,
-   "sha256": "78fd9b35fe4ba5ff1aaacc596cee54b7f6c4cdf98dff82eb69e4da4b333f97e7",
-   "rows": 22,
+   "bytes": 4108,
+   "sha256": "e50d51423e9c459f0a78f70a29acec3bdc5b7aeb740c432bcb05b4785863985f",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 22,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXSPORTSOWNERLBJ-30"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 40,
-   "retrieved_at": [
-    "2026-12-16T16:03:14Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 205)",
+   "status": "unverified",
    "notes": [
-    "22 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXSPORTSOWNERLBJ-30)",
-    "40 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/events.json",
-   "bytes": 4300172,
-   "sha256": "7f39482bf341c037413fe7064ee3cf2a8f267d6f5e98d95051037da33ee6c5d3",
-   "rows": 35374,
+   "bytes": 4300218,
+   "sha256": "27c642dacc2111b0947798860e204eabaadb44f4751036ba6fc254b2b6064687",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 35374,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events?cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdLWS0yOE5PVjA3S1lIMDQ4&limit=200&status=open"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 62748,
-   "retrieved_at": [
-    "2026-12-16T16:03:14Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 263)",
+   "status": "unverified",
    "notes": [
-    "35374 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events?cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdLWS0yOE5PVjA3S1lIMDQ4&limit=200&status=open)",
-    "62748 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
@@ -808,100 +715,44 @@
   },
   {
    "file": "data/kalshi/latest_snapshot.json",
-   "bytes": 34552,
-   "sha256": "bc35ed603154466f993efc7a941ed33c2f52277d223317502e2b0e8bf6273d20",
-   "rows": 51,
+   "bytes": 34690,
+   "sha256": "64d82b4b3ce8384ae8e77d0a0a67fd2dd201d1a2d8fa8916e3bb37324445c1dc",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 51,
+   "rows_without_source": 0,
    "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co",
-    "kalshi.com"
-   ],
-   "malformed_urls": [
-    "derived"
-   ],
+   "reference_hosts": [],
+   "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:04:28Z"
-   ],
-   "parse_error": null,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 7 column 1 (char 120)",
    "status": "unverified",
    "notes": [
-    "51 row(s) carry no source URL \u2014 blank, not inferred"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/manifest.json",
-   "bytes": 34173,
-   "sha256": "d4e278026f894f1bcf43b998a6075882b1e683df6523ef5043fef5519c40f7fc",
-   "rows": 74,
-   "rows_with_source": 74,
-   "rows_official": 72,
-   "rows_third_party_only": 2,
+   "bytes": 37624,
+   "sha256": "17d68e6cf3d1d306479b50ac83bc6ce13f9ae20469958ab2ec67c5eea4d93fac",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBA3PEAT-27OKC",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACOMPETE-BSIM27JUL",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAEUROPEANNOUNCE-26",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAFIRST50PTS-27",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAMEHIGHSCORE-27",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBALASTTOLOSE-27",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPLAYERHIGHSCORE-27",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-LJAMES23",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-RWESTBROOK18",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBASTADIUM-30MAY01PHI",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAM-30",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAMANNOUNCE-26LJAMES23",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAWINSTREAK-27",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXSPORTSOWNERLBJ-30",
-    "https://external-api.demo.kalshi.co/trade-api/v2/events?cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdLWS0yOE5PVjA3S1lIMDQ4&limit=200&status=open",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01DEC26/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01FEB27/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN27/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN28/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN29/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN30/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2627/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2728/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2829/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2627/orderbook",
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2728/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
-   "malformed_urls": [
-    "derived"
-   ],
+   "reference_hosts": [],
+   "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:04:26Z",
-    "2026-12-16T16:04:27Z",
-    "2026-12-16T16:04:28Z"
-   ],
-   "parse_error": null,
-   "status": "partial_rows",
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 43)",
+   "status": "unverified",
    "notes": [
-    "2 row(s) cite only third-party hosts for provenance (unnamed) \u2014 not an official source"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
@@ -1108,328 +959,276 @@
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01DEC26.json",
-   "bytes": 467,
-   "sha256": "f65c1935e66f5c57033c0e691b2c2ef9c7b6c590748ad325b4df6e0917677a1a",
+   "bytes": 513,
+   "sha256": "ab792b4505f4fd4b6505d53858d025644efcc3cba72812aa66ad3a181511e592",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01DEC26/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:24Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01FEB27.json",
-   "bytes": 467,
-   "sha256": "2372c4435d30fcfffc95a824fbf047b2dac0ab51059151f34fc5af4ebd8eccef",
+   "bytes": 513,
+   "sha256": "27705d3a3e5a8fc5b6576b939c9c002499e1e192161ccf1ee7a7f89e844ebc31",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01FEB27/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:25Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN27.json",
-   "bytes": 467,
-   "sha256": "14e9d035a73b754442f14189e082765f7934a6a181d5b130362c0e4f1987ab27",
+   "bytes": 513,
+   "sha256": "485d2f6d7c220e479849c6b99f057fe78073b49f3cfcf4fa2c7fb7ce9dbe1217",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN27/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:24Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN28.json",
-   "bytes": 467,
-   "sha256": "609c1bc8f5e10b5baf121dc839a166f6fc5823a54b5c087e16c26afe924bcc9d",
+   "bytes": 513,
+   "sha256": "24fe517c20bd271e72a4d7bbf2879e7fc5b449d334740fc07e5dffafda341ff3",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN28/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:26Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN29.json",
-   "bytes": 467,
-   "sha256": "0f09f32e475ce5a05dd028e51e802158c7bc21e1e167d38ff314b6ced9591548",
+   "bytes": 513,
+   "sha256": "3c524648a5ac7d34d89b6e120b81a03f821c409e586be59b49c77dc4cb5356e8",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN29/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:26Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01JAN30.json",
-   "bytes": 467,
-   "sha256": "30391bbcb416c4e8ae336c42ac67b22f8e6719fb1f55835758aba24f098602f0",
+   "bytes": 513,
+   "sha256": "1ad456ad74eb21b748d1a3b4d3d732888700329d1a259348ed7ecf2f82368c22",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01JAN30/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:27Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-01NOV26.json",
-   "bytes": 467,
-   "sha256": "0713443d722178324585a6233c80f3c1149c132716bce9a5dad52b46c690c872",
+   "bytes": 513,
+   "sha256": "6d062aeda0e53f224b754e52c3677b10727efae4b0655f1937d015a9b03d1a7a",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:23Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBACITYEXPAND-01JAN30-15OCT26.json",
-   "bytes": 467,
-   "sha256": "e6a76ca417e72ad9db06447543ee6157cedbfc4a27972e25ebd2c20526c72535",
+   "bytes": 513,
+   "sha256": "14234deea76eee08e2faa6ba6bb3369474be6d81961c79e7d4fd09cb3a0e2121",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:22Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 228)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27APR01.json",
-   "bytes": 466,
-   "sha256": "88bd292ba50c9d0f5218b0dfa9e94357e05e6ef7a5e47429fea03e68a7d8c350",
+   "bytes": 512,
+   "sha256": "e4b870ac41485f26e93c245400004d49d09530088ec93ec402069614e262e8fe",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:20Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 227)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27JAN01.json",
-   "bytes": 466,
-   "sha256": "5d9830f1ab617e7ed53b1f0027a0d9c9d32f6ec05eaf2a805939851aff5a33cc",
+   "bytes": 512,
+   "sha256": "b9dcc7190a8165de73b52ff2c21ad691e46089930af608ee7aae148aa0aee381",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:19Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 227)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27JUL01.json",
-   "bytes": 466,
-   "sha256": "f863128048f21607e4ab3dd14483d471f9a1696dceb16f51ac84e5e77e102688",
+   "bytes": 512,
+   "sha256": "17aa704466336e65a3196753d803feb80495fe7f04de96e9e16ea0940c6a25d8",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:21Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 227)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-27OCT01.json",
-   "bytes": 466,
-   "sha256": "827754c5f93aeda986b9e100c9c79a3402f642f033fb410b5dec141b3d94e67a",
+   "bytes": 512,
+   "sha256": "4fe36e41727dcd986c090dc104eb2687d776ae55a630722f924f86a4e83688a5",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:21Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 227)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBAEUROPEANNOUNCE-26-28JAN01.json",
-   "bytes": 466,
-   "sha256": "b83c1e5f65201fd31696652d842e6e0cf60eb8839b83101dec71db07881bb0a9",
+   "bytes": 512,
+   "sha256": "590dcc3d9b4adae256444a80467c9378b6d4050618e078c49e33650fbbdf3a4a",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:22Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 227)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBAREB-26DEC15DENPOR-DENAGORDON32-10.json",
@@ -1558,603 +1357,507 @@
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-DGREEN23-2627.json",
-   "bytes": 461,
-   "sha256": "06810f89b575552ec042cfeb2aa069fdba7cbb65ccf89df44a0dea371feb7b91",
+   "bytes": 507,
+   "sha256": "377ae1e4eff0a419d08599b8cac6735c94f5a09b767088571fecd8b2453c64b1",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2627/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:41Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-DGREEN23-2728.json",
-   "bytes": 461,
-   "sha256": "28c2386631186c66abccf7780e101800aeeceb39b80c29794361fdb3dbea021c",
+   "bytes": 507,
+   "sha256": "0e986453e4408ee0c340728a85fbef962556b8db5513359b9e169febe19e8baa",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2728/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:41Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-DGREEN23-2829.json",
-   "bytes": 461,
-   "sha256": "839641adf670b28d016c392cbc3cd4b406ada4ab5dcf129868864690f9defb06",
+   "bytes": 507,
+   "sha256": "79628c150ce491a22d6c1d4ee786dc660bf8ea659eb6b47cdbad705549b98b97",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-DGREEN23-2829/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:42Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2627.json",
-   "bytes": 461,
-   "sha256": "8d9acafbb229b70a3c4100c3ac3bede0c2206cbd37c56b11f52a2ef5fb192c74",
+   "bytes": 507,
+   "sha256": "7ff3f6984718aee5b98ee66751e65cb9d5ea6e28c17a7496d607b143004f8d2c",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2627/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:38Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2728.json",
-   "bytes": 461,
-   "sha256": "bb8fc78c0d8efd5b79694a309bac2f859fc82fded6e2c1d2d49908795505487c",
+   "bytes": 507,
+   "sha256": "e45893811d6a9a27b9edb76a8e2500e6a27fbb43d8546b56540cbe939a0e09d1",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2728/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:39Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2829.json",
-   "bytes": 461,
-   "sha256": "11293d06ebac5207b9bf61abe300fbb05888da22cd28ac814c8598bcc509e88b",
+   "bytes": 507,
+   "sha256": "04ebd1ff570b4abfbc7d2ae71092d2bed1f89fa468198ffcf69c3060a98bb17b",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2829/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:40Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KDURANT7-2930.json",
-   "bytes": 461,
-   "sha256": "d64f86945895494d365d24826674bc04635b976210a38b9dcdd2cf32cec3d01b",
+   "bytes": 507,
+   "sha256": "21adb2ae53a553a06502063b24748f76fcd2ea6d1533a8646e1cfff2b23e1198",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KDURANT7-2930/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:40Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2627.json",
-   "bytes": 462,
-   "sha256": "4644ca1d2480aeeb951232d2c4dd2e785795290fe482eafede5ead0c6dd1f179",
+   "bytes": 508,
+   "sha256": "1e93f98e48e4a59a107eddc8f93fd85e8f0b7c6a54e39653030afd294f596a4f",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2627/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:35Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2728.json",
-   "bytes": 462,
-   "sha256": "82289878d297d65dee461882db330e4918f69a556bee38b8c4da7c78c1b056d0",
+   "bytes": 508,
+   "sha256": "b329fa3481efb69519e280aae1dba8fc2f5e32b57bdc87097b10be1eea4e2ee2",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2728/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:36Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2829.json",
-   "bytes": 462,
-   "sha256": "80c389dbb624c895e3e659d86a9e8efb8ae82334a9328f70f4b5dd730e2535d3",
+   "bytes": 508,
+   "sha256": "466a83265cafe6c5bf7743da8864f9624723ebc33d46dba74e966151f50d2d8a",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2829/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:36Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-2930.json",
-   "bytes": 462,
-   "sha256": "b5a427530351b6dfb31624d5c44cecedddd0508dca9188dfc2ee1d89b5511400",
+   "bytes": 508,
+   "sha256": "92010010537e74246bf1e9c60b064074193ad3c2acc75ff442253edf919bcacb",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-2930/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:37Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KIRVING11-3031.json",
-   "bytes": 462,
-   "sha256": "e48f57cf9d544d5d3ea37522e84e8655ff634739366c2bcc83668f873108c7a8",
+   "bytes": 508,
+   "sha256": "d5cacc2a1d0bc765bff6ff989c5dcf3cf84a4340cca4adc515925f2662d138cc",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KIRVING11-3031/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:38Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2627.json",
-   "bytes": 462,
-   "sha256": "f095fadec3230f0dcfa87b9b49a764d79690b859290a54007bf7511a8fc08ac7",
+   "bytes": 508,
+   "sha256": "aff412b4997645b9953843839c698dadb43d31c34ddb1f7644c74dc6876e8ec3",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2627/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:32Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2728.json",
-   "bytes": 462,
-   "sha256": "77d408acdd600c8258d6aaa4cb6ab074a4781f7c8757fce8cef49852849ee4a7",
+   "bytes": 508,
+   "sha256": "a7ace534065f9a1ee513e978454f2ba820757807dd414f0b82563257d084c970",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2728/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:33Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2829.json",
-   "bytes": 462,
-   "sha256": "9716476403ba09175e830e23715ba667ee106680020ab128a318d80f0c5b8b01",
+   "bytes": 508,
+   "sha256": "42a5ca62f4840f8f8f0d961392f798c5d62350985f87617caae938f05855ee01",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2829/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:33Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-2930.json",
-   "bytes": 462,
-   "sha256": "2b25d2c0b2e59efe58c9943d44191a76d95f6ff5b39523825136ecbd6d645d10",
+   "bytes": 508,
+   "sha256": "b292cf9ff41c9e4d56e29c192aea01c0d87727561de691ae8d1615565df88a96",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-2930/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:34Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-KLEONARD2-3031.json",
-   "bytes": 462,
-   "sha256": "9c4e1da6dbb7e2d1822c26dffcb80ed0835e40d034dda4108683dbb3ebfcaba0",
+   "bytes": 508,
+   "sha256": "9475ce432fc882bacbe5dc5bfc55a86d79482265735169dbe718c673fce55d28",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-KLEONARD2-3031/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:34Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 223)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-LJAMES23-2728.json",
-   "bytes": 461,
-   "sha256": "c989e319d0f923d278117235179f3c0fa34a402cb43c3d3e12b7dee21b3b8464",
+   "bytes": 507,
+   "sha256": "3390a71fb92747281eb6cbdba75e3e881d6acaea7de76053bdc5e2133e368663",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-LJAMES23-2728/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:30Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-LJAMES23-2829.json",
-   "bytes": 461,
-   "sha256": "14c79ddcb5bed500179f6ef15dbd4a66592214828d027c20137246093ff28b44",
+   "bytes": 507,
+   "sha256": "442bfc70cdb2f044f2c35a5dcb1665f5feee91f90cfd65d3273c0ba3a06d9e56",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-LJAMES23-2829/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:31Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-LJAMES23-2930.json",
-   "bytes": 461,
-   "sha256": "470c675f7235a03f6623798d7bc6599270f9910ef6af3a56a5297eb8929dc737",
+   "bytes": 507,
+   "sha256": "9e56f5bcebc91d87baa191d5325b04e70b2ab69d73113dc1b969a52791701929",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-LJAMES23-2930/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:31Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2627.json",
-   "bytes": 461,
-   "sha256": "a6bb69cc31a3ce1836bf5a51df7a730a03f04baab9103cf37c31feb527dd85b4",
+   "bytes": 507,
+   "sha256": "dd065c62667d080edf5e5db542bb2463d3d8e7c4d78ae161a1ac4db9ec8f21ce",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2627/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:28Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2728.json",
-   "bytes": 461,
-   "sha256": "4cf07d9f266ec3711b542486aae781083e05cbb090dece7d02d22b7f1ee7359f",
+   "bytes": 507,
+   "sha256": "5dcf9192e491b1634184188dfebefa143aa7dc79a6a679b5f4310332058267ea",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2728/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:28Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2829.json",
-   "bytes": 461,
-   "sha256": "55f29c1cd7ba8cda03115721ceb215a4d5324ed9df848eca53cd5c25f7658800",
+   "bytes": 507,
+   "sha256": "55bdc0d432144a5107aa95ae86d3599e1fc1ea6f39c51ed2368b60e62d4fa0ff",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2829/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:29Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBARETIRE-SCURRY30-2930.json",
-   "bytes": 461,
-   "sha256": "b14f5490dd350f93abe0eeabb6550918bad8e2138a5b3f6147c2422f07820894",
+   "bytes": 507,
+   "sha256": "049f452d07de8a3d527ba329d7d99f9f4c028da2a4cb22964a3f5c41a13e0731",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBARETIRE-SCURRY30-2930/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:29Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBASPREAD-26DEC16SASTOR-SAS20.json",
@@ -2833,53 +2536,45 @@
   },
   {
    "file": "data/kalshi/orderbook_KXNBASTADIUM-30MAY01PHI-Y.json",
-   "bytes": 461,
-   "sha256": "f7f60eb632540490183ee6b795a25d063a649bd21c13033d8868eccebca9b710",
+   "bytes": 507,
+   "sha256": "84583227ba975b7d0475449437f5210551913141d87b811858816a6af45a5dde",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:17Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 222)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBATEAM-30.json",
-   "bytes": 789,
-   "sha256": "0345471b36d3903d4443c1f343cbcddbee0ef3a97768b080e280a7045b8720be",
+   "bytes": 835,
+   "sha256": "2283c1a814acf8bbd7de80740d58ad4288041ca0b5dc77890a160c15a3615edc",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:19Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 209)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orderbook_KXNBATEAMTOTAL-26DEC15DENPOR-POR96.json",
@@ -3058,28 +2753,24 @@
   },
   {
    "file": "data/kalshi/orderbook_KXSPORTSOWNERLBJ-30.json",
-   "bytes": 580,
-   "sha256": "0a12264012493d34a81e70bb33f517d83ff4a39fcce5b31f3e2a5645d8c8ad12",
+   "bytes": 626,
+   "sha256": "57785c3cc4a82509cd07e5ae291f30bb2fde6c931a3095494b4aa1e07322d8ea",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/orderbook"
-   ],
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:18Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
-   "notes": []
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 216)",
+   "status": "unverified",
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/kalshi/orders.json",
@@ -3221,450 +2912,338 @@
   },
   {
    "file": "data/kalshi/settled_event_KXNBA3PEAT-27OKC.json",
-   "bytes": 3057,
-   "sha256": "002f00a93f6cc41b0694f0ca2cb24af721be355fdc9f9f8437886b5e5cfb40f1",
-   "rows": 4,
+   "bytes": 3103,
+   "sha256": "80c08cad16c5fdf81a76f0ccc3a1bbfd3d0583e30d5bb540f27f3920086754dc",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 4,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBA3PEAT-27OKC"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:25Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 202)",
+   "status": "unverified",
    "notes": [
-    "4 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBA3PEAT-27OKC)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBACITYEXPAND-01JAN30.json",
-   "bytes": 23809,
-   "sha256": "363a69eca4eec2212ebaee0206520a53e84ba8b318898427a1c720bf92d35a64",
-   "rows": 25,
+   "bytes": 23855,
+   "sha256": "09f815efa9cdfb853586644dae5d46a7dc72d47b8c0f80a519c4c285e29a1aab",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 25,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 18,
-   "retrieved_at": [
-    "2026-12-16T16:04:22Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 209)",
+   "status": "unverified",
    "notes": [
-    "25 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACITYEXPAND-01JAN30)",
-    "18 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBACOMPETE-BSIM27JUL.json",
-   "bytes": 3256,
-   "sha256": "56594c37f946918bcc28680dd2637341647d13ba4139c3b583c8f839466279fe",
-   "rows": 4,
+   "bytes": 3302,
+   "sha256": "b4b30af3bb86487f9cbfb281da527a9d44f930ef32425729009b88bfcb646876",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 4,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACOMPETE-BSIM27JUL"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:25Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 208)",
+   "status": "unverified",
    "notes": [
-    "4 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBACOMPETE-BSIM27JUL)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBAFIRST50PTS-27.json",
-   "bytes": 148414,
-   "sha256": "e3072c8dbdf2fc5bb84b67b1ffc4d028a8246b5694209cbfcbe9745b632e0de7",
-   "rows": 102,
+   "bytes": 148460,
+   "sha256": "21bfa0d20b9b93ae188424dfca1b8598e193e91bc45b3419728a87b2a5aaeb06",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 102,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAFIRST50PTS-27"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:27Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 7 column 1 (char 184)",
+   "status": "unverified",
    "notes": [
-    "102 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAFIRST50PTS-27)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBAGAMEHIGHSCORE-27.json",
-   "bytes": 21174,
-   "sha256": "b7e238af5ef9d9cb7a530bbf4d4a3c71acbf6b8c14b96db5faea04e4a3bd0aa2",
-   "rows": 20,
+   "bytes": 21220,
+   "sha256": "b69ed514c26a3e680cdef1827da105e8229fb7cf94758f572cd900325c6f0ae7",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 20,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAMEHIGHSCORE-27"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:27Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 207)",
+   "status": "unverified",
    "notes": [
-    "20 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAMEHIGHSCORE-27)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBALASTTOLOSE-27.json",
-   "bytes": 91035,
-   "sha256": "c2c2d9f819534b514157d2ea0ff024294d27ff0d4ece2305d472d74d38c1e636",
-   "rows": 62,
+   "bytes": 91081,
+   "sha256": "eb1ff6a23d316700e370f7036314a98bcf3cbc2f86a889b4b2df98e7145b7928",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 62,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBALASTTOLOSE-27"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:25Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 204)",
+   "status": "unverified",
    "notes": [
-    "62 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBALASTTOLOSE-27)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBAONE3PT-27.json",
-   "bytes": 31437,
-   "sha256": "6f1180699e861d67e479583221478f14824060def4ec50dfdc256b3818ba3b07",
-   "rows": 28,
+   "bytes": 31483,
+   "sha256": "cd76fcbef7f60ba4bb8ee90ee92f9778c4730b06775397fb1c4cb6bfb93e23eb",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 28,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:27Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 200)",
+   "status": "unverified",
    "notes": [
-    "28 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBAPLAYERHIGHSCORE-27.json",
-   "bytes": 55333,
-   "sha256": "43e95d296e17c230481cb1c9e83562eaad3f267aceb7b1f7caedcde3b41f234d",
-   "rows": 48,
+   "bytes": 55379,
+   "sha256": "1c48a7f98d217be8f3d6278d2c2b88ead79c81b4dcd8dc7f10602af6a15467c5",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 48,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPLAYERHIGHSCORE-27"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:26Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 209)",
+   "status": "unverified",
    "notes": [
-    "48 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAPLAYERHIGHSCORE-27)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBARETIRE-DGREEN23.json",
-   "bytes": 10788,
-   "sha256": "421daeaf40be3e2c60ac491591287419a53889e1cfa6e1b328e41a3ee0bc03aa",
-   "rows": 21,
+   "bytes": 10834,
+   "sha256": "1d41fe51f69cf22db4a749d022bb98d39fbe87c94287f4d928c56186df15a643",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 21,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:04:24Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 206)",
+   "status": "unverified",
    "notes": [
-    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-DGREEN23)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBARETIRE-KDURANT7.json",
-   "bytes": 10816,
-   "sha256": "cf6c77255a95b148094d862d3968c7449005b9bd4b6ebafbc3e5e8ced76be954",
-   "rows": 21,
+   "bytes": 10862,
+   "sha256": "a017b6dff988a7a0df2d42211bd71153600c79b793edb3bb29f2242311feb6e9",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 21,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:04:24Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 206)",
+   "status": "unverified",
    "notes": [
-    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBARETIRE-KIRVING11.json",
-   "bytes": 12972,
-   "sha256": "cac90e844301e544b04875e0c27840f592f6dd742c2e5996c274079847819fc0",
-   "rows": 23,
+   "bytes": 13018,
+   "sha256": "7d9be9fd13aa799e2d89296b132387b28e2198e8e2fa5bcc12b97cc2082d2cbd",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 23,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:04:24Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 207)",
+   "status": "unverified",
    "notes": [
-    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KIRVING11)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBARETIRE-KLEONARD2.json",
-   "bytes": 12983,
-   "sha256": "8c999e86d056c655b1d3ab99ec2026852feb8c739d17c72eb203ea0eeb15ae1f",
-   "rows": 23,
+   "bytes": 13029,
+   "sha256": "c5a09629155123866dc6a0d7e01737aaa6b851a220395ad5b0b501b9f1756fb3",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 23,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:04:23Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 207)",
+   "status": "unverified",
    "notes": [
-    "23 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KLEONARD2)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBARETIRE-RWESTBROOK18.json",
-   "bytes": 11208,
-   "sha256": "fa0df6aedd3219c8c641c0d94edc4460accf52aac0da7a53820e54c9c7fdc662",
-   "rows": 21,
+   "bytes": 11254,
+   "sha256": "fdcf1525cf98a3e2a34fc6012cc9ec9907f8d5badf194aac6fa8e6477583100e",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 21,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-RWESTBROOK18"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:04:23Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 210)",
+   "status": "unverified",
    "notes": [
-    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-RWESTBROOK18)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBARETIRE-SCURRY30.json",
-   "bytes": 10780,
-   "sha256": "c6998551393357b0242ab08be90e561097f84f8e4637e9af05081a589e6ad5c3",
-   "rows": 21,
+   "bytes": 10826,
+   "sha256": "4c691b1f34d660971615c06c535a34028d5b9d00ed490e2ba528e9df2f3629d7",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 21,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 26,
-   "retrieved_at": [
-    "2026-12-16T16:04:23Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 206)",
+   "status": "unverified",
    "notes": [
-    "21 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-SCURRY30)",
-    "26 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBATEAMANNOUNCE-26LJAMES23.json",
-   "bytes": 63682,
-   "sha256": "7b3076f5b1537fd3286384656b9ea553589e7512717451365069e9bd6ed1c1a5",
-   "rows": 69,
+   "bytes": 63728,
+   "sha256": "a11f32e2051ecdb73ee64d2b699e018cbc497c7ac271bea35d19f44e4a96f6e9",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 69,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAMANNOUNCE-26LJAMES23"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 34,
-   "retrieved_at": [
-    "2026-12-16T16:04:26Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 214)",
+   "status": "unverified",
    "notes": [
-    "69 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBATEAMANNOUNCE-26LJAMES23)",
-    "34 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_event_KXNBAWINSTREAK-27.json",
-   "bytes": 21148,
-   "sha256": "e57d42d7c74c7ecd17a9d3842815f7e447a24a6e9d28c820acddd7e952df410e",
-   "rows": 20,
+   "bytes": 21194,
+   "sha256": "12aedeebb6587d20de239a7306a84a5a1252c1a8bc15e79297ea442153ca60a9",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 20,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAWINSTREAK-27"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 4,
-   "retrieved_at": [
-    "2026-12-16T16:04:26Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 203)",
+   "status": "unverified",
    "notes": [
-    "20 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAWINSTREAK-27)",
-    "4 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
@@ -3697,110 +3276,86 @@
   },
   {
    "file": "data/kalshi/settled_nba_markets.json",
-   "bytes": 30878613,
-   "sha256": "5ae847376b942e0b3ad579a022bf34d9adc7c76d0c8909bf69752eb34cf85f38",
-   "rows": 25738,
+   "bytes": 30878660,
+   "sha256": "0876b7a015f99489c4b0dcdfe6b109b525642887e4833be0f4ba180d704879b6",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 25738,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsIne6I2QYQkI-1HxIaS1hVU0RIVUYxNU0tMjZERUMxNjAyMTUtMzA&limit=200&status=settled"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:53Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 276)",
+   "status": "unverified",
    "notes": [
-    "25738 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsIne6I2QYQkI-1HxIaS1hVU0RIVUYxNU0tMjZERUMxNjAyMTUtMzA&limit=200&status=settled)"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_series_KXNBAGAME.json",
-   "bytes": 5543776,
-   "sha256": "01d3e614ce8d3cecec9a498248481b204161cf831ed364fd21d616ebff01f845",
-   "rows": 5314,
+   "bytes": 5543822,
+   "sha256": "cd0217d0876c0a5189ad74fa8a6dfb61cdc77559a7031f0aff684d595ef6a64b",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 5314,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsItoa_ygYQ6IPWRRIbS1hOQkFHQU1FLTI1REVDMjlOWUtOT1AtTllL&limit=200&series_ticker=KXNBAGAME&status=settled"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:58Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 299)",
+   "status": "unverified",
    "notes": [
-    "5314 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsItoa_ygYQ6IPWRRIbS1hOQkFHQU1FLTI1REVDMjlOWUtOT1AtTllL&limit=200&series_ticker=KXNBAGAME&status=settled)"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_series_KXNBASPREAD.json",
-   "bytes": 12535853,
-   "sha256": "11d8cccfbf435590990b4c2da4cb4d59f5a7a45b0aee152e4ba99a9c0a8b148f",
-   "rows": 10000,
+   "bytes": 12535899,
+   "sha256": "6602c57ffad0965369185b195a0e6b371c86bd02a9103d77c7ff5ce429151d9f",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 10000,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIv-uD2AYQgPXvwgMSHktYTkJBU1BSRUFELTI2Tk9WMjFQT1JOWUstTllLNw&limit=200&series_ticker=KXNBASPREAD&status=settled"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:04:08Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 308)",
+   "status": "unverified",
    "notes": [
-    "10000 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIv-uD2AYQgPXvwgMSHktYTkJBU1BSRUFELTI2Tk9WMjFQT1JOWUstTllLNw&limit=200&series_ticker=KXNBASPREAD&status=settled)"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/kalshi/settled_series_KXNBATOTAL.json",
-   "bytes": 12242827,
-   "sha256": "4a3a740da67dd4199a71e0a7758b625564ddb17ea20aec66231f41df79537894",
-   "rows": 10000,
+   "bytes": 12242873,
+   "sha256": "bfe1175082ad2e45c8f31e6966aad43063ddf1c9fa2c15b28b0cb92426f59e91",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 10000,
-   "official_urls": [
-    "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIxs_51wYQgLKzmAMSHEtYTkJBVE9UQUwtMjZOT1YxOUxBQ1NBUy0yMzg&limit=200&series_ticker=KXNBATOTAL&status=settled"
-   ],
+   "rows_without_source": 0,
+   "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
+   "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:04:18Z"
-   ],
-   "parse_error": null,
-   "status": "verified_document",
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 8 column 1 (char 304)",
+   "status": "unverified",
    "notes": [
-    "10000 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIxs_51wYQgLKzmAMSHEtYTkJBVE9UQUwtMjZOT1YxOUxBQ1NBUy0yMzg&limit=200&series_ticker=KXNBATOTAL&status=settled)"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
@@ -3830,29 +3385,23 @@
   },
   {
    "file": "data/kalshi/tape_probe.json",
-   "bytes": 494,
-   "sha256": "40681493a5e634cc2cca2f43b62f0e84bf19ff3e41ff8b55b6c02b5e7500f0b6",
-   "rows": 3,
+   "bytes": 540,
+   "sha256": "aa16ca926e08095398b22724b59131b1c8440401024ceabb140f9b41a5877a52",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 3,
+   "rows_without_source": 0,
    "official_urls": [],
    "third_party_hosts": [],
-   "reference_hosts": [
-    "external-api.demo.kalshi.co"
-   ],
-   "malformed_urls": [
-    "derived"
-   ],
+   "reference_hosts": [],
+   "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:03:45Z"
-   ],
-   "parse_error": null,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 7 column 1 (char 119)",
    "status": "unverified",
    "notes": [
-    "3 row(s) carry no source URL \u2014 blank, not inferred"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
@@ -4091,8 +3640,8 @@
   },
   {
    "file": "data/live-capture/capture_status.json",
-   "bytes": 5782,
-   "sha256": "5ef07ed7c2c25c136d5a828cb4145c6a2cd422e2c33934e09f70396d2278b4f5",
+   "bytes": 5784,
+   "sha256": "35455b1d28a9ef3f0f8ffdc2053dd786716c18bb3f515274b3b1dad6dfa5798a",
    "rows": 13,
    "rows_with_source": 13,
    "rows_official": 9,
@@ -4116,9 +3665,9 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:53:12+00:00",
-    "2026-12-16T15:53:13+00:00",
-    "2026-12-16T15:53:14+00:00"
+    "2026-12-16T16:02:06+00:00",
+    "2026-12-16T16:02:07+00:00",
+    "2026-12-16T16:02:08+00:00"
    ],
    "parse_error": null,
    "status": "partial_rows",
@@ -4128,13 +3677,13 @@
   },
   {
    "file": "data/live-capture/desk_snapshot.json",
-   "bytes": 206433,
-   "sha256": "51c6da72a31379c204fbb867281eec72ad3094c105581107f0e1c1ad3d95c88a",
-   "rows": 800,
+   "bytes": 210332,
+   "sha256": "e29d4c9a05505e369b08b88650e1af920f90ad7da53b815a443be8ad5257ef0d",
+   "rows": 830,
    "rows_with_source": 205,
    "rows_official": 190,
    "rows_third_party_only": 15,
-   "rows_without_source": 595,
+   "rows_without_source": 625,
    "official_urls": [
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled",
@@ -4188,20 +3737,20 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:53:13+00:00",
-    "2026-12-16T15:53:14+00:00"
+    "2026-12-16T16:02:07+00:00",
+    "2026-12-16T16:02:08+00:00"
    ],
    "parse_error": null,
    "status": "partial_rows",
    "notes": [
     "15 row(s) cite only third-party hosts for provenance (site.api.espn.com) \u2014 not an official source",
-    "595 row(s) carry no source URL \u2014 blank, not inferred"
+    "625 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
    "file": "data/live-capture/kalshi_flow_events.json",
    "bytes": 236,
-   "sha256": "23445c7b2233814b54d6212c373e2d658f42d652919907826018154f328c7077",
+   "sha256": "a2cb93f289e148c06e8cb740f84b04c6235e3a9e28be5b47c6004d3258f997c9",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -4219,8 +3768,8 @@
   },
   {
    "file": "data/live-capture/kalshi_nba_markets.json",
-   "bytes": 1717610,
-   "sha256": "205734aed0ab8b5f469413244ea8cc1a30915d26d7d717cd95d959869c724274",
+   "bytes": 1717591,
+   "sha256": "b26f350cd530de38d71068a15cc60d871896fbaf49ee0af73d38b11b85dc6578",
    "rows": 3540,
    "rows_with_source": 1180,
    "rows_official": 1180,
@@ -4241,9 +3790,9 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 4720,
    "retrieved_at": [
-    "2026-12-16T15:53:09+00:00",
-    "2026-12-16T15:53:10+00:00",
-    "2026-12-16T15:53:11+00:00"
+    "2026-12-16T16:02:03+00:00",
+    "2026-12-16T16:02:04+00:00",
+    "2026-12-16T16:02:05+00:00"
    ],
    "parse_error": null,
    "status": "partial_rows",
@@ -4254,8 +3803,8 @@
   },
   {
    "file": "data/live-capture/kalshi_orderbooks.json",
-   "bytes": 29581,
-   "sha256": "9e107cf817f893337711306fc139826b51e312285e7707e0c774e8f5bed1806a",
+   "bytes": 29856,
+   "sha256": "124687a63687cad132a88f0493f7d556be68ed2563d5f5cd14f7fc73e5cfe1b1",
    "rows": 40,
    "rows_with_source": 40,
    "rows_official": 40,
@@ -4308,9 +3857,9 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:53:19+00:00",
-    "2026-12-16T15:53:20+00:00",
-    "2026-12-16T15:53:21+00:00"
+    "2026-12-16T16:02:12+00:00",
+    "2026-12-16T16:02:13+00:00",
+    "2026-12-16T16:02:14+00:00"
    ],
    "parse_error": null,
    "status": "verified_rows",
@@ -4318,13 +3867,13 @@
   },
   {
    "file": "data/live-capture/kalshi_price_history.json",
-   "bytes": 199726,
-   "sha256": "5064def15c34d32b0c025f57dd44107704ceaf5e16aa403904d8a55d02692034",
-   "rows": 1155,
+   "bytes": 208824,
+   "sha256": "82e5e6a32da7432f127265f7ef43d1c6437e6f606a3bae41169d8630f88a1021",
+   "rows": 1232,
    "rows_with_source": 231,
    "rows_official": 231,
    "rows_third_party_only": 0,
-   "rows_without_source": 924,
+   "rows_without_source": 1001,
    "official_urls": [
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled"
@@ -4339,13 +3888,13 @@
    "parse_error": null,
    "status": "partial_rows",
    "notes": [
-    "924 row(s) carry no source URL \u2014 blank, not inferred"
+    "1001 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
    "file": "data/live-capture/kalshi_resolutions.json",
-   "bytes": 170435,
-   "sha256": "12a5b70ecfe184408782ff9802ce55ef9a00d973d303ae7aab84926c849d6305",
+   "bytes": 170428,
+   "sha256": "7c8ac21f0a382fc4888d3efd42c1470ab25d7810d15848b8317867d0543bf247",
    "rows": 362,
    "rows_with_source": 362,
    "rows_official": 362,
@@ -4368,7 +3917,7 @@
   {
    "file": "data/live-capture/nba_injury_latest.json",
    "bytes": 48746,
-   "sha256": "979938ae0d0b1ff4fe605bd246baaf003e12d1db32f5f5af4935d8cd11dccee0",
+   "sha256": "0b71b86231a92e3854ee6ec4f522467ee15235daf86980a9e06a93164f94631c",
    "rows": 236,
    "rows_with_source": 1,
    "rows_official": 1,
@@ -4385,7 +3934,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:53:14+00:00"
+    "2026-12-16T16:02:08+00:00"
    ],
    "parse_error": null,
    "status": "partial_rows",
@@ -4396,7 +3945,7 @@
   {
    "file": "data/live-capture/nba_live_scoreboard.json",
    "bytes": 23462,
-   "sha256": "71cf4eafc5544a2304d8d33e272dd6d0bfb94314beefc56925f8a297b3f8cbec",
+   "sha256": "7fc9155a8e239faad342a699e271ae89e7643be63041c0a4bd7da502b7c94b5f",
    "rows": 32,
    "rows_with_source": 32,
    "rows_official": 0,
@@ -4412,7 +3961,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:53:13+00:00"
+    "2026-12-16T16:02:07+00:00"
    ],
    "parse_error": null,
    "status": "unverified",
@@ -4422,13 +3971,13 @@
   },
   {
    "file": "data/live-capture/site_refresh.json",
-   "bytes": 207077,
-   "sha256": "41a3b691a7fd937f0b3541c10fcba84d91cda79e5a8c8dc56397c178146ccd4e",
-   "rows": 665,
+   "bytes": 210663,
+   "sha256": "6473add827512efac496ab4bb102d1e06798f39691833a2bf6fe3f2e6cb8bfcf",
+   "rows": 695,
    "rows_with_source": 305,
    "rows_official": 290,
    "rows_third_party_only": 15,
-   "rows_without_source": 360,
+   "rows_without_source": 390,
    "official_urls": [
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled",
@@ -4446,14 +3995,14 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:53:13+00:00",
-    "2026-12-16T15:53:14+00:00"
+    "2026-12-16T16:02:07+00:00",
+    "2026-12-16T16:02:08+00:00"
    ],
    "parse_error": null,
    "status": "partial_rows",
    "notes": [
     "15 row(s) cite only third-party hosts for provenance (site.api.espn.com) \u2014 not an official source",
-    "360 row(s) carry no source URL \u2014 blank, not inferred"
+    "390 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -4648,6 +4197,354 @@
    ]
   },
   {
+   "file": "data/origination/board.json",
+   "bytes": 778690,
+   "sha256": "76cb5d70c3d12df60e704ceb2d0f1a482cba1e7afc1ccd16d00e069cf3e6158f",
+   "rows": 1192,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 1192,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:54:47+00:00",
+    "2026-12-16T07:54:48+00:00",
+    "2026-12-16T16:08:56+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "1192 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/origination/bundle.json",
+   "bytes": 1237484,
+   "sha256": "d47f7eee738470ea2e1f41992380b3c94bb3b004fe1e23310cd7847784a6f875",
+   "rows": 2293,
+   "rows_with_source": 330,
+   "rows_official": 330,
+   "rows_third_party_only": 0,
+   "rows_without_source": 1963,
+   "official_urls": [
+    "https://www.nba.com/team/1610612737/hawks",
+    "https://www.nba.com/team/1610612738/celtics",
+    "https://www.nba.com/team/1610612739/cavaliers",
+    "https://www.nba.com/team/1610612740/pelicans",
+    "https://www.nba.com/team/1610612741/bulls",
+    "https://www.nba.com/team/1610612742/mavericks",
+    "https://www.nba.com/team/1610612743/nuggets",
+    "https://www.nba.com/team/1610612744/warriors",
+    "https://www.nba.com/team/1610612745/rockets",
+    "https://www.nba.com/team/1610612746/clippers",
+    "https://www.nba.com/team/1610612747/lakers",
+    "https://www.nba.com/team/1610612748/heat",
+    "https://www.nba.com/team/1610612749/bucks",
+    "https://www.nba.com/team/1610612750/timberwolves",
+    "https://www.nba.com/team/1610612751/nets",
+    "https://www.nba.com/team/1610612752/knicks",
+    "https://www.nba.com/team/1610612753/magic",
+    "https://www.nba.com/team/1610612754/pacers",
+    "https://www.nba.com/team/1610612755/sixers",
+    "https://www.nba.com/team/1610612756/suns",
+    "https://www.nba.com/team/1610612757/blazers",
+    "https://www.nba.com/team/1610612758/kings",
+    "https://www.nba.com/team/1610612759/spurs",
+    "https://www.nba.com/team/1610612760/thunder",
+    "https://www.nba.com/team/1610612761/raptors",
+    "https://www.nba.com/team/1610612762/jazz",
+    "https://www.nba.com/team/1610612763/grizzlies",
+    "https://www.nba.com/team/1610612764/wizards",
+    "https://www.nba.com/team/1610612765/pistons",
+    "https://www.nba.com/team/1610612766/hornets"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "ak-static.cms.nba.com",
+    "cdn.nba.com",
+    "csrc.nist.gov",
+    "docs.github.com",
+    "docs.kalshi.com",
+    "external-api.demo.kalshi.co",
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:54:48+00:00",
+    "2026-12-16T15:54:48+00:00",
+    "2026-12-16T16:08:56+00:00"
+   ],
+   "parse_error": null,
+   "status": "partial_rows",
+   "notes": [
+    "1963 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/origination/gates.json",
+   "bytes": 1545,
+   "sha256": "e62f113356be0dbb0b93294cda0cbfa6dd4048675231c4a811373d4d6181f444",
+   "rows": 7,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 7,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "csrc.nist.gov",
+    "docs.kalshi.com",
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T16:08:56+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "7 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/origination/leaderboard.json",
+   "bytes": 7126,
+   "sha256": "5998739df3d6eeb2ce20b716a64337563af102e62e3cd5c0634b484a99486d23",
+   "rows": 35,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 35,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T16:08:56+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "35 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/origination/ledger.json",
+   "bytes": 277,
+   "sha256": "291a5f05479c2d624ee20350440e8181851702bfa353202689a8de1c0cf5f6e2",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/origination/lines.json",
+   "bytes": 62769,
+   "sha256": "e7d314baa5d2d93a38d597d4b650ca1c1f6fe1e6e81f35df2908dc3610f6564e",
+   "rows": 32,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 32,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T16:08:56+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "32 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/origination/market_closings.json",
+   "bytes": 54558,
+   "sha256": "46e74a0ffe620accc61515171878796699a042afcb4bf4baf3b645eca40c0d2e",
+   "rows": 0,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:54:47+00:00",
+    "2026-12-16T07:54:48+00:00",
+    "2026-12-16T15:54:48+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": []
+  },
+  {
+   "file": "data/origination/market_quotes.json",
+   "bytes": 899032,
+   "sha256": "54006032cb96ae3b13ea454f4b1021a53fcedf0d5c8268da71759e9327010bf6",
+   "rows": 1180,
+   "rows_with_source": 1180,
+   "rows_official": 1180,
+   "rows_third_party_only": 0,
+   "rows_without_source": 0,
+   "official_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC05BOSDET-BOS",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC05BOSDET-DET",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC05MEMPOR-MEM",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC05MEMPOR-POR",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06LACMIN-LAC",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06LACMIN-MIN",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06LALOKC-LAL",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06LALOKC-OKC",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06MILUTA-MIL",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06MILUTA-UTA",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06ORLCLE-CLE",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06ORLCLE-ORL",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06PHXHOU-HOU",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06PHXHOU-PHX",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06SACDEN-DEN",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06SACDEN-SAC",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06WASNYK-NYK",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC06WASNYK-WAS",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07BKNCHI-BKN",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07BKNCHI-CHI",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07CHATOR-CHA",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07CHATOR-TOR",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07GSWNOP-GSW",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07GSWNOP-NOP",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07MIAIND-IND",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC07MIAIND-MIA",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC08BOSATL-ATL",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC08BOSATL-BOS",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC08SASMEM-MEM",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC08SASMEM-SAS",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10CHIORL-CHI",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10CHIORL-ORL",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10CLEMIA-CLE",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10CLEMIA-MIA",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10DENGSW-DEN",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10DENGSW-GSW",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10DETPHI-DET",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10DETPHI-PHI",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10HOULAC-HOU",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC10HOULAC-LAC"
+   ],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T07:54:47+00:00",
+    "2026-12-16T07:54:48+00:00",
+    "2026-12-16T15:54:48+00:00"
+   ],
+   "parse_error": null,
+   "status": "verified_rows",
+   "notes": []
+  },
+  {
+   "file": "data/origination/picks.json",
+   "bytes": 62698,
+   "sha256": "5c54b086c06a94842f27c5bbe50d8c1f34b68b9a508da828f0dc126956277afa",
+   "rows": 220,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 220,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "www.nba.com"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T16:08:56+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "220 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/origination/portfolio.json",
+   "bytes": 480,
+   "sha256": "79439da899633a16e20d27a3124768477ea2e244d6df803f7442a100f5811f40",
+   "rows": 1,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 1,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T16:08:56+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "1 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/origination/price_history.json",
+   "bytes": 502330,
+   "sha256": "a28e32f54e9dada9498d4c2d7ac2b0b98dd51a6aee28ae7f9002f706fd055ff0",
+   "rows": 1821,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 1821,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [
+    "docs.kalshi.com",
+    "external-api.demo.kalshi.co"
+   ],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [
+    "2026-12-16T15:54:48+00:00"
+   ],
+   "parse_error": null,
+   "status": "unverified",
+   "notes": [
+    "1821 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/paper.json",
    "bytes": 162,
    "sha256": "a6a0c3c57009877ed3d855213370d749263e297891273a307124b4122c31b1a9",
@@ -4668,8 +4565,8 @@
   },
   {
    "file": "data/paper/equity.json",
-   "bytes": 534,
-   "sha256": "a8e6f52b46519dc66595ec4f76c9b4ee72463b2f7c452412d059230482f36a26",
+   "bytes": 580,
+   "sha256": "60413dab69a306905e242ab5341770e3bd061c923329a7ccc199f2e94806fc0c",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -4680,40 +4577,38 @@
    "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:00:58Z"
-   ],
-   "parse_error": null,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 43)",
    "status": "unverified",
-   "notes": []
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/paper/signals.json",
-   "bytes": 583,
-   "sha256": "6dd2257ef570c27dc278bee828206db73125787ac0c8e2ba8d9c33a5b71a7b86",
-   "rows": 4,
+   "bytes": 679,
+   "sha256": "6efd6ab3dd0bad0347159fba492f6181d6ab0d2ea50f560e5ef6c4edcf9a7382",
+   "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 4,
+   "rows_without_source": 0,
    "official_urls": [],
    "third_party_hosts": [],
    "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:00:58Z"
-   ],
-   "parse_error": null,
-   "status": "internal_record",
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 43)",
+   "status": "unverified",
    "notes": [
-    "4 row(s) carry no source URL \u2014 blank, not inferred"
+    "unparseable \u2014 nothing counted, nothing assumed"
    ]
   },
   {
    "file": "data/paper/trades.json",
-   "bytes": 85,
-   "sha256": "3daf3a3a28145146ad6014431b7cf8bf4d2c7e0f2a4bec8bac76a86e8e302093",
+   "bytes": 131,
+   "sha256": "0236b750c931801d02829ff02d93e29e3827d07bc59eb003ebc9f9b3537f0675",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -4724,12 +4619,12 @@
    "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
-   "retrieved_at": [
-    "2026-12-16T16:00:58Z"
-   ],
-   "parse_error": null,
+   "retrieved_at": [],
+   "parse_error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 43)",
    "status": "unverified",
-   "notes": []
+   "notes": [
+    "unparseable \u2014 nothing counted, nothing assumed"
+   ]
   },
   {
    "file": "data/player_game_logs.json",
@@ -4921,7 +4816,7 @@
   {
    "file": "data/runs/backtests/latest.json",
    "bytes": 18850,
-   "sha256": "ec990444229640b4ab6f49b3b24f77f4319eb0a0edddaa82c3a9073f5acee5a7",
+   "sha256": "1178b2c30f0c7837ca805c8ed6a22f6a057caebbe3d390d9eedd1a3182e23653",
    "rows": 79,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -5230,13 +5125,13 @@
   },
   {
    "file": "data/site_bundle.json",
-   "bytes": 364495,
-   "sha256": "ea1a7ce6c46214810cf50cf00e43e3f8739d3324c928c7a92b6452a06572b8a7",
-   "rows": 696,
+   "bytes": 366523,
+   "sha256": "9d7a062fef60d5d90d7075851c5e60ae55be4f1fa4e4acc0b7febe6526078110",
+   "rows": 708,
    "rows_with_source": 229,
    "rows_official": 212,
    "rows_third_party_only": 17,
-   "rows_without_source": 467,
+   "rows_without_source": 479,
    "official_urls": [
     "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf",
     "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
@@ -5295,14 +5190,14 @@
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
     "2026-12-16T06:50:00Z",
-    "2026-12-16T15:53:13+00:00",
-    "2026-12-16T15:53:14+00:00"
+    "2026-12-16T16:02:07+00:00",
+    "2026-12-16T16:02:08+00:00"
    ],
    "parse_error": null,
    "status": "partial_rows",
    "notes": [
     "17 row(s) cite only third-party hosts for provenance (en.wikipedia.org, site.api.espn.com, www.latlong.net) \u2014 not an official source",
-    "467 row(s) carry no source URL \u2014 blank, not inferred"
+    "479 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -5483,8 +5378,8 @@
   },
   {
    "file": "data/verification.json",
-   "bytes": 185175,
-   "sha256": "ecbe6d440f0372b583f3446de3ca9cf5b26b6f91216e41f65b7617c3e8024be2",
+   "bytes": 185173,
+   "sha256": "2b52b9b22657fc53e204641009ac82db4aaf7a8993cb19bd70410022d3a4db5d",
    "rows": 203,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -5496,7 +5391,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T16:04:25Z"
+    "2026-12-16T16:05:51Z"
    ],
    "parse_error": null,
    "status": "internal_record",
