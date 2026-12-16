@@ -6,18 +6,18 @@ probed by the kalshi-sync workflow and the working one is recorded in
 data/kalshi/api_probe.json).
 
 Auth: Ed25519 (key type "Ed25519" per the demo account credentials).
-The signed message is exactly (verified against the live demo API after a
-failed first attempt with a newline/seconds variant — see COORDINATION.md):
+The signed message is:
 
-    timestamp_ms + METHOD + path + body
+    timestamp_ms + METHOD + path
 
 with `timestamp` in unix MILLISECONDS, `path` the URL path INCLUDING the
-`/trade-api/v2` prefix but WITHOUT the query string, and `body` the raw
-request body (empty string for GET). The base64-encoded signature is sent in
-the KALSHI-ACCESS-SIGNATURE header alongside KALSHI-ACCESS-KEY and
-KALSHI-ACCESS-TIMESTAMP. This matches the scheme implemented independently on
-main in src/kalshi_client.py, scripts/kalshi_paper_runner.py and
-canvas-app/api/kalshi.ts (which cite https://docs.kalshi.com/getting_started/api_keys).
+`/trade-api/v2` prefix but WITHOUT the query string. (An earlier revision
+appended the request body; live verification on 2026-12-16 showed the demo
+API rejects that variant on POST with 401 INCORRECT_API_KEY_SIGNATURE while
+GETs pass — GET bodies are empty, so both variants coincide there. The
+body-free form matches the desk/engine signer and the api-keys docs.) The
+base64-encoded signature is sent in the KALSHI-ACCESS-SIGNATURE header
+alongside KALSHI-ACCESS-KEY and KALSHI-ACCESS-TIMESTAMP.
 
 Every network call returns a provenance record (url, method, status,
 retrieved_at UTC, elapsed ms, response sha256) so data artifacts can be
@@ -167,7 +167,13 @@ class KalshiClient:
             # portfolio/order endpoints will fail with 401 and be reported.
             return {"Content-Type": "application/json"}
         ts = str(int(time.time() * 1000))  # Kalshi wants unix MILLISECONDS
-        sig = sign_message(self.private_key, ts, method, sign_path, body)
+        # Signed message is timestamp_ms + METHOD + path — WITHOUT the body.
+        # Empirically verified 2026-12-16 (session arena/7d5520b3): the live
+        # demo API rejected a body-inclusive signature on POST
+        # /portfolio/events/orders with 401 INCORRECT_API_KEY_SIGNATURE while
+        # GETs passed (GET body is empty, so both variants coincide there).
+        # Matches the desk/engine signer and the api-keys docs.
+        sig = sign_message(self.private_key, ts, method, sign_path, "")
         return {
             "Content-Type": "application/json",
             "KALSHI-ACCESS-KEY": self.api_key_id,
