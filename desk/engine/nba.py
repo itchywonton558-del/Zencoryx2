@@ -32,8 +32,10 @@ STATS_HEADERS = {
 }
 
 INJURY_STATUSES = ("Out", "Doubtful", "Questionable", "Probable", "Available")
+# The official page embeds the PDF filename, sometimes with escaped slashes and sometimes only
+# in a JSON payload, so match the filename and rebuild the canonical URL from the known host.
 INJURY_LINK_RE = re.compile(
-    r"https?://[^\"'\s>]*Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2})_(\d{2})(AM|PM)\.pdf",
+    r"Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2})_(\d{2})(AM|PM)\.pdf",
     re.IGNORECASE,
 )
 
@@ -231,17 +233,18 @@ def injury_index(*, timeout: float = 25.0) -> tuple[list[dict], dict]:
     links: list[dict] = []
     seen: set[str] = set()
     for match in INJURY_LINK_RE.finditer(resp.text()):
-        url = match.group(0)
+        date, hh, mm, ampm = match.group(1), match.group(2), match.group(3), match.group(4).upper()
+        url = f"{NBA_INJURY_PDF_HOST}/Injury-Report_{date}_{hh}_{mm}{ampm}.pdf"
         if url in seen:
             continue
         seen.add(url)
         links.append({
             "url": url,
-            "report_date": match.group(1),
-            "hh": match.group(2),
-            "mm": match.group(3),
-            "ampm": match.group(4).upper(),
-            "label": f"{match.group(2)}:{match.group(3)}{match.group(4).upper()} ET",
+            "report_date": date,
+            "hh": hh,
+            "mm": mm,
+            "ampm": ampm,
+            "label": f"{hh}:{mm}{ampm} ET",
         })
     links.sort(key=lambda r: (r["report_date"], r["ampm"], r["hh"], r["mm"]))
     return links, meta
