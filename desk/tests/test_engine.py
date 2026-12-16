@@ -611,6 +611,31 @@ class TestFailurePublishing(unittest.TestCase):
             status = json.loads((data / "status.json").read_text())
             self.assertEqual(status["last_error"]["stage"], "ingest")
 
+    def test_candle_window_is_clamped_not_rejected(self):
+        from engine import kalshi
+        start, end = 1_000_000, 1_000_000 + 60 * 60 * 24 * 30   # 30 days of 1-minute candles
+        s2, e2 = kalshi.clamp_window(start, end, 1)
+        self.assertEqual(e2, end)
+        self.assertLessEqual((e2 - s2) // 1, kalshi.MAX_CANDLE_PERIODS)
+        short = kalshi.clamp_window(end - 600, end, 1)
+        self.assertEqual(short, (end - 600, end), "a legal window must be left alone")
+
+    def test_injury_state_tolerates_a_missing_or_partial_file(self):
+        import tempfile
+        from unittest import mock
+        from engine import cli
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "injuries.json"
+            path.write_text(json.dumps({"parse_error": "no pypdf", "note": "legacy shape"}))
+            with mock.patch.object(cli, "INJURIES", path):
+                state = cli.injury_state()
+            self.assertEqual(state["reports"], [])
+            self.assertEqual(state["latest_parse"], [])
+            self.assertEqual(state["changes"], [])
+            path.write_text("{not json")
+            with mock.patch.object(cli, "INJURIES", path):
+                self.assertEqual(cli.injury_state()["reports"], [])
+
     def test_injury_links_parsed_from_escaped_and_json_html(self):
         from engine import config, nba
         html = ('<a href="https:\/\/ak-static.cms.nba.com\/referee\/injury\/'
