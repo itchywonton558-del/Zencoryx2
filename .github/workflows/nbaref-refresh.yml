@@ -7,7 +7,7 @@ on:
     - cron: "17 * * * *"
   workflow_dispatch:
   push:
-    branches: [arena/ccf111af-zencoryx2]
+    branches: [main, arena/ccf111af-zencoryx2]
     paths: ["nbaref/**.py", ".github/workflows/nbaref-refresh.yml"]
 permissions:
   contents: write
@@ -38,12 +38,15 @@ jobs:
           echo "rc=$?" >> "$GITHUB_OUTPUT"
       - name: Site check (links, official source on every row, no external scripts)
         run: python -m nbaref.check_site
+      - name: Decide whether official data changed
+        id: changed
+        run: python nbaref/ci_should_commit.py
       - name: Commit refreshed data to ${{ github.ref_name }}
+        if: steps.changed.outputs.commit == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nbaref/data nbaref/*.html
-          git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -q -m "chore(nbaref): refresh official NBA reference data $(date -u +%FT%H:%MZ) [skip ci]"
           for i in 1 2 3 4 5; do
             git pull -q --rebase -X theirs origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && exit 0
@@ -51,10 +54,10 @@ jobs:
           done
           echo "push failed after retries"; exit 1
       - name: Redeploy Pages after a data commit on main
-        if: github.ref_name == 'main'
+        if: github.ref_name == 'main' && steps.changed.outputs.commit == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main || echo "pages dispatch not available"
+        run: gh workflow run pages.yml --ref main
       - name: Fail the run if the build failed closed
         if: steps.build.outputs.rc != '0'
         run: |

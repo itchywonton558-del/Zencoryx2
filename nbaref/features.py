@@ -21,7 +21,7 @@ from .parse import COUNTS_FOR_FATIGUE
 CENSUS_PLACES_URL = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip"
 CENSUS_COUSUB_URL = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_cousubs_national.zip"
 CENSUS_DOC_URL = "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
-NRCAN_URL = "https://geogratis.gc.ca/services/geoname/en/geonames?q={q}"
+NRCAN_URL = "https://geogratis.gc.ca/services/geoname/en/geonames.json?q={q}&concise=CITY"
 NRCAN_DOC_URL = "https://natural-resources.canada.ca/earth-sciences/geography/download-geographical-names-data/9245"
 PLACE_SUFFIXES = (" city", " city (balance)", " town", " village", " municipality", " CDP")
 COUSUB_SUFFIXES = (" borough",)
@@ -65,14 +65,15 @@ def match_ca_city(city: str, province: str, payload: dict) -> dict | None:
     for it in (payload or {}).get("items", []):
         concise = (it.get("concise") or {}).get("code")
         prov = (it.get("province") or {}).get("code")
-        if it.get("name") == city and concise == "CITY" and (code is None or prov == code):
+        official = (it.get("status") or {}).get("code") == "official"
+        if it.get("name") == city and concise == "CITY" and official and (code is None or prov == code):
             hits.append(it)
     if len(hits) != 1:
         return None
     it = hits[0]
     return {"name": f"{it.get('name')} ({it.get('id')})", "geoid": it.get("id"), "lat": float(it["latitude"]),
             "lon": float(it["longitude"]), "source": "Natural Resources Canada — Canadian Geographical Names Database",
-            "source_url": NRCAN_URL.format(q=city)}
+            "source_url": f"https://geogratis.gc.ca/services/geoname/en/geonames/{it.get('id')}"}
 
 
 def haversine_miles(lat1, lon1, lat2, lon2) -> float:

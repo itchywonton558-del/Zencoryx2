@@ -1,12 +1,12 @@
 {
- "built_at": "2026-12-16T07:17:25+00:00",
- "started_at": "2026-12-16T07:14:57+00:00",
+ "built_at": "2026-12-16T07:26:17+00:00",
+ "started_at": "2026-12-16T07:26:16+00:00",
  "season": "2026-27",
  "gates": [
   {
    "gate": "all 30 official team pages fetched and parsed this run",
    "pass": true,
-   "detail": "30/30"
+   "detail": "offline re-derivation from cached official pages retrieved ['2026-12-16T07:14:58+00:00', '2026-12-16T07:15:01+00:00']"
   },
   {
    "gate": "every published final verified (schedule x box score x quarter sums)",
@@ -14,9 +14,9 @@
    "detail": "383 verified published; 0 unverified withheld and flagged"
   },
   {
-   "gate": "official injury report index fetched",
-   "pass": true,
-   "detail": "2026-12-16T07:00:00.000Z"
+   "gate": "official injury report index fetched and latest report parsed",
+   "pass": false,
+   "detail": "index lastUpdated 2026-12-16T07:00:00.000Z; latest revision None"
   }
  ],
  "counts": {
@@ -24,10 +24,12 @@
   "verified_finals": 383,
   "unverified_finals": 0,
   "box_scores_cached": 383,
-  "box_scores_fetched_this_run": 383,
+  "box_scores_fetched_this_run": 0,
+  "box_scores_changed_this_run": 0,
   "player_game_rows": 13392,
   "injury_rows": 0,
-  "flags": 13,
+  "injury_revisions_stored": 0,
+  "flags": 3,
   "venues_with_coordinates": 34
  },
  "result": "rebuilt",
@@ -35,11 +37,12 @@
   "2026-12-16T07:14:58+00:00",
   "2026-12-16T07:15:01+00:00"
  ],
+ "mode": "offline re-derivation",
  "injury": {
-  "revision_et": "2026-12-16 02:00 ET",
-  "pdf_retrieved_at": "2026-12-16T07:17:25+00:00",
-  "latest_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_00AM.pdf",
+  "revision_et": null,
+  "pdf_retrieved_at": null,
+  "latest_url": null,
   "index_last_updated": "2026-12-16T07:00:00.000Z",
-  "parsed": true
+  "parsed": null
  }
 }

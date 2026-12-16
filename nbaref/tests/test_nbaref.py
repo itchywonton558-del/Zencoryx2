@@ -126,14 +126,119 @@ class InjuryTests(unittest.TestCase):
         self.assertEqual(injury.revision_from_url(".../Injury-Report_2026-12-16_12_15AM.pdf"), "2026-12-16 00:15 ET")
 
     def test_parse_report_rows(self):
-        text = ("12/16/2026 07:00 (ET) BOS@WAS Boston Celtics Tatum, Jayson Out Injury/Illness - Right Achilles; Repair\n"
-                "Porziņģis, Kristaps Questionable Injury/Illness - Illness\nWashington Wizards Porter Jr., Kevin Probable Rest\n")
-        rows = injury.parse_report(text, {"Boston Celtics": "BOS", "Washington Wizards": "WAS"})
-        self.assertEqual(rows[0]["team"], "BOS")
-        self.assertEqual((rows[0]["last"], rows[0]["first"], rows[0]["status"]), ("Tatum", "Jayson", "Out"))
-        self.assertEqual(rows[-1]["team"], "WAS")
-        self.assertEqual(rows[-1]["last"], "Porter Jr.")
+        # pypdf emits one token per line for the official PDF; page headers can split a reason
+        text = "\n".join((
+            "Injury Report: 12/16/26 02:00 AM Page 1 of 8 Game Date Game Time Matchup Team Player Name Current Status "
+            "Reason 12/16/2026 07:00 (ET) BOS@WAS Boston Celtics Tatum, Jayson Out Injury/Illness - Right Achilles; Repair "
+            "Porziņģis, Kristaps Questionable Injury/Illness - Right Knee Injury Report: 12/16/26 02:00 AM Page 2 of 8 "
+            "Arthroscopy Washington Wizards Porter Jr., Kevin Probable Rest Shannon Jr, Terrence Out G League - Two- Way "
+            "Niederhauser, Yanic Konan Out Injury/Illness - Toe 12/17/2026 09:00 (ET) ATL@DEN Atlanta Hawks NOT YET SUBMITTED").split(" "))
+        rows = injury.parse_report(text, {"Boston Celtics": "BOS", "Washington Wizards": "WAS", "Atlanta Hawks": "ATL"})
+        got = [(r["team"], r["last"], r["first"], r["status"]) for r in rows]
+        self.assertEqual(got, [("BOS", "Tatum", "Jayson", "Out"), ("BOS", "Porziņģis", "Kristaps", "Questionable"),
+                               ("WAS", "Porter Jr.", "Kevin", "Probable"), ("WAS", "Shannon Jr", "Terrence", "Out"),
+                               ("WAS", "Niederhauser", "Yanic Konan", "Out"), ("ATL", None, None, "NOT YET SUBMITTED")])
+        self.assertEqual(rows[1]["reason"], "Injury/Illness - Right Knee Arthroscopy")
+        self.assertEqual((rows[0]["game_date"], rows[0]["game_time_et"], rows[0]["matchup"]), ("12/16/2026", "07:00", "BOS@WAS"))
+        self.assertEqual((rows[-1]["game_date"], rows[-1]["matchup"]), ("12/17/2026", "ATL@DEN"))
+
+    def test_name_matching_and_diff(self):
+        idx = {("WAS", "shannon", "terrence"): 1630000, ("BOS", "tatum", "jayson"): 1628369}
+        rows = injury.match_players([{"team": "WAS", "last": "Shannon Jr", "first": "Terrence", "status": "Out"},
+                                     {"team": "BOS", "last": "Brown", "first": "Jaylen", "status": "Out"}], idx)
+        self.assertEqual([r["player_id"] for r in rows], [1630000, None])
+        prev = [{"team": "BOS", "last": "Tatum", "first": "Jayson", "status": "Questionable"},
+                {"team": "BOS", "last": "White", "first": "Derrick", "status": "Probable"}]
+        cur = [{"team": "BOS", "last": "Tatum", "first": "Jayson", "status": "Out"}]
+        d = injury.diff_reports(prev, cur)
+        self.assertEqual([(x["player"], x["from"], x["to"]) for x in d],
+                         [("Jayson Tatum", "Questionable", "Out"), ("Derrick White", "Probable", "not listed")])
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _synthetic_season(n_games=60, seed=7):
+    """Deterministic synthetic verified finals + box scores in the official parsed shape."""
+    import random
+    rnd = random.Random(seed)
+    ids = [1610612737 + i for i in range(6)]
+    tri = {tid: f"T{i}" for i, tid in enumerate(ids)}
+    verified, boxes = [], {}
+    for k in range(n_games):
+        h, a = rnd.sample(ids, 2)
+        gid = f"0022600{k:03d}"
+
+        def side(tid, pts):
+            q = [pts // 4] * 3 + [pts - 3 * (pts // 4)]
+            fga = rnd.randint(80, 95)
+            return {"team_id": tid, "tricode": tri[tid], "score": pts,
+                    "periods": [{"period": i + 1, "type": "REGULAR", "score": x} for i, x in enumerate(q)],
+                    "stats": {"fga": fga, "fgm": fga // 2, "fg3m": 12, "fg3a": 35, "fta": 22, "ftm": 17, "oreb": 10,
+                              "dreb": 33, "reb": 43, "ast": 25, "tov": 13, "stl": 7, "blk": 5, "pf": 19, "pts": pts, "min": 240.0},
+                    "players": [], "inactives": []}
+        hp, ap = rnd.randint(95, 130), rnd.randint(95, 130)
+        if hp == ap:
+            hp += 1
+        boxes[gid] = {"game_id": gid, "status": 3, "home": side(h, hp), "away": side(a, ap)}
+        verified.append({"game_id": gid, "date_et": f"2026-11-{1 + k // 4:02d}", "season_type": "Regular Season",
+                         "home": tri[h], "away": tri[a], "home_id": h, "away_id": a, "home_score": hp, "away_score": ap,
+                         "is_neutral": False, "home_periods": [p["score"] for p in boxes[gid]["home"]["periods"]],
+                         "away_periods": [p["score"] for p in boxes[gid]["away"]["periods"]], "overtimes": 0,
+                         "box_url": f"https://www.nba.com/game/{gid}/box-score", "label": "", "sub_label": ""})
+    teams = {tid: {"tricode": tri[tid], "slug": "x"} for tid in ids}
+    return verified, boxes, teams
+
+
+class ModelInputTests(unittest.TestCase):
+    def test_walkforward_has_no_lookahead(self):
+        verified, boxes, teams = _synthetic_season(80)
+        full = analysis.totals_walkforward(verified, boxes, teams, min_resid=10)["recent"]
+        cut = analysis.totals_walkforward(verified[:60], boxes, teams, min_resid=10)["recent"]
+        full_by_id = {x["game_id"]: x for x in full}
+        shared = [x for x in cut if x["game_id"] in full_by_id]
+        self.assertTrue(shared)
+        for x in shared:  # predictions for early games must not change when later games are added
+            self.assertEqual(x["pred_total"], full_by_id[x["game_id"]]["pred_total"])
+            self.assertEqual(x.get("p_home"), full_by_id[x["game_id"]].get("p_home"))
+
+    def test_walkforward_baseline_is_mean_game_total(self):
+        verified, boxes, teams = _synthetic_season(40)
+        wf = analysis.totals_walkforward(verified, boxes, teams)
+        first = wf["recent"][0]
+        idx = [v["game_id"] for v in verified].index(first["game_id"])
+        prior = verified[:idx]
+        self.assertAlmostEqual(first["baseline_total"], round(sum(v["home_score"] + v["away_score"] for v in prior) / len(prior), 1))
+
+    def test_luck_zero_for_pythagorean_team_and_band(self):
+        verified, boxes, teams = _synthetic_season(60)
+        rows = analysis.luck(verified, teams)
+        self.assertEqual(sum(r["gp"] for r in rows), 2 * 60)
+        for r in rows:
+            self.assertAlmostEqual(r["luck_wins"], round(r["w"] - r["expected_w"], 1), delta=0.11)
+            self.assertEqual(r["noise_band"], "inside" if abs(r["luck_z"]) <= 1.96 else "OUTSIDE")
+
+    def test_team_minutes_from_periods_and_irregularity_flag(self):
+        verified, boxes, teams = _synthetic_season(3)
+        b = boxes[verified[0]["game_id"]]
+        self.assertEqual(analysis.team_minutes(b), 240.0)
+        b["home"]["stats"]["min"] = 0.0  # mimic the official payload irregularity seen in 0022600260
+        flags = analysis.minutes_flags(verified, boxes)
+        self.assertEqual(len(flags), 1)
+        b["home"]["periods"].append({"period": 5, "type": "OVERTIME", "score": 0})
+        self.assertEqual(analysis.team_minutes(b), 265.0)
+
+    def test_rotation_shares_and_status_join(self):
+        logs = []
+        for g in range(3):
+            for pid, mins in ((1, 36.0), (2, 30.0), (3, 0.0)):
+                logs.append({"team": "BOS", "game_id": f"g{g}", "date_et": f"2026-12-0{g + 1}", "season_type": "Regular Season",
+                             "player_id": pid, "player": f"P{pid}", "min": mins or None})
+        rot = analysis.rotation(logs, {1610612738: {"tricode": "BOS", "slug": "celtics"}},
+                                [{"team": "BOS", "player_id": 1, "status": "Out"}])
+        r = rot[0]
+        self.assertAlmostEqual(r["top8_share"], 1.0)
+        self.assertAlmostEqual(r["out_share"], round(36 / 66, 4))
+        self.assertAlmostEqual(r["available_share_of_top8"], round(1 - 36 / 66, 4), places=3)
+        self.assertEqual(r["players"][0]["status"], "Out")

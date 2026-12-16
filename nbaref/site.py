@@ -12,7 +12,8 @@ GAME_URL = "https://www.nba.com/game/{gid}"
 NBA_GAMES = "https://www.nba.com/games"
 PAGES = [("index.html", "Overview"), ("results.html", "Results"), ("standings.html", "Standings"),
          ("teamstats.html", "Team inputs"), ("situational.html", "Rest & travel"), ("gameflow.html", "Game flow"),
-         ("props.html", "Prop correlations"), ("gamelogs.html", "Injury-report players"), ("sources.html", "Sources & flags")]
+         ("props.html", "Prop correlations"), ("rotation.html", "Rotation availability"),
+         ("gamelogs.html", "Injury report"), ("sources.html", "Sources & flags")]
 
 
 def e(v) -> str:
@@ -54,7 +55,10 @@ def load(name, default=None):
 def page(fname: str, title: str, body: str, status: dict) -> None:
     nav = " ".join(f'<a href="{f}"{" class=on" if f == fname else ""}>{e(t)}</a>' for f, t in PAGES)
     inj = (status or {}).get("injury") or {}
-    banner = (f'Built {e(status.get("built_at"))} UTC · official team pages retrieved '
+    failed = str(status.get("result", "")).startswith("FAILED")
+    banner = ((f'<b>Latest refresh FAILED CLOSED at {e(status.get("started_at"))} UTC</b> (tables below are from the last successful '
+               f'build {e(status.get("last_successful_build"))} UTC) · ') if failed else "") + (
+              f'Last rebuilt with new official data {e(status.get("built_at"))} UTC · official team pages retrieved '
               f'{e((status.get("team_pages_retrieved") or ["", ""])[0])} – {e((status.get("team_pages_retrieved") or ["", ""])[-1])} UTC · '
               f'latest official injury report revision <b>{e(inj.get("revision_et") or "not retrieved")}</b>, retrieved '
               f'{e(inj.get("pdf_retrieved_at") or "—")} UTC')
@@ -85,6 +89,11 @@ def render() -> None:
     inj = load("injury_report.json", {}) or {}
     ww = load("with_without.json", []) or []
     corr = load("prop_correlations.json", {}) or {}
+    luck = load("luck.json", []) or []
+    wf = load("totals_walkforward.json", {}) or {}
+    proj = load("projections_inputs.json", {}) or {}
+    rot = load("rotation.json", []) or []
+    cmp_rows = load("official_comparison.json", []) or []
     c = status.get("counts", {})
 
     # ---------- overview ----------
@@ -96,7 +105,9 @@ def render() -> None:
           ["Rest / back-to-back / 3-in-4 / travel (next 7 days)", e(len(sit.get("upcoming", []))), '<a href="situational.html">open</a>', link("https://www.nba.com/schedule", "nba.com/schedule")],
           ["Game-flow analysis", e(flow.get("games")), '<a href="gameflow.html">open</a>', link(NBA_GAMES, "nba.com/games")],
           ["Player-prop correlations", e(len(corr.get("teammate_pairs", []))), '<a href="props.html">open</a>', link("https://www.nba.com/stats/players/boxscores", "nba.com/stats")],
-          ["Injury-report players: logs and with/without", e(len(inj.get("rows", []))), '<a href="gamelogs.html">open</a>', link(inj.get("latest_url") or "https://www.nba.com/players/injury-report", "official report")],
+          ["Luck z-scores and walk-forward test of total = possessions × PPP", e(len(luck)), '<a href="teamstats.html">open</a>', link(NBA_GAMES, "nba.com box scores")],
+          ["Rotation availability (top-8 minutes vs latest injury report)", e(len(rot)), '<a href="rotation.html">open</a>', link(inj.get("latest_url") or "https://www.nba.com/players/injury-report", "official report")],
+          ["Injury report: latest rows, status changes, stored revisions", e(len(inj.get("rows", []))), '<a href="gamelogs.html">open</a>', link(inj.get("latest_url") or "https://www.nba.com/players/injury-report", "official report")],
           ["Raw player game logs (CSV, all players)", e(c.get("player_game_rows")), link(REPO_BLOB + "data/player_logs.csv", "CSV"), link(NBA_GAMES, "nba.com box scores")]]
     hca_rows = [["Home win rate, regular season, neutral sites excluded", e(hca.get("games")), pct(hca.get("home_win_rate")),
                  f"{pct(hca.get('ci95_low'))} – {pct(hca.get('ci95_high'))}", num(hca.get("mean_home_margin"), "{:+.2f}"), link(NBA_GAMES)]]
@@ -136,7 +147,7 @@ quarter sums agree. Away team listed first.</p>
     parts = []
     for conf in ("East", "West"):
         rr = [[e(r["official_conf_rank"]), e(r["team"]), f"{e(r['official_w'])}-{e(r['official_l'])}", num(r["official_pct"], "{:.3f}"),
-               f"{e(r['derived_w'])}-{e(r['derived_l'])}", "match" if r["match"] else "<b>MISMATCH</b>", e(r["home"]), e(r["road"]),
+               f"{e(r['derived_w'])}-{e(r['derived_l'])}", e(r["check"]) if r["check"] != "mismatch" else "<b>MISMATCH</b>", e(r["home"]), e(r["road"]),
                e(r["neutral"]), e(r["last10"]), e(r["streak"]), link(r["source_url"], "team page")]
               for r in stand if r["conference"] == conf]
         parts.append(f"<h2>{conf}ern Conference</h2>" + table(
@@ -159,6 +170,49 @@ For a totals model: expected possessions × (points per possession of each team)
 <h2>Traditional and opponent per game, with official cross-check</h2>
 <p class="note">"Official" columns are the per-game values printed on each team's nba.com page; any difference above rounding is flagged.</p>
 {table(["Team", "W-L", "PTS", "PTS official", "OPP PTS", "OPP official", "REB", "REB official", "AST", "AST official", "FG%", "3P%", "FT%", "TOV", "Check", "Official source"], tr, "dense")}"""
+    lk = [[e(r["tricode"]), f"{e(r['w'])}-{e(r['l'])}", num(r["pf_pg"]), num(r["pa_pg"]), num(r["margin_pg"], "{:+.2f}"),
+           pct(r["pyth_win_pct"]), num(r["expected_w"]), num(r["luck_wins"], "{:+.1f}"), num(r["luck_z"], "{:+.2f}"),
+           e(r["noise_band"]) if r["noise_band"] != "OUTSIDE" else "<b>OUTSIDE</b>", e(r["close_record"]), link(r["source_url"], "team page")]
+          for r in luck]
+    t_, m_, w_ = wf.get("total") or {}, wf.get("margin") or {}, wf.get("win_prob") or {}
+    wft = [["Game total", e(t_.get("n")), num(t_.get("mae_model"), "{:.2f}"), num(t_.get("mae_baseline_league_avg"), "{:.2f}"),
+            f"bias (actual − model) {num(t_.get('bias_model'), '{:+.2f}')}; MAE vs regulation-only total {num(t_.get('mae_model_vs_regulation'), '{:.2f}')}", link(NBA_GAMES)],
+           ["Home margin", e(m_.get("n")), num(m_.get("mae_model"), "{:.2f}"), "", "", link(NBA_GAMES)],
+           ["Home win probability (log-loss)", e(w_.get("n")), num(w_.get("log_loss_model"), "{:.4f}"), num(w_.get("log_loss_baseline_home_rate"), "{:.4f}"),
+            f"Brier {num(w_.get('brier_model'), '{:.4f}')} vs {num(w_.get('brier_baseline'), '{:.4f}')}; accuracy {pct(w_.get('accuracy_model'))} "
+            f"(95% CI {pct((w_.get('accuracy_ci95') or [None, None])[0])} – {pct((w_.get('accuracy_ci95') or [None, None])[1])})", link(NBA_GAMES)]]
+    pj = [[e(g["date_et"]), f"{e(g['away'])} @ {e(g['home'])}", num(g["poss"]), num(g["ppp_away"], "{:.3f}"), num(g["ppp_home"], "{:.3f}"),
+           num(g["total"]), num(g["home_margin"], "{:+.1f}"), num(g["hca_used"], "{:+.2f}"), link(GAME_URL.format(gid=g["game_id"]), "game page")]
+          for g in proj.get("games", [])]
+    import statistics as _st
+    same = [r for r in cmp_rows if r["same_games"]]
+    avg = lambda k: num(_st.fmean(r[k] for r in same), "{:+.2f}") if same else ""
+    cm = [[e(r["tricode"]), f"{e(r['gp'])} / {e(r['official_gp'])}", num(r["pace"]), num(r["official_pace"], "{:.2f}"), num(r["pace_diff"], "{:+.2f}"),
+           num(r["ortg"]), num(r["official_ortg"]), num(r["ortg_diff"], "{:+.2f}"), num(r["drtg"]), num(r["official_drtg"]), num(r["drtg_diff"], "{:+.2f}"),
+           num(r["efg_pct"]), num(r["official_efg_pct"]), num(r["efg_diff"], "{:+.1f}"), num(r["oreb_pct"]), num(r["official_oreb_pct"]),
+           num(r["oreb_diff"], "{:+.1f}"), num(r["poss_diff_pct"], "{:+.2f}%"), link(r["source_url"], "official advanced")] for r in cmp_rows]
+    body += f"""<h2>Line-by-line check against the official advanced page</h2>
+<p class="note">Official values transcribed from {link(cmp_rows[0]["source_url"] if cmp_rows else "https://www.nba.com/stats/teams/advanced", "nba.com/stats/teams/advanced")}
+at about {e(cmp_rows[0]["retrieved_at"] if cmp_rows else "")} UTC (that page is client-rendered from stats.nba.com, which the scheduled job cannot reach, so it is a
+manual snapshot; rows with a different games count are not compared). Mean differences on matching rows: pace {avg("pace_diff")}, ORtg {avg("ortg_diff")},
+DRtg {avg("drtg_diff")}, eFG% {avg("efg_diff")}, OREB% {avg("oreb_diff")}, possessions {avg("poss_diff_pct")}%. eFG% matches exactly (same box-score
+inputs). The box-score possession estimate runs about 1% above the official play-by-play count, so pace reads high and ratings read low by
+a similar amount; OREB% reads about 4–5 points low because the box-score payload has no team (non-player) rebounds. Use relative
+values across teams, or apply these measured offsets.</p>
+{table(["Team", "GP ours / official", "Pace", "Official", "Δ", "ORtg", "Official", "Δ", "DRtg", "Official", "Δ", "eFG%", "Official", "Δ", "OREB%", "Official", "Δ", "Poss Δ", "Official source"], cm, "dense")}
+<h2>Luck check (per-team z-score)</h2>
+<p class="note">Expected wins from points scored/allowed (Pythagorean, exponent {e(13.91)}); z = (wins − expected) ÷ binomial SD.
+Strategies should not lean on teams OUTSIDE the 95% noise band (|z| &gt; 1.96). Close games = final margin ≤ 3 or overtime.</p>
+{table(["Team", "W-L", "PF/G", "PA/G", "Margin/G", "Expected win%", "Expected W", "Luck (W)", "Luck z", "Noise band", "Close games W-L", "Official source"], lk, "dense")}
+<h2>Walk-forward test: total = possessions × points per possession</h2>
+<p class="note">Each game is predicted only from verified games played before it (both teams ≥ {e(wf.get('min_prior_games_each_team'))} games).
+Expected possessions = pace(home) × pace(away) ÷ league pace; PPP = team ORtg × opponent DRtg ÷ league PPP; margin adds the
+measured home edge to date. Win probability is normal in the margin with SD of earlier residuals. Baselines: league-average
+total to date; measured home win rate to date. A model that cannot beat these baselines out of sample should not be used.</p>
+{table(["Target", "n", "Model", "Baseline", "Notes", "Source"], wft)}
+<h2>Projection inputs for scheduled games (next 7 days)</h2>
+<p class="note">Same formula applied to all verified finals to date. Projection surface only: not a bet signal, no market prices used.</p>
+{table(["Date (ET)", "Game", "Exp. possessions", "PPP away", "PPP home", "Total (poss × PPP)", "Home margin", "Home edge used", "Official source"], pj, "dense")}"""
     page("teamstats.html", "Team statistics and model inputs", body, status)
 
     # ---------- situational ----------
@@ -224,6 +278,19 @@ same-game co-movement, not differences between players. Use the measured rho (no
 {table(["Team", "Pair", "Games both played", "rho", "95% CI", "Note", "Official source"], tp, "dense")}"""
     page("props.html", "Player-prop correlations", body, status)
 
+    # ---------- rotation availability ----------
+    rr = [[e(r["team"]), e(r["games"]), pct(r["top8_share"]), pct(r["out_share"]), pct(r["doubtful_share"]), pct(r["questionable_share"]),
+           pct(r["available_share_of_top8"]), e(", ".join(f"{p['player']} ({p['status']})" for p in r["players"] if p["status"])),
+           link(r["source_url"], "team page")] for r in rot]
+    pr = [[e(r["team"]), e(p["player"]), pct(p["min_share"]), num(p["mpg"]), e(p["status"] or "not listed"),
+           link(r["source_url"], "team page")] for r in rot for p in r["players"]]
+    body = f"""<p>Top-8 players by minutes over each team's last {e(rot[0]['games'] if rot else 10)} verified games, as a share of team minutes,
+joined by official player id to the latest official injury report (revision {e(inj.get('revision_et') or 'not retrieved')}). Available share =
+top-8 minutes not held by players listed Out or Doubtful. Teams are sorted from least to most available.</p>
+<h2>Rotation availability by team</h2>{table(["Team", "Games", "Top-8 share", "Out", "Doubtful", "Questionable", "Available share of top-8", "Listed players", "Official source"], rr, "dense")}
+<h2>Top-8 detail</h2>{table(["Team", "Player", "Share of team minutes", "MPG", "Latest report status", "Official source"], pr, "dense")}"""
+    page("rotation.html", "Rotation availability", body, status)
+
     # ---------- injury-report players ----------
     logs_by_pid = {}
     try:
@@ -234,10 +301,17 @@ same-game co-movement, not differences between players. Use the measured rho (no
     except OSError:
         pass
     pdf = inj.get("latest_url") or "https://www.nba.com/players/injury-report"
-    ir = [[e(r["team"]), e(f"{r['first']} {r['last']}"), e(r["status"]), e(r["reason"]), e(r["player_id"] or "unmatched"), link(pdf, "official PDF")]
-          for r in inj.get("rows", [])]
+    ir = [[e(f"{r.get('game_date') or ''} {r.get('matchup') or ''}"), e(r["team"]),
+           e(f"{r['first']} {r['last']}" if r.get("last") else "—"), e(r["status"]), e(r["reason"]),
+           e(r["player_id"] or ("unmatched" if r.get("last") else "")), link(pdf, "official PDF")] for r in inj.get("rows", [])]
+    dif = [[e(d["from_revision"]), e(d["to_revision"]), e(d["team"]), e(d["player"]), e(d["from"]), e(d["to"]), e(d.get("reason")),
+            link(d["url"], "official PDF")] for d in reversed(inj.get("diffs", []))]
+    revs = [[e(r["revision_et"]), e(r["retrieved_at"]), e(r["rows"]), "yes" if r["parsed"] else "no", f"<code>{e((r['sha256'] or '')[:16])}</code>",
+             link(r["url"], "official PDF")] for r in reversed(inj.get("revisions", []))]
     gl = []
     for r in inj.get("rows", []):
+        if not r.get("player_id"):
+            continue
         for g in (logs_by_pid.get(str(r["player_id"])) or [])[-5:]:
             gl.append([e(f"{r['first']} {r['last']}"), e(g["team"]), e(g["date_et"]), e(("vs " if g["home_away"] == "home" else "@ ") + g["opponent"]),
                        num(float(g["min"]) if g["min"] else None), e(g["pts"]), e(g["reb"]), e(g["ast"]), e(g["comment"]),
@@ -248,7 +322,9 @@ same-game co-movement, not differences between players. Use the measured rho (no
     body = f"""<p class="banner2">Official report revision <b>{e(inj.get('revision_et') or 'not retrieved')}</b> ·
 retrieved {e(inj.get('pdf_retrieved_at') or '—')} UTC · index lastUpdated {e(inj.get('index_last_updated') or '—')} ·
 {link(pdf, 'official PDF')} · PDF SHA-256 <code>{e((inj.get('pdf_sha256') or '')[:16])}…</code></p>
-<h2>Players on the latest official report</h2>{table(["Team", "Player", "Status", "Reason (as printed)", "nba.com player id", "Official source"], ir)}
+<h2>Players on the latest official report</h2>{table(["Game", "Team", "Player", "Status", "Reason (as printed)", "nba.com player id", "Official source"], ir)}
+<h2>Status changes between consecutive official reports</h2>{table(["From revision", "To revision", "Team", "Player", "From", "To", "Reason", "Official source"], dif, "dense")}
+<h2>Stored report revisions</h2>{table(["Revision (ET)", "Retrieved (UTC)", "Rows", "Parsed", "SHA-256", "Official source"], revs)}
 <h2>Recent game logs (last 5 listed games)</h2>{table(["Player", "Team", "Date (ET)", "Opp", "MIN", "PTS", "REB", "AST", "Note", "Official source"], gl, "dense")}
 <h2>Rotation impact: teammates with vs without the player</h2>
 <p class="note">For players listed Out / Doubtful / Questionable: teammates' average minutes and points in games the player played vs

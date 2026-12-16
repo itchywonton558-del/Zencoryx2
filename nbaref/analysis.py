@@ -63,6 +63,29 @@ def zscores(vals: list[float]) -> list[float] | None:
     return [(v - m) / s for v in vals]
 
 
+def team_minutes(box: dict) -> float:
+    """Team minutes by definition: 5 players x (48 + 5 per overtime period), from the official period list."""
+    n = max(len(box["home"].get("periods") or []), len(box["away"].get("periods") or []))
+    return 5.0 * (48 + 5 * max(0, n - 4))
+
+
+def minutes_flags(verified: list, boxes: dict) -> list:
+    """Official box scores whose team-total 'minutes' field disagrees with the period count."""
+    out = []
+    for r in verified:
+        b = boxes[r["game_id"]]
+        exp = team_minutes(b)
+        for side in ("home", "away"):
+            m = b[side]["stats"].get("min")
+            pm = round(sum(p["min"] or 0 for p in b[side]["players"]), 2)
+            if m is None or abs(m - exp) > 0.01:
+                out.append({"area": "official box score irregularity", "item": f"{b[side]['tricode']} in {r['away']} @ {r['home']} {r['date_et']} ({r['game_id']})",
+                            "issue": f"team-total minutes field reads {m}, but {len(b[side].get('periods') or [])} periods imply {exp} and player minutes sum to {pm}; "
+                                     "period-based minutes used for pace",
+                            "source_url": r["box_url"]})
+    return out
+
+
 def team_url(teams: dict, tid) -> str:
     t = teams.get(tid) or {}
     return TEAM_URL.format(team_id=tid, slug=t.get("slug", "")) if t else "https://www.nba.com/teams"
@@ -139,26 +162,27 @@ def results(games: dict, boxes: dict, teams: dict) -> tuple[list, list]:
 
 # ---------- standings ----------
 def standings(verified: list, teams: dict) -> tuple[list, list]:
-    rec = defaultdict(lambda: {"w": 0, "l": 0, "hw": 0, "hl": 0, "rw": 0, "rl": 0, "nw": 0, "nl": 0, "seq": []})
+    """Official W-L (team page) vs W-L recomputed from verified finals. The team page can lag the
+    latest final; when the official W+L equals the first N verified games and those N games give the
+    same record, the row is marked 'lag' (official page not yet updated), not a mismatch."""
+    seqs = defaultdict(list)
     for r in verified:
         if r["game_id"][:3] not in COUNTS_FOR_STANDINGS:
             continue
         home_won = r["home_score"] > r["away_score"]
         for side, won in (("home", home_won), ("away", not home_won)):
-            t = rec[r[f"{side}_id"]]
-            t["w" if won else "l"] += 1
             k = "n" if r["is_neutral"] else ("h" if side == "home" else "r")
-            t[k + ("w" if won else "l")] += 1
-            t["seq"].append(won)
+            seqs[r[f"{side}_id"]].append((won, k))
     rows, flags = [], []
     for tid, t in teams.items():
-        d = rec[tid]
-        last10 = d["seq"][-10:]
+        seq = seqs[tid]
+        w = sum(1 for x, _ in seq if x)
+        rec = lambda k: f"{sum(1 for x, kk in seq if kk == k and x)}-{sum(1 for x, kk in seq if kk == k and not x)}"
+        last10 = [x for x, _ in seq[-10:]]
         streak = ""
-        if d["seq"]:
-            last = d["seq"][-1]
-            n = 0
-            for x in reversed(d["seq"]):
+        if seq:
+            last, n = seq[-1][0], 0
+            for x, _ in reversed(seq):
                 if x != last:
                     break
                 n += 1
@@ -167,14 +191,19 @@ def standings(verified: list, teams: dict) -> tuple[list, list]:
                "conference": t["conference"], "division": t["division"],
                "official_w": t["w"], "official_l": t["l"], "official_pct": t["pct"],
                "official_conf_rank": t["conf_rank"], "official_div_rank": t["div_rank"],
-               "derived_w": d["w"], "derived_l": d["l"], "home": f"{d['hw']}-{d['hl']}", "road": f"{d['rw']}-{d['rl']}",
-               "neutral": f"{d['nw']}-{d['nl']}", "last10": f"{sum(last10)}-{len(last10) - sum(last10)}",
-               "streak": streak, "source_url": team_url(teams, tid)}
-        row["match"] = (row["official_w"], row["official_l"]) == (d["w"], d["l"])
-        if not row["match"]:
+               "derived_w": w, "derived_l": len(seq) - w, "home": rec("h"), "road": rec("r"), "neutral": rec("n"),
+               "last10": f"{sum(last10)}-{len(last10) - sum(last10)}", "streak": streak, "source_url": team_url(teams, tid)}
+        ow, ol = t["w"], t["l"]
+        if (ow, ol) == (row["derived_w"], row["derived_l"]):
+            row["check"] = "match"
+        elif ow is not None and ol is not None and ow + ol < len(seq) and sum(1 for x, _ in seq[: ow + ol] if x) == ow:
+            row["check"] = f"lag: official page reflects {ow + ol} of {len(seq)} verified games"
+        else:
+            row["check"] = "mismatch"
             flags.append({"area": "standings", "item": row["tricode"],
-                          "issue": f"official team page W-L {t['w']}-{t['l']} vs W-L from verified finals {d['w']}-{d['l']}",
+                          "issue": f"official team page W-L {ow}-{ol} vs W-L from verified finals {row['derived_w']}-{row['derived_l']}",
                           "source_url": row["source_url"]})
+        row["match"] = row["check"] == "match"
         rows.append(row)
     rows.sort(key=lambda r: (r["conference"] or "", r["official_conf_rank"] or 99))
     return rows, flags
@@ -187,6 +216,7 @@ def _poss(s: dict) -> float:
 
 def team_stats(verified: list, boxes: dict, teams: dict) -> tuple[list, list]:
     agg = defaultdict(lambda: defaultdict(float))
+    per_game = defaultdict(list)  # chronological (pts, reb, ast, opp_pts) for the official cross-check
     for r in verified:
         if r["game_id"][:3] not in COUNTS_FOR_STANDINGS:
             continue
@@ -196,9 +226,10 @@ def team_stats(verified: list, boxes: dict, teams: dict) -> tuple[list, list]:
             if any(s.get(k) is None for k in ("fga", "oreb", "tov", "fta", "pts")):
                 continue
             a = agg[b[side]["team_id"]]
+            per_game[b[side]["team_id"]].append({"pts": s["pts"], "reb": s.get("reb"), "ast": s.get("ast"), "opp_pts": o["pts"]})
             a["gp"] += 1
             a["w"] += 1 if s["pts"] > o["pts"] else 0
-            a["min"] += s.get("min") or 0
+            a["min"] += team_minutes(b)
             poss = (_poss(s) + _poss(o)) / 2
             a["poss"] += poss
             for k in ("pts", "fgm", "fga", "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "reb", "ast", "tov", "stl", "blk", "pf"):
@@ -229,14 +260,20 @@ def team_stats(verified: list, boxes: dict, teams: dict) -> tuple[list, list]:
                "official_ast_pg": t.get("ast_pg"), "official_opp_pts_pg": t.get("opp_pts_pg"),
                "source_url": team_url(teams, tid)}
         row["net"] = round(row["ortg"] - row["drtg"], 1)
-        checks = []
+        checks, n_off = [], (t.get("w") or 0) + (t.get("l") or 0)
+        games = per_game[tid][:n_off] if 0 < n_off <= len(per_game[tid]) else per_game[tid]
+        if len(games) < len(per_game[tid]):
+            row["official_window"] = f"official page reflects {len(games)} of {len(per_game[tid])} games; compared on those {len(games)}"
         for mine, off in (("pts", "official_pts_pg"), ("reb", "official_reb_pg"), ("ast", "official_ast_pg"),
                           ("opp_pts", "official_opp_pts_pg")):
+            vals = [g[mine] for g in games if g[mine] is not None]
+            exact = sum(vals) / len(vals) if vals else None
             if row[off] is None:
                 checks.append(f"{off}: official value missing")
-            elif abs(row[mine] - row[off]) > 0.051:
-                checks.append(f"{mine} {row[mine]} vs official {row[off]}")
-        row["official_check"] = "match" if not checks else "; ".join(checks)
+            elif exact is None or abs(exact - row[off]) > 0.05 + 1e-9:
+                checks.append(f"{mine} {None if exact is None else round(exact, 3)} vs official {row[off]}")
+        row["official_check"] = ("match" if not checks else "; ".join(checks)) + (
+            f" ({row['official_window']})" if row.get("official_window") else "")
         if checks:
             flags.append({"area": "team stats cross-check", "item": row["tricode"], "issue": row["official_check"],
                           "source_url": row["source_url"]})
@@ -456,3 +493,239 @@ def with_without(logs: list, focus: list, teams: dict, top_n: int = 8) -> list:
                          "source_url": team_url(teams, next((k for k, t in teams.items() if t.get("tricode") == team), None))})
             rows[-1]["min_delta"] = round(rows[-1]["min_without"] - rows[-1]["min_with"], 1)
     return rows
+
+
+# ---------- luck ----------
+PYTH_EXP = 13.91  # Pythagorean exponent for the NBA (convention attributed to Daryl Morey)
+
+
+def luck(verified: list, teams: dict) -> list:
+    """Actual wins vs points-based expected wins, as a z-score under a binomial noise model.
+    |z| <= 1.96 = inside the 95% noise band. Close games: final margin <= 3 or overtime."""
+    agg = defaultdict(lambda: {"gp": 0, "w": 0, "pf": 0, "pa": 0, "cw": 0, "cl": 0})
+    for r in verified:
+        if r["game_id"][:3] not in COUNTS_FOR_STANDINGS:
+            continue
+        close = abs(r["home_score"] - r["away_score"]) <= 3 or bool(r.get("overtimes"))
+        for side, opp in (("home", "away"), ("away", "home")):
+            a = agg[r[f"{side}_id"]]
+            won = r[f"{side}_score"] > r[f"{opp}_score"]
+            a["gp"] += 1
+            a["w"] += won
+            a["pf"] += r[f"{side}_score"]
+            a["pa"] += r[f"{opp}_score"]
+            if close:
+                a["cw" if won else "cl"] += 1
+    rows = []
+    for tid, a in agg.items():
+        p = a["pf"] ** PYTH_EXP / (a["pf"] ** PYTH_EXP + a["pa"] ** PYTH_EXP)
+        exp_w = p * a["gp"]
+        sd = math.sqrt(a["gp"] * p * (1 - p))
+        z = (a["w"] - exp_w) / sd if sd else None
+        rows.append({"team_id": tid, "tricode": teams.get(tid, {}).get("tricode"), "gp": a["gp"], "w": a["w"],
+                     "l": a["gp"] - a["w"], "pf_pg": round(a["pf"] / a["gp"], 1), "pa_pg": round(a["pa"] / a["gp"], 1),
+                     "margin_pg": round((a["pf"] - a["pa"]) / a["gp"], 2), "pyth_win_pct": round(p, 4),
+                     "expected_w": round(exp_w, 1), "luck_wins": round(a["w"] - exp_w, 1),
+                     "luck_z": None if z is None else round(z, 2),
+                     "noise_band": None if z is None else ("inside" if abs(z) <= Z95 else "OUTSIDE"),
+                     "close_record": f"{a['cw']}-{a['cl']}", "source_url": team_url(teams, tid)})
+    rows.sort(key=lambda r: -(r["luck_z"] or 0))
+    return rows
+
+
+# ---------- walk-forward test: total = possessions x points per possession ----------
+def _ncdf(x: float) -> float:
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def totals_walkforward(verified: list, boxes: dict, teams: dict, min_games: int = 5, min_resid: int = 50) -> dict:
+    """For each verified regular-season final, predict from games strictly before it:
+    possessions = pace_home x pace_away / league pace; PPP_team = ORtg_team x DRtg_opp / league PPP;
+    total = possessions x (PPP_home + PPP_away); margin = possessions x (PPP_home - PPP_away) + measured HCA.
+    Win probability uses a normal margin model whose SD is the SD of earlier residuals."""
+    team = defaultdict(lambda: defaultdict(float))
+    lg = defaultdict(float)
+    preds, resid = [], []
+    for r in verified:
+        if r["game_id"][:3] not in COUNTS_FOR_STANDINGS:
+            continue
+        b = boxes.get(r["game_id"])
+        if not b:
+            continue
+        h, a = b["home"]["stats"], b["away"]["stats"]
+        if any(x.get(k) is None for x in (h, a) for k in ("fga", "oreb", "tov", "fta", "pts")):
+            continue
+        tm = team_minutes(b)
+        hid, aid = r["home_id"], r["away_id"]
+        th, ta = team[hid], team[aid]
+        if th["gp"] >= min_games and ta["gp"] >= min_games and lg["poss"]:
+            pace = lambda t: 48 * t["poss"] / (t["min"] / 5)
+            lg_pace, lg_ppp = 48 * lg["poss"] / (lg["min"] / 5), lg["pts"] / lg["poss"]
+            poss = pace(th) * pace(ta) / lg_pace
+            ppp_h = (th["pts"] / th["poss"]) * (ta["opp"] / ta["poss"]) / lg_ppp
+            ppp_a = (ta["pts"] / ta["poss"]) * (th["opp"] / th["poss"]) / lg_ppp
+            hca = 0.0 if r["is_neutral"] or not lg["hg"] else lg["hmargin"] / lg["hg"]
+            p_total, p_margin = poss * (ppp_h + ppp_a), poss * (ppp_h - ppp_a) + hca
+            actual_total = r["home_score"] + r["away_score"]
+            reg_total = sum(r["home_periods"][:4]) + sum(r["away_periods"][:4]) if r.get("home_periods") else None
+            margin = r["home_score"] - r["away_score"]
+            row = {"game_id": r["game_id"], "date_et": r["date_et"], "away": r["away"], "home": r["home"],
+                   "pred_poss": round(poss, 2), "pred_total": round(p_total, 1), "actual_total": actual_total,
+                   "regulation_total": reg_total, "baseline_total": round(lg["pts"] / lg["games"], 1),
+                   "pred_margin": round(p_margin, 1), "actual_margin": margin, "box_url": r["box_url"]}
+            if len(resid) >= min_resid:
+                sd = statistics.stdev(resid)
+                p = min(max(_ncdf(p_margin / sd), 1e-6), 1 - 1e-6)
+                base = min(max((lg["hw"] / lg["hg"]) if (lg["hg"] and not r["is_neutral"]) else 0.5, 1e-6), 1 - 1e-6)
+                y = 1 if margin > 0 else 0
+                row.update({"p_home": round(p, 4), "p_base": round(base, 4),
+                            "ll": -(y * math.log(p) + (1 - y) * math.log(1 - p)),
+                            "ll_base": -(y * math.log(base) + (1 - y) * math.log(1 - base)),
+                            "brier": (p - y) ** 2, "brier_base": (base - y) ** 2, "hit": (p > 0.5) == bool(y)})
+            preds.append(row)
+            resid.append(margin - p_margin)
+        for tid, s, o in ((hid, h, a), (aid, a, h)):
+            poss_g = (_poss(s) + _poss(o)) / 2
+            t = team[tid]
+            t["gp"] += 1
+            t["poss"] += poss_g
+            t["min"] += tm
+            t["pts"] += s["pts"]
+            t["opp"] += o["pts"]
+            lg["poss"] += poss_g
+            lg["min"] += tm
+            lg["pts"] += s["pts"]  # both teams' points: lg["pts"] / lg["games"] = league mean game total
+        lg["games"] += 1
+        if not r["is_neutral"]:
+            lg["hg"] += 1
+            lg["hw"] += 1 if r["home_score"] > r["away_score"] else 0
+            lg["hmargin"] += r["home_score"] - r["away_score"]
+    out = {"method": totals_walkforward.__doc__.strip(), "min_prior_games_each_team": min_games, "n": len(preds)}
+    if preds:
+        mae = lambda k1, k2, rows: round(statistics.fmean(abs(x[k1] - x[k2]) for x in rows), 2)
+        out["total"] = {"n": len(preds), "mae_model": mae("pred_total", "actual_total", preds),
+                        "mae_baseline_league_avg": mae("baseline_total", "actual_total", preds),
+                        "bias_model": round(statistics.fmean(x["actual_total"] - x["pred_total"] for x in preds), 2)}
+        reg = [x for x in preds if x["regulation_total"] is not None]
+        out["total"]["mae_model_vs_regulation"] = mae("pred_total", "regulation_total", reg) if reg else None
+        out["margin"] = {"n": len(preds), "mae_model": mae("pred_margin", "actual_margin", preds)}
+        scored = [x for x in preds if "ll" in x]
+        if scored:
+            f = lambda k: round(statistics.fmean(x[k] for x in scored), 4)
+            out["win_prob"] = {"n": len(scored), "log_loss_model": f("ll"), "log_loss_baseline_home_rate": f("ll_base"),
+                               "brier_model": f("brier"), "brier_baseline": f("brier_base"),
+                               "accuracy_model": round(sum(x["hit"] for x in scored) / len(scored), 4)}
+            k = sum(x["hit"] for x in scored)
+            out["win_prob"]["accuracy_ci95"] = wilson(k, len(scored))
+    out["recent"] = [{k: v for k, v in x.items() if k not in ("ll", "ll_base", "brier", "brier_base")} for x in preds[-40:]]
+    return out
+
+
+def projections(upcoming: list, verified: list, boxes: dict, teams: dict) -> list:
+    """Same formula as the walk-forward test, applied to scheduled games with all verified finals."""
+    wf_team = defaultdict(lambda: defaultdict(float))
+    lg = defaultdict(float)
+    for r in verified:
+        if r["game_id"][:3] not in COUNTS_FOR_STANDINGS or r["game_id"] not in boxes:
+            continue
+        b = boxes[r["game_id"]]
+        h, a = b["home"]["stats"], b["away"]["stats"]
+        if any(x.get(k) is None for x in (h, a) for k in ("fga", "oreb", "tov", "fta", "pts")):
+            continue
+        tm = team_minutes(b)
+        for tid, s, o in ((r["home_id"], h, a), (r["away_id"], a, h)):
+            pg = (_poss(s) + _poss(o)) / 2
+            t = wf_team[tid]
+            t["gp"] += 1
+            t["poss"] += pg
+            t["min"] += tm
+            t["pts"] += s["pts"]
+            t["opp"] += o["pts"]
+            lg["poss"] += pg
+            lg["min"] += tm
+            lg["pts"] += s["pts"]
+        if not r["is_neutral"]:
+            lg["hg"] += 1
+            lg["hmargin"] += r["home_score"] - r["away_score"]
+    out = []
+    if not lg["poss"]:
+        return out
+    lg_pace, lg_ppp = 48 * lg["poss"] / (lg["min"] / 5), lg["pts"] / lg["poss"]
+    for g in upcoming:
+        th, ta = wf_team.get(g["home_id"]), wf_team.get(g["away_id"])
+        if not th or not ta or th["gp"] < 5 or ta["gp"] < 5:
+            continue
+        pace = lambda t: 48 * t["poss"] / (t["min"] / 5)
+        poss = pace(th) * pace(ta) / lg_pace
+        ppp_h = (th["pts"] / th["poss"]) * (ta["opp"] / ta["poss"]) / lg_ppp
+        ppp_a = (ta["pts"] / ta["poss"]) * (th["opp"] / th["poss"]) / lg_ppp
+        hca = 0.0 if g["is_neutral"] else lg["hmargin"] / lg["hg"]
+        out.append({"game_id": g["game_id"], "date_et": g["date_et"], "away": g["away"], "home": g["home"],
+                    "poss": round(poss, 1), "ppp_away": round(ppp_a, 3), "ppp_home": round(ppp_h, 3),
+                    "total": round(poss * (ppp_h + ppp_a), 1), "home_margin": round(poss * (ppp_h - ppp_a) + hca, 1),
+                    "hca_used": round(hca, 2)})
+    return out
+
+
+# ---------- rotation shares ----------
+def rotation(logs: list, teams: dict, inj_rows: list, last_n: int = 10) -> list:
+    """Top-8 minutes shares over each team's last `last_n` verified games, joined to the latest
+    official injury-report status (matched by official player id)."""
+    status = {}
+    for r in inj_rows:
+        if r.get("player_id"):
+            status[(r["team"], r["player_id"])] = r["status"]
+    by_team = defaultdict(lambda: defaultdict(list))
+    for r in logs:
+        if r["season_type"] == "Preseason":
+            continue
+        by_team[r["team"]][r["game_id"]].append(r)
+    out = []
+    for team, games in by_team.items():
+        recent = sorted(games, key=lambda gid: games[gid][0]["date_et"])[-last_n:]
+        mins, names, team_min = defaultdict(float), {}, 0.0
+        for gid in recent:
+            for r in games[gid]:
+                names[r["player_id"]] = r["player"]
+                if r["min"]:
+                    mins[r["player_id"]] += r["min"]
+                    team_min += r["min"]
+        if not team_min:
+            continue
+        top = sorted(mins, key=lambda p: -mins[p])[:8]
+        players = [{"player_id": p, "player": names[p], "min_share": round(mins[p] / team_min, 4),
+                    "mpg": round(mins[p] / len(recent), 1), "status": status.get((team, p), "")} for p in top]
+        share = lambda sts: round(sum(x["min_share"] for x in players if x["status"] in sts), 4)
+        top8 = round(sum(x["min_share"] for x in players), 4)
+        tid = next((k for k, t in teams.items() if t.get("tricode") == team), None)
+        out.append({"team": team, "games": len(recent), "top8_share": top8, "out_share": share(("Out",)),
+                    "doubtful_share": share(("Doubtful",)), "questionable_share": share(("Questionable",)),
+                    "available_share_of_top8": round((top8 - share(("Out",)) - share(("Doubtful",))) / top8, 4) if top8 else None,
+                    "players": players, "source_url": team_url(teams, tid)})
+    out.sort(key=lambda r: r["available_share_of_top8"] if r["available_share_of_top8"] is not None else 9)
+    return out
+
+
+def official_comparison(tstats: list, snapshot: dict) -> list:
+    """Automated re-cut vs the official advanced page (manual in-session snapshot), same games only."""
+    adv = {r["tricode"]: r for r in (snapshot or {}).get("team_advanced", {}).get("rows", [])}
+    url = (snapshot or {}).get("team_advanced", {}).get("source_url")
+    out = []
+    for r in tstats:
+        o = adv.get(r["tricode"])
+        if not o:
+            continue
+        same = o["gp"] == r["gp"]
+        d = lambda mine, off: round(mine - off, 2) if same and mine is not None and off is not None else None
+        out.append({"tricode": r["tricode"], "gp": r["gp"], "official_gp": o["gp"], "same_games": same,
+                    "pace": r["pace"], "official_pace": o["pace"], "pace_diff": d(r["pace"], o["pace"]),
+                    "ortg": r["ortg"], "official_ortg": o["off_rtg"], "ortg_diff": d(r["ortg"], o["off_rtg"]),
+                    "drtg": r["drtg"], "official_drtg": o["def_rtg"], "drtg_diff": d(r["drtg"], o["def_rtg"]),
+                    "efg_pct": round(100 * r["efg"], 1), "official_efg_pct": o["efg_pct"],
+                    "efg_diff": d(round(100 * r["efg"], 1), o["efg_pct"]),
+                    "oreb_pct": round(100 * r["oreb_pct"], 1), "official_oreb_pct": o["oreb_pct"],
+                    "oreb_diff": d(round(100 * r["oreb_pct"], 1), o["oreb_pct"]),
+                    "poss": round(r["poss_pg"] * r["gp"]), "official_poss": o["poss"],
+                    "poss_diff_pct": round(100 * (r["poss_pg"] * r["gp"] - o["poss"]) / o["poss"], 2) if same else None,
+                    "source_url": url, "retrieved_at": (snapshot or {}).get("team_advanced", {}).get("retrieved_at_approx")})
+    return out
