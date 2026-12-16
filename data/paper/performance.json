@@ -1,10 +1,35 @@
 {
- "generated_at": "2026-12-16T16:43:26Z",
+ "generated_at": "2026-12-16T16:56:00Z",
  "mode": "demo/simulated + kalshi-demo-live mirror",
- "n_trades": 0,
- "by_strategy": {},
- "by_category": {},
- "by_topic": {},
+ "n_trades": 1,
+ "by_strategy": {
+  "H5": {
+   "n_trades": 1,
+   "n_settled": 0,
+   "n_open": 1,
+   "wins": 0,
+   "win_rate": null,
+   "pnl_cents": 0,
+   "roi_pct": null,
+   "z_vs_break_even": null,
+   "category": "single",
+   "publishable": false,
+   "publish_note": "insufficient_n (>=10 required to evaluate; >=100 for a profitability claim)"
+  }
+ },
+ "by_category": {
+  "single": {
+   "n_trades": 1,
+   "n_settled": 0,
+   "pnl_cents": 0
+  }
+ },
+ "by_topic": {
+  "KXNBAGAME": {
+   "n_trades": 1,
+   "pnl_cents": 0
+  }
+ },
  "per_team_luck": {},
  "strategy_correlation": {
   "min_n_per_strategy": 10,
@@ -12,12 +37,12 @@
   "parlay_pricing_note": "parlay legs are priced with measured rho; the naive independent product is printed next to it (never withheld). Pairs with rho=null are refused for parlays."
  },
  "paper_equity": {
-  "generated_at": "2026-12-16T16:43:25Z",
+  "generated_at": "2026-12-16T16:56:00Z",
   "paper_start_cash_cents": 100000,
   "paper_cash_cents": 100000,
   "realized_pnl_cents": 0,
-  "open_exposure_cents": 0,
-  "open_picks": 0,
+  "open_exposure_cents": 80,
+  "open_picks": 1,
   "settled_picks": 0,
   "kalshi_demo_balance": {
    "balance": 256733,
@@ -44,16 +69,16 @@
     }
    ],
    "balance_dollars": "2567.3326",
-   "portfolio_value": 280,
-   "portfolio_value_dollars": "2.8000",
-   "updated_ts": 1797439405
+   "portfolio_value": 250,
+   "portfolio_value_dollars": "2.5000",
+   "updated_ts": 1797440159
   },
   "note": "paper cash is simulated; kalshi_demo_balance is the real demo-account API value when reachable"
  },
  "live_demo_account": {
   "authenticated": true,
   "balance": null,
-  "positions_count": 3,
+  "positions_count": 4,
   "errors": [
    {
     "section": "balance",

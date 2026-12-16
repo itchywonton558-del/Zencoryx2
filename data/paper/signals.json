@@ -1,6 +1,32 @@
 {
- "generated_at": "2026-12-16T16:43:25Z",
- "signals": [],
+ "generated_at": "2026-12-16T16:56:00Z",
+ "signals": [
+  {
+   "pick_id": "P-b16a6b0bb242",
+   "strategy": "H5",
+   "category": "single",
+   "prereg_file": "strategies/prereg/H5_depth_imbalance.json",
+   "ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
+   "action": "buy",
+   "side": "no",
+   "price_cents": 16,
+   "count": 5,
+   "p_fair_yes": 0.388,
+   "edge_cents": 45.2,
+   "est_fee_cents_per_contract": 0.941,
+   "detail": {
+    "imbalance": -0.7737,
+    "yes_bid_depth": 51.14,
+    "no_bid_depth": 400.91,
+    "total_depth": 452.05,
+    "model_raw": 0.3839,
+    "anchored": 0.612,
+    "minutes_to_close": 3364.0
+   },
+   "created_at": "2026-12-16T16:55:59Z",
+   "ledger_hash": "e9f57a5070a0a100edc12c2f34c2c498bbb3f7c555fcf13e2bfe8414e3fd18fb"
+  }
+ ],
  "gates": {
   "gates": [
    {
@@ -11,7 +37,7 @@
    {
     "gate": "freshness_nba_results",
     "pass": true,
-    "detail": "source=nbaref/data/status.json age 9.1 h (limit 48)"
+    "detail": "source=nbaref/data/status.json age 9.3 h (limit 48)"
    },
    {
     "gate": "prereg_frozen",
@@ -31,7 +57,7 @@
    {
     "gate": "h5_candidates",
     "pass": true,
-    "detail": "0 candidate(s) after depth/value gates"
+    "detail": "1 candidate(s) after depth/value gates"
    },
    {
     "gate": "prereg_frozen",
