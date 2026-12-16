@@ -2,6 +2,22 @@
   "runs": [
     {
       "command": "build",
+      "started_at": "2026-12-16T08:01:37Z",
+      "finished_at": "2026-12-16T08:01:37Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T08:01:37Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
       "started_at": "2026-12-16T07:59:58Z",
       "finished_at": "2026-12-16T07:59:58Z",
       "ok": true,
@@ -1426,110 +1442,6 @@
           "step": "ledger settlement",
           "ok": true,
           "detail": "0 picks settled; chain ok=True",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T07:09:45Z"
-        }
-      ]
-    },
-    {
-      "command": "ingest",
-      "started_at": "2026-12-16T07:06:37Z",
-      "finished_at": "2026-12-16T07:09:45Z",
-      "ok": false,
-      "steps": [
-        {
-          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33",
-          "ok": false,
-          "detail": "unavailable",
-          "source": null,
-          "error": "candlestick window exceeds the documented 5,000-period limit",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91",
-          "ok": false,
-          "detail": "unavailable",
-          "source": null,
-          "error": "candlestick window exceeds the documented 5,000-period limit",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35",
-          "ok": false,
-          "detail": "unavailable",
-          "source": null,
-          "error": "candlestick window exceeds the documented 5,000-period limit",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "candlesticks KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7",
-          "ok": false,
-          "detail": "unavailable",
-          "source": null,
-          "error": "candlestick window exceeds the documented 5,000-period limit",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "candlesticks KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6",
-          "ok": false,
-          "detail": "unavailable",
-          "source": null,
-          "error": "candlestick window exceeds the documented 5,000-period limit",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "candlesticks KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4",
-          "ok": false,
-          "detail": "unavailable",
-          "source": null,
-          "error": "candlestick window exceeds the documented 5,000-period limit",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "kalshi markets + books + candles",
-          "ok": true,
-          "detail": "13 open NBA markets, 10 books, 1 series tracked",
-          "source": "https://docs.kalshi.com/api-reference/market/get-markets",
-          "error": null,
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "nba scoreboard + results",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
-          "error": "HTTP 403",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "nba schedule + slate",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
-          "error": "HTTP 403",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "nba injury reports",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://www.nba.com/players/injury-report",
-          "error": "HTTP 403",
-          "ts": "2026-12-16T07:06:40Z"
-        },
-        {
-          "step": "nba team stats probe",
-          "ok": true,
-          "detail": "0/3 team-stat probes returned 200",
-          "source": "https://www.nba.com/stats",
-          "error": null,
-          "ts": "2026-12-16T07:09:45Z"
-        },
-        {
-          "step": "write market bundles",
-          "ok": true,
-          "detail": "13 markets, 0 jumps >= $0.10",
           "source": null,
           "error": null,
           "ts": "2026-12-16T07:09:45Z"

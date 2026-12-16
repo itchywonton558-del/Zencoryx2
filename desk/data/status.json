@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:59:58Z",
+  "generated_at": "2026-12-16T08:01:37Z",
   "environment": "demo",
   "gates": [
     {
@@ -16,7 +16,7 @@
       "id": "freshness:kalshi markets",
       "label": "Freshness: kalshi markets",
       "passed": true,
-      "detail": "age 3.3 min (limit 30 min)",
+      "detail": "age 5.0 min (limit 30 min)",
       "sources": [
         "https://external-api.demo.kalshi.co/trade-api/v2/markets"
       ],
@@ -39,7 +39,7 @@
       "id": "freshness:nba scoreboard",
       "label": "Freshness: nba scoreboard",
       "passed": true,
-      "detail": "age 0.0 min (limit 15 min)",
+      "detail": "age 1.7 min (limit 15 min)",
       "sources": [
         "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
       ],
@@ -62,7 +62,7 @@
       "id": "freshness:nba schedule",
       "label": "Freshness: nba schedule",
       "passed": true,
-      "detail": "age 3.2 min (limit 2160 min)",
+      "detail": "age 4.9 min (limit 2160 min)",
       "sources": [
         "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json"
       ],
@@ -82,7 +82,7 @@
       "id": "freshness:nba injury report",
       "label": "Freshness: nba injury report",
       "passed": true,
-      "detail": "age 3.2 min (limit 720 min)",
+      "detail": "age 4.8 min (limit 720 min)",
       "sources": [
         "https://www.nba.com/players/injury-report"
       ],
@@ -192,7 +192,7 @@
       "http_status": 403,
       "retrieved_at": "2026-12-16T07:59:58Z",
       "sha256": "805dc82d793e7b06d0e5ed9383f9209f65a4a6f722b2c3f140fccb414dbc1c29",
-      "age_minutes": 0.0,
+      "age_minutes": 1.7,
       "error": "HTTP 403"
     },
     {
@@ -201,7 +201,7 @@
       "http_status": 200,
       "retrieved_at": "2026-12-16T07:56:40Z",
       "sha256": "f500af848ea3e472788d5e9c24fa88f754048b54ee8bb9fa2bf49cf58390ec43",
-      "age_minutes": 3.3,
+      "age_minutes": 5.0,
       "error": null
     },
     {
@@ -210,7 +210,7 @@
       "http_status": 403,
       "retrieved_at": "2026-12-16T07:56:46Z",
       "sha256": "dbefa8ee2b0076a2490c9975e7baa5413f9a584dcb4d7e9bef8e1d39f0246c6a",
-      "age_minutes": 3.2,
+      "age_minutes": 4.9,
       "error": "HTTP 403"
     },
     {
@@ -219,7 +219,7 @@
       "http_status": 200,
       "retrieved_at": "2026-12-16T07:56:48Z",
       "sha256": "be2b9a22630396ced183a2df19ac6a3ebf3923b1c0b2fb844eb5d64802698e72",
-      "age_minutes": 3.2,
+      "age_minutes": 4.8,
       "error": null
     },
     {
@@ -228,7 +228,7 @@
       "http_status": 0,
       "retrieved_at": "2026-12-16T07:57:50Z",
       "sha256": null,
-      "age_minutes": 2.1,
+      "age_minutes": 3.8,
       "error": "network: The read operation timed out"
     },
     {
@@ -237,7 +237,7 @@
       "http_status": 0,
       "retrieved_at": "2026-12-16T07:58:52Z",
       "sha256": null,
-      "age_minutes": 1.1,
+      "age_minutes": 2.8,
       "error": "network: The read operation timed out"
     },
     {
@@ -246,44 +246,20 @@
       "http_status": 0,
       "retrieved_at": "2026-12-16T07:59:54Z",
       "sha256": null,
-      "age_minutes": 0.1,
+      "age_minutes": 1.7,
       "error": "network: The read operation timed out"
     }
   ],
   "last_run": {
-    "command": "paper",
+    "command": "build",
     "started_at": "2026-12-16T07:59:58Z",
     "finished_at": "2026-12-16T07:59:58Z",
     "ok": true,
     "steps": [
       {
-        "step": "pre-registration",
+        "step": "site bundles",
         "ok": true,
-        "detail": "0 newly frozen, 6 already frozen",
-        "source": "data/preregistrations/*.json",
-        "error": null,
-        "ts": "2026-12-16T07:59:58Z"
-      },
-      {
-        "step": "signal generation",
-        "ok": true,
-        "detail": "0 candidates across 6 strategies",
-        "source": null,
-        "error": null,
-        "ts": "2026-12-16T07:59:58Z"
-      },
-      {
-        "step": "ledger sealing",
-        "ok": true,
-        "detail": "0 picks sealed before execution",
-        "source": null,
-        "error": null,
-        "ts": "2026-12-16T07:59:58Z"
-      },
-      {
-        "step": "execution",
-        "ok": true,
-        "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
+        "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
         "source": null,
         "error": null,
         "ts": "2026-12-16T07:59:58Z"
@@ -291,6 +267,22 @@
     ]
   },
   "runs": [
+    {
+      "command": "build",
+      "started_at": "2026-12-16T07:59:58Z",
+      "finished_at": "2026-12-16T07:59:58Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:59:58Z"
+        }
+      ]
+    },
     {
       "command": "paper",
       "started_at": "2026-12-16T07:59:58Z",
@@ -517,38 +509,6 @@
           "step": "ratings",
           "ok": false,
           "detail": "need >= 8 completed games and >= 30 decided games to pin home-court advantage; the official schedule feed supplies them over time",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T07:54:27Z"
-        }
-      ]
-    },
-    {
-      "command": "settle",
-      "started_at": "2026-12-16T07:54:23Z",
-      "finished_at": "2026-12-16T07:54:27Z",
-      "ok": false,
-      "steps": [
-        {
-          "step": "refresh official finals",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
-          "error": "HTTP 403",
-          "ts": "2026-12-16T07:54:27Z"
-        },
-        {
-          "step": "paper settlement",
-          "ok": true,
-          "detail": "0 positions settled",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T07:54:27Z"
-        },
-        {
-          "step": "ledger settlement",
-          "ok": true,
-          "detail": "0 picks settled; chain ok=True",
           "source": null,
           "error": null,
           "ts": "2026-12-16T07:54:27Z"
