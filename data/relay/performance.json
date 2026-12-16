@@ -1,0 +1,41 @@
+{
+ "generated_at": "2026-12-16T17:52:52Z",
+ "source": "data/demo_exec/history/*.json (read-only)",
+ "runs": 3,
+ "orders_placed": [
+  {
+   "ts": "2026-12-16T17:21:43.728Z",
+   "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM",
+   "strategy": "M3_MODEL_VS_MARKET",
+   "side": "YES",
+   "fill_count": "10.00",
+   "average_fill_price": "0.4800",
+   "estimated_fee_usd": 0.17,
+   "order_id": "01a27fdf-cc58-7022-8dc5-fce7893fb316",
+   "client_order_id": "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500",
+   "http_status": 201,
+   "source_file": "data/demo_exec/history/20261216T172142Z.json"
+  }
+ ],
+ "orders_rejected": [],
+ "fetch_errors": [
+  {
+   "ts": "20261216T164136Z",
+   "http_status": 400,
+   "detail": "unknown action",
+   "source_file": "data/demo_exec/history/20261216T164136Z.json"
+  }
+ ],
+ "balance_series": [
+  {
+   "ts": "20261216T172142Z",
+   "balance_cents": 256435
+  },
+  {
+   "ts": "20261216T172410Z",
+   "balance_cents": 255937
+  }
+ ],
+ "latest_balance_cents": 255937,
+ "engine_performance": null
+}

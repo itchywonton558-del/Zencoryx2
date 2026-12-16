@@ -1,0 +1,92 @@
+name: relay-snapshot
+
+# Snapshot the Kalshi DEMO relay (health + KXNBAGAME markets), aggregate the
+# committed demo-execution harvests read-only, detect >= $0.10 jumps with
+# official NBA causing-event links, and publish data/relay/** for the
+# relay/ sub-site. Session arena/5923f2e2-zencoryx2 — scope: this workflow,
+# data/relay/**, relay/**, tests/test_relay_strategy.py only.
+#
+# Sources:
+#   https://zencoryx2-demo-relay.vercel.app/api/demo?action=health
+#   https://external-api.demo.kalshi.co/trade-api/v2/markets
+#   https://docs.kalshi.com/api-reference/market/get-markets
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '18,48 * * * *'   # registered (repo-wide schedules historically
+                              # fire unreliably — dispatch/push are the
+                              # verified triggers; see COORDINATION.md)
+  push:
+    branches: [main, 'arena/**']
+    paths:
+      - 'relay/**'
+      - 'data/relay/**'
+      - '.github/workflows/relay-snapshot.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: relay-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unit tests (offline, no network)
+        run: python3 -m unittest tests.test_relay_strategy -v
+
+      - name: Build snapshot (live relay + markets)
+        id: build
+        run: |
+          set -uo pipefail
+          python3 relay/build_snapshot.py
+          python3 - <<'PY'
+          import json
+          snap = json.load(open("data/relay/snapshot.json"))
+          perf = json.load(open("data/relay/performance.json"))
+          h = snap["relay_health"]
+          print(f"relay_ok={h.get('ok')} key_configured={h.get('key_configured')} "
+                f"trades_enabled={h.get('trades_enabled')}")
+          print(f"markets={snap['market_count']} "
+                f"jumps={len(snap['jumps_since_previous'])}")
+          print(f"runs={perf['runs']} placed={len(perf['orders_placed'])} "
+                f"balance_cents={perf['latest_balance_cents']}")
+          for j in snap["jumps_since_previous"][:5]:
+              print(f"JUMP {j['ticker']} {j['delta']:+.2f} "
+                    f"({j['direction']}) nba={j.get('nba_game_url') or j.get('nba_date_url')}")
+          PY
+
+      - name: Commit data/relay
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=""
+          for i in 1 2 3 4 5; do
+            # If a concurrent run (or another session) pushed between our
+            # build and push, the rebase conflicts on data/relay/*.json
+            # (different generated_at). Recover by taking the remote branch
+            # and rebuilding the snapshot fresh on top of it.
+            if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              echo "pull --rebase conflicted (attempt $i) — resetting and rebuilding"
+              git rebase --abort 2>/dev/null || true
+              git fetch origin "${GITHUB_REF_NAME}"
+              git reset --hard "origin/${GITHUB_REF_NAME}"
+              python3 relay/build_snapshot.py || true
+            fi
+            git add data/relay
+            if git diff --cached --quiet; then
+              echo "No snapshot change this run."
+              ok=1; break
+            fi
+            git commit -m "chore(relay): snapshot $(date -u +%FT%TZ) [skip ci]"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then ok=1; break; fi
+            sleep 15
+          done
+          if [ -z "$ok" ]; then echo "::error::relay snapshot push failed after 5 attempts"; exit 1; fi
