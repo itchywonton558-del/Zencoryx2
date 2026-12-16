@@ -292,11 +292,11 @@
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Live demo-order execution unlock: restore operator-supplied demo credential (flagged exception), verify signed order path end-to-end (place+cancel self-test), enable profit-seeking strategy pack (H5 liquidity-imbalance, H6 jump-fade) as frozen preregs wired to real demo orders with risk caps | in progress | arena/7d5520b3-zencoryx2 | `config/kalshi_demo_credentials.env`, `strategies/**` (new preregs + REGISTER + config), `tools/paper_trade.py`, `tools/execute_trades.py` (new), `tests/test_executor.py` (new), `data/paper/**`, `.github/workflows/paper-trade.yml` |
-| Post-trade sync & performance: pull orders/positions/fills from demo account after each run, categorize trades by strategy type, track actual demo-account performance alongside paper equity | in progress | arena/7d5520b3-zencoryx2 | `tools/execute_trades.py`, `data/paper/live_*.json`, `portfolio.html` (performance rendering only) |
-| Live events & charts dashboard: price chart with x-axis time-range selector (s/m/h), y = contract price, liquidity ladder (contracts available at each price), sharp-move (≥ $0.10) annotations with source links, events grouped by topic, resolution tracking (yes/no) | in progress | arena/7d5520b3-zencoryx2 | `charts.html` (new), `charts.js` (new) |
-| Executive summary + connected-tools limitations log + suggestions/questions content refresh (manual-review surfaces) | in progress | arena/7d5520b3-zencoryx2 | `docs/EXECUTIVE_SUMMARY.md` (new), `docs/LIMITATIONS.md` (new), `connections.html`, `suggestions.html`, `questions.html`, `review.html` (content updates only) |
-| Final integration: register new pages in validators + root nav, re-verify combined data, PR to main, merge, confirm Pages deploy, record results | unclaimed (this session will claim at completion) | arena/7d5520b3-zencoryx2 | `scripts/validate_site.py`, `tools/check_site.py`, root `*.html` nav only, PR/merge records |
+| Live demo-order execution unlock: restore operator-supplied demo credential (flagged exception), verify signed order path end-to-end (place+cancel self-test), enable profit-seeking strategy pack (H5 liquidity-imbalance, H6 jump-fade) as frozen preregs wired to real demo orders with risk caps | **done** (order placed+cancelled HTTP 201; PR #107) | arena/7d5520b3-zencoryx2 | `config/kalshi_demo_credentials.env`, `strategies/**` (new preregs + REGISTER + config), `tools/paper_trade.py`, `tools/execute_trades.py` (new), `tests/test_executor.py` (new), `data/paper/**`, `.github/workflows/paper-trade.yml` |
+| Post-trade sync & performance: pull orders/positions/fills from demo account after each run, categorize trades by strategy type, track actual demo-account performance alongside paper equity | **done** (live_account.json + performance.json in run loop; PR #107) | arena/7d5520b3-zencoryx2 | `tools/execute_trades.py`, `data/paper/live_*.json`, `portfolio.html` (performance rendering only) |
+| Live events & charts dashboard: price chart with x-axis time-range selector (s/m/h), y = contract price, liquidity ladder (contracts available at each price), sharp-move (≥ $0.10) annotations with source links, events grouped by topic, resolution tracking (yes/no) | **done** (charts.html live on Pages; PR #107) | arena/7d5520b3-zencoryx2 | `charts.html` (new), `charts.js` (new) |
+| Executive summary + connected-tools limitations log + suggestions/questions content refresh (manual-review surfaces) | **done** (docs/EXECUTIVE_SUMMARY.md, docs/LIMITATIONS.md, review F-30..34, questions F, suggestions SUG-14..18; PR #107) | arena/7d5520b3-zencoryx2 | `docs/EXECUTIVE_SUMMARY.md` (new), `docs/LIMITATIONS.md` (new), `connections.html`, `suggestions.html`, `questions.html`, `review.html` (content updates only) |
+| Final integration: register new pages in validators + root nav, re-verify combined data, PR to main, merge, confirm Pages deploy, record results | **done** (PR #107 merged 16:55:48Z; Pages verified live) | arena/7d5520b3-zencoryx2 | `scripts/validate_site.py`, `tools/check_site.py`, root `*.html` nav only, PR/merge records |
 
 Non-overlap notes: will NOT touch `kalshi-live.html` (active session arena/49780710, PR #66),
 `vercel/**` + `pipeline/live_capture.py` + `data/live-capture/**` (active session arena/63359614, PR #65),
@@ -867,6 +867,23 @@ H-Z2 was then given a fee-inclusive follow-the-move paper trade (entry/exit at t
 - **PR #105** merged 2026-12-16T16:38:18Z — executive summary + robust workflow push.
 - **Final live run `49849788615`** (commit `4f9eac4`, 2026-12-16T16:45:30Z): H-Z1 rejected (n=2), H-Z2 rejected (sign z=+2.99 but paper net −0.0051, bootstrap CI [−0.036, +0.028]), H-Z3 pass (Brier 0.0974 vs 0.2596), H-Z4 pass (max |z|=1.67 < 2.69), H-Z5 rejected (OOS −0.0444). Ledger chain ok. GitHub Pages status `built`; the live dashboard and results pages at https://itchywonton558-del.github.io/Zencoryx2/stratlab/ were fetched (cache-busted) and render the executive summary, verdicts, KPIs, chart, full pre-registration hashes and the gate-by-gate critique.
 - Pre-existing failing check `Source verification register` (pytest import in other sessions' tests) fails identically on `main`; not caused by this session.
+
+- 2026-12-16 (7d5520b3) — **PR/MERGE/PAGES RECORD (final integration):**
+  PR **https://github.com/itchywonton558-del/Zencoryx2/pull/107** merged to `main` at
+  **2026-12-16T16:55:48Z**, merge commit **`02c09b5c6e280024e958dc86bd2af44ccb58ccf6`**.
+  Checks on head `d355611`: Tests and site checks ✓, Validate dashboard/models/ledger/secrets ✓,
+  Mission CI ✓, Source verification register ✓. The external Vercel check failed on its own
+  build-rate-limit (`upgradeToPro=build-rate-limit`) — pre-existing repo-wide infra issue
+  (F-item; PR #65 owner session), not a site-build failure. **Deploy static site to GitHub
+  Pages: success; pages build and deployment: success; Verify published Pages: success**
+  (2×). Live verification: https://itchywonton558-del.github.io/Zencoryx2/charts.html served
+  with live browser-direct demo API ("Live", 502 tracked contracts, depth ladder with real
+  book sizes, resolution tracking, 149 chart observations). Merge conflicts with `main`
+  (parallel sessions quant/, origination/, stratlab/, mission/, kalshi-live, SK5 preregs,
+  demo_auth_gate) resolved as unions; credential policy reconciled: secrets-first with
+  documented demo-key fallback (operator mandate), hygiene tests amended to the
+  documented demo-only exception. GitHub cron still `event=schedule` count 0 — watch the
+  first cron fire post-merge; dispatch meanwhile.
 
 ## Session log (797252e2) — NBA Decision Terminal
 
