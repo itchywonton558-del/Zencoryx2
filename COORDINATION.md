@@ -1,6 +1,6 @@
 # Coordination board
 
-| NBA strategy hypothesis / forward-test and robustness protocol | in progress | arena/e40797de-zencoryx2 | `research/strategy-hypothesis-and-test-plan.md`, `COORDINATION.md` |
+| NBA strategy hypothesis / forward-test and robustness protocol | done | arena/e40797de-zencoryx2 | `research/strategy-hypothesis-and-test-plan.md`, `COORDINATION.md` |
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
@@ -259,6 +259,13 @@
   backtest→report→verify ran clean against the LIVE Kalshi demo API through the adapter; rc=2 is the NBA-feed
   gates-closed state (cdn/stats endpoints blocked from runners), correctly visible and non-fatal; any other rc now
   fails the run. Pages build for the refresh commit ✓ (`49762818585`).
+
+## Session log (arena/e40797de-zencoryx2) — strategy hypothesis and forward test
+
+- Added `research/strategy-hypothesis-and-test-plan.md`: falsifiable market-anchored, two-estimator hypothesis; pre-tip decision cutoff, source/settlement requirements, held-out evaluation, multiple-testing controls, sample-size/promotion gates, and execution/stability challenges. This is research specification only; it does not alter frozen strategy registrations or authorize trading.
+- Live public-data shadow run: GitHub Actions run [49837955894](https://github.com/itchywonton558-del/Zencoryx2/actions/runs/49837955894) succeeded on this branch. Kalshi demo public market capture reported 58/58 markets and 58/58 order books; 1,172 new trade prints; 29 schedule-joined events / 58 team markets in the mapping; no signals, no simulated fills, no settled trades, and no demo orders. Performance remains **not evaluable** (zero settled trades). The workflow verifies the ledger chain and ran the unit suite successfully. This was unsigned public market polling and simulated strategy evaluation only, not authenticated demo account access.
+- Local validation: stdlib unittest suite 68 pass, 1 skipped (cryptography absent in system Python); isolated venv `tests/test_core.py` 19 passed, 1 skipped; Zencoryx site build and link/source checker passed (12 pages). Builder uses simulated fallback and mutates generated snapshots, so generated output was deliberately restored rather than publishing refreshed synthetic portfolio values.
+- Manual review flags remain: current repo records say the pasted demo credential is compromised; GitHub secret API returns 403; NBA schedule/scoreboard/stat feed access was previously blocked from runners. No authenticated orders were attempted. Use only a rotated key delivered through a protected secret store; do not retrieve or reuse the compromised key from Git history.
 
 #### Requests to other sessions
 
