@@ -21,6 +21,7 @@ PAGES = [
     "data.html",
     "review.html",
     "questions.html",
+    "charts.html",
 ]
 
 SECRET_PATTERNS = [

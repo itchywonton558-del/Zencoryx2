@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Live Charts — NBA Decision Lab: interactive Kalshi DEMO contract price charts (seconds/minutes/hours windows), order-book liquidity ladder, sharp-move annotations with source links, and resolution tracking until YES/NO settlement.">
+<title>Live Charts · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="charts.html" class="active">Live Charts</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a><a href="portfolio.html">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html">Suggestions</a><a href="nbaref/index.html">NBA Reference</a><a href="questions.html">Questions &amp; Answers</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">KALSHI DEMO · LIVE CHARTS</p><h1>Price, depth, and jumps — one screen per contract.</h1>
+<p>Chart-centric companion to <a href="live.html">Live Markets</a>: pick any open contract, choose the time window (minutes / hours / days; the shortest window renders in-page ticks at 10-second cadence), read liquidity as a depth ladder (contracts available at each price), and see every ≥ $0.10 sharp move annotated with its source links for manual cause review. Contracts stay tracked here until the demo exchange resolves them <strong>YES</strong> or <strong>NO</strong>. Prices are Kalshi <strong>DEMO</strong> values — never inferred, never interpolated.</p></section>
+<div class="callout" id="feed-status">Connecting to the Kalshi demo API…</div>
+
+<div class="controls">
+  <label>Contract <select id="ticker-select"><option value="">Loading…</option></select></label>
+  <span id="window-controls" style="display:inline-flex;flex-wrap:wrap;gap:6px"></span>
+  <span class="small" id="tick-note"></span>
+</div>
+
+<div class="chart-wrap">
+  <canvas id="price-chart" class="chart" style="width:100%;height:360px"></canvas>
+  <p class="small" id="chart-note">Price chart — loading.</p>
+</div>
+
+<div class="grid grid-2">
+  <article class="panel"><h3 id="depth-title">Depth ladder — contracts available at each price</h3>
+    <div class="table-wrap"><table><thead><tr><th>YES price</th><th>YES contracts</th><th>NO price</th><th>NO contracts</th></tr></thead><tbody id="depth-rows"></tbody></table></div>
+    <p class="small">Resting orders on the demo book per level. Blank level = no resting liquidity at that price. Source: <code>GET /markets/{ticker}/orderbook</code> (or the committed snapshot when the live call is blocked).</p></article>
+  <article class="panel"><h3>Sharp moves ≥ $0.10 — annotated, with links</h3>
+    <ul id="jump-list" class="tick-list"></ul>
+    <p class="small">Each marker links to the Kalshi market page, <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Pro Canvas</a>, and the <a href="https://www.nba.com/schedule" target="_blank" rel="noopener">official NBA schedule</a>. Temporal proximity is not causation: the cause column is a review checklist, never an assertion. Sources with verified timestamps only.</p></article>
+</div>
+
+<div class="grid grid-2">
+  <article class="panel"><h3>Tracked until resolution</h3>
+    <div class="table-wrap"><table><thead><tr><th>Contract</th><th>Topic</th><th>Last</th><th>Change (window)</th><th>Resolution</th><th>Market page</th></tr></thead><tbody id="track-rows"></tbody></table></div>
+    <p class="small">Every open contract stays on this list until the demo exchange records <code>result = yes|no</code>; resolved rows keep their final price and settlement link.</p></article>
+  <article class="panel"><h3>How to make this page more live (implemented here)</h3>
+    <ul class="tick-list">
+      <li><strong>10-second in-page ticks</strong> — while the page is open, each poll appends real observations; the ≤ 30-minute windows render them at seconds granularity.</li>
+      <li><strong>Candlestick history</strong> — longer windows fall back to the exchange <code>/candlesticks</code> endpoint (minute/hour bars) when reachable; otherwise committed capture history is used and labelled.</li>
+      <li><strong>Jump rings on the chart</strong> — not just a list: the ≥ $0.10 events are marked where they happened.</li>
+      <li><strong>Depth ladder</strong> — the "how many contracts at a given price" question answered per level, per side.</li>
+      <li><strong>Resolution persistence</strong> — contracts don't disappear when trading stops; they stay until YES/NO is recorded.</li>
+    </ul>
+    <p class="small">More ideas are collected on the <a href="suggestions.html">Suggestions</a> page for review.</p></article>
+</div>
+
+<div class="callout"><strong>Endpoints</strong> REST <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> (browser-direct when CORS allows, else committed snapshots from the scheduled jobs) · WebSocket <code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code> · Docs <a href="https://docs.kalshi.com/getting_started/api_environments">docs.kalshi.com</a>. Fallback data: <a href="data/kalshi/latest_snapshot.json">latest_snapshot.json</a> · <a href="data/shadow_quotes.json">shadow_quotes.json</a> · <a href="data/live-capture/site_refresh.json">site_refresh.json</a>.</div>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
+never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script src="charts.js"></script></body></html>
