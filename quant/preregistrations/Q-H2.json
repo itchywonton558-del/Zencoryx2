@@ -1,0 +1,18 @@
+{
+  "strategy_id": "Q-H2",
+  "title": "Favorite-Longshot Bias Audit (NO on Longshots <= $0.15)",
+  "status": "FALSIFIED_ON_CLOSE_PRICE_FORWARD_ONLY",
+  "frozen_at_utc": "2026-12-16T16:00:00Z",
+  "universe": "Kalshi KXNBAGAME contracts quoted T-60m pre-tip (excludes in-game & Dec 2+ garbage-time close prints)",
+  "signal": "Buy NO when executable pre-tip YES ask <= $0.15 with active two-sided book |sum-1|<=0.03",
+  "thresholds": {
+    "max_yes_price": 0.15,
+    "max_overround": 0.03,
+    "decision_cutoff": "T-60m",
+    "min_forward_n": 100
+  },
+  "settlement_rule": "Official NBA final cross-checked against Kalshi market.result",
+  "kill_criteria": "Prior H1_report close-price discovery cell (z=2.71) is falsified as regime-mixed garbage-time leakage. Must prove positive net ROI on >=100 T-60m forward prints.",
+  "official_source": "https://kalshi.com/fee-schedule",
+  "prereg_sha256": "776c515acc77382c9ff1d0d0109ac678e0be7239f0df4cf18c2177ab50c4b574"
+}

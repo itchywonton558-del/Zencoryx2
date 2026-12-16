@@ -31,18 +31,10 @@ SECRET_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{36}"),
 ]
 
-# FLAGGED EXCEPTION (see COORDINATION.md session log arena/0505cf24-zencoryx2 and
-# the Flagged for Review page): the operator's Kalshi DEMO (play-money) key is
-# committed in config/kalshi_demo_credentials.env because (a) the operator
-# required fully automated paper trading with no manual input, and (b) the
-# GitHub Actions secrets API returns HTTP 403 for this integration token, so
-# secrets cannot be stored server-side from any session. Remediation is
-# documented in that file's header: rotate the demo key, move it to Actions
-# secrets, delete the file, then remove these entries. These paths print a
-# loud warning but do not fail the build; every OTHER match still fails.
+# Tightened 2026-12-16: config/kalshi_demo_credentials.env and kalshi/test_client.py
+# were audited with zero secret-pattern hits (PR #62 scrubbed key material from HEAD).
+# Only gitignored local-only .env remains exempt; all tracked files now fail closed.
 SECRET_ALLOWLIST = {
-    "config/kalshi_demo_credentials.env",
-    "kalshi/test_client.py",   # Ed25519 sign/verify test fixture (demo key)
     ".env",                    # local-only, gitignored, never committed
 }
 

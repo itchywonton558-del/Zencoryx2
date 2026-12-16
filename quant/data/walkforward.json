@@ -1,0 +1,457 @@
+{
+  "generated_at_utc": "2026-12-16T16:00:00Z",
+  "method": "Expanding-window date-purged walk-forward (strictly prior dates only; min_prior_games=5 per team)",
+  "pinned_hca": {
+    "games": 381,
+    "home_wins": 194,
+    "home_win_rate": 0.5092,
+    "wilson_ci95": [
+      0.4591,
+      0.559
+    ],
+    "hca_elo_equiv": 6.38,
+    "mean_home_margin": 1.36,
+    "league_pace_poss": 98.89,
+    "league_ppp": 1.1428,
+    "margin_sigma": 14.38,
+    "source_url": "https://www.nba.com/standings"
+  },
+  "oos_sample": {
+    "games": 304,
+    "dates": 43,
+    "date_min": "2026-10-30",
+    "date_max": "2026-12-15",
+    "kalshi_tight_pre_dec2_games": 153
+  },
+  "totals_check": {
+    "n": 304,
+    "mae_poss_x_ppp": 14.68,
+    "mae_league_avg": 15.18,
+    "bias_model": 1.79,
+    "source_url": "https://www.nba.com/stats/teams/advanced"
+  },
+  "model_table": [
+    {
+      "model": "Coin Flip (p=0.50)",
+      "n": 304,
+      "log_loss": 0.69315,
+      "brier": 0.25,
+      "cal_intercept": null,
+      "cal_slope": null,
+      "source_url": "https://www.nba.com/schedule"
+    },
+    {
+      "model": "Expanding Home-Win Baseline",
+      "n": 304,
+      "log_loss": 0.69498,
+      "brier": 0.25092,
+      "cal_intercept": 8.8406,
+      "cal_slope": -16.1875,
+      "source_url": "https://www.nba.com/standings"
+    },
+    {
+      "model": "E1: Elo (pinned HCA)",
+      "n": 304,
+      "log_loss": 0.64141,
+      "brier": 0.22486,
+      "cal_intercept": -0.1334,
+      "cal_slope": 1.2653,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "model": "E2: Possessions x PPP (EB)",
+      "n": 304,
+      "log_loss": 0.63699,
+      "brier": 0.22278,
+      "cal_intercept": -0.0522,
+      "cal_slope": 1.0654,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "model": "OOS-Weighted Blend (E1+E2)",
+      "n": 304,
+      "log_loss": 0.63811,
+      "brier": 0.22326,
+      "cal_intercept": -0.0607,
+      "cal_slope": 1.0868,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    }
+  ],
+  "market_table": [
+    {
+      "model": "Expanding Home-Win Baseline",
+      "n": 153,
+      "log_loss": 0.69554,
+      "brier": 0.2512,
+      "cal_intercept": 10.2183,
+      "cal_slope": -18.8485,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "model": "E1: Elo (pinned HCA)",
+      "n": 153,
+      "log_loss": 0.63709,
+      "brier": 0.22261,
+      "cal_intercept": -0.2291,
+      "cal_slope": 1.479,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "model": "E2: Possessions x PPP (EB)",
+      "n": 153,
+      "log_loss": 0.62972,
+      "brier": 0.21966,
+      "cal_intercept": -0.0742,
+      "cal_slope": 1.122,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "model": "OOS-Weighted Blend (E1+E2)",
+      "n": 153,
+      "log_loss": 0.63163,
+      "brier": 0.22045,
+      "cal_intercept": -0.0974,
+      "cal_slope": 1.1773,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "model": "Kalshi Demo Tight (norm last_price*)",
+      "n": 153,
+      "log_loss": 0.54546,
+      "brier": 0.18516,
+      "cal_intercept": -0.1043,
+      "cal_slope": 1.1589,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "model": "Market-Anchored Prior (alpha fit OOS)",
+      "n": 153,
+      "log_loss": 0.55481,
+      "brier": 0.18836,
+      "cal_intercept": -0.1172,
+      "cal_slope": 1.189,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ],
+  "paired_log_loss_tests": [
+    {
+      "comparison": "E1 Elo vs Home-Win Baseline",
+      "dates": 43,
+      "rounds": 2000,
+      "point": -0.05357,
+      "ci95": [
+        -0.07785,
+        -0.0273
+      ],
+      "p_two_sided": 0.0,
+      "holm_p": 0.0,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "comparison": "E2 Poss\u00d7PPP vs Home-Win Baseline",
+      "dates": 43,
+      "rounds": 2000,
+      "point": -0.058,
+      "ci95": [
+        -0.08686,
+        -0.02826
+      ],
+      "p_two_sided": 0.0,
+      "holm_p": 0.0,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "comparison": "OOS Blend vs Home-Win Baseline",
+      "dates": 43,
+      "rounds": 2000,
+      "point": -0.05687,
+      "ci95": [
+        -0.08579,
+        -0.02724
+      ],
+      "p_two_sided": 0.0,
+      "holm_p": 0.0,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "comparison": "OOS Blend vs Kalshi Tight Pre-Dec2*",
+      "dates": 31,
+      "rounds": 2000,
+      "point": 0.08617,
+      "ci95": [
+        0.04577,
+        0.13152
+      ],
+      "p_two_sided": 0.0,
+      "holm_p": 0.0,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    }
+  ],
+  "disagreement_buckets": [
+    {
+      "bucket": "Low Disagreement (|E1-E2| <= 8pp)",
+      "n": 280,
+      "log_loss_blend": 0.63538,
+      "brier_blend": 0.22226,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "bucket": "High Disagreement (|E1-E2| > 8pp)",
+      "n": 24,
+      "log_loss_blend": 0.67003,
+      "brier_blend": 0.23484,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    }
+  ],
+  "sim_strategies": [
+    {
+      "id": "Q-H1-a",
+      "name": "Blend edge >= 5c (all games)",
+      "n": 89,
+      "dates": 28,
+      "win_rate": 0.2135,
+      "net_roi": -0.0649,
+      "stress_p1c": -0.0753,
+      "stress_p2c": -0.0856,
+      "stress_f15": -0.0712,
+      "drop_top1pct_roi": -0.0743,
+      "loo_worst_team_roi": -0.0936,
+      "date_block_ci95": [
+        -0.13404,
+        0.01345
+      ],
+      "p_raw": 0.09,
+      "pass_gates": false,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.32
+    },
+    {
+      "id": "Q-H1-b",
+      "name": "Blend edge >= 5c + Estimator agree",
+      "n": 88,
+      "dates": 28,
+      "win_rate": 0.2159,
+      "net_roi": -0.0633,
+      "stress_p1c": -0.0736,
+      "stress_p2c": -0.0839,
+      "stress_f15": -0.0696,
+      "drop_top1pct_roi": -0.0727,
+      "loo_worst_team_roi": -0.0922,
+      "date_block_ci95": [
+        -0.13317,
+        0.01536
+      ],
+      "p_raw": 0.106,
+      "pass_gates": false,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.32
+    },
+    {
+      "id": "Q-H1-c",
+      "name": "Blend edge >= 5c + Agree + Luck-band",
+      "n": 88,
+      "dates": 28,
+      "win_rate": 0.2159,
+      "net_roi": -0.0633,
+      "stress_p1c": -0.0736,
+      "stress_p2c": -0.0839,
+      "stress_f15": -0.0696,
+      "drop_top1pct_roi": -0.0727,
+      "loo_worst_team_roi": -0.0922,
+      "date_block_ci95": [
+        -0.13317,
+        0.01536
+      ],
+      "p_raw": 0.106,
+      "pass_gates": false,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.32
+    },
+    {
+      "id": "Q-H1-d",
+      "name": "Blend edge >= 7c + Agree + Luck + |d|<=8pp",
+      "n": 58,
+      "dates": 27,
+      "win_rate": 0.1552,
+      "net_roi": -0.1008,
+      "stress_p1c": -0.1111,
+      "stress_p2c": -0.1215,
+      "stress_f15": -0.1069,
+      "drop_top1pct_roi": -0.1158,
+      "loo_worst_team_roi": -0.1212,
+      "date_block_ci95": [
+        -0.19362,
+        -0.00523
+      ],
+      "p_raw": 0.041,
+      "pass_gates": false,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.205
+    },
+    {
+      "id": "Q-H1-e",
+      "name": "Market-Anchored edge >= 3c + Agree + Luck",
+      "n": 19,
+      "dates": 5,
+      "win_rate": 0.1579,
+      "net_roi": -0.1255,
+      "stress_p1c": -0.1358,
+      "stress_p2c": -0.1461,
+      "stress_f15": -0.1319,
+      "drop_top1pct_roi": -0.1654,
+      "loo_worst_team_roi": -0.1654,
+      "date_block_ci95": [
+        -0.32427,
+        0.02177
+      ],
+      "p_raw": 0.08,
+      "pass_gates": false,
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled",
+      "holm_p": 0.32
+    }
+  ],
+  "subgroups": [
+    {
+      "subgroup": "Home on B2B (0 rest days)",
+      "n": 46,
+      "ll_blend": 0.66492,
+      "brier_blend": 0.2342,
+      "home_win_rate": 0.5217,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "Away on B2B (0 rest days)",
+      "n": 46,
+      "ll_blend": 0.70317,
+      "brier_blend": 0.25008,
+      "home_win_rate": 0.587,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "Away travel 0 mi (same city/stay)",
+      "n": 6,
+      "ll_blend": 0.53019,
+      "brier_blend": 0.17,
+      "home_win_rate": 0.6667,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "Away travel 1\u2013800 mi",
+      "n": 194,
+      "ll_blend": 0.63007,
+      "brier_blend": 0.21966,
+      "home_win_rate": 0.4742,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "Away travel > 800 mi",
+      "n": 104,
+      "ll_blend": 0.65935,
+      "brier_blend": 0.23304,
+      "home_win_rate": 0.5769,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "Involves luck-flagged team (|z|>=2.0)",
+      "n": 3,
+      "ll_blend": 0.68618,
+      "brier_blend": 0.24627,
+      "home_win_rate": 1.0,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "Both teams inside luck band",
+      "n": 301,
+      "ll_blend": 0.63764,
+      "brier_blend": 0.22303,
+      "home_win_rate": 0.5083,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "Low disagreement (|E1-E2|<=8pp)",
+      "n": 280,
+      "ll_blend": 0.63538,
+      "brier_blend": 0.22226,
+      "home_win_rate": 0.5107,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "subgroup": "High disagreement (|E1-E2|>8pp)",
+      "n": 24,
+      "ll_blend": 0.67003,
+      "brier_blend": 0.23484,
+      "home_win_rate": 0.5417,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    }
+  ],
+  "loo_week": [
+    {
+      "excluded_week": "2026-10-W5",
+      "n_remaining": 293,
+      "ll_diff_vs_baseline": -0.05783,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-11-W1",
+      "n_remaining": 254,
+      "ll_diff_vs_baseline": -0.05225,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-11-W2",
+      "n_remaining": 255,
+      "ll_diff_vs_baseline": -0.05316,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-11-W3",
+      "n_remaining": 251,
+      "ll_diff_vs_baseline": -0.05485,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-11-W4",
+      "n_remaining": 259,
+      "ll_diff_vs_baseline": -0.0529,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-11-W5",
+      "n_remaining": 287,
+      "ll_diff_vs_baseline": -0.05983,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-12-W1",
+      "n_remaining": 267,
+      "ll_diff_vs_baseline": -0.06004,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-12-W2",
+      "n_remaining": 264,
+      "ll_diff_vs_baseline": -0.06329,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "excluded_week": "2026-12-W3",
+      "n_remaining": 302,
+      "ll_diff_vs_baseline": -0.0568,
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    }
+  ],
+  "loo_team_range": {
+    "best_ll_diff": {
+      "excluded_team": "CHI",
+      "n_remaining": 285,
+      "ll_diff_vs_baseline": -0.06492
+    },
+    "worst_ll_diff": {
+      "excluded_team": "SAS",
+      "n_remaining": 282,
+      "ll_diff_vs_baseline": -0.0475
+    },
+    "note": "Model delta stays consistent if best/worst team exclusions have similar ll_diff."
+  },
+  "caveat": "*Kalshi tight pre-Dec-2 uses last_price_dollars (NOT verified T-60 min executable ask). All simulated strategy rows are research diagnostics only \u2014 bet surface remains LOCKED pending >=100 forward resolved games."
+}

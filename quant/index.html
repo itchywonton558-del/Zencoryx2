@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Executive Summary · Zencoryx2 Quant Lab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span>Zencoryx2 Quant Lab</div>
+      <nav class="nav" aria-label="Quant navigation"><a href="index.html" class="active">Overview</a><a href="audit.html" class="">Forensic Audit</a><a href="walkforward.html" class="">Walk-Forward</a><a href="projection.html" class="">Projections</a><a href="bet.html" class="">Bet Surface</a><a href="parlays.html" class="">Parlays</a><a href="live.html" class="">Live Desk</a><a href="governance.html" class="">Governance</a><a href="data.html" class="">Provenance</a></nav>
+      <div><span class="pill pill-bad">BET: LOCKED</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <section class="hero">
+      <div style="margin-bottom:8px;">
+        <span class="pill pill-bad">GO / NO-GO: NO-GO (LIVE BETS LOCKED)</span>
+        <span class="pill pill-ok">383 / 383 OFFICIAL FINALS MATCHED</span>
+        <span class="pill pill-warn">H1 CLOSE-PRICE EDGE FALSIFIED</span>
+      </div>
+      <h1>Executive Summary — Forensic NBA × Kalshi Quant Audit</h1>
+      <p>Independent, leak-free audit and expanding-window walk-forward suite built directly from committed official NBA box scores (<code>nbaref/data/box/*.json</code>), injury report PDFs, and Kalshi DEMO market histories. <strong>Bottom line:</strong> Both independent estimators clearly beat baseline out-of-sample (<code>n=304</code>), yet neither beats tight Kalshi market prices yet — and the repo's prior <code>H1_report.md</code> discovery cell (<code>z=+2.71</code>) is falsified as a <code>2026-12-02</code> regime switch mixing live/garbage-time prints. The bet surface remains <strong>fail-closed LOCKED</strong> until ≥100 forward T−60m asks verify edge and the exposed demo Ed25519 key is rotated.</p>
+    </section>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Official Reconciliation</div>
+        <div class="kpi-value">383/383</div>
+        <div class="kpi-sub">766 markets · 0 mismatches · 3 premature Dec 17 demo settlements</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">E2 Poss×PPP OOS Log Loss</div>
+        <div class="kpi-value">0.6370</div>
+        <div class="kpi-sub">vs 0.6950 baseline (Holm p=0.0000) · Totals MAE 14.68 vs 15.18</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Blend vs Kalshi Tight*</div>
+        <div class="kpi-value">+0.0862</div>
+        <div class="kpi-sub">Market leads by 0.086 nats (n=153); box-only models lose −6.3¢ to −12.6¢ net</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Parlay Mispricing Peak</div>
+        <div class="kpi-value">+11.97¢</div>
+        <div class="kpi-sub">PTS vs FG3M (ρ=+0.683, n=5,850)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Validation Gates</div>
+        <div class="kpi-value">4/8</div>
+        <div class="kpi-sub">Ledger 18 entries intact · Bet surface LOCKED</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Demo Account Snapshot</div>
+        <div class="kpi-value">$2567.3326</div>
+        <div class="kpi-sub">Play money (BTC only) · Paper sim $1,000 (0 trades)</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Headline Audit Findings</h2>
+        <p class="card-sub">Every claim below is backed by reproducible Python 3.11 stdlib output and official primary URLs.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Finding</th><th>Evidence</th><th>Impact</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Exact Dec 2 Regime Switch</strong></td><td>Extreme share jumps 12.5% → 100%, Brier 0.211 → 0.0004</td><td><span class="pill pill-bad">Invalidates H1</span></td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&amp;status=settled" target="_blank" rel="noopener">Kalshi API</a></td></tr>
+            <tr><td><strong>Premature Demo Settlements</strong></td><td>3 Dec 17 games finalized on Dec 15</td><td><span class="pill pill-bad">Block Auto-Settle</span></td><td><a href="https://www.nba.com/schedule" target="_blank" rel="noopener">NBA Schedule</a></td></tr>
+            <tr><td><strong>Dual-Estimator Real Skill</strong></td><td>E1 −0.054, E2 −0.058 log-loss vs home-win base</td><td><span class="pill pill-ok">Verified OOS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">NBA Stats</a></td></tr>
+            <tr><td><strong>Market Still Beats Box-Only</strong></td><td>Kalshi tight 0.545 vs Blend 0.632 (Δ +0.086 nats)</td><td><span class="pill pill-warn">Needs Lineup Signal</span></td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&amp;status=settled" target="_blank" rel="noopener">Kalshi API</a></td></tr>
+            <tr><td><strong>Key Rotation Required</strong></td><td>Public repo history retains old demo Ed25519 key</td><td><span class="pill pill-bad">Critical QF-01</span></td><td><a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi Docs</a></td></tr>
+            <tr><td><strong>Stale Allowlist Tightened</strong></td><td>2 clean files removed from SECRET_ALLOWLIST</td><td><span class="pill pill-ok">Fixed</span></td><td><a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener">Repo</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="card">
+        <h2>Explore Quant Lab Surfaces</h2>
+        <p class="card-sub">Strict separation between publish-safe projections, gated bets, audit forensics, and live microstructure.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Page</th><th>Purpose</th><th>Surface Status</th><th>Link</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Forensic Audit</strong></td><td>766/766 match, Dec 2 regime jump, H1 falsification, spread/total audit</td><td><span class="pill pill-warn">Complete</span></td><td><a href="audit.html" target="_blank" rel="noopener">Open Audit</a></td></tr>
+            <tr><td><strong>Walk-Forward</strong></td><td>304-game E1/E2 expanding test, block CI, Holm, LOO, stress ROI</td><td><span class="pill pill-ok">Verified</span></td><td><a href="walkforward.html" target="_blank" rel="noopener">Open Backtest</a></td></tr>
+            <tr><td><strong>Projections</strong></td><td>Dec 16–18 slate, headline |E1−E2|, 240.0 min redistribution, luck gate</td><td><span class="pill pill-ok">Safe to Publish</span></td><td><a href="projection.html" target="_blank" rel="noopener">Open Projections</a></td></tr>
+            <tr><td><strong>Bet Surface</strong></td><td>8 gates, 5 frozen SHA-256 pre-regs, WebCrypto ledger verifier</td><td><span class="pill pill-bad">LOCKED</span></td><td><a href="bet.html" target="_blank" rel="noopener">Open Bet Gate</a></td></tr>
+            <tr><td><strong>Parlays Lab</strong></td><td>Measured ρ Gaussian copula calculator vs naive product &amp; KXMVE M=2 fee</td><td><span class="pill pill-warn">Blocked Live</span></td><td><a href="parlays.html" target="_blank" rel="noopener">Open Parlays</a></td></tr>
+            <tr><td><strong>Live Desk</strong></td><td>Windowed price chart, depth ladder, 79 ≥$0.10 moves, CORS refresh</td><td><span class="pill pill-accent">Read-Only</span></td><td><a href="live.html" target="_blank" rel="noopener">Open Live Desk</a></td></tr>
+            <tr><td><strong>Governance</strong></td><td>7 tools matrix, 7 flags, Q&amp;A, suggestions</td><td><span class="pill pill-neutral">Documented</span></td><td><a href="governance.html" target="_blank" rel="noopener">Open Governance</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </div>
+    
+    <footer class="footer">
+      <div>Generated from committed SHA-256 verified snapshots (<code>2026-12-16T16:00:00Z</code>) · Zero external CDNs · Zero hardcoded secrets.</div>
+      <div><a href="../index.html">← Root Hub</a> · <a href="../mission/index.html">Mission Desk</a> · <a href="../kalshi-live.html">Kalshi Live</a></div>
+    </footer>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
