@@ -3,18 +3,18 @@
   "url": "derived",
   "method": "DERIVE",
   "status": 200,
-  "retrieved_at": "2026-12-16T08:49:21Z",
+  "retrieved_at": "2026-12-16T15:51:13Z",
   "response_sha256": "",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
-  "generated_at": "2026-12-16T08:49:21Z",
+  "generated_at": "2026-12-16T15:51:13Z",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
   "open_event_count": 4000,
   "nba_event_count": 11,
   "nba_market_count": 41,
-  "settled_nba_market_count": 13021,
-  "settled_with_result_count": 12953,
+  "settled_nba_market_count": 12869,
+  "settled_with_result_count": 12801,
   "events": [
    {
     "event_ticker": "KXNBASTADIUM-30MAY01PHI",
@@ -931,6 +931,6 @@
    "fills: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills -> HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}",
    "settlements: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/settlements -> HTTP 401: {\"error\":{\"code\":\"token_authentication_failure\",\"message\":\"token authentication failure\"}}"
   ],
-  "elapsed_s": 87.1
+  "elapsed_s": 81.6
  }
 }

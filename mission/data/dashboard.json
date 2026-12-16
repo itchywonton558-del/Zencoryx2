@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-16T15:52:09.474011Z",
+  "generated_at": "2026-12-16T15:53:57.417459Z",
   "season": "2026-27",
   "surface_projection": "OPEN (estimates with provenance)",
   "surface_bet": "LOCKED — publishable strategies: 0",
@@ -8,17 +8,17 @@
   "preregistration_sha256": "033ecddf34cb6c83676d9b3959683ae57597b7bd61710e15803ec33bc34ee8ec",
   "ledger_verify": {
    "ok": true,
-   "entries": 9,
-   "head_hash": "62efa432217993481dd683c72f7656c293dfda68603f7a52b7682383c06a27ca"
+   "entries": 18,
+   "head_hash": "befe65b3fe41a09ef3264e035324f178297c79f1b9e3d0aeaeb58a37b39083e5"
   },
-  "ledger_appended_this_build": 9
+  "ledger_appended_this_build": 0
  },
  "freshness": [
   {
    "label": "NBA site bundle (standings/stats/projections/injuries)",
    "file": "data/site_bundle.json",
    "retrieved_at": "2026-12-16T06:53:38Z",
-   "age_hours_at_build": 8.98,
+   "age_hours_at_build": 9.01,
    "fresh_36h": true,
    "source_url": null
   },
@@ -26,15 +26,15 @@
    "label": "Kalshi desk markets snapshot",
    "file": "desk/data/markets.json",
    "retrieved_at": "2026-12-16T08:06:47Z",
-   "age_hours_at_build": 7.76,
+   "age_hours_at_build": 7.79,
    "fresh_36h": true,
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
   },
   {
    "label": "Kalshi shadow quotes/trades",
    "file": "data/shadow_trades.json",
-   "retrieved_at": "2026-12-16T08:37:21.637612Z",
-   "age_hours_at_build": 7.25,
+   "retrieved_at": "2026-12-16T15:51:09.534922Z",
+   "age_hours_at_build": 0.05,
    "fresh_36h": true,
    "source_url": null
   },
@@ -42,7 +42,7 @@
    "label": "Kalshi desk candlestick series",
    "file": "desk/data/series.json",
    "retrieved_at": "2026-12-16T08:11:44Z",
-   "age_hours_at_build": 7.67,
+   "age_hours_at_build": 7.7,
    "fresh_36h": true,
    "source_url": null
   }
@@ -50,11 +50,11 @@
  "counts": {
   "markets": 62,
   "tickers_with_price_history": 60,
-  "price_points": 3100,
-  "jumps_ge_0_10": 71,
+  "price_points": 4101,
+  "jumps_ge_0_10": 79,
   "projections": 13,
   "verified_finals": 5,
-  "paper_open": 9,
+  "paper_open": 18,
   "paper_settled": 0
  },
  "topics": [
@@ -69,18 +69,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.41,
-   "yes_ask": 0.42,
+   "yes_bid": 0.38,
+   "yes_ask": 0.4,
    "no_bid": 0.58,
    "no_ask": 0.6,
-   "mid": 0.415,
+   "mid": 0.39,
    "yes_bid_size": 376.46,
    "yes_ask_size": 21.37,
    "volume": 320.63,
    "volume_24h": 149.63,
    "open_interest": 177.63,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -92,18 +92,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.59,
-   "yes_ask": 0.6,
+   "yes_bid": 0.6,
+   "yes_ask": 0.62,
    "no_bid": 0.4,
    "no_ask": 0.41,
-   "mid": 0.595,
+   "mid": 0.61,
    "yes_bid_size": 709.41,
    "yes_ask_size": 709.41,
    "volume": 237.0,
    "volume_24h": 52.0,
    "open_interest": 66.0,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -116,17 +116,17 @@
    "status": "active",
    "result": "",
    "yes_bid": 0.4,
-   "yes_ask": 0.43,
+   "yes_ask": 0.41,
    "no_bid": 0.59,
    "no_ask": 0.6,
-   "mid": 0.415,
+   "mid": 0.405,
    "yes_bid_size": 533.52,
    "yes_ask_size": 532.52,
    "volume": 325.95,
    "volume_24h": 141.95,
    "open_interest": 199.95,
    "close_time": "2026-12-19T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -138,18 +138,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.57,
+   "yes_bid": 0.59,
    "yes_ask": 0.6,
    "no_bid": 0.4,
    "no_ask": 0.41,
-   "mid": 0.585,
+   "mid": 0.595,
    "yes_bid_size": 549.73,
    "yes_ask_size": 549.73,
    "volume": 455.0,
    "volume_24h": 172.0,
    "open_interest": 182.0,
    "close_time": "2026-12-19T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -161,18 +161,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.48,
-   "yes_ask": 0.49,
+   "yes_bid": 0.4,
+   "yes_ask": 0.41,
    "no_bid": 0.51,
    "no_ask": 0.52,
-   "mid": 0.485,
+   "mid": 0.405,
    "yes_bid_size": 301.32,
    "yes_ask_size": 278.55,
    "volume": 9140.27,
    "volume_24h": 8285.63,
    "open_interest": 466.55,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -184,18 +184,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.52,
-   "yes_ask": 0.53,
+   "yes_bid": 0.6,
+   "yes_ask": 0.61,
    "no_bid": 0.47,
    "no_ask": 0.48,
-   "mid": 0.525,
+   "mid": 0.605,
    "yes_bid_size": 183.33,
    "yes_ask_size": 173.65,
    "volume": 8191.15,
    "volume_24h": 7470.9,
    "open_interest": 747.37,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -207,18 +207,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.56,
-   "yes_ask": 0.59,
+   "yes_bid": 0.57,
+   "yes_ask": 0.6,
    "no_bid": 0.41,
    "no_ask": 0.43,
-   "mid": 0.575,
+   "mid": 0.585,
    "yes_bid_size": 462.73,
    "yes_ask_size": 462.73,
    "volume": 1214.0,
    "volume_24h": 21.0,
    "open_interest": 277.0,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -231,17 +231,17 @@
    "status": "active",
    "result": "",
    "yes_bid": 0.41,
-   "yes_ask": 0.44,
+   "yes_ask": 0.43,
    "no_bid": 0.56,
    "no_ask": 0.59,
-   "mid": 0.425,
+   "mid": 0.42,
    "yes_bid_size": 367.25,
    "yes_ask_size": 389.39,
    "volume": 892.0,
    "volume_24h": 29.0,
    "open_interest": 157.0,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -253,18 +253,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.42,
+   "yes_bid": 0.41,
    "yes_ask": 0.44,
    "no_bid": 0.56,
    "no_ask": 0.58,
-   "mid": 0.43,
+   "mid": 0.425,
    "yes_bid_size": 281.96,
    "yes_ask_size": 254.96,
    "volume": 250.04,
    "volume_24h": 163.04,
    "open_interest": 158.04,
    "close_time": "2026-12-19T02:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -276,18 +276,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.56,
-   "yes_ask": 0.58,
+   "yes_bid": 0.57,
+   "yes_ask": 0.59,
    "no_bid": 0.42,
    "no_ask": 0.44,
-   "mid": 0.57,
+   "mid": 0.58,
    "yes_bid_size": 338.51,
    "yes_ask_size": 337.51,
    "volume": 188.71,
    "volume_24h": 123.71,
    "open_interest": 163.71,
    "close_time": "2026-12-19T02:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -299,18 +299,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.44,
-   "yes_ask": 0.45,
+   "yes_bid": 0.46,
+   "yes_ask": 0.47,
    "no_bid": 0.55,
    "no_ask": 0.56,
-   "mid": 0.445,
+   "mid": 0.465,
    "yes_bid_size": 768.83,
    "yes_ask_size": 768.83,
    "volume": 123.0,
    "volume_24h": 6.0,
    "open_interest": 19.0,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -322,18 +322,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.54,
-   "yes_ask": 0.55,
+   "yes_bid": 0.53,
+   "yes_ask": 0.54,
    "no_bid": 0.45,
    "no_ask": 0.46,
-   "mid": 0.545,
+   "mid": 0.535,
    "yes_bid_size": 416.96,
    "yes_ask_size": 416.96,
    "volume": 279.0,
    "volume_24h": 22.0,
    "open_interest": 51.0,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -356,7 +356,7 @@
    "volume_24h": 5.0,
    "open_interest": 106.0,
    "close_time": "2026-12-19T01:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -379,7 +379,7 @@
    "volume_24h": 26.0,
    "open_interest": 192.18,
    "close_time": "2026-12-19T01:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -402,7 +402,7 @@
    "volume_24h": 22.0,
    "open_interest": 25.0,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -415,17 +415,17 @@
    "status": "active",
    "result": "",
    "yes_bid": 0.68,
-   "yes_ask": 0.69,
+   "yes_ask": 0.7,
    "no_bid": 0.31,
    "no_ask": 0.32,
-   "mid": 0.685,
+   "mid": 0.69,
    "yes_bid_size": 319.44,
    "yes_ask_size": 181.44,
    "volume": 636.26,
    "volume_24h": 182.0,
    "open_interest": 373.26,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -448,7 +448,7 @@
    "volume_24h": 629.62,
    "open_interest": 651.62,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -471,7 +471,7 @@
    "volume_24h": 19.0,
    "open_interest": 28.0,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -494,7 +494,7 @@
    "volume_24h": 14870.77,
    "open_interest": 4015.12,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -517,7 +517,7 @@
    "volume_24h": 16895.99,
    "open_interest": 4746.89,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -529,18 +529,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.51,
-   "yes_ask": 0.52,
+   "yes_bid": 0.47,
+   "yes_ask": 0.48,
    "no_bid": 0.48,
    "no_ask": 0.49,
-   "mid": 0.515,
+   "mid": 0.475,
    "yes_bid_size": 41.04,
    "yes_ask_size": 166.69,
    "volume": 49837.44,
    "volume_24h": 49395.38,
    "open_interest": 1648.05,
    "close_time": "2026-12-19T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -552,18 +552,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.47,
-   "yes_ask": 0.49,
+   "yes_bid": 0.51,
+   "yes_ask": 0.52,
    "no_bid": 0.51,
    "no_ask": 0.52,
-   "mid": 0.48,
+   "mid": 0.515,
    "yes_bid_size": 26.61,
    "yes_ask_size": 84.87,
    "volume": 53355.7,
    "volume_24h": 52990.18,
    "open_interest": 719.36,
    "close_time": "2026-12-19T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -575,18 +575,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.52,
-   "yes_ask": 0.53,
+   "yes_bid": 0.49,
+   "yes_ask": 0.51,
    "no_bid": 0.47,
    "no_ask": 0.48,
-   "mid": 0.525,
+   "mid": 0.5,
    "yes_bid_size": 334.32,
    "yes_ask_size": 334.32,
    "volume": 408.0,
    "volume_24h": 173.0,
    "open_interest": 234.0,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -598,18 +598,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.47,
-   "yes_ask": 0.48,
+   "yes_bid": 0.49,
+   "yes_ask": 0.51,
    "no_bid": 0.52,
    "no_ask": 0.53,
-   "mid": 0.475,
+   "mid": 0.5,
    "yes_bid_size": 566.02,
    "yes_ask_size": 566.02,
    "volume": 42.0,
    "volume_24h": 1.0,
    "open_interest": 6.0,
    "close_time": "2026-12-19T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -621,18 +621,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.83,
-   "yes_ask": 0.84,
+   "yes_bid": 0.82,
+   "yes_ask": 0.83,
    "no_bid": 0.16,
    "no_ask": 0.18,
-   "mid": 0.835,
+   "mid": 0.825,
    "yes_bid_size": 380.81,
    "yes_ask_size": 327.15,
    "volume": 95892.57,
    "volume_24h": 93858.73,
    "open_interest": 1385.46,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -644,18 +644,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.16,
-   "yes_ask": 0.17,
+   "yes_bid": 0.17,
+   "yes_ask": 0.18,
    "no_bid": 0.82,
    "no_ask": 0.84,
-   "mid": 0.165,
+   "mid": 0.175,
    "yes_bid_size": 329.6,
    "yes_ask_size": 309.56,
    "volume": 96483.15,
    "volume_24h": 95139.13,
    "open_interest": 2901.12,
    "close_time": "2026-12-19T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -667,18 +667,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.21,
-   "yes_ask": 0.23,
+   "yes_bid": 0.2,
+   "yes_ask": 0.22,
    "no_bid": 0.78,
    "no_ask": 0.79,
-   "mid": 0.22,
+   "mid": 0.21,
    "yes_bid_size": 558.04,
    "yes_ask_size": 558.04,
    "volume": 84.0,
    "volume_24h": 57.0,
    "open_interest": 76.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -701,7 +701,7 @@
    "volume_24h": 55.0,
    "open_interest": 27.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -724,7 +724,7 @@
    "volume_24h": 21.0,
    "open_interest": 22.0,
    "close_time": "2026-12-21T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -737,17 +737,17 @@
    "status": "active",
    "result": "",
    "yes_bid": 0.57,
-   "yes_ask": 0.61,
+   "yes_ask": 0.6,
    "no_bid": 0.39,
    "no_ask": 0.43,
-   "mid": 0.59,
+   "mid": 0.585,
    "yes_bid_size": 694.59,
    "yes_ask_size": 694.59,
    "volume": 46.0,
    "volume_24h": 32.0,
    "open_interest": 46.0,
    "close_time": "2026-12-21T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -759,18 +759,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.46,
-   "yes_ask": 0.49,
+   "yes_bid": 0.45,
+   "yes_ask": 0.47,
    "no_bid": 0.51,
    "no_ask": 0.54,
-   "mid": 0.475,
+   "mid": 0.46,
    "yes_bid_size": 429.26,
    "yes_ask_size": 429.26,
    "volume": 54.0,
    "volume_24h": 26.0,
    "open_interest": 40.0,
    "close_time": "2026-12-21T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -793,7 +793,7 @@
    "volume_24h": 15.0,
    "open_interest": 14.0,
    "close_time": "2026-12-21T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -806,19 +806,19 @@
    "status": "active",
    "result": "",
    "yes_bid": 0.61,
-   "yes_ask": 0.63,
+   "yes_ask": 0.62,
    "no_bid": 0.37,
    "no_ask": 0.39,
-   "mid": 0.62,
+   "mid": 0.615,
    "yes_bid_size": 318.32,
    "yes_ask_size": 318.32,
    "volume": 97.0,
    "volume_24h": 76.0,
    "open_interest": 35.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-15T01:36:18.98064Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC18HOUMEM-MEM",
@@ -839,7 +839,7 @@
    "volume_24h": 80.0,
    "open_interest": 30.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -862,7 +862,7 @@
    "volume_24h": 58.0,
    "open_interest": 60.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -885,9 +885,9 @@
    "volume_24h": 3.0,
    "open_interest": 4.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-15T00:36:12.634076Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
@@ -897,18 +897,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.41,
-   "yes_ask": 0.46,
+   "yes_bid": 0.42,
+   "yes_ask": 0.47,
    "no_bid": 0.55,
    "no_ask": 0.59,
-   "mid": 0.435,
+   "mid": 0.445,
    "yes_bid_size": 372.72,
    "yes_ask_size": 372.72,
    "volume": 102.0,
    "volume_24h": 76.0,
    "open_interest": 44.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -920,18 +920,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.55,
+   "yes_bid": 0.56,
    "yes_ask": 0.58,
    "no_bid": 0.42,
    "no_ask": 0.45,
-   "mid": 0.565,
+   "mid": 0.57,
    "yes_bid_size": 428.64,
    "yes_ask_size": 428.64,
    "volume": 34.0,
    "volume_24h": 15.0,
    "open_interest": 8.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -954,7 +954,7 @@
    "volume_24h": 16.0,
    "open_interest": 10.0,
    "close_time": "2026-12-21T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -977,7 +977,7 @@
    "volume_24h": 13.0,
    "open_interest": 11.0,
    "close_time": "2026-12-21T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1000,7 +1000,7 @@
    "volume_24h": 0.0,
    "open_interest": 3.0,
    "close_time": "2026-12-21T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1012,18 +1012,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.61,
+   "yes_bid": 0.62,
    "yes_ask": 0.65,
    "no_bid": 0.35,
    "no_ask": 0.38,
-   "mid": 0.63,
+   "mid": 0.635,
    "yes_bid_size": 514.51,
    "yes_ask_size": 514.51,
    "volume": 181.22,
    "volume_24h": 177.22,
    "open_interest": 173.22,
    "close_time": "2026-12-21T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1035,18 +1035,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.34,
+   "yes_bid": 0.35,
    "yes_ask": 0.36,
    "no_bid": 0.64,
    "no_ask": 0.66,
-   "mid": 0.35,
+   "mid": 0.355,
    "yes_bid_size": 527.23,
    "yes_ask_size": 527.23,
    "volume": 50.0,
    "volume_24h": 34.0,
    "open_interest": 28.0,
    "close_time": "2026-12-21T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1058,18 +1058,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.65,
-   "yes_ask": 0.66,
+   "yes_bid": 0.63,
+   "yes_ask": 0.65,
    "no_bid": 0.34,
    "no_ask": 0.35,
-   "mid": 0.655,
+   "mid": 0.64,
    "yes_bid_size": 660.6,
    "yes_ask_size": 660.6,
    "volume": 47.0,
    "volume_24h": 26.0,
    "open_interest": 30.0,
    "close_time": "2026-12-21T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1092,9 +1092,9 @@
    "volume_24h": 21.0,
    "open_interest": 7.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-15T00:36:12.634076Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC18PHXMIL-PHX",
@@ -1115,9 +1115,9 @@
    "volume_24h": 33.0,
    "open_interest": 14.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-15T00:36:12.634076Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC18SACNOP-NOP",
@@ -1127,20 +1127,20 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.68,
+   "yes_bid": 0.69,
    "yes_ask": 0.71,
    "no_bid": 0.29,
    "no_ask": 0.32,
-   "mid": 0.695,
+   "mid": 0.7,
    "yes_bid_size": 763.0,
    "yes_ask_size": 763.0,
    "volume": 50.0,
    "volume_24h": 50.0,
    "open_interest": 15.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-15T01:36:18.98064Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC18SACNOP-SAC",
@@ -1161,7 +1161,7 @@
    "volume_24h": 61.0,
    "open_interest": 5.0,
    "close_time": "2026-12-21T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1173,18 +1173,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.75,
-   "yes_ask": 0.77,
+   "yes_bid": 0.77,
+   "yes_ask": 0.79,
    "no_bid": 0.23,
    "no_ask": 0.25,
-   "mid": 0.76,
+   "mid": 0.78,
    "yes_bid_size": 362.1,
    "yes_ask_size": 353.1,
    "volume": 73.0,
    "volume_24h": 33.0,
    "open_interest": 53.0,
    "close_time": "2026-12-21T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1196,18 +1196,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.23,
-   "yes_ask": 0.25,
+   "yes_bid": 0.22,
+   "yes_ask": 0.23,
    "no_bid": 0.75,
    "no_ask": 0.77,
-   "mid": 0.24,
+   "mid": 0.225,
    "yes_bid_size": 253.86,
    "yes_ask_size": 253.86,
    "volume": 36.0,
    "volume_24h": 29.0,
    "open_interest": 24.0,
    "close_time": "2026-12-21T00:30:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1230,9 +1230,9 @@
    "volume_24h": 42.0,
    "open_interest": 26.0,
    "close_time": "2026-12-22T01:00:00Z",
-   "updated_time": "2026-12-16T00:36:30.816556Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC19CHIDAL-DAL",
@@ -1242,18 +1242,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.64,
-   "yes_ask": 0.68,
+   "yes_bid": 0.63,
+   "yes_ask": 0.66,
    "no_bid": 0.32,
    "no_ask": 0.36,
-   "mid": 0.66,
+   "mid": 0.645,
    "yes_bid_size": 528.92,
    "yes_ask_size": 528.92,
    "volume": 55.0,
    "volume_24h": 55.0,
    "open_interest": 37.0,
    "close_time": "2026-12-22T01:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1265,18 +1265,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.46,
+   "yes_bid": 0.52,
    "yes_ask": 0.55,
    "no_bid": 0.45,
    "no_ask": 0.54,
-   "mid": 0.505,
+   "mid": 0.535,
    "yes_bid_size": 664.47,
    "yes_ask_size": 664.47,
    "volume": 348.0,
    "volume_24h": 348.0,
    "open_interest": 44.0,
    "close_time": "2026-12-22T02:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1288,20 +1288,20 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.4,
-   "yes_ask": 0.5,
+   "yes_bid": 0.44,
+   "yes_ask": 0.48,
    "no_bid": 0.5,
    "no_ask": 0.6,
-   "mid": 0.45,
+   "mid": 0.46,
    "yes_bid_size": 435.93,
    "yes_ask_size": 435.93,
    "volume": 407.0,
    "volume_24h": 407.0,
    "open_interest": 35.0,
    "close_time": "2026-12-22T02:00:00Z",
-   "updated_time": "2026-12-16T03:06:03.177378Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC19ORLATL-ATL",
@@ -1311,18 +1311,18 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.52,
-   "yes_ask": 0.6,
+   "yes_bid": 0.55,
+   "yes_ask": 0.62,
    "no_bid": 0.4,
    "no_ask": 0.48,
-   "mid": 0.56,
+   "mid": 0.585,
    "yes_bid_size": 568.73,
    "yes_ask_size": 568.73,
    "volume": 79.0,
    "volume_24h": 79.0,
    "open_interest": 11.0,
    "close_time": "2026-12-22T00:00:00Z",
-   "updated_time": "2026-12-16T08:37:21.637617+00:00",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
    "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
@@ -1345,9 +1345,9 @@
    "volume_24h": 30.0,
    "open_interest": 18.0,
    "close_time": "2026-12-22T00:00:00Z",
-   "updated_time": "2026-12-16T00:36:30.816556Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
@@ -1357,20 +1357,20 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.27,
-   "yes_ask": 0.36,
+   "yes_bid": 0.28,
+   "yes_ask": 0.38,
    "no_bid": 0.64,
    "no_ask": 0.73,
-   "mid": 0.315,
+   "mid": 0.33,
    "yes_bid_size": 536.3,
    "yes_ask_size": 536.3,
    "volume": 265.0,
    "volume_24h": 265.0,
    "open_interest": 29.0,
    "close_time": "2026-12-21T23:00:00Z",
-   "updated_time": "2026-12-15T23:36:15.259898Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
@@ -1380,20 +1380,20 @@
    "topic": "NBA Game — moneyline",
    "status": "active",
    "result": "",
-   "yes_bid": 0.6,
+   "yes_bid": 0.59,
    "yes_ask": 0.69,
    "no_bid": 0.31,
    "no_ask": 0.4,
-   "mid": 0.645,
+   "mid": 0.64,
    "yes_bid_size": 470.35,
    "yes_ask_size": 470.35,
    "volume": 348.0,
    "volume_24h": 348.0,
    "open_interest": 38.0,
    "close_time": "2026-12-21T23:00:00Z",
-   "updated_time": "2026-12-15T23:36:15.259898Z",
+   "updated_time": "2026-12-16T15:51:09.534931+00:00",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
-   "provenance": "desk/data/markets.json (Kalshi demo public markets)"
+   "provenance": "merged: desk/data/markets.json sizes + data/shadow_trades.json latest quotes (newer bid/ask)"
   },
   {
    "ticker": "KXNBAGAME-26DEC20INDLAC-IND",
@@ -2241,6 +2241,338 @@
    [
     1797410240,
     0.16
+   ],
+   [
+    1797435032,
+    0.16
+   ],
+   [
+    1797435042,
+    0.16
+   ],
+   [
+    1797435047,
+    0.16
+   ],
+   [
+    1797435053,
+    0.18
+   ],
+   [
+    1797435063,
+    0.18
+   ],
+   [
+    1797435073,
+    0.18
+   ],
+   [
+    1797435078,
+    0.18
+   ],
+   [
+    1797435103,
+    0.16
+   ],
+   [
+    1797435108,
+    0.16
+   ],
+   [
+    1797435118,
+    0.16
+   ],
+   [
+    1797435123,
+    0.16
+   ],
+   [
+    1797435138,
+    0.18
+   ],
+   [
+    1797435183,
+    0.16
+   ],
+   [
+    1797435193,
+    0.16
+   ],
+   [
+    1797435198,
+    0.18
+   ],
+   [
+    1797435208,
+    0.16
+   ],
+   [
+    1797435218,
+    0.18
+   ],
+   [
+    1797435223,
+    0.16
+   ],
+   [
+    1797435233,
+    0.18
+   ],
+   [
+    1797435243,
+    0.16
+   ],
+   [
+    1797435258,
+    0.18
+   ],
+   [
+    1797435273,
+    0.18
+   ],
+   [
+    1797435299,
+    0.18
+   ],
+   [
+    1797435319,
+    0.18
+   ],
+   [
+    1797435374,
+    0.17
+   ],
+   [
+    1797435384,
+    0.16
+   ],
+   [
+    1797435389,
+    0.16
+   ],
+   [
+    1797435394,
+    0.18
+   ],
+   [
+    1797435404,
+    0.16
+   ],
+   [
+    1797435414,
+    0.16
+   ],
+   [
+    1797435434,
+    0.18
+   ],
+   [
+    1797435439,
+    0.18
+   ],
+   [
+    1797435449,
+    0.16
+   ],
+   [
+    1797435464,
+    0.18
+   ],
+   [
+    1797435479,
+    0.16
+   ],
+   [
+    1797435489,
+    0.16
+   ],
+   [
+    1797435494,
+    0.16
+   ],
+   [
+    1797435524,
+    0.16
+   ],
+   [
+    1797435554,
+    0.16
+   ],
+   [
+    1797435559,
+    0.18
+   ],
+   [
+    1797435574,
+    0.18
+   ],
+   [
+    1797435589,
+    0.18
+   ],
+   [
+    1797435609,
+    0.18
+   ],
+   [
+    1797435614,
+    0.17
+   ],
+   [
+    1797435639,
+    0.17
+   ],
+   [
+    1797435645,
+    0.17
+   ],
+   [
+    1797435674,
+    0.18
+   ],
+   [
+    1797435684,
+    0.17
+   ],
+   [
+    1797435699,
+    0.17
+   ],
+   [
+    1797435710,
+    0.18
+   ],
+   [
+    1797435715,
+    0.18
+   ],
+   [
+    1797435735,
+    0.18
+   ],
+   [
+    1797435750,
+    0.18
+   ],
+   [
+    1797435770,
+    0.18
+   ],
+   [
+    1797435805,
+    0.17
+   ],
+   [
+    1797435810,
+    0.17
+   ],
+   [
+    1797435835,
+    0.18
+   ],
+   [
+    1797435845,
+    0.17
+   ],
+   [
+    1797435860,
+    0.18
+   ],
+   [
+    1797435865,
+    0.18
+   ],
+   [
+    1797435891,
+    0.17
+   ],
+   [
+    1797435900,
+    0.17
+   ],
+   [
+    1797435936,
+    0.18
+   ],
+   [
+    1797435980,
+    0.17
+   ],
+   [
+    1797436010,
+    0.17
+   ],
+   [
+    1797436026,
+    0.18
+   ],
+   [
+    1797436031,
+    0.17
+   ],
+   [
+    1797436056,
+    0.17
+   ],
+   [
+    1797436066,
+    0.18
+   ],
+   [
+    1797436076,
+    0.17
+   ],
+   [
+    1797436086,
+    0.18
+   ],
+   [
+    1797436096,
+    0.17
+   ],
+   [
+    1797436106,
+    0.18
+   ],
+   [
+    1797436116,
+    0.18
+   ],
+   [
+    1797436126,
+    0.18
+   ],
+   [
+    1797436136,
+    0.18
+   ],
+   [
+    1797436141,
+    0.17
+   ],
+   [
+    1797436146,
+    0.18
+   ],
+   [
+    1797436166,
+    0.17
+   ],
+   [
+    1797436171,
+    0.17
+   ],
+   [
+    1797436191,
+    0.17
+   ],
+   [
+    1797436206,
+    0.18
+   ],
+   [
+    1797436238,
+    0.17
    ]
   ],
   "KXNBAGAME-26DEC16WASBOS-BOS": [
@@ -3023,6 +3355,358 @@
    [
     1797410240,
     0.83
+   ],
+   [
+    1797435188,
+    0.84
+   ],
+   [
+    1797435193,
+    0.84
+   ],
+   [
+    1797435203,
+    0.83
+   ],
+   [
+    1797435208,
+    0.83
+   ],
+   [
+    1797435213,
+    0.83
+   ],
+   [
+    1797435243,
+    0.83
+   ],
+   [
+    1797435263,
+    0.83
+   ],
+   [
+    1797435299,
+    0.84
+   ],
+   [
+    1797435303,
+    0.83
+   ],
+   [
+    1797435308,
+    0.83
+   ],
+   [
+    1797435313,
+    0.84
+   ],
+   [
+    1797435329,
+    0.84
+   ],
+   [
+    1797435334,
+    0.83
+   ],
+   [
+    1797435344,
+    0.83
+   ],
+   [
+    1797435349,
+    0.83
+   ],
+   [
+    1797435359,
+    0.84
+   ],
+   [
+    1797435369,
+    0.84
+   ],
+   [
+    1797435374,
+    0.84
+   ],
+   [
+    1797435389,
+    0.83
+   ],
+   [
+    1797435399,
+    0.83
+   ],
+   [
+    1797435424,
+    0.84
+   ],
+   [
+    1797435444,
+    0.83
+   ],
+   [
+    1797435449,
+    0.83
+   ],
+   [
+    1797435464,
+    0.83
+   ],
+   [
+    1797435469,
+    0.83
+   ],
+   [
+    1797435474,
+    0.84
+   ],
+   [
+    1797435484,
+    0.84
+   ],
+   [
+    1797435509,
+    0.83
+   ],
+   [
+    1797435514,
+    0.83
+   ],
+   [
+    1797435519,
+    0.84
+   ],
+   [
+    1797435524,
+    0.83
+   ],
+   [
+    1797435534,
+    0.83
+   ],
+   [
+    1797435554,
+    0.83
+   ],
+   [
+    1797435564,
+    0.84
+   ],
+   [
+    1797435569,
+    0.83
+   ],
+   [
+    1797435574,
+    0.83
+   ],
+   [
+    1797435589,
+    0.83
+   ],
+   [
+    1797435594,
+    0.83
+   ],
+   [
+    1797435614,
+    0.84
+   ],
+   [
+    1797435619,
+    0.83
+   ],
+   [
+    1797435639,
+    0.84
+   ],
+   [
+    1797435664,
+    0.83
+   ],
+   [
+    1797435670,
+    0.83
+   ],
+   [
+    1797435680,
+    0.84
+   ],
+   [
+    1797435689,
+    0.83
+   ],
+   [
+    1797435694,
+    0.84
+   ],
+   [
+    1797435704,
+    0.84
+   ],
+   [
+    1797435720,
+    0.83
+   ],
+   [
+    1797435730,
+    0.84
+   ],
+   [
+    1797435745,
+    0.84
+   ],
+   [
+    1797435755,
+    0.83
+   ],
+   [
+    1797435765,
+    0.83
+   ],
+   [
+    1797435770,
+    0.84
+   ],
+   [
+    1797435785,
+    0.83
+   ],
+   [
+    1797435790,
+    0.83
+   ],
+   [
+    1797435800,
+    0.84
+   ],
+   [
+    1797435815,
+    0.84
+   ],
+   [
+    1797435830,
+    0.83
+   ],
+   [
+    1797435841,
+    0.83
+   ],
+   [
+    1797435870,
+    0.83
+   ],
+   [
+    1797435875,
+    0.83
+   ],
+   [
+    1797435880,
+    0.83
+   ],
+   [
+    1797435891,
+    0.82
+   ],
+   [
+    1797435910,
+    0.82
+   ],
+   [
+    1797435920,
+    0.83
+   ],
+   [
+    1797435936,
+    0.83
+   ],
+   [
+    1797435990,
+    0.83
+   ],
+   [
+    1797436016,
+    0.82
+   ],
+   [
+    1797436050,
+    0.82
+   ],
+   [
+    1797436056,
+    0.83
+   ],
+   [
+    1797436071,
+    0.83
+   ],
+   [
+    1797436076,
+    0.82
+   ],
+   [
+    1797436096,
+    0.82
+   ],
+   [
+    1797436106,
+    0.83
+   ],
+   [
+    1797436111,
+    0.83
+   ],
+   [
+    1797436121,
+    0.83
+   ],
+   [
+    1797436136,
+    0.83
+   ],
+   [
+    1797436151,
+    0.82
+   ],
+   [
+    1797436161,
+    0.82
+   ],
+   [
+    1797436166,
+    0.82
+   ],
+   [
+    1797436176,
+    0.82
+   ],
+   [
+    1797436181,
+    0.82
+   ],
+   [
+    1797436186,
+    0.83
+   ],
+   [
+    1797436191,
+    0.82
+   ],
+   [
+    1797436196,
+    0.82
+   ],
+   [
+    1797436201,
+    0.82
+   ],
+   [
+    1797436206,
+    0.82
+   ],
+   [
+    1797436238,
+    0.82
    ]
   ],
   "KXNBAGAME-26DEC16SASTOR-TOR": [
@@ -3693,6 +4377,302 @@
    [
     1797410240,
     0.47
+   ],
+   [
+    1797436076,
+    0.51
+   ],
+   [
+    1797436077,
+    0.52
+   ],
+   [
+    1797436079,
+    0.51
+   ],
+   [
+    1797436080,
+    0.52
+   ],
+   [
+    1797436084,
+    0.52
+   ],
+   [
+    1797436085,
+    0.52
+   ],
+   [
+    1797436088,
+    0.52
+   ],
+   [
+    1797436090,
+    0.51
+   ],
+   [
+    1797436093,
+    0.52
+   ],
+   [
+    1797436095,
+    0.52
+   ],
+   [
+    1797436096,
+    0.52
+   ],
+   [
+    1797436100,
+    0.52
+   ],
+   [
+    1797436102,
+    0.51
+   ],
+   [
+    1797436103,
+    0.52
+   ],
+   [
+    1797436104,
+    0.51
+   ],
+   [
+    1797436106,
+    0.52
+   ],
+   [
+    1797436107,
+    0.52
+   ],
+   [
+    1797436108,
+    0.52
+   ],
+   [
+    1797436109,
+    0.51
+   ],
+   [
+    1797436110,
+    0.52
+   ],
+   [
+    1797436116,
+    0.51
+   ],
+   [
+    1797436117,
+    0.51
+   ],
+   [
+    1797436122,
+    0.52
+   ],
+   [
+    1797436124,
+    0.51
+   ],
+   [
+    1797436126,
+    0.52
+   ],
+   [
+    1797436131,
+    0.51
+   ],
+   [
+    1797436136,
+    0.52
+   ],
+   [
+    1797436141,
+    0.52
+   ],
+   [
+    1797436143,
+    0.52
+   ],
+   [
+    1797436144,
+    0.51
+   ],
+   [
+    1797436145,
+    0.51
+   ],
+   [
+    1797436150,
+    0.51
+   ],
+   [
+    1797436151,
+    0.52
+   ],
+   [
+    1797436155,
+    0.51
+   ],
+   [
+    1797436158,
+    0.52
+   ],
+   [
+    1797436161,
+    0.52
+   ],
+   [
+    1797436165,
+    0.51
+   ],
+   [
+    1797436166,
+    0.52
+   ],
+   [
+    1797436167,
+    0.51
+   ],
+   [
+    1797436170,
+    0.51
+   ],
+   [
+    1797436171,
+    0.52
+   ],
+   [
+    1797436172,
+    0.52
+   ],
+   [
+    1797436176,
+    0.51
+   ],
+   [
+    1797436178,
+    0.51
+   ],
+   [
+    1797436179,
+    0.51
+   ],
+   [
+    1797436181,
+    0.51
+   ],
+   [
+    1797436187,
+    0.51
+   ],
+   [
+    1797436191,
+    0.52
+   ],
+   [
+    1797436192,
+    0.52
+   ],
+   [
+    1797436195,
+    0.53
+   ],
+   [
+    1797436196,
+    0.52
+   ],
+   [
+    1797436200,
+    0.52
+   ],
+   [
+    1797436202,
+    0.51
+   ],
+   [
+    1797436203,
+    0.51
+   ],
+   [
+    1797436205,
+    0.52
+   ],
+   [
+    1797436207,
+    0.52
+   ],
+   [
+    1797436210,
+    0.51
+   ],
+   [
+    1797436211,
+    0.52
+   ],
+   [
+    1797436212,
+    0.52
+   ],
+   [
+    1797436213,
+    0.51
+   ],
+   [
+    1797436220,
+    0.52
+   ],
+   [
+    1797436225,
+    0.51
+   ],
+   [
+    1797436227,
+    0.51
+   ],
+   [
+    1797436228,
+    0.51
+   ],
+   [
+    1797436229,
+    0.51
+   ],
+   [
+    1797436235,
+    0.52
+   ],
+   [
+    1797436238,
+    0.51
+   ],
+   [
+    1797436239,
+    0.51
+   ],
+   [
+    1797436243,
+    0.52
+   ],
+   [
+    1797436248,
+    0.51
+   ],
+   [
+    1797436250,
+    0.51
+   ],
+   [
+    1797436254,
+    0.52
+   ],
+   [
+    1797436255,
+    0.51
+   ],
+   [
+    1797436258,
+    0.52
    ]
   ],
   "KXNBAGAME-26DEC16SASTOR-SAS": [
@@ -4499,6 +5479,258 @@
    [
     1797410240,
     0.51
+   ],
+   [
+    1797436075,
+    0.47
+   ],
+   [
+    1797436076,
+    0.48
+   ],
+   [
+    1797436080,
+    0.47
+   ],
+   [
+    1797436083,
+    0.47
+   ],
+   [
+    1797436086,
+    0.47
+   ],
+   [
+    1797436088,
+    0.48
+   ],
+   [
+    1797436090,
+    0.47
+   ],
+   [
+    1797436092,
+    0.48
+   ],
+   [
+    1797436094,
+    0.48
+   ],
+   [
+    1797436096,
+    0.48
+   ],
+   [
+    1797436097,
+    0.48
+   ],
+   [
+    1797436103,
+    0.47
+   ],
+   [
+    1797436110,
+    0.47
+   ],
+   [
+    1797436111,
+    0.47
+   ],
+   [
+    1797436113,
+    0.47
+   ],
+   [
+    1797436116,
+    0.48
+   ],
+   [
+    1797436120,
+    0.47
+   ],
+   [
+    1797436121,
+    0.48
+   ],
+   [
+    1797436122,
+    0.47
+   ],
+   [
+    1797436124,
+    0.47
+   ],
+   [
+    1797436126,
+    0.48
+   ],
+   [
+    1797436128,
+    0.48
+   ],
+   [
+    1797436130,
+    0.47
+   ],
+   [
+    1797436132,
+    0.47
+   ],
+   [
+    1797436152,
+    0.47
+   ],
+   [
+    1797436156,
+    0.48
+   ],
+   [
+    1797436157,
+    0.47
+   ],
+   [
+    1797436158,
+    0.48
+   ],
+   [
+    1797436161,
+    0.47
+   ],
+   [
+    1797436166,
+    0.48
+   ],
+   [
+    1797436167,
+    0.47
+   ],
+   [
+    1797436172,
+    0.48
+   ],
+   [
+    1797436175,
+    0.47
+   ],
+   [
+    1797436176,
+    0.48
+   ],
+   [
+    1797436177,
+    0.48
+   ],
+   [
+    1797436178,
+    0.48
+   ],
+   [
+    1797436184,
+    0.48
+   ],
+   [
+    1797436188,
+    0.48
+   ],
+   [
+    1797436191,
+    0.48
+   ],
+   [
+    1797436192,
+    0.47
+   ],
+   [
+    1797436194,
+    0.48
+   ],
+   [
+    1797436200,
+    0.47
+   ],
+   [
+    1797436201,
+    0.48
+   ],
+   [
+    1797436202,
+    0.47
+   ],
+   [
+    1797436205,
+    0.48
+   ],
+   [
+    1797436210,
+    0.47
+   ],
+   [
+    1797436211,
+    0.47
+   ],
+   [
+    1797436218,
+    0.47
+   ],
+   [
+    1797436219,
+    0.48
+   ],
+   [
+    1797436224,
+    0.48
+   ],
+   [
+    1797436227,
+    0.48
+   ],
+   [
+    1797436232,
+    0.48
+   ],
+   [
+    1797436234,
+    0.48
+   ],
+   [
+    1797436237,
+    0.47
+   ],
+   [
+    1797436238,
+    0.47
+   ],
+   [
+    1797436239,
+    0.48
+   ],
+   [
+    1797436241,
+    0.48
+   ],
+   [
+    1797436243,
+    0.46
+   ],
+   [
+    1797436246,
+    0.46
+   ],
+   [
+    1797436249,
+    0.48
+   ],
+   [
+    1797436256,
+    0.47
+   ],
+   [
+    1797436258,
+    0.48
+   ],
+   [
+    1797436260,
+    0.48
    ]
   ],
   "KXNBAGAME-26DEC16SACOKC-SAC": [
@@ -5409,6 +6641,318 @@
    [
     1797410240,
     0.15
+   ],
+   [
+    1797436053,
+    0.15
+   ],
+   [
+    1797436055,
+    0.15
+   ],
+   [
+    1797436056,
+    0.16
+   ],
+   [
+    1797436058,
+    0.15
+   ],
+   [
+    1797436063,
+    0.16
+   ],
+   [
+    1797436064,
+    0.15
+   ],
+   [
+    1797436066,
+    0.15
+   ],
+   [
+    1797436071,
+    0.16
+   ],
+   [
+    1797436072,
+    0.16
+   ],
+   [
+    1797436076,
+    0.16
+   ],
+   [
+    1797436077,
+    0.16
+   ],
+   [
+    1797436078,
+    0.16
+   ],
+   [
+    1797436079,
+    0.16
+   ],
+   [
+    1797436081,
+    0.16
+   ],
+   [
+    1797436085,
+    0.15
+   ],
+   [
+    1797436087,
+    0.15
+   ],
+   [
+    1797436091,
+    0.16
+   ],
+   [
+    1797436094,
+    0.16
+   ],
+   [
+    1797436096,
+    0.16
+   ],
+   [
+    1797436097,
+    0.16
+   ],
+   [
+    1797436101,
+    0.16
+   ],
+   [
+    1797436102,
+    0.16
+   ],
+   [
+    1797436104,
+    0.15
+   ],
+   [
+    1797436106,
+    0.16
+   ],
+   [
+    1797436110,
+    0.15
+   ],
+   [
+    1797436118,
+    0.16
+   ],
+   [
+    1797436124,
+    0.16
+   ],
+   [
+    1797436125,
+    0.16
+   ],
+   [
+    1797436126,
+    0.15
+   ],
+   [
+    1797436131,
+    0.16
+   ],
+   [
+    1797436133,
+    0.15
+   ],
+   [
+    1797436137,
+    0.15
+   ],
+   [
+    1797436139,
+    0.16
+   ],
+   [
+    1797436140,
+    0.15
+   ],
+   [
+    1797436143,
+    0.15
+   ],
+   [
+    1797436148,
+    0.16
+   ],
+   [
+    1797436149,
+    0.16
+   ],
+   [
+    1797436151,
+    0.15
+   ],
+   [
+    1797436153,
+    0.16
+   ],
+   [
+    1797436155,
+    0.15
+   ],
+   [
+    1797436158,
+    0.15
+   ],
+   [
+    1797436161,
+    0.15
+   ],
+   [
+    1797436166,
+    0.16
+   ],
+   [
+    1797436175,
+    0.16
+   ],
+   [
+    1797436176,
+    0.16
+   ],
+   [
+    1797436182,
+    0.15
+   ],
+   [
+    1797436184,
+    0.15
+   ],
+   [
+    1797436186,
+    0.15
+   ],
+   [
+    1797436187,
+    0.15
+   ],
+   [
+    1797436189,
+    0.15
+   ],
+   [
+    1797436191,
+    0.15
+   ],
+   [
+    1797436194,
+    0.16
+   ],
+   [
+    1797436196,
+    0.15
+   ],
+   [
+    1797436199,
+    0.15
+   ],
+   [
+    1797436200,
+    0.16
+   ],
+   [
+    1797436202,
+    0.16
+   ],
+   [
+    1797436205,
+    0.15
+   ],
+   [
+    1797436206,
+    0.16
+   ],
+   [
+    1797436209,
+    0.15
+   ],
+   [
+    1797436210,
+    0.16
+   ],
+   [
+    1797436212,
+    0.15
+   ],
+   [
+    1797436215,
+    0.15
+   ],
+   [
+    1797436216,
+    0.15
+   ],
+   [
+    1797436217,
+    0.15
+   ],
+   [
+    1797436219,
+    0.15
+   ],
+   [
+    1797436221,
+    0.15
+   ],
+   [
+    1797436223,
+    0.15
+   ],
+   [
+    1797436226,
+    0.15
+   ],
+   [
+    1797436229,
+    0.15
+   ],
+   [
+    1797436231,
+    0.16
+   ],
+   [
+    1797436232,
+    0.15
+   ],
+   [
+    1797436237,
+    0.15
+   ],
+   [
+    1797436238,
+    0.15
+   ],
+   [
+    1797436239,
+    0.16
+   ],
+   [
+    1797436249,
+    0.16
+   ],
+   [
+    1797436257,
+    0.15
+   ],
+   [
+    1797436258,
+    0.16
+   ],
+   [
+    1797436261,
+    0.15
    ]
   ],
   "KXNBAGAME-26DEC16SACOKC-OKC": [
@@ -5979,6 +7523,314 @@
    [
     1797410240,
     0.84
+   ],
+   [
+    1797436071,
+    0.85
+   ],
+   [
+    1797436073,
+    0.85
+   ],
+   [
+    1797436076,
+    0.84
+   ],
+   [
+    1797436079,
+    0.85
+   ],
+   [
+    1797436080,
+    0.84
+   ],
+   [
+    1797436082,
+    0.84
+   ],
+   [
+    1797436087,
+    0.84
+   ],
+   [
+    1797436088,
+    0.84
+   ],
+   [
+    1797436089,
+    0.85
+   ],
+   [
+    1797436090,
+    0.84
+   ],
+   [
+    1797436091,
+    0.85
+   ],
+   [
+    1797436093,
+    0.85
+   ],
+   [
+    1797436097,
+    0.85
+   ],
+   [
+    1797436099,
+    0.85
+   ],
+   [
+    1797436100,
+    0.85
+   ],
+   [
+    1797436101,
+    0.85
+   ],
+   [
+    1797436103,
+    0.85
+   ],
+   [
+    1797436111,
+    0.85
+   ],
+   [
+    1797436112,
+    0.84
+   ],
+   [
+    1797436114,
+    0.85
+   ],
+   [
+    1797436118,
+    0.85
+   ],
+   [
+    1797436120,
+    0.85
+   ],
+   [
+    1797436124,
+    0.85
+   ],
+   [
+    1797436128,
+    0.85
+   ],
+   [
+    1797436132,
+    0.85
+   ],
+   [
+    1797436133,
+    0.84
+   ],
+   [
+    1797436138,
+    0.84
+   ],
+   [
+    1797436140,
+    0.85
+   ],
+   [
+    1797436141,
+    0.85
+   ],
+   [
+    1797436144,
+    0.85
+   ],
+   [
+    1797436146,
+    0.84
+   ],
+   [
+    1797436151,
+    0.85
+   ],
+   [
+    1797436152,
+    0.84
+   ],
+   [
+    1797436155,
+    0.84
+   ],
+   [
+    1797436158,
+    0.85
+   ],
+   [
+    1797436161,
+    0.85
+   ],
+   [
+    1797436164,
+    0.84
+   ],
+   [
+    1797436168,
+    0.84
+   ],
+   [
+    1797436169,
+    0.84
+   ],
+   [
+    1797436170,
+    0.84
+   ],
+   [
+    1797436173,
+    0.84
+   ],
+   [
+    1797436174,
+    0.85
+   ],
+   [
+    1797436175,
+    0.85
+   ],
+   [
+    1797436180,
+    0.84
+   ],
+   [
+    1797436181,
+    0.85
+   ],
+   [
+    1797436187,
+    0.85
+   ],
+   [
+    1797436188,
+    0.85
+   ],
+   [
+    1797436191,
+    0.85
+   ],
+   [
+    1797436192,
+    0.84
+   ],
+   [
+    1797436194,
+    0.84
+   ],
+   [
+    1797436195,
+    0.84
+   ],
+   [
+    1797436196,
+    0.85
+   ],
+   [
+    1797436197,
+    0.84
+   ],
+   [
+    1797436200,
+    0.85
+   ],
+   [
+    1797436201,
+    0.85
+   ],
+   [
+    1797436206,
+    0.84
+   ],
+   [
+    1797436207,
+    0.84
+   ],
+   [
+    1797436215,
+    0.85
+   ],
+   [
+    1797436217,
+    0.84
+   ],
+   [
+    1797436219,
+    0.84
+   ],
+   [
+    1797436221,
+    0.85
+   ],
+   [
+    1797436227,
+    0.84
+   ],
+   [
+    1797436231,
+    0.85
+   ],
+   [
+    1797436233,
+    0.85
+   ],
+   [
+    1797436235,
+    0.85
+   ],
+   [
+    1797436236,
+    0.84
+   ],
+   [
+    1797436237,
+    0.84
+   ],
+   [
+    1797436238,
+    0.84
+   ],
+   [
+    1797436239,
+    0.84
+   ],
+   [
+    1797436240,
+    0.85
+   ],
+   [
+    1797436241,
+    0.85
+   ],
+   [
+    1797436243,
+    0.84
+   ],
+   [
+    1797436245,
+    0.84
+   ],
+   [
+    1797436247,
+    0.85
+   ],
+   [
+    1797436248,
+    0.84
+   ],
+   [
+    1797436255,
+    0.84
+   ],
+   [
+    1797436257,
+    0.85
    ]
   ],
   "KXNBAGAME-26DEC16GSWIND-GSW": [
@@ -6609,6 +8461,282 @@
    [
     1797410240,
     0.48
+   ],
+   [
+    1797436112,
+    0.41
+   ],
+   [
+    1797436116,
+    0.4
+   ],
+   [
+    1797436118,
+    0.41
+   ],
+   [
+    1797436120,
+    0.41
+   ],
+   [
+    1797436124,
+    0.41
+   ],
+   [
+    1797436127,
+    0.41
+   ],
+   [
+    1797436129,
+    0.41
+   ],
+   [
+    1797436132,
+    0.4
+   ],
+   [
+    1797436133,
+    0.41
+   ],
+   [
+    1797436135,
+    0.4
+   ],
+   [
+    1797436136,
+    0.4
+   ],
+   [
+    1797436140,
+    0.4
+   ],
+   [
+    1797436141,
+    0.41
+   ],
+   [
+    1797436144,
+    0.4
+   ],
+   [
+    1797436145,
+    0.4
+   ],
+   [
+    1797436146,
+    0.4
+   ],
+   [
+    1797436151,
+    0.41
+   ],
+   [
+    1797436156,
+    0.41
+   ],
+   [
+    1797436157,
+    0.41
+   ],
+   [
+    1797436161,
+    0.4
+   ],
+   [
+    1797436164,
+    0.4
+   ],
+   [
+    1797436166,
+    0.41
+   ],
+   [
+    1797436168,
+    0.41
+   ],
+   [
+    1797436169,
+    0.4
+   ],
+   [
+    1797436170,
+    0.41
+   ],
+   [
+    1797436172,
+    0.4
+   ],
+   [
+    1797436173,
+    0.4
+   ],
+   [
+    1797436176,
+    0.41
+   ],
+   [
+    1797436177,
+    0.4
+   ],
+   [
+    1797436178,
+    0.41
+   ],
+   [
+    1797436179,
+    0.41
+   ],
+   [
+    1797436182,
+    0.4
+   ],
+   [
+    1797436186,
+    0.41
+   ],
+   [
+    1797436188,
+    0.4
+   ],
+   [
+    1797436189,
+    0.41
+   ],
+   [
+    1797436190,
+    0.41
+   ],
+   [
+    1797436191,
+    0.4
+   ],
+   [
+    1797436192,
+    0.41
+   ],
+   [
+    1797436198,
+    0.4
+   ],
+   [
+    1797436199,
+    0.41
+   ],
+   [
+    1797436202,
+    0.41
+   ],
+   [
+    1797436208,
+    0.41
+   ],
+   [
+    1797436209,
+    0.4
+   ],
+   [
+    1797436210,
+    0.4
+   ],
+   [
+    1797436211,
+    0.4
+   ],
+   [
+    1797436215,
+    0.4
+   ],
+   [
+    1797436216,
+    0.4
+   ],
+   [
+    1797436217,
+    0.41
+   ],
+   [
+    1797436223,
+    0.4
+   ],
+   [
+    1797436224,
+    0.4
+   ],
+   [
+    1797436225,
+    0.41
+   ],
+   [
+    1797436227,
+    0.41
+   ],
+   [
+    1797436228,
+    0.41
+   ],
+   [
+    1797436229,
+    0.4
+   ],
+   [
+    1797436230,
+    0.4
+   ],
+   [
+    1797436231,
+    0.4
+   ],
+   [
+    1797436236,
+    0.41
+   ],
+   [
+    1797436238,
+    0.41
+   ],
+   [
+    1797436240,
+    0.41
+   ],
+   [
+    1797436241,
+    0.41
+   ],
+   [
+    1797436244,
+    0.41
+   ],
+   [
+    1797436245,
+    0.41
+   ],
+   [
+    1797436246,
+    0.4
+   ],
+   [
+    1797436249,
+    0.41
+   ],
+   [
+    1797436252,
+    0.41
+   ],
+   [
+    1797436253,
+    0.4
+   ],
+   [
+    1797436256,
+    0.4
+   ],
+   [
+    1797436257,
+    0.4
+   ],
+   [
+    1797436258,
+    0.41
    ]
   ],
   "KXNBAGAME-26DEC16GSWIND-IND": [
@@ -7223,6 +9351,302 @@
    [
     1797410240,
     0.52
+   ],
+   [
+    1797436073,
+    0.6
+   ],
+   [
+    1797436074,
+    0.6
+   ],
+   [
+    1797436075,
+    0.61
+   ],
+   [
+    1797436076,
+    0.61
+   ],
+   [
+    1797436078,
+    0.61
+   ],
+   [
+    1797436079,
+    0.61
+   ],
+   [
+    1797436081,
+    0.61
+   ],
+   [
+    1797436084,
+    0.6
+   ],
+   [
+    1797436086,
+    0.6
+   ],
+   [
+    1797436101,
+    0.6
+   ],
+   [
+    1797436106,
+    0.61
+   ],
+   [
+    1797436107,
+    0.61
+   ],
+   [
+    1797436109,
+    0.6
+   ],
+   [
+    1797436111,
+    0.61
+   ],
+   [
+    1797436113,
+    0.6
+   ],
+   [
+    1797436116,
+    0.6
+   ],
+   [
+    1797436121,
+    0.61
+   ],
+   [
+    1797436124,
+    0.61
+   ],
+   [
+    1797436126,
+    0.6
+   ],
+   [
+    1797436127,
+    0.6
+   ],
+   [
+    1797436128,
+    0.6
+   ],
+   [
+    1797436132,
+    0.6
+   ],
+   [
+    1797436134,
+    0.61
+   ],
+   [
+    1797436137,
+    0.61
+   ],
+   [
+    1797436138,
+    0.61
+   ],
+   [
+    1797436141,
+    0.61
+   ],
+   [
+    1797436142,
+    0.6
+   ],
+   [
+    1797436144,
+    0.61
+   ],
+   [
+    1797436146,
+    0.61
+   ],
+   [
+    1797436147,
+    0.61
+   ],
+   [
+    1797436155,
+    0.61
+   ],
+   [
+    1797436156,
+    0.6
+   ],
+   [
+    1797436158,
+    0.61
+   ],
+   [
+    1797436159,
+    0.61
+   ],
+   [
+    1797436165,
+    0.61
+   ],
+   [
+    1797436166,
+    0.61
+   ],
+   [
+    1797436172,
+    0.6
+   ],
+   [
+    1797436176,
+    0.61
+   ],
+   [
+    1797436177,
+    0.6
+   ],
+   [
+    1797436180,
+    0.6
+   ],
+   [
+    1797436183,
+    0.61
+   ],
+   [
+    1797436184,
+    0.6
+   ],
+   [
+    1797436186,
+    0.61
+   ],
+   [
+    1797436187,
+    0.61
+   ],
+   [
+    1797436189,
+    0.6
+   ],
+   [
+    1797436191,
+    0.6
+   ],
+   [
+    1797436193,
+    0.6
+   ],
+   [
+    1797436195,
+    0.61
+   ],
+   [
+    1797436198,
+    0.61
+   ],
+   [
+    1797436199,
+    0.6
+   ],
+   [
+    1797436201,
+    0.61
+   ],
+   [
+    1797436203,
+    0.61
+   ],
+   [
+    1797436205,
+    0.6
+   ],
+   [
+    1797436209,
+    0.61
+   ],
+   [
+    1797436211,
+    0.61
+   ],
+   [
+    1797436213,
+    0.59
+   ],
+   [
+    1797436215,
+    0.52
+   ],
+   [
+    1797436217,
+    0.6
+   ],
+   [
+    1797436220,
+    0.61
+   ],
+   [
+    1797436223,
+    0.61
+   ],
+   [
+    1797436227,
+    0.61
+   ],
+   [
+    1797436229,
+    0.6
+   ],
+   [
+    1797436235,
+    0.61
+   ],
+   [
+    1797436238,
+    0.6
+   ],
+   [
+    1797436239,
+    0.6
+   ],
+   [
+    1797436244,
+    0.61
+   ],
+   [
+    1797436246,
+    0.6
+   ],
+   [
+    1797436248,
+    0.61
+   ],
+   [
+    1797436250,
+    0.61
+   ],
+   [
+    1797436253,
+    0.6
+   ],
+   [
+    1797436254,
+    0.61
+   ],
+   [
+    1797436255,
+    0.6
+   ],
+   [
+    1797436257,
+    0.61
+   ],
+   [
+    1797436258,
+    0.6
    ]
   ],
   "KXNBAGAME-26DEC16PHXDET-DET": [
@@ -7709,6 +10133,18 @@
    [
     1797410240,
     0.63
+   ],
+   [
+    1797410441,
+    0.64
+   ],
+   [
+    1797424795,
+    0.64
+   ],
+   [
+    1797436238,
+    0.63
    ]
   ],
   "KXNBAGAME-26DEC16LACCHA-CHA": [
@@ -8143,6 +10579,22 @@
    [
     1797410240,
     0.56
+   ],
+   [
+    1797429934,
+    0.58
+   ],
+   [
+    1797433899,
+    0.58
+   ],
+   [
+    1797434081,
+    0.58
+   ],
+   [
+    1797436238,
+    0.57
    ]
   ],
   "KXNBAGAME-26DEC16LACCHA-LAC": [
@@ -8601,6 +11053,10 @@
    [
     1797410240,
     0.41
+   ],
+   [
+    1797436238,
+    0.41
    ]
   ],
   "KXNBAGAME-26DEC16NYKNOP-NYK": [
@@ -8817,11 +11273,19 @@
     0.68
    ],
    [
+    1797407752,
+    0.69
+   ],
+   [
     1797407760,
     0.69
    ],
    [
     1797410240,
+    0.68
+   ],
+   [
+    1797436238,
     0.68
    ]
   ],
@@ -8997,6 +11461,22 @@
    [
     1797410240,
     0.52
+   ],
+   [
+    1797419292,
+    0.53
+   ],
+   [
+    1797419293,
+    0.53
+   ],
+   [
+    1797428887,
+    0.51
+   ],
+   [
+    1797436238,
+    0.49
    ]
   ],
   "KXNBAGAME-26DEC16DALBKN-DAL": [
@@ -9247,6 +11727,10 @@
    [
     1797410240,
     0.57
+   ],
+   [
+    1797436238,
+    0.59
    ]
   ],
   "KXNBAGAME-26DEC16MILHOU-MIL": [
@@ -9421,6 +11905,10 @@
    [
     1797410240,
     0.11
+   ],
+   [
+    1797436238,
+    0.11
    ]
   ],
   "KXNBAGAME-26DEC16NYKNOP-NOP": [
@@ -9482,6 +11970,10 @@
    ],
    [
     1797410240,
+    0.31
+   ],
+   [
+    1797436238,
     0.31
    ]
   ],
@@ -9717,6 +12209,10 @@
    [
     1797410240,
     0.36
+   ],
+   [
+    1797436238,
+    0.36
    ]
   ],
   "KXNBAGAME-26DEC16CLEORL-CLE": [
@@ -9891,6 +12387,342 @@
    [
     1797410240,
     0.41
+   ],
+   [
+    1797435339,
+    0.4
+   ],
+   [
+    1797435344,
+    0.4
+   ],
+   [
+    1797435364,
+    0.4
+   ],
+   [
+    1797435369,
+    0.38
+   ],
+   [
+    1797435374,
+    0.4
+   ],
+   [
+    1797435379,
+    0.4
+   ],
+   [
+    1797435384,
+    0.38
+   ],
+   [
+    1797435389,
+    0.4
+   ],
+   [
+    1797435409,
+    0.38
+   ],
+   [
+    1797435419,
+    0.4
+   ],
+   [
+    1797435429,
+    0.38
+   ],
+   [
+    1797435444,
+    0.38
+   ],
+   [
+    1797435449,
+    0.38
+   ],
+   [
+    1797435454,
+    0.4
+   ],
+   [
+    1797435459,
+    0.38
+   ],
+   [
+    1797435464,
+    0.38
+   ],
+   [
+    1797435469,
+    0.4
+   ],
+   [
+    1797435474,
+    0.4
+   ],
+   [
+    1797435484,
+    0.38
+   ],
+   [
+    1797435494,
+    0.4
+   ],
+   [
+    1797435499,
+    0.4
+   ],
+   [
+    1797435509,
+    0.4
+   ],
+   [
+    1797435519,
+    0.38
+   ],
+   [
+    1797435524,
+    0.4
+   ],
+   [
+    1797435534,
+    0.4
+   ],
+   [
+    1797435539,
+    0.38
+   ],
+   [
+    1797435559,
+    0.4
+   ],
+   [
+    1797435569,
+    0.4
+   ],
+   [
+    1797435574,
+    0.4
+   ],
+   [
+    1797435604,
+    0.4
+   ],
+   [
+    1797435664,
+    0.38
+   ],
+   [
+    1797435670,
+    0.4
+   ],
+   [
+    1797435674,
+    0.38
+   ],
+   [
+    1797435694,
+    0.4
+   ],
+   [
+    1797435704,
+    0.38
+   ],
+   [
+    1797435715,
+    0.38
+   ],
+   [
+    1797435720,
+    0.4
+   ],
+   [
+    1797435730,
+    0.4
+   ],
+   [
+    1797435740,
+    0.4
+   ],
+   [
+    1797435760,
+    0.4
+   ],
+   [
+    1797435780,
+    0.38
+   ],
+   [
+    1797435785,
+    0.4
+   ],
+   [
+    1797435820,
+    0.38
+   ],
+   [
+    1797435830,
+    0.38
+   ],
+   [
+    1797435835,
+    0.38
+   ],
+   [
+    1797435845,
+    0.4
+   ],
+   [
+    1797435850,
+    0.38
+   ],
+   [
+    1797435860,
+    0.4
+   ],
+   [
+    1797435865,
+    0.4
+   ],
+   [
+    1797435875,
+    0.38
+   ],
+   [
+    1797435880,
+    0.4
+   ],
+   [
+    1797435891,
+    0.4
+   ],
+   [
+    1797435895,
+    0.38
+   ],
+   [
+    1797435900,
+    0.38
+   ],
+   [
+    1797435906,
+    0.38
+   ],
+   [
+    1797435910,
+    0.38
+   ],
+   [
+    1797435925,
+    0.4
+   ],
+   [
+    1797435930,
+    0.4
+   ],
+   [
+    1797435936,
+    0.4
+   ],
+   [
+    1797435940,
+    0.4
+   ],
+   [
+    1797435955,
+    0.4
+   ],
+   [
+    1797435960,
+    0.4
+   ],
+   [
+    1797435970,
+    0.38
+   ],
+   [
+    1797435985,
+    0.4
+   ],
+   [
+    1797436010,
+    0.4
+   ],
+   [
+    1797436026,
+    0.4
+   ],
+   [
+    1797436040,
+    0.4
+   ],
+   [
+    1797436071,
+    0.4
+   ],
+   [
+    1797436081,
+    0.38
+   ],
+   [
+    1797436096,
+    0.4
+   ],
+   [
+    1797436111,
+    0.38
+   ],
+   [
+    1797436121,
+    0.4
+   ],
+   [
+    1797436126,
+    0.38
+   ],
+   [
+    1797436131,
+    0.4
+   ],
+   [
+    1797436141,
+    0.38
+   ],
+   [
+    1797436146,
+    0.4
+   ],
+   [
+    1797436151,
+    0.38
+   ],
+   [
+    1797436156,
+    0.4
+   ],
+   [
+    1797436166,
+    0.38
+   ],
+   [
+    1797436171,
+    0.38
+   ],
+   [
+    1797436181,
+    0.4
+   ],
+   [
+    1797436191,
+    0.38
+   ],
+   [
+    1797436196,
+    0.38
+   ],
+   [
+    1797436238,
+    0.38
    ]
   ],
   "KXNBAGAME-26DEC16DALBKN-BKN": [
@@ -10077,6 +12909,10 @@
    [
     1797410240,
     0.4
+   ],
+   [
+    1797436238,
+    0.4
    ]
   ],
   "KXNBAGAME-26DEC16LALMIN-MIN": [
@@ -10199,6 +13035,10 @@
    [
     1797410240,
     0.56
+   ],
+   [
+    1797436238,
+    0.57
    ]
   ],
   "KXNBAGAME-26DEC16MIAMEM-MIA": [
@@ -10389,6 +13229,10 @@
    [
     1797410240,
     0.54
+   ],
+   [
+    1797436238,
+    0.53
    ]
   ],
   "KXNBAGAME-26DEC16MILHOU-HOU": [
@@ -10515,6 +13359,14 @@
    [
     1797410240,
     0.88
+   ],
+   [
+    1797431849,
+    0.89
+   ],
+   [
+    1797436238,
+    0.88
    ]
   ],
   "KXNBAGAME-26DEC16MIAMEM-MEM": [
@@ -10625,6 +13477,10 @@
    [
     1797410240,
     0.44
+   ],
+   [
+    1797436238,
+    0.46
    ]
   ],
   "KXNBAGAME-26DEC16UTACHI-UTA": [
@@ -10683,6 +13539,10 @@
    [
     1797410240,
     0.47
+   ],
+   [
+    1797436238,
+    0.49
    ]
   ],
   "KXNBAGAME-26DEC16CLEORL-ORL": [
@@ -10853,6 +13713,370 @@
    [
     1797410240,
     0.59
+   ],
+   [
+    1797435173,
+    0.6
+   ],
+   [
+    1797435178,
+    0.62
+   ],
+   [
+    1797435193,
+    0.6
+   ],
+   [
+    1797435198,
+    0.62
+   ],
+   [
+    1797435208,
+    0.62
+   ],
+   [
+    1797435213,
+    0.62
+   ],
+   [
+    1797435228,
+    0.62
+   ],
+   [
+    1797435253,
+    0.62
+   ],
+   [
+    1797435258,
+    0.6
+   ],
+   [
+    1797435268,
+    0.6
+   ],
+   [
+    1797435279,
+    0.62
+   ],
+   [
+    1797435293,
+    0.6
+   ],
+   [
+    1797435308,
+    0.6
+   ],
+   [
+    1797435329,
+    0.62
+   ],
+   [
+    1797435339,
+    0.62
+   ],
+   [
+    1797435344,
+    0.62
+   ],
+   [
+    1797435374,
+    0.62
+   ],
+   [
+    1797435384,
+    0.6
+   ],
+   [
+    1797435389,
+    0.6
+   ],
+   [
+    1797435394,
+    0.62
+   ],
+   [
+    1797435399,
+    0.62
+   ],
+   [
+    1797435409,
+    0.62
+   ],
+   [
+    1797435414,
+    0.62
+   ],
+   [
+    1797435419,
+    0.62
+   ],
+   [
+    1797435444,
+    0.6
+   ],
+   [
+    1797435454,
+    0.6
+   ],
+   [
+    1797435464,
+    0.6
+   ],
+   [
+    1797435469,
+    0.6
+   ],
+   [
+    1797435484,
+    0.6
+   ],
+   [
+    1797435489,
+    0.6
+   ],
+   [
+    1797435499,
+    0.62
+   ],
+   [
+    1797435509,
+    0.62
+   ],
+   [
+    1797435514,
+    0.62
+   ],
+   [
+    1797435574,
+    0.62
+   ],
+   [
+    1797435579,
+    0.62
+   ],
+   [
+    1797435584,
+    0.62
+   ],
+   [
+    1797435589,
+    0.6
+   ],
+   [
+    1797435599,
+    0.62
+   ],
+   [
+    1797435604,
+    0.62
+   ],
+   [
+    1797435609,
+    0.6
+   ],
+   [
+    1797435639,
+    0.62
+   ],
+   [
+    1797435645,
+    0.62
+   ],
+   [
+    1797435655,
+    0.62
+   ],
+   [
+    1797435659,
+    0.62
+   ],
+   [
+    1797435670,
+    0.62
+   ],
+   [
+    1797435674,
+    0.62
+   ],
+   [
+    1797435710,
+    0.62
+   ],
+   [
+    1797435720,
+    0.6
+   ],
+   [
+    1797435730,
+    0.6
+   ],
+   [
+    1797435740,
+    0.62
+   ],
+   [
+    1797435750,
+    0.62
+   ],
+   [
+    1797435755,
+    0.62
+   ],
+   [
+    1797435760,
+    0.62
+   ],
+   [
+    1797435780,
+    0.6
+   ],
+   [
+    1797435810,
+    0.6
+   ],
+   [
+    1797435815,
+    0.6
+   ],
+   [
+    1797435835,
+    0.62
+   ],
+   [
+    1797435841,
+    0.6
+   ],
+   [
+    1797435860,
+    0.62
+   ],
+   [
+    1797435875,
+    0.6
+   ],
+   [
+    1797435895,
+    0.62
+   ],
+   [
+    1797435900,
+    0.62
+   ],
+   [
+    1797435915,
+    0.62
+   ],
+   [
+    1797435936,
+    0.6
+   ],
+   [
+    1797435940,
+    0.6
+   ],
+   [
+    1797435951,
+    0.6
+   ],
+   [
+    1797435975,
+    0.62
+   ],
+   [
+    1797435990,
+    0.6
+   ],
+   [
+    1797435995,
+    0.62
+   ],
+   [
+    1797436000,
+    0.6
+   ],
+   [
+    1797436010,
+    0.62
+   ],
+   [
+    1797436021,
+    0.6
+   ],
+   [
+    1797436026,
+    0.62
+   ],
+   [
+    1797436031,
+    0.62
+   ],
+   [
+    1797436040,
+    0.62
+   ],
+   [
+    1797436061,
+    0.6
+   ],
+   [
+    1797436066,
+    0.6
+   ],
+   [
+    1797436071,
+    0.62
+   ],
+   [
+    1797436076,
+    0.62
+   ],
+   [
+    1797436081,
+    0.6
+   ],
+   [
+    1797436101,
+    0.6
+   ],
+   [
+    1797436106,
+    0.6
+   ],
+   [
+    1797436121,
+    0.62
+   ],
+   [
+    1797436126,
+    0.6
+   ],
+   [
+    1797436156,
+    0.62
+   ],
+   [
+    1797436161,
+    0.62
+   ],
+   [
+    1797436166,
+    0.62
+   ],
+   [
+    1797436181,
+    0.6
+   ],
+   [
+    1797436186,
+    0.62
+   ],
+   [
+    1797436206,
+    0.62
+   ],
+   [
+    1797436238,
+    0.6
    ]
   ],
   "KXNBAGAME-26DEC16LALMIN-LAL": [
@@ -10983,6 +14207,18 @@
    [
     1797410240,
     0.42
+   ],
+   [
+    1797419284,
+    0.44
+   ],
+   [
+    1797433712,
+    0.43
+   ],
+   [
+    1797436238,
+    0.41
    ]
   ],
   "KXNBAGAME-26DEC18UTABOS-BOS": [
@@ -11029,6 +14265,14 @@
    [
     1797410240,
     0.75
+   ],
+   [
+    1797411455,
+    0.77
+   ],
+   [
+    1797436238,
+    0.77
    ]
   ],
   "KXNBAGAME-26DEC18HOUMEM-MEM": [
@@ -11107,6 +14351,22 @@
    [
     1797410240,
     0.37
+   ],
+   [
+    1797431514,
+    0.38
+   ],
+   [
+    1797431524,
+    0.38
+   ],
+   [
+    1797431564,
+    0.38
+   ],
+   [
+    1797436238,
+    0.37
    ]
   ],
   "KXNBAGAME-26DEC18CHISAS-CHI": [
@@ -11169,6 +14429,22 @@
    [
     1797410240,
     0.21
+   ],
+   [
+    1797431463,
+    0.21
+   ],
+   [
+    1797431595,
+    0.21
+   ],
+   [
+    1797431625,
+    0.21
+   ],
+   [
+    1797436238,
+    0.2
    ]
   ],
   "KXNBAGAME-26DEC18GSWTOR-GSW": [
@@ -11219,6 +14495,18 @@
    [
     1797410240,
     0.46
+   ],
+   [
+    1797431757,
+    0.46
+   ],
+   [
+    1797431878,
+    0.47
+   ],
+   [
+    1797436238,
+    0.45
    ]
   ],
   "KXNBAGAME-26DEC18LALMIN-LAL": [
@@ -11325,6 +14613,42 @@
    [
     1797410240,
     0.41
+   ],
+   [
+    1797431413,
+    0.44
+   ],
+   [
+    1797431453,
+    0.44
+   ],
+   [
+    1797431534,
+    0.43
+   ],
+   [
+    1797431554,
+    0.44
+   ],
+   [
+    1797431575,
+    0.43
+   ],
+   [
+    1797431645,
+    0.44
+   ],
+   [
+    1797431666,
+    0.43
+   ],
+   [
+    1797431706,
+    0.43
+   ],
+   [
+    1797436238,
+    0.42
    ]
   ],
   "KXNBAGAME-26DEC18HOUMEM-HOU": [
@@ -11407,6 +14731,10 @@
    [
     1797407632,
     0.6
+   ],
+   [
+    1797436238,
+    0.61
    ]
   ],
   "KXNBAGAME-26DEC18SACNOP-SAC": [
@@ -11485,6 +14813,10 @@
    [
     1797410240,
     0.3
+   ],
+   [
+    1797436238,
+    0.3
    ]
   ],
   "KXNBAGAME-26DEC18LALMIN-MIN": [
@@ -11539,6 +14871,30 @@
    [
     1797410240,
     0.55
+   ],
+   [
+    1797431423,
+    0.57
+   ],
+   [
+    1797431484,
+    0.57
+   ],
+   [
+    1797431585,
+    0.57
+   ],
+   [
+    1797431605,
+    0.57
+   ],
+   [
+    1797431656,
+    0.57
+   ],
+   [
+    1797436238,
+    0.56
    ]
   ],
   "KXNBAGAME-26DEC18PHXMIL-MIL": [
@@ -11573,6 +14929,10 @@
    [
     1797407632,
     0.31
+   ],
+   [
+    1797436238,
+    0.33
    ]
   ],
   "KXNBAGAME-26DEC18ORLBKN-ORL": [
@@ -11611,6 +14971,30 @@
    [
     1797410240,
     0.65
+   ],
+   [
+    1797431807,
+    0.64
+   ],
+   [
+    1797431868,
+    0.64
+   ],
+   [
+    1797431969,
+    0.64
+   ],
+   [
+    1797431999,
+    0.64
+   ],
+   [
+    1797432019,
+    0.64
+   ],
+   [
+    1797436238,
+    0.63
    ]
   ],
   "KXNBAGAME-26DEC18OKCCHA-OKC": [
@@ -11653,6 +15037,22 @@
    [
     1797410240,
     0.61
+   ],
+   [
+    1797431767,
+    0.63
+   ],
+   [
+    1797431787,
+    0.63
+   ],
+   [
+    1797431928,
+    0.63
+   ],
+   [
+    1797436238,
+    0.62
    ]
   ],
   "KXNBAGAME-26DEC18NYKWAS-WAS": [
@@ -11686,6 +15086,10 @@
    ],
    [
     1797410240,
+    0.32
+   ],
+   [
+    1797436238,
     0.32
    ]
   ],
@@ -11733,6 +15137,10 @@
    [
     1797410240,
     0.34
+   ],
+   [
+    1797436238,
+    0.35
    ]
   ],
   "KXNBAGAME-26DEC18LACMIA-MIA": [
@@ -11763,6 +15171,10 @@
    [
     1797407632,
     0.71
+   ],
+   [
+    1797436238,
+    0.71
    ]
   ],
   "KXNBAGAME-26DEC18OKCCHA-CHA": [
@@ -11788,6 +15200,14 @@
    ],
    [
     1797410240,
+    0.36
+   ],
+   [
+    1797431726,
+    0.36
+   ],
+   [
+    1797436238,
     0.36
    ]
   ],
@@ -11843,6 +15263,10 @@
    [
     1797410240,
     0.27
+   ],
+   [
+    1797436238,
+    0.27
    ]
   ],
   "KXNBAGAME-26DEC18GSWTOR-TOR": [
@@ -11876,6 +15300,10 @@
    ],
    [
     1797410240,
+    0.53
+   ],
+   [
+    1797436238,
     0.53
    ]
   ],
@@ -11919,6 +15347,10 @@
    [
     1797410240,
     0.23
+   ],
+   [
+    1797436238,
+    0.22
    ]
   ],
   "KXNBAGAME-26DEC18PHXMIL-PHX": [
@@ -11965,6 +15397,22 @@
    [
     1797407632,
     0.65
+   ],
+   [
+    1797431838,
+    0.66
+   ],
+   [
+    1797431949,
+    0.66
+   ],
+   [
+    1797431979,
+    0.65
+   ],
+   [
+    1797436238,
+    0.65
    ]
   ],
   "KXNBAGAME-26DEC18CLEDET-DET": [
@@ -12003,6 +15451,22 @@
    [
     1797410240,
     0.57
+   ],
+   [
+    1797431848,
+    0.58
+   ],
+   [
+    1797431939,
+    0.59
+   ],
+   [
+    1797431959,
+    0.59
+   ],
+   [
+    1797436238,
+    0.57
    ]
   ],
   "KXNBAGAME-26DEC18CLEDET-CLE": [
@@ -12036,6 +15500,22 @@
    ],
    [
     1797410240,
+    0.4
+   ],
+   [
+    1797431797,
+    0.42
+   ],
+   [
+    1797431817,
+    0.41
+   ],
+   [
+    1797431918,
+    0.42
+   ],
+   [
+    1797436238,
     0.4
    ]
   ],
@@ -12079,6 +15559,18 @@
    [
     1797407632,
     0.68
+   ],
+   [
+    1797431494,
+    0.7
+   ],
+   [
+    1797431544,
+    0.7
+   ],
+   [
+    1797436238,
+    0.69
    ]
   ],
   "KXNBAGAME-26DEC18CHISAS-SAS": [
@@ -12129,6 +15621,10 @@
    [
     1797410240,
     0.78
+   ],
+   [
+    1797436238,
+    0.78
    ]
   ],
   "KXNBAGAME-26DEC18NYKWAS-NYK": [
@@ -12166,6 +15662,34 @@
    ],
    [
     1797410240,
+    0.68
+   ],
+   [
+    1797431737,
+    0.69
+   ],
+   [
+    1797431747,
+    0.69
+   ],
+   [
+    1797431777,
+    0.69
+   ],
+   [
+    1797431908,
+    0.69
+   ],
+   [
+    1797431989,
+    0.69
+   ],
+   [
+    1797432009,
+    0.69
+   ],
+   [
+    1797436238,
     0.68
    ]
   ],
@@ -12337,6 +15861,10 @@
    [
     1797407658,
     0.37
+   ],
+   [
+    1797436238,
+    0.28
    ]
   ],
   "KXNBAGAME-26DEC19PORCHA-POR": [
@@ -12543,6 +16071,94 @@
    [
     1797407632,
     0.6
+   ],
+   [
+    1797414229,
+    0.68
+   ],
+   [
+    1797414259,
+    0.68
+   ],
+   [
+    1797414269,
+    0.68
+   ],
+   [
+    1797414279,
+    0.57
+   ],
+   [
+    1797414320,
+    0.67
+   ],
+   [
+    1797414340,
+    0.57
+   ],
+   [
+    1797414390,
+    0.57
+   ],
+   [
+    1797414400,
+    0.57
+   ],
+   [
+    1797414410,
+    0.57
+   ],
+   [
+    1797414421,
+    0.57
+   ],
+   [
+    1797414441,
+    0.67
+   ],
+   [
+    1797414471,
+    0.57
+   ],
+   [
+    1797414481,
+    0.57
+   ],
+   [
+    1797414491,
+    0.67
+   ],
+   [
+    1797414511,
+    0.57
+   ],
+   [
+    1797425087,
+    0.69
+   ],
+   [
+    1797425108,
+    0.69
+   ],
+   [
+    1797425138,
+    0.63
+   ],
+   [
+    1797425219,
+    0.63
+   ],
+   [
+    1797425299,
+    0.63
+   ],
+   [
+    1797425309,
+    0.63
+   ],
+   [
+    1797436238,
+    0.59
    ]
   ],
   "KXNBAGAME-26DEC19LALDEN-DEN": [
@@ -12797,6 +16413,130 @@
    [
     1797410240,
     0.46
+   ],
+   [
+    1797413006,
+    0.48
+   ],
+   [
+    1797413016,
+    0.48
+   ],
+   [
+    1797413026,
+    0.48
+   ],
+   [
+    1797413036,
+    0.58
+   ],
+   [
+    1797413117,
+    0.49
+   ],
+   [
+    1797413127,
+    0.58
+   ],
+   [
+    1797413137,
+    0.58
+   ],
+   [
+    1797413157,
+    0.5
+   ],
+   [
+    1797413168,
+    0.58
+   ],
+   [
+    1797413178,
+    0.5
+   ],
+   [
+    1797413188,
+    0.5
+   ],
+   [
+    1797413198,
+    0.58
+   ],
+   [
+    1797413218,
+    0.58
+   ],
+   [
+    1797413238,
+    0.58
+   ],
+   [
+    1797413248,
+    0.5
+   ],
+   [
+    1797413258,
+    0.5
+   ],
+   [
+    1797413289,
+    0.5
+   ],
+   [
+    1797423805,
+    0.55
+   ],
+   [
+    1797423816,
+    0.5
+   ],
+   [
+    1797423836,
+    0.55
+   ],
+   [
+    1797423886,
+    0.5
+   ],
+   [
+    1797423927,
+    0.5
+   ],
+   [
+    1797423957,
+    0.5
+   ],
+   [
+    1797423997,
+    0.5
+   ],
+   [
+    1797424007,
+    0.5
+   ],
+   [
+    1797424028,
+    0.5
+   ],
+   [
+    1797424038,
+    0.55
+   ],
+   [
+    1797424068,
+    0.55
+   ],
+   [
+    1797424078,
+    0.55
+   ],
+   [
+    1797424098,
+    0.55
+   ],
+   [
+    1797436238,
+    0.52
    ]
   ],
   "KXNBAGAME-26DEC19LALDEN-LAL": [
@@ -13059,6 +16799,134 @@
    [
     1797407632,
     0.4
+   ],
+   [
+    1797413046,
+    0.45
+   ],
+   [
+    1797413056,
+    0.45
+   ],
+   [
+    1797413067,
+    0.45
+   ],
+   [
+    1797413077,
+    0.48
+   ],
+   [
+    1797413087,
+    0.48
+   ],
+   [
+    1797413097,
+    0.48
+   ],
+   [
+    1797413107,
+    0.45
+   ],
+   [
+    1797413147,
+    0.48
+   ],
+   [
+    1797413208,
+    0.45
+   ],
+   [
+    1797413228,
+    0.45
+   ],
+   [
+    1797413269,
+    0.48
+   ],
+   [
+    1797413279,
+    0.45
+   ],
+   [
+    1797413299,
+    0.45
+   ],
+   [
+    1797423826,
+    0.45
+   ],
+   [
+    1797423846,
+    0.45
+   ],
+   [
+    1797423856,
+    0.45
+   ],
+   [
+    1797423866,
+    0.45
+   ],
+   [
+    1797423876,
+    0.49
+   ],
+   [
+    1797423896,
+    0.49
+   ],
+   [
+    1797423906,
+    0.45
+   ],
+   [
+    1797423916,
+    0.49
+   ],
+   [
+    1797423937,
+    0.49
+   ],
+   [
+    1797423947,
+    0.45
+   ],
+   [
+    1797423967,
+    0.45
+   ],
+   [
+    1797423977,
+    0.45
+   ],
+   [
+    1797423987,
+    0.45
+   ],
+   [
+    1797424017,
+    0.45
+   ],
+   [
+    1797424048,
+    0.45
+   ],
+   [
+    1797424058,
+    0.45
+   ],
+   [
+    1797424088,
+    0.49
+   ],
+   [
+    1797428183,
+    0.52
+   ],
+   [
+    1797436238,
+    0.44
    ]
   ],
   "KXNBAGAME-26DEC19CHIDAL-DAL": [
@@ -13109,6 +16977,10 @@
    [
     1797410240,
     0.64
+   ],
+   [
+    1797436238,
+    0.63
    ]
   ],
   "KXNBAGAME-26DEC19ORLATL-ATL": [
@@ -13171,6 +17043,130 @@
    [
     1797410240,
     0.52
+   ],
+   [
+    1797413622,
+    0.59
+   ],
+   [
+    1797413713,
+    0.53
+   ],
+   [
+    1797413723,
+    0.53
+   ],
+   [
+    1797413743,
+    0.53
+   ],
+   [
+    1797413754,
+    0.59
+   ],
+   [
+    1797413774,
+    0.59
+   ],
+   [
+    1797413784,
+    0.59
+   ],
+   [
+    1797413804,
+    0.59
+   ],
+   [
+    1797413814,
+    0.53
+   ],
+   [
+    1797413834,
+    0.53
+   ],
+   [
+    1797413845,
+    0.59
+   ],
+   [
+    1797413855,
+    0.59
+   ],
+   [
+    1797413865,
+    0.59
+   ],
+   [
+    1797413885,
+    0.53
+   ],
+   [
+    1797413905,
+    0.59
+   ],
+   [
+    1797424714,
+    0.56
+   ],
+   [
+    1797424754,
+    0.56
+   ],
+   [
+    1797424764,
+    0.59
+   ],
+   [
+    1797424805,
+    0.59
+   ],
+   [
+    1797424835,
+    0.56
+   ],
+   [
+    1797424845,
+    0.59
+   ],
+   [
+    1797424855,
+    0.56
+   ],
+   [
+    1797424865,
+    0.56
+   ],
+   [
+    1797424875,
+    0.56
+   ],
+   [
+    1797424916,
+    0.56
+   ],
+   [
+    1797424926,
+    0.56
+   ],
+   [
+    1797424936,
+    0.59
+   ],
+   [
+    1797424966,
+    0.56
+   ],
+   [
+    1797424996,
+    0.59
+   ],
+   [
+    1797425006,
+    0.56
+   ],
+   [
+    1797436238,
+    0.55
    ]
   ],
   "KXNBAGAME-26DEC19CHIDAL-CHI": [
@@ -13221,6 +17217,10 @@
    [
     1797407632,
     0.31
+   ],
+   [
+    1797436238,
+    0.35
    ]
   ],
   "KXNBAGAME-26DEC19ORLATL-ORL": [
@@ -13255,6 +17255,10 @@
    [
     1797407632,
     0.42
+   ],
+   [
+    1797436238,
+    0.45
    ]
   ],
   "KXNBAGAME-26DEC15DENPOR-DEN": [
@@ -14692,6 +18696,23 @@
    ]
   },
   {
+   "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797414269,
+   "to_ts": 1797414279,
+   "from_price": 0.68,
+   "to_price": 0.57,
+   "delta": -0.11,
+   "from_iso": "2026-12-16T09:44:29Z",
+   "to_iso": "2026-12-16T09:44:39Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
    "ticker": "KXNBAGAME-26DEC19LALDEN-DEN",
    "topic": "NBA Game — moneyline",
    "from_ts": 1797397460,
@@ -15211,6 +19232,125 @@
    "delta": 0.1,
    "from_iso": "2026-12-16T07:49:34Z",
    "to_iso": "2026-12-16T07:49:57Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797414279,
+   "to_ts": 1797414320,
+   "from_price": 0.57,
+   "to_price": 0.67,
+   "delta": 0.1,
+   "from_iso": "2026-12-16T09:44:39Z",
+   "to_iso": "2026-12-16T09:45:20Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797414320,
+   "to_ts": 1797414340,
+   "from_price": 0.67,
+   "to_price": 0.57,
+   "delta": -0.1,
+   "from_iso": "2026-12-16T09:45:20Z",
+   "to_iso": "2026-12-16T09:45:40Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797414421,
+   "to_ts": 1797414441,
+   "from_price": 0.57,
+   "to_price": 0.67,
+   "delta": 0.1,
+   "from_iso": "2026-12-16T09:47:01Z",
+   "to_iso": "2026-12-16T09:47:21Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797414441,
+   "to_ts": 1797414471,
+   "from_price": 0.67,
+   "to_price": 0.57,
+   "delta": -0.1,
+   "from_iso": "2026-12-16T09:47:21Z",
+   "to_iso": "2026-12-16T09:47:51Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797414481,
+   "to_ts": 1797414491,
+   "from_price": 0.57,
+   "to_price": 0.67,
+   "delta": 0.1,
+   "from_iso": "2026-12-16T09:48:01Z",
+   "to_iso": "2026-12-16T09:48:11Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797414491,
+   "to_ts": 1797414511,
+   "from_price": 0.67,
+   "to_price": 0.57,
+   "delta": -0.1,
+   "from_iso": "2026-12-16T09:48:11Z",
+   "to_iso": "2026-12-16T09:48:31Z",
+   "cause": "UNVERIFIED",
+   "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
+   "context_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/schedule"
+   ]
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC19LALDEN-DEN",
+   "topic": "NBA Game — moneyline",
+   "from_ts": 1797413026,
+   "to_ts": 1797413036,
+   "from_price": 0.48,
+   "to_price": 0.58,
+   "delta": 0.1,
+   "from_iso": "2026-12-16T09:23:46Z",
+   "to_iso": "2026-12-16T09:23:56Z",
    "cause": "UNVERIFIED",
    "cause_note": "No verified news/injury link is timestamped to this move in committed data. Context candidates only:",
    "context_urls": [
@@ -18825,12 +22965,12 @@
  "strategy_gates": {
   "M2_DEPTH_IMBALANCE": {
    "strategy": "M2_DEPTH_IMBALANCE",
-   "n_open": 5,
+   "n_open": 10,
    "n_settled": 0,
    "n_void": 0,
    "net_pnl_usd": 0.0,
    "z_score": null,
-   "fees_usd": 1.70534,
+   "fees_usd": 3.40564,
    "publishable": false,
    "refusal_reasons": [
     "n_settled=0 < 10",
@@ -18845,12 +22985,12 @@
   },
   "M3_MODEL_VS_MARKET": {
    "strategy": "M3_MODEL_VS_MARKET",
-   "n_open": 4,
+   "n_open": 8,
    "n_settled": 0,
    "n_void": 0,
    "net_pnl_usd": 0.0,
    "z_score": null,
-   "fees_usd": 1.37508,
+   "fees_usd": 2.7524,
    "publishable": false,
    "refusal_reasons": [
     "n_settled=0 < 10",
@@ -18938,7 +23078,7 @@
   "mode": "paper-simulated",
   "starting_bankroll_usd": 1000.0,
   "bankroll_after_settled_usd": 1000.0,
-  "open_risk_usd": 92.6,
+  "open_risk_usd": 185.2,
   "open_trades": [
    {
     "ask_size": 21.37,
@@ -19144,6 +23284,211 @@
     "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM",
     "topic": "NBA Game — moneyline",
     "truth_source": null
+   },
+   {
+    "ask_size": 21.37,
+    "bid_size": 376.46,
+    "contracts": 20,
+    "fee_usd": 0.336,
+    "imbalance": 0.8926,
+    "mode": "paper-simulated",
+    "pnl_usd": null,
+    "price": 0.4,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "YES",
+    "signal_id": "M2_DEPTH_IMBALANCE|KXNBAGAME-26DEC16CLEORL-CLE|YES|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 8.0,
+    "status": "OPEN",
+    "strategy": "M2_DEPTH_IMBALANCE",
+    "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "ask_size": 166.69,
+    "bid_size": 41.04,
+    "contracts": 20,
+    "fee_usd": 0.34986,
+    "imbalance": 0.6049,
+    "mode": "paper-simulated",
+    "pnl_usd": null,
+    "price": 0.49,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "NO",
+    "signal_id": "M2_DEPTH_IMBALANCE|KXNBAGAME-26DEC16SASTOR-SAS|NO|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 9.8,
+    "status": "OPEN",
+    "strategy": "M2_DEPTH_IMBALANCE",
+    "ticker": "KXNBAGAME-26DEC16SASTOR-SAS",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "ask_size": 84.87,
+    "bid_size": 26.61,
+    "contracts": 20,
+    "fee_usd": 0.34944,
+    "imbalance": 0.5226,
+    "mode": "paper-simulated",
+    "pnl_usd": null,
+    "price": 0.52,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "NO",
+    "signal_id": "M2_DEPTH_IMBALANCE|KXNBAGAME-26DEC16SASTOR-TOR|NO|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 10.4,
+    "status": "OPEN",
+    "strategy": "M2_DEPTH_IMBALANCE",
+    "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "ask_size": 352.11,
+    "bid_size": 13.0,
+    "contracts": 20,
+    "fee_usd": 0.3185,
+    "imbalance": 0.9288,
+    "mode": "paper-simulated",
+    "pnl_usd": null,
+    "price": 0.65,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "NO",
+    "signal_id": "M2_DEPTH_IMBALANCE|KXNBAGAME-26DEC19CHIDAL-CHI|NO|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 13.0,
+    "status": "OPEN",
+    "strategy": "M2_DEPTH_IMBALANCE",
+    "ticker": "KXNBAGAME-26DEC19CHIDAL-CHI",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "ask_size": 522.46,
+    "bid_size": 9.0,
+    "contracts": 20,
+    "fee_usd": 0.3465,
+    "imbalance": 0.9661,
+    "mode": "paper-simulated",
+    "pnl_usd": null,
+    "price": 0.55,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "NO",
+    "signal_id": "M2_DEPTH_IMBALANCE|KXNBAGAME-26DEC19ORLATL-ORL|NO|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 11.0,
+    "status": "OPEN",
+    "strategy": "M2_DEPTH_IMBALANCE",
+    "ticker": "KXNBAGAME-26DEC19ORLATL-ORL",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "away": "LAC",
+    "contracts": 20,
+    "fee_usd": 0.34314,
+    "game_id": "0022600369",
+    "home": "CHA",
+    "market_mid_home": 0.585,
+    "matchup": "LAC@CHA",
+    "mode": "paper-simulated",
+    "model_prob_home": 0.4826,
+    "net_edge_usd": 0.0702,
+    "pnl_usd": null,
+    "price": 0.43,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "NO",
+    "signal_id": "M3_MODEL_VS_MARKET|KXNBAGAME-26DEC16LACCHA-CHA|NO|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 8.6,
+    "status": "OPEN",
+    "strategy": "M3_MODEL_VS_MARKET",
+    "ticker": "KXNBAGAME-26DEC16LACCHA-CHA",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "away": "DAL",
+    "contracts": 20,
+    "fee_usd": 0.336,
+    "game_id": "0022600373",
+    "home": "BKN",
+    "market_mid_home": 0.405,
+    "matchup": "DAL@BKN",
+    "mode": "paper-simulated",
+    "model_prob_home": 0.3257,
+    "net_edge_usd": 0.0575,
+    "pnl_usd": null,
+    "price": 0.6,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "NO",
+    "signal_id": "M3_MODEL_VS_MARKET|KXNBAGAME-26DEC16DALBKN-BKN|NO|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 12.0,
+    "status": "OPEN",
+    "strategy": "M3_MODEL_VS_MARKET",
+    "ticker": "KXNBAGAME-26DEC16DALBKN-BKN",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "away": "SAS",
+    "contracts": 20,
+    "fee_usd": 0.34944,
+    "game_id": "0022600374",
+    "home": "TOR",
+    "market_mid_home": 0.515,
+    "matchup": "SAS@TOR",
+    "mode": "paper-simulated",
+    "model_prob_home": 0.2659,
+    "net_edge_usd": 0.1966,
+    "pnl_usd": null,
+    "price": 0.52,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "NO",
+    "signal_id": "M3_MODEL_VS_MARKET|KXNBAGAME-26DEC16SASTOR-TOR|NO|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 10.4,
+    "status": "OPEN",
+    "strategy": "M3_MODEL_VS_MARKET",
+    "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
+   },
+   {
+    "away": "MIA",
+    "contracts": 20,
+    "fee_usd": 0.34874,
+    "game_id": "0022600376",
+    "home": "MEM",
+    "market_mid_home": 0.465,
+    "matchup": "MIA@MEM",
+    "mode": "paper-simulated",
+    "model_prob_home": 0.6493,
+    "net_edge_usd": 0.1619,
+    "pnl_usd": null,
+    "price": 0.47,
+    "quote_ts": "2026-12-16T15:51:09.534931+00:00",
+    "settled_at": null,
+    "settlement_source_url": null,
+    "side": "YES",
+    "signal_id": "M3_MODEL_VS_MARKET|KXNBAGAME-26DEC16MIAMEM-MEM|YES|2026-12-16T15:51:09.534931+00:00",
+    "stake_usd": 9.4,
+    "status": "OPEN",
+    "strategy": "M3_MODEL_VS_MARKET",
+    "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM",
+    "topic": "NBA Game — moneyline",
+    "truth_source": null
    }
   ],
   "settled_trades": [],
@@ -19216,8 +23561,8 @@
    {
     "id": "SUG-01",
     "title": "Auto-refresh price poller every 30s in-browser",
-    "detail": "Dashboard already re-fetches dashboard.json every 30s when the tab is open; GitHub Actions refreshes the underlying data every 30 min. A WebSocket client (wss://external-api.demo.kalshi.co/trade-api/ws/v2) needs a server relay — the vercel/api relay pattern exists but its Vercel project belongs to sister repo Zencoryx1, so it is not reused here.",
-    "status": "PARTIAL (polling implemented; WS relay blocked on Vercel project ownership — see Limitations)"
+    "detail": "Dashboard already re-fetches dashboard.json every 30s when the tab is open; GitHub Actions refreshes the underlying data every 30 min. A WebSocket client (wss://external-api.demo.kalshi.co/trade-api/ws/v2) needs a server relay — the vercel/api relay project (zencoryx2-demo-relay) exists but its recent deployments are ERROR, so WS relaying stays proposed until a deployment is READY and health-checked.",
+    "status": "PARTIAL (polling implemented; WS relay pending relay deployment health — see Limitations)"
    },
    {
     "id": "SUG-02",
@@ -19269,9 +23614,9 @@
     "workaround": "mission-refresh records per-feed status; manual dispatch button documented in README."
    },
    {
-    "tool": "Vercel (connected, NOT used for deployment)",
-    "limitation": "Connected Vercel projects belong to sister repo Zencoryx1 (zencoryx1-kalshi-relay, zencoryx-kalshi-demo), not Zencoryx2. The vercel/ relay code in this repo has no Zencoryx2 Vercel project, so no live Vercel URL exists for this repo. Prior sessions also logged repo-wide Vercel PR check failures for this reason.",
-    "workaround": "GitHub Pages is canonical. To use Vercel: create a Zencoryx2 project from this repo, set KALSHI_DEMO_KEY_ID/KALSHI_DEMO_PRIVATE_KEY as env vars server-side only."
+    "tool": "Vercel (connected; relay project exists, deployments currently ERROR)",
+    "limitation": "Verified via connector 2026-12-16: project zencoryx2-demo-relay (prj_rlndvtoANjIkOchofNxzmHgcrZko, root vercel/, linked to Zencoryx2, production branch main) exists with server-side env vars (KALSHI_BASE_URL, ENABLE_DEMO_TRADES=0, sensitive KALSHI_KEY_ID/KALSHI_PRIVATE_KEY/DEMO_RELAY_TOKEN). However its latest deployments (production and preview) are in ERROR state — a vercel.json schema fix (removing a non-schema note key, PR #65) merged to main, with redeploy expected on the next main push; success is UNVERIFIED until a deployment reaches READY. Sister-repo Zencoryx1 projects also exist on the same team. The relay (vercel/api/demo.js) is GET-only: public markets/events/orderbook plus token-gated signed reads; it places no orders.",
+    "workaround": "GitHub Pages remains canonical for the static dashboard regardless of relay health. This session did not deploy or modify Vercel (GitHub-only instruction); after the next main push, check the zencoryx2-demo-relay deployment state and GET /api/demo?action=health before relying on the relay for live reads."
    },
    {
     "tool": "Supabase / Linear / Notion / Google Docs / Google Sheets",

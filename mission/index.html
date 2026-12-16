@@ -152,7 +152,7 @@
     <div class="scroll"><table id="sug-table"><thead><tr><th>ID</th><th>Suggestion</th><th>Detail</th><th>Status</th></tr></thead><tbody></tbody></table></div>
     <h3>Making the site more live &amp; interactive — next steps</h3>
     <ul class="tight">
-      <li>Polling is live (30s in-tab + 30-min Actions refresh). A true WebSocket feed needs a relay host; the Vercel relay in <span class="mono">vercel/</span> belongs to sister repo Zencoryx1, so it is documented, not reused (see Limitations).</li>
+      <li>Polling is live (30s in-tab + 30-min Actions refresh). A true WebSocket feed needs a relay host; the Vercel relay project <span class="mono">zencoryx2-demo-relay</span> exists but recent deployments are ERROR — health-check it before building a WebSocket client on it (see Limitations).</li>
       <li>Next: join jump timestamps to injury-report revision times automatically; add a kill-switch control file the workflow reads; add calibration buckets once ≥30 M3 trades settle.</li>
       <li>Keep topics separated (done above) and never merge projection estimates with gated bet actions on one surface.</li>
     </ul>

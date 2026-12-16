@@ -108,9 +108,12 @@ python3 -m http.server 8000 --bind 0.0.0.0   # then open /mission/ (see preview)
 
 Full table on the dashboard's Limitations section. Short version:
 GitHub Actions is the only live runner used here (GitHub-only session
-constraint); Vercel is connected but its projects belong to sister repo
-Zencoryx1, so the `vercel/` relay has no Zencoryx2 deployment and GitHub
-Pages is canonical; Supabase/Linear/Notion/Google services are not
+constraint); Vercel is connected and a `zencoryx2-demo-relay` project
+exists for this repo (root `vercel/`, server-side env vars set), but its
+latest deployments are in ERROR state pending redeploy after the
+`vercel.json` schema fix — so GitHub Pages is canonical and relay health
+must be verified at `/api/demo?action=health` before relying on it;
+Supabase/Linear/Notion/Google services are not
 connected in this session and are not needed (registers are versioned
 JSON in-repo); Kalshi Pro Canvas is linked as context, data comes from
 the REST API; `cdn.nba.com`/`stats.nba.com` have been unreachable from
