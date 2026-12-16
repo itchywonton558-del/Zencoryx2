@@ -344,3 +344,14 @@ in this log instead of editing their files.
 - 2026-12-16 (7d5520b3) — Connector re-verification this session (list_connector_tools):
   `vercel` enabled; `supabase`, `linear`, `notion`, `google_docs`, `google_sheets` all
   `disconnected` → recorded in `docs/LIMITATIONS.md` §1 with manual action per tool.
+- 2026-12-16 (7d5520b3) — **MILESTONE — real demo order placed and cancelled (HTTP 201):**
+  `data/paper/self_test.json` records `order_ok: true, http_status: 201`, order
+  `01a27fba-8d30-77bc-9bff-500e6063e659` (client_order_id `SELFTEST-acf724c6`, 1 contract,
+  `KXNBAGAME-26DEC19LALDEN-LAL`) with `cancel_ok: true` (reduced_by 1.00) at
+  2026-12-16T16:41:02Z. Two signing/endpoint blockers were found and fixed to get here:
+  (1) legacy `POST /portfolio/orders` is 410 Gone → V2 `POST /portfolio/events/orders`;
+  (2) the signature must cover timestamp+method+path **without** the body (body-inclusive →
+  401 INCORRECT_API_KEY_SIGNATURE on POST; GETs masked the bug because their body is empty).
+  The signed order path is now verified end-to-end: place + cancel on the live demo exchange.
+  Strategy entries (H1/H5/H6) will flow through the same path as gates cross during tonight's
+  slate; every pick is hashed pre-tip in `data/paper/ledger.jsonl` before any order.

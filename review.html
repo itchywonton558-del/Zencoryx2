@@ -76,7 +76,7 @@
               <td><b>F-31</b> — Legacy order endpoint removed</td>
               <td>High (blocked all trading)</td>
               <td><code>POST /portfolio/orders</code> returns <b>410 Gone</b> on the demo exchange; the V2 shape <code>POST /portfolio/events/orders</code> (side bid=buy YES / ask=sell YES, fixed-point strings) is the only working write path (verified by desk engine notes + create-order-v2 docs).</td>
-              <td><code>kalshi/client.py</code> migrated to the V2 endpoint with a side-mapping unit test (buy NO @ p ≡ sell YES @ 1−p); cancel probes legacy then V2 path.</td>
+              <td><code>kalshi/client.py</code> migrated to the V2 endpoint with a side-mapping unit test (buy NO @ p ≡ sell YES @ 1−p). **Order path VERIFIED LIVE**: real 1-contract demo order placed and cancelled — HTTP 201, order <code>01a27fba-8d30-77bc-9bff-500e6063e659</code> (2026-12-16T16:41:02Z, <code>data/paper/self_test.json</code>). Signing fix included: the message is timestamp+method+path <em>without</em> the body (body-inclusive variant → 401 INCORRECT_API_KEY_SIGNATURE on POST).</td>
               <td><a class="src-link" href="https://docs.kalshi.com/api-reference/orders/create-order-v2" target="_blank" rel="noopener">create-order-v2 ↗</a></td>
             </tr>
             <tr class="row-flagged" id="f32">
