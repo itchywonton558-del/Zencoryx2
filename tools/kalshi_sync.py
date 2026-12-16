@@ -97,10 +97,14 @@ def paginate(client: KalshiClient, path: str, params: dict, list_key: str,
 
 
 def is_nba(event: dict) -> bool:
+    """Word-boundary NBA match: plain substring also matches 'SHEINBAUM'!"""
+    import re as _re
+
     ticker = (event.get("event_ticker") or "").upper()
     title = (event.get("title") or "").upper()
-    cat = (event.get("category") or "").upper()
-    return "NBA" in ticker or "NBA" in title or cat == "BASKETBALL" and "NBA" in title
+    return (ticker.startswith("KXNBA") or ticker.startswith("KXWOMENS-NBA")
+            or bool(_re.search(r"\bNBA\b", title))
+            or "PRO BASKETBALL" in title)
 
 
 def main() -> int:
@@ -318,9 +322,27 @@ def main() -> int:
             for e in nba_events[:50]
         ],
         "markets": [
-            {k: m.get(k) for k in ("ticker", "title", "event_ticker", "yes_bid", "yes_ask",
-                                   "no_bid", "no_ask", "last_price", "volume",
-                                   "open_interest", "result", "close_time")}
+            {"ticker": m.get("ticker"), "title": m.get("title"),
+             "event_ticker": m.get("event_ticker"), "status": m.get("status"),
+             # API fields are *_dollars (0-1 scale) / *_fp (x100 fixed point).
+             "yes_bid": m.get("yes_bid_dollars"),
+             "yes_ask": m.get("yes_ask_dollars"),
+             "no_bid": m.get("no_bid_dollars"),
+             "no_ask": m.get("no_ask_dollars"),
+             "last_price": m.get("last_price_dollars"),
+             "yes_bid_size": (float(m["yes_bid_size_fp"]) / 100.0)
+                             if m.get("yes_bid_size_fp") is not None else None,
+             "yes_ask_size": (float(m["yes_ask_size_fp"]) / 100.0)
+                             if m.get("yes_ask_size_fp") is not None else None,
+             # NO-ask depth == YES-bid depth (complementary books).
+             "no_ask_size": (float(m["yes_bid_size_fp"]) / 100.0)
+                            if m.get("yes_bid_size_fp") is not None else None,
+             "volume": (float(m["volume_fp"]) / 100.0)
+                       if m.get("volume_fp") is not None else None,
+             "open_interest": (float(m["open_interest_fp"]) / 100.0)
+                              if m.get("open_interest_fp") is not None else None,
+             "result": m.get("result"), "close_time": m.get("close_time"),
+             "close_time_dollars_note": None}
             for m in deep
         ],
         "portfolio": portfolio,

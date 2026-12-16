@@ -1,134 +1,265 @@
 {
- "generated_at": "2026-12-16T07:26:38Z",
+ "generated_at": "2026-12-16T07:44:37Z",
  "strategy": "H1 favorite-longshot (buy NO on longshots at close)",
  "preregistration": "strategies/hypotheses.md#h1",
  "source_data": [
   "data/kalshi/settled_nba_markets.json",
-  "data/kalshi/settled_event_*.json"
+  "data/kalshi/settled_event_*.json",
+  "data/kalshi/settled_series_*.json"
  ],
  "settlement_source": "Kalshi market.result (yes/no) \u2014 cross-checked against official NBA finals separately by tools/nba_sync.py results feed",
  "universe": {
-  "settled_nba_markets_total": 214,
-  "game_winner_markets": 3
+  "settled_nba_markets_total": 12865,
+  "game_winner_markets": 2654
  },
  "cells": [
   {
    "threshold": 0.1,
-   "n": 0,
-   "claim": "insufficient_n",
-   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)"
+   "n": 242,
+   "claim": "no_edge_or_within_noise",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
+   "yes_settle_rate": 0.0289,
+   "mean_yes_price": 0.0437,
+   "bias_gap": 0.0148,
+   "buy_no": {
+    "roi_per_contract": 0.0148,
+    "roi_per_contract_net_of_fees": 0.0119,
+    "fee_per_contract_at_mean_no_price": 0.003,
+    "hit_rate": 0.9711,
+    "break_even_rate_at_mean_price": 0.9563,
+    "break_even_rate_incl_fee": 0.9593,
+    "z_vs_break_even_net": 0.925,
+    "noise": true,
+    "bootstrap_roi_95ci": [
+     -0.01,
+     0.0346
+    ],
+    "bootstrap_roi_net_95ci": [
+     -0.0127,
+     0.0317
+    ]
+   },
+   "buy_yes_baseline": {
+    "roi_per_contract": -0.0148,
+    "hit_rate": 0.0289,
+    "z_vs_break_even": -1.123,
+    "bootstrap_roi_95ci": [
+     -0.0346,
+     0.01
+    ]
+   },
+   "buy_no_roi_low_volume_quartile": -0.0114,
+   "buy_no_roi_high_volume_quartile": 0.0115,
+   "market_brier_in_sample": 0.0307,
+   "claim_note": "z computed on NET-of-fees ROI vs fee-inclusive break-even; in-sample close-price backtest \u2014 a live claim additionally requires forward out-of-sample paper results (see strategies/prereg/H1b for the forward-only follow-up)"
   },
   {
    "threshold": 0.12,
-   "n": 0,
-   "claim": "insufficient_n",
-   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)"
+   "n": 277,
+   "claim": "no_edge_or_within_noise",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
+   "yes_settle_rate": 0.0289,
+   "mean_yes_price": 0.0526,
+   "bias_gap": 0.0238,
+   "buy_no": {
+    "roi_per_contract": 0.0238,
+    "roi_per_contract_net_of_fees": 0.0203,
+    "fee_per_contract_at_mean_no_price": 0.0035,
+    "hit_rate": 0.9711,
+    "break_even_rate_at_mean_price": 0.9474,
+    "break_even_rate_incl_fee": 0.9509,
+    "z_vs_break_even_net": 1.56,
+    "noise": true,
+    "bootstrap_roi_95ci": [
+     0.0031,
+     0.0432
+    ],
+    "bootstrap_roi_net_95ci": [
+     -0.0002,
+     0.0397
+    ]
+   },
+   "buy_yes_baseline": {
+    "roi_per_contract": -0.0238,
+    "hit_rate": 0.0289,
+    "z_vs_break_even": -1.77,
+    "bootstrap_roi_95ci": [
+     -0.0432,
+     -0.003
+    ]
+   },
+   "buy_no_roi_low_volume_quartile": 0.0015,
+   "buy_no_roi_high_volume_quartile": 0.027,
+   "market_brier_in_sample": 0.0312,
+   "claim_note": "z computed on NET-of-fees ROI vs fee-inclusive break-even; in-sample close-price backtest \u2014 a live claim additionally requires forward out-of-sample paper results (see strategies/prereg/H1b for the forward-only follow-up)"
   },
   {
    "threshold": 0.15,
-   "n": 0,
-   "claim": "insufficient_n",
-   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)"
+   "n": 344,
+   "claim": "profitable_beyond_noise_net_of_fees",
+   "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
+   "yes_settle_rate": 0.0291,
+   "mean_yes_price": 0.0697,
+   "bias_gap": 0.0407,
+   "buy_no": {
+    "roi_per_contract": 0.0407,
+    "roi_per_contract_net_of_fees": 0.0362,
+    "fee_per_contract_at_mean_no_price": 0.0046,
+    "hit_rate": 0.9709,
+    "break_even_rate_at_mean_price": 0.9303,
+    "break_even_rate_incl_fee": 0.9349,
+    "z_vs_break_even_net": 2.711,
+    "noise": false,
+    "bootstrap_roi_95ci": [
+     0.0208,
+     0.0581
+    ],
+    "bootstrap_roi_net_95ci": [
+     0.0165,
+     0.0537
+    ]
+   },
+   "buy_yes_baseline": {
+    "roi_per_contract": -0.0407,
+    "hit_rate": 0.0291,
+    "z_vs_break_even": -2.961,
+    "bootstrap_roi_95ci": [
+     -0.0581,
+     -0.0206
+    ]
+   },
+   "buy_no_roi_low_volume_quartile": 0.0241,
+   "buy_no_roi_high_volume_quartile": 0.0268,
+   "market_brier_in_sample": 0.0331,
+   "claim_note": "z computed on NET-of-fees ROI vs fee-inclusive break-even; in-sample close-price backtest \u2014 a live claim additionally requires forward out-of-sample paper results (see strategies/prereg/H1b for the forward-only follow-up)"
   }
  ],
  "all_settled_market_types_cell": [
   {
    "threshold": 0.1,
-   "n": 33,
-   "claim": "insufficient_n",
+   "n": 3379,
+   "claim": "profitable_beyond_noise_net_of_fees",
    "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
-   "yes_settle_rate": 0.1212,
-   "mean_yes_price": 0.027,
-   "bias_gap": -0.0942,
+   "yes_settle_rate": 0.0148,
+   "mean_yes_price": 0.0367,
+   "bias_gap": 0.0219,
    "buy_no": {
-    "roi_per_contract": -0.0942,
-    "hit_rate": 0.8788,
-    "break_even_rate_at_mean_price": 0.973,
-    "z_vs_break_even": -3.342,
+    "roi_per_contract": 0.0219,
+    "roi_per_contract_net_of_fees": 0.0194,
+    "fee_per_contract_at_mean_no_price": 0.0025,
+    "hit_rate": 0.9852,
+    "break_even_rate_at_mean_price": 0.9633,
+    "break_even_rate_incl_fee": 0.9658,
+    "z_vs_break_even_net": 6.205,
     "noise": false,
     "bootstrap_roi_95ci": [
-     -0.2164,
-     0.0009
+     0.0177,
+     0.0259
+    ],
+    "bootstrap_roi_net_95ci": [
+     0.0152,
+     0.0234
     ]
    },
    "buy_yes_baseline": {
-    "roi_per_contract": 0.0942,
-    "hit_rate": 0.1212,
-    "z_vs_break_even": 3.342,
+    "roi_per_contract": -0.0219,
+    "hit_rate": 0.0148,
+    "z_vs_break_even": -6.771,
     "bootstrap_roi_95ci": [
-     -0.0006,
-     0.2164
+     -0.0258,
+     -0.0177
     ]
    },
-   "buy_no_roi_low_volume_quartile": -0.48,
-   "buy_no_roi_high_volume_quartile": 0.03
+   "buy_no_roi_low_volume_quartile": 0.0109,
+   "buy_no_roi_high_volume_quartile": 0.0192,
+   "market_brier_in_sample": 0.0151,
+   "claim_note": "z computed on NET-of-fees ROI vs fee-inclusive break-even; in-sample close-price backtest \u2014 a live claim additionally requires forward out-of-sample paper results (see strategies/prereg/H1b for the forward-only follow-up)"
   },
   {
    "threshold": 0.12,
-   "n": 33,
-   "claim": "insufficient_n",
+   "n": 3591,
+   "claim": "profitable_beyond_noise_net_of_fees",
    "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
-   "yes_settle_rate": 0.1212,
-   "mean_yes_price": 0.027,
-   "bias_gap": -0.0942,
+   "yes_settle_rate": 0.0173,
+   "mean_yes_price": 0.0413,
+   "bias_gap": 0.024,
    "buy_no": {
-    "roi_per_contract": -0.0942,
-    "hit_rate": 0.8788,
-    "break_even_rate_at_mean_price": 0.973,
-    "z_vs_break_even": -3.342,
+    "roi_per_contract": 0.024,
+    "roi_per_contract_net_of_fees": 0.0213,
+    "fee_per_contract_at_mean_no_price": 0.0028,
+    "hit_rate": 0.9827,
+    "break_even_rate_at_mean_price": 0.9587,
+    "break_even_rate_incl_fee": 0.9615,
+    "z_vs_break_even_net": 6.607,
     "noise": false,
     "bootstrap_roi_95ci": [
-     -0.2164,
-     0.0009
+     0.0194,
+     0.0282
+    ],
+    "bootstrap_roi_net_95ci": [
+     0.0167,
+     0.0255
     ]
    },
    "buy_yes_baseline": {
-    "roi_per_contract": 0.0942,
-    "hit_rate": 0.1212,
-    "z_vs_break_even": 3.342,
+    "roi_per_contract": -0.024,
+    "hit_rate": 0.0173,
+    "z_vs_break_even": -7.232,
     "bootstrap_roi_95ci": [
-     -0.0006,
-     0.2164
+     -0.0282,
+     -0.0194
     ]
    },
-   "buy_no_roi_low_volume_quartile": -0.48,
-   "buy_no_roi_high_volume_quartile": 0.03
+   "buy_no_roi_low_volume_quartile": 0.0156,
+   "buy_no_roi_high_volume_quartile": 0.0206,
+   "market_brier_in_sample": 0.0175,
+   "claim_note": "z computed on NET-of-fees ROI vs fee-inclusive break-even; in-sample close-price backtest \u2014 a live claim additionally requires forward out-of-sample paper results (see strategies/prereg/H1b for the forward-only follow-up)"
   },
   {
    "threshold": 0.15,
-   "n": 35,
-   "claim": "insufficient_n",
+   "n": 3905,
+   "claim": "profitable_beyond_noise_net_of_fees",
    "entry_price_note": "entry = last_price_dollars (close-price approximation; NOT tick-level fills; no slippage/fees modeled)",
-   "yes_settle_rate": 0.1143,
-   "mean_yes_price": 0.034,
-   "bias_gap": -0.0803,
+   "yes_settle_rate": 0.0223,
+   "mean_yes_price": 0.0492,
+   "bias_gap": 0.0269,
    "buy_no": {
-    "roi_per_contract": -0.0803,
-    "hit_rate": 0.8857,
-    "break_even_rate_at_mean_price": 0.966,
-    "z_vs_break_even": -2.621,
+    "roi_per_contract": 0.0269,
+    "roi_per_contract_net_of_fees": 0.0237,
+    "fee_per_contract_at_mean_no_price": 0.0034,
+    "hit_rate": 0.9777,
+    "break_even_rate_at_mean_price": 0.9508,
+    "break_even_rate_incl_fee": 0.9542,
+    "z_vs_break_even_net": 7.021,
     "noise": false,
     "bootstrap_roi_95ci": [
-     -0.1966,
-     0.0123
+     0.022,
+     0.0314
+    ],
+    "bootstrap_roi_net_95ci": [
+     0.0188,
+     0.0282
     ]
    },
    "buy_yes_baseline": {
-    "roi_per_contract": 0.0803,
-    "hit_rate": 0.1143,
-    "z_vs_break_even": 2.621,
+    "roi_per_contract": -0.0269,
+    "hit_rate": 0.0223,
+    "z_vs_break_even": -7.768,
     "bootstrap_roi_95ci": [
-     -0.0123,
-     0.1971
+     -0.0314,
+     -0.022
     ]
    },
-   "buy_no_roi_low_volume_quartile": -0.48,
-   "buy_no_roi_high_volume_quartile": 0.0438
+   "buy_no_roi_low_volume_quartile": 0.015,
+   "buy_no_roi_high_volume_quartile": 0.0267,
+   "market_brier_in_sample": 0.0223,
+   "claim_note": "z computed on NET-of-fees ROI vs fee-inclusive break-even; in-sample close-price backtest \u2014 a live claim additionally requires forward out-of-sample paper results (see strategies/prereg/H1b for the forward-only follow-up)"
   }
  ],
  "caveats": [
   "Close-price approximation for entry; real fills need tick data (market tape route unverified on demo \u2014 see tape_probe.json).",
-  "No fees/slippage modeled (Kalshi taker fees would reduce ROI).",
+  "Fees: net-of-fee columns use the verified Kalshi taker fee formula from src/market.py (fee schedule 2026-07-07); slippage is NOT modeled (limit fills at close assumed).",
+  "Multiplicity: three thresholds were pre-specified; the claim column applies the z-gate per cell without cherry-picking, and any cell that passes in-sample must still clear forward OOS paper trading before publication.",
   "Cells with n < 100 are marked insufficient_n and must not be presented as profitable.",
   "Selection: thresholds pre-specified in hypotheses.md; no threshold mining beyond the three listed."
  ]

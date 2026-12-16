@@ -89,11 +89,19 @@ def main() -> int:
                 body = b""
                 for chunk in r.iter_content(8192):
                     body += chunk
-                    if len(body) >= 262144:
+                    if len(body) >= 1572864:
                         break
                 text = body.decode("utf-8", "replace")
                 entry["marker_found"] = marker in text or marker.encode() in body
                 entry["bytes_sampled"] = len(body)
+                # Keep raw samples so parsers can be developed offline from
+                # committed evidence (sandbox cannot reach these hosts).
+                if label in ("www_schedule", "www_standings",
+                             "official_injury_page") and entry["marker_found"]:
+                    os.makedirs(f"{OUT}/raw", exist_ok=True)
+                    with open(f"{OUT}/raw/{label}.html", "wb") as fh:
+                        fh.write(body)
+                    entry["raw_saved"] = f"{OUT}/raw/{label}.html"
             r.close()
         except requests.RequestException as exc:
             entry["error"] = str(exc)[:200]

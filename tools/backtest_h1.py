@@ -29,8 +29,15 @@ import json
 import math
 import os
 import random
+import sys
 from datetime import datetime, timezone
 from typing import Any, Optional
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# Verified Kalshi taker fee (single source of truth on main; Kalshi fee
+# schedule dated 2026-07-07): fee = ceil-to-centi-cent(0.07 * C * P * (1-P)).
+from src.market import kalshi_taker_fee  # noqa: E402
 
 THRESHOLDS = [0.10, 0.12, 0.15]
 MIN_N_CLAIM = 100
@@ -124,20 +131,35 @@ def cell(markets: list[dict], thr: float) -> dict[str, Any]:
     out["mean_yes_price"] = round(mean_price, 4)
     out["bias_gap"] = round(mean_price - yes_settle / n, 4)  # >0 => YES overpriced
 
-    # --- Buy NO at close on longshots ---
-    no_pnls = [(1.0 - close_price(m)) * -1 + (1.0 if m.get("result") == "no" else 0.0)
-               for m in subset]
-    # equivalently: payoff(1 if no) - cost(1 - yes_price)
+    # --- Buy NO at close on longshots (GROSS and NET of verified fees) ---
+    def no_pnl(m, with_fees: bool) -> float:
+        yp = close_price(m)
+        cost = 1.0 - yp                      # NO price
+        payoff = 1.0 if m.get("result") == "no" else 0.0
+        fee = kalshi_taker_fee(1, cost) if with_fees else 0.0
+        return payoff - cost - fee
+
+    no_pnls = [no_pnl(m, False) for m in subset]
+    no_pnls_net = [no_pnl(m, True) for m in subset]
     no_hit = sum(1 for m in subset if m.get("result") == "no")
     no_roi = sum(no_pnls) / n
-    no_z = binom_z(no_hit / n, 1 - mean_price, n)
+    no_roi_net = sum(no_pnls_net) / n
+    mean_no_price = 1.0 - mean_price
+    fee_per = kalshi_taker_fee(1, mean_no_price)
+    # z on NET roi vs break-even (hit rate needed to break even incl. fee):
+    be_rate_net = (mean_no_price + fee_per)
+    no_z = binom_z(no_hit / n, be_rate_net, n)
     out["buy_no"] = {
         "roi_per_contract": round(no_roi, 4),
+        "roi_per_contract_net_of_fees": round(no_roi_net, 4),
+        "fee_per_contract_at_mean_no_price": fee_per,
         "hit_rate": round(no_hit / n, 4),
         "break_even_rate_at_mean_price": round(1 - mean_price, 4),
-        "z_vs_break_even": round(no_z, 3) if no_z is not None else None,
+        "break_even_rate_incl_fee": round(be_rate_net, 4),
+        "z_vs_break_even_net": round(no_z, 3) if no_z is not None else None,
         "noise": (abs(no_z) < 1.96) if no_z is not None else None,
         "bootstrap_roi_95ci": bootstrap_roi_ci(no_pnls),
+        "bootstrap_roi_net_95ci": bootstrap_roi_ci(no_pnls_net),
     }
 
     # --- Baseline: buy YES on the same subset (what a naive bettor does) ---
@@ -159,17 +181,28 @@ def cell(markets: list[dict], thr: float) -> dict[str, Any]:
         lo = with_vol[:q] or with_vol[:1]
         hi = with_vol[-q:] or with_vol[-1:]
         def roi(cells):
-            pnls = [(1.0 - close_price(m)) * -1 + (1.0 if m.get("result") == "no" else 0.0)
-                    for m, _ in cells]
+            pnls = [no_pnl(m, True) for m, _ in cells]
             return round(sum(pnls) / len(pnls), 4)
         out["buy_no_roi_low_volume_quartile"] = roi(lo)
         out["buy_no_roi_high_volume_quartile"] = roi(hi)
 
+    # Market-implied baseline calibration on the subset (kill criterion uses
+    # out-of-sample Brier vs this baseline; here we record in-sample only).
+    brier = sum((close_price(m) - (1.0 if m.get("result") == "yes" else 0.0)) ** 2
+                for m in subset) / n
+    out["market_brier_in_sample"] = round(brier, 4)
+
     if n >= MIN_N_CLAIM:
-        z = out["buy_no"]["z_vs_break_even"]
-        out["claim"] = ("profitable_beyond_noise" if (z is not None and z >= 1.96
-                                                      and no_roi > 0)
+        z = out["buy_no"]["z_vs_break_even_net"]
+        out["claim"] = ("profitable_beyond_noise_net_of_fees"
+                        if (z is not None and z >= 1.96
+                            and no_roi_net > 0)
                         else "no_edge_or_within_noise")
+        out["claim_note"] = (
+            "z computed on NET-of-fees ROI vs fee-inclusive break-even; "
+            "in-sample close-price backtest — a live claim additionally "
+            "requires forward out-of-sample paper results (see "
+            "strategies/prereg/H1b for the forward-only follow-up)")
     return out
 
 
@@ -208,7 +241,13 @@ def main() -> int:
         "caveats": [
             "Close-price approximation for entry; real fills need tick data "
             "(market tape route unverified on demo — see tape_probe.json).",
-            "No fees/slippage modeled (Kalshi taker fees would reduce ROI).",
+            "Fees: net-of-fee columns use the verified Kalshi taker fee "
+            "formula from src/market.py (fee schedule 2026-07-07); slippage "
+            "is NOT modeled (limit fills at close assumed).",
+            "Multiplicity: three thresholds were pre-specified; the claim "
+            "column applies the z-gate per cell without cherry-picking, and "
+            "any cell that passes in-sample must still clear forward OOS "
+            "paper trading before publication.",
             "Cells with n < 100 are marked insufficient_n and must not be "
             "presented as profitable.",
             "Selection: thresholds pre-specified in hypotheses.md; no "
@@ -223,9 +262,9 @@ def main() -> int:
     print(f"settled NBA markets: {len(markets)}; game-winner: {len(game_markets)}")
     for c in result["cells"]:
         bn = c.get("buy_no", {})
-        print(f"  thr={c['threshold']:.2f} n={c['n']:4d} claim={c['claim']:26s} "
-              f"roi_no={bn.get('roi_per_contract')} z={bn.get('z_vs_break_even')} "
-              f"gap={c.get('bias_gap')}")
+        print(f"  thr={c['threshold']:.2f} n={c['n']:4d} claim={c['claim']:34s} "
+              f"roi_net={bn.get('roi_per_contract_net_of_fees')} "
+              f"z_net={bn.get('z_vs_break_even_net')} gap={c.get('bias_gap')}")
     print(f"wrote {args.out}")
     return 0
 
