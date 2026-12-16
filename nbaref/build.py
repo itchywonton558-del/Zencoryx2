@@ -313,13 +313,21 @@ def derive(args, status, teams, games, boxes, rosters, manifest, flags, fresh_co
 
     logs = analysis.player_logs(verified, boxes, teams)
     roster_index = {}
+
+    def index_name(tricode, full, pid, overwrite):
+        toks = (full or "").split()
+        for k in range(1, len(toks)):  # every first/last split: 'Yanic Konan Niederhauser' -> first 'Yanic Konan'
+            key = (tricode, injury.norm_last(" ".join(toks[k:])), injury.norm(" ".join(toks[:k])))
+            if overwrite:
+                roster_index[key] = pid
+            else:
+                roster_index.setdefault(key, pid)
+
     for tricode, roster in rosters.items():  # official rosters (current team) first, then box-score names
         for p in roster:
-            first, _, last = (p["player"] or "").partition(" ")
-            roster_index[(tricode, injury.norm_last(last), injury.norm(first))] = p["player_id"]
+            index_name(tricode, p["player"], p["player_id"], True)
     for r in logs:
-        first, _, last = r["player"].partition(" ")
-        roster_index.setdefault((r["team"], injury.norm_last(last), injury.norm(first)), r["player_id"])
+        index_name(r["team"], r["player"], r["player_id"], False)
 
     inj = refresh_injury(teams, roster_index, manifest, flags, online)
     inj_rows = inj.get("rows", [])
