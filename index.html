@@ -106,7 +106,7 @@
             </tr>
             <tr>
               <td>Source verification of every committed data file</td>
-              <td><strong>203 files</strong>, 103,397 row-level records, 2,794 rows on official hosts, <strong>31 files</strong> unverified</td>
+              <td><strong><span id="vf-files">—</span> files</strong>, <span id="vf-rows">—</span> row-level records, <span id="vf-official">—</span> rows on official hosts, <strong><span id="vf-unverified">—</span> files</strong> unverified</td>
               <td><a href="verification.html">Verified Data</a> · <a href="data/verification.json">data/verification.json</a></td>
               <td><span class="badge badge-warn">Mixed — flagged</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/verification.json" target="_blank" rel="noopener">register JSON ↗</a></td>
             </tr>
@@ -257,6 +257,16 @@
 
   <script src="app.js"></script>
   <script>
+    // Verification counts are read live from the register, never hard-coded:
+    // a new data file must move these numbers or the page shows "—".
+    fetch("data/verification.json", { cache: "no-store" }).then((r) => r ? r.json() : null).then((v) => {
+      if (!v || !v.totals) return;
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set("vf-files", v.totals.files.toLocaleString());
+      set("vf-rows", v.totals.rows.toLocaleString());
+      set("vf-official", v.totals.rows_official.toLocaleString());
+      set("vf-unverified", (v.status_counts && v.status_counts.unverified) || 0);
+    }).catch(() => {});
     NBALab.loadBundle().then((b) => {
       document.getElementById("kpi-prov").innerHTML = `<span class="pos">${NBALab.esc(b.provenance.status)}</span>`;
       const wr = (b.pinned_hca.measured_home_win_rate * 100).toFixed(2);

@@ -380,7 +380,7 @@
             <tr class="row-flagged" id="f25">
               <td>F-25 — source register: 31 files have no official source</td>
               <td><span class="badge badge-danger">Flagged for Review</span></td>
-              <td>Of 203 committed data files: 6 have a row-level official source, 144 record one at document level, 13 are partial, 31 are unverified, 9 are internal records. 100,509 row-level records carry no per-row URL.</td>
+              <td>Of <span id="vf-files2">—</span> committed data files: <span id="vf-vrows">—</span> have a row-level official source, <span id="vf-vdoc">—</span> record one at document level, <span id="vf-partial">—</span> are partial, <span id="vf-unv">—</span> are unverified, <span id="vf-int">—</span> are internal records. <span id="vf-nosrc">—</span> row-level records carry no per-row URL.</td>
               <td>Published verbatim on <a href="verification.html">Verified Data</a> with per-file counts. Blank stays blank; nothing is inferred to close the gap.</td>
               <td><a href="data/verification.json">data/verification.json</a> · <code>scripts/verify_sources.py</code><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/verification.json" target="_blank" rel="noopener">register ↗</a></td>
             </tr>
@@ -431,5 +431,19 @@
   </footer>
 
   <script src="app.js"></script><script src="audit/review.js"></script>
+  <script>
+    // live counts from the register — no hard-coded provenance claims
+    fetch("data/verification.json", { cache: "no-store" }).then(function (r) { return r ? r.json() : null; }).then(function (v) {
+      if (!v || !v.totals || !v.status_counts) return;
+      var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      set("vf-files2", v.totals.files);
+      set("vf-vrows", v.status_counts.verified_rows || 0);
+      set("vf-vdoc", v.status_counts.verified_document || 0);
+      set("vf-partial", v.status_counts.partial_rows || 0);
+      set("vf-unv", v.status_counts.unverified || 0);
+      set("vf-int", v.status_counts.internal_record || 0);
+      set("vf-nosrc", v.totals.rows_without_source.toLocaleString());
+    }).catch(function () {});
+  </script>
 </body>
 </html>
