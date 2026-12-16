@@ -56,7 +56,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kalshi_series_map.json data/shadow_trades.json data/shadow_quotes.json data/shadow_performance.json data/shadow_run_status.json 2>/dev/null || true
+          shadow_exit_code="$(python -c 'import json; print(json.load(open("data/shadow_run_status.json")).get("exit_code", 1))' 2>/dev/null || echo 1)"
+          if [ "$shadow_exit_code" = "0" ]; then
+            # Publish strategy/map state only after a complete capture succeeds.
+            git add data/kalshi_series_map.json data/shadow_trades.json data/shadow_quotes.json data/shadow_performance.json 2>/dev/null || true
+          else
+            # Keep an auditable failure status, but never publish a partial map or strategy snapshot.
+            echo "Capture failed (exit $shadow_exit_code); staging diagnostics only."
+          fi
+          git add data/shadow_run_status.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No shadow data change this run."
           else

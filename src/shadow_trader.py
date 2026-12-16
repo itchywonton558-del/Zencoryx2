@@ -301,6 +301,40 @@ def fetch_quotes(cli, tickers):
     return quotes
 
 
+def quote_capture_problems(tickers, quotes):
+    """Require a complete market-and-book snapshot before changing strategy state.
+
+    Partial API success can bias a live forward test toward the contracts that
+    happened to respond. A missing, duplicate, unexpected, failed, or malformed
+    quote therefore aborts the run instead of creating a partial ledger sample.
+    """
+    expected = set(tickers)
+    observed = [q.get("ticker") for q in quotes]
+    observed_set = set(observed)
+    problems = []
+
+    missing = sorted(expected - observed_set)
+    unexpected = sorted(t for t in observed_set - expected if t is not None)
+    if missing:
+        problems.append(f"missing quote rows: {', '.join(missing)}")
+    if unexpected:
+        problems.append(f"unexpected quote rows: {', '.join(unexpected)}")
+    if len(observed) != len(observed_set):
+        problems.append("duplicate ticker rows in quote response")
+    if len(quotes) != len(expected):
+        problems.append(f"quote row count {len(quotes)} does not match universe size {len(expected)}")
+
+    for q in quotes:
+        ticker = q.get("ticker") or "<missing ticker>"
+        if not q.get("market_ok"):
+            problems.append(f"{ticker}: market request failed ({q.get('market_error') or 'no error detail'})")
+        elif not q.get("event_ticker") or q.get("status") is None:
+            problems.append(f"{ticker}: market response missing event_ticker or status")
+        if not q.get("book_ok"):
+            problems.append(f"{ticker}: order-book request failed ({q.get('book_error') or 'no error detail'})")
+    return problems
+
+
 def _f(v):
     try:
         return float(v) if v is not None and v != "" else None
@@ -960,6 +994,13 @@ def run(build=False, verify_only=False):
         return 1
 
     quotes = fetch_quotes(cli, tickers)
+    capture_problems = quote_capture_problems(tickers, quotes)
+    if capture_problems:
+        print(f"quote capture gate failed ({len(capture_problems)} issue(s)); refusing partial strategy run:")
+        for problem in capture_problems:
+            print(f"  - {problem}")
+        print("No quote-history, trade-ledger, settlement, or performance artifacts were written.")
+        return 2
     quotes_by_ticker = {q["ticker"]: q for q in quotes}
 
     # append quote history (bounded) for jump detection: poll snapshots +
