@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data &amp;amp; sources · Zencoryx NBA origination</title>
+<meta name="description" content="Provenance for every published number: file, hash, age and official URL.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html"><span></span>Zencoryx · NBA origination</a>
+  <span class="note" style="color:#9fc4b7">Kalshi demo · paper only · not financial advice</span>
+</div>
+<nav class="main"><a href="index.html" class="">Overview</a><a href="live.html" class="">Live board</a><a href="lines.html" class="">Lines &amp; slate</a><a href="picks.html" class="">Picks</a><a href="leaderboard.html" class="">Strategies</a><a href="portfolio.html" class="">Portfolio</a><a href="results.html" class="">Official results</a><a href="data.html" class="on">Data &amp; sources</a><a href="questions.html" class="">Open questions</a><a href="suggestions.html" class="">Suggestions</a><a href="limitations.html" class="">Limitations</a><a href="review.html" class="">Flagged for review</a><a href="methods.html" class="">Methods</a><a href="../index.html">← repo dashboard</a></nav>
+</header>
+<main>
+<h1>Data &amp;amp; sources</h1>
+<p class="sub">Provenance for every published number: file, hash, age and official URL.</p>
+
+<h2>Official snapshot</h2>
+<div class="grid g4">
+  <div class="card"><div class="lbl">Built at</div><div class="kpi small">2026-12-16T07:38:31+00:00</div></div>
+  <div class="card"><div class="lbl">Age</div><div class="kpi small">8.30 h</div>
+    <div class="note">limit 36 h</div></div>
+  <div class="card"><div class="lbl">Gate status</div><div class="kpi small"><span class="chip ok">PASS</span></div></div>
+  <div class="card"><div class="lbl">Verified finals</div><div class="kpi small">383</div></div>
+</div>
+<p class="sub">Produced by the repository's <span class="mono">nbaref</span> refresh job, which fails closed: if any of the
+30 official team pages cannot be read, no table is rebuilt.</p>
+
+<h2>Artifacts read by this desk</h2>
+<p class="sub">Each row is an input file with its size and SHA-256 as published in this build. The source column links the
+official page the data came from.</p>
+<table><thead><tr><th class="">Artifact</th><th class="">Path</th><th class="num">Bytes</th><th class="">SHA-256</th><th class="">Official source</th></tr></thead><tbody><tr><td class="">official snapshot status</td><td class="">nbaref/data/status.json</td><td class="num">1,362</td><td class=""><span class="mono">3022678efdf0621bfc3e…</span></td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">team statistics (30 teams)</td><td class="">nbaref/data/team_stats.json</td><td class="num">28,471</td><td class=""><span class="mono">a233fb51f69acce16af0…</span></td><td class=""><a class="src" href="https://www.nba.com/standings" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">schedule (1298 games)</td><td class="">nbaref/data/schedule.json</td><td class="num">665,216</td><td class=""><span class="mono">c85700c557e03c97c3a4…</span></td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">verified finals</td><td class="">nbaref/data/results.json</td><td class="num">161,251</td><td class=""><span class="mono">d090f01fd3bae29d6c41…</span></td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">home court</td><td class="">nbaref/data/home_court.json</td><td class="num">186</td><td class=""><span class="mono">5b17cfda6a21219b905b…</span></td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">luck z-scores</td><td class="">nbaref/data/luck.json</td><td class="num">10,262</td><td class=""><span class="mono">05d0440be1ad5690a327…</span></td><td class=""><a class="src" href="https://www.nba.com/standings" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">injury report rows</td><td class="">nbaref/data/injury_report.json</td><td class="num">34,176</td><td class=""><span class="mono">2776940ae62c9748a971…</span></td><td class=""><a class="src" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">rotation shares</td><td class="">nbaref/data/rotation.json</td><td class="num">38,183</td><td class=""><span class="mono">452912fd2877f9982626…</span></td><td class=""><a class="src" href="https://www.nba.com/stats/players/boxscores" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">player game logs</td><td class="">nbaref/data/player_logs.csv</td><td class="num">2,072,221</td><td class=""><span class="mono">9bd215186bab01fe89ba…</span></td><td class=""><a class="src" href="https://www.nba.com/stats/players/boxscores" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">prop correlations</td><td class="">nbaref/data/prop_correlations.json</td><td class="num">79,183</td><td class=""><span class="mono">9066feae40d495900ae6…</span></td><td class=""><a class="src" href="https://www.nba.com/stats/players/boxscores" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">walk-forward calibration</td><td class="">nbaref/data/totals_walkforward.json</td><td class="num">16,747</td><td class=""><span class="mono">880ca0a77d07b58e0062…</span></td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">game flow</td><td class="">nbaref/data/game_flow.json</td><td class="num">13,252</td><td class=""><span class="mono">04d73bd2ca9628491958…</span></td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Kalshi quotes</td><td class="">data/origination/market_quotes.json</td><td class="num">899,032</td><td class=""><span class="mono">54006032cb96ae3b13ea…</span></td><td class=""><a class="src" href="https://docs.kalshi.com/api-reference/market/get-markets" target="_blank" rel="noopener">source ↗ kalshi.co</a></td></tr></tbody></table>
+
+<h2 id="ledger">Sealed ledger chain</h2>
+<p class="sub">Canonical JSON, sorted keys, SHA-256 chained. Re-verified by <span class="mono">tools/origination_check.py</span>
+on every build and in CI.</p>
+<div class="banner info">The ledger is empty. No candidate has passed every gate yet — an empty chain is the honest state, and this page does not invent entries to fill it.</div>
+
+<h2>Market data</h2>
+<p class="sub">Quotes come from public Kalshi demo endpoints only (no key, no orders). Capture provenance is recorded on
+every quote so a price can always be traced to the moment it was read.</p>
+<table><thead><tr><th class="">Field</th><th class="">Value</th></tr></thead><tbody><tr><td class="">Capture mode</td><td class="">from-capture</td></tr><tr><td class="">Capture time</td><td class="">2026-12-16T07:54:40+00:00</td></tr><tr><td class="">Quote count</td><td class="">1,180</td></tr><tr><td class="">REST base</td><td class="">https://external-api.demo.kalshi.co/trade-api/v2</td></tr><tr><td class="">Source</td><td class=""><a class="src" href="https://docs.kalshi.com/api-reference/market/get-markets" target="_blank" rel="noopener">Kalshi markets API ↗ kalshi.co</a></td></tr><tr><td class="">Fee model</td><td class=""><a class="src" href="https://docs.kalshi.com/trading/fees" target="_blank" rel="noopener">Kalshi fee schedule ↗ kalshi.co</a></td></tr></tbody></table>
+
+</main>
+<footer><div class="in">
+  Every published row links an official source. Values that could not be confirmed are rendered
+  <span class="chip tag-unv">UNVERIFIED</span> and listed on <a href="review.html">Flagged for review</a>.
+  Generated 2026-12-16 15:56 UTC · engine: <a href="methods.html">methods</a>
+  · repo: <a href="https://github.com/itchywonton558-del/Zencoryx2">GitHub</a>
+</div></footer>
+
+</body>
+</html>

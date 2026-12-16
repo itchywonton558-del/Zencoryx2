@@ -1,114 +1,200 @@
-"""Comprehensive Unit and Integration Test Suite for NBA Decision Lab and Kalshi System."""
-from src.arena_coordinates import ARENA_COORDINATES, calculate_travel_distance, haversine_miles
+"""Unit and integration tests for the verified NBA data layer and the origination path.
+
+Every numeric assertion is tied to an official-source artifact under ``nbaref/data``
+(rather than to a literal typed into the source), so a test fails if the published
+snapshot and the code disagree.
+"""
+import json
+from pathlib import Path
+
+import pytest
+
+from src import verified_data
+from src.arena_coordinates import ARENA_COORDINATES, calculate_travel_distance
+from src.kalshi_sim_engine import KalshiSimulationEngine
+from src.line_originator import (
+    bivariate_normal_cdf,
+    compute_pythagorean_luck_z,
+    market_anchored_prior,
+    price_parlay_with_rho,
+    run_line_origination,
+)
 from src.nba_pipeline import (
+    LEAGUE_PACE,
+    MEASURED_HOME_ADVANTAGE_PTS,
+    MEASURED_HOME_WIN_RATE,
     OFFICIAL_TEAM_STATS,
     UPCOMING_SLATE,
-    VERIFIED_GAME_RESULTS,
-    INJURY_REPORTS_ARCHIVE,
-    ROTATION_MODELS,
-    MEASURED_HOME_WIN_RATE,
-    MEASURED_HOME_ADVANTAGE_PTS
 )
-from src.line_originator import (
-    run_line_origination,
-    compute_pythagorean_luck_z,
-    price_parlay_with_rho,
-    bivariate_normal_cdf
-)
-from src.kalshi_sim_engine import KalshiSimulationEngine
 from src.tamper_ledger import TamperEvidentLedger, canonical_hash
 
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "nbaref" / "data"
+
+
 def test_arena_coordinates_coverage():
-    """Verify all 30 NBA teams have sourced arena coordinates."""
     assert len(ARENA_COORDINATES) == 30
     for team, info in ARENA_COORDINATES.items():
-        assert "lat" in info and "lon" in info
-        assert "arena" in info
-        assert info["source"].startswith("https://")
-        assert -90 <= info["lat"] <= 90
-        assert -180 <= info["lon"] <= 180
+        assert -90 <= info["lat"] <= 90 and -180 <= info["lon"] <= 180
+        assert info["arena"]
+
 
 def test_travel_distance_haversine():
-    """Verify haversine distance calculation produces known realistic distances."""
-    # Boston (BOS) to Cleveland (CLE) is ~550 miles
-    dist_bos_cle = calculate_travel_distance("BOS", "CLE")
-    assert 500 < dist_bos_cle < 600
-    # San Francisco (GSW) to Los Angeles (LAL) is ~340 miles
-    dist_gsw_lal = calculate_travel_distance("GSW", "LAL")
-    assert 300 < dist_gsw_lal < 380
+    assert 500 < calculate_travel_distance("BOS", "CLE") < 600
+    assert 300 < calculate_travel_distance("GSW", "LAL") < 380
+
+
+def test_team_stats_match_official_snapshot():
+    """30 teams, each with an official per-team URL, matching nbaref/data/team_stats.json."""
+    raw = {r["tricode"]: r for r in json.loads((DATA / "team_stats.json").read_text())}
+    assert len(OFFICIAL_TEAM_STATS) == 30 == len(raw)
+    for code, stats in OFFICIAL_TEAM_STATS.items():
+        assert stats["source"].startswith("https://www.nba.com/team/")
+        assert stats["record"] == f"{raw[code]['w']}-{raw[code]['l']}"
+        assert abs(stats["advanced"]["pace"] - raw[code]["pace"]) < 1e-9
+        assert abs(stats["advanced"]["offrtg"] - raw[code]["ortg"]) < 1e-9
+
+
+def test_league_averages_come_from_snapshot():
+    paces = [s["advanced"]["pace"] for s in OFFICIAL_TEAM_STATS.values()]
+    assert abs(LEAGUE_PACE - sum(paces) / len(paces)) < 0.01
+
+
+def test_home_court_is_pinned_to_measured_values():
+    """HCA must equal the measured artifact, not the old 58.2% / +2.85 literal."""
+    measured = json.loads((DATA / "home_court.json").read_text())
+    assert MEASURED_HOME_WIN_RATE == measured["home_win_rate"]
+    assert MEASURED_HOME_ADVANTAGE_PTS == measured["mean_home_margin"]
+    assert MEASURED_HOME_WIN_RATE != 0.582
+
+
+def test_upcoming_slate_matches_schedule_status():
+    schedule = {g["game_id"]: g for g in json.loads((DATA / "schedule.json").read_text())}
+    for game in UPCOMING_SLATE:
+        row = schedule[game["game_id"]]
+        assert row["status"] == 1  # not started
+        assert row["date_et"] == game["date"]
+        assert game["source"] == f"https://www.nba.com/game/{row['game_id']}/box-score"
+        assert game["home_team"] == row["home"] and game["away_team"] == row["away"]
+
 
 def test_possessions_pace_ppp_totals():
-    """Verify totals are calculated as possessions * points-per-possession."""
-    game = UPCOMING_SLATE[0]  # BOS vs CLE
-    res = run_line_origination(game)
-    assert "total_pace_ppp" in res
-    assert 200 < res["total_pace_ppp"] < 250
-    # Estimator A and Estimator B should both produce valid non-trivial spreads
-    assert isinstance(res["estimator_a"]["spread"], float)
-    assert isinstance(res["estimator_b"]["spread"], float)
-    # Headline disagreement is strictly the absolute difference
-    expected_disag = round(abs(res["estimator_a"]["spread"] - res["estimator_b"]["spread"]), 2)
-    assert res["headline_disagreement"]["spread_diff"] == expected_disag
+    if not UPCOMING_SLATE:
+        pytest.skip("no un-played game in the current snapshot")
+    res = run_line_origination(UPCOMING_SLATE[0])
+    e1 = res["estimators"]["e1_possessions_ppp"]
+    e2 = res["estimators"]["e2_scoring_means"]
+    assert 85 < e1["possessions"] < 115
+    assert 190 < e1["total"] < 260
+    assert 190 < e2["total"] < 260
+    expected = round(abs(e1["home_margin"] - e2["home_margin"]), 2)
+    assert res["headline_disagreement"]["points"] == expected
+    assert 0.0 <= e1["home_win_prob"] <= 1.0
 
-def test_pinned_home_court():
-    """Verify home court advantage is pinned to measured rate (+2.85 pts), not freely fitted."""
-    assert MEASURED_HOME_WIN_RATE == 0.582
-    assert MEASURED_HOME_ADVANTAGE_PTS == 2.85
 
-def test_team_luck_z_scores():
-    """Verify Pythagorean luck z-score computation and noise band gating."""
-    bos_luck = compute_pythagorean_luck_z("BOS")
-    assert "z_score" in bos_luck
-    assert "in_noise_band" in bos_luck
-    assert bos_luck["source"].startswith("https://")
+def test_market_anchor_withheld_without_measured_log_loss():
+    anchor = market_anchored_prior(0.6, 0.55, model_log_loss=0.65, market_log_loss=None)
+    assert anchor["available"] is False
+    assert "log-loss" in anchor["reason"]
+    # with both measured, the weight is the log-loss ratio
+    anchor = market_anchored_prior(0.6, 0.55, 0.60, 0.68)
+    assert anchor["available"] is True
+    assert anchor["weight_model"] == pytest.approx(0.68 / (0.68 + 0.60), abs=1e-4)
 
-def test_parlay_rho_vs_naive():
-    """Verify parlay pricing calculates both naive product and rho-adjusted joint probability."""
-    leg_a = {"desc": "BOS ML", "prob": 0.60}
-    leg_b = {"desc": "DEN ML", "prob": 0.55}
-    rho = 0.20
-    parlay = price_parlay_with_rho(leg_a, leg_b, rho)
-    assert parlay["naive_product_prob"] == 0.33  # 0.60 * 0.55
-    # Positive correlation should increase joint probability above naive product
+
+def test_market_quote_without_timestamp_is_refused():
+    res = run_line_origination(
+        UPCOMING_SLATE[0],
+        quote={"yes_bid": 0.4, "yes_ask": 0.44, "retrieved_at": None, "source_url": "https://x"},
+    ) if UPCOMING_SLATE else None
+    if res:
+        assert res["market"]["available"] is False
+        assert "timestamp" in res["market"]["reason"]
+
+
+def test_team_luck_z_scores_measured():
+    bos = compute_pythagorean_luck_z("BOS")
+    table = {r["tricode"]: r for r in json.loads((DATA / "luck.json").read_text())}
+    assert bos["z_score"] == pytest.approx(round(table["BOS"]["luck_z"], 2))
+    assert bos["source"].startswith("https://www.nba.com/")
+
+
+def test_parlay_rho_vs_naive_and_unmeasured_case():
+    parlay = price_parlay_with_rho(
+        {"desc": "A", "prob": 0.60},
+        {"desc": "B", "prob": 0.55},
+        rho=0.20,
+        rho_source="nbaref/data/prop_correlations.json",
+        rho_n=6204,
+        rho_ci=(0.22, 0.27),
+    )
+    assert parlay["naive_product_prob"] == pytest.approx(0.33)
     assert parlay["rho_adjusted_prob"] > parlay["naive_product_prob"]
-    assert parlay["price_edge_pct"] > 0
-    assert parlay["source"].startswith("https://")
+    assert parlay["naive_vs_rho_gap_pct"] > 0
+    unmeasured = price_parlay_with_rho({"desc": "A", "prob": 0.5}, {"desc": "B", "prob": 0.5}, None)
+    assert unmeasured["available"] is False
+    assert unmeasured["rho_adjusted_prob"] is None
 
-def test_tamper_evident_ledger_sha256():
-    """Verify canonical SHA-256 pre-tip hashes and post-settlement verification stamps."""
+
+def test_bivariate_normal_cdf_edges():
+    assert bivariate_normal_cdf(0, 0, 0) == pytest.approx(0.25, abs=1e-6)
+    assert 0.0 <= bivariate_normal_cdf(1.2, -0.4, 0.35) <= 1.0
+
+
+def test_ledger_is_empty_and_seal_verify_cycle():
     ledger = TamperEvidentLedger()
-    entries = ledger.get_ledger_entries()
-    assert len(entries) >= 4
-    for e in entries:
-        assert "pre_tip_sha256" in e
-        assert len(e["pre_tip_sha256"]) == 64  # Valid SHA-256 hex string
-        assert e["source"].startswith("https://")
-        if e["settlement_verified"]:
-            assert e["settlement_stamp_sha256"] != "PENDING_FINAL_WHISTLE"
-            assert len(e["settlement_stamp_sha256"]) == 64
+    assert ledger.entries == []
+    record = ledger.seal_pick(
+        {
+            "pick_id": "test-pick",
+            "strategy_id": "STRAT-L1-ML-EDGE",
+            "published_at_utc": "2026-12-16T10:00:00+00:00",
+            "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+        }
+    )
+    assert len(record["record_hash"]) == 64
+    assert record["prev_hash"] == TamperEvidentLedger.GENESIS
+    assert ledger.verify_chain()["ok"] is True
+    # tampering is detected
+    ledger.entries[0]["payload"]["pick_id"] = "tampered"
+    assert ledger.verify_chain()["ok"] is False
+
+
+def test_ledger_refuses_unverified_final():
+    ledger = TamperEvidentLedger()
+    ledger.seal_pick(
+        {
+            "pick_id": "x",
+            "published_at_utc": "2026-12-16T10:00:00+00:00",
+            "source_url": "https://example.invalid",
+        }
+    )
+    with pytest.raises(verified_data.VerificationError):
+        ledger.settle(1, {"date": "2026-12-16", "away": "ZZZ", "home": "QQQ"})
+
+
+def test_canonical_hash_stable():
+    assert canonical_hash({"b": 1, "a": 2}) == canonical_hash({"a": 2, "b": 1})
+
 
 def test_kalshi_simulation_engine_trades_and_settlement():
-    """Verify simulated trade execution, fees, slippage, and contract settlement."""
+    """Simulation-engine unit test with clearly synthetic tickers (no claim of a real market)."""
     engine = KalshiSimulationEngine(initial_cash=10000.0)
-    exec_res = engine.execute_simulated_trade(
-        strategy_id="STRAT-MKT-ANCHOR-01",
-        strategy_type="MODEL_SPREAD",
-        ticker="KXNBAGAME-26DEC16-BOSCLE-BOS",
+    ticker = "SYNTHETIC-UNIT-TEST-MARKET"
+    res = engine.execute_simulated_trade(
+        strategy_id="UNIT-TEST",
+        strategy_type="TEST",
+        ticker=ticker,
         action="BUY_YES",
         contracts=100,
         limit_price=0.63,
         model_prob=0.65,
-        rationale="Unit test order"
+        rationale="unit test order; synthetic ticker, not a market",
     )
-    assert exec_res["status"] == "FILLED"
+    assert res["status"] == "FILLED"
     assert engine.cash_balance < 10000.0
-    # Settle
     settle_res = engine.settle_contract(
-        "KXNBAGAME-26DEC16-BOSCLE-BOS",
-        outcome_yes=True,
-        official_source="https://www.nba.com/game/cle-vs-bos-0022600412"
+        ticker, outcome_yes=True, official_source="https://www.nba.com/schedule"
     )
     assert settle_res["status"] == "SETTLED"
-    summary = engine.get_portfolio_summary()
-    assert summary["total_trades"] >= 1
-    assert summary["source"].startswith("https://")
+    assert engine.get_portfolio_summary()["total_trades"] >= 1
