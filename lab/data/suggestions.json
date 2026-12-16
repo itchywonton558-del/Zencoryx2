@@ -1,0 +1,85 @@
+{
+  "updated_at": "2026-12-16",
+  "items": [
+    {
+      "id": "SUG-01",
+      "category": "Kalshi Live Integration",
+      "title": "Server-side WebSocket relay for live Demo orderbook & candlesticks",
+      "description": "GitHub Pages is static and must never hold private keys. Run a lightweight Python/Node relay using rotated Ed25519 secrets from a secret manager to stream wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2 orderbook_delta and trade ticks to live.html.",
+      "impact": "High",
+      "effort": "Medium",
+      "status": "Proposed",
+      "source_url": "https://docs.kalshi.com/getting_started/api_environments"
+    },
+    {
+      "id": "SUG-02",
+      "category": "UX / Pro Canvas Parity",
+      "title": "Multi-game tiled watchlist + keyboard order-ticket shortcuts",
+      "description": "Match Kalshi Pro Canvas's 2/3-column tiled layout by letting users pin two sibling NBA markets side-by-side (e.g., Moneyline + Total) and inspect a persistent docked blotter across tabs without leaving the chart.",
+      "impact": "High",
+      "effort": "Medium",
+      "status": "Partially built (live.html)",
+      "source_url": "https://kalshi.com/pro/help/canvas-workspace"
+    },
+    {
+      "id": "SUG-03",
+      "category": "Data Integrity",
+      "title": "Key injury diffs by official NBA Player ID instead of text name",
+      "description": "The Dec 15 08:30 PM vs Dec 16 01:30 AM official PDFs changed 'Champagnie, Justin' to 'Champagne, Justin'. Fuzzy matching + mapping to NBA player_id prevents spurious Out→Available/Added ghost diffs.",
+      "impact": "High",
+      "effort": "Low",
+      "status": "Proposed",
+      "source_url": "https://www.nba.com/players/injury-report"
+    },
+    {
+      "id": "SUG-04",
+      "category": "Modeling / Backtesting",
+      "title": "Ingest multi-season historical game + closing-line dataset",
+      "description": "Unlocking the Bet Surface requires strictly chronological walk-forward log-loss evaluation against closing market prices and paired outcome sampling to measure true parlay correlation rho (currently null/blocked).",
+      "impact": "Critical",
+      "effort": "High",
+      "status": "Blocked — needs dataset",
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "id": "SUG-05",
+      "category": "Jump Annotation",
+      "title": "Align >= $0.10 price jumps against timestamped injury PDF & play-by-play logs",
+      "description": "Cross-index contract price moves >= $0.10 with archived 15-minute NBA injury PDF revisions and live game play-by-play runs, clearly tagging links as contemporaneous context (never causal proof).",
+      "impact": "Medium",
+      "effort": "Medium",
+      "status": "Detector built (scripts/detect_jumps.py)",
+      "source_url": "https://www.nba.com/players/injury-report"
+    },
+    {
+      "id": "SUG-06",
+      "category": "Interactive Analytics",
+      "title": "Live minutes-redistribution simulator for Questionable stars",
+      "description": "Extend the static BOS/Derrick White minutes-redistribution card on injuries.html with an IN/OUT toggle for every Questionable player (Luka Doncic, Tyrese Haliburton, Draymond Green, Jalen Duren, Alperen Sengun, Kyrie Irving) showing instant projection sensitivity.",
+      "impact": "High",
+      "effort": "Medium",
+      "status": "Proposed",
+      "source_url": "https://www.nba.com/stats/team/1610612738/players-traditional"
+    },
+    {
+      "id": "SUG-07",
+      "category": "Governance / Time-Series Storage",
+      "title": "Connect Supabase (or object storage) for tick-level persistence",
+      "description": "Git repositories should stay lean. Once the user authorizes a database connector, archive raw 1-minute candlesticks, orderbook snapshots, and PDF blobs off-repo while publishing compact verified summaries to GitHub Pages.",
+      "impact": "Medium",
+      "effort": "Low (infra)",
+      "status": "Awaiting connector authorization",
+      "source_url": "https://supabase.com/docs"
+    },
+    {
+      "id": "SUG-08",
+      "category": "Audit / Transparency",
+      "title": "Publish external timestamp anchors (OpenTimestamps / signed Git tags)",
+      "description": "The hash-chained ledger proves internal sequence integrity; anchoring daily pre-tip root hashes via signed Git tags or an external timestamping service adds third-party non-repudiation.",
+      "impact": "Medium",
+      "effort": "Low",
+      "status": "Proposed",
+      "source_url": "https://docs.github.com/en/authentication/managing-commit-signature-verification"
+    }
+  ]
+}

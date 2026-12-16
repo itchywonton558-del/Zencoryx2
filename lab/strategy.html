@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Frozen Pre-Registrations &amp; Tamper-Evident Ledger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Strategy Pre-Registrations (H1–H4) &amp; Tamper-Evident Ledger</h1>
+      <p>Every candidate strategy is frozen to canonical JSON with a verified SHA-256 hash prior to collecting out-of-sample outcomes. Fixes all <strong>4 missing source links</strong> previously flagged in <code>COORDINATION.md</code>.</p>
+    </div>
+
+    <div id="chain-banner" class="banner banner-emerald"></div>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>Frozen Pre-Registered Hypotheses (4 / 4 Hashed &amp; Source-Linked)</h2>
+        <span class="badge b-amber">UNTESTED — NO HISTORICAL BACKTEST</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Strategy ID</th>
+              <th>Universe &amp; Signal</th>
+              <th>Thresholds &amp; Decision Time</th>
+              <th>Exact Settlement Rule</th>
+              <th>SHA-256 Freeze Hash</th>
+              <th>Status</th>
+              <th>Direct Sources</th>
+            </tr>
+          </thead>
+          <tbody id="prereg-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Settlement Refusal Proof (Final-Only Gate)</h2>
+          <span class="badge b-rose">REFUSED LIVE GAME</span>
+        </div>
+        <div id="refused-box"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Append-Only Policy &amp; Reproducibility</h2>
+          <span class="badge b-cyan">scripts/ledger.py</span>
+        </div>
+        <ul class="small muted" style="margin:0;padding-left:18px">
+          <li>Each line in <code>data/ledger/picks.jsonl</code> hashes <code>{seq, prev_hash, record_type, timestamp_utc, payload}</code> via canonical sorted-key JSON + SHA-256.</li>
+          <li>Modifying any historical byte breaks every subsequent <code>prev_hash</code> link and fails <code>scripts/check_site.py</code> and GitHub Actions CI.</li>
+          <li>Settlement strictly requires <code>status === "Final"</code> AND <code>sum(quarter_scores) === final_score</code> when quarters are attached.</li>
+          <li>Zero unvalidated live bets are appended while <code>gate_status == "UNTESTED_NO_HISTORICAL_BACKTEST"</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Tamper-Evident Ledger Chain (<code>data/ledger/picks.jsonl</code>)</h2>
+        <span class="mono xsmall muted" id="chain-head"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Seq</th><th>Record Type</th><th>Timestamp (UTC)</th><th>Payload Summary</th><th>prev_hash → sha256_hash</th></tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("strategy.html");
+    const D = window.ZENCORYX_DATA;
+    const lc = D.ledger_verification;
+    document.getElementById("chain-banner").innerHTML = `<div><strong>HASH CHAIN ${lc.valid ? "VERIFIED" : "INVALID"}:</strong> ${lc.count} append-only JSONL records checked · Head SHA-256 <code>${ZUI.esc(lc.head_hash)}</code></div><span class="badge ${lc.valid?"b-emerald":"b-rose"}">${lc.valid?"INTACT":"TAMPERED"}</span>`;
+    document.getElementById("chain-head").textContent = `Head: ${lc.head_hash.slice(0,24)}…`;
+
+    document.getElementById("prereg-tbody").innerHTML = D.preregistrations.map(p => `<tr>
+      <td><strong class="mono">${ZUI.esc(p.strategy_id)}</strong><div class="xsmall muted">${ZUI.esc(p.title)}</div></td>
+      <td class="xsmall muted"><strong>Universe:</strong> ${ZUI.esc(p.universe)}<br><strong>Signal:</strong> ${ZUI.esc(p.signal)}</td>
+      <td class="xsmall muted mono">${Object.entries(p.thresholds).map(([k,v]) => `${ZUI.esc(k)}: ${ZUI.esc(v)}`).join("<br>")}<div class="mt-1" style="font-family:var(--sans)"><strong>Time:</strong> ${ZUI.esc(p.decision_time)}</div></td>
+      <td class="xsmall muted">${ZUI.esc(p.exact_settlement_rule)}</td>
+      <td class="mono xsmall"><span class="hash-pill" title="${ZUI.esc(p.sha256_hash)}">${ZUI.esc(p.sha256_hash.slice(0,16))}…</span><div class="dim mt-1">${ZUI.esc(p.path)}</div></td>
+      <td><span class="badge b-amber">${ZUI.esc(p.gate_status)}</span></td>
+      <td>${(p.source_urls || []).map((u,i) => ZUI.srcLink(u, "src " + (i+1))).join(" ")}</td>
+    </tr>`).join("");
+
+    const ref = D.computed.settlement_summary.refused || [];
+    document.getElementById("refused-box").innerHTML = ref.length
+      ? ref.map(r => `<div class="banner banner-rose small" style="margin:0 0 8px 0"><div><strong>REFUSED ${ZUI.esc(r.matchup)} (<code>${ZUI.esc(r.game_id)}</code>)</strong><br>${ZUI.esc(r.reason)} — Q4 2:45 snapshot held pending official Final verification (REV-06).</div></div>`).join("")
+      : `<div class="small muted">All retrieved games in <code>data/games.json</code> checked: <strong>9</strong> Final games stamped; <strong>DEN@POR (0022600367)</strong> refused on initial pass because <code>status === "in_progress"</code>. Re-running <code>settle_from_official_finals()</code> is idempotent and skips already-stamped Finals.</div>`;
+
+    document.getElementById("ledger-tbody").innerHTML = D.ledger.map(r => {
+      const p = r.payload || {};
+      const sum = p.matchup ? `${p.matchup} (${p.away_score}-${p.home_score}, W: ${p.winner})` : (p.strategy_id ? `${p.strategy_id} · ${String(p.prereg_sha256||"").slice(0,12)}…` : (p.project || JSON.stringify(p)));
+      return `<tr>
+        <td class="mono"><strong>#${r.seq}</strong></td>
+        <td><span class="badge ${r.record_type==="OFFICIAL_SETTLEMENT_STAMP"?"b-emerald":(r.record_type==="PRE_REGISTRATION_FROZEN"?"b-cyan":"b-violet")}">${ZUI.esc(r.record_type)}</span></td>
+        <td class="mono xsmall">${ZUI.esc(r.timestamp_utc)}</td>
+        <td class="small">${ZUI.esc(sum)} ${p.source_url ? ZUI.srcLink(p.source_url, "NBA") : ""}</td>
+        <td class="chain-row"><span class="dim">${ZUI.esc(r.prev_hash.slice(0,8))}…</span> → <span class="hash-pill">${ZUI.esc(r.sha256_hash.slice(0,12))}…</span></td>
+      </tr>`;
+    }).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "strategy_id": "H4_player_prop_combos",
+  "title": "Player-Prop Combos (Minutes x Per-Minute Rate vs Executable Depth)",
+  "frozen_at_utc": "2026-12-16T07:00:00Z",
+  "universe": "NBA player-prop markets (PTS, REB, AST) where player game logs and opponent defensive profile are complete and liquidity depth >= 100 contracts.",
+  "signal": "Joint marginal + correlation model anchored to redistributed minutes projections and per-player game logs compared strictly against executable orderbook_fp asks.",
+  "thresholds": {
+    "min_player_game_logs": 15,
+    "min_book_depth_contracts": 100,
+    "max_quote_staleness_seconds": 30,
+    "min_edge_after_fees": 0.04,
+    "min_oos_sample_combos": 250
+  },
+  "decision_time": "T-10 minutes prior to tip-off ET after starting-lineup lock.",
+  "exact_settlement_rule": "Official NBA boxscore final stats after post-game stat corrections window closes.",
+  "source_urls": [
+    "https://www.nba.com/stats",
+    "https://docs.kalshi.com/api-reference/market/get-market-orderbook"
+  ],
+  "gate_status": "UNTESTED_NO_HISTORICAL_BACKTEST",
+  "sha256_hash": "a9a127eb83f26ed78f62778c8b81b629ff92631e0af2456b134f20fed5e815d1"
+}

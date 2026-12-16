@@ -37,3 +37,11 @@ python3 tools/check_site.py
 - **Automation:** `.github/workflows/nba_refresh.yml` (6h cron verification), `.github/workflows/refresh.yml` (30m cron PR #12 poller), `.github/workflows/pages.yml` (GitHub Pages deploy running both site validators), `.github/workflows/tests.yml`, `.github/workflows/validate.yml`, `.github/workflows/canvas-ci.yml`.
 - **Kalshi Canvas Terminal SPA (PR #14, additive):** [`/Zencoryx2/canvas/`](https://itchywonton558-del.github.io/Zencoryx2/canvas/) (source in `canvas-app/`, compiled static bundle in `canvas/`).
 - **Docs & Coordination:** `docs/EXECUTIVE_SUMMARY.md` · `docs/RESEARCH_SOURCES.md` · `docs/TEST_REPORT.md` · `review.html` · `COORDINATION.md`.
+## Verified Dec 16, 2026 Snapshot Lab (`lab/`, PR #16, non-destructive)
+Because GitHub/sandbox egress can block `stats.nba.com`, `lab/` adds a **complete, primary-source-verified Dec 16, 2026 snapshot** and standalone 9-page zero-CDN dashboard (`lab/index.html`) without modifying any root `src/`, `strategies/`, `research/`, `tools/`, `canvas/`, or `canvas-app/` files:
+- All 30/30 verbatim 2026-27 NBA team stats (`lab/data/team_stats.json`) & measured HCA (`51.05%`, `194–186`, Wilson 95% CI `[46.0%, 56.0%]`, `PHI` luck z-score `+2.06`)
+- All 30/30 Wikipedia-verified NBA arenas & coordinates (`lab/data/arenas.json`), flagging `PHI` Xfinity Mobile Arena, `PHX` Mortgage Matchup Center, and `LAC` Intuit Dome renames
+- Official Dec 16 13-game slate (`0022600368`–`0022600380`), Dec 14–15 verified finals (`DEN@POR` Q4 2:45 `in_progress` held from settlement; `SAS@CLE` Wembanyama Q4 `29 vs 19` flagged)
+- Official Dec 16 `01:30 AM ET` injury PDF (`lab/data/injuries/`) with `Champagnie → Champagne` drift detection (`0.971`), BOS Derrick White top-8 minutes redistribution (`240.0 min`), and 8 ESPN player logs (`recent_games: []` for Kyrie Irving & Paolo Banchero)
+- Kalshi Pro Canvas-inspired interactive `SIMULATED REPLAY` (`lab/live.html`), isolated `lab/projection.html` vs locked `lab/bet.html`, 4 frozen pre-registrations (`H1`–`H4`), tamper-evident 14-row SHA-256 ledger (`lab/data/ledger/picks.jsonl`), and 13 `unittest`/`pytest` tests (`lab/tests/test_pipeline.py`).
+- Run `python3 lab/scripts/build_site.py && python3 -m unittest discover -s lab/tests -v && python3 lab/scripts/check_site.py`.

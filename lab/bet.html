@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Bet Surface (Isolated &amp; Fail-Closed Locked)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Bet Surface — Isolated Execution Gate (LOCKED)</h1>
+      <p>Intentionally separated from the neutral <a href="projection.html">Projection Surface</a>. Every wager gate fails closed until cryptographic key rotation, chronological OOS log-loss backtest, live executable orderbooks, and pending injury PDFs are all verified.</p>
+    </div>
+
+    <div class="banner banner-rose">
+      <div><strong>FAIL-CLOSED STATUS: 0 / 13 GAMES OPEN FOR PAPER OR LIVE ORDERS.</strong> No fabricated edge, EV, or Kelly stakes are shown. Real Kalshi trading requires authenticated server-side Ed25519 signing via environment variables only.</div>
+      <span class="badge b-rose">ALL GATES BLOCKED</span>
+    </div>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>Unmet Global Gate Requirements</h2>
+        <a href="review.html" class="pill-link">Resolve in Review Queue →</a>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:0">
+        <div class="card panel-tight">
+          <div class="kpi-label">REV-01 · API Key Rotation</div>
+          <div class="small" style="color:var(--rose)"><strong>BLOCKED</strong> — Rotate pasted demo key &amp; load env vars only.</div>
+        </div>
+        <div class="card panel-tight">
+          <div class="kpi-label">REV-07 · Chronological OOS Backtest</div>
+          <div class="small" style="color:var(--rose)"><strong>BLOCKED</strong> — Minimum 300 OOS games &amp; log-loss weights missing.</div>
+        </div>
+        <div class="card panel-tight">
+          <div class="kpi-label">REV-08 · Live Kalshi Orderbook</div>
+          <div class="small" style="color:var(--rose)"><strong>BLOCKED</strong> — Only public search snippets retrieved; no live bid/ask depth.</div>
+        </div>
+        <div class="card panel-tight">
+          <div class="kpi-label">REV-04 · Pending Injury PDFs</div>
+          <div class="small" style="color:var(--amber)"><strong>PARTIAL</strong> — <code>CLE</code> &amp; <code>SAS</code> NOT YET SUBMITTED (1 PM local deadline).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Parlay Correlation Lab (Measured ρ vs. Naive Product)</h2>
+          <span class="badge b-violet">ILLUSTRATIVE SENSITIVITY</span>
+        </div>
+        <p class="small muted">Real parlay pricing MUST display measured paired-outcome correlation <code>ρ</code> next to the naive independence product <code>p₁ × p₂</code>. Because no historical paired-outcome sample is ingested yet, <strong>measured ρ is intentionally <code>null</code></strong>.</p>
+        <div class="toolbar mt-1">
+          <label class="small muted">Illustrative Leg 1 (p₁): <strong class="mono" id="lbl-p1">60%</strong><br><input type="range" id="rng-p1" min="20" max="85" value="60" /></label>
+          <label class="small muted">Illustrative Leg 2 (p₂): <strong class="mono" id="lbl-p2">65%</strong><br><input type="range" id="rng-p2" min="20" max="85" value="65" /></label>
+          <label class="small muted">What-if ρ (NOT measured): <strong class="mono" id="lbl-rho">0.00</strong><br><input type="range" id="rng-rho" min="-60" max="80" value="0" /></label>
+        </div>
+        <div id="parlay-readout" class="kpi-grid" style="margin-bottom:0"></div>
+        <p class="xsmall muted mt-1">Source default example: <code>data/computed_slate.json</code> <code>parlay_pricing_example</code> (<code>measured_rho: null</code>).</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Public-Search Kalshi Dec 16 Reference Markets</h2>
+          <span class="badge b-amber">NO LIVE QUOTES</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Ticker</th><th>Matchup</th><th>Snippet Implied</th><th>Timestamp Warning</th><th>Source</th></tr>
+            </thead>
+            <tbody id="kalshi-tbody"></tbody>
+          </table>
+        </div>
+        <p class="xsmall muted mt-1">Rulebook summary: <code>KXNBAGAME</code> resolves YES if named team wins official NBA Final (postponed &gt;48h handled per exchange rules). Insider-trading restrictions apply.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Per-Game Gate Evaluation Matrix (13 Games)</h2>
+        <span class="badge b-rose">Fail-Closed Enforcement</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Game</th><th>Gate Status</th><th># Blockers</th><th>Unmet Conditions</th><th>Source</th></tr>
+          </thead>
+          <tbody id="gate-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("bet.html");
+    const D = window.ZENCORYX_DATA;
+
+    const kmRows = D.kalshi_markets.public_search_discovered_markets || [];
+    document.getElementById("kalshi-tbody").innerHTML = kmRows.map(m => `<tr>
+      <td class="mono small">${ZUI.esc(m.event_ticker)}<div class="dim xsmall">${ZUI.esc(m.market_ticker || "")}</div></td>
+      <td><strong>${ZUI.esc(m.matchup)}</strong></td>
+      <td class="mono small">${m.public_snippet_yes_implied != null ? ZUI.esc(JSON.stringify(m.public_snippet_yes_implied)) : '<span class="dim">null (excluded)</span>'}</td>
+      <td class="xsmall muted">${ZUI.esc(m.snapshot_note || m.settlement_rule || "Search snippet; not live orderbook")}</td>
+      <td>${ZUI.srcLink(m.source_url, "Kalshi")}</td>
+    </tr>`).join("");
+
+    document.getElementById("gate-tbody").innerHTML = D.computed.games.map(g => `<tr class="row-alert">
+      <td><strong>${g.away} @ ${g.home}</strong><div class="xsmall muted">${ZUI.esc(g.tip_et || g.game_time_et)}</div></td>
+      <td>${ZUI.statusBadge(g.bet_gate.status)}</td>
+      <td class="mono">${g.bet_gate.blockers.length}</td>
+      <td class="xsmall muted">${g.bet_gate.blockers.map(b => "• " + ZUI.esc(b)).join("<br>")}</td>
+      <td>${ZUI.srcLink(g.source_url, "NBA")}</td>
+    </tr>`).join("");
+
+    // Client-side Gaussian copula quick calc for illustrative sensitivity slider
+    function erf(x) {
+      const s = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * x);
+      const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x);
+      return s * y;
+    }
+    const normCdf = x => 0.5 * (1 + erf(x / Math.SQRT2));
+    function normInv(p) {
+      let lo = -5, hi = 5;
+      for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (normCdf(m) < p) lo = m; else hi = m; }
+      return (lo + hi) / 2;
+    }
+    function bivNorm(a, b, rho) {
+      const lo = -5.5, hi = Math.min(5.5, Math.max(lo + 1e-4, a)), n = 100, h = (hi - lo) / n, s = Math.sqrt(1 - rho*rho);
+      let sum = 0;
+      for (let i = 0; i <= n; i++) {
+        const z = lo + i*h;
+        const pdf = Math.exp(-0.5*z*z)/Math.sqrt(2*Math.PI);
+        const w = (i===0||i===n)?1:(i%2?4:2);
+        sum += w * pdf * normCdf((b - rho*z)/s);
+      }
+      return Math.max(0, Math.min(1, sum * h / 3));
+    }
+
+    function updateParlay() {
+      const p1 = Number(document.getElementById("rng-p1").value) / 100;
+      const p2 = Number(document.getElementById("rng-p2").value) / 100;
+      const rho = Number(document.getElementById("rng-rho").value) / 100;
+      document.getElementById("lbl-p1").textContent = Math.round(p1*100) + "%";
+      document.getElementById("lbl-p2").textContent = Math.round(p2*100) + "%";
+      document.getElementById("lbl-rho").textContent = (rho >= 0 ? "+" : "") + rho.toFixed(2);
+      const naive = p1 * p2;
+      const adj = bivNorm(normInv(p1), normInv(p2), rho);
+      const d = adj - naive;
+      document.getElementById("parlay-readout").innerHTML = `
+        <div class="card panel-tight"><div class="kpi-label">Naive Product (p₁×p₂)</div><div class="kpi-val">${ZUI.fmtPct(naive,2)}</div><div class="kpi-sub">Assumes independence (ρ=0)</div></div>
+        <div class="card panel-tight"><div class="kpi-label">Measured ρ (Actual)</div><div class="kpi-val" style="color:var(--amber)">null</div><div class="kpi-sub">Awaiting paired sample</div></div>
+        <div class="card panel-tight"><div class="kpi-label">What-If Copula Prob</div><div class="kpi-val" style="color:var(--cyan)">${ZUI.fmtPct(adj,2)}</div><div class="kpi-sub">Δ vs naive: ${ZUI.fmtSigned(d*100,2)} pp (illustrative)</div></div>`;
+    }
+    ["rng-p1","rng-p2","rng-rho"].forEach(id => document.getElementById(id).addEventListener("input", updateParlay));
+    updateParlay();
+  </script>
+</body>
+</html>
