@@ -293,37 +293,92 @@ def extract_pdf_text(pdf_bytes: bytes) -> tuple[str | None, str | None]:
         return None, f"pdf parse failed: {exc}"
 
 
-def parse_injury_text(text: str) -> list[dict]:
-    """Tolerant line parser for injury-report text.
+TEAM_NAME_TO_TRICODE = {
+    "Atlanta Hawks": "ATL", "Boston Celtics": "BOS", "Brooklyn Nets": "BKN",
+    "Charlotte Hornets": "CHA", "Chicago Bulls": "CHI", "Cleveland Cavaliers": "CLE",
+    "Dallas Mavericks": "DAL", "Denver Nuggets": "DEN", "Detroit Pistons": "DET",
+    "Golden State Warriors": "GSW", "Houston Rockets": "HOU", "Indiana Pacers": "IND",
+    "LA Clippers": "LAC", "Los Angeles Lakers": "LAL", "Memphis Grizzlies": "MEM",
+    "Miami Heat": "MIA", "Milwaukee Bucks": "MIL", "Minnesota Timberwolves": "MIN",
+    "New Orleans Pelicans": "NOP", "New York Knicks": "NYK", "Oklahoma City Thunder": "OKC",
+    "Orlando Magic": "ORL", "Philadelphia 76ers": "PHI", "Phoenix Suns": "PHX",
+    "Portland Trail Blazers": "POR", "Sacramento Kings": "SAC", "San Antonio Spurs": "SAS",
+    "Toronto Raptors": "TOR", "Utah Jazz": "UTA", "Washington Wizards": "WAS",
+}
+INJURY_ROW_STATUS_RE = re.compile(r"\b(Out|Doubtful|Questionable|Probable|Available)\b")
+NOT_SUBMITTED_RE = re.compile(r"NOT\s+YET\s+SUBMITTED", re.IGNORECASE)
+INJURY_MATCHUP_RE = re.compile(r"\b([A-Z]{2,3})@([A-Z]{2,3})\b")
+INJURY_DATE_RE = re.compile(r"\b(\d{1,2}/\d{1,2}/\d{4})\b")
+INJURY_TIME_RE = re.compile(r"\b(\d{1,2}:\d{2})\s*\(?ET\)?")
+INJURY_PLAYER_RE = re.compile(
+    r"([A-Z][A-Za-z'\u2019.\-]+(?:\s+[A-Z][A-Za-z'\u2019.\-]+)*,\s*[A-Z][A-Za-z'\u2019.\-]+"
+    r"(?:\s+[A-Z][A-Za-z'\u2019.\-]+)*)")
 
-    The PDF layout was not verified in-session, so this is deliberately conservative: it only emits
-    a row when a status token and a team tricode are both present, and it never invents a reason.
-    Downstream gates treat these rows as machine-extracted, not verified.
+
+def parse_injury_text(text: str) -> list[dict]:
+    """Parse the official injury-report table.
+
+    Verified layout (2026-12-16 PDF): ``Game Date | Game Time | Matchup | Team | Player Name |
+    Current Status | Reason``. Table cells wrap across lines, so the matchup/team/date are carried
+    forward until a new one appears, and a row is emitted only when a status token is present.
+    Rows are machine-extracted: the file has a hash, the interpretation does not.
     """
     rows: list[dict] = []
-    status_re = re.compile(r"\b(" + "|".join(INJURY_STATUSES) + r")\b", re.IGNORECASE)
-    reason_re = re.compile(
-        r"(Injury/Illness\s*[-–]\s*[^;]+|Not With Team|Rest|G League[^;]*|Personal Reasons|"
-        r"Trade Pending|Suspension[^;]*)", re.IGNORECASE)
-    team_re = re.compile(r"\b([A-Z]{3})\b")
+    last = {"matchup": None, "away": None, "home": None, "team": None, "team_name": None,
+            "game_date": None, "game_time": None}
     for raw_line in text.splitlines():
         line = " ".join(raw_line.split())
-        if len(line) < 8:
+        if len(line) < 4:
             continue
-        status_match = status_re.search(line)
-        if not status_match:
+        matchup = INJURY_MATCHUP_RE.search(line)
+        if matchup:
+            last["matchup"] = matchup.group(0)
+            last["away"], last["home"] = matchup.group(1), matchup.group(2)
+        team_name = None
+        for name in TEAM_NAME_TO_TRICODE:
+            if name in line:
+                team_name = name
+                break
+        if team_name:
+            last["team_name"] = team_name
+            last["team"] = TEAM_NAME_TO_TRICODE[team_name]
+        date = INJURY_DATE_RE.search(line)
+        if date:
+            last["game_date"] = date.group(1)
+        clock = INJURY_TIME_RE.search(line)
+        if clock:
+            last["game_time"] = clock.group(1)
+
+        if NOT_SUBMITTED_RE.search(line):
+            rows.append({
+                "team": last["team"], "team_name": last["team_name"], "player": None,
+                "status": "Not Submitted", "reason": None, "matchup": last["matchup"],
+                "game_date": last["game_date"], "game_time": last["game_time"],
+                "raw_line": line[:300], "extraction": "pdf-table-v1", "verified": False,
+            })
             continue
-        tricodes = [t for t in team_re.findall(line) if t not in INJURY_STATUSES]
-        if not tricodes:
+
+        status = INJURY_ROW_STATUS_RE.search(line)
+        if not status:
             continue
-        reason = reason_re.search(line)
+        # The player cell is the only comma-name before the status; strip the other cells first so
+        # the name regex cannot swallow the matchup and team.
+        head = line[:status.start()]
+        for token in (last["matchup"], last["game_date"], last["game_time"], last["team_name"]):
+            if token:
+                head = head.replace(token, " ")
+        head = re.sub(r"\b\d{1,2}:\d{2}\b|\b\d{1,2}/\d{1,2}/\d{4}\b|\(ET\)", " ", head)
+        player = INJURY_PLAYER_RE.search(head)
+        reason = line[status.end():].strip(" |;-")
         rows.append({
-            "team": tricodes[0],
-            "status": status_match.group(1).title(),
-            "reason": reason.group(1).strip() if reason else None,
-            "raw_line": line[:300],
-            "extraction": "machine-text",
-            "verified": False,
+            "team": last["team"], "team_name": last["team_name"],
+            "player": player.group(1) if player else None,
+            "status": status.group(1),
+            "reason": reason or None,
+            "matchup": last["matchup"], "game_date": last["game_date"],
+            "game_time": last["game_time"], "raw_line": line[:300],
+            "team_inferred": bool(last["team"]) and not team_name and not matchup,
+            "extraction": "pdf-table-v1", "verified": False,
         })
     return rows
 

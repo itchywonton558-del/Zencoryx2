@@ -212,15 +212,21 @@ def cmd_ingest(args) -> dict:
                 "kalshi markets", f"{client.base}/markets", 200, now_iso(),
                 {"markets": []})
             return "no open KXNBA* markets in this environment right now"
+        # Candles only exist for markets that actually trade; prop markets are usually empty,
+        # so prioritise the most active contracts instead of the first page order.
+        def _activity(m: dict) -> float:
+            return float(m.get("volume") or 0) + float(m.get("open_interest") or 0)
+
+        by_activity = sorted(raw, key=_activity, reverse=True)
         books = {}
-        for m in raw[:10]:
+        for m in by_activity[:10]:
             try:
                 books[m["ticker"]] = client.orderbook(m["ticker"], depth=5)
             except Exception as exc:
                 run.step(f"orderbook {m['ticker']}", False, "unavailable", error=str(exc)[:200])
         now = epoch_s()
         start = now - 6 * 3600
-        for m in raw[:6]:
+        for m in by_activity[:12]:
             try:
                 candles = client.candlesticks(m["series_ticker"], m["ticker"], start, now, 1)
                 site_data.upsert_series(series, m["ticker"],
@@ -233,7 +239,9 @@ def cmd_ingest(args) -> dict:
         run.prov["kalshi markets"] = meta_for(
             "kalshi markets", f"{client.base}/markets", last.get("status", 200),
             last.get("retrieved_at"), {"markets": market_rows})
-        return f"{len(market_rows)} open NBA markets, {len(books)} books, {len(series)} series tracked"
+        points = sum(len(v.get("points") or []) for v in series.values())
+        return (f"{len(market_rows)} open NBA markets, {len(books)} books, "
+                f"{len(series)} series tracked ({points} points)")
 
     run.guard("kalshi markets + books + candles", _markets, source="https://docs.kalshi.com/api-reference/market/get-markets")
 
