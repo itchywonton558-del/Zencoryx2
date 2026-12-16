@@ -83,6 +83,43 @@ def parse_event_ticker(event_ticker: str) -> Optional[Dict[str, Any]]:
     }
 
 
+
+def _num(value: Any) -> Optional[float]:
+    """Coerce an API value to float, tolerating fixed-point strings and cents ints."""
+    if value is None or value == "":
+        return None
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    return f
+
+
+TEAM_NAMES: Dict[str, str] = {}
+for _tricode, _stats in verified_data.team_stats().items():
+    TEAM_NAMES[_tricode.upper()] = _tricode
+    if _stats.get("team"):
+        TEAM_NAMES[str(_stats["team"]).upper()] = _tricode
+    if _stats.get("slug"):
+        TEAM_NAMES[str(_stats["slug"]).upper()] = _tricode
+
+
+def resolve_team(label: Optional[str], ticker_suffix: str = "") -> Optional[str]:
+    """Map a market subtitle / ticker suffix to an official tricode."""
+    for candidate in (label, ticker_suffix):
+        if not candidate:
+            continue
+        key = str(candidate).strip().upper()
+        if key in TEAM_NAMES:
+            return TEAM_NAMES[key]
+        first = key.replace("_", " ").split(" ")[0]
+        if first in TEAM_NAMES:
+            return TEAM_NAMES[first]
+        if key[-3:] in TEAM_NAMES:
+            return TEAM_NAMES[key[-3:]]
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # quotes
 # --------------------------------------------------------------------------- #
@@ -108,8 +145,8 @@ def index_quotes(quotes: Iterable[Dict[str, Any]]) -> Dict[Tuple[str, str, str],
             continue
         key = (parsed["date"], parsed["away"], parsed["home"])
         bucket = idx.setdefault(key, {"home": None, "away": None, "totals": [], "other": []})
-        team = (q.get("yes_sub_title") or "").upper()[:3]
-        if q.get("series") == "KXNBAGAME" or parsed["series"] == "KXNBAGAME":
+        team = resolve_team(q.get("yes_sub_title"), parsed.get("suffix", ""))
+        if (q.get("series") or parsed["series"]) == "KXNBAGAME":
             if team == parsed["home"]:
                 bucket["home"] = q
             elif team == parsed["away"]:
@@ -132,16 +169,21 @@ def build_lines(slate_date: Optional[str] = None, quotes: Optional[Dict[str, Any
     games = verified_data.upcoming_slate(slate_date)
     model_ll = _model_log_loss()
     lines = []
+    failures: List[Dict[str, Any]] = []
     for game in games:
         key = (game["date"], game["away_team"], game["home_team"])
         bucket = idx.get(key, {})
         quote = (bucket or {}).get("home")
-        line = run_line_origination(
-            game,
-            quote=quote,
-            model_log_loss=model_ll.get("log_loss"),
-            market_log_loss=_market_log_loss(),
-        )
+        try:
+            line = run_line_origination(
+                game,
+                quote=quote,
+                model_log_loss=model_ll.get("log_loss"),
+                market_log_loss=_market_log_loss(),
+            )
+        except Exception as exc:  # noqa: BLE001 - one bad game must not blank the slate
+            failures.append({"game_id": game.get("game_id"), "error": f"{type(exc).__name__}: {exc}"})
+            continue
         line["market_join"] = {
             "matched": bool(bucket),
             "home_quote": bool((bucket or {}).get("home")),
@@ -157,15 +199,15 @@ def build_lines(slate_date: Optional[str] = None, quotes: Optional[Dict[str, Any
         "games": lines,
         "count": len(lines),
         "quotes_generated_at": quotes.get("generated_at"),
+        "failures": failures,
         "source": "nbaref official snapshot + Kalshi demo public quotes",
     }
 
 
 def _side_view(quote: Dict[str, Any], model_prob: float) -> Dict[str, Any]:
-    ok = quote.get("yes_bid") is not None and quote.get("yes_ask") is not None
-    if not ok:
-        return {"available": False, "reason": "quote incomplete"}
-    bid, ask = float(quote["yes_bid"]), float(quote["yes_ask"])
+    bid, ask = _num(quote.get("yes_bid")), _num(quote.get("yes_ask"))
+    if bid is None or ask is None or not (0.0 <= bid < ask <= 1.0):
+        return {"available": False, "reason": "quote incomplete or crossed"}
     mid = round((bid + ask) / 2, 4)
     return {
         "available": True,
@@ -706,8 +748,8 @@ def build_board(quotes: Dict[str, Any], history: Optional[List[Dict[str, Any]]] 
         if not parsed:
             continue
         topic = f"NBA/{parsed['away']}@{parsed['home']}" if parsed["series"] == "KXNBAGAME" else parsed["series"]
-        bid, ask = q.get("yes_bid"), q.get("yes_ask")
-        mid = round((float(bid) + float(ask)) / 2, 4) if bid is not None and ask is not None else None
+        bid, ask = _num(q.get("yes_bid")), _num(q.get("yes_ask"))
+        mid = round((bid + ask) / 2, 4) if bid is not None and ask is not None else None
         topics.setdefault(topic, []).append(
             {
                 "market_ticker": q.get("market_ticker"),

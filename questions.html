@@ -20,7 +20,7 @@
         <a href="data.html">Data &amp; Arenas</a>
         <a href="nbaref/index.html">NBA Reference</a><a href="questions.html" class="active">Questions &amp; Answers</a>
         <a href="origination/index.html">Origination Desk</a>
-        <a href="review.html">Flagged &amp; Review</a>
+        <a href="verification.html">Verified Data</a><a href="review.html">Flagged &amp; Review</a>
       </nav>
     </div>
   </header>
@@ -271,7 +271,7 @@
           <tbody>
             <tr>
               <td><strong>E1.</strong> Was the exposed demo key rotated? <em>(blocks: any authenticated use — F-01)</em></td>
-              <td>Not yet. The key ID and private key pasted in the original request are treated as permanently compromised; they are not committed to the repository (CI secret scan passes), and no authenticated call has been made with them. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/review.html" target="_blank" rel="noopener">F-01 register ↗</a></td>
+              <td>No. The pasted demo private key was committed in an earlier public Git commit; prior session records report it was used for an authenticated demo balance request. Current working-tree files no longer contain the private-key value, but Git history remains exposed and rotation is unverified. The current GitHub integration returned HTTP 403 when listing Actions secrets, so replacement-secret availability is unknown. Order submission now fails closed unless rotated Actions secrets exist and the host is an approved Kalshi demo endpoint. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/review.html" target="_blank" rel="noopener">F-01 register ↗</a></td>
               <td>A rotated key pair, stored only as repository secrets by the owner.</td>
               <td>Revoke in Kalshi account settings, issue a new Ed25519 key, set the two secrets. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
               <td><span class="badge badge-danger">ACTION REQUIRED — owner</span></td>

@@ -47,13 +47,28 @@ def _now() -> str:
 
 
 def _dollars(value: Any) -> Optional[float]:
-    """Kalshi returns fixed-point strings in ``*_dollars`` fields on some shapes."""
+    """Coerce a Kalshi fixed-point field to dollars."""
     if value is None:
         return None
     try:
         return round(float(value), 4)
     except (TypeError, ValueError):
         return None
+
+
+def _price(market: Dict[str, Any], field: str) -> Optional[float]:
+    """Read a price from either the ``*_dollars`` shape or the integer-cents shape.
+
+    The demo API serves both across endpoints/versions: ``yes_bid_dollars: "0.40"``
+    or ``yes_bid: 40``. Values greater than 1.5 in the non-dollar field are cents.
+    """
+    direct = _dollars(market.get(f"{field}_dollars"))
+    if direct is not None:
+        return direct
+    raw = _dollars(market.get(field))
+    if raw is None:
+        return None
+    return round(raw / 100.0, 4) if raw > 1.5 else raw
 
 
 def normalise_from_capture() -> Dict[str, Any]:
@@ -133,6 +148,8 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
             r.raise_for_status()
             body = r.json()
             for m in body.get("markets", []):
+                if not m.get("ticker"):
+                    continue
                 quotes.append(
                     {
                         "market_ticker": m.get("ticker"),
@@ -142,9 +159,9 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
                         "yes_sub_title": m.get("yes_sub_title"),
                         "status": m.get("status"),
                         "result": m.get("result"),
-                        "yes_bid": _dollars(m.get("yes_bid_dollars")),
-                        "yes_ask": _dollars(m.get("yes_ask_dollars")),
-                        "last_price": _dollars(m.get("last_price_dollars")),
+                        "yes_bid": _price(m, "yes_bid"),
+                        "yes_ask": _price(m, "yes_ask"),
+                        "last_price": _price(m, "last_price"),
                         "volume": m.get("volume_fp"),
                         "open_interest": m.get("open_interest_fp"),
                         "close_time": m.get("close_time"),
