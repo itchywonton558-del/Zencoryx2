@@ -576,7 +576,33 @@ def fetch_orderbook(ticker: str):
     return book, prov
 
 
-def build_site_refresh(snapshot: dict, books: list, injury: dict, kpis: dict, gates: dict) -> dict:
+def build_topics(open_rows: list, limit_per_series: int = 25) -> dict:
+    """Compact per-topic (series) listing of open contracts, so the dashboard can show each
+    market type separately (game winner / total / spread / player props)."""
+    topics = {}
+    for r in open_rows:
+        st = r.get("series_ticker") or "?"
+        bucket = topics.setdefault(st, {
+            "series_ticker": st,
+            "label": {"KXNBAGAME": "Game winner", "KXNBATOTAL": "Game total (points over/under)",
+                      "KXNBASPREAD": "Spread (win by over N)", "KXNBAPTS": "Player points"}.get(st, st),
+            "count": 0, "markets": [],
+        })
+        bucket["count"] += 1
+        if len(bucket["markets"]) < limit_per_series:
+            bucket["markets"].append({
+                "market_ticker": r.get("market_ticker"), "event_ticker": r.get("event_ticker"),
+                "event_title": r.get("event_title"), "title": r.get("title") or r.get("yes_sub_title"),
+                "status": r.get("status"), "yes_bid": r.get("yes_bid"), "yes_ask": r.get("yes_ask"),
+                "last_price": r.get("last_price"), "floor_strike": r.get("floor_strike"),
+                "volume": r.get("volume"), "open_interest": r.get("open_interest"),
+                "close_time": r.get("close_time"), "occurrence_datetime": r.get("occurrence_datetime"),
+                "source_url": r.get("source_url"), "kalshi_url": r.get("kalshi_url"),
+            })
+    return {k: v for k, v in sorted(topics.items())}
+
+
+def build_site_refresh(snapshot: dict, books: list, injury: dict, kpis: dict, gates: dict, open_rows: list | None = None) -> dict:
     """Row-shaped activation record merged into data/site_bundle.json under `live_capture` by
     scripts/run_pipeline.py (and readable directly by the dashboard pages)."""
     books_by_ticker = {b["market_ticker"]: b for b in books}
@@ -605,6 +631,7 @@ def build_site_refresh(snapshot: dict, books: list, injury: dict, kpis: dict, ga
         "price_history": snapshot.get("price_history", []),
         "flow_events": snapshot.get("flow_events", []),
         "scoreboard": snapshot.get("scoreboard", []),
+        "topics": build_topics(open_rows or []),
         "injury": {
             "report_revision_et": injury["meta"].get("report_revision_et"),
             "retrieved_at_utc": injury["meta"].get("retrieved_at_utc"),
@@ -814,7 +841,7 @@ def main() -> int:
             a["book_source_url"] = b["source_url"]
     snapshot["orderbook_captured"] = len(books)
     write("desk_snapshot.json", snapshot)
-    write("site_refresh.json", build_site_refresh(snapshot, books, injury, kpis, gates))
+    write("site_refresh.json", build_site_refresh(snapshot, books, injury, kpis, gates, open_rows))
     print(json.dumps({"ok": True, "kpis": kpis, "gates": {k: v["pass"] for k, v in gates.items()}, "errors": errors, "orderbooks": len(books)}, indent=1))
     return 0
 
