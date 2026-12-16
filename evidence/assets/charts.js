@@ -101,8 +101,8 @@
       var g = el("g", { style: "cursor:pointer" });
       g.appendChild(el("line", { x1: cx, y1: padT, x2: cx, y2: padT + innerH, stroke: col, "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0.45 }));
       g.appendChild(el("circle", { cx: cx, cy: cy, r: 5.5, fill: col, stroke: "#ffffff", "stroke-width": 2 }));
-      var sign = j.delta >= 0 ? "+" : "";
-      g.appendChild(el("text", { x: cx, y: Math.max(padT + 11, cy - 10), "text-anchor": "middle", fill: col, "font-size": 10.5, "font-weight": 700 }, sign + "$" + j.delta.toFixed(2)));
+      var sign = j.delta >= 0 ? "+" : "-";
+      g.appendChild(el("text", { x: cx, y: Math.max(padT + 11, cy - 10), "text-anchor": "middle", fill: col, "font-size": 10.5, "font-weight": 700 }, sign + "$" + Math.abs(j.delta).toFixed(2)));
       g.addEventListener("click", function () { if (onJumpSelect) onJumpSelect(j); });
       svg.appendChild(g);
     });
@@ -139,7 +139,7 @@
       if (p.vol !== undefined) extra = "<br>Vol: " + p.vol.toFixed(0) + " · H/L: $" + p.high.toFixed(2) + "/$" + p.low.toFixed(2);
       if (jumpMap[idx]) {
         var j = jumpMap[idx];
-        extra += "<br><strong>Jump: " + (j.delta >= 0 ? "+" : "") + "$" + j.delta.toFixed(2) + "</strong>";
+        extra += "<br><strong>Jump: " + (j.delta >= 0 ? "+" : "-") + "$" + Math.abs(j.delta).toFixed(2) + "</strong>";
       }
       tip.innerHTML = "<strong>$" + p.price.toFixed(2) + "</strong> · " + fmtTime(p, mode) + " UTC" + extra;
       tip.style.display = "block";
