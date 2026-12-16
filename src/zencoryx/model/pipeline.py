@@ -187,6 +187,11 @@ def build_simulated(feed) -> dict[str, Any]:
             "market_yes_price": market_p, "kind": kind, "topic": topic,
             "meta": m.get("meta", {}), "features": {},
             "mode": "simulated",
+            # honest provenance: model projection is simulated either way;
+            # the MARKET price is live Kalshi demo data when feed is official
+            "market_data": ("kalshi-demo-live"
+                            if not getattr(feed, "simulated", True)
+                            else "simulated-feed"),
         }
         if kind == "player_prop":
             # Model cannot price props without game logs — publish the market
@@ -259,6 +264,9 @@ def build_simulated(feed) -> dict[str, Any]:
             "n_upcoming": len(rows),
             "n_verified_finals": len(hist),
             "injuries_available": False,
+            "market_data": ("kalshi-demo-live"
+                            if not getattr(feed, "simulated", True)
+                            else "simulated-feed"),
             "rows": rows}
 
 
