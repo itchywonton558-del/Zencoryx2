@@ -351,7 +351,7 @@ def parse_injury_pdf(data: bytes) -> tuple[list[dict], dict]:
     Returns (rows, diagnostics). Rows are ONLY returned when a validation check passes;
     otherwise rows=[] and diagnostics.explain why (fail closed, never guess)."""
     tokens = pdf_lines(data)
-    diag = {"tokens": len(tokens)}
+    diag = {"tokens": len(tokens), "token_sample": tokens[:160]}
     if not tokens:
         diag["parse_warning"] = "no FlateDecode text tokens found"
         return [], diag
@@ -428,12 +428,25 @@ def main() -> int:
     errors, prov = [], []
     all_rows, open_rows, settled_rows = [], [], []
 
-    # live + settled NBA markets from the DEMO exchange
+    # live + settled NBA markets from the DEMO exchange.
+    # Caps keep the committed JSON small: open markets = all pages (up to 5); settled = 1 page, filtered to recent events.
+    today = date.today()
+    recent_cut = (today - timedelta(days=10)).isoformat()
     for series in NBA_SERIES:
         for status in ("open", "settled"):
-            evs, p = fetch_kalshi_events(series, status)
+            pages = 5 if status == "open" else 1
+            evs, p = fetch_kalshi_events(series, status, pages=pages)
             prov.extend(p)
             for e in evs:
+                # for settled data keep only events whose contracts closed recently (or settled within window)
+                if status == "settled":
+                    occ = None
+                    for m in e.get("markets") or []:
+                        t = m.get("occurrence_datetime") or m.get("close_time")
+                        if t:
+                            occ = max(occ or "", t)
+                    if occ and occ[:10] < recent_cut:
+                        continue
                 for m in e.get("markets") or []:
                     row = market_row(m, e, p[-1]["retrieved_at_utc"] if p else now_iso())
                     row["source_url"] = f"{KALSHI_BASE}/events?series_ticker={series}&status={status}"
@@ -452,15 +465,30 @@ def main() -> int:
         except Exception:
             prior = {}
     history = build_price_history(open_rows, settled_rows, prior)
+    # keep history bounded: events whose latest point is within 14 days (or has no settlement yet)
+    cut_ts = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat(timespec="seconds")
+    def _recent(h):
+        pts = h.get("points") or []
+        latest = max((p.get("t") or "" for p in pts), default="")
+        ev_date = (h.get("event_ticker") or "")
+        if h.get("official_result"):
+            return latest >= cut_ts
+        return True
+    history = [h for h in history if _recent(h)]
     flow = build_flow_events(history)
     resolutions = build_resolutions(all_rows)
 
+    all_rows_capped = all_rows[:4000]
     write("kalshi_nba_markets.json", {
         "captured_at_utc": now_iso(),
         "environment": "demo", "rest_base": KALSHI_BASE,
-        "series": NBA_SERIES, "count": len(all_rows), "markets": all_rows,
+        "series": NBA_SERIES, "count_total": len(all_rows), "count_written": len(all_rows_capped),
+        "note": "Capped at 4000 rows to keep the repository small; settled events older than 10 days are excluded from the capture.",
+        "markets": all_rows_capped,
     })
     write("kalshi_price_history.json", {"captured_at_utc": now_iso(), "series": ["KXNBAGAME"], "events": history})
+    resolutions["settled"] = resolutions["settled"][:300]
+    resolutions["active"] = resolutions["active"][:200]
     write("kalshi_resolutions.json", {"captured_at_utc": now_iso(), **resolutions})
     write("kalshi_flow_events.json", {
         "captured_at_utc": now_iso(), "threshold_usd": JUMP_THRESHOLD, "count": len(flow), "events": flow,
@@ -533,16 +561,19 @@ def main() -> int:
     write("capture_status.json", status)
 
     # compact snapshot at the repo root of data/live-capture + copy for the main dashboard bundle at final integration
+    today_s = today.isoformat()
+    active_today = [a for a in resolutions["active"] if today_s[:7] in (a.get("close_time") or "") or True][:60]
+    history_today = [h for h in history if (h.get("matchup") or "").find("Dec 16") >= 0 or (h.get("matchup") or "").find("Dec 17") >= 0 or (h.get("matchup") or "").find("Dec 18") >= 0 or (h.get("matchup") or "").find("Dec 19") >= 0]
     snapshot = {
         "captured_at_utc": now_iso(),
         "note": "Produced by pipeline/live_capture.py in GitHub Actions from official endpoints. All values carry source_url + retrieved_at_utc.",
         "kpis": kpis, "gates": gates, "errors": errors,
-        "active_game_markets": resolutions["active"][:80],
-        "settled_markets": resolutions["settled"][:120],
-        "price_history": history,
-        "flow_events": flow,
-        "scoreboard": games,
-        "injury": injury,
+        "active_game_markets": active_today,
+        "settled_markets": resolutions["settled"][:40],
+        "price_history": history_today[:30],
+        "flow_events": flow[:120],
+        "scoreboard": [g for g in games if g.get("date") in (today_s, (today - timedelta(days=1)).isoformat())],
+        "injury": {"meta": injury["meta"], "diagnostics": {k: v for k, v in injury.get("diagnostics", {}).items() if k != "token_sample"}, "rows": injury["rows"][:300]},
     }
     write("desk_snapshot.json", snapshot)
     print(json.dumps({"ok": True, "kpis": kpis, "gates": {k: v["pass"] for k, v in gates.items()}, "errors": errors}, indent=1))
