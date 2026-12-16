@@ -139,18 +139,26 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
     session.headers.update({"User-Agent": "zencoryx2-origination/1.0 (research; public data)"})
     quotes: List[Dict[str, Any]] = []
     fetched_at = _now()
+    seen: set = set()
     for series in SERIES:
         cursor = None
-        for _ in range(6):
-            params = {"series_ticker": series, "status": "open", "limit": 200}
+        for _ in range(10):
+            # No status filter: the demo API's accepted status values are
+            # open/active/finalized depending on version, and an unknown value is
+            # silently dropped server-side (which truncated this fetch to 439 rows
+            # while the same series had 1 180 active markets).
+            params = {"series_ticker": series, "limit": 1000}
             if cursor:
                 params["cursor"] = cursor
             r = session.get(f"{DEMO_BASE}/markets", params=params, timeout=30)
             r.raise_for_status()
             body = r.json()
             for m in body.get("markets", []):
-                if not m.get("ticker"):
+                if not m.get("ticker") or m["ticker"] in seen:
                     continue
+                if (m.get("status") or "").lower() in {"settled", "finalized", "closed"}:
+                    continue
+                seen.add(m["ticker"])
                 quotes.append(
                     {
                         "market_ticker": m.get("ticker"),
@@ -177,7 +185,8 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
                 break
 
     game_quotes = [q for q in quotes if q["series"] == "KXNBAGAME"]
-    game_quotes.sort(key=lambda q: -(_dollars(q.get("volume")) or 0.0))
+    # nearest games first, so the slate that is actually about to tip gets order books
+    game_quotes.sort(key=lambda q: (q.get("close_time") or "9999", -(_dollars(q.get("volume")) or 0.0)))
     for q in game_quotes[:max_books]:
         try:
             r = session.get(
