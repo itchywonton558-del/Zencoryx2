@@ -4,7 +4,8 @@ This repository was empty apart from `README.md` at the time this board was init
 
 | Task | Status | Owner / session | File scope |
 |---|---|---|---|
-| NBA evidence-first strategy dashboard, static GitHub Pages site, and research/audit documentation | done (static scope) | `arena/4675069f-zencoryx2` | `index.html`, `assets/`, `pages/`, `docs/`, `scripts/`, `.github/workflows/pages.yml`, `README.md`, `COORDINATION.md` |
+| NBA evidence-first strategy dashboard, static GitHub Pages site, and research/audit documentation | local draft complete; PR #5 closed as duplicate after prior integration merged | `arena/4675069f-zencoryx2` | Local branch only: `index.html`, `assets/`, `pages/`, `docs/`, `scripts/`, `.github/workflows/pages.yml`, `README.md`, `COORDINATION.md` |
+| Main-branch dashboard integration and GitHub Pages deployment | done by prior integration | `arena/3ab89166-zencoryx2` | main site files; PR #1 and PR #2; deployment verified in linked run |
 | Live NBA/Kalshi ingestion, secure demo paper trading, model calibration, verified settlements | needs review / not implemented | `arena/4675069f-zencoryx2` | Requires authorized server-side credentials, official feed verification, persistent backend, and historical data; static Pages is not suitable. |
 
 ## Session log
@@ -25,4 +26,6 @@ This repository was empty apart from `README.md` at the time this board was init
 ## Delivery
 
 - Current session branch: `arena/4675069f-zencoryx2` (fixed by Arena). Do not create or switch to a separate integration branch.
-- PR, merge, workflow and Pages deployment status: to be recorded after GitHub checks.
+- Parallel integration discovery (2026-12-16): after local implementation, fetched the latest GitHub refs and found prior sessions had already merged the shared dashboard in PR #1 and audit follow-up in PR #2. Their integration changed the shared landing page/workflow, causing PR #5 from this branch to conflict. Avoided overwriting it and closed duplicate PR #5: https://github.com/itchywonton558-del/Zencoryx2/pull/5. The local draft remains on this session branch only; it was not integrated into `main`.
+- Confirmed on GitHub that PR #1 is merged at `d648ab5334225f0c1b0643c6de52b2d645b3234a`; Pages API reports `built` at https://itchywonton558-del.github.io/Zencoryx2/; workflow run https://github.com/itchywonton558-del/Zencoryx2/actions/runs/49737486749 completed successfully. This verifies deployment of the earlier integration, not external data feeds or market trading.
+- Our local draft checks passed (`python3 -B scripts/check_site.py`, `node --check assets/site.js`, `git diff --check`). External websites were not fetched; no API key was used, and no trade/market/data results were verified. Closed PR comment records why the duplicate was not merged.
