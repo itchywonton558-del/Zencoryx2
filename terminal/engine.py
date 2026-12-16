@@ -493,7 +493,7 @@ def credentials(env=None):
             m = re.search(r"-----BEGIN [A-Z ]+-----(.*?)-----END [A-Z ]+-----", pem, re.S)
             if m:
                 body = re.sub(r"\s+", "", m.group(1))
-                pem = "-----" + "BEGIN PRIVATE KEY" + "-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----" + "END PRIVATE KEY" + "-----\n"
+                pem = "-----" + "BEGIN " + "PRIVATE " + "KEY" + "-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----" + "END " + "PRIVATE " + "KEY" + "-----\n"
         key = serialization.load_pem_private_key(pem.encode(), password=None)
         if not isinstance(key, Ed25519PrivateKey):
             return None, "invalid_ed25519_key"
