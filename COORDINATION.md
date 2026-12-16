@@ -640,3 +640,30 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
 - **Verification (local, on the rebased tree at `184d115`):** `python3 -m unittest discover -s tests` 104 OK; `python3 -m pytest tests -q` 161 passed, 1 skipped; `python3 tools/check_site.py` 13 pages, 0 failures; `python3 scripts/validate_site.py` ALL PASS; `python3 audit/check.py` OK; `node --test audit/review.test.cjs` 9 pass; `git diff --check` clean.
 - **Operator action still pending:** rotate demo key `6a77cab2-a10a-41ff-a364-14c9a32fee8d` (retained in public git history) and set repo secrets `KALSHI_API_KEY_ID` / `KALSHI_PRIVATE_KEY`; until then authenticated Kalshi calls return 401 and the repo runs unsigned. Vercel: next `main` push should rebuild production from the fixed `vercel.json`.
 - **Git-reset incident:** this session's sandbox `.git` was replaced by a fresh shallow clone mid-run; recovery was `git fetch --unshallow` + re-application of the edits (a `/tmp` copy was backed up to `/home/user/backup-mine`, outside the repo).
+
+### Final state — session `arena/b8a44c75-zencoryx2` (closed 16:2xZ)
+
+| PR | Merged | Merge commit | Contents |
+|---|---|---|---|
+| [#79](https://github.com/itchywonton558-del/Zencoryx2/pull/79) | 2026-12-16T16:10:21Z | `afe7b02a3a99` | SK5 forward arm + first real simulated fills, addendum SK5-ADD-01, source-verification register + `verification.html`, corrected `connections.html`, re-measured executive summary, F-23…F-28, SUG-14…20, leaderboard roster + rejection diagnostics, silent-failure fix |
+| [#84](https://github.com/itchywonton558-del/Zencoryx2/pull/84) | 2026-12-16T16:17:55Z | `184d115511c5` | repair of three JSON files corrupted by an over-broad merge resolver (self-reported in the incident note above), `pytest` in the register job, merge/deploy record |
+| [#92](https://github.com/itchywonton558-del/Zencoryx2/pull/92) | 2026-12-16T16:21:06Z | `24158ecfaec4` | `Verify published Pages`: false "missing marker" on markers beginning with `-`, plus live checks for `verification.html`, the executive summary, `connections.html` and the leaderboard roster |
+
+**Published site verified, not assumed.** GitHub Pages API: `status=built`,
+https://itchywonton558-del.github.io/Zencoryx2/. `Deploy static site to GitHub Pages` succeeded after each
+merge, and the post-deploy checker **`Verify published Pages` ended green on `main`** (run at 16:22:49Z),
+which is a real HTTP fetch of the live URLs from a runner — including this session's
+`/verification.html`. `Source verification register` also passes on `main` (drift gate + `--strict`).
+
+**What the site now says that it could not say before**
+
+- 214 data files, 110,446 row-level records, **4,304 rows on official NBA/Kalshi hosts**, 40 files without an
+  official source — listed by name, not summarised away.
+- 2 simulated fills, 0 settled, balance $998.2062, fees $0.0138, hash chain `89ee79f02a44…` verified in the
+  browser on every load of `leaderboard.html`.
+- 102 local unit tests OK; 13 pages checked with 0 failures; `validate_site.py` ALL PASS.
+
+**Open items left deliberately open (all published, none blocking):** F-23…F-28; INT-01…INT-07; SUG-18/19/20.
+The two SK5 positions resolve with tonight's MIL@HOU final; the next scheduled `shadow-trading` run settles
+them from the exchange result and the leaderboard picks up PnL, hit rate and z-score automatically — that is
+the first forward datapoint this repository will have. Nothing about profitability is claimed before then.
