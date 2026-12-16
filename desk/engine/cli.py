@@ -225,14 +225,28 @@ def cmd_ingest(args) -> dict:
             except Exception as exc:
                 run.step(f"orderbook {m['ticker']}", False, "unavailable", error=str(exc)[:200])
         now = epoch_s()
-        start = now - 6 * 3600
-        for m in by_activity[:12]:
-            try:
-                candles = client.candlesticks(m["series_ticker"], m["ticker"], start, now, 1)
-                site_data.upsert_series(series, m["ticker"],
-                                        site_data.to_series_points(candles))
-            except Exception as exc:
-                run.step(f"candlesticks {m['ticker']}", False, "unavailable", error=str(exc)[:200])
+        tracked = 0
+        # Minute candles exist only where contracts traded; a market with no prints still has
+        # hourly candles from quote updates, so fall back before giving up on it.
+        windows = ((6 * 3600, 1), (7 * 86400, 60))
+        for m in by_activity[:14]:
+            points: list[list] = []
+            for span, interval in windows:
+                try:
+                    candles = client.candlesticks(m["series_ticker"], m["ticker"],
+                                                  now - span, now, interval)
+                except Exception as exc:
+                    run.step(f"candlesticks {m['ticker']}", False, "unavailable",
+                             error=str(exc)[:200])
+                    continue
+                points = site_data.to_series_points(candles)
+                if points:
+                    break
+            if points:
+                site_data.upsert_series(series, m["ticker"], points)
+                tracked += 1
+            else:
+                run.step(f"candlesticks {m['ticker']}", True, "no prints in window")
         market_rows.extend(site_data.market_row(m, book=books.get(m["ticker"])) for m in raw)
         snapshot("kalshi-markets", {"markets": raw})
         last = client.calls[-1] if client.calls else {}
@@ -241,7 +255,7 @@ def cmd_ingest(args) -> dict:
             last.get("retrieved_at"), {"markets": market_rows})
         points = sum(len(v.get("points") or []) for v in series.values())
         return (f"{len(market_rows)} open NBA markets, {len(books)} books, "
-                f"{len(series)} series tracked ({points} points)")
+                f"{tracked} series with candles ({points} points)")
 
     run.guard("kalshi markets + books + candles", _markets, source="https://docs.kalshi.com/api-reference/market/get-markets")
 
@@ -906,6 +920,9 @@ def cmd_build(args) -> dict:
     site_data.write_site(DATA, "injuries.json", injuries)
     site_data.write_site(DATA, "markets.json", markets)
     series_payload = read_json(SERIES) or {}
+    if isinstance(series_payload.get("series"), dict):
+        series_payload = series_payload["series"]
+    series_payload = {k: v for k, v in series_payload.items() if isinstance(v, dict)}
     site_data.write_site(DATA, "series.json", {"series": series_payload,
                                                "note": "one point per tracked contract per minute"})
     site_data.write_site(DATA, "jumps.json", read_json(DATA / "jumps.json") or
