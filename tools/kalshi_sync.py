@@ -235,6 +235,49 @@ def main() -> int:
                                     "retrieved_at": utcnow(), "response_sha256": "",
                                     "base_url": client.base_url}))
 
+    # ------------------------------------------------- settled market history
+    # Historical settled NBA markets: the raw material for backtesting
+    # (e.g. H1 favorite-longshot) against actual settlement results.
+    settled, sprov = paginate(client, "/markets",
+                              {"limit": 200, "status": "settled"}, "markets",
+                              max_pages=20)
+    nba_settled = [m for m in settled if "NBA" in (m.get("ticker") or "").upper()]
+
+    # Fallback/completion: pull settled NBA *events* (their detail payloads
+    # embed markets incl. results) so the backtest sample is not limited by
+    # whatever ordering /markets?status=settled happens to use.
+    settled_events, eprov = paginate(client, "/events",
+                                     {"limit": 200, "status": "settled"},
+                                     "events", max_pages=10)
+    nba_settled_events = [e for e in settled_events if is_nba(e)]
+    nba_settled_events.sort(key=lambda e: e.get("close_time") or "", reverse=True)
+    by_ticker = {m.get("ticker"): m for m in nba_settled}
+    extra_details = 0
+    for ev in nba_settled_events[:60]:
+        try:
+            data, p2 = client.get_event(ev["event_ticker"])
+            det = data.get("event", data)
+            for m in det.get("markets") or []:
+                if m.get("ticker") and m["ticker"] not in by_ticker:
+                    by_ticker[m["ticker"]] = m
+                    extra_details += 1
+            manifest.append(write_artifact(
+                f"{OUT_DIR}/settled_event_{ev['event_ticker']}.json", data, prov_dict(p2)))
+        except KalshiHTTPError as exc:
+            run_errors.append(f"settled event {ev.get('event_ticker')}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+    nba_settled = list(by_ticker.values())
+    print(f"settled events: {len(nba_settled_events)} NBA, "
+          f"+{extra_details} markets from event details")
+    manifest.append(write_artifact(
+        f"{OUT_DIR}/settled_nba_markets.json",
+        {"count": len(nba_settled),
+         "fetched_total": len(settled),
+         "markets": nba_settled}, sprov or {}))
+    settled_with_result = [m for m in nba_settled if m.get("result") in ("yes", "no")]
+    print(f"settled NBA markets: {len(nba_settled)} "
+          f"({len(settled_with_result)} with result)")
+
     # -------------------------------------------------------- latest snapshot
     snapshot = {
         "generated_at": utcnow(),
@@ -242,6 +285,8 @@ def main() -> int:
         "open_event_count": len(events),
         "nba_event_count": len(nba_events),
         "nba_market_count": len(markets),
+        "settled_nba_market_count": len(nba_settled),
+        "settled_with_result_count": len(settled_with_result),
         "events": [
             {"event_ticker": e.get("event_ticker"), "title": e.get("title"),
              "status": e.get("status"), "volume": e.get("volume"),
