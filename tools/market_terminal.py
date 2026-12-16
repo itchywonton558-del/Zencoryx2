@@ -126,9 +126,9 @@ def event_url(ticker):
     return BASE + "/events/" + urllib.parse.quote(ticker, safe="-")
 
 
-def candle_url(ticker):
+def candle_url(ticker, base=BASE):
     series = ticker.split("-", 1)[0]
-    return BASE + "/series/" + series + "/markets/" + urllib.parse.quote(ticker, safe="-") + "/candlesticks"
+    return base.rstrip("/") + "/series/" + series + "/markets/" + urllib.parse.quote(ticker, safe="-") + "/candlesticks"
 
 
 def trade_url(ticker):
@@ -223,7 +223,7 @@ def merge_points(history, ticker, points):
     target[:] = sorted(merged.values(), key=lambda p: p["t"])[-MAX_HISTORY:]
 
 
-def candle_points(ticker, payload):
+def candle_points(ticker, payload, base=BASE):
     out = []
     for c in (payload or {}).get("candlesticks", []) or []:
         if not isinstance(c, dict):
@@ -233,7 +233,9 @@ def candle_points(ticker, payload):
         close = number(price.get("close_dollars"))
         if close is None:
             close = number(bid.get("close_dollars"))
-        p = point(ticker, c.get("end_period_ts"), close, candle_url(ticker), "candle")
+            if close == 0:
+                close = None  # an empty bid at zero is not a candle trade
+        p = point(ticker, c.get("end_period_ts"), close, candle_url(ticker, base), "candle")
         if p:
             out.append(p)
     return out
@@ -289,9 +291,11 @@ def detect_jumps(history, markets):
             for before, after in zip(series, series[1:]):
                 delta = round(after["p"] - before["p"], 4)
                 if abs(delta) + 1e-9 >= JUMP:
+                    interval = (parse_time(after["t"]) - parse_time(before["t"])).total_seconds()
                     jumps.append({"ticker": ticker, "title": (markets.get(ticker) or {}).get("title") or "", "timestamp": after["t"],
                                   "from_price": before["p"], "to_price": after["p"], "delta": delta, "kind": kind,
-                                  "source_url": after.get("s") or market_url(ticker), "cause": None, "cause_status": "unverified"})
+                                  "interval_seconds": int(interval), "source_url": after.get("s") or market_url(ticker),
+                                  "cause": None, "cause_status": "unverified"})
     return sorted(jumps, key=lambda j: j["timestamp"], reverse=True)[:200]
 
 
@@ -422,6 +426,16 @@ class API:
         return payload, rec
 
 
+def game_date(ticker):
+    m = re.match(r"^KXNBAGAME-(\d{2})([A-Z]{3})(\d{2})", ticker or "")
+    if m:
+        try:
+            return datetime.strptime(f"20{m.group(1)}-{m.group(2)}-{m.group(3)}", "%Y-%b-%d").date().isoformat()
+        except ValueError:
+            return "9999"
+    return "9999"
+
+
 def live_sources(history, old):
     api = API()
     _, probe = api.call("/exchange/status")
@@ -432,37 +446,79 @@ def live_sources(history, old):
         return {}, {}, {}, [], api.calls, "unreachable"
     markets, events, books = {}, {}, {}
     old_markets = (old or {}).get("markets", [])
+    old_tickers = {m.get("ticker") for m in old_markets if m.get("ticker")}
     for row in old_markets:
-        if row.get("ticker") and row.get("status") not in ("settled", "finalized"):
-            markets[row["ticker"]] = row
+        if row.get("ticker"):
+            markets[row["ticker"]] = dict(row)  # resolved markets remain visible across runs
+    for ev in (old or {}).get("events", []):
+        if ev.get("event_ticker"):
+            events[ev["event_ticker"]] = dict(ev)
+    fresh = set()
     for series in SERIES:
-        data, rec = api.call("/markets", {"series_ticker": series, "status": "open", "limit": 200})
-        if rec["status"] != 200:
-            continue
-        for raw in data.get("markets", []) or []:
-            row = normalize(raw, rec["retrieved_at"], rec["url"])
-            if row:
-                markets[row["ticker"]] = row
-    for series in SERIES[:3]:
-        data, rec = api.call("/events", {"series_ticker": series, "status": "open", "limit": 100})
-        if rec["status"] == 200:
-            for raw in data.get("events", []) or []:
-                row = event_record(raw, rec["retrieved_at"])
+        cursor = None
+        for _ in range(3):
+            params = {"series_ticker": series, "status": "open", "limit": 200}
+            if cursor:
+                params["cursor"] = cursor
+            data, rec = api.call("/markets", params)
+            if rec["status"] != 200:
+                break
+            for raw in data.get("markets", []) or []:
+                row = normalize(raw, rec["retrieved_at"], rec["url"])
                 if row:
-                    events[row["event_ticker"]] = row
+                    markets[row["ticker"]] = row
+                    fresh.add(row["ticker"])
+            next_cursor = data.get("cursor")
+            if not next_cursor or next_cursor == cursor:
+                break
+            cursor = next_cursor
+    # The demo /markets catalogue is incomplete for some game-winner events.
+    # Nested events, queried for each supported status, fill those gaps.
+    for series in SERIES[:3]:
+        for status in ("active", "open", "unopened"):
+            cursor = None
+            for _ in range(3):
+                params = {"series_ticker": series, "status": status, "with_nested_markets": "true", "limit": 200}
+                if cursor:
+                    params["cursor"] = cursor
+                data, rec = api.call("/events", params)
+                if rec["status"] != 200:
+                    break
+                for raw in data.get("events", []) or []:
+                    row = event_record(raw, rec["retrieved_at"])
+                    if row:
+                        events[row["event_ticker"]] = row
+                    for raw_market in raw.get("markets") or []:
+                        raw_market = dict(raw_market)
+                        raw_market.setdefault("event_ticker", raw.get("event_ticker"))
+                        m = normalize(raw_market, rec["retrieved_at"], rec["url"])
+                        if m:
+                            markets[m["ticker"]] = m
+                            fresh.add(m["ticker"])
+                next_cursor = data.get("cursor")
+                if not next_cursor or next_cursor == cursor:
+                    break
+                cursor = next_cursor
+    for ticker in sorted(old_tickers):
+        row = markets.get(ticker) or {}
+        if not ticker.startswith("KXNBAGAME") or row.get("status") in ("settled", "finalized") or row.get("result") in ("yes", "no") or ticker in fresh:
+            continue
+        # Re-read known game tickers that disappeared from the open listing.
+        data, rec = api.call("/markets/" + ticker)
+        raw = data.get("market") if isinstance(data, dict) else None
+        if rec["status"] == 200 and raw:
+            markets[ticker] = normalize(raw, rec["retrieved_at"], rec["url"])
+            fresh.add(ticker)
     for row in list(markets.values()):
-        ticker = row.get("ticker")
-        if not ticker or ticker.startswith("KXNBAGAME") and ticker in {m.get("ticker") for m in old_markets} and row.get("status") not in ("settled", "finalized"):
-            # Re-read known tickers, including those that disappeared from the open listing.
-            data, rec = api.call("/markets/" + ticker)
-            raw = data.get("market") if isinstance(data, dict) else None
-            if rec["status"] == 200 and raw:
-                markets[ticker] = normalize(raw, rec["retrieved_at"], rec["url"])
         if row.get("event_ticker") and row["event_ticker"] not in events:
             events[row["event_ticker"]] = event_record({"event_ticker": row["event_ticker"], "series_ticker": row.get("series_ticker")}, row.get("retrieved_at"))
-    active = [m for m in markets.values() if m.get("status") not in ("settled", "finalized") and m.get("result") not in ("yes", "no")]
-    active.sort(key=lambda m: (0 if m.get("series_ticker") == "KXNBAGAME" else 1, -(m.get("volume") or 0), -(m.get("open_interest") or 0)))
-    for row in active[:20]:
+    active = [m for m in markets.values() if m.get("status") not in ("settled", "finalized", "closed") and m.get("result") not in ("yes", "no") and m.get("ticker") in fresh]
+    games = [m for m in active if m.get("series_ticker") == "KXNBAGAME"]
+    others = [m for m in active if m.get("series_ticker") != "KXNBAGAME"]
+    games.sort(key=lambda m: (game_date(m.get("ticker")), -(m.get("volume") or 0), -(m.get("open_interest") or 0)))
+    others.sort(key=lambda m: (-(m.get("volume") or 0), -(m.get("open_interest") or 0)))
+    active = games[:20] + others[:8]
+    for row in active:
         ticker = row["ticker"]
         data, rec = api.call("/markets/" + ticker + "/orderbook", {"depth": 10})
         if rec["status"] == 200:
@@ -473,7 +529,7 @@ def live_sources(history, old):
                 row["yes_bid"] = yes[-1][0]
             if no and row.get("yes_ask") is None:
                 row["yes_ask"] = round(1 - no[-1][0], 4)
-        if row.get("last_price") is not None:
+        if row.get("last_price") not in (None, 0):
             p = point(ticker, row.get("retrieved_at"), row["last_price"], row["source_url"], "quote")
             if p:
                 merge_points(history, ticker, [p])
@@ -484,14 +540,14 @@ def live_sources(history, old):
         path = f"/series/{series}/markets/{ticker}/candlesticks"
         data, rec = api.call(path, {"start_ts": end - 6 * 3600, "end_ts": end, "period_interval": 1})
         if rec["status"] == 200:
-            points = candle_points(ticker, data)
+            points = candle_points(ticker, data, api.base)
             if points:
                 merge_points(history, ticker, points)
                 continue
         data, rec = api.call(path, {"start_ts": end - 7 * 86400, "end_ts": end, "period_interval": 60})
         if rec["status"] == 200:
-            merge_points(history, ticker, candle_points(ticker, data))
-    return markets, events, books, [], api.calls, "live"
+            merge_points(history, ticker, candle_points(ticker, data, api.base))
+    return markets, events, books, [], api.calls, "live" if fresh else "historical_snapshot"
 
 
 def build(output, offline=False, probe_orders=False):
@@ -513,8 +569,23 @@ def build(output, offline=False, probe_orders=False):
         sources = old.get("sources", [])
         mode = "historical_snapshot"
     if not offline:
-        # Keep previously published NBA mappings and verified links, but never
-        # overwrite newer exchange data with a historical fallback.
+        # Seed verified historical settlements, mappings and chart points from
+        # committed GitHub snapshots. Never replace a live quote with a fallback.
+        historical_markets, historical_events, historical_books, historical_sources = offline_sources(history)
+        for ticker, row in historical_markets.items():
+            if row.get("result") in ("yes", "no") and ticker not in markets:
+                markets[ticker] = row
+        for ticker, ev in historical_events.items():
+            if ticker not in events:
+                if any(m.get("event_ticker") == ticker and m.get("result") in ("yes", "no") for m in markets.values()):
+                    events[ticker] = ev
+            elif ev.get("nba_source_url"):
+                events[ticker].update({k: ev[k] for k in ("nba_source_url", "nba_game_id", "date", "away", "home") if ev.get(k)})
+        for ticker, book in historical_books.items():
+            books.setdefault(ticker, book)
+        for source in historical_sources:
+            if source not in sources:
+                sources.append(source)
         for ev in old.get("events", []):
             if ev.get("nba_source_url") and ev.get("event_ticker") in events:
                 events[ev["event_ticker"]].update({k: ev[k] for k in ("nba_source_url", "nba_game_id", "date", "away", "home") if ev.get(k)})

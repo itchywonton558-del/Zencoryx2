@@ -47,6 +47,7 @@ class TerminalTests(unittest.TestCase):
         jumps = terminal.detect_jumps(history, {'X': {'title':'X'}})
         self.assertEqual(len(jumps), 1)
         self.assertEqual(jumps[0]['delta'], .1)
+        self.assertEqual(jumps[0]['interval_seconds'], 1)
         self.assertEqual(jumps[0]['cause_status'], 'unverified')
 
     def test_history_dedupes_same_timestamp_kind_source(self):
@@ -54,6 +55,22 @@ class TerminalTests(unittest.TestCase):
         p = terminal.point('X','2026-12-16T08:00:00Z',.2,'https://example.invalid','quote')
         terminal.merge_points(history,'X',[p,p])
         self.assertEqual(len(history['X']), 1)
+
+    def test_live_retains_resolved_and_reads_nested_events(self):
+        old_ticker='KXNBAGAME-26DEC15SASCLE-SAS'
+        old={'markets':[{'ticker':old_ticker,'event_ticker':'KXNBAGAME-26DEC15SASCLE','series_ticker':'KXNBAGAME','status':'finalized','result':'yes','retrieved_at':'2026-12-16T08:00:00Z'}], 'events':[]}
+        nested='KXNBAGAME-26DEC16MILHOU-MIL'
+        class FakeAPI:
+            def __init__(self,base=terminal.BASE): self.base=base; self.calls=[]
+            def call(self,path,params=None,method='GET',body=None):
+                rec={'url':self.base+path,'status':200,'retrieved_at':'2026-12-16T16:00:00Z'}; self.calls.append(rec)
+                if path=='/events' and params.get('status')=='unopened':
+                    return {'events':[{'event_ticker':'KXNBAGAME-26DEC16MILHOU','title':'MIL @ HOU','markets':[{'ticker':nested,'status':'active','yes_bid_dollars':'0.11','yes_ask_dollars':'0.12','yes_bid_size_fp':'292.51'}]}]},rec
+                return {},rec
+        with patch.object(terminal,'API',FakeAPI), patch.object(terminal.time,'sleep',return_value=None):
+            markets,events,books,sources,calls,mode=terminal.live_sources({},old)
+        self.assertEqual(mode,'live'); self.assertEqual(markets[old_ticker]['result'],'yes')
+        self.assertEqual(markets[nested]['yes_bid_size'],292.51); self.assertIn('KXNBAGAME-26DEC16MILHOU',events)
 
     def test_html_local_links_exist(self):
         parser = Links(); parser.feed((ROOT/'market-terminal.html').read_text())
@@ -168,6 +185,7 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(captured['payload']['side'],'ask')
         self.assertEqual(captured['payload']['price'],'0.1200')
         self.assertEqual(captured['payload']['count'],'5.00')
+        self.assertEqual(captured['payload']['self_trade_prevention_type'],'taker_at_cross')
 
 
 if __name__ == '__main__':

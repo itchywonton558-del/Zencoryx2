@@ -389,19 +389,26 @@ class KalshiClient:
             raise KalshiAuthError(self.auth_reason)
         import uuid as _uuid
 
-        if price is None:
-            raise ValueError("limit orders require a price in cents")
-        if action not in ("buy", "sell") or side not in ("yes", "no"):
-            raise ValueError("action must be buy|sell and side must be yes|no")
+        if action not in ("buy", "sell") or side not in ("yes", "no") or order_type != "limit":
+            raise ValueError("action must be buy|sell, side must be yes|no, and only limit orders are supported")
+        if not isinstance(count, int) or not 1 <= count <= 5:
+            raise ValueError("demo order count must be an integer from 1 to 5")
+        if not ticker.startswith("KXNBA"):
+            raise ValueError("demo execution is restricted to NBA markets")
+        if not isinstance(price, int) or not 1 <= price <= 99:
+            raise ValueError("limit price must be an integer from 1 to 99 cents")
         p_dollars = float(price) / 100.0
-        if not (0.0 < p_dollars < 1.0):
-            raise ValueError("price must be in cents between 1 and 99")
         buy_yes = (action == "buy" and side == "yes") or (action == "sell" and side == "no")
         v2_side = "bid" if buy_yes else "ask"
         v2_price = p_dollars if side == "yes" else round(1.0 - p_dollars, 4)
+        order_id = str(client_order_id or _uuid.uuid4())
+        try:
+            _uuid.UUID(order_id)
+        except ValueError:
+            order_id = str(_uuid.uuid5(_uuid.NAMESPACE_URL, "zencoryx2:" + order_id))
         payload: dict[str, Any] = {
             "ticker": ticker,
-            "client_order_id": client_order_id or str(_uuid.uuid4()),
+            "client_order_id": order_id,
             "side": v2_side,
             "count": f"{float(count):.2f}",
             "price": f"{v2_price:.4f}",

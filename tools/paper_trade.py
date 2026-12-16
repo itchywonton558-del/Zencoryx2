@@ -365,13 +365,14 @@ def h1_signals(client: KalshiClient, prunes: dict, results: list[dict],
     markets = snapshot.get("markets") or []
     for m in markets:
         ticker = m.get("ticker") or ""
-        if not ticker.startswith("KXNBAGAME") or m.get("status") in ("settled", "finalized", "closed") or m.get("result") in ("yes", "no"):
+        if not ticker.startswith("KXNBAGAME") or m.get("status") not in ("active", "open") or m.get("result") in ("yes", "no"):
             continue
         d = ticker_details(ticker)
         if not d:
             continue
-        quote_age = age_minutes(m.get("retrieved_at"))
-        if quote_age is not None and not 0 <= quote_age <= KALSHI_SNAPSHOT_MAX_AGE_MIN:
+        quote_stamp = m.get("retrieved_at") or snapshot.get("latest_market_retrieved_at") or snapshot.get("generated_at")
+        quote_age = age_minutes(quote_stamp)
+        if quote_age is None or not 0 <= quote_age <= KALSHI_SNAPSHOT_MAX_AGE_MIN:
             continue
         close = parse_time(m.get("close_time"))
         tip = game_tip(d)

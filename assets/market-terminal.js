@@ -23,14 +23,14 @@
   function source(m) { return m?.source_url || (m?.ticker ? BASE + '/markets/' + encodeURIComponent(m.ticker) : BASE); }
   function eventSource(e) { return e?.source_url || (e?.event_ticker ? BASE + '/events/' + encodeURIComponent(e.event_ticker) : BASE); }
   function eventTitle(e) { return e?.title || (e?.away && e?.home ? e.away+' @ '+e.home : e?.event_ticker || 'NBA event'); }
-  function price(m) { const last = num(m?.last_price); if (last !== null && last > 0) return last; const bid = num(m?.yes_bid), ask = num(m?.yes_ask); return bid !== null && ask !== null && ask > 0 ? (bid+ask)/2 : null; }
+  function price(m) { const last = num(m?.last_price); if (last !== null && last > 0) return last; const bid = num(m?.yes_bid), ask = num(m?.yes_ask); if (bid === null || ask === null || ask <= bid || (bid === 0 && ask === 1)) return null; return (bid+ask)/2; }
 
   function setNotice(message, kind='') { const el = $('feed-notice'); el.className = 'mt-notice'+(kind ? ' '+kind : ''); el.innerHTML = message; }
   function setFeed() {
     const live = state.live;
     if (!live) return;
     const a = age(live.latest_market_retrieved_at);
-    const mode = state.directAt ? 'DIRECT PUBLIC API' : (live.mode === 'live' ? 'GITHUB SNAPSHOT' : 'HISTORICAL SNAPSHOT');
+    const mode = state.directAt ? 'DIRECT PUBLIC API' : (live.mode === 'live' ? (a !== null && a <= 900 ? 'GITHUB SNAPSHOT' : 'STALE GITHUB SNAPSHOT') : 'HISTORICAL SNAPSHOT');
     const kind = state.directAt ? 'good' : (a !== null && a <= 900 && live.mode === 'live' ? 'good' : 'warn');
     $('feed-mode').className = 'mt-pill '+kind;
     $('feed-mode').textContent = mode;
@@ -109,7 +109,7 @@
     if (!m) { $('selected-title').textContent = 'No contract selected'; return; }
     const e = event(m.event_ticker);
     $('selected-title').textContent = m.title || m.ticker;
-    const basis = num(m.last_price) !== null && num(m.last_price) > 0 ? 'last trade' : (num(m.yes_bid) !== null && num(m.yes_ask) !== null && num(m.yes_ask)>0 ? 'mid (derived from bid/ask)' : 'price unverified');
+    const basis = num(m.last_price) !== null && num(m.last_price) > 0 ? 'last trade' : (num(m.yes_bid) !== null && num(m.yes_ask) !== null && num(m.yes_ask)>num(m.yes_bid) && !(num(m.yes_bid)===0 && num(m.yes_ask)===1) ? 'mid (derived from bid/ask)' : 'price unverified');
     $('selected-meta').innerHTML = `${esc(m.ticker)} · ${esc(m.status || 'state unverified')} · ${esc(m.topic || 'NBA')} · ${esc(basis)} · ${link(source(m),'Kalshi API')}${m.market_url ? ' · '+link(m.market_url,'Kalshi market') : ''}${e?.nba_source_url ? ' · '+link(e.nba_source_url,'NBA game') : ''}`;
     $('selected-price').textContent = money(price(m));
   }
@@ -167,7 +167,7 @@
     const selected = jumps.filter(j=>j.ticker===state.selected), rest = jumps.filter(j=>j.ticker!==state.selected);
     const rows = [...selected,...rest].slice(0,15);
     if (!rows.length) { $('jump-rows').innerHTML='<tr><td colspan="6" class="empty">No ≥ $0.10 move in the published history; absence is not evidence of no movement outside the captured window.</td></tr>'; return; }
-    $('jump-rows').innerHTML=rows.map(j=>{const m=market(j.ticker),e=event(m?.event_ticker);return `<tr><td>${esc(stamp(j.timestamp))}</td><td>${esc(j.title || j.ticker)}<br><small class="muted">${esc(j.ticker)}</small></td><td>${money(j.from_price)} → ${money(j.to_price)}</td><td class="${j.delta>0?'up':'down'}">${j.delta>0?'+':''}${money(j.delta)}</td><td>${esc(j.kind)}</td><td>${link(j.source_url,'Kalshi source')} · ${link(e?.nba_source_url || NBA,e?.nba_source_url?'NBA game':'NBA schedule')} · ${link(INJURY,'Injury context')}<br><small class="muted">Cause unverified</small></td></tr>`;}).join('');
+    $('jump-rows').innerHTML=rows.map(j=>{const m=market(j.ticker),e=event(m?.event_ticker);return `<tr><td>${esc(stamp(j.timestamp))}</td><td>${esc(j.title || j.ticker)}<br><small class="muted">${esc(j.ticker)}</small></td><td>${money(j.from_price)} → ${money(j.to_price)}</td><td class="${j.delta>0?'up':'down'}">${j.delta>0?'+':''}${money(j.delta)}</td><td>${esc(j.kind)}${j.interval_seconds>3600?'<br><small class="muted">Gap '+Math.round(j.interval_seconds/3600)+'h</small>':''}</td><td>${link(j.source_url,'Kalshi source')} · ${link(e?.nba_source_url || NBA,e?.nba_source_url?'NBA game':'NBA schedule')} · ${link(INJURY,'Injury context')}<br><small class="muted">Cause unverified</small></td></tr>`;}).join('');
   }
 
   function renderResolutions() {
@@ -187,6 +187,7 @@
     const m = raw?.market || raw || {}, ticker = m.ticker || state.selected, old = market(ticker) || {};
     const out = {...old,ticker,source_url:BASE+'/markets/'+encodeURIComponent(ticker),retrieved_at:new Date().toISOString(),status:m.status || old.status,result:m.result || old.result};
     for (const key of ['yes_bid','yes_ask','no_bid','no_ask','last_price']) if (m[key+'_dollars'] !== undefined) out[key]=num(m[key+'_dollars']);
+    for (const key of ['yes_bid_size','yes_ask_size','volume','open_interest']) if (m[key+'_fp'] !== undefined) out[key]=num(m[key+'_fp']);
     return out;
   }
   function normalizeBook(raw,ticker) {
