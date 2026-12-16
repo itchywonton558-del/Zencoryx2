@@ -67,6 +67,9 @@ jobs:
           print("critical unverified:", v["critical_files_unverified"] or "none")
           PY
 
+      - name: Install test runner
+        run: python3 -m pip install pytest
+
       - name: Unit tests (no network required)
         # pytest is needed because several test modules in tests/ import it;
         # nothing here reaches the network.
