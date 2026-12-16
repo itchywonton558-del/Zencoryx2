@@ -35,7 +35,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin "${GITHUB_REF_NAME}" || true
           git add data/kalshi_series_map.json data/shadow_trades.json data/shadow_quotes.json data/shadow_performance.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "chore(shadow): strategy test run $(date -u +%F-%H:%M) [skip ci]"
-          git push || true
+          if git diff --cached --quiet; then
+            echo "No shadow data change this run."
+          else
+            git commit -m "chore(shadow): strategy test run $(date -u +%F-%H:%M) [skip ci]"
+            ok=""
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+              sleep 15
+            done
+            if [ -z "$ok" ]; then echo "::error::shadow data commit could not be pushed after 5 attempts"; exit 1; fi
+          fi
+          git log --oneline -2; git status --short | head
