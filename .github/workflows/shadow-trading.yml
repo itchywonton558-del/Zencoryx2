@@ -1,6 +1,6 @@
 name: Shadow trading — simulated strategy tests against live demo quotes
 # Rebuilds the verified Kalshi NBA market map, fetches fresh public demo
-# quotes, runs the frozen strategy signals (SK1/SK2/SK3), records simulated
+# quotes + trade prints, runs the frozen strategy signals (SK1-SK4), records simulated
 # fills with fees into a hash-chained ledger, settles resolved markets
 # (cross-checked against verified NBA finals), and publishes the performance
 # report consumed by leaderboard.html. No orders are ever sent; no demo
