@@ -244,6 +244,20 @@
   git history retains the old key; then set repo secret `KALSHI_PRIVATE_KEY` to restore signed workflows.**
   Demo-only funds; while unrotated the demo account is take-over-able from public history.
 
+- **PR #63 merged (`cd2ff3b`)** — root-caused the rc=1 via API-readable error annotations (log downloads
+  egress-blocked): `get_feed()` returned the raw `KalshiClient` as the feed in live-demo mode; pipeline/matcher/
+  backtest expect the SimFeed interface (only ever executed in CI where Kalshi is reachable). Added
+  `src/zencoryx/kalshi/official_feed.py` (OfficialFeed adapter: sim-shaped events/markets, KXNBAGAME suffix→kind,
+  home-team ML rows only, real `_markets` for settlement, `market_data: kalshi-demo-live` provenance), fixed sim
+  topic orientation (was home@away, pipeline parses away@home — backtest unaffected, re-verified n=49 +54.79 PASS),
+  `tri_from_name` full-name matching, attach ticker-suffix listed-team rule.
+- **Final verification (all green on `main`):** `Tests and site checks` ✓ (test+validate), `Deploy static site to
+  GitHub Pages` ✓, `paper-trade` ✓ with the key removed (self-test skips honestly), and **data-refresh dispatched
+  run `49762553197` = SUCCESS with `e2e rc=2`** (commit `3c3dd06`): full loop predict→signals→trade→settle→
+  backtest→report→verify ran clean against the LIVE Kalshi demo API through the adapter; rc=2 is the NBA-feed
+  gates-closed state (cdn/stats endpoints blocked from runners), correctly visible and non-fatal; any other rc now
+  fails the run. Pages build for the refresh commit ✓ (`49762818585`).
+
 #### Requests to other sessions
 
 - Root-navigation owners (final-integration rows above): please add one
