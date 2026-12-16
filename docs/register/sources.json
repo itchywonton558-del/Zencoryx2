@@ -1,0 +1,182 @@
+[
+  {
+    "id": "S01",
+    "category": "Kalshi API",
+    "item": "Demo REST Trade API root (recommended)",
+    "value": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "official_url": "https://docs.kalshi.com/getting_started/demo_env",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S02",
+    "category": "Kalshi API",
+    "item": "Demo REST root (also supported)",
+    "value": "https://demo-api.kalshi.co/trade-api/v2",
+    "official_url": "https://docs.kalshi.com/getting_started/demo_env",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S03",
+    "category": "Kalshi API",
+    "item": "Demo WebSocket (recommended)",
+    "value": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+    "official_url": "https://docs.kalshi.com/getting_started/demo_env",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S04",
+    "category": "Kalshi API",
+    "item": "Demo WebSocket (also supported)",
+    "value": "wss://demo-api.kalshi.co/trade-api/ws/v2",
+    "official_url": "https://docs.kalshi.com/getting_started/demo_env",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S05",
+    "category": "Kalshi API",
+    "item": "Auth headers KALSHI-ACCESS-KEY / -TIMESTAMP / -SIGNATURE; sign timestamp+method+path (no query)",
+    "value": "documented scheme",
+    "official_url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S06",
+    "category": "Kalshi API",
+    "item": "Key types supported: RSA (PSS/SHA-256) and Ed25519 (signs message directly)",
+    "value": "documented",
+    "official_url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S07",
+    "category": "Kalshi API",
+    "item": "Demo markets may not reflect real market prices; demo funds are mock funds",
+    "value": "documented",
+    "official_url": "https://docs.kalshi.com/getting_started/demo_env",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S08",
+    "category": "Kalshi API",
+    "item": "Market object fields: status, result (yes/no), yes_bid_dollars, yes_ask_dollars, last_price_dollars, volume_fp, close_time, settlement_value_dollars",
+    "value": "field names per schema",
+    "official_url": "https://docs.kalshi.com/api-reference/market/get-market",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16 (schema example; cached data may lag seconds)"
+  },
+  {
+    "id": "S09",
+    "category": "Kalshi API",
+    "item": "Order book returns yes bids and no bids only; yes bid X equals no ask 100-X; best bid is last element",
+    "value": "documented",
+    "official_url": "https://docs.kalshi.com/api-reference/market/get-market-orderbook",
+    "verified": true,
+    "how_checked": "Fetched docs page 2026-12-16"
+  },
+  {
+    "id": "S10",
+    "category": "Kalshi API",
+    "item": "GET /markets listing with status filter and cursor pagination (response shape)",
+    "value": "UNVERIFIED",
+    "official_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "verified": false,
+    "how_checked": "Not fetched; code handles 'markets' and 'cursor' keys defensively. Verify on first live run."
+  },
+  {
+    "id": "S11",
+    "category": "Kalshi API",
+    "item": "Fee schedule per contract",
+    "value": "UNVERIFIED - left blank",
+    "official_url": "https://kalshi.com/fee-schedule",
+    "verified": false,
+    "how_checked": "Not fetched. Paper fills require an explicit fee parameter."
+  },
+  {
+    "id": "S12",
+    "category": "Kalshi site",
+    "item": "Kalshi Pro Canvas (trending events tracker)",
+    "value": "link only",
+    "official_url": "https://pro.kalshi.com/canvas",
+    "verified": false,
+    "how_checked": "Not fetched from this sandbox; no data taken from it"
+  },
+  {
+    "id": "S13",
+    "category": "NBA",
+    "item": "Official injury report rules (5 p.m. day-before, 11am-1pm game day, 1pm for second of back-to-back)",
+    "value": "documented",
+    "official_url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+    "verified": true,
+    "how_checked": "Fetched page 2026-12-16; text confirms reporting rules"
+  },
+  {
+    "id": "S14",
+    "category": "NBA",
+    "item": "Injury report PDF naming: Injury-Report_YYYY-MM-DD_HH_MMAM.pdf on ak-static.cms.nba.com/referee/injury/",
+    "value": "pattern observed on official page links",
+    "official_url": "https://www.nba.com/players/injury-report",
+    "verified": true,
+    "how_checked": "Fetched official page links for 2026-12-16 (12:00-1:30 a.m. ET)"
+  },
+  {
+    "id": "S15",
+    "category": "NBA",
+    "item": "Injury report PDF content (player status, reason)",
+    "value": "not yet parsed in a verified run",
+    "official_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_04_15PM.pdf",
+    "verified": false,
+    "how_checked": "Sample PDF surfaced via search only; not downloaded/verified in this session"
+  },
+  {
+    "id": "S16",
+    "category": "NBA",
+    "item": "Official schedule, scores, standings",
+    "value": "UNVERIFIED - endpoint not selected",
+    "official_url": "https://www.nba.com/schedule",
+    "verified": false,
+    "how_checked": "Link not fetched; sandbox cannot reach nba.com/stats"
+  },
+  {
+    "id": "S17",
+    "category": "NBA",
+    "item": "Team stats pages: traditional, opponent, advanced",
+    "value": "UNVERIFIED - not re-read",
+    "official_url": "https://www.nba.com/stats/teams/traditional",
+    "verified": false,
+    "how_checked": "Not fetched; the three page names are from the request, not checked"
+  },
+  {
+    "id": "S18",
+    "category": "NBA",
+    "item": "Arena coordinates (for travel distance)",
+    "value": "UNVERIFIED - left blank",
+    "official_url": "https://www.nba.com/teams",
+    "verified": false,
+    "how_checked": "No sourced coordinate table has been verified; distances are not computed"
+  },
+  {
+    "id": "S19",
+    "category": "Infrastructure",
+    "item": "GitHub Pages site URL",
+    "value": "https://itchywonton558-del.github.io/Zencoryx2/",
+    "official_url": "https://docs.github.com/en/pages",
+    "verified": true,
+    "how_checked": "Confirmed via gh api pages endpoint"
+  },
+  {
+    "id": "S20",
+    "category": "Python libs",
+    "item": "cryptography (Ed25519 signing) 51.0.1 and pypdf 7.4.0",
+    "value": "versions installed in sandbox",
+    "official_url": "https://pypi.org/project/cryptography/",
+    "verified": true,
+    "how_checked": "Installed from pypi.org in sandbox"
+  }
+]
