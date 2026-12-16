@@ -43,6 +43,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Probe official-source reachability
+        run: |
+          mkdir -p data/nba
+          python tools/nba_probe.py 2>&1 | tee -a data/nba/last_run.log
+
       - name: Fetch official NBA data
         run: |
           set -o pipefail

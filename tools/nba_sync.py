@@ -40,17 +40,35 @@ SEASON_OVERRIDE = os.environ.get("NBA_SEASON", "")
 
 NBA_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
-STATS_HEADERS = {
+# Full Chrome-like header set: Akamai (cdn.nba.com / www.nba.com) returns 403
+# on sparse header sets — this was observed in run 49740163165 (403 with only
+# UA+Accept) while an earlier desk run fetched cdn.nba.com successfully with
+# browser-like headers (see main's src/util.py http_get).
+BROWSER_HEADERS = {
     "User-Agent": NBA_UA,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "gzip, deflate, br",
     "Referer": "https://www.nba.com/",
     "Origin": "https://www.nba.com",
-    "Accept": "application/json, text/plain, */*",
+    "sec-ch-ua": '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-site",
+    "Connection": "keep-alive",
     "x-nba-stats-origin": "stats",
     "x-nba-stats-token": "true",
-    "Connection": "keep-alive",
 }
-CDN_HEADERS = {"User-Agent": NBA_UA, "Accept": "application/json, text/plain, */*"}
-OFFICIAL_HEADERS = {"User-Agent": NBA_UA, "Accept": "text/html,application/xhtml+xml,application/pdf,*/*"}
+STATS_HEADERS = BROWSER_HEADERS
+CDN_HEADERS = BROWSER_HEADERS
+OFFICIAL_HEADERS = {
+    "User-Agent": NBA_UA,
+    "Accept": "text/html,application/xhtml+xml,application/pdf,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://official.nba.com/",
+}
 
 SLEEP = float(os.environ.get("NBA_SLEEP", "0.6"))
 MAX_PLAYER_LOGS_PER_RUN = int(os.environ.get("NBA_MAX_PLAYER_LOGS", "25"))
@@ -129,11 +147,21 @@ def save(path: str, obj: Any, prov: dict, raw: Optional[bytes] = None) -> dict:
 
 
 # --------------------------------------------------------------------- schedule
+SCHEDULE_URLS = [
+    "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+    "https://www.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+]
+
+
 def sync_schedule(season: str, manifest: list) -> Optional[dict]:
-    url = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json"
-    raw, prov = fetch(url, CDN_HEADERS)
+    raw, prov, url = None, {}, None
+    for u in SCHEDULE_URLS:
+        raw, prov = fetch(u, CDN_HEADERS)
+        if raw is not None:
+            url = u
+            break
     if raw is None:
-        gate("schedule_fetch", False, f"schedule fetch failed: {prov.get('error')}")
+        gate("schedule_fetch", False, f"schedule fetch failed on all mirrors: {prov.get('error')}")
         return None
     try:
         data = json.loads(raw)
@@ -167,9 +195,19 @@ def iter_games(schedule: dict):
 
 
 # ------------------------------------------------------------------- scoreboard
+SCOREBOARD_URLS = [
+    "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+    "https://www.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+]
+
+
 def sync_scoreboard(manifest: list) -> Optional[dict]:
-    url = "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
-    raw, prov = fetch(url, CDN_HEADERS)
+    raw, prov, url = None, {}, None
+    for u in SCOREBOARD_URLS:
+        raw, prov = fetch(u, CDN_HEADERS)
+        if raw is not None:
+            url = u
+            break
     if raw is None:
         # Not fatal — no games today is possible; flag as non-critical.
         gate("scoreboard_fetch", False,
@@ -252,15 +290,18 @@ def sync_team_stats(season: str, manifest: list) -> None:
 def sync_injuries(season: str, manifest: list) -> Optional[dict]:
     """Store every official injury-report PDF with its timestamp, extract text,
     and diff consecutive reports to detect status changes."""
-    page_url = f"https://official.nba.com/nba-injury-report-{season}-season/"
+    # Canonical page verified on main (src/injuries.py): the season-suffixed
+    # URL returns HTML without PDF links; PDFs live on ak-static.cms.nba.com.
+    page_url = "https://official.nba.com/nba-injury-report/"
     raw, prov = fetch(page_url, OFFICIAL_HEADERS)
     if raw is None:
         gate("injury_page_fetch", False, f"official injury page fetch failed: {prov.get('error')}")
         return None
     html = raw.decode("utf-8", "replace")
-    links = sorted(set(re.findall(r'https://official\.nba\.com/[^"\'\s<>]+\.pdf', html)))
-    # Keep only injury-report PDFs (page hosts other PDFs too).
-    inj_links = [l for l in links if re.search(r'injury[-_]?report', l, re.I)] or links
+    links = sorted(set(
+        re.findall(r'https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[0-9-]+_[0-9]+[AP]M\.pdf', html)
+        + re.findall(r'https://official\.nba\.com/[^"\'\s<>]+[Ii]njury[^"\'\s<>]*\.pdf', html)))
+    inj_links = links
     gate("injury_pdf_links_found", len(inj_links) > 0,
          f"{len(inj_links)} PDF link(s) on {page_url}")
 
@@ -389,9 +430,17 @@ def sync_results(schedule: dict, manifest: list) -> None:
         url = f"https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{game_id}.0.json"
         raw, prov = fetch(url, CDN_HEADERS)
         if raw is None:
+            url = f"https://www.nba.com/static/json/liveData/boxscore/boxscore_{game_id}.0.json"
+            raw, prov = fetch(url, CDN_HEADERS)
+        if raw is None:
             gate(f"boxscore_{game_id}", False, f"fetch failed: {prov.get('error')}",
                  critical=False)
             continue
+        # Raw cache: feeds the boxscore-derived player-log fallback later.
+        cache_dir = f"{OUT_DIR}/boxscores"
+        os.makedirs(cache_dir, exist_ok=True)
+        with open(f"{cache_dir}/{game_id}.json", "wb") as cfh:
+            cfh.write(raw)
         box = json.loads(raw)
         game = box.get("game") or {}
         if game.get("gameStatus") != 3:
@@ -461,12 +510,18 @@ def sync_player_logs(season: str, injury_meta: Optional[dict], manifest: list) -
     with open(injury_meta["text_path"], encoding="utf-8") as fh:
         inj_text = fh.read()
 
-    # Official player universe (name -> id).
+    # Official player universe (name -> id). stats.nba.com is IP-blocked from
+    # GitHub runners (TLS EOF — recorded in main's data/manifest.json), so on
+    # failure we fall back to boxscore-derived logs (still official cdn/ www
+    # box scores, provenance recorded per game).
     url = "https://stats.nba.com/stats/commonallplayers"
     params = {"LeagueID": "00", "Season": season, "IsOnlyCurrentSeason": "0"}
     raw, prov = fetch(url, STATS_HEADERS, params=params)
     if raw is None:
-        gate("common_players_fetch", False, f"fetch failed: {prov.get('error')}")
+        gate("common_players_fetch", False,
+             f"stats.nba.com unreachable from runner ({prov.get('error')}); "
+             "falling back to official box scores", critical=False)
+        boxscore_player_logs(season, injury_meta, manifest)
         return
     data = json.loads(raw)
     headers, rows = _rows_from_resultset(data)
@@ -524,7 +579,113 @@ def sync_player_logs(season: str, injury_meta: Optional[dict], manifest: list) -
         got += 1
         time.sleep(SLEEP)
     gate("player_logs_for_injured", True,
-         f"captured game logs for {got}/{len(uniq)} injured players")
+         f"captured game logs for {got}/{len(uniq)} injured players "
+         "(stats.nba.com playergamelog)")
+
+def _iso_minutes(v) -> Optional[float]:
+    """Box score minutes arrive as ISO-8601 duration ('PT34M12.00S') or '34:12'."""
+    if v is None:
+        return None
+    s = str(v)
+    m = re.search(r'PT(?:(\d+)H)?(?:(\d+)M)?', s)
+    if m:
+        return (int(m.group(1) or 0) * 60 + int(m.group(2) or 0)) / 60.0
+    if ":" in s:
+        try:
+            mm, ss = s.split(":")[:2]
+            return int(mm) + int(ss) / 60.0
+        except ValueError:
+            return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def boxscore_player_logs(season: str, injury_meta: dict, manifest: list) -> None:
+    """Fallback player logs for injured players from official box scores.
+
+    Used when stats.nba.com is unreachable. Only players whose full name
+    appears in the official injury-report text are captured; every row carries
+    the box-score source URL as its provenance.
+    """
+    with open(injury_meta["text_path"], encoding="utf-8") as fh:
+        inj_lower = fh.read().lower()
+    schedule_path = f"{OUT_DIR}/schedule.json"
+    if not os.path.exists(schedule_path):
+        gate("player_logs_for_injured", False, "schedule missing for boxscore scan",
+             critical=False)
+        return
+    with open(schedule_path, encoding="utf-8") as fh:
+        schedule = json.load(fh).get("data")
+
+    # Recent games: last 5 calendar days (UTC) that are final.
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=5)).strftime("%m/%d/%Y")
+    cutoff_ts = datetime.strptime(cutoff, "%m/%d/%Y").replace(tzinfo=timezone.utc)
+    rows: list[dict] = []
+    games_scanned = 0
+    for game_date, g in iter_games(schedule):
+        if g.get("gameStatus") != 3:
+            continue
+        try:
+            dts = datetime.strptime(game_date, "%m/%d/%Y").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if dts < cutoff_ts:
+            continue
+        game_id = str(g.get("gameId") or "")
+        if not game_id:
+            continue
+        cache = f"{OUT_DIR}/boxscores/{game_id}.json"
+        if os.path.exists(cache):
+            with open(cache, "rb") as cfh:
+                raw = cfh.read()
+            box_prov = {"source_url": f"cached {cache}", "http_status": 200,
+                        "retrieved_at": utcnow()}
+        else:
+            url = f"https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{game_id}.0.json"
+            raw, box_prov = fetch(url, CDN_HEADERS)
+            if raw is None:
+                url = f"https://www.nba.com/static/json/liveData/boxscore/boxscore_{game_id}.0.json"
+                raw, box_prov = fetch(url, CDN_HEADERS)
+            if raw is None:
+                continue
+        games_scanned += 1
+        try:
+            box = json.loads(raw).get("game") or {}
+        except ValueError:
+            continue
+        home, away = box.get("homeTeam") or {}, box.get("awayTeam") or {}
+        for team, opp in ((home, away), (away, home)):
+            for pl in team.get("players") or []:
+                name = f"{pl.get('firstName','')} {pl.get('lastName','')}".strip()
+                if not name or name.lower() not in inj_lower:
+                    continue
+                st = pl.get("statistics") or {}
+                rows.append({
+                    "player": name,
+                    "person_id": pl.get("personId"),
+                    "game_id": game_id,
+                    "date": game_date,
+                    "team": team.get("teamTricode"),
+                    "opponent": opp.get("teamTricode"),
+                    "minutes": _iso_minutes(st.get("minutes")),
+                    "minutes_raw": st.get("minutes"),
+                    "points": st.get("points"),
+                    "rebounds": st.get("rebounds"),
+                    "assists": st.get("assists"),
+                    "source_url": box_prov.get("source_url", ""),
+                    "source_note": "official NBA box score (stats.nba.com "
+                                   "playergamelog unreachable from runner)",
+                })
+    save(f"{OUT_DIR}/player_logs_boxscore.json",
+         {"games_scanned": games_scanned, "rows": rows},
+         {"source_url": "cdn.nba.com / www.nba.com box scores", "http_status": 200,
+          "retrieved_at": utcnow(), "response_sha256": ""})
+    gate("player_logs_for_injured", True,
+         f"boxscore fallback: {len(rows)} injured-player game lines from "
+         f"{games_scanned} official box scores")
+
 
 # ---------------------------------------------------------------------- main
 def main() -> int:
@@ -546,6 +707,18 @@ def main() -> int:
         sync_results(schedule, manifest)
     time.sleep(SLEEP)
     sync_player_logs(season, injury_meta, manifest)
+
+    # Prune raw box-score cache beyond 7 days (repo-size hygiene).
+    cache_dir = f"{OUT_DIR}/boxscores"
+    if os.path.isdir(cache_dir):
+        cutoff_ts = time.time() - 7 * 86400
+        for fn in os.listdir(cache_dir):
+            fp = os.path.join(cache_dir, fn)
+            try:
+                if os.path.getmtime(fp) < cutoff_ts:
+                    os.remove(fp)
+            except OSError:
+                pass
 
     critical_failed = [g for g in GATES if g["critical"] and not g["passed"]]
     gates_doc = {"generated_at": utcnow(), "season": season,
