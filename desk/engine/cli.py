@@ -196,7 +196,9 @@ def rest_features(games: list[dict], team: str, on_date: str) -> dict:
 # --------------------------------------------------------------------------------------------
 def cmd_ingest(args) -> dict:
     run = Run("ingest")
-    series = read_json(SERIES) or {}
+    raw_series = read_json(SERIES) or {}
+    series = raw_series.get("series") if isinstance(raw_series.get("series"), dict) else raw_series
+    series = {k: v for k, v in (series or {}).items() if isinstance(v, dict)}
     client = kalshi.KalshiClient()
 
     market_rows: list[dict] = []
@@ -949,12 +951,40 @@ def cmd_demo(args) -> dict:
     return {"series": len(series), "jumps": len(jumps)}
 
 
+def _record_stage_failure(stage: str, exc: BaseException) -> None:
+    """Publish a failing run instead of leaving the last green record in place."""
+    trace = traceback.format_exc()[-4000:]
+    entry = {"stage": stage, "type": type(exc).__name__, "message": str(exc)[:500],
+             "traceback": trace, "at": now_iso()}
+    write_json(DATA / "last_error.json", entry)
+    log = read_json(RUNLOG) or {"runs": []}
+    log["runs"] = ([{"command": f"all:{stage}", "started_at": now_iso(), "finished_at": now_iso(),
+                     "ok": False, "steps": [{"step": stage, "ok": False, "detail": type(exc).__name__,
+                                             "source": None, "error": str(exc)[:500],
+                                             "ts": now_iso()}], "fatal": entry}]
+                   + (log.get("runs") or []))[:40]
+    write_json(RUNLOG, log)
+    status = read_json(DATA / "status.json") or {}
+    status["last_error"] = entry
+    write_json(DATA / "status.json", status)
+
+
 def cmd_all(args) -> dict:
-    cmd_ingest(args)
-    cmd_settle(args)
-    cmd_project(args)
-    cmd_paper(args)
-    return cmd_build(args)
+    """Run every stage; on a fatal stage, publish the failure and then exit non-zero."""
+    stages = [("ingest", cmd_ingest), ("settle", cmd_settle), ("project", cmd_project),
+              ("paper", cmd_paper), ("build", cmd_build)]
+    result: dict = {}
+    for name, fn in stages:
+        try:
+            out = fn(args)
+            if isinstance(out, dict):
+                result = out
+        except Exception as exc:
+            if args.debug:
+                traceback.print_exc()
+            _record_stage_failure(name, exc)
+            raise SystemExit(f"stage {name} failed: {type(exc).__name__}: {exc}")
+    return result
 
 
 COMMANDS = {
