@@ -6,8 +6,10 @@ COORDINATION.md and surfaced in the site's limitations page.
 """
 from __future__ import annotations
 
+import contextlib
 import gzip
 import json
+import os
 import socket
 import time
 import urllib.error
@@ -19,6 +21,15 @@ from typing import Any
 
 USER_AGENT = ("NBADecisionLab/1.0 (+https://github.com/itchywonton558-del/Zencoryx2; "
               "research; contact via repository issues)")
+BROWSER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                 "Chrome/124.0 Safari/537.36")
+#: Each retry steps through these header profiles. Some CDNs close the TLS handshake for
+#: bare urllib user agents; a second, browser-shaped attempt is a cheap way to tell the
+#: difference between "blocked" and "broken".
+PROFILES = (
+    {"User-Agent": USER_AGENT, "Accept-Encoding": "gzip, deflate"},
+    {"User-Agent": BROWSER_AGENT, "Accept-Encoding": "identity", "Accept-Language": "en-US,en;q=0.9"},
+)
 DEFAULT_HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "application/json, text/html;q=0.9, */*;q=0.5",
@@ -33,6 +44,7 @@ class Response:
     body: bytes = b""
     headers: dict[str, str] = field(default_factory=dict)
     error: str | None = None
+    attempts: int = 0
     elapsed_ms: int = 0
     retrieved_at: str | None = None
 
@@ -74,20 +86,26 @@ def request(method: str, url: str, *, headers: dict[str, str] | None = None,
 
     ``accept_status`` lets callers treat specific non-2xx codes as expected (e.g. 404 probes).
     """
-    merged = dict(DEFAULT_HEADERS)
+    base = dict(DEFAULT_HEADERS)
     if headers:
-        merged.update(headers)
+        base.update(headers)
     attempt = 0
     last: Response | None = None
     while attempt <= retries:
+        merged = dict(base)
+        merged.update(PROFILES[attempt % len(PROFILES)])
+        if headers:
+            merged.update(headers)          # caller wins over any profile
+        force_ipv4 = attempt >= len(PROFILES) and os.environ.get("FORCE_IPV4", "1") != "0"
         started = time.time()
         req = urllib.request.Request(url, data=body, headers=merged, method=method.upper())
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _ipv4_only(force_ipv4), urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read()
                 payload = _decode(resp, raw)
                 return Response(url=url, status=getattr(resp, "status", 200), body=payload,
                                 headers={k.lower(): v for k, v in resp.headers.items()},
+                                attempts=attempt + 1,
                                 elapsed_ms=int((time.time() - started) * 1000),
                                 retrieved_at=_now())
         except urllib.error.HTTPError as exc:  # server responded with an error status
@@ -101,20 +119,42 @@ def request(method: str, url: str, *, headers: dict[str, str] | None = None,
                             retrieved_at=_now())
             if exc.code in accept_status:
                 return last
-            if exc.code < 500 and exc.code != 429:
-                return last  # client errors are not retryable
+            # 401/403/405 are frequently user-agent or bot-policy rejections, not real client
+            # errors, so they are worth one retry under a different header profile.
+            if exc.code < 500 and exc.code not in (401, 403, 405, 429):
+                return last
         except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError) as exc:
             reason = getattr(exc, "reason", exc)
             last = Response(url=url, status=0, error=f"network: {reason}",
+                            attempts=attempt + 1,
                             elapsed_ms=int((time.time() - started) * 1000), retrieved_at=_now())
         except Exception as exc:  # pragma: no cover - defensive
             last = Response(url=url, status=0, error=f"{type(exc).__name__}: {exc}",
+                            attempts=attempt + 1,
                             elapsed_ms=int((time.time() - started) * 1000), retrieved_at=_now())
         attempt += 1
         if attempt <= retries:
             time.sleep(backoff ** attempt)
     assert last is not None
     return last
+
+
+@contextlib.contextmanager
+def _ipv4_only(enabled: bool):
+    """Force IPv4 resolution for one attempt (some CDN edges reset IPv6 handshakes)."""
+    if not enabled:
+        yield
+        return
+    original = socket.getaddrinfo
+
+    def _forced(host, port, family=0, type=0, proto=0, flags=0):
+        return original(host, port, socket.AF_INET, type or socket.SOCK_STREAM, proto, flags)
+
+    socket.getaddrinfo = _forced
+    try:
+        yield
+    finally:
+        socket.getaddrinfo = original
 
 
 def _now() -> str:

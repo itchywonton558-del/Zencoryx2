@@ -1,0 +1,180 @@
+{
+  "metadata": {
+    "retrieved_utc": "2026-12-16T06:48:30Z",
+    "series_retrieved_utc": "2026-12-16T06:55:00Z",
+    "api_schema_note": "Kalshi Trade API v2 (2026) returns fixed-point dollar strings (*_dollars) and fractional contract counts (*_fp). Orderbooks live under orderbook_fp.yes_dollars and orderbook_fp.no_dollars.",
+    "canvas_note": "https://pro.kalshi.com/canvas redirects to https://pro.kalshi.com/login?redirect=%2Fcanvas and is not publicly inspectable without login.",
+    "sources": {
+      "prod_api": "https://api.elections.kalshi.com/trade-api/v2",
+      "demo_api": "https://demo-api.kalshi.co/trade-api/v2",
+      "demo_external_api": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "docs": "https://docs.kalshi.com/",
+      "api_keys_docs": "https://docs.kalshi.com/getting_started/api_keys",
+      "pro_canvas": "https://pro.kalshi.com/canvas"
+    }
+  },
+  "exchange_status": {
+    "demo_external": {
+      "exchange_active": true,
+      "trading_active": true,
+      "retrieved_utc": "2026-12-16T06:48:10Z",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status"
+    }
+  },
+  "nba_dec16_events": [
+    {
+      "event_ticker": "KXNBAGAME-26DEC16WASBOS", "game_id": "0022600368", "away": "WAS", "home": "BOS", "tip_et": "7:00 PM ET",
+      "title": "Washington Wizards at Boston Celtics", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16WASBOS",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16WASBOS-BOS", "yes_bid": 0.83, "yes_ask": 0.84, "last": 0.84, "prev": 0.85, "volume": 147300.16, "open_interest": 92077.40},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16WASBOS-WAS", "yes_bid": 0.16, "yes_ask": 0.17, "last": 0.17, "prev": 0.18, "volume": 83416.69, "open_interest": 57811.43}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16LACCHA", "game_id": "0022600369", "away": "LAC", "home": "CHA", "tip_et": "7:00 PM ET",
+      "title": "LA Clippers at Charlotte Hornets", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16LACCHA",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16LACCHA-CHA", "yes_bid": 0.58, "yes_ask": 0.59, "last": 0.59, "prev": 0.57, "volume": 4151.97, "open_interest": 3215.68},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16LACCHA-LAC", "yes_bid": 0.41, "yes_ask": 0.43, "last": 0.43, "prev": 0.45, "volume": 6393.36, "open_interest": 5952.87}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16PHXDET", "game_id": "0022600370", "away": "PHX", "home": "DET", "tip_et": "7:00 PM ET",
+      "title": "Phoenix Suns at Detroit Pistons", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16PHXDET",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16PHXDET-DET", "yes_bid": 0.63, "yes_ask": 0.64, "last": 0.64, "prev": 0.65, "volume": 16154.32, "open_interest": 13214.72},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16PHXDET-PHX", "yes_bid": 0.36, "yes_ask": 0.38, "last": 0.38, "prev": 0.37, "volume": 12512.09, "open_interest": 6563.25}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16GSWIND", "game_id": "0022600371", "away": "GSW", "home": "IND", "tip_et": "7:00 PM ET",
+      "title": "Golden State Warriors at Indiana Pacers", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16GSWIND",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16GSWIND-IND", "yes_bid": 0.52, "yes_ask": 0.53, "last": 0.53, "prev": 0.50, "volume": 13722.20, "open_interest": 12257.21},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16GSWIND-GSW", "yes_bid": 0.48, "yes_ask": 0.49, "last": 0.49, "prev": 0.54, "volume": 34381.65, "open_interest": 29742.02}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16CLEORL", "game_id": "0022600372", "away": "CLE", "home": "ORL", "tip_et": "7:00 PM ET",
+      "title": "Cleveland Cavaliers at Orlando Magic", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16CLEORL",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16CLEORL-ORL", "yes_bid": 0.59, "yes_ask": 0.60, "last": 0.60, "prev": 0.60, "volume": 5542.80, "open_interest": 4952.40},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16CLEORL-CLE", "yes_bid": 0.40, "yes_ask": 0.42, "last": 0.42, "prev": 0.43, "volume": 4296.06, "open_interest": 3716.41}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16DALBKN", "game_id": "0022600373", "away": "DAL", "home": "BKN", "tip_et": "7:30 PM ET",
+      "title": "Dallas Mavericks at Brooklyn Nets", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16DALBKN",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16DALBKN-BKN", "yes_bid": 0.40, "yes_ask": 0.41, "last": 0.41, "prev": 0.38, "volume": 5731.13, "open_interest": 2565.52},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16DALBKN-DAL", "yes_bid": 0.59, "yes_ask": 0.60, "last": 0.60, "prev": 0.64, "volume": 7593.39, "open_interest": 6922.17}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16SASTOR", "game_id": "0022600374", "away": "SAS", "home": "TOR", "tip_et": "7:30 PM ET",
+      "title": "San Antonio Spurs at Toronto Raptors", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16SASTOR",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16SASTOR-TOR", "yes_bid": 0.47, "yes_ask": 0.49, "last": 0.49, "prev": 0.53, "volume": 27453.80, "open_interest": 20917.58},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16SASTOR-SAS", "yes_bid": 0.51, "yes_ask": 0.52, "last": 0.52, "prev": 0.51, "volume": 161021.12, "open_interest": 98364.25}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16UTACHI", "game_id": "0022600375", "away": "UTA", "home": "CHI", "tip_et": "8:00 PM ET",
+      "title": "Utah Jazz at Chicago Bulls", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16UTACHI",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16UTACHI-CHI", "yes_bid": 0.53, "yes_ask": 0.54, "last": 0.54, "prev": 0.55, "volume": 10543.49, "open_interest": 4963.17},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16UTACHI-UTA", "yes_bid": 0.46, "yes_ask": 0.47, "last": 0.47, "prev": 0.45, "volume": 2304.90, "open_interest": 1965.85}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16MIAMEM", "game_id": "0022600376", "away": "MIA", "home": "MEM", "tip_et": "8:00 PM ET",
+      "title": "Miami Heat at Memphis Grizzlies", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16MIAMEM",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16MIAMEM-MEM", "yes_bid": 0.44, "yes_ask": 0.45, "last": 0.45, "prev": 0.43, "volume": 4987.79, "open_interest": 4152.63},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16MIAMEM-MIA", "yes_bid": 0.55, "yes_ask": 0.56, "last": 0.56, "prev": 0.60, "volume": 21223.39, "open_interest": 19049.14}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16NYKNOP", "game_id": "0022600377", "away": "NYK", "home": "NOP", "tip_et": "8:00 PM ET",
+      "title": "New York Knicks at New Orleans Pelicans", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16NYKNOP",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16NYKNOP-NOP", "yes_bid": 0.31, "yes_ask": 0.32, "last": 0.32, "prev": 0.36, "volume": 2369.71, "open_interest": 2282.53},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16NYKNOP-NYK", "yes_bid": 0.68, "yes_ask": 0.70, "last": 0.70, "prev": 0.67, "volume": 6177.65, "open_interest": 4834.49}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16SACOKC", "game_id": "0022600378", "away": "SAC", "home": "OKC", "tip_et": "8:00 PM ET",
+      "title": "Sacramento Kings at Oklahoma City Thunder", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16SACOKC",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16SACOKC-OKC", "yes_bid": 0.85, "yes_ask": 0.86, "last": 0.86, "prev": 0.84, "volume": 11754.67, "open_interest": 6624.13},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16SACOKC-SAC", "yes_bid": 0.14, "yes_ask": 0.15, "last": 0.16, "prev": 0.17, "volume": 224409.17, "open_interest": 222564.20}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16MILHOU", "game_id": "0022600379", "away": "MIL", "home": "HOU", "tip_et": "8:30 PM ET",
+      "title": "Milwaukee Bucks at Houston Rockets", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16MILHOU",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16MILHOU-HOU", "yes_bid": 0.88, "yes_ask": 0.89, "last": 0.89, "prev": 0.86, "volume": 7289.20, "open_interest": 6218.27},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16MILHOU-MIL", "yes_bid": 0.11, "yes_ask": 0.12, "last": 0.12, "prev": 0.16, "volume": 15356.34, "open_interest": 13379.16}
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16LALMIN", "game_id": "0022600380", "away": "LAL", "home": "MIN", "tip_et": "9:30 PM ET",
+      "title": "Los Angeles Lakers at Minnesota Timberwolves", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16LALMIN",
+      "home_market": {"ticker": "KXNBAGAME-26DEC16LALMIN-MIN", "yes_bid": 0.56, "yes_ask": 0.58, "last": 0.58, "prev": 0.56, "volume": 15897.49, "open_interest": 14742.78},
+      "away_market": {"ticker": "KXNBAGAME-26DEC16LALMIN-LAL", "yes_bid": 0.42, "yes_ask": 0.43, "last": 0.43, "prev": 0.46, "volume": 19947.36, "open_interest": 18662.10},
+      "demo_comparison": {
+        "home_bid": 0.56, "home_ask": 0.58, "home_last": 0.56, "home_volume": 188.71,
+        "away_bid": 0.42, "away_ask": 0.44, "away_last": 0.44, "away_volume": 250.04,
+        "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16LALMIN"
+      }
+    }
+  ],
+  "nba_totals_sample": [
+    {"event_ticker": "KXNBATOTAL-26DEC16CLEORL", "ticker": "KXNBATOTAL-26DEC16CLEORL-240", "title": "Full Game: Over 239.5 points scored", "floor_strike": 239.5, "yes_bid": 0.05, "yes_ask": 0.15, "derived_from_no_complement": true, "yes_bid_size": null, "yes_ask_size": null, "no_bid": 0.85, "no_ask": 0.95, "volume": 0.0, "status": "active", "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=open&limit=6"},
+    {"event_ticker": "KXNBATOTAL-26DEC16CLEORL", "ticker": "KXNBATOTAL-26DEC16CLEORL-242", "title": "Full Game: Over 241.5 points scored", "floor_strike": 241.5, "yes_bid": 0.04, "yes_ask": 0.14, "yes_bid_size": 1625.0, "yes_ask_size": 35.0, "no_bid": 0.86, "no_ask": 0.96, "volume": 0.0, "status": "active", "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=open&limit=6"},
+    {"event_ticker": "KXNBATOTAL-26DEC16CLEORL", "ticker": "KXNBATOTAL-26DEC16CLEORL-244", "title": "Full Game: Over 243.5 points scored", "floor_strike": 243.5, "yes_bid": 0.03, "yes_ask": 0.12, "yes_bid_size": 2031.0, "yes_ask_size": 35.0, "no_bid": 0.88, "no_ask": 0.97, "volume": 0.0, "status": "active", "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=open&limit=6"},
+    {"event_ticker": "KXNBATOTAL-26DEC16CLEORL", "ticker": "KXNBATOTAL-26DEC16CLEORL-246", "title": "Full Game: Over 245.5 points scored", "floor_strike": 245.5, "yes_bid": 0.02, "yes_ask": 0.11, "yes_bid_size": 2126.0, "yes_ask_size": 35.0, "no_bid": 0.89, "no_ask": 0.98, "volume": 0.0, "status": "active", "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=open&limit=6"}
+  ],
+  "nfl_sample_events": [
+    {
+      "event_ticker": "KXNFLGAME-26DEC27CARPIT", "title": "Carolina Panthers at Pittsburgh Steelers (Dec 27, 2026)", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=6",
+      "markets": [
+        {"ticker": "KXNFLGAME-26DEC27CARPIT-PIT", "side": "Pittsburgh", "yes_bid": 0.53, "yes_ask": 0.55, "yes_bid_size": 271.0, "yes_ask_size": 114.95, "last": 0.55, "volume": 45.77, "open_interest": 44.77},
+        {"ticker": "KXNFLGAME-26DEC27CARPIT-CAR", "side": "Carolina", "yes_bid": 0.45, "yes_ask": 0.47, "yes_bid_size": 99.0, "yes_ask_size": 375.0, "last": 0.47, "volume": 457.18, "open_interest": 457.18}
+      ]
+    },
+    {
+      "event_ticker": "KXNFLGAME-26DEC27TBATL", "title": "Tampa Bay Buccaneers at Atlanta Falcons (Dec 27, 2026)", "status": "active",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=6",
+      "markets": [
+        {"ticker": "KXNFLGAME-26DEC27TBATL-TB", "side": "Tampa Bay", "yes_bid": 0.64, "yes_ask": 0.66, "yes_bid_size": 91.0, "yes_ask_size": 190.0, "last": 0.66, "volume": 454.91, "open_interest": 454.91},
+        {"ticker": "KXNFLGAME-26DEC27TBATL-ATL", "side": "Atlanta", "yes_bid": 0.34, "yes_ask": 0.36, "derived_from_no_complement": true, "yes_bid_size": null, "yes_ask_size": null, "last": 0.37, "volume": null, "open_interest": 6.32}
+      ]
+    }
+  ],
+  "dec15_benchmarks": [
+    {
+      "ticker": "KXNBAGAME-26DEC15SASCLE-SAS", "environment": "production", "status": "finalized", "result": "yes",
+      "expiration_value": "113-117", "close_time": "2026-12-16T03:50:26Z", "settlement_ts": "2026-12-16T03:52:10.71862Z",
+      "volume": 10743649.74, "open_interest": 4611683.60, "nba_verified": "Matches SAS 117 @ CLE 113 Final",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC15SASCLE-SAS"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC15SASCLE-SAS", "environment": "demo", "status": "finalized", "result": "yes",
+      "expiration_value": "113-117", "close_time": null, "settlement_ts": "2026-12-16T04:31:24.921398Z",
+      "volume": 435172.48, "open_interest": null, "nba_verified": "Matches outcome; settled 39m 14s after production",
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC15SASCLE-SAS"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC15DENPOR-DEN", "environment": "production", "status": "active", "result": "",
+      "expiration_value": "", "yes_bid": 0.99, "yes_ask": 1.00, "last": 0.99,
+      "volume": 8255494.86, "open_interest": 3496370.90, "nba_verified": "In progress (DEN 115 @ POR 103, Q4 2:45) — DO NOT SETTLE",
+      "source_url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC15DENPOR-DEN"
+    }
+  ],
+  "demo_anomalies": [
+    {
+      "ticker": "KXNBAGAME-26DEC17PORIND-IND", "scheduled_game": "POR @ IND (2026-12-17 7:00 PM ET)", "demo_status": "finalized",
+      "demo_result": "yes", "demo_settlement_ts": "2026-12-15T01:17:41.703587Z",
+      "finding": "Finalized in Kalshi demo sandbox ~3 days before scheduled tip-off. Demo settlement status MUST NEVER be trusted as ground truth without official NBA final-score verification.",
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled&limit=10"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC17ATLDEN-DEN", "scheduled_game": "ATL @ DEN (2026-12-17 9:00 PM ET)", "demo_status": "finalized",
+      "demo_result": "yes", "demo_settlement_ts": "2026-12-15T01:17:46.757058Z",
+      "finding": "Finalized in Kalshi demo sandbox ~3 days before scheduled tip-off. Demonstrates why pipeline/ledger.py enforces game_status == 3 (official NBA Final) before settling.",
+      "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled&limit=10"
+    }
+  ]
+}

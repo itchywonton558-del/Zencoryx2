@@ -229,6 +229,88 @@
         </div>
       </div>
     </section>
+
+    <section class="panel" id="live-capture">
+      <h2>Live-Capture Session Findings (arena/63359614) — Flagged for Review</h2>
+      <p class="panel-desc">
+        Findings from the 2026-12-16 official-capture session (<code>pipeline/live_capture.py</code> + <code>.github/workflows/probe.yml</code>, Kalshi DEMO public read, ESPN scoreboard, NBA injury PDF archive). Each row states the item, why it matters for a decision, how to resolve it, and the official source. Items marked open are not defects in the data path — they are unfixed truth that the site refuses to guess at.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Item / question</th><th>Why it matters</th><th>How to resolve (official source)</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>F-12</b></td>
+              <td>Balance shown on early Portfolio drafts came from <code>data/paper.json</code> seed capital ($1,000), not from any account</td>
+              <td>Calling seed capital a "balance" is a false claim about money; it is a starting ledger value</td>
+              <td>Portfolio page now labels it <em>seed balance</em> and states the ledger value; real balance only via the token-gated relay (<a class="src-link" href="data/paper.json" target="_blank" rel="noopener">paper.json</a> · <a class="src-link" href="https://docs.kalshi.com/api-reference/portfolio/get-balance" target="_blank" rel="noopener">Kalshi balance API ↗</a>)</td>
+              <td><span class="badge badge-proj">Resolved</span></td>
+            </tr>
+            <tr>
+              <td><b>F-13</b></td>
+              <td>Luck gate let strategies through when a team's luck z-score was unavailable</td>
+              <td>Missing noise-band data is not evidence of being inside the band; failed open</td>
+              <td>Fail closed in PR #18 — a team without a luck score now blocks the strategy. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/pull/18" target="_blank" rel="noopener">PR #18 ↗</a></td>
+              <td><span class="badge badge-proj">Resolved</span></td>
+            </tr>
+            <tr>
+              <td><b>F-14</b></td>
+              <td>Kalshi DEMO relay (<code>vercel/api/demo.js</code>) is built but not deployed for Zencoryx2 yet</td>
+              <td>Demo-account balance/positions/fills exist only behind a server-side relay; the browser cannot sign requests (CORS does not expose KALSHI-ACCESS-* headers).</td>
+              <td>Deploy <code>vercel/</code> as a Zencoryx2 project (root dir <code>vercel</code>) and set env <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code>, <code>ENABLE_DEMO_TRADES=0</code>. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener">Kalshi API environments ↗</a></td>
+              <td><span class="badge badge-warn">Open — scaffold committed</span></td>
+            </tr>
+            <tr>
+              <td><b>F-15</b></td>
+              <td>Kalshi DEMO "settled" NBA events include fixtures that are early-settled/simulated (occurrence date still in the future)</td>
+              <td>Demo settlement is simulated by the exchange. Treating it as a real game outcome would corrupt any backtest or ledger settlement.</td>
+              <td>Site labels demo results as demo-settled; ledger settles ONLY from verified NBA finals (<code>data/game_results.json</code>). <a class="src-link" href="https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled" target="_blank" rel="noopener">Kalshi DEMO settled events ↗</a></td>
+              <td><span class="badge badge-warn">Guarded</span></td>
+            </tr>
+            <tr>
+              <td><b>F-16</b></td>
+              <td>Price moves between 10-minute captures cannot see within-interval moves; jumps ≥ $0.10 are lower bounds</td>
+              <td>A quiet capture history does not prove the market was calm between snapshots.</td>
+              <td>Increase capture cadence or move to the authenticated stream relay; today the jump list stays honest about its observation grid. <a class="src-link" href="https://docs.kalshi.com/websockets" target="_blank" rel="noopener">Kalshi WebSocket docs ↗</a></td>
+              <td><span class="badge badge-neutral">Known limit</span></td>
+            </tr>
+            <tr>
+              <td><b>F-17</b></td>
+              <td>Injury PDF text extraction is heuristic (Flate stream tokens, no layout engine)</td>
+              <td>121/121 rows parsed and validated 2026-12-16 01:30 ET, but a layout change in the official PDF could silently mis-attribute a row.</td>
+              <td>Parser fails closed (returns zero rows + <code>parse_warning</code> when validation fails) and archives the raw PDF with SHA-256. Spot-check the 01:30 ET PDF vs the parsed rows. <a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf" target="_blank" rel="noopener">Official 01:30 ET PDF ↗</a> · <a class="src-link" href="https://official.nba.com/nba-injury-report/" target="_blank" rel="noopener">Official index page ↗</a></td>
+              <td><span class="badge badge-proj">Validated 121/121 rows</span></td>
+            </tr>
+            <tr class="row-flagged">
+              <td><b>F-18</b></td>
+              <td>Kalshi demo key id appears in <code>data/site_bundle.json</code> (<code>kalshi_status.reason</code>) and legacy page banners</td>
+              <td>Key <em>id</em> is not secret material, but advertising which key is live (and that it was exposed) is unnecessary.</td>
+              <td>Key must still be revoked/rotated per F-01 (see <a href="#security">security panel above</a>); scrub the id from bundle text in a follow-up. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+              <td><span class="badge badge-warn">Open — follow-up</span></td>
+            </tr>
+            <tr>
+              <td><b>F-19</b></td>
+              <td>Bet surface remains LOCKED (gates: freshness, finals_verified 0/20, sample_size, beats_market_oos, net_profitable_after_fees fail; provenance, preregistration_frozen, luck_band pass)</td>
+              <td>No strategy has beaten the market anchor out of sample net of fees on official data; publishing picks now would be a false claim.</td>
+              <td>Accumulate ≥20 verified finals and a walk-forward fold before any pick can publish (see Picks and <code>data/status.json</code>). <a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></td>
+              <td><span class="badge badge-warn">Locked by design</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">
+        Capture raw files: <a href="data/live-capture/capture_status.json">capture_status.json</a> ·
+        <a href="data/live-capture/desk_snapshot.json">desk_snapshot.json</a> ·
+        <a href="data/live-capture/kalshi_orderbooks.json">kalshi_orderbooks.json</a> ·
+        <a href="data/live-capture/nba_injury_latest.json">nba_injury_latest.json</a> ·
+        <a href="data/live-capture/kalshi_price_history.json">kalshi_price_history.json</a> ·
+        <a href="data/live-capture/kalshi_nba_markets.json">kalshi_nba_markets.json</a> ·
+        <a href="data/live-capture/kalshi_resolutions.json">kalshi_resolutions.json</a> ·
+        <a href="data/live-capture/nba_live_scoreboard.json">nba_live_scoreboard.json</a>.
+      </p>
+    </section>
   </main>
 
   <footer class="site-footer">

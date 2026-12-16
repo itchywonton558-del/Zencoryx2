@@ -1,0 +1,22 @@
+{
+  "strategy_id": "STRAT-004",
+  "version": "1.0.0",
+  "name": "Correlated Parlay & Player-Prop Combo (Measured Rho Copula)",
+  "category": "parlay",
+  "frozen_utc": "2026-12-16T06:58:00Z",
+  "status": "frozen_pre_bet",
+  "universe": "Same-game and cross-game 2-to-3 leg combos combining Kalshi KXNBAGAME, KXNBATOTAL, and (when available) player-prop markets where empirical pairwise tetrachoric correlation rho is estimated strictly out-of-sample.",
+  "signal": "Gaussian-copula joint probability P(A ∩ B; rho_hat) compared against BOTH the naive independence product P(A) * P(B) and the quoted combo ask price net of fees. Never emits a parlay without printing measured rho_hat, sample size N_pairs, standard error, and the naive product side by side.",
+  "thresholds": {
+    "min_paired_games_for_rho": 200,
+    "min_edge_over_combo_ask_after_fees": 0.05,
+    "max_legs": 3,
+    "max_team_luck_abs_z": 1.96,
+    "require_lower_ci_positive_ev": true,
+    "min_oos_sample_bets": 150,
+    "fdr_alpha": 0.05
+  },
+  "settlement_rule": "Every constituent leg must independently reach official NBA.com final status (game_status == 3) and official boxscore stat verification. Any voided leg reverts to exact exchange combo rule.",
+  "sizing_rule": "Paper/demo <= 0.5% bankroll per combo due to higher tail variance; max 2% combined daily parlay exposure.",
+  "source_url": "https://docs.kalshi.com/"
+}

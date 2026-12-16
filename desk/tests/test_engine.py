@@ -577,5 +577,83 @@ class TestConfigIntegrity(unittest.TestCase):
             self.assertNotIn(forbidden, text, f"private key material found in {path}")
 
 
+class TestFailurePublishing(unittest.TestCase):
+    """A failing stage must leave evidence behind, never the previous green record."""
+
+    def test_detect_jumps_accepts_wrapped_and_junk_payloads(self):
+        from engine import site_data
+        wrapped = {"series": {"KXTEST-A": {"points": [[1, 0.50], [2, 0.62]]}}, "note": "site bundle"}
+        jumps = site_data.detect_jumps(wrapped)
+        self.assertEqual(len(jumps), 1)
+        self.assertAlmostEqual(jumps[0]["delta"], 0.12, places=6)
+        self.assertEqual(jumps[0]["direction"], "up")
+        self.assertEqual(site_data.detect_jumps({"junk": "string", "rows": [1, 2]}), [])
+        self.assertEqual(site_data.detect_jumps({}), [])
+
+    def test_record_stage_failure_writes_last_error_and_runlog(self):
+        import tempfile
+        from unittest import mock
+        from engine import cli
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            with mock.patch.object(cli, "DATA", data), \
+                    mock.patch.object(cli, "RUNLOG", data / "runlog.json"):
+                try:
+                    raise ValueError("boom")
+                except ValueError as exc:
+                    cli._record_stage_failure("ingest", exc)
+            err = json.loads((data / "last_error.json").read_text())
+            self.assertEqual(err["stage"], "ingest")
+            self.assertIn("boom", err["message"])
+            self.assertIn("ValueError", err["traceback"])
+            log = json.loads((data / "runlog.json").read_text())
+            self.assertFalse(log["runs"][0]["ok"])
+            status = json.loads((data / "status.json").read_text())
+            self.assertEqual(status["last_error"]["stage"], "ingest")
+
+    def test_http_retries_a_403_under_a_different_profile(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from engine import http as httpmod
+
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                ua = self.headers.get("User-Agent", "")
+                seen.append(ua)
+                if len(seen) == 1:
+                    self.send_response(403)
+                    self.end_headers()
+                    self.wfile.write(b"denied")
+                else:
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b'{"ok": true}')
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            port = server.server_address[1]
+            resp = httpmod.get(f"http://127.0.0.1:{port}/x", retries=1, timeout=5)
+        finally:
+            server.shutdown()
+            server.server_close()
+        self.assertEqual(resp.status, 200)
+        self.assertEqual(resp.attempts, 2)
+        self.assertNotEqual(seen[0], seen[1], "second attempt must use a different user agent")
+
+    def test_http_reports_attempts_and_never_raises(self):
+        from engine import http
+        resp = http.get("https://example.invalid/never", retries=1, timeout=2)
+        self.assertEqual(resp.status, 0)
+        self.assertIsNotNone(resp.error)
+        self.assertGreaterEqual(resp.attempts, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

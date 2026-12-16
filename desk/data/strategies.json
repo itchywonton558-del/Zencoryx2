@@ -14,15 +14,18 @@
       "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
       "decision_time": "T-60 minutes to tip, using only data retrieved before that time",
       "preregistration": {
-        "frozen": false,
-        "hash": null
+        "frozen": true,
+        "hash": "d590749028cc22d113b3a21670b5d94d5ca0963c98b27c14c37a397fc61ac320",
+        "matches_code": true,
+        "frozen_at": "2026-12-16T07:09:45Z",
+        "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
       },
       "gates": [
         {
           "id": "S1-market-anchored-game:prereg",
           "label": "pre-registered before first bet",
-          "passed": false,
-          "detail": "no freeze file",
+          "passed": true,
+          "detail": "d590749028cc22d113b3a21670b5d94d5ca0963c98b27c14c37a397fc61ac320",
           "sources": [
             "data/preregistrations/"
           ],
@@ -31,16 +34,16 @@
         {
           "id": "S1-market-anchored-game:freeze",
           "label": "frozen definition matches code",
-          "passed": false,
-          "detail": "definition changed after freeze: requires a new strategy id",
+          "passed": true,
+          "detail": "freeze hash matches current definition",
           "sources": [],
           "blocks": []
         },
         {
           "id": "S1-market-anchored-game:ledger",
           "label": "ledger chain intact",
-          "passed": false,
-          "detail": "chain verification failed or empty",
+          "passed": true,
+          "detail": "0 entries verified",
           "sources": [
             "data/ledger.json"
           ],
@@ -66,7 +69,7 @@
         }
       ],
       "evidence": {},
-      "status": "not pre-registered"
+      "status": "blocked by gates"
     },
     {
       "id": "S2-injury-minutes-shock",
@@ -82,15 +85,18 @@
       "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
       "decision_time": "after the latest injury report, before tip",
       "preregistration": {
-        "frozen": false,
-        "hash": null
+        "frozen": true,
+        "hash": "829ee8516005079da275b6aebb19e3bcd0a43abd79fe02cd14b4a8cef12a0b5e",
+        "matches_code": true,
+        "frozen_at": "2026-12-16T07:09:45Z",
+        "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
       },
       "gates": [
         {
           "id": "S2-injury-minutes-shock:prereg",
           "label": "pre-registered before first bet",
-          "passed": false,
-          "detail": "no freeze file",
+          "passed": true,
+          "detail": "829ee8516005079da275b6aebb19e3bcd0a43abd79fe02cd14b4a8cef12a0b5e",
           "sources": [
             "data/preregistrations/"
           ],
@@ -99,16 +105,16 @@
         {
           "id": "S2-injury-minutes-shock:freeze",
           "label": "frozen definition matches code",
-          "passed": false,
-          "detail": "definition changed after freeze: requires a new strategy id",
+          "passed": true,
+          "detail": "freeze hash matches current definition",
           "sources": [],
           "blocks": []
         },
         {
           "id": "S2-injury-minutes-shock:ledger",
           "label": "ledger chain intact",
-          "passed": false,
-          "detail": "chain verification failed or empty",
+          "passed": true,
+          "detail": "0 entries verified",
           "sources": [
             "data/ledger.json"
           ],
@@ -134,7 +140,7 @@
         }
       ],
       "evidence": {},
-      "status": "not pre-registered"
+      "status": "blocked by gates"
     },
     {
       "id": "S3-rest-schedule-spot",
@@ -150,15 +156,18 @@
       "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
       "decision_time": "after the official schedule is refreshed, before tip",
       "preregistration": {
-        "frozen": false,
-        "hash": null
+        "frozen": true,
+        "hash": "7eeaed8237749812dda86a95c535146bca819647110e64e727e01a5933e03ae4",
+        "matches_code": true,
+        "frozen_at": "2026-12-16T07:09:45Z",
+        "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
       },
       "gates": [
         {
           "id": "S3-rest-schedule-spot:prereg",
           "label": "pre-registered before first bet",
-          "passed": false,
-          "detail": "no freeze file",
+          "passed": true,
+          "detail": "7eeaed8237749812dda86a95c535146bca819647110e64e727e01a5933e03ae4",
           "sources": [
             "data/preregistrations/"
           ],
@@ -167,16 +176,16 @@
         {
           "id": "S3-rest-schedule-spot:freeze",
           "label": "frozen definition matches code",
-          "passed": false,
-          "detail": "definition changed after freeze: requires a new strategy id",
+          "passed": true,
+          "detail": "freeze hash matches current definition",
           "sources": [],
           "blocks": []
         },
         {
           "id": "S3-rest-schedule-spot:ledger",
           "label": "ledger chain intact",
-          "passed": false,
-          "detail": "chain verification failed or empty",
+          "passed": true,
+          "detail": "0 entries verified",
           "sources": [
             "data/ledger.json"
           ],
@@ -202,7 +211,7 @@
         }
       ],
       "evidence": {},
-      "status": "not pre-registered"
+      "status": "blocked by gates"
     },
     {
       "id": "S4-total-possessions",
@@ -217,15 +226,18 @@
       "settlement_rule": "Resolves YES if the combined official final score is strictly greater than the listed threshold; pushes void.",
       "decision_time": "T-60 minutes to tip",
       "preregistration": {
-        "frozen": false,
-        "hash": null
+        "frozen": true,
+        "hash": "9585a29b70a5ad9cb17a23ffa2c21284e5f287cf9025a0d79e46a4673a7b71e2",
+        "matches_code": true,
+        "frozen_at": "2026-12-16T07:09:45Z",
+        "settlement_rule": "Resolves YES if the combined official final score is strictly greater than the listed threshold; pushes void."
       },
       "gates": [
         {
           "id": "S4-total-possessions:prereg",
           "label": "pre-registered before first bet",
-          "passed": false,
-          "detail": "no freeze file",
+          "passed": true,
+          "detail": "9585a29b70a5ad9cb17a23ffa2c21284e5f287cf9025a0d79e46a4673a7b71e2",
           "sources": [
             "data/preregistrations/"
           ],
@@ -234,16 +246,16 @@
         {
           "id": "S4-total-possessions:freeze",
           "label": "frozen definition matches code",
-          "passed": false,
-          "detail": "definition changed after freeze: requires a new strategy id",
+          "passed": true,
+          "detail": "freeze hash matches current definition",
           "sources": [],
           "blocks": []
         },
         {
           "id": "S4-total-possessions:ledger",
           "label": "ledger chain intact",
-          "passed": false,
-          "detail": "chain verification failed or empty",
+          "passed": true,
+          "detail": "0 entries verified",
           "sources": [
             "data/ledger.json"
           ],
@@ -269,7 +281,7 @@
         }
       ],
       "evidence": {},
-      "status": "not pre-registered"
+      "status": "blocked by gates"
     },
     {
       "id": "S5-parlay-measured-rho",
@@ -284,15 +296,18 @@
       "settlement_rule": "Resolves YES only if every leg resolves YES under its own official settlement rule; a void leg voids the parlay.",
       "decision_time": "T-60 minutes to tip",
       "preregistration": {
-        "frozen": false,
-        "hash": null
+        "frozen": true,
+        "hash": "f693be0f059a28df80e5dc1e13214e0353263a8b8e327cda8bca089f6a899fb6",
+        "matches_code": true,
+        "frozen_at": "2026-12-16T07:09:45Z",
+        "settlement_rule": "Resolves YES only if every leg resolves YES under its own official settlement rule; a void leg voids the parlay."
       },
       "gates": [
         {
           "id": "S5-parlay-measured-rho:prereg",
           "label": "pre-registered before first bet",
-          "passed": false,
-          "detail": "no freeze file",
+          "passed": true,
+          "detail": "f693be0f059a28df80e5dc1e13214e0353263a8b8e327cda8bca089f6a899fb6",
           "sources": [
             "data/preregistrations/"
           ],
@@ -301,16 +316,16 @@
         {
           "id": "S5-parlay-measured-rho:freeze",
           "label": "frozen definition matches code",
-          "passed": false,
-          "detail": "definition changed after freeze: requires a new strategy id",
+          "passed": true,
+          "detail": "freeze hash matches current definition",
           "sources": [],
           "blocks": []
         },
         {
           "id": "S5-parlay-measured-rho:ledger",
           "label": "ledger chain intact",
-          "passed": false,
-          "detail": "chain verification failed or empty",
+          "passed": true,
+          "detail": "0 entries verified",
           "sources": [
             "data/ledger.json"
           ],
@@ -336,7 +351,7 @@
         }
       ],
       "evidence": {},
-      "status": "not pre-registered"
+      "status": "blocked by gates"
     },
     {
       "id": "S6-fade-luck",
@@ -351,15 +366,18 @@
       "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
       "decision_time": "T-60 minutes to tip",
       "preregistration": {
-        "frozen": false,
-        "hash": null
+        "frozen": true,
+        "hash": "e58fcb35b5b9259c4ff43b1d3afc3db13199ec05dfc23a59f5ce314c3d5c8612",
+        "matches_code": true,
+        "frozen_at": "2026-12-16T07:09:45Z",
+        "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
       },
       "gates": [
         {
           "id": "S6-fade-luck:prereg",
           "label": "pre-registered before first bet",
-          "passed": false,
-          "detail": "no freeze file",
+          "passed": true,
+          "detail": "e58fcb35b5b9259c4ff43b1d3afc3db13199ec05dfc23a59f5ce314c3d5c8612",
           "sources": [
             "data/preregistrations/"
           ],
@@ -368,16 +386,16 @@
         {
           "id": "S6-fade-luck:freeze",
           "label": "frozen definition matches code",
-          "passed": false,
-          "detail": "definition changed after freeze: requires a new strategy id",
+          "passed": true,
+          "detail": "freeze hash matches current definition",
           "sources": [],
           "blocks": []
         },
         {
           "id": "S6-fade-luck:ledger",
           "label": "ledger chain intact",
-          "passed": false,
-          "detail": "chain verification failed or empty",
+          "passed": true,
+          "detail": "0 entries verified",
           "sources": [
             "data/ledger.json"
           ],
@@ -403,42 +421,60 @@
         }
       ],
       "evidence": {},
-      "status": "not pre-registered"
+      "status": "blocked by gates"
     }
   ],
-  "generated_at": "2026-12-16T06:56:14Z",
+  "generated_at": "2026-12-16T07:21:18Z",
   "code_version": "2026.12.16-1",
   "note": "Status reflects gates only. No strategy is claimed to be profitable; the leaderboard ranks resolved, net-of-fee results with bootstrap intervals.",
   "preregistrations": [
     {
       "spec": "S1-market-anchored-game",
-      "frozen": false,
-      "hash": null
+      "frozen": true,
+      "hash": "d590749028cc22d113b3a21670b5d94d5ca0963c98b27c14c37a397fc61ac320",
+      "matches_code": true,
+      "frozen_at": "2026-12-16T07:09:45Z",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
     },
     {
       "spec": "S2-injury-minutes-shock",
-      "frozen": false,
-      "hash": null
+      "frozen": true,
+      "hash": "829ee8516005079da275b6aebb19e3bcd0a43abd79fe02cd14b4a8cef12a0b5e",
+      "matches_code": true,
+      "frozen_at": "2026-12-16T07:09:45Z",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
     },
     {
       "spec": "S3-rest-schedule-spot",
-      "frozen": false,
-      "hash": null
+      "frozen": true,
+      "hash": "7eeaed8237749812dda86a95c535146bca819647110e64e727e01a5933e03ae4",
+      "matches_code": true,
+      "frozen_at": "2026-12-16T07:09:45Z",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
     },
     {
       "spec": "S4-total-possessions",
-      "frozen": false,
-      "hash": null
+      "frozen": true,
+      "hash": "9585a29b70a5ad9cb17a23ffa2c21284e5f287cf9025a0d79e46a4673a7b71e2",
+      "matches_code": true,
+      "frozen_at": "2026-12-16T07:09:45Z",
+      "settlement_rule": "Resolves YES if the combined official final score is strictly greater than the listed threshold; pushes void."
     },
     {
       "spec": "S5-parlay-measured-rho",
-      "frozen": false,
-      "hash": null
+      "frozen": true,
+      "hash": "f693be0f059a28df80e5dc1e13214e0353263a8b8e327cda8bca089f6a899fb6",
+      "matches_code": true,
+      "frozen_at": "2026-12-16T07:09:45Z",
+      "settlement_rule": "Resolves YES only if every leg resolves YES under its own official settlement rule; a void leg voids the parlay."
     },
     {
       "spec": "S6-fade-luck",
-      "frozen": false,
-      "hash": null
+      "frozen": true,
+      "hash": "e58fcb35b5b9259c4ff43b1d3afc3db13199ec05dfc23a59f5ce314c3d5c8612",
+      "matches_code": true,
+      "frozen_at": "2026-12-16T07:09:45Z",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick."
     }
   ]
 }

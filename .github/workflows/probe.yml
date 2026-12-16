@@ -1,0 +1,40 @@
+name: live-capture
+# Scheduled live capture of official NBA + Kalshi DEMO public data.
+# Sources: https://docs.kalshi.com/getting_started/api_environments (demo REST),
+# https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard,
+# https://official.nba.com/nba-injury-report/ (archived PDF + SHA256 in manifest)
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "pipeline/live_capture.py"
+      - ".github/workflows/probe.yml"
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run live capture (stdlib only)
+        run: python3 pipeline/live_capture.py
+      - name: Verify outputs parse
+        run: |
+          for f in capture_status.json desk_snapshot.json kalshi_nba_markets.json kalshi_price_history.json kalshi_resolutions.json kalshi_flow_events.json nba_live_scoreboard.json nba_injury_latest.json; do
+            test -s "data/live-capture/$f" && python3 -c "import json;json.load(open('data/live-capture/$f'))" && echo "OK $f"
+          done
+      - name: Commit capture to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-capture
+          git diff --cached --quiet || git commit -m "chore(live-capture): official NBA/Kalshi demo snapshot $(date -u +%FT%H:%MZ) [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep 5
+          done

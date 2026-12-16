@@ -1,0 +1,17 @@
+{
+  "strategy_id": "S4-total-possessions",
+  "name": "Possessions x points-per-possession total",
+  "hypothesis": "A total built from predicted possessions and per-possession efficiency is better calibrated than an average of team scoring averages.",
+  "signal": "possessions x (home_ppp + away_ppp), opponent-adjusted",
+  "thresholds": {
+    "min_edge": 0.03,
+    "min_possessions_history": 20
+  },
+  "universe": "KXNBATOTAL markets (series subject to verification)",
+  "settlement_rule": "Resolves YES if the combined official final score is strictly greater than the listed threshold; pushes void.",
+  "decision_time": "T-60 minutes to tip",
+  "model_version": "2026.12.16-1",
+  "frozen_at": "2026-12-16T07:09:45Z",
+  "notes": "Frozen before the first simulated bet. Any change requires a new strategy id.",
+  "hash": "9585a29b70a5ad9cb17a23ffa2c21284e5f287cf9025a0d79e46a4673a7b71e2"
+}

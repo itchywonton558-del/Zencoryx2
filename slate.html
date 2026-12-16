@@ -6,8 +6,8 @@
 <main>
 <section class="pagehead"><p class="eyebrow">OFFICIAL SCHEDULE · VERIFIED FINALS</p><h1>Slate & results.</h1><p>One row per game: date, teams, final score, quarter scores when the official box score is retrieved. Settlement uses ONLY final-verified rows.</p></section>
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Matchup</th><th>Final score</th><th>Quarter scores (official box score)</th><th>Source</th></tr></thead><tbody id="slate-rows"></tbody></table></div>
-<p class="small">Source: <a href="https://www.nba.com/stats">NBA Stats</a> (leaguegamefinder + boxscoresummary). Blank quarter cell = not retrieved, never inferred.</p>
+<p class="small">Sources: verified finals from <a href="https://www.nba.com/stats">NBA Stats</a> snapshots (<code>data/game_results.json</code>); live/upcoming games and period scores from the ESPN public scoreboard captured by <code>pipeline/live_capture.py</code> (<a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard">site.api.espn.com</a>). Blank quarter cell = not retrieved, never inferred. Only rows marked "Verified final (NBA official)" are used for ledger settlement.</p>
 
 <footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
 never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="dash.js"></script></body></html>
