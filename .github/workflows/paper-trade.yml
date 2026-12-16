@@ -32,6 +32,7 @@ jobs:
       KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
       KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
       KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+      ENABLE_DEMO_TRADES: ${{ vars.ENABLE_DEMO_TRADES }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,8 +49,8 @@ jobs:
 
       - name: Report authentication mode (never print credential values)
         run: |
-          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
-            echo "Signed demo trading is configured; model and preregistration gates still apply."
+          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ] && [ "$ENABLE_DEMO_TRADES" = "true" ]; then
+            echo "Signed demo trading is explicitly enabled; model and preregistration gates still apply."
           else
             echo "::warning::No rotated Kalshi demo secrets configured; orders will be recorded but not submitted."
           fi
