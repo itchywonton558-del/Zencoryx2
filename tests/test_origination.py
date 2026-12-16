@@ -319,10 +319,16 @@ def test_live_fetch_uses_events_route_and_normalises(monkeypatch):
     tickers = {q["market_ticker"] for q in payload["quotes"]}
     assert "KXNBAGAME-26DEC16WASBOS-BOS" in tickers
     assert all("26DEC10" not in t for t in tickers), "finalized markets must be dropped"
-    bos = next(q for q in payload["quotes"] if q["market_ticker"].endswith("-BOS"))
+    bos = next(
+        q for q in payload["quotes"]
+        if q["market_ticker"] == "KXNBAGAME-26DEC16WASBOS-BOS"
+    )
     assert bos["yes_bid"] == pytest.approx(0.41)
     assert bos["series"] == "KXNBAGAME"
     assert bos["volume"] == pytest.approx(1187.0)
     assert payload["endpoints"] and "/events" in payload["endpoints"][0]
+    assert bos["capture_file"] == "live fetch"
     # the order book route was exercised and replaced the top of book
     assert bos["contracts_at_yes_touch"] == pytest.approx(649.66)
+    # committed capture rows are kept as a seed for games the live listing omits
+    assert payload["mode"] in {"live", "live+committed-capture"}
