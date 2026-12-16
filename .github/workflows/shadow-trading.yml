@@ -1,6 +1,6 @@
 name: Shadow trading — simulated strategy tests against live demo quotes
 # Rebuilds the verified Kalshi NBA market map, fetches fresh public demo
-# quotes, runs the frozen strategy signals (SK1/SK2/SK3), records simulated
+# quotes + trade prints, runs the frozen strategy signals (SK1-SK4), records simulated
 # fills with fees into a hash-chained ledger, settles resolved markets
 # (cross-checked against verified NBA finals), and publishes the performance
 # report consumed by leaderboard.html. No orders are ever sent; no demo
@@ -9,6 +9,13 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # every 15 min, offset from refresh.yml
   workflow_dispatch:
+  # Redundant trigger: GitHub's cron scheduler can be delayed for long
+  # stretches on busy/new repos, so also run after every completed data
+  # refresh. The job is independent and idempotent (deduped prints, one
+  # open position per ticker+strategy), so overlapping triggers are safe.
+  workflow_run:
+    workflows: ["Refresh NBA data + Kalshi demo poller"]
+    types: [completed]
 permissions:
   contents: write
 concurrency:

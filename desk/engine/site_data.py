@@ -50,6 +50,22 @@ def to_series_points(candles_payload: dict) -> list[list]:
     return points
 
 
+def unwrap_series(payload) -> dict:
+    """Return ``{ticker: row}`` from any nesting depth the file has been written at.
+
+    The bundle is written as ``{"series": {...}}`` and the ingest file as a bare map; older runs
+    produced one extra level, so unwrap until the value is no longer a wrapper.
+    """
+    data = payload if isinstance(payload, dict) else {}
+    for _ in range(4):
+        inner = data.get("series")
+        if isinstance(inner, dict):
+            data = inner
+        else:
+            break
+    return {k: v for k, v in data.items() if isinstance(v, dict) and "-" in str(k)}
+
+
 def upsert_series(existing: dict, ticker: str, points: list[list]) -> dict:
     row = existing.setdefault(ticker, {"points": [], "updated_at": None})
     merged: dict[int, list] = {p[0]: p for p in row.get("points", [])}

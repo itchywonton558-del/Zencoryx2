@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Questions &amp; Answers Before Any Decision — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="data.html">Data &amp; Arenas</a>
+        <a href="nbaref/index.html">NBA Reference</a><a href="questions.html" class="active">Questions &amp; Answers</a>
+        <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Questions, Answers &amp; Missing Information — before any decision</h1>
+        <p class="subtitle">
+          Every decision this project could make (publish a projection, unlock a pick, place a demo trade, size a position)
+          depends on answers below. Each row states what the repository <em>currently establishes with evidence</em>,
+          what is still missing, and a concrete way to discover the missing part. Nothing here is inferred:
+          blank or OPEN means unknown, not zero.
+        </p>
+      </div>
+      <span class="badge badge-info">Decision gate register</span>
+    </div>
+
+    <section class="panel">
+      <h2>A. Data &amp; provenance — can we trust the inputs?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question (and the decision it blocks)</th>
+              <th>What we already know — answer with evidence</th>
+              <th>What is still missing</th>
+              <th>How to discover it</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A1.</strong> Is the rolling slate built from the official schedule? <em>(blocks: any slate-based projection or pick)</em></td>
+              <td>Yes for the archived snapshot: <code>data/schedule_rolling_slate.json</code> holds 45 games with per-game official <code>nba.com/game/…</code> source URLs and <code>retrieved_at_utc</code> stamps. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/schedule_rolling_slate.json" target="_blank" rel="noopener">Snapshot ↗</a></td>
+              <td>Automatic re-refresh is split: <code>refresh.yml</code> still masks inner failures (<code>continue-on-error</code>) and has never itself committed data, but the <code>live-capture</code> workflow now auto-commits official injury PDFs, Kalshi demo snapshots and an ESPN scoreboard every ~10 minutes (bot commits verified on <code>main</code>, e.g. <code>c7cb180</code>). Schedule/standings snapshots are still refreshed only by session commits.</td>
+              <td>Point the scheduled NBA refresh at a reachable egress or fold schedule/standings into the live-capture commit loop; then re-read the freshness gate in <code>data/status.json</code>. <a class="src-link" href="https://www.nba.com/schedule" target="_blank" rel="noopener">NBA Schedule ↗</a></td>
+              <td><span class="badge badge-warn">PARTIAL — capture commits; schedule refresh manual</span></td>
+            </tr>
+            <tr>
+              <td><strong>A2.</strong> Are standings and the three team-stat cuts verified with provenance? <em>(blocks: both estimators)</em></td>
+              <td>Yes for the Dec 16 snapshot: standings (30 teams) plus traditional / opponent / advanced cuts each carry <code>source_url</code> + <code>retrieved_at_utc 2026-12-16T06:50:00Z</code>. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/standings_2026-12-16.json" target="_blank" rel="noopener">Standings ↗</a></td>
+              <td>Repeatable scheduled fetch-and-commit of the same three cuts (see A1); no historical archive before Dec 16.</td>
+              <td>Re-run the pipeline after A1's fix and diff <code>retrieved_at_utc</code>. <a class="src-link" href="https://www.nba.com/stats/teams/traditional" target="_blank" rel="noopener">NBA Team Stats ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED for snapshot</span></td>
+            </tr>
+            <tr>
+              <td><strong>A3.</strong> Are injury reports archived with revision + retrieval times and diffed? <em>(blocks: injury-latency strategy S4)</em></td>
+              <td>Yes: three official PDFs archived as JSON for Dec 16 (12:00 AM, 01:15 AM, 01:30 AM ET) with <code>diff_latest.json</code> tracking consecutive diffs, revision and retrieval times. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/injury_reports/diff_latest.json" target="_blank" rel="noopener">Diff index ↗</a></td>
+              <td>Only Dec 16 archives exist; no automated per-revision collection schedule yet; parser quality spot-check open (F-05).</td>
+              <td>Compare each archived revision against the official page before trusting status flips. <a class="src-link" href="https://official.nba.com/nba-injury-report/" target="_blank" rel="noopener">Official Injury Report ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED for Dec 16</span></td>
+            </tr>
+            <tr>
+              <td><strong>A4.</strong> Do we have one verified row per game (date, teams, final, quarters)? <em>(blocks: settlement, luck z, backtests)</em></td>
+              <td>Schema exists (<code>data/results.json</code>) and settlement refuses unverified finals — e.g. DEN@POR stored with null finals while in Q4. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/results.json" target="_blank" rel="noopener">Results file ↗</a></td>
+              <td><strong>0 verified finals rows</strong> in <code>data/results.json</code>; the gate requires ≥ 20. Quarter scores file not yet populated.</td>
+              <td>Post-game box-score fetch after each slate; check gate <code>finals_verified</code> in <code>data/status.json</code>. <a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></td>
+              <td><span class="badge badge-danger">OPEN — 0 / 20 finals</span></td>
+            </tr>
+            <tr>
+              <td><strong>A5.</strong> Are player game logs captured for everyone on an injury report? <em>(blocks: minutes-redistribution model)</em></td>
+              <td>Partial: <code>data/player_game_logs.json</code> contains game logs plus a documented <code>coverage_limitation</code>, and the review register flags missing players (e.g. truncated AST/± fields). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/player_game_logs.json" target="_blank" rel="noopener">Player logs ↗</a></td>
+              <td>Full coverage of every injury-report player across the season; player-ID canonical mapping for PDF name variants.</td>
+              <td>Extend the fetcher to every listed player and re-check <code>coverage_limitation</code>. <a class="src-link" href="https://www.nba.com/stats/players/traditional" target="_blank" rel="noopener">NBA Players ↗</a></td>
+              <td><span class="badge badge-warn">OPEN — partial coverage</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>B. Model &amp; strategy validation — is any edge real?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question (and the decision it blocks)</th>
+              <th>What we already know — answer with evidence</th>
+              <th>What is still missing</th>
+              <th>How to discover it</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>B1.</strong> Does any strategy beat the market out of sample, net of fees? <em>(the profitability decision)</em></td>
+              <td>Not yet, and the system says so: gates <code>beats_market_oos</code> and <code>net_profitable_after_fees</code> are FAIL in <code>data/status.json</code>. The only backtest on file is an explicitly labelled synthetic fixture (n = 400): model log-loss 0.58034 vs market 0.57832 — the harness correctly reports <em>does not beat</em> the market. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/backtest_report.json" target="_blank" rel="noopener">Backtest report ↗</a></td>
+              <td>Walk-forward evaluation on official-data features with a real market baseline (closing prices) — impossible while A1/A4 are open.</td>
+              <td>Run the walk-forward harness after ≥ 30 OOS records exist; read the gate report before any pick. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/research/strategy-preregistration.md" target="_blank" rel="noopener">Pre-registration protocol ↗</a></td>
+              <td><span class="badge badge-danger">OPEN — no evidence of edge</span></td>
+            </tr>
+            <tr>
+              <td><strong>B2.</strong> Are strategies frozen before their first bet? <em>(blocks: credibility of any future result)</em></td>
+              <td>Yes: four strategies are frozen with SHA-256 pre-registration hashes (<code>strategies/frozen/*.json</code>), and gate <code>preregistration_frozen</code> passes in <code>data/status.json</code>. No bets exist yet, so nothing has been bet on unfrozen. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/strategies/frozen/S1_market_anchored_blend.frozen.json" target="_blank" rel="noopener">Frozen S1 ↗</a></td>
+              <td>Nothing — keep it that way: any parameter edit after first bet invalidates the freeze.</td>
+              <td>Re-hash frozen files in CI; a mismatch fails validation. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/scripts/validate_site.py" target="_blank" rel="noopener">Validator ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED</span></td>
+            </tr>
+            <tr>
+              <td><strong>B3.</strong> Is home-court advantage pinned to measurement, not fitted? <em>(blocks: trust in both estimators)</em></td>
+              <td>Yes: the bundle pins home court to the measured 2026-27 home-win rate 0.5105 (194-186 over 380 non-neutral games) → +0.343 pts via Φ⁻¹(p) × 13.0-pt margin SD, with no free parameter. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/site_bundle.json" target="_blank" rel="noopener">Bundle ↗</a></td>
+              <td>Re-pin each season from verified finals only (current rate derives from the archived snapshot).</td>
+              <td>Recompute from <code>data/results.json</code> once A4 reaches ≥ 20 finals. <a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED</span></td>
+            </tr>
+            <tr>
+              <td><strong>B4.</strong> Is the headline the disagreement between two independent estimators? <em>(blocks: projection publishing)</em></td>
+              <td>Yes in structure: sealed ledger records carry <code>headline_disagreement_pts</code> alongside the blend (13 projection seals published pre-tip for the Dec 17 slate). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/ledger/sealed_picks.jsonl" target="_blank" rel="noopener">Sealed ledger ↗</a></td>
+              <td>Out-of-sample calibration of each estimator before the numbers inform any bet.</td>
+              <td>Calibration curves in the walk-forward report (B1) once official OOS data exists. <a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED (structure)</span></td>
+            </tr>
+            <tr>
+              <td><strong>B5.</strong> Does the luck gate fail closed when z-scores are missing? <em>(blocks: gate credibility — see F-13)</em></td>
+              <td>Fixed in code: <code>src/validate.py</code> now requires finite per-team z-scores (<code>luck_band</code> = false when <code>valid_luck</code> is empty), merged via PR #18. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/validate.py" target="_blank" rel="noopener">validate.py ↗</a></td>
+              <td>The published <code>data/status.json</code> (built 06:48 UTC) still shows the pre-fix PASS wording; it must be regenerated to prove the fix end-to-end.</td>
+              <td>Next successful pipeline run must show <code>luck_band: unavailable…</code> FAIL until z-scores exist. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">status.json ↗</a></td>
+              <td><span class="badge badge-warn">OPEN — fix unverified in output</span></td>
+            </tr>
+            <tr>
+              <td><strong>B6.</strong> Are parlay correlations measured (ρ), with the naive product printed beside? <em>(blocks: parlay pricing)</em></td>
+              <td>Machinery exists: copula ρ reference grid in <code>data/site_bundle.json</code> and strategy S3's frozen pre-registration; the UI rule (naive vs ρ-adjusted side by side) is enforced on the picks surface. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/strategies/frozen/S3_parlay_rho.frozen.json" target="_blank" rel="noopener">Frozen S3 ↗</a></td>
+              <td>ρ must be estimated from ≥ 200 paired game outcomes — only ~45 archived games exist; no Kalshi closing-line archive.</td>
+              <td>Grow the paired-outcome sample from A4; archive closing lines when C1 is solved. <a class="src-link" href="https://docs.kalshi.com/api-reference/market/get-markets" target="_blank" rel="noopener">Kalshi market API ↗</a></td>
+              <td><span class="badge badge-warn">OPEN — sample too small</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>C. Kalshi market &amp; execution — can we see and trade the market?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question (and the decision it blocks)</th>
+              <th>What we already know — answer with evidence</th>
+              <th>What is still missing</th>
+              <th>How to discover it</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>C1.</strong> Which Kalshi demo tickers map to NBA games, with exact settlement text? <em>(blocks: every market-based number)</em></td>
+              <td>Answered for game-winner markets: <code>data/kalshi_series_map.json</code> now carries 30 open <code>KXNBAGAME</code> events / 60 market tickers joined to official NBA schedule rows (each with <code>nba_source_url</code>), retrieved 2026-12-16T07:32Z from the demo <code>/events</code> endpoint, with the ticker pattern <code>&lt;event_ticker&gt;-&lt;TEAM3&gt;</code> verified against <code>GET /markets</code> at runtime. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/kalshi_series_map.json" target="_blank" rel="noopener">Series map ↗</a></td>
+              <td>Exact settlement wording per market still must be stored before settlement is trusted (demo exchange settlement is simulated — F-15); spreads/totals/props mapping beyond game winners.</td>
+              <td>Read each market's rules text from <code>GET /markets/{ticker}</code> and archive it beside the map; keep per-ticker runtime <code>ok</code> checks. <a class="src-link" href="https://external-api.demo.kalshi.co/trade-api/v2" target="_blank" rel="noopener">Demo API ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED for KXNBAGAME</span></td>
+            </tr>
+            <tr>
+              <td><strong>C2.</strong> Is the demo API reachable with working authentication? <em>(blocks: live tracking, balance reads, demo orders)</em></td>
+              <td>No. Bundle records <code>api_connected: false</code> with reason "key exposed in prompt — awaiting rotation"; this session's sandbox egress blocks Kalshi hosts, and repository secrets cannot be written with the available GitHub token (HTTP 403 on <code>actions/secrets</code>, logged in the audit report). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/site_bundle.json" target="_blank" rel="noopener">Bundle ↗</a></td>
+              <td>Rotated key (F-01) stored as repository secrets by the account owner; a runner with Kalshi egress.</td>
+              <td>Owner rotates the key, sets <code>KALSHI_API_KEY_ID</code> + <code>KALSHI_PRIVATE_KEY_PEM</code> secrets, then re-run the refresh workflow. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+              <td><span class="badge badge-danger">BLOCKED — key + egress</span></td>
+            </tr>
+            <tr>
+              <td><strong>C3.</strong> Are live prices, liquidity and ≥ $0.10 jumps being captured? <em>(blocks: live dashboard utility)</em></td>
+              <td>Live: the <code>live-capture</code> workflow records real demo prices every ~10 minutes — latest capture (07:27Z) stored 1,180 open markets across 4 series, 77 price-history events, 300 settled + 64 active resolutions, and order-book ladders, all with retrieval times; the Live Markets page renders chart, liquidity and ≥ $0.10 jump flags from these files. (Legacy <code>data/ticks.json</code> from the older poller is superseded and still empty.) <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/live-capture/capture_status.json" target="_blank" rel="noopener">Capture status ↗</a></td>
+              <td>10-minute sampling makes detected jumps lower bounds (F-16); <code>refresh.yml</code>'s legacy poller path remains idle (key-name bug fixed here but the workflow masks failures — E3).</td>
+              <td>Watch jump rings on <a href="live.html">Live Markets</a>; compare against play-by-play for context (never assert causation). <a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Pro Canvas ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED — capture running</span></td>
+            </tr>
+            <tr>
+              <td><strong>C4.</strong> Is the Ed25519 signing scheme verified against an independent source? <em>(blocks: trusting any authenticated call)</em></td>
+              <td>Partially: unit tests verify signature validity against a throwaway key, and the client documents the pre-sign string from Kalshi's key docs — but the docs page itself could not be fetched from this sandbox, and no authenticated call has ever succeeded. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/tests/test_kalshi_signing.py" target="_blank" rel="noopener">Signing test ↗</a></td>
+              <td>Cross-check of the exact pre-sign string (timestamp + method + path + body?) against Kalshi docs or an independent SDK before placing orders.</td>
+              <td>Compare with <code>docs.kalshi.com</code> and a maintained community SDK from a network that can reach them; audit report logs this check. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi key docs ↗</a></td>
+              <td><span class="badge badge-warn">PARTIAL — needs external check</span></td>
+            </tr>
+            <tr>
+              <td><strong>C5.</strong> Is the fee model the official Kalshi taker fee? <em>(blocks: net-profit gate)</em></td>
+              <td>The code implements the documented formula (fee = ceil(mult × rate × contracts × price × (1−price) × 10000)/10000) and a 21-row fee table ships in the bundle. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/site_bundle.json" target="_blank" rel="noopener">Fee table ↗</a></td>
+              <td>Confirmation that the published rate matches the current official fee schedule for the contracts we would trade.</td>
+              <td>Re-check the official fee schedule page before the first demo order. <a class="src-link" href="https://kalshi.com/fees" target="_blank" rel="noopener">Kalshi fees ↗</a></td>
+              <td><span class="badge badge-warn">PARTIAL — re-verify rate</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>D. Portfolio, settlement &amp; ledger — can results be trusted?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question (and the decision it blocks)</th>
+              <th>What we already know — answer with evidence</th>
+              <th>What is still missing</th>
+              <th>How to discover it</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>D1.</strong> Is the pick ledger tamper-evident and verified? <em>(blocks: publishing any pick)</em></td>
+              <td>Yes: 13 hash-chained projection seals in <code>data/ledger/sealed_picks.jsonl</code>, verified in CI by <code>scripts/validate_site.py</code> (chain check passes; 0 settlements written). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/ledger/sealed_picks.jsonl" target="_blank" rel="noopener">Sealed picks ↗</a></td>
+              <td>Settlement rows — none exist because there are no verified finals (A4).</td>
+              <td>After each game day, settlement entries must appear with official-final provenance. <a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED (mechanism)</span></td>
+            </tr>
+            <tr>
+              <td><strong>D2.</strong> What is the actual paper/demo performance? <em>(blocks: any performance claim)</em></td>
+              <td>Zero trades everywhere, honestly reported: <code>data/paper.json</code> (0 open / 0 settled), the desk ledger (0 entries), and the shadow trader — which now runs every 15 minutes against <em>live</em> demo quotes but recorded <strong>0 open / 0 settled trades</strong>, <code>total_pnl 0</code>, with the flag "No settled trades yet — performance cannot be evaluated until mapped markets resolve." Any performance figure elsewhere (e.g. "+3.45%" in the coordination log) remains unverified and flagged. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/shadow_performance.json" target="_blank" rel="noopener">Shadow performance ↗</a></td>
+              <td>Everything: first settled shadow trades, then gated demo trades with fills, fees, and settlement cross-checked against official finals (demo settlement itself is simulated — F-15).</td>
+              <td>Read <a href="leaderboard.html">Leaderboard</a> + shadow performance after mapped markets resolve; unlock the bet surface only after all 8 gates pass. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener">Kalshi environments ↗</a></td>
+              <td><span class="badge badge-danger">OPEN — 0 trades, 0 settled</span></td>
+            </tr>
+            <tr>
+              <td><strong>D3.</strong> Is the displayed balance an observed account balance? <em>(blocks: trusting the portfolio number — F-12)</em></td>
+              <td>No, and it is now labelled: the portfolio page says "Local paper-ledger seed balance … not an observed Kalshi demo account balance"; the value comes from the configured seed in <code>data/paper.json</code>. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json" target="_blank" rel="noopener">paper.json ↗</a></td>
+              <td>Real demo balance/positions/fills — only via authenticated env-only reads (C2).</td>
+              <td>Once secrets exist, the pipeline should replace the seed line with fetched portfolio fields, sourced and timestamped. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED (label fixed)</span></td>
+            </tr>
+            <tr>
+              <td><strong>D4.</strong> Are projection and bet surfaces strictly separated? <em>(blocks: accidental publishing of unvalidated picks)</em></td>
+              <td>Yes: sealed records carry <code>surface: "projection"</code>, the picks page renders LOCKED with per-gate status until all 8 gates pass, and the projection page never shows a bet. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">Gate status ↗</a></td>
+              <td>Nothing structurally — but the lock must survive any future UI refactor (regression noted in audit report).</td>
+              <td>CI check + manual visit of <a href="picks.html">Picks</a> after every deploy. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/picks.html" target="_blank" rel="noopener">picks.html ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>E. Operations, security &amp; integrations — can the system run unattended?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question (and the decision it blocks)</th>
+              <th>What we already know — answer with evidence</th>
+              <th>What is still missing</th>
+              <th>How to discover it</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>E1.</strong> Was the exposed demo key rotated? <em>(blocks: any authenticated use — F-01)</em></td>
+              <td>Not yet. The key ID and private key pasted in the original request are treated as permanently compromised; they are not committed to the repository (CI secret scan passes), and no authenticated call has been made with them. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/review.html" target="_blank" rel="noopener">F-01 register ↗</a></td>
+              <td>A rotated key pair, stored only as repository secrets by the owner.</td>
+              <td>Revoke in Kalshi account settings, issue a new Ed25519 key, set the two secrets. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+              <td><span class="badge badge-danger">ACTION REQUIRED — owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>E2.</strong> Can this session store GitHub Actions secrets for the pipeline? <em>(blocks: unattended authenticated runs)</em></td>
+              <td>No: <code>gh secret set</code> fails with HTTP 403 "Resource not accessible by integration" on <code>actions/secrets</code> — attempted and logged in <code>audit/VERIFICATION_REPORT.md</code>. Secrets must be set from the repository settings UI by the owner.</td>
+              <td>Owner action (same as E1).</td>
+              <td>Repository → Settings → Secrets and variables → Actions. <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Secrets docs ↗</a></td>
+              <td><span class="badge badge-danger">BLOCKED — token permission</span></td>
+            </tr>
+            <tr>
+              <td><strong>E3.</strong> Does the scheduled pipeline actually refresh data unattended? <em>(blocks: freshness gate, auto-settlement)</em></td>
+              <td>Partly: <code>refresh.yml</code> still runs green while masking its inner pipeline (<code>continue-on-error: true</code> + <code>git commit … || true</code>) and has never itself produced a data commit; stats.nba.com resets datacenter IPs (F-02). However the separately owned <code>live-capture</code> (10 min), <code>desk</code> refresh and <code>shadow-trading</code> (15 min) workflows <strong>do</strong> auto-commit verified snapshots to <code>main</code> (bot commits verified: <code>c7cb180</code>, <code>8de4e01</code>, <code>834d407</code>). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/.github/workflows/refresh.yml" target="_blank" rel="noopener">refresh.yml ↗</a></td>
+              <td>Failure visibility for <code>refresh.yml</code> itself (remove <code>continue-on-error</code> or surface the step outcome) and a reachable egress for schedule/standings ingestion.</td>
+              <td>Read step outcomes via the Actions API; freshness is currently carried by the capture workflows, not <code>refresh.yml</code>. <a class="src-link" href="https://docs.github.com/en/actions" target="_blank" rel="noopener">Actions docs ↗</a></td>
+              <td><span class="badge badge-warn">PARTIAL — capture workflows commit; refresh.yml masked</span></td>
+            </tr>
+            <tr>
+              <td><strong>E4.</strong> Which connected tools are in play, per the GitHub-only instruction? <em>(blocks: any external sync decision)</em></td>
+              <td>GitHub only: <code>git</code>/<code>gh</code> CLI fully operational for commits, PRs, merges and Pages; Vercel/Supabase/Linear/Notion/Google remain untouched or disconnected, with the full limitation log on <a href="review.html">Flagged &amp; Review</a>. <a class="src-link" href="https://docs.github.com/en/pages" target="_blank" rel="noopener">Pages docs ↗</a></td>
+              <td>Owner decision whether to add any non-GitHub host later (default: no).</td>
+              <td>Review the limitations table on the Flagged page before enabling anything. <a class="src-link" href="https://vercel.com/docs" target="_blank" rel="noopener">Vercel docs ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED</span></td>
+            </tr>
+            <tr>
+              <td><strong>E5.</strong> Is the published site itself healthy after this integration? <em>(blocks: trusting anything on the site)</em></td>
+              <td>Verified locally at integration: all unit tests pass (70), site link checks pass, table source-link validation passes, secret scan passes; the six legacy pages' lost styling was repaired with a scoped CSS block, and page rendering (dropped by an earlier refactor) was restored — the concurrently merged <code>dash.js</code> renderers own the live pages in the final state, with no double-render (see audit report). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/tools/check_site.py" target="_blank" rel="noopener">Site checker ↗</a></td>
+              <td>Post-merge confirmation that the GitHub Pages deploy of this integration succeeded.</td>
+              <td>Actions → "Deploy static site to GitHub Pages" run after merge. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener">Actions runs ↗</a></td>
+              <td><span class="badge badge-warn">PENDING post-merge check</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How to use this page</h2>
+      <ul class="clean">
+        <li><strong>Nothing here is a prediction.</strong> OPEN / BLOCKED rows are the honest frontier: they are exactly the information that must be discovered before any decision can be reasonably made.</li>
+        <li><strong>Answers cite evidence, not memory.</strong> Every "what we know" cell links the repository file or official source it came from; if a link cannot be confirmed, the row stays OPEN.</li>
+        <li><strong>Discovery suggestions are tasks.</strong> Each missing-information cell states the concrete next step; progress is logged in <a href="COORDINATION.md">COORDINATION.md</a> and irregularities on <a href="review.html">Flagged &amp; Review</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Questions &amp; Answers · Values without primary-source verification are intentionally left blank — never inferred.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

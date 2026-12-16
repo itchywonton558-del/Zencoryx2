@@ -581,6 +581,17 @@ class TestConfigIntegrity(unittest.TestCase):
 class TestFailurePublishing(unittest.TestCase):
     """A failing stage must leave evidence behind, never the previous green record."""
 
+    def test_series_bundle_unwraps_any_depth(self):
+        from engine import site_data
+        row = {"points": [[1, 0.5], [2, 0.6]], "updated_at": "t"}
+        bare = {"KXTEST-A": row}
+        one = {"series": bare, "note": "x"}
+        two = {"series": one, "note": "y"}
+        for payload in (bare, one, two):
+            self.assertEqual(site_data.unwrap_series(payload), bare)
+        self.assertEqual(site_data.unwrap_series({"note": "x"}), {})
+        self.assertEqual(site_data.unwrap_series(None), {})
+
     def test_detect_jumps_accepts_wrapped_and_junk_payloads(self):
         from engine import site_data
         wrapped = {"series": {"KXTEST-A": {"points": [[1, 0.50], [2, 0.62]]}}, "note": "site bundle"}

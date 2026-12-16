@@ -99,9 +99,29 @@
       "status": "gated",
       "source": "https://docs.kalshi.com/getting_started/api_keys",
       "live_state": "see gates"
+    },
+    {
+      "id": "Q-LIVE-1",
+      "question": "How do we obtain official NBA finals while the CDN blocks runner egress?",
+      "have": "cdn.nba.com returns 403 Access Denied and stats.nba.com times out from GitHub runners; the same CDN answers a normal browser, so the block is on datacenter clients.",
+      "missing": "An official path that a runner may use: a self-hosted runner on a residential connection, a licensed NBA data feed, or an official mirror.",
+      "how_to_resolve": "Run the ingest on a self-hosted runner, or add a licensed feed with a documented licence, and confirm one stored final has quarter scores summing to the final.",
+      "status": "blocked",
+      "source": "desk/data/probe.json",
+      "live_state": "see gates"
+    },
+    {
+      "id": "Q-LIVE-2",
+      "question": "Is the exchange's own resolution an acceptable truth source for settlement?",
+      "have": "Ledger settlement records truth_source: official_box_score or exchange_resolution, and the site shows which one settled each market.",
+      "missing": "A written policy decision on whether exchange_resolution may count toward the 100-pick promotion sample, or only toward bookkeeping.",
+      "how_to_resolve": "Decide the rule, write it into the strategy pre-registration, and let the gate count only picks settled by the approved source.",
+      "status": "open",
+      "source": "https://docs.kalshi.com/api-reference/market/get-market",
+      "live_state": "see gates"
     }
   ],
-  "count": 10,
-  "generated_at": "2026-12-16T07:48:48Z",
+  "count": 12,
+  "generated_at": "2026-12-16T08:01:37Z",
   "note": "A question is answered only when a gate passes or a source is stored. Everything else is listed with the specific evidence that is missing."
 }

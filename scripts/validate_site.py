@@ -20,6 +20,7 @@ PAGES = [
     "strategy.html",
     "data.html",
     "review.html",
+    "questions.html",
 ]
 
 SECRET_PATTERNS = [
