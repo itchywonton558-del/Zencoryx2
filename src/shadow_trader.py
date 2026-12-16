@@ -132,6 +132,15 @@ def _event_date(event_ticker: str) -> str | None:
     return f"2026-{month:02d}-{m.group(2)}"
 
 
+def _load_or(path, default):
+    """Missing file -> default. Corrupt JSON raises (never silently reset
+    the ledger)."""
+    try:
+        return load_json(path)
+    except FileNotFoundError:
+        return default
+
+
 def _age_min(iso: str, now: datetime) -> float | None:
     try:
         t = datetime.fromisoformat(iso.replace("Z", "+00:00"))
@@ -151,7 +160,7 @@ def build_map(cli) -> dict:
     if not r.get("ok"):
         raise RuntimeError(f"events fetch failed: {r.get('error')}")
     events_live = r["data"].get("events", [])
-    sched = load_json(DATA / "schedule_rolling_slate.json") or {}
+    sched = _load_or(DATA / "schedule_rolling_slate.json", {}) or {}
     by_key = {(g.get("date"), g.get("away"), g.get("home")): g
               for g in sched.get("games", [])}
     events, tickers, skipped = [], [], []
@@ -383,7 +392,7 @@ def signal_sk3(quotes_by_ticker) -> list[dict]:
     proj_file = DATA / "projections.json"
     if not proj_file.exists():
         return []
-    proj = load_json(proj_file) or {}
+    proj = _load_or(proj_file, {}) or {}
     rows = proj.get("rows") or []
     if not rows:
         return []
@@ -526,7 +535,7 @@ def nba_finals() -> dict:
     f = DATA / "game_results.json"
     if not f.exists():
         return {}
-    rows = (load_json(f) or {}).get("games") or []
+    rows = (_load_or(f, {}) or {}).get("games") or []
     out = {}
     for g in rows:
         if g.get("verified_final") and g.get("status") == "FINAL":
@@ -700,14 +709,14 @@ def build_report(book) -> dict:
 # ---------------------------------------------------------------------------
 def _load_quotes_history():
     if QUOTES_FILE.exists():
-        return (load_json(QUOTES_FILE) or {}).get("quotes", [])
+        return (_load_or(QUOTES_FILE, {}) or {}).get("quotes", [])
     return []
 
 
 def run(build=False, verify_only=False):
-    map_cfg = load_json(MAP_FILE) or {}
+    map_cfg = _load_or(MAP_FILE, {}) or {}
     if verify_only:
-        book = load_json(TRADES_FILE) or {"starting_balance": STARTING_BALANCE,
+        book = _load_or(TRADES_FILE, None) or {"starting_balance": STARTING_BALANCE,
                                           "balance": STARTING_BALANCE, "trades": []}
         return verify_chain(book)
 
@@ -739,7 +748,7 @@ def run(build=False, verify_only=False):
                              "updated_at": now_iso(),
                              "note": "yes_bid ticks from shadow-trader quote fetches; used for jump detection"})
 
-    book = load_json(TRADES_FILE) or {
+    book = _load_or(TRADES_FILE, None) or {
         "starting_balance": STARTING_BALANCE, "balance": STARTING_BALANCE,
         "trades": [], "chain_head": None, "attempts": {},
         "note": "Simulated (shadow) trades against live Kalshi demo quotes. No orders are sent."}
