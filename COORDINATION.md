@@ -19,3 +19,5 @@
 - Board conflict on main rebase resolved retaining both logs. Integration scope includes projection.html and strategy.html source links.
 - Remote claims discovered after fetch: relinquish shared pages and replay to existing owners. Integration request: link monitor.html from index and review, repair five missing row links. Only monitor.* and board here.
 - Monitor: node monitor.test.js passed (missing prices, ±10¢ and gaps). Local references index.html and monitor.js exist. Needs review: demo API and https://docs.kalshi.com/ not reachable under GitHub-only scope; no live verification or deployment. Shared integration pending.
+- 2026-12-16 — Supplemental audit-log PR #2 (`https://github.com/itchywonton558-del/Zencoryx2/pull/2`) merged to `main` at `e5139f3e79c1d34ef7c607d96bc66b7a394c45de`. Its changes document Pages status and table citation gaps; they do not change site functionality or data.
+- Preserved both board additions in main sync conflict.
