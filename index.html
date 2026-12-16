@@ -18,8 +18,9 @@
         <a href="injuries.html">Injuries &amp; Logs</a>
         <a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a>
         <a href="data.html">Data &amp; Arenas</a>
-<a href="nbaref/index.html">NBA Reference</a><a href="questions.html">Questions &amp; Answers</a>
-                <a href="review.html">Flagged &amp; Review</a>
+<a href="nbaref/index.html">NBA Reference</a><a href="questions.html">Questions &amp; Answers</a><a href="mission/index.html">Mission Live Dashboard</a><a href="quant/index.html">Quant Lab</a>
+                <a href="origination/index.html">Origination Desk</a>
+        <a href="verification.html">Verified Data</a><a href="review.html">Flagged &amp; Review</a>
       </nav>
     </div>
   </header>
@@ -63,10 +64,85 @@
       </div>
       <div class="card">
         <div class="kpi-label">Validated Bet Strategies</div>
-        <div class="kpi-value">0 / 4</div>
-        <div class="kpi-note">0 live or demo trades executed; bet surface gated</div>
+        <div class="kpi-value">0 / 5</div>
+        <div class="kpi-note">5 pre-registered arms; 2 intended-size simulated fills open, 0 settled</div>
       </div>
     </div>
+
+    <section class="panel" style="border-top:4px solid var(--accent)">
+      <h2>Executive summary — measured state at 2026-12-16 16:00Z</h2>
+      <p class="panel-desc">
+        Each row states what was measured, the evidence that can be checked independently, and whether it is
+        <strong>verified</strong>, <strong>blocked</strong>, or still <strong>unproven</strong>. Nothing here is projected or
+        rounded up: if a number has no artifact behind it, it is not on this table.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Claim</th><th>Measured value</th><th>Evidence (check it yourself)</th><th>State</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Validation gates on the bet surface</td>
+              <td><strong>3 of 8 passing</strong> — freshness, verified finals, sample size, market log-loss and net PnL all fail</td>
+              <td><a href="data/status.json">data/status.json</a> (built 2026-12-16T07:09:37Z) · <a href="picks.html">Picks</a></td>
+              <td><span class="badge badge-warn">Gated</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">status.json ↗</a></td>
+            </tr>
+            <tr>
+              <td>Kalshi demo API — public endpoints</td>
+              <td><strong>58 / 58</strong> mapped game markets quoted, 47 order books, 2,686 trade prints of history</td>
+              <td>Actions run <code>49839182548</code> · <a href="data/shadow_trades.json">data/shadow_trades.json</a></td>
+              <td><span class="badge badge-proj">Live</span><a class="src-link" href="https://external-api.demo.kalshi.co/trade-api/v2" target="_blank" rel="noopener">Kalshi demo REST ↗</a></td>
+            </tr>
+            <tr>
+              <td>Kalshi demo API — authenticated endpoints</td>
+              <td><strong>HTTP 401</strong> <code>token_authentication_failure</code>; balance unknown, no order ever sent</td>
+              <td><a href="data/paper/equity.json">data/paper/equity.json</a> (2026-12-16T08:49:21Z) · <a href="connections.html">limitations log INT-01</a></td>
+              <td><span class="badge badge-danger">Blocked</span><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+            </tr>
+            <tr>
+              <td>Automated simulated trading</td>
+              <td><strong>2 fills</strong> at 0.89 on <code>KXNBAGAME-26DEC16MILHOU</code>, hash-chained, balance $998.21 of $1,000; 0 settled yet</td>
+              <td><a href="data/shadow_trades.json">ledger</a> · <a href="leaderboard.html">Leaderboard</a> · addendum <code>SK5-ADD-01</code></td>
+              <td><span class="badge badge-info">Open</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/shadow_trades.json" target="_blank" rel="noopener">shadow ledger ↗</a></td>
+            </tr>
+            <tr>
+              <td>Source verification of every committed data file</td>
+              <td><strong><span id="vf-files">—</span> files</strong>, <span id="vf-rows">—</span> row-level records, <span id="vf-official">—</span> rows on official hosts, <strong><span id="vf-unverified">—</span> files</strong> unverified</td>
+              <td><a href="verification.html">Verified Data</a> · <a href="data/verification.json">data/verification.json</a></td>
+              <td><span class="badge badge-warn">Mixed — flagged</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/verification.json" target="_blank" rel="noopener">register JSON ↗</a></td>
+            </tr>
+            <tr>
+              <td>Frozen pre-registrations</td>
+              <td><strong>7 files</strong> SHA-256 registered (H1, H1b, H2, H3, H4, SK5, SK5-ADD-01)</td>
+              <td><a href="strategies/prereg/REGISTER.json">REGISTER.json</a> · <a href="strategy.html">Strategy Lab</a></td>
+              <td><span class="badge badge-proj">Verified</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/strategies/prereg/REGISTER.json" target="_blank" rel="noopener">REGISTER.json ↗</a></td>
+            </tr>
+            <tr>
+              <td>Test + site integrity</td>
+              <td><strong>78 unit tests OK</strong>, 12 pages checked with 0 failures, secret scan pass</td>
+              <td><code>python3 -m unittest discover -s tests</code> · <code>python3 tools/check_site.py</code></td>
+              <td><span class="badge badge-proj">Verified</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener">CI runs ↗</a></td>
+            </tr>
+            <tr>
+              <td>Connected-tool availability</td>
+              <td><strong>GitHub + Vercel enabled</strong>; Supabase, Linear, Notion, Google Docs, Google Sheets disconnected</td>
+              <td><a href="connections.html">Connected Tools</a> (each state re-checked this session)</td>
+              <td><span class="badge badge-neutral">Logged</span><a class="src-link" href="https://vercel.com/docs" target="_blank" rel="noopener">Vercel docs ↗</a></td>
+            </tr>
+            <tr>
+              <td>Is any strategy profitable?</td>
+              <td><strong>Unproven.</strong> One in-sample bias measurement exists (+3.62c/contract, z=2.71, n=344 close-price)</td>
+              <td><a href="data/backtest_h1.json">data/backtest_h1.json</a> · forward arm <a href="leaderboard.html">SK5</a></td>
+              <td><span class="badge badge-danger">No claim</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/backtest_h1.json" target="_blank" rel="noopener">backtest JSON ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:0.6rem">
+        Read next: <a href="verification.html">Verified Data</a> (what has a source and what does not) ·
+        <a href="questions.html">Questions that must be answered before a decision</a> ·
+        <a href="review.html">Flagged &amp; Review</a> · <a href="suggestions.html">Suggestions</a>.
+      </p>
+    </section>
 
     <div class="grid grid-2">
       <section class="panel" style="border-top:4px solid var(--proj)">
@@ -148,8 +224,14 @@
               <td><a class="src-link" href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">NBA Team Advanced ↗</a></td>
             </tr>
             <tr>
+              <td><a href="verification.html"><strong>Verified Data — source register</strong></a></td>
+              <td><span class="badge badge-warn">31 files unverified</span></td>
+              <td>Machine-checked provenance for all 203 committed data files: official-host rows, doc-level sources, blanks kept blank</td>
+              <td><a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">nba.com/stats ↗</a></td>
+            </tr>
+            <tr>
               <td><a href="review.html"><strong>Flagged for Review, Gaps &amp; Suggestions</strong></a></td>
-              <td><span class="badge badge-warn">8 Review Items</span></td>
+              <td><span class="badge badge-warn">Review items</span></td>
               <td>Irregularities, tool limitations, open questions, and improvement roadmap</td>
               <td><a class="src-link" href="https://www.nba.com/news/all-30-nba-arenas-by-team" target="_blank" rel="noopener">NBA Arenas List ↗</a></td>
             </tr>
@@ -170,11 +252,21 @@
   </main>
 
   <footer class="site-footer">
-    NBA Decision Lab · GitHub Pages static build (zero external runtime scripts) · Snapshot retrieved 2026-12-16 UTC · Projection &amp; Bet surfaces strictly separated.
+    NBA Decision Lab · GitHub Pages static build (zero external runtime scripts) · Snapshot retrieved 2026-12-16 UTC · executive summary re-measured 16:00Z · Projection &amp; Bet surfaces strictly separated.
   </footer>
 
   <script src="app.js"></script>
   <script>
+    // Verification counts are read live from the register, never hard-coded:
+    // a new data file must move these numbers or the page shows "—".
+    fetch("data/verification.json", { cache: "no-store" }).then((r) => r ? r.json() : null).then((v) => {
+      if (!v || !v.totals) return;
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set("vf-files", v.totals.files.toLocaleString());
+      set("vf-rows", v.totals.rows.toLocaleString());
+      set("vf-official", v.totals.rows_official.toLocaleString());
+      set("vf-unverified", (v.status_counts && v.status_counts.unverified) || 0);
+    }).catch(() => {});
     NBALab.loadBundle().then((b) => {
       document.getElementById("kpi-prov").innerHTML = `<span class="pos">${NBALab.esc(b.provenance.status)}</span>`;
       const wr = (b.pinned_hca.measured_home_win_rate * 100).toFixed(2);

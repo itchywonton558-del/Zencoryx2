@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methods · Zencoryx NBA origination</title>
+<meta name="description" content="Exactly how the lines, gates, ledger and settlement work.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html"><span></span>Zencoryx · NBA origination</a>
+  <span class="note" style="color:#9fc4b7">Kalshi demo · paper only · not financial advice</span>
+</div>
+<nav class="main"><a href="index.html" class="">Overview</a><a href="live.html" class="">Live board</a><a href="lines.html" class="">Lines &amp; slate</a><a href="picks.html" class="">Picks</a><a href="leaderboard.html" class="">Strategies</a><a href="portfolio.html" class="">Portfolio</a><a href="results.html" class="">Official results</a><a href="data.html" class="">Data &amp; sources</a><a href="questions.html" class="">Open questions</a><a href="suggestions.html" class="">Suggestions</a><a href="limitations.html" class="">Limitations</a><a href="review.html" class="">Flagged for review</a><a href="methods.html" class="on">Methods</a><a href="../index.html">← repo dashboard</a></nav>
+</header>
+<main>
+<h1>Methods</h1>
+<p class="sub">Exactly how the lines, gates, ledger and settlement work.</p>
+
+<h2>Estimators</h2>
+<div class="two">
+<div class="card">
+<h4 style="margin-top:0">E1 · possessions × PPP</h4>
+<p class="note">possessions = pace<sub>home</sub>·pace<sub>away</sub> / league pace;
+PPP<sub>team</sub> = (ORtg<sub>team</sub>/100) · (DRtg<sub>opp</sub>/league DRtg);
+total = possessions·(PPP<sub>home</sub>+PPP<sub>away</sub>); margin = possessions·(PPP<sub>home</sub>−PPP<sub>away</sub>) + pinned HCA.</p>
+</div>
+<div class="card">
+<h4 style="margin-top:0">E2 · scoring means</h4>
+<p class="note">home points = (PTS<sub>home</sub> + OPP_PTS<sub>away</sub>)/2; away points = (PTS<sub>away</sub> + OPP_PTS<sub>home</sub>)/2;
+total = sum; margin = difference + pinned HCA. Deliberately does not reuse pace or ratings.</p>
+</div>
+</div>
+<p class="sub">Win probability comes from a normal margin model with σ = 14.94 points, derived from the
+measured walk-forward margin MAE 11.92 over n=304 official finals
+(σ = MAE·√(π/2)). The disagreement between E1 and E2 is the published confidence signal; the blend sits underneath.</p>
+
+<h2>Frozen strategy specifications</h2>
+<p class="sub">Hashes are computed from the specification text itself with
+<span class="mono">sha256(canonical JSON)</span>; a hash that does not re-derive from its own spec fails the build.</p>
+<table><thead><tr><th class="">ID</th><th class="">Name</th><th class="">Signal</th><th class="">Thresholds</th><th class="">Exact settlement rule</th><th class="">Pre-registration hash</th></tr></thead><tbody><tr><td class=""><strong>STRAT-L1-ML-EDGE</strong></td><td class="">Moneyline edge from estimator agreement</td><td class="">|E1 home win prob - E2 home win prob| &lt;= 3.0 pp AND the blended win probability differs from the Kalshi mid price by &gt;= 5.0 cents AND both teams&#x27; measured Pythagorean luck |z| &lt;= 2.0 AND top-of-book depth at the traded side &gt;= 50 contracts AND the quote is &lt;= 30 minutes old.</td><td class="">{&quot;min_edge_cents&quot;: 5.0, &quot;max_disagreement_pp&quot;: 3.0, &quot;max_luck_abs_z&quot;: 2.0, &quot;min_depth_contracts&quot;: 50, &quot;max_quote_age_minutes&quot;: 30, &quot;stake_contracts&quot;: 10}</td><td class="">YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.</td><td class=""><span class="mono">e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c</span></td></tr><tr><td class=""><strong>STRAT-L2-TOTAL-POSS</strong></td><td class="">Possessions x PPP total versus market strike</td><td class="">E1 (possessions x PPP) total differs from the Kalshi strike by &gt;= 3.5 points AND E1/E2 totals agree within 6.0 points AND the strike has top-of-book depth &gt;= 50 contracts.</td><td class="">{&quot;min_total_edge_points&quot;: 3.5, &quot;max_total_disagreement_points&quot;: 6.0, &quot;min_depth_contracts&quot;: 50, &quot;stake_contracts&quot;: 10}</td><td class="">Over resolves when the official box-score total (away + home final scores) is strictly greater than the strike; under when strictly less; equal total is a push and pays 0 net of fees.</td><td class=""><span class="mono">b8418aab75f722d568b1726df30ec03d6c8b4eaff8fa216cfc946a89321393f1</span></td></tr><tr><td class=""><strong>STRAT-L3-INJURY-ROT</strong></td><td class="">Injury-driven rotation minutes redistribution</td><td class="">A player with measured minutes share &gt;= 0.08 is listed Out on the official injury report AND the market mid has not moved more than 3 cents since the previous archived report revision.</td><td class="">{&quot;min_min_share&quot;: 0.08, &quot;max_move_since_revision_cents&quot;: 3.0, &quot;stake_contracts&quot;: 10}</td><td class="">Same as STRAT-L1-ML-EDGE: official final score decides the winner.</td><td class=""><span class="mono">770e68b173910cef32e8564c23ce1f9d2d27d82793951e5331e73efb3a79bbc5</span></td></tr><tr><td class=""><strong>STRAT-L4-PARLAY-RHO</strong></td><td class="">Correlated two-leg parlay priced with measured rho</td><td class="">Measured rho with n &gt;= 200 paired outcomes AND copula joint probability exceeds the naive product by &gt;= 2.0% relative AND both legs individually pass the STRAT-L1-ML-EDGE gates.</td><td class="">{&quot;min_rho_n&quot;: 200, &quot;min_gap_vs_naive_pct&quot;: 2.0, &quot;stake_contracts&quot;: 10}</td><td class="">Both legs must win per official box score; one losing leg settles the parlay at 0.</td><td class=""><span class="mono">67ce7cfee69378903dd147b2cb0b651001108aef7cabc2d679d116714644fa1d</span></td></tr><tr><td class=""><strong>STRAT-L5-FADE-EXTREME</strong></td><td class="">Fade longshot-extreme prices</td><td class="">Mid price &lt;= 0.10 or &gt;= 0.90 AND the blended model probability is at least 3 cents away from the mid in the opposite direction AND depth at the touch &gt;= 50 contracts.</td><td class="">{&quot;extreme_threshold&quot;: 0.1, &quot;min_edge_cents&quot;: 3.0, &quot;min_depth_contracts&quot;: 50, &quot;stake_contracts&quot;: 10}</td><td class="">Same as STRAT-L1-ML-EDGE.</td><td class=""><span class="mono">1d76405413d54b363d0dc85a75a7eef53864b86d1dbef869cd0e41af674eb23f</span></td></tr></tbody></table>
+
+<h2>Gate definitions</h2>
+<ul class="tight">
+  <li><strong>Quote freshness</strong> — the quote must carry a retrieval timestamp within 30 minutes of the build.</li>
+  <li><strong>Depth</strong> — at least 50 contracts available at the touch of the side being bought.</li>
+  <li><strong>Estimator agreement</strong> — E1/E2 disagreement ≤ 3.0 percentage points for moneyline picks.</li>
+  <li><strong>Luck band</strong> — both teams inside |z| ≤ 2.0 Pythagorean luck.</li>
+  <li><strong>Publication</strong> — ≥ 30 settled picks, positive net of fees, z ≥ 2.</li>
+</ul>
+
+<h2>Ledger</h2>
+<p class="sub">Each sealed payload is hashed with its predecessor: <span class="mono">record_hash = sha256(payload | prev_hash)</span>.
+Settlement appends a stamp over <span class="mono">record_hash | official final | timestamp | source</span>. Any edit to a
+published pick breaks the chain, and the chain is re-verified on every build (currently
+<strong>True</strong>, 0 entries).</p>
+
+<h2>Honesty rules</h2>
+<ul class="tight">
+  <li>No value is typed into the site: every number is computed from a committed artifact at build time.</li>
+  <li>A cell that cannot be verified renders <span class="chip tag-unv">UNVERIFIED</span> and is listed on the review page.</li>
+  <li>Market prices are never invented: no quote means no edge, no pick.</li>
+  <li>Settlement never uses Kalshi's own result as the authority.</li>
+</ul>
+
+</main>
+<footer><div class="in">
+  Every published row links an official source. Values that could not be confirmed are rendered
+  <span class="chip tag-unv">UNVERIFIED</span> and listed on <a href="review.html">Flagged for review</a>.
+  Generated 2026-12-16 16:08 UTC · engine: <a href="methods.html">methods</a>
+  · repo: <a href="https://github.com/itchywonton558-del/Zencoryx2">GitHub</a>
+</div></footer>
+
+</body>
+</html>

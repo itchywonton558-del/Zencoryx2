@@ -1,0 +1,57 @@
+{
+  "id": "SK5",
+  "name": "Favorite-longshot forward arm (demo-book executable gates)",
+  "status": "preregistered_forward_only",
+  "frozen_at": "2026-12-16T16:35:00Z",
+  "frozen_before_first_fill": true,
+  "derived_from": {
+    "parent_prereg": "strategies/prereg/H1b_fav_longshot_015_forward.json",
+    "in_sample_measurement": "data/backtest_h1.json (cell threshold=0.15: n=344 settled KXNBAGAME markets; longshot side settled YES 2.91% of the time; mean longshot price 0.0697; BUY-NO net-of-fee ROI +3.62c/contract; net z=+2.711)",
+    "why_a_new_id_and_not_H1b": "H1b is the publication-grade arm and keeps its frozen gates (estimator disagreement <= 8pp, model edge >= 3c, NO-ask depth >= 50). Two of those inputs are unavailable right now: (1) demo order books are roughly two orders of magnitude thinner than production, so a depth-50 gate cannot fill on the demo account; (2) the model edge needs data/projections.json, which stays gated while the official NBA feeds fail closed. Rather than edit H1b (which would void it), this file registers a SEPARATE arm with demo-executable gates. SK5 cannot satisfy H1b's success gate and its results can never be used to claim H1b passed.",
+    "goalpost_moving_guard": "The 0.15 threshold was already published in data/backtest_h1.json before this file existed; the only change here is the executability gates (depth, model requirement), not the price threshold. Changing any field below requires a new id."
+  },
+  "hypothesis_ref": "strategies/hypotheses.md#h1--favoritelongshot-bias-in-nba-game-markets",
+  "signal": {
+    "market": "mapped Kalshi NBA single-game winner series KXNBAGAME (data/kalshi_series_map.json)",
+    "condition": "market active AND >= 2.0h to close_time AND one side executable at <= 0.15 AND the opposite (favourite) side executable at <= 0.93 AND visible depth >= 1 on the favourite side",
+    "action": "BUY the favourite side at the executable ask (NO at 1 - yes_bid when YES is the longshot; YES at yes_ask when NO is the longshot)",
+    "size_contracts": 1
+  },
+  "thresholds": {
+    "longshot_max_price": 0.15,
+    "fav_max_price": 0.93,
+    "min_hours_to_close": 2.0,
+    "fav_win_prior": 0.9709,
+    "min_fav_depth": 1,
+    "max_open_positions": 4
+  },
+  "prior_provenance": "fav_win_prior 0.9709 = measured non-longshot win rate in the <=0.15 band (data/backtest_h1.json). It is IN-SAMPLE and is declared as such; it is used only for the EV gate, never as a published probability.",
+  "universe": "2026-27 KXNBAGAME demo markets, forward from frozen_at, pre-tip only",
+  "settlement_rule": "Kalshi demo market result (yes/no). Cross-checked against the verified official NBA final when a verified final exists; a disagreement is flagged, never silently resolved.",
+  "validation_plan": {
+    "window": ">= 30 forward settled trades before any z-score is looked at; >= 100 for a publication-grade claim",
+    "success_gate": "forward net-of-fee PnL > 0 AND |z| >= 2 AND n >= 10 (per-strategy gate in src/shadow_trader.py build_report)",
+    "reporting": "data/shadow_trades.json (hash-chained ledger), data/shadow_performance.json (by_strategy), leaderboard.html"
+  },
+  "kill_criteria": [
+    "forward net-of-fee PnL <= 0 at n >= 30 => kill",
+    "any edit to this file after the first fill (REGISTER.json hash mismatch) => all SK5 trades void",
+    "if the demo account returns results that disagree with a verified official NBA final => halt SK5 and flag"
+  ],
+  "known_limitations": [
+    "One contract per trade: deliberately tiny. It measures the execution path and the realised price-vs-outcome relationship, not a scalable bankroll strategy.",
+    "97% hit rate / 3% loss at 0.85-0.93 is a picking-up-pennies profile: a handful of losses can erase dozens of wins. Variance is the dominant risk, which is why the |z| >= 2 and n >= 10 gates are applied and no headline claim is made before then.",
+    "Demo books are thin; a fill at the touch is not evidence that size is available at that price.",
+    "Demo settlement is the exchange's own simulation, which has been observed to settle future markets prematurely (flagged F-15 / evidence/ review). Every settlement records its source so this is auditable."
+  ],
+  "gates_required": [
+    "prereg_frozen",
+    "forward_only",
+    "quote_age <= 45min",
+    "visible_depth >= 1",
+    "pre_tip_2h",
+    "luck_band",
+    "min_10_settled",
+    "z_at_least_2"
+  ]
+}

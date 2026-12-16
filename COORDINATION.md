@@ -1,8 +1,12 @@
 # Coordination board
 
+| NBA strategy hypothesis / forward-test and robustness protocol | done | arena/e40797de-zencoryx2 | `research/strategy-hypothesis-and-test-plan.md`, `COORDINATION.md` |
+
 | Task | Status | Owner | Scope |
 |---|---|---|---|
 | Kalshi NBA market-efficiency lab: pre-registered hypotheses (closing-line value, sharp-move continuation/reversal), live demo candlestick capture on GitHub runners, walk-forward backtest + robustness gates + trade log, `stratlab/` sub-site | in progress | arena/f8582d35-zencoryx2 | `stratlab_src/**`, `stratlab/**` (new sub-site), `.github/workflows/stratlab.yml`, `tests/test_stratlab.py`, `COORDINATION.md` (new files only; no shared root HTML/validator edits) |
+| Credential-scan hardening: remove stale allowlist exceptions and misleading demo-key fixtures/docs; fail closed on any checked-in key material | done | arena/e1b83b70-zencoryx2 | `config/kalshi_demo_credentials.env`, `scripts/validate_site.py`, `kalshi/test_client.py`, `tests/test_credential_hygiene.py`, `COORDINATION.md` |
+| Kalshi workflow auth diagnostics and correction of current credential exposure status | done (repository changes complete; rotation/replacement-secret status open) | arena/f937be60-zencoryx2 | `.github/workflows/kalshi-sync.yml`, `.github/workflows/paper-trade.yml`, `.gitignore`, `config/kalshi_demo_credentials.env` (blank template only), `tools/paper_trade.py`, credential-status reporting in `README.md`, `docs/EXECUTIVE_SUMMARY.md`, `docs/register/{flagged,limitations}.json`, `questions.html`, `review.html`, `canvas-app/**`, `canvas/**`, `site/pages/limitations.html`, `tools/build_site.py`, `tools/build_zencoryx_site.py`, `tools/check_links.py`, `zencoryx/{flagged,limitations}.html`, `audit/VERIFICATION_REPORT.md`, `COORDINATION.md` |
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
 | Offline strategy pre-registration, data gates, paper simulation, and tamper-evident ledger toolkit | done | arena/29e9c16a-zencoryx2 | research/strategy_engine.py, research/README.md, tests/test_strategy_engine.py, .github/workflows/validate.yml, COORDINATION.md |
 | NBA model hypotheses and robustness protocol supplement | done | arena/d056c92a-zencoryx2 | `research/strategy-preregistration.md`, `COORDINATION.md` |
@@ -21,8 +25,9 @@
 | Kalshi Canvas React/TS terminal & verified Dec 16, 2026 NBA seed workspace (additive under `canvas-app/` + built `canvas/`) | done | arena/f7c87d64-zencoryx2 | `canvas-app/`, `canvas/`, `.github/workflows/canvas-ci.yml`, `README.md`, `.gitignore`, `COORDINATION.md` |
 | Kalshi demo market mapping + live tick capture + automated shadow-trading strategy tests with performance analytics | done | arena/c3fdb231-zencoryx2 | `data/kalshi_series_map.json`, `data/shadow_trades.json`, `data/shadow_performance.json`, `data/shadow_quotes.json`, `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `.github/workflows/shadow-trading.yml`, `leaderboard.html` (new files), additive nav links in existing pages (logged), `COORDINATION.md` |
 | Verification register and governance data (sources with verified flags, requirements tracker, open questions, limitations, flagged items, model assumptions) | done (data only) | arena/99129bbc-zencoryx2 | `docs/register/` | Data only; no shared HTML, navigation, pipeline or workflow touched. Owner of the site may render it. |
+| Correct exposed-key remediation state; remove tracked credential loader and require GitHub Actions secrets for authenticated demo flows | done (rotation pending operator; flagged) | arena/91447f64-zencoryx2 | `config/kalshi_demo_credentials.env`, `config/kalshi.json`, `.github/workflows/{kalshi-sync,paper-trade}.yml`, `tools/paper_trade.py`, `tools/demo_auth_gate.py`, `tests/test_demo_credentials.py`, `scripts/validate_site.py`, `.gitignore`, `README.md`, `review.html`, `COORDINATION.md` (security correction only) |
 | NBA Decision Lab: Kalshi demo client, two-estimator model layer, publication gates, sealed ledger, paper trading, 14-page provenance dashboard — **merged and live under `desk/`** | done | arena/b840ef08-zencoryx2 | `desk/**`, `.github/workflows/desk-{ci,refresh,probe}.yml`, this file (append-only entry) |
-
+| Browser-direct live Kalshi DEMO board (5 s CORS polls of the demo API: topics → events → markets, candlestick chart with 60s/15m/1h/6h/24h windows, order-book liquidity ladder, ≥$0.10 sharp-move annotations with official game/API/Canvas links, YES/NO resolution table) + fix root scheduled poller `src/poll_kalshi.py` to the verified V2 payload fields (`*_dollars`/`*_fp`) with series auto-discovery and resolution tracking | done — PR #66 merged `ccc88a7` | arena/49780710-zencoryx2 | `kalshi-live.html`, `kalshi-live.js`, `tests/test_kalshi_live.py` (new); `src/poll_kalshi.py`; additive `.kl-*` rules in `style.css`; additive link in `kalshi.html`; `kalshi-live.html` registered in `scripts/validate_site.py` + `tools/check_site.py`; `COORDINATION.md` |
 
 ## Session log (c3fdb231) — Kalshi mapping + shadow trading
 
@@ -259,12 +264,20 @@
   gates-closed state (cdn/stats endpoints blocked from runners), correctly visible and non-fatal; any other rc now
   fails the run. Pages build for the refresh commit ✓ (`49762818585`).
 
+## Session log (arena/e40797de-zencoryx2) — strategy hypothesis and forward test
+
+- Added `research/strategy-hypothesis-and-test-plan.md`: falsifiable market-anchored, two-estimator hypothesis; pre-tip decision cutoff, source/settlement requirements, held-out evaluation, multiple-testing controls, sample-size/promotion gates, and execution/stability challenges. This is research specification only; it does not alter frozen strategy registrations or authorize trading.
+- Live public-data shadow run: GitHub Actions run [49837955894](https://github.com/itchywonton558-del/Zencoryx2/actions/runs/49837955894) succeeded on this branch. Kalshi demo public market capture reported 58/58 markets and 58/58 order books; 1,172 new trade prints; 29 schedule-joined events / 58 team markets in the mapping; no signals, no simulated fills, no settled trades, and no demo orders. Performance remains **not evaluable** (zero settled trades). The workflow verifies the ledger chain and ran the unit suite successfully. This was unsigned public market polling and simulated strategy evaluation only, not authenticated demo account access.
+- Local validation: stdlib unittest suite 68 pass, 1 skipped (cryptography absent in system Python); isolated venv `tests/test_core.py` 19 passed, 1 skipped; Zencoryx site build and link/source checker passed (12 pages). Builder uses simulated fallback and mutates generated snapshots, so generated output was deliberately restored rather than publishing refreshed synthetic portfolio values.
+- Manual review flags remain: current repo records say the pasted demo credential is compromised; GitHub secret API returns 403; NBA schedule/scoreboard/stat feed access was previously blocked from runners. No authenticated orders were attempted. Use only a rotated key delivered through a protected secret store; do not retrieve or reuse the compromised key from Git history.
+
 #### Requests to other sessions
 
 - Root-navigation owners (final-integration rows above): please add one
   nav link to the new sub-site: `zencoryx/` (Zencoryx trading loop &
   dashboard). Not edited here to respect root `*.html` ownership.
 
+| Mission integration: canonical live Kalshi dashboard aggregating verified snapshots (interactive time-window price chart, depth, ≥$0.10 jumps), two-estimator disagreement headline, sealed pre-registration + hash-chained paper ledger, scheduled GitHub Actions refresh that fetches Kalshi demo public data in CI and places signed demo orders ONLY when repo secrets + ALLOW_DEMO_TRADES are present (never a committed key), executive summary / questions / suggestions / limitations pages | done (PR #68, merge c13aae6; live refresh run 49839442019 verified) | arena/80cab560-zencoryx2 | `mission/**`, `.github/workflows/mission-ci.yml`, `.github/workflows/mission-refresh.yml`, one additive nav link in `index.html`, additive `README.md` section, `COORDINATION.md` (this claim). Read-only use of committed data in `data/`, `desk/data/`, `zencoryx/data/`; no edits to root sub-sites owned by other sessions. |
 ## Session log (arena/d42f622d-zencoryx2) — End-to-End System & Integration
 
 - 2026-12-16 — Integration session : Verified, unified, and integrated full end-to-end NBA line origination, Kalshi simulated paper-trading, live interactive dashboard, rotation models, and tamper-evident ledger across all project surfaces:
@@ -298,7 +311,6 @@
 - **Verification performed:** `cd evidence && python3 -m pipeline.build_site` (11 pages, 17 SHA-256 ledger entries, 13 projections, 0 bets); `--verify-ledger` (`17/17 PASS`); Node WebCrypto SHA-256 check (`17/17 PASS` against embedded `#ledger-data`); `unittest discover -s tests -v` (`14/14 OK`, incl. ephemeral OpenSSL 3 Ed25519 sign/verify); `evidence/scripts/validate_site.py` (`11 pages, 437 data rows PASS`); `node --check evidence/assets/{app,charts}.js` (`OK`); root `scripts/validate_site.py` (`ALL PASS`, incl. repo-wide secret scan); root `tools/check_site.py` (`11 pages, failures=0`); `git diff --check` clean.
 - **PR #30 merged & Pages verified (2026-12-16T07:13:51Z):** https://github.com/itchywonton558-del/Zencoryx2/pull/30 merged to `main` at `6fd03c35c0dba6cd9d1903b7d1b73ad28ca20311`. `Evidence dashboard CI` passed on PR (`49741706916`) and `main` (`49741827362`). `Deploy static site to GitHub Pages` succeeded (`49741827347`) and `pages build and deployment` succeeded (`49741825581`). Live URLs fetched and verified intact: `https://itchywonton558-del.github.io/Zencoryx2/` (root unbroken) and `https://itchywonton558-del.github.io/Zencoryx2/evidence/` (plus `markets.html` SVG chart, 5 Q4 jumps, and 10-level orderbook). Pre-existing `Tests and site checks` failure (`49741827289`) remains strictly from PR #25's unused `import pytest` in `tests/test_nba_pipeline.py:2` (logged above; other 42 root stdlib tests pass). Follow-up commit also formats negative SVG jump labels as `-$0.13` instead of `$-0.13` in `evidence/assets/charts.js`.
 
-
 ### 2026-12-16 — Session `arena/63359614-zencoryx2` implementation log (live capture + dashboard)
 
 **Task (unchanged):** official live capture (Kalshi DEMO public REST + NBA injury PDFs + ESPN scoreboard) → site dashboard. Files touched by this session only: `pipeline/live_capture.py`, `.github/workflows/probe.yml`, `data/live-capture/**`, `vercel/**`, `dash.js`, `live.html`, `picks.html`, `portfolio.html`, `slate.html`, `review.html`, `suggestions.html`, `tools/build_site.py` (live/picks/portfolio/slate/suggestions templates), `scripts/merge_live_capture.py`, `src/nba_lab/build_pipeline.py` (live_capture merge only), `data/site_bundle.json` (`live_capture` key only), `COORDINATION.md`. No other session's files were modified.
@@ -319,3 +331,230 @@
 - **Vercel relay deployed (F-14) + schema fix:** project `zencoryx2-demo-relay` (team `vercx`, `prj_rlndvtoANjIkOchofNxzmHgcrZko`, root `vercel/`, linked to this repo, production branch `main`) created; env `KALSHI_BASE_URL`, `ENABLE_DEMO_TRADES=0` (plain) and `KALSHI_KEY_ID`, `KALSHI_PRIVATE_KEY`, `DEMO_RELAY_TOKEN` (sensitive). First deployments all ERROR: `vercel.json` schema validation rejected the extra `"note"` key that had been merged to main via PR #35 — fixed on this branch (`vercel/vercel.json`: `note` removed; the same rationale now lives only in this log and in `review.html` F-14). Redeploy is triggered by the merge of this fix to `main`.
 
 - 2026-12-16 (dbebf16d) — PR #12 merged (0bffa6e), Pages built, Tests workflow green on main. PR #21 (CDN fallback/rebase-push) and PR #28 (stage-wrapped diagnostics) merged. Refresh runs 49738598841/49739481941/49741199046: injury-PDF archiver verified on GH runners (8.8–9.3 MB artifacts); stats.nba.com connections reset from datacenter IPs (TLS EOF in manifest) so NBA feeds fail closed (0/6, bet LOCKED) — diagnostics now reliably land in data/status.json. Parallel sessions' agent-verified snapshots (data/standings_2026-12-16.json, team_stats_*, lab/, canvas-app/, src/nba_lab/) preserved and passing their validator + 42 tests. Remaining blockers unchanged: F-01 rotate pasted key; F-02 stats.nba.com datacenter block (use agent-verified snapshots / residential egress); F-03 Kalshi series mapping; F-06/F-07 owner decisions on Vercel/other connectors.
+
+## Session log (arena/49780710-zencoryx2) — browser-direct live board + root Kalshi demo poller fix
+
+- 2026-12-16T07:40Z — **Claim.** `live.html`/`dash.js` belong to `arena/63359614-zencoryx2` and `data/kalshi_series_map.json`/tick capture to `arena/c3fdb231-zencoryx2`; this session does not touch those. Lane: root scheduled poller `src/poll_kalshi.py` + a browser-direct live board. Why browser-direct: a runner probe with `Origin: https://itchywonton558-del.github.io` on `/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=1` returned `Access-Control-Allow-Origin: <the origin>` + `Cache-Control: public, max-age=5` (verified 2026-12-16T07:24Z), and a follow-up probe verified the demo API echoes ANY Origin (`example.com`, `localhost:8000`, preview host) on `/markets` (open+settled), `/events`, `/orderbook`, `/candlesticks` — all 200 with ACAO echo; no `OPTIONS` answer, so the page sends only CORS-simple GETs. So the static Pages page reads the official demo API itself every 5 s — no server, no credentials.
+- **Verified V2 payload shapes (runner probes, public, no auth):** `/markets?series_ticker=KXNBAGAME&status=open&limit=200` → 64 open markets (`status:"active"`, not `"open"`); keys `ticker, event_ticker, title, yes_sub_title, no_sub_title, status, result, yes_bid_dollars, yes_ask_dollars, yes_bid_size_fp, yes_ask_size_fp, last_price_dollars, previous_price_dollars, volume_fp, volume_24h_fp, open_interest_fp, open_time, close_time, occurrence_datetime, updated_time, rules_primary, rules_secondary`. `GET /markets/{ticker}` → `{market:{…}}`. `GET /markets/{ticker}/orderbook?depth=10` → `{orderbook_fp:{yes_dollars:[[price,count],…], no_dollars:[…]}}` ascending, best = last; `1 − best no bid` equals the row's `yes_ask_dollars`. `GET /series/{S}/markets/{ticker}/candlesticks?start_ts&end_ts&period_interval=1` → `{candlesticks:[{end_period_ts, volume_fp, open_interest_fp, price{close_dollars,…}, yes_bid{close_dollars,…}, yes_ask{close_dollars,…}}], ticker}`; pre-quote buckets carry the dummy `yes_bid 0.00 / yes_ask 1.00` → no mid. `GET /markets?series_ticker=…&status=settled` → finalized rows with `result: yes|no` and `settlement_value_dollars: "1.0000"|"0.0000"`. Five series verified live: `KXNBAGAME, KXNBATOTAL, KXNBASPREAD, KXNBAPTS, KXNBA2H`; event ticker shape `<SERIES>-<YYMONDD><AWAY><HOME>`.
+- **Live verification of the rewritten poller (GitHub runner, 2026-12-16T07:53Z):** `ok=True series=['KXNBAGAME'] markets_open=64 books=20 ticks_added=62 jumps=0 resolutions=400 errors=0 list_errors=0`; empty-book rows (0.00/1.00, e.g. stale `26DEC15DENPOR`) stored with `mid: null` — nothing invented. Root cause of main's empty `data/ticks.json` after refresh run `49750985180` (which succeeded): the old poller treated `series_tickers: ["KXNBAGAME"]` as market tickers, and read non-V2 field names (`volume`, `open_interest`, `subtitle`).
+- **Post-rebase verification (PR #66, 2026-12-16T15:50–16:00Z):** rebased onto main `361dcb8` then `938fd27`; COORDINATION.md resolved by keeping main's curated board + re-adding only this claim row/log; `style.css` conflict resolved by keeping main's legacy-compat block and appending `.kl-*`; `src/poll_kalshi.py` kept as the full V2 rewrite (handles both map key shapes). Local: `python3 -m unittest discover -s tests` → Ran 86 tests OK (skipped=1); `scripts/validate_site.py` → 10 pages ALL PASS; `tools/check_site.py` → checked 13 pages, failures=0; `git diff --check` clean; jsdom headless render of `kalshi-live.html` against probe-shaped payloads passes; offline poller run with the populated map fails closed (`ok:false`, nothing inferred). PR CI: `test` ✓, `validate` ✓ (the `Vercel` preview check fails repo-wide on unrelated PRs — no `vercel/**` files in this PR).
+- **Irregularity (carried from the `evidence/` audit, re-confirmed on the runner):** the demo exchange's `finalized` can precede official NBA finals (e.g. `KXNBAGAME-26DEC17PORIND-IND` `yes` with close 2026-12-15T01:16:40Z) and a stale open `KXNBAGAME-26DEC15DENPOR` lingers. The board labels `result` as the demo exchange's own field, shows `rules_primary` verbatim, links the official NBA game page for reconciliation (join from `data/schedule_rolling_slate.json`), and never feeds ledger/settlement logic.
+
+## Session log (arena/b5573090-zencoryx2) — Forensic Kalshi×NBA Audit, Leak-Free Walk-Forward Quant Lab, Secret-Scan Tightening
+
+- **Status:** `merged & live-verified` (2026-12-16)
+- **PR #78 MERGED:** https://github.com/itchywonton558-del/Zencoryx2/pull/78 (merge commit `7a70467d7647fd80d635fc55fd93ef6713912047`, merged `2026-12-16T16:02:23Z`). Checks passed: `mission` (16s), `test` (14s), `validate` (11s), `verify` / `quant-ci` (14s). External `Vercel` preview check failed on repo-wide hobby build-rate-limit (no `vercel/**` changes in PR #78).
+- **GitHub Pages deploy verified:** `Deploy static site to GitHub Pages` run `49840609538` = `completed/success`; Pages API `status: built` (`2026-12-16T16:02:57Z`). Live pages fetched and verified at https://itchywonton558-del.github.io/Zencoryx2/quant/ and https://itchywonton558-del.github.io/Zencoryx2/quant/audit.html.
+- **Note on `scripts/validate_site.py`:** PR #70 (`18f0869`) merged just prior and already reduced `SECRET_ALLOWLIST` to `{".env"}`; merge resolution kept `origin/main`'s version verbatim.
+- **Verification on merged tree:** `validate_site.py` ALL PASS (10 pages, 30 teams, ledger, secret scan), `tools/check_site.py` 13 pages / 0 failures, `quant/scripts/check_site.py` 9 pages / 0 broken links / 0 CDN deps / 0 row-link gaps / 0 secrets / ledger OK, `tests/` 89 OK (1 skip: no `cryptography`), `mission/tests/` 16 OK, `quant/tests/` 14 OK.
+- **Branch:** `arena/b5573090-zencoryx2` (single fixed working branch per session environment; rebased/ff-merged onto `origin/main`).
+- **Scope (non-overlapping):** `quant/**` (new additive zero-CDN sub-site + Python 3.11+ stdlib pipeline + frozen pre-registrations + tamper-evident SHA-256 ledger + dry-run/fail-closed demo executor + tests + site/link/secret checker), `.github/workflows/quant-ci.yml`, `index.html` (one additive nav link to `quant/index.html`), `COORDINATION.md` (append-only).
+- **Focus:** No other session has cross-checked `data/kalshi/settled_series_KXNBAGAME.json` (2,657 markets) against `nbaref/data/results.json["verified"]` (383 official finals), identified the exact `2026-12-02` Kalshi demo regime shift & asynchronous last-print overround that invalidates `H1_report.md`'s close-price discovery cell, run a strictly pre-tip expanding-window two-estimator walk-forward backtest over all 383 verified box scores (`nbaref/data/box/*.json`) with date-block bootstrap + Holm correction + LOO sensitivity + execution stress tests, or priced real measured-`rho` parlays from `nbaref/data/prop_correlations.json` (`n=6,204`) alongside a unified governance/connectors/limitations/questions/review surface.
+
+- **PR #66 merged + Pages verified (2026-12-16T15:55Z):** https://github.com/itchywonton558-del/Zencoryx2/pull/66 merged to `main` at `ccc88a7`. Checks: `Tests and site checks` ✓ (unittest 86 + check_site 13 pages), `Validate dashboard, models, ledger & secrets` ✓, `live-capture` ✓. The `Vercel` preview check failed on a Vercel account build-rate limit (also seen on unrelated PR #67) — no `vercel/**` files in this PR. Pages deploy run `49838794480` = success; live page fetched and verified at https://itchywonton558-del.github.io/Zencoryx2/kalshi-live.html — it rendered live demo-API prices (polled timestamp on page, 551 one-minute candle buckets, 13 Dec-16 events with 2 markets each) with Kalshi market links, demo API payload links, and official NBA game links per row.
+## Session log (arena/e1b83b70-zencoryx2) — credential-scan hardening
+
+- **Scope completed:** `config/kalshi_demo_credentials.env`, `scripts/validate_site.py`, `kalshi/test_client.py`, `tests/test_credential_hygiene.py`, and this log only.
+- Removed the previously tracked demo API key ID from the working config and left both credential fields blank. The config now explicitly says a credential was exposed in public Git history and must be revoked/rotated before authenticated activity resumes. No live credential is stored in the working tree.
+- Removed `config/kalshi_demo_credentials.env` and `kalshi/test_client.py` from the credential scanner's allowlist. Only local `.env` remains exempt because it is gitignored and not published. The signing test description now correctly says it uses a generated throwaway Ed25519 key unless an environment key is intentionally supplied; it no longer claims to validate the account key.
+- Added synthetic regression tests that ensure an apparent private-key marker in `kalshi/test_client.py` is detected, the ignored local `.env` remains excluded, and the tracked config has blank credential fields. Test fixture marker is assembled at runtime to avoid itself matching the source scan.
+- **Verification on the integrated branch:** project venv `python -m unittest discover -s tests -v` — 89 tests pass, 0 skipped (including Ed25519 signing); credential-focused tests 3/3; `scripts/validate_site.py` passes (10 pages, 30-team provenance, ledger, secret scan); `tools/check_site.py` passes (13 pages); isolated Zencoryx build succeeds (12 pages) and `tools/check_links.py` passes (all internal links resolve, external links are on the official allowlist, every data row is source-linked). `git diff --check` clean. The system Python initially lacked `cryptography`; project dependencies were installed in the venv, matching the Pages workflow's installation step.
+- **Irregularities / manual review:** current workspace fixes cannot remove credentials from historical Git commits. The previously exposed key must be revoked/rotated before authenticated demo-account reads or orders; no demo orders were submitted in this session. GitHub Actions secrets could not be written from this session, so automated signed demo trading remains blocked until a new secret is provisioned through an authorized GitHub route. No claim is made that any strategy is profitable.
+- **Official reference for manual review:** Kalshi API keys documentation: https://docs.kalshi.com/getting_started/api_keys . Link is retained as the official review target; external Kalshi hosts were not fetched from this GitHub-restricted session.
+- **Rebase conflict log:** the first `git pull --rebase origin main` hit add/add conflicts across the shallow snapshot because Git history was depth-limited; it was aborted without staging or dropping work, then history was unshallowed. The retry rebased this task onto the updated main and conflicted only in `COORDINATION.md`; the resolution retained the complete main-side `arena/49780710` browser-direct board/poller log and this credential-hardening entry. Other task files merged automatically. No unrelated files or data were removed.
+- **Follow-up rebase conflict log:** while refreshing this PR after main advanced through PR #66, `COORDINATION.md` conflicted again because main appended the #66 merge/deploy record. Kept that full record and this session's log; no code/data files conflicted. PR #66's record confirms Pages deployed successfully, while the Vercel build-rate-limit check remains external to this repo change.
+
+## Session log (arena/80cab560-zencoryx2) — Mission integration: MERGED + live-verified
+
+- **PR #68 MERGED** (https://github.com/itchywonton558-del/Zencoryx2/pull/68, merge commit `c13aae6`): canonical `mission/` live dashboard + frozen M1–M5 pre-registrations + hash-chained paper ledger + `mission-ci` / `mission-refresh` workflows. Merged through 2 rounds of main merges (COORDINATION.md union; volatile `data/live-capture/*` + `data/site_bundle.json` taken from main). PR checks on the merged head: `mission` ✓, `test` ✓, `validate` ✓. Vercel check fails repo-wide on hobby build-rate-limit (pre-existing, unrelated; GitHub Pages is canonical).
+- **GitHub Pages deploy CONFIRMED** for the merge commit: `Deploy static site to GitHub Pages` run `49839160366` = success; Pages API status `built`, https://itchywonton558-del.github.io/Zencoryx2/ (mission at `/mission/`).
+- **Live end-to-end proof (run `49839442019`, SUCCESS):** dispatched `mission-refresh.yml` on main — Kalshi demo public API reachable from Actions: 62 KXNBAGAME markets (HTTP 200), candlesticks for 24 tickers. Workflow committed `a474c7f`: `live_snapshot.json` + rebuilt `dashboard.json` (4,204 price points, 79 jumps ≥$0.10) + 5 new live paper signals (23 OPEN total, 0 settled, bet surface still LOCKED — gates working as designed). Signed branch honestly reported `secrets_missing`: `gh secret list` returns HTTP 403 for this token (same as prior sessions) and the chat-pasted demo key is treated as compromised — **owner action: rotate the key in Kalshi demo, set repo secrets `KALSHI_DEMO_KEY_ID`/`KALSHI_DEMO_PRIVATE_KEY`, then dispatch mission-refresh with `enable_demo_trades=true` for the first capped (≤10 contracts, M3 YES-side, ≥7c edge) signed demo order.** Until then all fills are labelled paper-simulated and never pooled with demo fills.
+- **Correction recorded:** an earlier draft of the mission Limitations text stated no Zencoryx2 Vercel project exists; connector verification (`list_projects` search `zencoryx2`) showed project `zencoryx2-demo-relay` (prj_rlndvtoANjIkOchofNxzmHgcrZko, root `vercel/`) created by a parallel session with server-side env vars, but latest deployments in ERROR (schema fix merged via PR #65; redeploy on next main push unverified at time of writing). Text corrected in `mission/content.json` + `mission/README.md` before merge.
+- **Verification:** 16 mission tests OK; root suites OK on merged main (incl. new `tests/test_credential_hygiene.py` from PR #70); `validate_site.py` ALL PASS (10 pages); `tools/check_site.py` 13 pages 0 failures; jsdom render verified locally; ledger chain OK (18 entries at merge, 23 after first live refresh).
+- **Open items for owner review (non-blocking, on mission Review section):** key rotation + secret setting (above); Vercel relay deployment health; KXNBATOTAL strike mapping (M4 blocked); rho measurement ≥30 settled pairs (M5 blocked); jump-cause attribution (UNVERIFIED by design).
+- **PR / merge / Pages record:** PR #70 (https://github.com/itchywonton558-del/Zencoryx2/pull/70) merged to `main` at `18f08696d48d3a799fb11dbf0d9ba9ecd9e50c6b` on 2026-12-16 15:57:32 UTC. The `test` and `validate` GitHub checks passed. Pages workflow run `49839516322` completed successfully (build and deploy); GitHub Pages API reports `status: built` for `https://itchywonton558-del.github.io/Zencoryx2/`.
+- **External check / deploy caveats:** the Vercel PR check failed with its account build-rate-limit URL even though this patch has no Vercel files; it cannot be repaired through this GitHub-only scope. It was non-blocking for merge. GitHub Pages emitted a Node.js 20 deprecation warning for existing `actions/*@v4/v5` workflows; deployment itself succeeded and action upgrades are a separate maintenance task.
+- **PR-record rebase conflict log:** while preparing the follow-up coordination-only PR, main had advanced with the mission PR #68 merge record. Kept its entire session log and appended the PR #70 verification record; no other files conflicted. The conflict is resolved without dropping main's work.
+### Security remediation log — session `arena/91447f64-zencoryx2`
+
+- Removed the key-id entry from `config/kalshi.json` and made both scheduled workflows stop sourcing the tracked credential template. The parallel credential-hygiene change already in main keeps `config/kalshi_demo_credentials.env` as a blank template; this session preserved that file and its tests, while ensuring no workflow reads it. Removed tracked-path secret-scan exceptions (retaining only the repository's local gitignored `.env` exception) and corrected `.gitignore`/README/review claims that had implied the private key was absent from Git history.
+- Verified using GitHub's commit API that commit [`04f119508accf885af0b1ff2c64330f4ba24c48d`](https://github.com/itchywonton558-del/Zencoryx2/commit/04f119508accf885af0b1ff2c64330f4ba24c48d) contains the credential file; fetched the historical file through GitHub's Contents API and checked in-memory that it held a PEM marker and a nonempty private-key assignment. The key material was not printed or copied into this log. Removal from the working tree does **not** erase historical Git objects.
+- `kalshi-sync` and `paper-trade` now load `KALSHI_API_KEY_ID` / `KALSHI_PRIVATE_KEY` only from GitHub Actions secrets; absent credentials leave public market collection available but authenticated calls/orders unavailable. `tools/paper_trade.py` also gates demo order placement on both configured signing credentials, regardless of the strategy config toggle. Automated ordering remains enabled only for the existing fail-gated demo strategy after valid rotated secrets exist.
+- Updated `review.html` with the accurate exposure state, inability to revoke from this session, rotation requirement, and official links: [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys) and [GitHub Actions secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions).
+- Verification: `python -m unittest discover -s tests` (including three new credential-safety regressions); `python3 scripts/validate_site.py`; `python3 tools/check_site.py`; Python compilation of changed modules; `git diff --check`. No Kalshi requests or demo trades were made with the compromised key. Rotation/replacement-secret provisioning is still pending and is flagged for manual review because this session cannot safely revoke credentials or configure repository secrets.
+
+- **Parallel-task/rebase handoff (arena/91447f64-zencoryx2):** rebasing this PR onto `origin/main` at `a474c7f` exposed a credential-hygiene change from `arena/e1b83b70-zencoryx2`. Kept that session's blank credential template, `.env`-only local scanner exception, tests, and full coordination log; retained this session's additional workflow-secret sourcing and HTTPS-demo-host order gate. Resolved coordination and validator conflicts as a union/preservation, not by dropping either task. The key is still compromised until revoked/rotated; no credential is used here.
+- The branch's scheduled paper-trade run produced commit [`5bf3a02`](https://github.com/itchywonton558-del/Zencoryx2/commit/5bf3a026ade38bd49c4cd3a81c9c984117b99d77) while this PR was open. Its committed artifacts report 0 strategy signals, 0 trade rows, and a balance error object (not an authenticated balance); no order was placed. The commit was cherry-picked after rebasing so the run record is preserved.
+## CLAIM — session `arena/b8a44c75-zencoryx2` (2026-12-16, UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Integration pass: (a) machine-verified source verification register + rendered verification page, (b) SK5 pre-registered calibration strategy so the automated shadow loop produces real settled trades instead of 0 forever, (c) connected-tool limitations section, (d) executive summary refresh, (e) PR → merge → Pages deploy verification | in progress | arena/b8a44c75-zencoryx2 | `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `strategies/prereg/SK5_*.json`, `scripts/verify_sources.py` (new), `data/verification.json` (new), `tools/build_verification_page.py` (new), `verification.html` (new), `connections.html`, `index.html`, `suggestions.html`, `review.html`, `style.css`, `.github/workflows/verify-sources.yml` (new), `COORDINATION.md` |
+
+- **Not touched (owned or in flight elsewhere):** `dash.js`, `live.html`, `kalshi.html`, `kalshi-live.*`, `data/live-capture/**`, `data/site_bundle.json`, `scripts/validate_site.py`, `tools/check_site.py`, `src/poll_kalshi.py` (PR #66 open from `arena/49780710-zencoryx2`); `canvas-app/`, `canvas/` (f7c87d64); `desk/**` (b840ef08); `evidence/**` (20999152); `zencoryx/`, `site/**` (a5a7472a); `nbaref/**` (ccf111af); `lab/**` (4716ed14); `arena/**`.
+- **Claim conflict rule:** if any other session has claimed a file in this scope, this session yields and logs the request rather than editing.
+
+## Session log (arena/b8a44c75-zencoryx2) — integration pass, 2026-12-16 16:0x UTC
+
+**Scope touched:** `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `strategies/prereg/SK5_*` (new) +
+`REGISTER.json`, `.github/workflows/shadow-trading.yml`, `.github/workflows/verify-sources.yml` (new),
+`scripts/verify_sources.py` (new), `tools/build_verification_page.py` (new), `verification.html` (new),
+`data/verification.json` + `data/verification_summary.txt` (new), `connections.html`, `index.html`,
+`review.html`, `suggestions.html`, `leaderboard.html`, nav links in root `*.html`, this file.
+No other session's in-flight files (`dash.js`, `live.html`, `kalshi.html`, `kalshi-live.*`,
+`data/live-capture/**`, `data/site_bundle.json`, `scripts/validate_site.py`, `tools/check_site.py`,
+`src/poll_kalshi.py`) were edited — PR #66 owns those.
+
+### The headline: the automated loop now produces real, tracked simulated trades
+
+Every prior session reported **0 trades**. The reason was not a bug: SK1–SK4's frozen thresholds were never
+crossed on demo books, and H1b (the only forward pre-registration with a measured edge) needs
+`data/projections.json` + a depth-50 gate that a demo book cannot satisfy. So a new **pre-registered forward
+arm, `SK5_FAV_LONGSHOT_CALIBRATION`**, was frozen and hash-registered *before its first fill*:
+
+- signal = buy the **favourite** side when the longshot side is executable at ≤ $0.15, ≥ 2h before close,
+  favourite price ≤ 0.93, **1 contract**, ≤ 4 open positions, EV gate after taker fee;
+- the 0.15 threshold was already measured in `data/backtest_h1.json` (n=344 settled KXNBAGAME markets;
+  longshot side settled YES 2.91% at a mean price of 4.37%; BUY-NO net ROI +3.62c/contract, net z=+2.711)
+  **before** the pre-registration was written — that is disclosed in the file and cannot validate itself;
+- reputation cost if wrong: it is labelled a forward arm with kill criteria, it can never stand in for H1b's
+  publication gate, and its prior is declared in-sample.
+
+Run `49839182548` (2026-12-16T15:56:42Z) produced the **first two real simulated fills** in this repo:
+`KXNBAGAME-26DEC16MILHOU-MIL` NO @ 0.89 and `...-HOU` YES @ 0.89, 1 contract each, hash-chained ledger
+(`chain_head 89ee79f02a44…`), balance $998.2062 of $1,000. `data/shadow_run_status.json` records exit 0.
+
+### Defect the first run exposed, and how it was handled
+
+Those two fills are the **same outcome** (HOU wins) expressed on complementary tickers. `execute()` deduped per
+ticker, not per event, so a 1-contract rule became 2 contracts on one result. Handling, in order:
+
+1. The frozen parent pre-registration was **not edited** (editing it would void every SK5 trade under its own
+   kill criterion).
+2. Addendum **`SK5-ADD-01`** was written and hash-registered at 15:58Z, disclosing the two fills, the defect,
+   the new `dedupe_by_event` rule (`rule_version` stamped on every later fill), and the fact that the parent's
+   hand-typed `frozen_at` (16:35:00Z) is **later than the first fill** and therefore wrong.
+3. Pre-registration ordering is still carried by git: commit `bba9c85` (15:55:56Z) contains the file and its
+   REGISTER hash, 46 s before the fill at 15:56:42.981Z.
+4. Live re-verification of the dedupe rule did not occur in run `49839654536` because both tickers were already
+   open (`open_position_exists` ×2); the rule is covered by 2 new unit tests and will be exercised on the next
+   fresh event. Say so rather than implying it was proven live.
+
+### Also fixed
+
+- `shadow-trading.yml` ran the trader with `continue-on-error: true` — a crash produced a green run and a stale
+  report. The exit code is now recorded in `data/shadow_run_status.json`, committed with the data, and a final
+  step fails the run if it is non-zero (verified green on run `49839654536`).
+- `connections.html` contained claims that were **not true**: non-existent Vercel projects, "authenticated"
+  Kalshi status, and "key never committed" (it was, PR #51, and later scrubbed). Rewritten from this session's
+  measurements with an evidence column and a limitations log INT-01…INT-07.
+- Every root page now links `verification.html`; `scripts/validate_site.py` is ALL PASS with an HTTPS source
+  link on every new static table row.
+
+### Measurement of the connected tools (re-checked this session, not restated)
+
+`vercel` → **enabled** (project `zencoryx2-demo-relay` exists with `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`/
+`DEMO_RELAY_TOKEN` as sensitive env vars, but every deployment is `readyState: ERROR`; `ENABLE_DEMO_TRADES=0`).
+`supabase`, `linear`, `notion`, `google_docs`, `google_sheets` → **disconnected** (each queried twice today).
+`gh secret list` / `gh secret set` → **HTTP 403 Resource not accessible by integration**. Sandbox egress:
+`github.com`, `api.github.com`, `codeload.github.com`, `registry.npmjs.org`, `pypi.org`,
+`files.pythonhosted.org` only — so Kalshi/NBA/Vercel/github.io are verified only through Actions artifacts.
+
+### Verification performed on this branch
+
+- `python3 -m unittest discover -s tests` → **78 tests OK** (1 skipped) — includes 10 new SK5/addendum tests.
+- `python3 scripts/validate_site.py` → **ALL PASS** (9 pages, ledger chain, secret scan).
+- `python3 tools/check_site.py` → **12 pages, 0 failures**.
+- `python3 scripts/verify_sources.py --strict` → critical files all verified (203 files scanned,
+  103,397 row-level records, 2,794 rows on official hosts, 31 files unverified and listed).
+- `node --check` on every inline script; jsdom headless render of `index`, `review`, `leaderboard`, `live`,
+  `picks`, `portfolio`, `slate` against the committed JSON — data fills, no JS errors (jsdom lacks a canvas
+  backend, so chart paint itself is not covered headlessly).
+- Live: Actions runs `49839182548` (fills), `49839654536` (dedupe build, exit-code gate green).
+
+### Flagged for review (does not block the merge)
+
+F-23 wrong `frozen_at` timestamp · F-24 duplicated outcome on the first fills · F-25 31 unverified data files
+(source register) · F-26 no authenticated demo order can be placed from this environment · F-27 two paper
+books disagree (`data/paper.json` vs `data/shadow_trades.json`) · F-28 SK4 points against the measured bias.
+All six are published on `review.html#integration-pass` with evidence links.
+
+- **PR #69 merged and Pages verified (session `arena/91447f64-zencoryx2`):** https://github.com/itchywonton558-del/Zencoryx2/pull/69 merged with merge commit `781cc2917d96177b3061c24be871f74f64950c67` at 2026-12-16T16:02:28Z. GitHub `test` and `validate` passed on the final PR head; the Vercel status check failed with the account build-rate-limit URL (non-blocking and outside this GitHub-only scope). `Deploy static site to GitHub Pages` run `49840628987` and `pages build and deployment` run `49840626808` both succeeded; Pages API subsequently reported `built` at https://itchywonton558-del.github.io/Zencoryx2/. Existing Node.js 20 deprecation warning is non-blocking. Current paper artifacts show 0 signals, 0 trade records, and no authenticated balance; the exposed key was not used and no demo order was placed.
+
+---
+
+## Task rows — session `arena/313b540d-zencoryx2` (branch `arena/313b540d-zencoryx2`, base `361dcb8`)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Integrity repair: real pre-registration hashes + derived (not asserted) validation gates; remove fabricated market anchor and hard-coded rotation strings from the line origination path | done (PR #74) | arena/313b540d | `src/tamper_ledger.py`, `src/line_originator.py`, `tests/test_integrity_repair.py`, `COORDINATION.md` |
+| New verified line-origination engine + strategy competition + live board site under `origination/` (own data namespace `data/origination/`) | done (PR #74) | arena/313b540d | `origination/**`, `tools/origination_build.py`, `tools/origination_refresh.py`, `tests/test_origination.py`, `data/origination/**`, `COORDINATION.md` |
+| Refresh + ship workflow for the above (schedule + dispatch + PR checks; verifies Pages deploy by fetching the live URL) | done (PR #74) | arena/313b540d | `.github/workflows/origination.yml`, `COORDINATION.md` |
+| Additive navigation entry to the new section from the root landing page + final PR/merge/Pages verification record | done (PR #74) | arena/313b540d | `index.html` (one nav link only), `COORDINATION.md`, PR records |
+
+Scope discipline: no other session's `desk/**`, `nbaref/**`, `zencoryx/**`, `lab/**`, `evidence/**`, `canvas-app/**`, `data/*.json` (root files) or `scripts/validate_site.py` are modified. Inputs are read **read-only**.
+
+### Session log (arena/313b540d-zencoryx2) — integrity repair + origination desk
+
+**Delivered:** a new verified-data origination section at `origination/` (13 pages, static,
+GitHub Pages compatible) plus repairs to the fabricated paths it depends on. Root navigation
+gained one additive link per page (`Origination Desk`); no other session's page content was
+edited.
+
+**Verification performed (all reproducible locally):**
+- `python -m pytest tests -q` → **126 passed** (14 new origination tests, 9 new integrity-repair
+  tests, rewritten `tests/test_nba_pipeline.py` that asserts against official artifacts instead
+  of literals).
+- `python tools/origination_check.py` → 13 pages, 0 errors, 1 warning (quote freshness — the
+  newest committed capture is ~8 h old, which is true and printed on the page).
+- `python scripts/validate_site.py` → ALL PASS; `python tools/check_site.py` → 0 failures.
+- `python tools/origination_build.py` → 13 slate games, 26 candidates, **0 eligible**, 0 sealed,
+  0 settled, ledger chain ok, gates: `quote_freshness` closed (480 min old vs 30 min limit).
+
+**Irregularities found and repaired** (each published on `origination/review.html` with a source
+link): F-31 placeholder pre-registration hashes (`sha256("")`) and asserted gate metrics in
+`src/tamper_ledger.py` → computed from the frozen spec + build-failing audit; F-32 fabricated
+sealed picks (game IDs 0022600408/09/12/13, invented quarter scores) → ledger starts empty,
+settlement refuses unverified finals; F-33 hard-coded team records/ratings and a non-existent
+"Dec 16 slate" in `src/nba_pipeline.py` (CLE 23-5 vs official 10-16) → verified loader over
+`nbaref/data/*`; F-34 manufactured market anchor (`blend*0.95+0.2`) → withheld without a measured
+closing-line log-loss; F-35 hard-coded rotation sentences → minutes-weighted rotation × official
+injury report; F-36 HCA literal 58.2 %/+2.85 enforced by a test → pinned to measured 50.92 %/+1.36;
+F-37 invented trades and synthetic P&L in `src/run_pipeline.py` → rewritten, writes only computed
+output.
+
+**Flagged, not fixed (owner action):** F-38 the demo Ed25519 key pasted in chat still needs
+rotation; F-39 zero `event=schedule` runs exist repo-wide (818 total runs) so freshness depends on
+dispatch/push; F-40 `gh secret set` is 403 for this token, so no authenticated demo call and no
+order placement (everything is simulated at quoted prices and labelled paper).
+
+**Inputs consumed read-only:** `nbaref/data/*` (official snapshot built 2026-12-16T07:38:31Z,
+3/3 gates pass), `data/live-capture/kalshi_nba_markets.json` (1 180 demo
+quotes captured 07:54:40Z), `desk/data/series.json` (641 candlestick points). No `desk/`,
+`zencoryx/`, `lab/`, `evidence/`, `canvas-app/` or root `data/*.json` file was modified except
+`data/dashboard_data.json`, which was regenerated by the rewritten `src/run_pipeline.py` to remove
+the fabricated portfolio.
+
+**New files:** `origination/**` (site + engine + README), `tools/origination_{refresh,build,site,check}.py`,
+`src/verified_data.py`, `tests/test_origination.py`, `tests/test_integrity_repair.py`,
+`data/origination/**`, `.github/workflows/origination.yml`.
+
+**Modified files (own scope):** `src/nba_pipeline.py`, `src/line_originator.py`,
+`src/tamper_ledger.py`, `src/run_pipeline.py`, `tests/test_nba_pipeline.py`, `data/dashboard_data.json`,
+`.github/workflows/validate.yml` (adds the pytest install its unittest step already required),
+root `*.html` (one additive nav link each), `COORDINATION.md`.
+---
+
+## Session log (`arena/f937be60-zencoryx2`) — credential fail-closed remediation
+
+- 2026-12-16 — Read the coordination board before work, claimed the credential remediation scope, committed/pushed the claim first (`e9402b6`), and stayed on the required current branch. Rebase replayed the claim as `eba6cd6` on the current integrated branch. No other session-owned code was discarded.
+- Retained `config/kalshi_demo_credentials.env` only as an empty template (both key fields blank); workflows no longer source it, and `.gitignore` protects future local copies. Removed scanner exceptions for this config and test fixture; only the gitignored local `.env` exception remains. The private key is absent from current tracked content, but earlier public Git history is not rewritten. Existing repo audit/coordination records document historical exposure and prior authenticated demo use; key revocation/rotation is unknown and remains critical.
+- Changed `kalshi-sync` and `paper-trade` to read only `KALSHI_API_KEY_ID` and `KALSHI_PRIVATE_KEY` from GitHub Actions Secrets and pin `KALSHI_BASE_URL` to `https://external-api.demo.kalshi.co/trade-api/v2`. Workflows never print secret values. Public Kalshi reads may run without secrets, but authenticated endpoints cannot.
+- Retained the existing `tools/demo_auth_gate.py` order guard from the main branch (strategy toggle + both credentials + HTTPS + exact demo API host/path). This session added fail-closed status diagnostics to the sync/trade workflows and an explicit blocked-reason/status label to paper-trade records; no duplicate guard module was kept.
+- Corrected current-state security statements in the executive summary, requirements register, Q&A, root Flagged for Review, tool limitations, Canvas review register, and verification report. Added an explicit credential-risk row to the Zencoryx Flagged for Review builder and rebuilt the static output.
+- `gh secret list --repo itchywonton558-del/Zencoryx2` returned **HTTP 403: Resource not accessible by integration**. Replacement-secret presence is therefore unknown. No Actions secret was written, no live Kalshi request was made, and no demo order was attempted; the exposed key must not be reused. This task is marked done only for repository-side remediation; account rotation and secret provisioning remain flagged.
+- Final verification after rebasing on `main` at `eb2e809` (including the NBA pipeline integration): `unittest discover -s tests` **92 passed**; `pytest tests -q` **150 passed**; standalone Ed25519 tests **9 passed** (generated throwaway key); `scripts/validate_site.py` passed; `tools/check_site.py` passed; Canvas `npm run build` + `npm run verify` passed (secret scan 0 hits; static site verification passed); Zencoryx build + `tools/check_links.py` passed (12 pages, internal links resolve, external official-source allowlist and row-source checks pass); `git diff --check` clean.
+- **This branch's rebase conflict log:** `origin/main` advanced through PR #70 while this branch was in flight. Conflicts occurred in `COORDINATION.md` (preserved the full incoming task row/log and added this branch's distinct workflow/order-guard task), `config/kalshi_demo_credentials.env` (kept upstream's blank template rather than deleting it, because its existing hygiene test requires it), `kalshi/test_client.py` (resolved to generated-only throwaway keys), and `scripts/validate_site.py` (kept the local ignored `.env` exception while removing all tracked credential/test exceptions). Updated tests and docs to match the retained blank template. No incoming session work was discarded.
+- **Subsequent rebase conflict log:** main advanced through PRs #78/#79 and the latest data refresh while this branch was open. Conflicts occurred in both Kalshi workflows, `.gitignore`, `tools/paper_trade.py`, `COORDINATION.md`, `README.md`, and `review.html`. Preserved the incoming `tools/demo_auth_gate.py` integration (HTTPS + demo host/path guard), secret-only workflow env, blank credential template, and the full `arena/91447f64` security audit; combined its more directly verified historical-commit finding with this session's GitHub secret-list 403 status, and retained our explicit workflow authentication diagnostics. The duplicate guard/tests were dropped in favor of the upstream guard and its regression suite. No main-side work was discarded.
+- **Final rebase conflict log:** main advanced through PR #82 during the final verification cycle; only `COORDINATION.md` conflicted. Retained the complete incoming `arena/91447f64` PR #69 merge/Pages record and this branch's verification/limitations log. Tests were rerun on the resulting base (`9736792`) and passed.
+- Official references for manual review (not live-fetched from this sandbox): [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys), [Kalshi demo environment](https://docs.kalshi.com/getting_started/demo_env), [GitHub Actions encrypted secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions), and [Kalshi demo REST API](https://external-api.demo.kalshi.co/trade-api/v2). Outbound source access is restricted here, so references are provided without claiming live endpoint verification.

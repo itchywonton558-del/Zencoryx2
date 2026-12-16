@@ -1,0 +1,61 @@
+{
+  "bet_surface": "LOCKED",
+  "passed": 4,
+  "total": 8,
+  "gates": [
+    {
+      "gate": "G1 \u00b7 Provenance & SHA-256 manifests",
+      "value": "383/383 verified finals",
+      "threshold": "100% official URLs",
+      "pass": true
+    },
+    {
+      "gate": "G2 \u00b7 Tamper-evident SHA-256 ledger",
+      "value": "18 entries OK",
+      "threshold": "0 hash breaks",
+      "pass": true
+    },
+    {
+      "gate": "G3 \u00b7 Pre-registration frozen pre-tip",
+      "value": "5/5 frozen",
+      "threshold": "All hashed before tip",
+      "pass": true
+    },
+    {
+      "gate": "G4 \u00b7 Luck-band gate enforced",
+      "value": "PHI (+2.07) refused",
+      "threshold": "Refuse |z| >= 2.0",
+      "pass": true
+    },
+    {
+      "gate": "G5 \u00b7 Forward T-60m sample size",
+      "value": "0 forward picks",
+      "threshold": ">= 100 settled forward",
+      "pass": false
+    },
+    {
+      "gate": "G6 \u00b7 Beats market OOS (95% block CI)",
+      "value": "Close-price only*",
+      "threshold": "CI < 0 on T-60m asks",
+      "pass": false
+    },
+    {
+      "gate": "G7 \u00b7 Fee-adjusted net ROI > 0",
+      "value": "0 settled live/paper",
+      "threshold": "> 0\u00a2 net & Holm p<0.05",
+      "pass": false
+    },
+    {
+      "gate": "G8 \u00b7 Rotated demo secret & relay ready",
+      "value": "Old key exposed (QF-01)",
+      "threshold": "Rotated + ALLOW_DEMO=1",
+      "pass": false
+    }
+  ],
+  "ledger_verify": {
+    "ok": true,
+    "entries": 18,
+    "head_hash": "b300404283bc996e51e8e3dfee5c76d77f93b4e8b9d549bced602c1b3b5ab747",
+    "problems": []
+  }
+}

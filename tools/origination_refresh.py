@@ -1,0 +1,346 @@
+"""Normalise / fetch Kalshi demo quotes for the origination engine (public data only).
+
+Two modes
+---------
+``--from-capture``
+    Normalise the committed Actions capture in ``data/live-capture/`` into
+    ``data/origination/market_quotes.json``. Used by the authoring sandbox (which
+    has no outbound network) and by unit tests. The capture's own
+    ``captured_at_utc``, REST base URL and per-market source URLs are preserved.
+
+default (network)
+    Fetch open NBA markets + order books straight from the Kalshi **demo** REST
+    API (``https://external-api.demo.kalshi.co/trade-api/v2``) using only public
+    endpoints — no API key, no authentication, no orders. Appends a price snapshot
+    to ``data/origination/price_history.json`` and records pre-tip closings for
+    calibration once markets settle.
+
+Nothing here can place an order: only ``GET /markets`` and ``GET /markets/{t}/orderbook``
+are called.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT_DIR = ROOT / "data" / "origination"
+QUOTES_PATH = OUT_DIR / "market_quotes.json"
+HISTORY_PATH = OUT_DIR / "price_history.json"
+CLOSINGS_PATH = OUT_DIR / "market_closings.json"
+CAPTURE_DIR = ROOT / "data" / "live-capture"
+DEMO_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
+SERIES = ["KXNBAGAME", "KXNBATOTAL"]
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _dollars(value: Any) -> Optional[float]:
+    """Coerce a Kalshi fixed-point field to dollars."""
+    if value is None:
+        return None
+    try:
+        return round(float(value), 4)
+    except (TypeError, ValueError):
+        return None
+
+
+def _price(market: Dict[str, Any], field: str) -> Optional[float]:
+    """Read a price from either the ``*_dollars`` shape or the integer-cents shape.
+
+    The demo API serves both across endpoints/versions: ``yes_bid_dollars: "0.40"``
+    or ``yes_bid: 40``. Values greater than 1.5 in the non-dollar field are cents.
+    """
+    direct = _dollars(market.get(f"{field}_dollars"))
+    if direct is not None:
+        return direct
+    raw = _dollars(market.get(field))
+    if raw is None:
+        return None
+    return round(raw / 100.0, 4) if raw > 1.5 else raw
+
+
+def normalise_from_capture() -> Dict[str, Any]:
+    markets_path = CAPTURE_DIR / "kalshi_nba_markets.json"
+    books_path = CAPTURE_DIR / "kalshi_orderbooks.json"
+    if not markets_path.exists():
+        raise SystemExit("data/live-capture/kalshi_nba_markets.json missing; run the live-capture job first")
+    markets = json.loads(markets_path.read_text(encoding="utf-8"))
+    books: Dict[str, Any] = {}
+    if books_path.exists():
+        book_payload = json.loads(books_path.read_text(encoding="utf-8"))
+        for b in book_payload.get("books", []):
+            books[b["market_ticker"]] = b
+    captured_at = markets.get("captured_at_utc")
+    quotes: List[Dict[str, Any]] = []
+    for m in markets.get("markets", []):
+        ticker = m.get("market_ticker")
+        if not ticker:
+            continue
+        book = books.get(ticker, {})
+        quotes.append(
+            {
+                "market_ticker": ticker,
+                "event_ticker": m.get("event_ticker"),
+                "series": m.get("series_ticker") or (m.get("event_ticker") or "").split("-")[0],
+                "title": m.get("title"),
+                "yes_sub_title": m.get("yes_sub_title"),
+                "status": m.get("status"),
+                "result": m.get("result"),
+                "yes_bid": _dollars(m.get("yes_bid")),
+                "yes_ask": _dollars(m.get("yes_ask")),
+                "last_price": _dollars(m.get("last_price")),
+                "volume": m.get("volume"),
+                "open_interest": m.get("open_interest"),
+                "close_time": m.get("close_time"),
+                "floor_strike": m.get("floor_strike"),
+                "contracts_at_yes_touch": book.get("contracts_at_yes_touch") or m.get("yes_bid_size"),
+                "yes_depth_within_5c": book.get("yes_depth_within_5c"),
+                "no_depth_within_5c": book.get("no_depth_within_5c"),
+                "retrieved_at": book.get("retrieved_at_utc") or captured_at,
+                "source_url": book.get("source_url")
+                or f"{DEMO_BASE}/markets/{ticker}",
+                "capture_file": "data/live-capture/kalshi_nba_markets.json",
+            }
+        )
+    return {
+        "generated_at": _now(),
+        "captured_at": captured_at,
+        "source": "Kalshi demo REST (public endpoints) via data/live-capture",
+        "rest_base": markets.get("rest_base") or DEMO_BASE,
+        "mode": "from-capture",
+        "capture_provenance": {
+            "path": "data/live-capture/kalshi_nba_markets.json",
+            "sha256": _sha256(markets_path),
+            "captured_at_utc": captured_at,
+            "orderbook_path": "data/live-capture/kalshi_orderbooks.json" if books_path.exists() else None,
+        },
+        "count": len(quotes),
+        "quotes": quotes,
+    }
+
+
+def fetch_live(max_books: int = 60) -> Dict[str, Any]:
+    import requests  # imported lazily so the sandbox path needs no network stack
+
+    session = requests.Session()
+    session.headers.update({"User-Agent": "zencoryx2-origination/1.0 (research; public data)"})
+    quotes: List[Dict[str, Any]] = []
+    fetched_at = _now()
+    for series in SERIES:
+        cursor = None
+        for _ in range(6):
+            params = {"series_ticker": series, "status": "open", "limit": 200}
+            if cursor:
+                params["cursor"] = cursor
+            r = session.get(f"{DEMO_BASE}/markets", params=params, timeout=30)
+            r.raise_for_status()
+            body = r.json()
+            for m in body.get("markets", []):
+                if not m.get("ticker"):
+                    continue
+                quotes.append(
+                    {
+                        "market_ticker": m.get("ticker"),
+                        "event_ticker": m.get("event_ticker"),
+                        "series": series,
+                        "title": m.get("title"),
+                        "yes_sub_title": m.get("yes_sub_title"),
+                        "status": m.get("status"),
+                        "result": m.get("result"),
+                        "yes_bid": _price(m, "yes_bid"),
+                        "yes_ask": _price(m, "yes_ask"),
+                        "last_price": _price(m, "last_price"),
+                        "volume": m.get("volume_fp"),
+                        "open_interest": m.get("open_interest_fp"),
+                        "close_time": m.get("close_time"),
+                        "floor_strike": m.get("floor_strike"),
+                        "retrieved_at": fetched_at,
+                        "source_url": f"{DEMO_BASE}/markets/{m.get('ticker')}",
+                        "capture_file": "live fetch",
+                    }
+                )
+            cursor = body.get("cursor")
+            if not cursor:
+                break
+
+    game_quotes = [q for q in quotes if q["series"] == "KXNBAGAME"]
+    game_quotes.sort(key=lambda q: -(float(q.get("volume") or 0)))
+    for q in game_quotes[:max_books]:
+        try:
+            r = session.get(
+                f"{DEMO_BASE}/markets/{q['market_ticker']}/orderbook", timeout=30
+            )
+            if r.status_code != 200:
+                continue
+            book = (r.json() or {}).get("orderbook_fp") or {}
+            yes = [[float(p), float(c)] for p, c in (book.get("yes_dollars") or book.get("yes") or [])]
+            no = [[float(p), float(c)] for p, c in (book.get("no_dollars") or book.get("no") or [])]
+            yes.sort(key=lambda x: -x[0])
+            no.sort(key=lambda x: -x[0])
+            best_yes = yes[0][0] if yes else None
+            best_no = no[0][0] if no else None
+            q["yes_bid"] = best_yes
+            q["yes_ask"] = round(1 - best_no, 4) if best_no is not None else q.get("yes_ask")
+            q["contracts_at_yes_touch"] = yes[0][1] if yes else None
+            q["yes_depth_within_5c"] = round(
+                sum(c for p, c in yes if best_yes is not None and best_yes - p <= 0.05), 2
+            ) if yes else None
+            q["no_depth_within_5c"] = round(
+                sum(c for p, c in no if best_no is not None and best_no - p <= 0.05), 2
+            ) if no else None
+            q["retrieved_at"] = _now()
+            q["source_url"] = f"{DEMO_BASE}/markets/{q['market_ticker']}/orderbook"
+        except Exception as exc:  # noqa: BLE001 - recorded, never fatal
+            q["orderbook_error"] = str(exc)[:200]
+
+    return {
+        "generated_at": _now(),
+        "captured_at": fetched_at,
+        "source": "Kalshi demo REST (public endpoints, live fetch)",
+        "rest_base": DEMO_BASE,
+        "mode": "live",
+        "count": len(quotes),
+        "quotes": quotes,
+    }
+
+
+
+def _merge_candle_series(points: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Merge the committed Kalshi candlestick series (``desk/data/series.json``).
+
+    The desk refresh job already archives real minute candles from
+    ``GET /series/{series}/markets/{ticker}/candlesticks``. Re-using them gives the
+    live board a real price path from the first build, instead of waiting for the
+    second snapshot. Provenance is recorded per point.
+    """
+    path = ROOT / "desk" / "data" / "series.json"
+    if not path.exists():
+        return points
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    seen = {(p["market_ticker"], p["t"]) for p in points}
+    added = 0
+    for ticker, row in (payload.get("series") or {}).items():
+        for pt in row.get("points") or []:
+            try:
+                ts = int(pt[0])
+                close = pt[1]
+            except (TypeError, IndexError, ValueError):
+                continue
+            if close is None:
+                continue
+            iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat(timespec="seconds")
+            if (ticker, iso) in seen:
+                continue
+            points.append(
+                {
+                    "t": iso,
+                    "market_ticker": ticker,
+                    "event_ticker": "-".join(ticker.split("-")[:2]),
+                    "price": float(close),
+                    "source": "https://docs.kalshi.com/api-reference/market/get-market-candlesticks",
+                    "capture_file": "desk/data/series.json",
+                }
+            )
+            seen.add((ticker, iso))
+            added += 1
+    points.sort(key=lambda p: p["t"])
+    print(json.dumps({"candle_series_merged": added, "candle_source": "desk/data/series.json"}))
+    return points
+
+
+def append_history(quotes: Dict[str, Any]) -> Dict[str, Any]:
+    """Append one price point per market to the rolling history and record closings."""
+    history: Dict[str, Any] = {"points": [], "source": "origination refresh snapshots"}
+    if HISTORY_PATH.exists():
+        history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        history.pop("mode", None)
+    points = history.get("points", [])
+    t = quotes.get("captured_at") or quotes.get("generated_at")
+    seen = {(p.get("market_ticker"), p.get("t")) for p in points}
+    added = 0
+    for q in quotes.get("quotes", []):
+        price = q.get("last_price")
+        if price is None and q.get("yes_bid") is not None and q.get("yes_ask") is not None:
+            price = round((float(q["yes_bid"]) + float(q["yes_ask"])) / 2, 4)
+        if price is None or not q.get("market_ticker"):
+            continue
+        key = (q["market_ticker"], t)
+        if key in seen:
+            continue
+        points.append(
+            {
+                "t": t,
+                "market_ticker": q["market_ticker"],
+                "event_ticker": q.get("event_ticker"),
+                "price": float(price),
+                "source": q.get("source_url"),
+            }
+        )
+        seen.add(key)
+        added += 1
+    points = _merge_candle_series(points)
+    history["points"] = points[-60000:]
+    history["updated_at"] = _now()
+    history["count"] = len(history["points"])
+    HISTORY_PATH.write_text(json.dumps(history, indent=1) + "\n", encoding="utf-8")
+
+    closings: Dict[str, Any] = {"closings": {}, "calibration": {}}
+    if CLOSINGS_PATH.exists():
+        closings = json.loads(CLOSINGS_PATH.read_text(encoding="utf-8"))
+    for q in quotes.get("quotes", []):
+        if q.get("series") != "KXNBAGAME":
+            continue
+        if q.get("yes_bid") is None or q.get("yes_ask") is None:
+            continue
+        closings.setdefault("closings", {})[q["market_ticker"]] = {
+            "market_prob": round((float(q["yes_bid"]) + float(q["yes_ask"])) / 2, 4),
+            "retrieved_at": q.get("retrieved_at"),
+            "source": q.get("source_url"),
+            "event_ticker": q.get("event_ticker"),
+            "team": q.get("yes_sub_title"),
+            "result": q.get("result"),
+        }
+    closings["updated_at"] = _now()
+    closings["count"] = len(closings["closings"])
+    CLOSINGS_PATH.write_text(json.dumps(closings, indent=1) + "\n", encoding="utf-8")
+    return {"points_appended": added, "history_points": len(history["points"]), "closings": closings["count"]}
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--from-capture", action="store_true", help="normalise the committed Actions capture")
+    ap.add_argument("--max-books", type=int, default=60)
+    ap.add_argument("--no-history", action="store_true")
+    args = ap.parse_args(argv)
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        quotes = normalise_from_capture() if args.from_capture else fetch_live(args.max_books)
+    except Exception as exc:  # noqa: BLE001
+        if args.from_capture:
+            raise
+        print(f"live fetch failed ({exc}); falling back to committed capture", file=sys.stderr)
+        quotes = normalise_from_capture()
+        quotes["fallback_reason"] = str(exc)[:300]
+    QUOTES_PATH.write_text(json.dumps(quotes, indent=1) + "\n", encoding="utf-8")
+    stats = {"quotes": quotes["count"], "mode": quotes["mode"]}
+    if not args.no_history:
+        stats.update(append_history(quotes))
+    print(json.dumps(stats, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

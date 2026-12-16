@@ -1,0 +1,288 @@
+{
+ "generated_at": "2026-12-16T16:08:56+00:00",
+ "rules": {
+  "min_settled_for_publication": 30,
+  "min_abs_z": 2.0,
+  "requires_positive_net": true,
+  "requires_preregistration_hash": true,
+  "requires_luck_band": true,
+  "note": "A strategy is only 'PUBLISHABLE' when every gate passes. Anything else is reported as testing/blocked; nothing is promoted on in-sample results."
+ },
+ "strategies": [
+  {
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "sealed": 0,
+   "settled": 0,
+   "wins": 0,
+   "losses": 0,
+   "net_cents": 0.0,
+   "fees_cents": 0.0,
+   "stake_cents": 0,
+   "roi_pct": null,
+   "roi_z": null,
+   "brier": null,
+   "gates": [
+    {
+     "gate": "preregistration_frozen",
+     "pass": true,
+     "detail": "sha256 of the frozen spec",
+     "source": null
+    },
+    {
+     "gate": "sample_size",
+     "pass": false,
+     "detail": "0 settled picks (need >= 30)",
+     "source": null
+    },
+    {
+     "gate": "positive_net_of_fees",
+     "pass": false,
+     "detail": "net 0.0c incl. fees",
+     "source": null
+    },
+    {
+     "gate": "statistical_signal",
+     "pass": false,
+     "detail": "z = None (need >= 2)",
+     "source": null
+    },
+    {
+     "gate": "luck_band",
+     "pass": true,
+     "detail": "per-pick luck gate enforced at selection time",
+     "source": null
+    },
+    {
+     "gate": "publishable",
+     "pass": false,
+     "detail": "all gates must pass",
+     "source": null
+    }
+   ]
+  },
+  {
+   "strategy_id": "STRAT-L2-TOTAL-POSS",
+   "name": "Possessions x PPP total versus market strike",
+   "category": "single",
+   "preregistration_hash": "b8418aab75f722d568b1726df30ec03d6c8b4eaff8fa216cfc946a89321393f1",
+   "settlement_rule": "Over resolves when the official box-score total (away + home final scores) is strictly greater than the strike; under when strictly less; equal total is a push and pays 0 net of fees.",
+   "sealed": 0,
+   "settled": 0,
+   "wins": 0,
+   "losses": 0,
+   "net_cents": 0.0,
+   "fees_cents": 0.0,
+   "stake_cents": 0,
+   "roi_pct": null,
+   "roi_z": null,
+   "brier": null,
+   "gates": [
+    {
+     "gate": "preregistration_frozen",
+     "pass": true,
+     "detail": "sha256 of the frozen spec",
+     "source": null
+    },
+    {
+     "gate": "sample_size",
+     "pass": false,
+     "detail": "0 settled picks (need >= 30)",
+     "source": null
+    },
+    {
+     "gate": "positive_net_of_fees",
+     "pass": false,
+     "detail": "net 0.0c incl. fees",
+     "source": null
+    },
+    {
+     "gate": "statistical_signal",
+     "pass": false,
+     "detail": "z = None (need >= 2)",
+     "source": null
+    },
+    {
+     "gate": "luck_band",
+     "pass": true,
+     "detail": "per-pick luck gate enforced at selection time",
+     "source": null
+    },
+    {
+     "gate": "publishable",
+     "pass": false,
+     "detail": "all gates must pass",
+     "source": null
+    }
+   ]
+  },
+  {
+   "strategy_id": "STRAT-L3-INJURY-ROT",
+   "name": "Injury-driven rotation minutes redistribution",
+   "category": "single",
+   "preregistration_hash": "770e68b173910cef32e8564c23ce1f9d2d27d82793951e5331e73efb3a79bbc5",
+   "settlement_rule": "Same as STRAT-L1-ML-EDGE: official final score decides the winner.",
+   "sealed": 0,
+   "settled": 0,
+   "wins": 0,
+   "losses": 0,
+   "net_cents": 0.0,
+   "fees_cents": 0.0,
+   "stake_cents": 0,
+   "roi_pct": null,
+   "roi_z": null,
+   "brier": null,
+   "gates": [
+    {
+     "gate": "preregistration_frozen",
+     "pass": true,
+     "detail": "sha256 of the frozen spec",
+     "source": null
+    },
+    {
+     "gate": "sample_size",
+     "pass": false,
+     "detail": "0 settled picks (need >= 30)",
+     "source": null
+    },
+    {
+     "gate": "positive_net_of_fees",
+     "pass": false,
+     "detail": "net 0.0c incl. fees",
+     "source": null
+    },
+    {
+     "gate": "statistical_signal",
+     "pass": false,
+     "detail": "z = None (need >= 2)",
+     "source": null
+    },
+    {
+     "gate": "luck_band",
+     "pass": true,
+     "detail": "per-pick luck gate enforced at selection time",
+     "source": null
+    },
+    {
+     "gate": "publishable",
+     "pass": false,
+     "detail": "all gates must pass",
+     "source": null
+    }
+   ]
+  },
+  {
+   "strategy_id": "STRAT-L4-PARLAY-RHO",
+   "name": "Correlated two-leg parlay priced with measured rho",
+   "category": "parlay",
+   "preregistration_hash": "67ce7cfee69378903dd147b2cb0b651001108aef7cabc2d679d116714644fa1d",
+   "settlement_rule": "Both legs must win per official box score; one losing leg settles the parlay at 0.",
+   "sealed": 0,
+   "settled": 0,
+   "wins": 0,
+   "losses": 0,
+   "net_cents": 0.0,
+   "fees_cents": 0.0,
+   "stake_cents": 0,
+   "roi_pct": null,
+   "roi_z": null,
+   "brier": null,
+   "gates": [
+    {
+     "gate": "preregistration_frozen",
+     "pass": true,
+     "detail": "sha256 of the frozen spec",
+     "source": null
+    },
+    {
+     "gate": "sample_size",
+     "pass": false,
+     "detail": "0 settled picks (need >= 30)",
+     "source": null
+    },
+    {
+     "gate": "positive_net_of_fees",
+     "pass": false,
+     "detail": "net 0.0c incl. fees",
+     "source": null
+    },
+    {
+     "gate": "statistical_signal",
+     "pass": false,
+     "detail": "z = None (need >= 2)",
+     "source": null
+    },
+    {
+     "gate": "luck_band",
+     "pass": true,
+     "detail": "per-pick luck gate enforced at selection time",
+     "source": null
+    },
+    {
+     "gate": "publishable",
+     "pass": false,
+     "detail": "all gates must pass",
+     "source": null
+    }
+   ]
+  },
+  {
+   "strategy_id": "STRAT-L5-FADE-EXTREME",
+   "name": "Fade longshot-extreme prices",
+   "category": "single",
+   "preregistration_hash": "1d76405413d54b363d0dc85a75a7eef53864b86d1dbef869cd0e41af674eb23f",
+   "settlement_rule": "Same as STRAT-L1-ML-EDGE.",
+   "sealed": 0,
+   "settled": 0,
+   "wins": 0,
+   "losses": 0,
+   "net_cents": 0.0,
+   "fees_cents": 0.0,
+   "stake_cents": 0,
+   "roi_pct": null,
+   "roi_z": null,
+   "brier": null,
+   "gates": [
+    {
+     "gate": "preregistration_frozen",
+     "pass": true,
+     "detail": "sha256 of the frozen spec",
+     "source": null
+    },
+    {
+     "gate": "sample_size",
+     "pass": false,
+     "detail": "0 settled picks (need >= 30)",
+     "source": null
+    },
+    {
+     "gate": "positive_net_of_fees",
+     "pass": false,
+     "detail": "net 0.0c incl. fees",
+     "source": null
+    },
+    {
+     "gate": "statistical_signal",
+     "pass": false,
+     "detail": "z = None (need >= 2)",
+     "source": null
+    },
+    {
+     "gate": "luck_band",
+     "pass": true,
+     "detail": "per-pick luck gate enforced at selection time",
+     "source": null
+    },
+    {
+     "gate": "publishable",
+     "pass": false,
+     "detail": "all gates must pass",
+     "source": null
+    }
+   ]
+  }
+ ]
+}
