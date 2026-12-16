@@ -11,9 +11,14 @@ sys.path.insert(0, str(ROOT))
 lines = []
 try:
     from src import poll_kalshi as pk
+    # Redirect the poller's outputs into .probe/data so the tracked data/*.json
+    # stay clean (a dirty tree would block the workflow's rebase/push).
+    out_dir = ROOT / ".probe" / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pk.DATA = out_dir
     pk.main()
-    ticks = json.loads((ROOT / "data" / "ticks.json").read_text())
-    snap = json.loads((ROOT / "data" / "live_snapshot.json").read_text())
+    ticks = json.loads((out_dir / "ticks.json").read_text())
+    snap = json.loads((out_dir / "live_snapshot.json").read_text())
     lines.append(f"ok={ticks['ok']} series={ticks['series']} series_source={ticks['series_source']}")
     lines.append(f"markets_open={snap['markets_open']} books={snap['books_captured']} ticks={snap['ticks_stored']} added={snap['ticks_added']} jumps={snap['jumps_stored']} resolutions={snap['resolutions_stored']} errors={len(snap['errors'])} list_errors={ticks['list_errors']}")
     for e in snap["errors"][:6]:
