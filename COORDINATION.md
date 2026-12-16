@@ -33,6 +33,8 @@
 | Profit hypothesis + rigorous robustness critique of the forward-tested strategies (falsification, multiple-testing, luck-band, sample-size) built on `research/strategy-hypothesis-and-test-plan.md`, with official source links | in progress | arena/a0f19a35-zencoryx2 | `research/strategy-profit-hypothesis-critique.md` (new), `COORDINATION.md` |
 
 | Fix paper-trading data starvation: series-scoped open-market fetch in `tools/kalshi_sync.py` (KXNBAGAME was never in latest_snapshot, so H1 could never fire) + Kalshi `_fp` contract-count scaling (100x too small, blocked H1 depth gate) | done (PR #85) | arena/63359614-zencoryx2 | `tools/kalshi_sync.py`, `tests/test_kalshi_sync_series.py`, `COORDINATION.md` |
+| NBA live terminal & strategy execution hardening (additive, GitHub-only) | in progress | arena/797252e2-zencoryx2 | `terminal/` (new), `tests/test_terminal_*.py` (new), `.github/workflows/terminal.yml` (new), `COORDINATION.md` (own entry); root `index.html` additive navigation link only after own tasks are done | 2026-12-16T15:51Z claim; current Arena branch is fixed to `arena/797252e2-zencoryx2`. No existing session-owned implementation is modified. |
+| Final integration of this session’s isolated terminal (not other sessions’ work) | in progress | arena/797252e2-zencoryx2 | `index.html` (one additive link only after isolated site/tests pass), `COORDINATION.md` (own rows and records), PR/merge/deploy record for current branch; other session scopes remain untouched | 2026-12-16T15:51Z; prior duplicate final integration rows are historical and their own logs already record completion. |
 
 
 ## Session log (c3fdb231) — Kalshi mapping + shadow trading
