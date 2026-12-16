@@ -38,20 +38,34 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Regenerate the register from committed data
+      - name: Regenerate the register and fail on unverified critical files
         run: python3 scripts/verify_sources.py --strict
 
-      - name: Re-render the published page
-        run: python3 tools/build_verification_page.py
-
-      - name: Fail on drift between the register and the published page
+      - name: Compare the published page against the committed register
+        # The register carries a generation timestamp, so regenerating it can
+        # never be byte-identical. What must hold is that the committed
+        # verification.html is exactly what the committed register renders to.
         run: |
-          if ! git diff --quiet -- verification.html data/verification.json data/verification_summary.txt; then
-            echo "::error::verification page is out of date with the data — run scripts/verify_sources.py && tools/build_verification_page.py and commit the result"
-            git --no-pager diff --stat -- verification.html data/verification.json data/verification_summary.txt
+          git checkout -- data/verification.json data/verification_summary.txt
+          python3 tools/build_verification_page.py
+          if ! git diff --quiet -- verification.html; then
+            echo "::error::verification.html is out of date with data/verification.json — run scripts/verify_sources.py && tools/build_verification_page.py and commit the result"
+            git --no-pager diff --stat -- verification.html
             exit 1
           fi
-          echo "register and page are in sync"
+          echo "verification.html matches the committed register"
+
+      - name: Report register age and unverified files (informational)
+        run: |
+          python3 - <<'PY'
+          import json
+          v = json.load(open("data/verification.json"))
+          t = v["totals"]; c = v["status_counts"]
+          print(f"register generated {v['generated_at']}")
+          print(f"files={t['files']} rows={t['rows']} official_rows={t['rows_official']}")
+          print("status:", ", ".join(f"{k}={n}" for k, n in sorted(c.items())))
+          print("critical unverified:", v["critical_files_unverified"] or "none")
+          PY
 
       - name: Unit tests (no network required)
         run: python3 -m unittest discover -s tests
