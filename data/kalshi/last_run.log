@@ -24,3 +24,29 @@ Traceback (most recent call last):
                        ~^^^^^^^^^^^^
 TypeError: string indices must be integers, not 'str'
 
+Traceback (most recent call last):
+  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 258, in <module>
+    code = main()
+           ^^^^^^
+  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in main
+    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in <genexpr>
+    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
+                       ~^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+
+===== 2026-12-16T06:58:54Z CRASH =====
+Traceback (most recent call last):
+  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 258, in <module>
+    code = main()
+           ^^^^^^
+  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in main
+    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in <genexpr>
+    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
+                       ~^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
