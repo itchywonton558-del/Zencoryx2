@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-16T07:09:37.490175+00:00",
+  "built_at": "2026-12-16T16:09:16.977045+00:00",
   "season": "2026-27",
   "errors": [],
   "feeds_ok": 0,
@@ -31,8 +31,8 @@
       },
       {
         "gate": "luck_band",
-        "pass": true,
-        "detail": "teams outside |z|>=2.0: none"
+        "pass": false,
+        "detail": "unavailable: no finite per-team luck z-scores"
       },
       {
         "gate": "sample_size",
@@ -50,12 +50,13 @@
         "detail": "net pnl after taker fees = None"
       }
     ],
-    "passed": 3,
+    "passed": 2,
     "total": 8
   },
   "blocked_reasons": [
     "freshness: 0 ok / 6 feeds; max age h=None (limit 36)",
     "finals_verified: 0 verified finals (need >=20)",
+    "luck_band: unavailable: no finite per-team luck z-scores",
     "sample_size: OOS n=0 (need >=30)",
     "beats_market_oos: model logloss vs market: beats_market=None (None = market baseline unavailable)",
     "net_profitable_after_fees: net pnl after taker fees = None"
@@ -65,7 +66,7 @@
   "player_logs_fetched": 0,
   "schedule_provenance": {
     "source_url": "https://www.nba.com/schedule",
-    "retrieved_at": "2026-12-16T07:09:37.488506+00:00",
+    "retrieved_at": "2026-12-16T16:09:16.975624+00:00",
     "ok": false,
     "http_status": null,
     "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
