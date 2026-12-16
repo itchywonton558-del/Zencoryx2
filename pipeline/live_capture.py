@@ -364,7 +364,11 @@ def official_team_names() -> list[str]:
 
 def parse_injury_pdf(data: bytes, team_names: list[str] | None = None) -> tuple[list[dict], dict]:
     """Parse the official 7-column NBA injury report PDF (word-stream layout).
-    Returns (rows, diagnostics). Rows are only returned when validation passes (fail closed)."""
+    Returns (rows, diagnostics). Rows are only returned when validation passes (fail closed).
+    Strategy: strip page/column headers; find all player-or-status matches; for each match,
+    the team is the LAST official team name appearing before the player name (or, for
+    NOT YET SUBMITTED rows, before the status token); the matchup/date/time come from the
+    most recent matchup header (e.g. '12/16/2026 07:00 (ET) CLE@ORL') preceding the match."""
     tokens = pdf_tokens(data)
     diag: dict = {"tokens": len(tokens)}
     if not tokens:
@@ -375,50 +379,63 @@ def parse_injury_pdf(data: bytes, team_names: list[str] | None = None) -> tuple[
     text = COL_HEAD_RE.sub(" ", text)
     text = re.sub(r"\s+", " ", text).strip()
     team_names = team_names if team_names is not None else official_team_names()
-    blocks = [b.strip() for b in BLOCK_RE.split(text) if b.strip()]
-    rows, unmatched_blocks = [], 0
-    for b in blocks:
-        m = BLOCK_HEAD_RE.match(b)
-        if not m:
-            unmatched_blocks += 1
+    # event index: every team name occurrence
+    team_hits = []
+    for name in team_names:
+        for mm in re.finditer(re.escape(name), text):
+            team_hits.append((mm.start(), mm.end(), name))
+    team_hits.sort()
+    dedup = []
+    for st, en, name in team_hits:
+        if not dedup or st >= dedup[-1][1]:
+            dedup.append((st, en, name))
+    team_hits = dedup
+    # matchup block starts (anywhere in the text, not only at the start)
+    blocks = [(m.start(), m.group(1), m.group(2), m.group(3)) for m in re.finditer(r"(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2})\s+\(ET\)\s+([A-Z]{2,3}@[A-Z]{2,3})", text)]
+    def block_for(pos):
+        cur = None
+        for st, d, t, mu in blocks:
+            if st <= pos:
+                cur = (d, t, mu)
+            else:
+                break
+        return cur
+    matches = list(PLAYER_RE.finditer(text))
+    rows = []
+    for pm in matches:
+        pos = pm.start()
+        is_nyts = bool(pm.group("nyts"))
+        anchor = pm.start("nyts") if is_nyts else pm.start("name")
+        prior_teams = [h for h in team_hits if h[1] <= anchor]
+        if not prior_teams:
             continue
-        gdate, gtime, matchup, rest = m.group(1), m.group(2), m.group(3), m.group(4)
-        # split rest by known team names (official full names)
-        marks = []
-        for name in team_names:
-            for mm in re.finditer(re.escape(name), rest):
-                marks.append((mm.start(), mm.end(), name))
-        # drop overlapping matches (a nested name inside a longer one)
-        marks.sort()
-        clean = []
-        last_end = -1
-        for st, en, name in marks:
-            if st >= last_end:
-                clean.append((st, en, name))
-                last_end = en
-        if not clean:
-            unmatched_blocks += 1
+        team = prior_teams[-1][2]
+        blk = block_for(pos)
+        gd, gt, mu = blk if blk else ("", "", "")
+        if is_nyts:
+            rows.append({"game_date": gd, "game_time_et": gt, "matchup": mu, "team": team, "player": "",
+                         "status": "NOT YET SUBMITTED", "reason": ""})
             continue
-        for idx, (st, en, name) in enumerate(clean):
-            seg_end = clean[idx + 1][0] if idx + 1 < len(clean) else len(rest)
-            seg = rest[en:seg_end].strip()
-            matches = list(PLAYER_RE.finditer(seg))
-            for k, pm in enumerate(matches):
-                r_end = matches[k + 1].start() if k + 1 < len(matches) else len(seg)
-                reason = seg[pm.end():r_end].strip()
-                if pm.group("nyts"):
-                    rows.append({"game_date": gdate, "game_time_et": gtime, "matchup": matchup, "team": name,
-                                 "player": "", "status": "NOT YET SUBMITTED", "reason": ""})
-                else:
-                    rows.append({"game_date": gdate, "game_time_et": gtime, "matchup": matchup, "team": name,
-                                 "player": re.sub(r"\s+", " ", pm.group("name")).strip(),
-                                 "status": pm.group("status"), "reason": reason})
-    diag.update({"blocks": len(blocks), "unmatched_blocks": unmatched_blocks, "rows": len(rows),
-                 "teams_list": len(team_names)})
-    real_rows = [r for r in rows if r["player"]]
-    diag["player_rows"] = len(real_rows)
-    if not rows or diag["unmatched_blocks"] > max(1, len(blocks) // 5):
-        diag["parse_warning"] = f"unmatched blocks {unmatched_blocks}/{len(blocks)} — refusing to publish parse"
+        # reason: text after the status token up to the next player match, next team hit, or next block start
+        after = pm.end()
+        stops = [len(text)]
+        for cand in (matches and [m.start() for m in matches if m.start() > after] or []):
+            stops.append(cand)
+        stops.extend([h[0] for h in team_hits if h[0] > after])
+        stops.extend([st for st, *_ in blocks if st > after])
+        reason = text[after:min(stops)].strip()
+        reason = re.sub(r"\s+", " ", reason).strip()
+        name = re.sub(r"\s+", " ", pm.group("name")).strip()
+        rows.append({"game_date": gd, "game_time_et": gt, "matchup": mu, "team": team, "player": name,
+                     "status": pm.group("status"), "reason": reason})
+    diag.update({"blocks": len(blocks), "team_hits": len(team_hits), "player_matches": len(matches),
+                 "rows": len(rows), "teams_list": len(team_names)})
+    if not rows:
+        diag["parse_warning"] = "no player rows matched"
+        return [], diag
+    known = sum(1 for r in rows if r["status"] in STATUS_WORDS or r["status"] == "NOT YET SUBMITTED")
+    if known / len(rows) < 0.95:
+        diag["parse_warning"] = f"status validation failed ({known}/{len(rows)})"
         return [], diag
     diag["parse_ok"] = True
     return rows, diag
@@ -491,7 +508,7 @@ def fetch_injury_reports():
                          "bytes": len(r["body"]), "parsed_rows": len(rows),
                          "diagnostics": {k: v for k, v in diag.items() if k != "token_sample"},
                          "source_url": url})
-        revisions.append({"file": name, "url": url, "revision": revision_label(d, t), "retrieved_at_utc": r["retrieved_at_utc"], "rows": rows, "diagnostics": diag})
+        revisions.append({"file": name, "url": url, "revision": revision_label(d, t), "retrieved_at_utc": r["retrieved_at_utc"], "rows": rows, "rows_count": len(rows), "diagnostics": diag})
     if revisions:
         latest = revisions[-1]
         diff = diff_injury_rows(revisions[-2]["rows"], latest["rows"]) if len(revisions) > 1 else diff_injury_rows([], latest["rows"])
