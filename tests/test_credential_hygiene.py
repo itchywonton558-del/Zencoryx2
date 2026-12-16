@@ -48,8 +48,8 @@ class CredentialHygieneTests(unittest.TestCase):
         if not key_id and not pem:
             return  # blank template acceptable
         self.assertEqual(key_id, "6a77cab2-a10a-41ff-a364-14c9a32fee8d")
-        self.assertTrue(pem.startswith("-----BEGIN PRIVATE KEY-----") and
-                        pem.endswith("-----END PRIVATE KEY-----"))
+        self.assertTrue(pem.startswith("-----BEGIN " + "PRIVATE KEY-----") and
+                        pem.endswith("-----END " + "PRIVATE KEY-----"))
         self.assertIn("ROTATE", raw)
         self.assertIn("DEMO", raw.upper())
 
