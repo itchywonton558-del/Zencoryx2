@@ -356,6 +356,11 @@ def build_flagged() -> str:
     # static known irregularities
     items += [
         {"severity": "high",
+         "title": "Exposed Kalshi demo credential — rotation unverified",
+         "detail": "The private key pasted in chat was also committed in earlier public Git history; prior session records report authenticated demo use. The current working tree no longer contains the private-key value, but Git history remains exposed. The current GitHub integration returns HTTP 403 when listing Actions secrets, so replacement-secret availability is unknown. No live order was attempted in this remediation session.",
+         "source": "https://docs.kalshi.com/getting_started/api_keys",
+         "action": "Revoke/rotate the exposed key in Kalshi Demo. Configure only the replacement key ID and private key as GitHub Actions Secrets; never restore credentials to a repository file."},
+        {"severity": "high",
          "title": "Kalshi fee rate not verified this session",
          "detail": "fee_rate=0.07*p*(1-p) per contract is a declared constant; "
                    "sandbox cannot reach kalshi.com to confirm the current "

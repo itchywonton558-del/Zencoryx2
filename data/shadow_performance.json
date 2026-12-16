@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T15:51:09.536390+00:00",
+  "generated_at": "2026-12-16T15:58:56.367818+00:00",
   "mode": "shadow-simulated",
   "starting_balance": 1000.0,
-  "balance": 1000.0,
-  "open_trades": 0,
+  "balance": 998.2062,
+  "open_trades": 2,
   "settled_trades": 0,
   "total_pnl": 0,
-  "total_fees": 0,
+  "total_fees": 0.0138,
   "equity_path": [
     1000.0
   ],
@@ -14,17 +14,28 @@
   "equity_path_note": "settled PnL only, in settlement order (open-position cost is excluded until settlement); balance includes open-position cost",
   "by_strategy": {},
   "by_category": {},
-  "signal_attempts": {},
+  "signal_attempts": {
+    "SK5_FAV_LONGSHOT_CALIBRATION": {
+      "evaluated": 4,
+      "traded": 2,
+      "rejected": {
+        "open_position_exists": 2
+      }
+    }
+  },
   "calibration_sk3": null,
   "ledger_verify": {
     "ok": true,
-    "entries": 0,
+    "entries": 2,
     "problems": []
   },
   "flags": [
     "No settled trades yet \u2014 performance cannot be evaluated until mapped markets resolve.",
     "SK3_MODEL_VALUE idle until data/projections.json exists (NBA feed gates currently failing) \u2014 fail closed, nothing invented.",
-    "Four single-game strategies (SK1-SK4) are tested simultaneously \u2014 multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.",
+    "Five single-game strategies (SK1-SK5) are tested simultaneously \u2014 multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.",
+    "SK5_FAV_LONGSHOT_CALIBRATION is a FORWARD arm of the measured favourite-longshot bias (data/backtest_h1.json, n=344, in-sample, net z=+2.711 before this arm existed). Its prior is in-sample by construction; only forward settled results may be cited, and its results can never be used to claim H1b passed. Pre-registration: strategies/prereg/SK5_fav_longshot_demo_calibration.json.",
+    "SK5 pre-addendum fills: 2 positions were opened at 15:56:42Z on one event (KXNBAGAME-26DEC16MILHOU, both complementary tickers, the same 'HOU wins' outcome) because execute() deduped per ticker, not per event. Disclosed in addendum SK5-ADD-01; the event-dedupe rule applies to every fill after it. Both fills count toward SK5 n.",
+    "SK4_LONGSHOT_EXTREME buys the longshot with a +3c prior, which points the opposite way from the measured bias in data/backtest_h1.json (longshot side settled YES 2.91% at mean price 4.37%). SK4 stays frozen at its original thresholds; if it ever fires its results should be read as a bias-direction test, not an edge claim.",
     "Parlay (S3) and player-prop combo (S4) execution remains blocked: needs measured rho from settled samples and mapped combo/prop markets \u2014 see strategy.html.",
     "Shadow mode: simulated fills against live demo quotes; no orders are sent to the exchange and no demo-account credentials are used."
   ],

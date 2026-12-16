@@ -1,0 +1,20 @@
+{
+  "strategy_id": "Q-H1",
+  "title": "Market-Anchored Estimator Disagreement (KXNBAGAME ML)",
+  "status": "FORWARD_GATED",
+  "frozen_at_utc": "2026-12-16T16:00:00Z",
+  "universe": "Kalshi KXNBAGAME binary winner contracts matched 1:1 to official NBA schedule",
+  "signal": "Both E1 (Elo pinned HCA) and E2 (Poss\u00d7PPP) agree vs executable ask; market-anchored EV >= +5c net of taker fee; spread <= 6c; touch depth >= 20; neither team |luck_z| >= 2.0",
+  "thresholds": {
+    "min_edge_net": 0.05,
+    "max_spread": 0.06,
+    "min_touch_depth": 20,
+    "luck_band": 2.0,
+    "max_risk_pct": 0.02,
+    "decision_cutoff": "T-60m"
+  },
+  "settlement_rule": "Kalshi market.result cross-checked against official NBA game_status==3 quarter-sum verified final; mismatches held for review",
+  "kill_criteria": "Pause/retire if forward n>=100 paired log-loss vs market 95% block-bootstrap CI includes 0, net ROI <= 0 after fees, or any single team/week drives >20% of PnL",
+  "official_source": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+  "prereg_sha256": "57a71642ad692ceb62fbe29104efeef2aadc205827e926c9a60e3c2a9e893c67"
+}
