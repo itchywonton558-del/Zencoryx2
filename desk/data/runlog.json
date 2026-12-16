@@ -2,6 +2,174 @@
   "runs": [
     {
       "command": "build",
+      "started_at": "2026-12-16T07:54:27Z",
+      "finished_at": "2026-12-16T07:54:27Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        }
+      ]
+    },
+    {
+      "command": "paper",
+      "started_at": "2026-12-16T07:54:27Z",
+      "finished_at": "2026-12-16T07:54:27Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "pre-registration",
+          "ok": true,
+          "detail": "0 newly frozen, 6 already frozen",
+          "source": "data/preregistrations/*.json",
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        },
+        {
+          "step": "signal generation",
+          "ok": true,
+          "detail": "0 candidates across 6 strategies",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        },
+        {
+          "step": "ledger sealing",
+          "ok": true,
+          "detail": "0 picks sealed before execution",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        },
+        {
+          "step": "execution",
+          "ok": true,
+          "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        }
+      ]
+    },
+    {
+      "command": "project",
+      "started_at": "2026-12-16T07:54:27Z",
+      "finished_at": "2026-12-16T07:54:27Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "training sample",
+          "ok": true,
+          "detail": "1 completed regular-season games",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        },
+        {
+          "step": "ratings",
+          "ok": false,
+          "detail": "need >= 8 completed games and >= 30 decided games to pin home-court advantage; the official schedule feed supplies them over time",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        }
+      ]
+    },
+    {
+      "command": "settle",
+      "started_at": "2026-12-16T07:54:23Z",
+      "finished_at": "2026-12-16T07:54:27Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "refresh official finals",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-16T07:54:27Z"
+        },
+        {
+          "step": "paper settlement",
+          "ok": true,
+          "detail": "0 positions settled",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        },
+        {
+          "step": "ledger settlement",
+          "ok": true,
+          "detail": "0 picks settled; chain ok=True",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:27Z"
+        }
+      ]
+    },
+    {
+      "command": "ingest",
+      "started_at": "2026-12-16T07:51:05Z",
+      "finished_at": "2026-12-16T07:54:23Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "kalshi markets + books + candles",
+          "ok": true,
+          "detail": "281 open NBA markets, 10 books, 14 series with candles (623 points)",
+          "source": "https://docs.kalshi.com/api-reference/market/get-markets",
+          "error": null,
+          "ts": "2026-12-16T07:51:09Z"
+        },
+        {
+          "step": "nba scoreboard + results",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-16T07:51:13Z"
+        },
+        {
+          "step": "nba schedule + slate",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-16T07:51:15Z"
+        },
+        {
+          "step": "nba injury reports",
+          "ok": true,
+          "detail": "12 links, 0 new PDFs stored, 27 parsed rows, 0 changes",
+          "source": "https://www.nba.com/players/injury-report",
+          "error": null,
+          "ts": "2026-12-16T07:51:18Z"
+        },
+        {
+          "step": "nba team stats probe",
+          "ok": true,
+          "detail": "0/3 team-stat probes returned 200",
+          "source": "https://www.nba.com/stats",
+          "error": null,
+          "ts": "2026-12-16T07:54:23Z"
+        },
+        {
+          "step": "write market bundles",
+          "ok": true,
+          "detail": "281 markets, 0 jumps >= $0.10",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T07:54:23Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
       "started_at": "2026-12-16T07:48:48Z",
       "finished_at": "2026-12-16T07:48:49Z",
       "ok": true,
@@ -1285,30 +1453,6 @@
           "source": null,
           "error": null,
           "ts": "2026-12-16T06:53:00Z"
-        }
-      ]
-    },
-    {
-      "command": "seed",
-      "started_at": "2026-12-16T06:52:59Z",
-      "finished_at": "2026-12-16T06:52:59Z",
-      "ok": true,
-      "steps": [
-        {
-          "step": "replay scoreboard",
-          "ok": true,
-          "detail": "2 games, 1 verified results stored",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T06:52:59Z"
-        },
-        {
-          "step": "replay markets",
-          "ok": true,
-          "detail": "2 markets normalised from a captured payload",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T06:52:59Z"
         }
       ]
     }
