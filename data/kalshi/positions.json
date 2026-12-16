@@ -3,14 +3,22 @@
   "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions?limit=200",
   "method": "GET",
   "status": 200,
-  "retrieved_at": "2026-12-16T19:01:09Z",
-  "elapsed_ms": 71,
-  "response_sha256": "5fcdef94a5e52bc86cd52866d1bc3383454586299f5cc1b58ab1092848780f5d",
+  "retrieved_at": "2026-12-16T23:26:27Z",
+  "elapsed_ms": 34,
+  "response_sha256": "2c4c9a47f283186ace345538e2001f91fb27da5e1594a1479ddd4347505ed2af",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
   "cursor": "",
   "event_positions": [
+   {
+    "event_exposure_dollars": "6.100000",
+    "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+    "fees_paid_dollars": "0.166600",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "6.100000",
+    "total_cost_shares_fp": "10.00"
+   },
    {
     "event_exposure_dollars": "4.800000",
     "event_ticker": "KXNBAGAME-26DEC16MIAMEM",
@@ -45,6 +53,17 @@
    }
   ],
   "market_positions": [
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.166600",
+    "last_updated_ts": "2026-12-16T21:19:00.870585Z",
+    "market_exposure_dollars": "6.100000",
+    "netting_enabled": false,
+    "position_fp": "10.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
+    "total_traded_dollars": "6.100000"
+   },
    {
     "exchange_index": 0,
     "fees_paid_dollars": "0.174800",
