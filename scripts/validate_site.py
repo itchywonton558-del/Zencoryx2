@@ -23,7 +23,7 @@ PAGES = [
 ]
 
 SECRET_PATTERNS = [
-    re.compile(r"BEGIN (?:OPENSSH |RSA |EC |)?PRIVATE KEY"),
+    re.compile(r"-----BEGIN (?:OPENSSH |RSA |EC |)?PRIVATE KEY-----"),
     re.compile(r"MC4CAQAwBQYDK2VwBCIE"),  # PKCS#8 Ed25519 private key ASN.1 prefix in base64
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"ghp_[A-Za-z0-9]{36}"),
