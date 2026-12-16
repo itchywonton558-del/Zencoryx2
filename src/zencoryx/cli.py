@@ -256,6 +256,14 @@ def cmd_verify(_args) -> int:
     return 0 if (led["ok"] and ok) else 1
 
 
+def _gh_error(msg: str) -> None:
+    """Emit a GitHub Actions error annotation (readable via the checks API
+    when log downloads are egress-blocked). No-op noise locally."""
+    import os
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::error title=zencoryx e2e::{msg}")
+
+
 def cmd_e2e(_args) -> int:
     """Full automated loop: no manual input required."""
     steps = [("collect", cmd_collect), ("freeze", cmd_freeze),
@@ -274,11 +282,14 @@ def cmd_e2e(_args) -> int:
             r = fn(_args)
         except Exception as e:  # noqa: BLE001
             print(f"STEP FAILED: {name}: {e}")
+            _gh_error(f"e2e step '{name}' raised {type(e).__name__}: {e}")
             error = True
             continue
         if r not in (0, 2):
             error = True
             rc = max(rc, r) if r > 2 else rc
+            if r == 1:
+                _gh_error(f"e2e step '{name}' returned rc=1")
         rc = rc or r
     if error and rc < 3:
         rc = 1
