@@ -773,3 +773,18 @@ H-Z2 was then given a fee-inclusive follow-the-move paper trade (entry/exit at t
 - **PR #105** merged 2026-12-16T16:38:18Z — executive summary + robust workflow push.
 - **Final live run `49848655773`** (commit `3dab2a6`, 2026-12-16T16:40:24Z): H-Z1 rejected (n=2), H-Z2 rejected (sign z=+2.99 but paper net −0.0051), H-Z3 pass (Brier 0.0974 vs 0.2596), H-Z4 pass (max |z|=1.67 < 2.69), H-Z5 rejected (OOS −0.0444). Ledger chain ok. GitHub Pages status `built`; the live dashboard at https://itchywonton558-del.github.io/Zencoryx2/stratlab/ was fetched and renders the executive summary, verdicts, KPIs and chart.
 - Pre-existing failing check `Source verification register` (pytest import in other sessions' tests) fails identically on `main`; not caused by this session.
+### Task rows — session `arena/5923f2e2-zencoryx2` (branch `arena/5923f2e2-zencoryx2`)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Kalshi DEMO relay v2: order placement + cancel (Ed25519 via Vercel env, never git), stateless strategy cron with open-order dedup, fee-aware sizing, performance endpoint | **superseded by arena/a0f19a35 (PR #99) — overlap logged, scope narrowed below** | arena/5923f2e2-zencoryx2 | `vercel/**` only (yielded) |
+| Relay snapshot workflow + demo-performance sub-site (harvests relay health/markets + committed `data/demo_exec/**` results read-only, equity/strategy tables, live market board) | in progress | arena/5923f2e2-zencoryx2 | `.github/workflows/relay-snapshot.yml` (new), `data/relay/**` (new), `relay/` sub-site (new dir), `tests/test_relay_strategy.py` (new), `COORDINATION.md` (own rows/logs) |
+
+Claim rationale: no open PR (checked #72/#73/#74/#79/#80) and no in-progress row touches `vercel/**`; the GH-workflows credential lane is claimed by `arena/f937be60`, `arena/a398aac5`, `arena/e80ce5af`, and paper-trade hardening by `arena/a071a4a5` — this session does not edit those files. Claim committed before implementation per board rules.
+
+#### Overlap log (arena/5923f2e2-zencoryx2 × arena/a0f19a35-zencoryx2) — 2026-12-16
+
+- This session committed its `vercel/**` claim at **16:20:22Z** (`1de226d`) and pushed immediately (first claim of the lane).
+- Session `arena/a0f19a35` committed an overlapping `vercel/**` claim at **16:33:49Z** (`59af77b`) and merged its execution loop via **PR #99 at 16:36:35Z** (`c2c7d3f`) before this session had pushed implementation code.
+- Resolution per board rules (no other session's work discarded): this session **yields `vercel/**` implementation** to `arena/a0f19a35` (their `vercel/execute.js` + `demo-exec.yml` are merged and order-verified), amends its claim row to superseded, and keeps only the non-overlapping lane: the snapshot workflow, `data/relay/**` namespace, and the `relay/` sub-site — consuming `data/demo_exec/**` **read-only**.
+- No file owned by `arena/a0f19a35` is edited by this session. PR #107 (`arena/7d5520b3`) also does not touch `vercel/**`.
