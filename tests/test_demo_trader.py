@@ -375,6 +375,93 @@ class CrosscheckTests(unittest.TestCase):
             os.unlink(tmp.name)
 
 
+class MoneyParseTests(unittest.TestCase):
+    def test_prefers_dollars_string_field(self):
+        val, src = dt.parse_account_money(
+            {"balance": 256435, "balance_dollars": "2564.3508"}, "balance")
+        self.assertAlmostEqual(val, 2564.3508, places=4)
+        self.assertEqual(src, "balance_dollars")
+
+    def test_integer_without_dollars_field_is_cents(self):
+        val, src = dt.parse_account_money({"balance": 256435}, "balance")
+        self.assertAlmostEqual(val, 2564.35, places=4)
+        self.assertEqual(src, "raw_cents")
+
+    def test_decimal_value_is_dollars(self):
+        val, src = dt.parse_account_money({"balance": 2564.35}, "balance")
+        self.assertAlmostEqual(val, 2564.35, places=4)
+        self.assertEqual(src, "raw_dollars")
+
+    def test_absent_and_unparseable(self):
+        self.assertEqual(dt.parse_account_money({}, "balance"), (None, "absent"))
+        self.assertEqual(dt.parse_account_money({"balance": "n/a"}, "balance"),
+                         (None, "unparseable"))
+
+    def test_portfolio_value_shape(self):
+        val, src = dt.parse_account_money(
+            {"portfolio_value": 545, "portfolio_value_dollars": "5.4500"},
+            "portfolio_value")
+        self.assertAlmostEqual(val, 5.45, places=4)
+        self.assertEqual(src, "portfolio_value_dollars")
+
+
+class OrphanCancelTests(unittest.TestCase):
+    def test_cancels_only_open_selftest_orders(self):
+        class FakeClient:
+            def __init__(self):
+                self.cancelled = []
+
+            def get_orders(self, params=None):
+                return ({"orders": [
+                    {"order_id": "o1", "client_order_id": "DB8-SELF-abc",
+                     "status": "resting"},
+                    {"order_id": "o2", "client_order_id": "DB8-SELF-done",
+                     "status": "canceled"},
+                    {"order_id": "o3", "client_order_id": "STRATEGY-PICK",
+                     "status": "resting"},
+                ]}, None)
+
+            def cancel_order(self, oid):
+                self.cancelled.append(oid)
+
+                class P:
+                    status = 200
+                    url = "https://example/DELETE"
+                return ({}, P())
+
+        orig = dt.SELFTEST_PATH
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            dt.SELFTEST_PATH = os.path.join(tmp, "self_test.json")
+            try:
+                cli = FakeClient()
+                out = dt.cancel_orphan_selftests(cli)
+                self.assertEqual(cli.cancelled, ["o1"])  # only open DB8-SELF-*
+                self.assertEqual(len(out), 1)
+                self.assertTrue(out[0]["cancelled"])
+                snap = json.load(open(dt.SELFTEST_PATH))
+                self.assertEqual(snap["orphan_cancels"][0]["order_id"], "o1")
+            finally:
+                dt.SELFTEST_PATH = orig
+
+    def test_no_selftest_orders_means_no_writes(self):
+        class FakeClient:
+            def get_orders(self, params=None):
+                return ({"orders": [{"order_id": "x",
+                                     "client_order_id": "OTHER",
+                                     "status": "resting"}]}, None)
+
+            def cancel_order(self, oid):
+                raise AssertionError("must not cancel non-self-test orders")
+
+        orig = dt.SELFTEST_PATH
+        dt.SELFTEST_PATH = "/nonexistent/never-written.json"
+        try:
+            self.assertEqual(dt.cancel_orphan_selftests(FakeClient()), [])
+        finally:
+            dt.SELFTEST_PATH = orig
+
+
 class EventParseTests(unittest.TestCase):
     def test_parse_event_ticker(self):
         out = dt.parse_event_ticker("KXNBAGAME-26DEC16CLEORL")

@@ -171,6 +171,34 @@ def guard_demo_base(base_url: str) -> None:
         raise SystemExit(f"REFUSING to trade: base_url {base_url!r} is not a demo host")
 
 
+def parse_account_money(data: dict, key: str) -> tuple[Optional[float], str]:
+    """Return (dollars, source) for a portfolio balance field.
+
+    The demo API answers BOTH shapes depending on endpoint vintage: an integer
+    in CENTS (`balance: 256435`) alongside a string in DOLLARS
+    (`balance_dollars: "2564.3508"` — verified against balance_breakdown on
+    2026-12-16). Prefer the explicit `_dollars` string; otherwise interpret a
+    large integer without decimals as cents. Never guess silently: the source
+    is returned for provenance.
+    """
+    dv = data.get(f"{key}_dollars")
+    if dv not in (None, ""):
+        try:
+            return float(dv), f"{key}_dollars"
+        except (TypeError, ValueError):
+            pass
+    raw = data.get(key)
+    if raw in (None, ""):
+        return None, "absent"
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return None, "unparseable"
+    if float(val).is_integer() and abs(val) >= 100:
+        return val / 100.0, "raw_cents"
+    return val, "raw_dollars"
+
+
 def load_config() -> dict:
     cfg = load_json(CONFIG_PATH, {}) or {}
     return {
@@ -577,15 +605,18 @@ def cmd_probe() -> int:
         client = signed_client()
         guard_demo_base(client.base_url)
         data, prov = client.get_balance()
+        bal_d, bal_src = parse_account_money(data, "balance")
+        pv_d, pv_src = parse_account_money(data, "portfolio_value")
         out.update({"auth_ok": True, "http_status": prov.status,
                     "url": prov.url, "retrieved_at": prov.retrieved_at,
                     "response_sha256": prov.response_sha256,
-                    "balance": data.get("balance"),
-                    "portfolio_value": data.get("portfolio_value"),
+                    "units": "dollars",
+                    "balance": bal_d, "balance_source": bal_src,
+                    "portfolio_value": pv_d, "portfolio_value_source": pv_src,
                     "response": data})
         write_json(AUTH_PATH, out)
-        print(f"probe: AUTH OK balance={data.get('balance')} "
-              f"portfolio_value={data.get('portfolio_value')}")
+        print(f"probe: AUTH OK balance={bal_d} ({bal_src}) "
+              f"portfolio_value={pv_d} ({pv_src})")
         return 0
     except Exception as exc:  # noqa: BLE001 - record and classify
         out.update({"auth_ok": False, "error": str(exc)[:400]})
@@ -633,12 +664,17 @@ def cmd_self_test(force: bool = False) -> int:
         oid = extract_order_id(resp)
         if oid:
             try:
-                cancelled, cprov = client.request("DELETE",
-                                                  f"/portfolio/orders/{oid}")
+                # client.cancel_order probes the legacy DELETE first and falls
+                # back to the V2 family path on 404/405/410 (the live demo
+                # answered 410 deprecated_v1_order_endpoint for the legacy
+                # route on 2026-12-16, so the fallback is the one that works).
+                cancelled, cprov = client.cancel_order(str(oid))
                 out.update({"cancel_ok": True, "cancel_status": cprov.status,
+                            "cancel_url": cprov.url,
                             "cancel_response": cancelled})
                 save_route(route, {"self_test_at": utcnow(), "order_id": oid,
-                                   "status": "created_and_cancelled"})
+                                   "status": "created_and_cancelled",
+                                   "cancel_url": cprov.url})
             except Exception as exc:  # noqa: BLE001
                 out.update({"cancel_ok": False, "cancel_error": str(exc)[:300]})
         else:
@@ -672,6 +708,45 @@ def _save_ticks(rows: list[dict]) -> None:
     with open(TICKS_PATH, "w", encoding="utf-8") as fh:
         for r in rows[-MAX_TICKS:]:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def cancel_orphan_selftests(client) -> list[dict]:
+    """Cancel any resting DB8-SELF-* self-test orders (runs every cycle).
+
+    The 2026-12-16 first run proved legacy DELETE /portfolio/orders/{id}
+    answers 410; client.cancel_order falls back to the V2 family path. This
+    keeps at most one resting 1-cent probe alive instead of accumulating them.
+    """
+    try:
+        orders_data, _ = client.get_orders({"limit": 200})
+    except Exception as exc:  # noqa: BLE001
+        return [{"stage": "list_orders", "error": str(exc)[:200]}]
+    out = []
+    for o in orders_data.get("orders") or []:
+        cid = str(o.get("client_order_id") or "")
+        st = str(o.get("status", "")).lower()
+        if not cid.startswith("DB8-SELF-"):
+            continue
+        if st in ("canceled", "cancelled", "deleted", "filled"):
+            continue
+        oid = str(o.get("order_id") or "")
+        if not oid:
+            continue
+        try:
+            _resp, cprov = client.cancel_order(oid)
+            out.append({"order_id": oid, "client_order_id": cid,
+                        "cancelled": True, "cancel_url": cprov.url,
+                        "http_status": cprov.status})
+        except Exception as exc:  # noqa: BLE001
+            out.append({"order_id": oid, "client_order_id": cid,
+                        "cancelled": False, "error": str(exc)[:200]})
+    if out:
+        snap = load_json(SELFTEST_PATH, {}) or {}
+        snap["orphan_cancels_at"] = utcnow()
+        snap["orphan_cancels"] = out
+        write_json(SELFTEST_PATH, snap)
+        print(f"orphan self-test cancels: {json.dumps(out)[:400]}")
+    return out
 
 
 def cmd_cycle(dry_run: bool = False) -> int:
@@ -716,6 +791,14 @@ def cmd_cycle(dry_run: bool = False) -> int:
     placed: list[dict] = []
     route = load_route()
     client = None
+    if os.environ.get("KALSHI_API_KEY_ID") and os.environ.get("KALSHI_PRIVATE_KEY"):
+        try:
+            client = signed_client()
+            guard_demo_base(client.base_url)
+            cancel_orphan_selftests(client)
+        except Exception as exc:  # noqa: BLE001 - never block the cycle
+            print(f"orphan-cancel setup failed: {str(exc)[:200]}")
+            client = None
     for sig in signals:
         if len(placed) >= cfg["max_trades_per_run"]:
             rejected["max_trades_per_run"] = rejected.get("max_trades_per_run", 0) + 1
@@ -806,12 +889,24 @@ def _pick_payload(t: dict) -> dict:
 
 def _current_equity_cents(trades: list[dict]) -> float:
     """Risk-budget equity: last known account balance+portfolio value if the
-    authenticated probe succeeded, else the paper anchor minus open cost."""
+    authenticated probe succeeded, else the paper anchor minus open cost.
+
+    Units-aware: files written by this tool carry `units: dollars` (or a
+    `*_source` naming the `_dollars` API field); legacy snapshots hold the
+    raw integer cents the API returns top-level.
+    """
     auth = load_json(AUTH_PATH, {}) or {}
     if auth.get("auth_ok"):
         try:
-            bal = float(auth.get("balance") or 0)
-            pv = float(auth.get("portfolio_value") or 0)
+            if auth.get("units") == "dollars" or str(
+                    auth.get("balance_source", "")).endswith("dollars"):
+                bal = float(auth.get("balance") or 0)
+                pv = float(auth.get("portfolio_value") or 0)
+            else:
+                bal, _ = parse_account_money(auth, "balance")
+                pv, _ = parse_account_money(auth, "portfolio_value")
+                bal = bal or 0.0
+                pv = pv or 0.0
             if bal or pv:
                 return round((bal + pv) * 100, 2)
         except (TypeError, ValueError):
@@ -943,12 +1038,11 @@ def cmd_settle() -> int:
             "crosscheck": cross})
         settled_now += 1
 
-    # equity point from the account itself
-    try:
-        bal = float(bal_data.get("balance") or 0)
-        pv = float(bal_data.get("portfolio_value") or 0)
-    except (TypeError, ValueError):
-        bal, pv = 0.0, 0.0
+    # equity point from the account itself (dollars; see parse_account_money)
+    bal, bal_src = parse_account_money(bal_data, "balance")
+    pv, pv_src = parse_account_money(bal_data, "portfolio_value")
+    bal = bal or 0.0
+    pv = pv or 0.0
     realized = sum(t.get("pnl_cents") or 0 for t in trades
                    if t.get("pnl_cents") is not None)
     stake = sum(t.get("cost_cents") or 0 for t in trades
@@ -965,16 +1059,19 @@ def cmd_settle() -> int:
                                                   "pending_settlement", "open")),
         "settled_picks": sum(1 for t in trades if t.get("pnl_cents") is not None),
         "source": "GET /portfolio/balance (authenticated)",
+        "balance_source": bal_src, "portfolio_value_source": pv_src,
         "retrieved_at": bal_prov.retrieved_at,
         "response_sha256": bal_prov.response_sha256})
     eq["updated_at"] = utcnow()
     eq["mode"] = "kalshi-demo-live"
+    eq["units"] = "dollars"
     write_json(EQUITY_PATH, eq)
     write_json(TRADES_PATH, {"updated_at": utcnow(), "mode": "kalshi-demo-live",
                              "trades": trades})
     # refresh auth snapshot so _current_equity_cents uses live numbers
-    write_json(AUTH_PATH, {"at": utcnow(), "auth_ok": True,
-                           "balance": bal, "portfolio_value": pv,
+    write_json(AUTH_PATH, {"at": utcnow(), "auth_ok": True, "units": "dollars",
+                           "balance": bal, "balance_source": bal_src,
+                           "portfolio_value": pv, "portfolio_value_source": pv_src,
                            "retrieved_at": bal_prov.retrieved_at,
                            "response_sha256": bal_prov.response_sha256,
                            "url": bal_prov.url})
@@ -1169,6 +1266,12 @@ def _flags(ctx: dict) -> list[dict]:
     if st.get("order_ok") is False:
         flags.append({"id": "D-03", "severity": "high",
                       "text": f"Order-path self-test failed: {st.get('error', '')[:160]}"})
+    if st.get("cancel_ok") is False and st.get("order_ok"):
+        flags.append({"id": "D-10", "severity": "medium",
+                      "text": "Self-test order could not be cancelled "
+                              f"({str(st.get('cancel_error', ''))[:140]}) — a "
+                              "1-cent resting order may remain open; each cycle "
+                              "retries via cancel_orphan_selftests()."})
     if not st.get("route") and not st.get("order_ok"):
         flags.append({"id": "D-04", "severity": "medium",
                       "text": "No verified order route yet (self-test skipped or "
