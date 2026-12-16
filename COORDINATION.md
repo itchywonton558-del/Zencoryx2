@@ -534,6 +534,8 @@ n board
 | Fix paper-trading data starvation: series-scoped open-market fetch in `tools/kalshi_sync.py` (KXNBAGAME was never in latest_snapshot, so H1 could never fire) + Kalshi `_fp` contract-count scaling (100x too small, blocked H1 depth gate) | done (PR #85) | arena/63359614-zencoryx2 | `tools/kalshi_sync.py`, `tests/test_kalshi_sync_series.py`, `COORDINATION.md` |
 
 
+| Live official-source verification with browser fetch (sandbox egress cannot reach nba.com/kalshi; this session's web-fetch tool can) + fix injury-report freshness selection (lexicographic time sort + silent stale 01:30 AM fallback) and the `nba_sync` injury-link regex | in progress | arena/6d1d3025-zencoryx2 | `verify/LIVE_VERIFICATION_2026-12-16.md` (new), `pipeline/live_capture.py`, `tools/nba_sync.py`, `tests/test_injury_index.py` (new), `COORDINATION.md` (this row + session log). No other session's files touched. |
+
 ## Session log (c3fdb231) — Kalshi mapping + shadow trading
 
 - 2026-12-16 — Delivered via PRs [#37](https://github.com/itchywonton558-del/Zencoryx2/pull/37) (core: map + shadow trader + leaderboard), [#41](https://github.com/itchywonton558-del/Zencoryx2/pull/41) (dense trade-print history + signal diagnostics), [#44](https://github.com/itchywonton558-del/Zencoryx2/pull/44) (commit-first push fix after a silently-dropped run), [#48](https://github.com/itchywonton558-del/Zencoryx2/pull/48) (SK4 freeze), [#52](https://github.com/itchywonton558-del/Zencoryx2/pull/52) (completion record), [#53](https://github.com/itchywonton558-del/Zencoryx2/pull/53) (header accuracy), [#54](https://github.com/itchywonton558-del/Zencoryx2/pull/54) (redundant `workflow_run` trigger) — all merged to `main`; branch synced.
