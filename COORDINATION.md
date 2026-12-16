@@ -583,3 +583,9 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
 - **How it was caught:** `json.load` over `data/**/*.json` during post-merge verification — a check that exists precisely because a silent parse error would otherwise surface as a blank table.
 - **Fix:** the three files (`data/paper/equity.json`, `trades.json`, `signals.json`) were restored byte-for-byte from `f9216b3` (last valid version, verified parseable), and the whole `data/` tree re-verified: `bad json: none`. The affected `data/kalshi/**` files had already been restored verbatim in the same pass.
 - **Lesson recorded:** data files are never resolved by a text heuristic; JSON is resolved by taking one side wholesale (`git checkout --theirs`). Recorded here rather than quietly fixed because the merge did reach `main`.
+## CLAIM — session `arena/38e4df42-zencoryx2` (2026-12-16 ~16:15 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Mission paper-ledger duplicate-position defect: enforce the frozen pre-registration cap `max_open_positions_per_ticker_strategy=1` in `mission/`, collapse historical duplicate open positions for the portfolio/gates view (chain untouched), record the verified Vercel relay root cause + 402 quota block in the mission limitations, add regression tests | done (PR pending) | arena/38e4df42-zencoryx2 | `mission/pipeline/build.py`, `mission/tests/test_mission.py`, `mission/content.json`, `mission/app.js`, `mission/README.md`, `mission/data/dashboard.json` (rebuilt), `COORDINATION.md` (this claim + log). No other session owns `mission/**` (verified open PRs #7/#26/#31/#72/#73/#84/#85/#86/#87 touch no `mission/` files at claim time). |
+
