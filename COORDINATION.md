@@ -293,3 +293,54 @@ in this log instead of editing their files.
   key value to `config/kalshi_demo_credentials.env` (demo/play-money only) so the automated order path can
   run, keeping the loud rotation/remediation notice. Rotation remains the real fix and is re-flagged on the
   Flagged for Review surface. No production credentials ever enter this repo.
+- 2026-12-16 (7d5520b3) — **Hypothesis → test → robustness pack (this session's strategies):**
+  H5 `strategies/prereg/H5_depth_imbalance.json` (top-of-book depth imbalance ≥ 0.35 + ≥ 3c
+  value filter, market-anchored model) and H6 `strategies/prereg/H6_jump_fade.json`
+  (≥ $0.10 jump-fade in the non-extreme 0.20–0.80 band, after-fee ≥ 2c edge) — both frozen and
+  hashed in `strategies/prereg/REGISTER.json` BEFORE their first bet. H6 was revised once
+  pre-first-bet (market-anchor removed: it shrank the 5c reversion prior below the 3c gate,
+  making it vacuous — recorded in the register note; final hash `beae1db8…`). Kill criteria in
+  both files: n≥30 evaluate / n≥100 claim, |z|≥1.96, OOS Brier, per-team luck band ±2.5,
+  family-wise multiple-testing disclosure across H1/H1b/H5/H6 + SK1–SK4. 17 new unit tests
+  (signal gates, dedupe, fee gate, publish gates, luck z, pairwise rho at n≥10) — 114 pytest
+  + 68 unittest green.
+- 2026-12-16 (7d5520b3) — **CRITICAL fix — order path:** legacy `POST /portfolio/orders` is
+  **410 Gone** on the demo exchange (desk/engine/kalshi.py verified notes +
+  https://docs.kalshi.com/api-reference/orders/create-order-v2). `kalshi/client.py::create_order`
+  migrated to `POST /portfolio/events/orders` V2 single-book shape (bid=buy YES, ask=sell YES,
+  fixed-point count/price strings; buy NO @ p ≡ sell YES @ 1−p — mapping unit-tested); cancel
+  probes legacy DELETE then the V2 family path. **This was blocking all real demo trading.**
+- 2026-12-16 (7d5520b3) — **CRITICAL fix — empty trading universe:** `GET /events?status=open`
+  pagination caps at 4,000 events; tonight's KXNBAGAME events sort past the cap → the snapshot
+  had ZERO game markets while 62 were open (proved by series-scoped fetch
+  `data/kalshi/open_series_KXNBAGAME.json`). `tools/kalshi_sync.py` now fetches
+  KXNBAGAME/SPREAD/TOTAL series-scoped + pins the game universe first in `deep` (volume sort
+  had buried game markets under 900+ player-prop markets). `tools/paper_trade.py` self-test now
+  always records its outcome and skip records no longer arm the 6h cooldown.
+- 2026-12-16 (7d5520b3) — **Live execution verified (observed, not claimed):** Ed25519 auth
+  `GET /portfolio/balance` → HTTP 200, demo balance **$2,567.33**; `GET /portfolio/{orders,
+  positions,fills}` → HTTP 200 (run 49845279291's `data/paper/live_account.json`,
+  `authenticated: true`). One **429 too_many_requests** recorded on `/portfolio/balance` during
+  a dispatch burst (F-32) — logged, non-fatal. H1/H5/H6 prereg gates verified live in the same
+  run (`data/paper/signals.json`: "H5 hash verified", "H6 hash verified", 0 candidates mid-day
+  — correct: books quiet before tonight's slate). `tools/execute_trades.py` writes
+  `data/paper/performance.json` (by strategy/category/topic, per-team luck z, pairwise rho at
+  n≥10 with naive parlay product note). Paper-trade cadence raised to 2×/hour (:13,:43) for
+  in-game sampling. Risk caps raised at operator direction (10 contracts/trade, $200 open
+  exposure, 6 trades/run) with kill switch `auto_place_demo_orders=false`.
+- 2026-12-16 (7d5520b3) — **Site:** `charts.html` + `charts.js` (Live Charts — chart-centric:
+  5m/30m/1h/6h/24h/3d windows with 10-second in-page ticks on short windows, depth ladder =
+  contracts at each price, ≥$0.10 jump rings on-chart with Kalshi-market/Pro-Canvas/NBA-schedule
+  links (causes never asserted), resolution tracking until YES/NO; browser-direct live API with
+  labelled committed-snapshot fallback). Registered in `scripts/validate_site.py` +
+  `tools/check_site.py` and linked in root navs (charts link added after Live Markets / Kalshi
+  Demo entries). `docs/EXECUTIVE_SUMMARY.md` rewritten (execution status, honest gates),
+  `docs/LIMITATIONS.md` (connected-tools + platform + API-quirk log for manual review),
+  `review.html` F-30..F-34 findings + corrected security panel (key history: committed 04f1195
+  → blanked PR #62 → re-instated 7d5520b3 at operator mandate; rotation still required),
+  `questions.html` section F (execution readiness Q&A), `suggestions.html` SUG-14..SUG-18.
+  Validators: validate_site ALL PASS (10 pages), check_site 12 pages 0 failures, node --check
+  on charts.js OK.
+- 2026-12-16 (7d5520b3) — Connector re-verification this session (list_connector_tools):
+  `vercel` enabled; `supabase`, `linear`, `notion`, `google_docs`, `google_sheets` all
+  `disconnected` → recorded in `docs/LIMITATIONS.md` §1 with manual action per tool.
