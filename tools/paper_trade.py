@@ -351,6 +351,191 @@ def h1_signals(client: KalshiClient, prunes: dict, results: list[dict],
     return signals, diag
 
 
+# ------------------------------------------------------------------- H5/H6
+def fee_per_contract_cents(price: float, fee_rate: float = 0.07) -> float:
+    """Estimated Kalshi fee per contract: fee_rate * p * (1-p) dollars.
+    Fee schedule UNVERIFIED (flagged) — see config/kalshi.json fees block."""
+    return round(fee_rate * price * (1.0 - price) * 100.0, 3)
+
+
+def load_quote_history() -> list[dict]:
+    """Price history for jump detection: shadow-trader polls + trade prints."""
+    doc = load_json("data/shadow_quotes.json") or {}
+    quotes = doc.get("quotes") if isinstance(doc, dict) else None
+    return quotes or []
+
+
+def _minutes_to_close(close_time: str) -> Optional[float]:
+    try:
+        t = datetime.strptime(close_time, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return (t - datetime.now(timezone.utc)).total_seconds() / 60.0
+    except (ValueError, TypeError):
+        return None
+
+
+def _open_tickers(trades: list[dict]) -> set:
+    return {t["ticker"] for t in trades
+            if t.get("status") in ("open", "pending_official", "order_placed",
+                                   "recorded_not_placed (auto_place off)")}
+
+
+def h5_signals(snapshot: dict, prunes: dict, trades: list[dict]) -> tuple[list[dict], dict]:
+    """H5 depth-imbalance (value-filtered) on KXNBAGAME top-of-book."""
+    diag: dict[str, Any] = {"gates": [], "blocked_reasons": []}
+    h5 = prunes.get("H5")
+    if not h5:
+        diag["blocked_reasons"].append("prereg_H5_missing_or_tampered")
+        return [], diag
+    thr = h5["thresholds"]
+    signals: list[dict] = []
+    open_t = _open_tickers(trades)
+    for m in (snapshot.get("markets") or []):
+        ticker = (m.get("ticker") or "").upper()
+        if not ticker.startswith("KXNBAGAME") or m.get("result") in ("yes", "no"):
+            continue
+        if ticker in open_t:
+            continue
+        mtc = _minutes_to_close(m.get("close_time") or "")
+        if mtc is None or mtc < thr["min_minutes_to_close"]:
+            continue
+        try:
+            d_yes_bid = float(m.get("no_ask_size") or 0)   # complementary books
+            d_no_bid = float(m.get("yes_ask_size") or 0)
+            total = d_yes_bid + d_no_bid
+        except (TypeError, ValueError):
+            continue
+        if total < thr["min_total_depth"]:
+            continue
+        imb = (d_yes_bid - d_no_bid) / total
+        if abs(imb) < thr["imbalance_enter"]:
+            continue
+        side = "yes" if imb > 0 else "no"
+        try:
+            entry = float(m.get(f"{side}_ask") or 0)
+            last = float(m.get("last_price") or 0)
+        except (TypeError, ValueError):
+            continue
+        if entry <= 0 or entry > thr["max_entry_price"]:
+            continue
+        model_raw = max(0.05, min(0.95, 0.5 + thr["prob_scale"] * imb))
+        w = thr["market_anchor_weight"]
+        anchored = w * model_raw + (1 - w) * last if last > 0 else model_raw
+        edge = (anchored - entry) * 100
+        if edge < thr["min_edge_vs_model_cents"]:
+            continue
+        p_fair_yes = anchored if side == "yes" else 1.0 - anchored
+        signals.append({
+            "pick_id": f"P-{uuid.uuid4().hex[:12]}",
+            "strategy": "H5",
+            "category": "single",
+            "prereg_file": "strategies/prereg/H5_depth_imbalance.json",
+            "ticker": ticker, "action": "buy", "side": side,
+            "price_cents": int(round(entry * 100)),
+            "count": h5["signal"]["size_contracts"],
+            "p_fair_yes": round(p_fair_yes, 4),
+            "edge_cents": round(edge, 2),
+            "est_fee_cents_per_contract": fee_per_contract_cents(entry),
+            "detail": {"imbalance": round(imb, 4), "yes_bid_depth": d_yes_bid,
+                       "no_bid_depth": d_no_bid, "total_depth": total,
+                       "model_raw": round(model_raw, 4),
+                       "anchored": round(anchored, 4),
+                       "minutes_to_close": round(mtc, 1)},
+            "created_at": utcnow(),
+        })
+    diag["gates"].append({"gate": "prereg_frozen", "pass": True,
+                          "detail": "H5 hash verified against REGISTER.json"})
+    diag["gates"].append({"gate": "h5_candidates", "pass": True,
+                          "detail": f"{len(signals)} candidate(s) after depth/value gates"})
+    return signals, diag
+
+
+def h6_signals(snapshot: dict, history: list[dict], prunes: dict,
+               trades: list[dict]) -> tuple[list[dict], dict]:
+    """H6 jump-fade (non-extreme band) using quote history."""
+    diag: dict[str, Any] = {"gates": [], "blocked_reasons": []}
+    h6 = prunes.get("H6")
+    if not h6:
+        diag["blocked_reasons"].append("prereg_H6_missing_or_tampered")
+        return [], diag
+    thr = h6["thresholds"]
+    signals: list[dict] = []
+    open_t = _open_tickers(trades)
+    m_by_t = {(m.get("ticker") or "").upper(): m
+              for m in (snapshot.get("markets") or [])}
+    by_t: dict[str, list[dict]] = {}
+    for q in history:
+        t = (q.get("ticker") or "").upper()
+        if t in m_by_t and q.get("price") is not None:
+            by_t.setdefault(t, []).append(q)
+    now = datetime.now(timezone.utc)
+    for ticker, ticks in by_t.items():
+        if ticker in open_t:
+            continue
+        m = m_by_t[ticker]
+        if not ticker.startswith("KXNBAGAME") or m.get("result") in ("yes", "no"):
+            continue
+        mtc = _minutes_to_close(m.get("close_time") or "")
+        if mtc is None or mtc < thr["min_minutes_to_close"]:
+            continue
+        ticks.sort(key=lambda x: x.get("quoted_at", ""))
+        t2, t1 = ticks[-1], ticks[-2]
+        try:
+            p2, p1 = float(t2["price"]), float(t1["price"])
+            t2_at = datetime.strptime(t2["quoted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+            t1_at = datetime.strptime(t1["quoted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        except (ValueError, TypeError, KeyError):
+            continue
+        if (t2_at - t1_at).total_seconds() / 60.0 > thr["lookback_minutes"]:
+            continue
+        if (now - t2_at).total_seconds() / 60.0 > thr["lookback_minutes"]:
+            continue
+        delta = round(p2 - p1, 4)  # cents-precision: 0.50 -> 0.40 is exactly -0.10
+        if abs(delta) < thr["jump"]:
+            continue
+        if not (thr["price_band_min"] <= p2 <= thr["price_band_max"]):
+            continue
+        try:
+            total_depth = float(m.get("yes_ask_size") or 0) + float(m.get("no_ask_size") or 0)
+        except (TypeError, ValueError):
+            continue
+        if total_depth < thr["min_total_depth"]:
+            continue
+        side = "yes" if delta <= -thr["jump"] else "no"
+        try:
+            entry = float(m.get(f"{side}_ask") or 0)
+        except (TypeError, ValueError):
+            continue
+        if entry <= 0:
+            continue
+        est_fee = fee_per_contract_cents(entry, thr.get("fee_rate_assumed", 0.07))
+        after_fee_edge = thr["reversion_prior"] * 100 - est_fee
+        if after_fee_edge < thr["min_after_fee_edge_cents"]:
+            continue
+        model_p = max(0.05, min(0.95, entry + thr["reversion_prior"]))
+        p_fair_yes = model_p if side == "yes" else 1.0 - model_p
+        signals.append({
+            "pick_id": f"P-{uuid.uuid4().hex[:12]}",
+            "strategy": "H6",
+            "category": "single",
+            "prereg_file": "strategies/prereg/H6_jump_fade.json",
+            "ticker": ticker, "action": "buy", "side": side,
+            "price_cents": int(round(entry * 100)),
+            "count": h6["signal"]["size_contracts"],
+            "p_fair_yes": round(p_fair_yes, 4),
+            "edge_cents": round(after_fee_edge, 2),
+            "est_fee_cents_per_contract": est_fee,
+            "detail": {"delta": round(delta, 4), "prev_price": p1,
+                       "jumped_price": p2, "gap_minutes": round((t2_at - t1_at).total_seconds() / 60.0, 1),
+                       "total_depth": total_depth, "model_p": round(model_p, 4)},
+            "created_at": utcnow(),
+        })
+    diag["gates"].append({"gate": "prereg_frozen", "pass": True,
+                          "detail": "H6 hash verified against REGISTER.json"})
+    diag["gates"].append({"gate": "h6_candidates", "pass": True,
+                          "detail": f"{len(signals)} candidate(s) after jump/band/fee gates"})
+    return signals, diag
+
+
 # ------------------------------------------------------------------- main
 def main() -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -399,8 +584,16 @@ def main() -> int:
     except KalshiHTTPError as exc:
         account_balance = {"error": str(exc)[:200]}
 
-    # ---- signals + orders ----
+    # ---- signals + orders (H1 model value, H5 depth imbalance, H6 jump fade) ----
     signals, diag = h1_signals(client, prunes, results, snapshot)
+    hist = load_quote_history()
+    h5_sigs, h5_diag = h5_signals(snapshot, prunes, trades)
+    h6_sigs, h6_diag = h6_signals(snapshot, hist, prunes, trades)
+    for d, tag in ((h5_diag, "H5"), (h6_diag, "H6")):
+        diag["gates"].extend(d.get("gates", []))
+        for r in d.get("blocked_reasons", []):
+            diag["blocked_reasons"].append(f"{tag}:{r}")
+    signals = signals + h5_sigs + h6_sigs
     placed = []
     for sig in signals:
         if len(placed) >= max_trades:

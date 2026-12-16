@@ -1,0 +1,38 @@
+{
+  "id": "H5",
+  "name": "Top-of-book depth imbalance (microstructure, value-filtered)",
+  "status": "preregistered",
+  "frozen_at": "2026-12-16T16:05:00Z",
+  "hypothesis_ref": "strategies/hypotheses.md#h5--top-of-book-depth-imbalance-value-filtered",
+  "family": "microstructure",
+  "category": "single",
+  "hypothesis": "Resting top-of-book depth is a short-horizon demand signal: when one side of a binary game book shows >=35% depth share, the deep side's true probability exceeds its ask by >=3c often enough to clear fees. Edge requirement (model_p - ask >= 3c) prevents trading imbalance alone.",
+  "signal": {
+    "market": "Kalshi NBA single-game winner series KXNBAGAME (open, >=30 min to close)",
+    "condition": "imbalance = (D_deep - D_thin)/(D_deep + D_thin) where D_deep/thin are top-of-book buy-side depth for each side (no_ask_size == YES-bid depth; yes_ask_size == NO-bid depth, complementary books). Enter when |imbalance| >= 0.35 and total depth >= 100 contracts.",
+    "action": "BUY the deep side at its ask, only if model_p - ask >= 3c",
+    "model_p": "0.5 + 0.15 * imbalance (SK2-consistent scale), then market-anchored: 0.5*model_p + 0.5*last_price",
+    "size_contracts": 5
+  },
+  "thresholds": {
+    "imbalance_enter": 0.35,
+    "prob_scale": 0.15,
+    "market_anchor_weight": 0.5,
+    "min_edge_vs_model_cents": 3,
+    "min_total_depth": 100,
+    "max_entry_price": 0.90,
+    "min_minutes_to_close": 30
+  },
+  "universe": "Current-season (2026-27) regular-season Kalshi NBA single-game winner markets (KXNBAGAME), demo account only",
+  "settlement_rule": "Settle YES iff official NBA final score (verified final, quarter sums checked) awards the game to the YES side; cross-check Kalshi market.result; disagreement => flag, no publish. PnL per contract = settlement_value - price_paid (cents), fees reported separately at the measured fee schedule (fee_rate * p * (1-p), fee_rate UNVERIFIED-flagged).",
+  "kill_criteria": [
+    "n < 30 settled => no profitability claim (report insufficient_n)",
+    "ROI z-score vs break-even within +/-1.96 after n>=30 => reject as luck",
+    "out-of-sample Brier not better than the entry-price baseline => reject",
+    "per-team luck |z| >= 2.5 for teams driving >=30% of PnL => refuse publication",
+    "strategy family-wise: tested alongside H1/H1b/H6 and SK1-SK4 => claim requires Bonferroni-adjusted significance or an explicitly labelled discovery cell"
+  ],
+  "gates_required": ["prereg_frozen", "freshness_kalshi", "min_sample", "luck_band", "disagreement_gate"],
+  "correlation_note": "rho vs other strategies computed from settled return series when n>=10 per pair; until then parlay legs from this strategy are refused (S3 gate).",
+  "notes": "Snapshot source: data/kalshi/latest_snapshot.json (top-of-book only, kalshi-sync every 20 min). SK2 in src/shadow_trader.py is the simulated-feed sibling of this strategy (3-level book bids); H5 is the live-execution variant with a value filter. Multiple-testing disclosure: H5 is one member of the disclosed strategy family."
+}

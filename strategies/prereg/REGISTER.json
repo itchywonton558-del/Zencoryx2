@@ -1,6 +1,6 @@
 {
  "frozen_at": "2026-12-16T07:45:00Z",
- "register_note": "SHA-256 of each pre-registration file, recorded before any simulated bet. Tamper evidence: any edit changes the hash and fails verification.",
+ "register_note": "SHA-256 of each pre-registration file, recorded before any simulated bet. Tamper evidence: any edit changes the hash and fails verification. H5/H6 appended by session arena/7d5520b3 at 2026-12-16T16:05Z. H6 was revised ONCE before its first bet (16:10Z): market-anchor removed from its model and the edge gate re-specified as after-fee (>=2c net of the unverified 0.07 fee rate) because the anchor shrank the 5c reversion prior below the original 3c gate, making it vacuous. The hashes below are the FINAL frozen forms; no H5/H6 bet exists yet. Any later change breaks verification and halts placement.",
  "entries": [
   {
    "file": "strategies/prereg/H1_fav_longshot.json",
@@ -26,6 +26,16 @@
    "file": "strategies/prereg/H1b_fav_longshot_015_forward.json",
    "sha256": "b8da74c40b9add95469da0d20d34579a0ee6b066d77e7555a54802501c43ed4a",
    "bytes": 2255
+  },
+  {
+   "file": "strategies/prereg/H5_depth_imbalance.json",
+   "sha256": "f6a82b78da426b8f02c4388e865f4eb97b443818770df79ab8ab622ce9215ea0",
+   "bytes": 3051
+  },
+  {
+   "file": "strategies/prereg/H6_jump_fade.json",
+   "sha256": "beae1db852cd5d5e29ec0c9faf54d38a26ea5a2882c7ca75437a45ebd04a1950",
+   "bytes": 3062
   }
  ]
 }

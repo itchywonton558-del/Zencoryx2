@@ -86,6 +86,49 @@ gate trade size on it.
 
 ---
 
+## H5 — Top-of-book depth imbalance (value-filtered)
+
+- **Hypothesis.** Resting top-of-book depth on a binary game book is a
+  short-horizon demand signal. When one side holds ≥ 35 % of combined
+  top-of-book buy-side depth, the deep side's true probability exceeds its ask
+  by ≥ 3 c often enough to clear fees. The value filter (model − ask ≥ 3 c)
+  refuses to trade imbalance alone.
+- **Signal.** `imbalance = (D_deep − D_thin)/(D_deep + D_thin)` from the
+  kalshi-sync snapshot's top-of-book sizes (`no_ask_size` = YES-bid depth,
+  `yes_ask_size` = NO-bid depth; complementary books). Buy the deep side at
+  its ask when |imbalance| ≥ 0.35, total depth ≥ 100, entry ≤ $0.90, ≥ 30 min
+  to close, and anchored model probability − ask ≥ 3 c. Anchored model:
+  `0.5·(0.5 + 0.15·imbalance) + 0.5·last_price`.
+- **Pre-registration.** `strategies/prereg/H5_depth_imbalance.json` (frozen
+  2026-12-16T16:05Z, hash in REGISTER.json before first bet).
+- **Robustness critique.** (a) Top-of-book only — spoofable; the simulated
+  sibling SK2 uses 3-level book bids, and divergence between the two is itself
+  a robustness check. (b) In-game quotes poll at 15–20 min cadence, so
+  "short-horizon" means observation-to-settlement, not tick alpha.
+  (c) Multiple testing: H5 is one member of the disclosed family
+  (H1/H1b/H5/H6 + SK1–SK4); claims need Bonferroni-adjusted significance or an
+  explicitly labelled discovery cell. (d) Kill criteria as in the prereg file.
+
+## H6 — Jump-fade overreaction (non-extreme band)
+
+- **Hypothesis.** ≥ $0.10 jumps within 60 minutes overreact to flow/news;
+  when the new price stays inside [0.20, 0.80], fading ≥ 5 c of the move is
+  profitable after fees often enough to clear the 3 c edge gate.
+- **Signal.** Last two YES-price observations (shadow-quote poll + public
+  trade prints) within 60 min differ by ≥ $0.10; current price in band; total
+  depth ≥ 50. Buy the side opposite the move at its ask. Anchored model:
+  `0.5·(entry + 0.05) + 0.5·last_price`, capped [0.05, 0.95].
+- **Pre-registration.** `strategies/prereg/H6_jump_fade.json` (frozen
+  2026-12-16T16:05Z, hash in REGISTER.json before first bet).
+- **Robustness critique.** (a) Observation cadence (15–20 min) can miss the
+  fade window; realised signals are a subset of true jumps — disclosed bias
+  toward under-trading. (b) Distinguished from SK1 (which fades jumps only at
+  extreme prices ≤ $0.20): H6's non-extreme band is a separately frozen cell,
+  not a retune of SK1. (c) Same multiple-testing family and kill criteria as
+  H5.
+
+---
+
 ## Cross-cutting gates every strategy must pass (engine/validate.py)
 
 1. **Pre-registration frozen** — `strategies/prereg/<id>.json` exists, its
