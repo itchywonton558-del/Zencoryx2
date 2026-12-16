@@ -27,10 +27,10 @@ jobs:
             url="$1"; marker="$2"
             code=$(curl -sS -o /tmp/page.html -w '%{http_code}' --max-time 30 "$url" || echo 000)
             if [ "$code" != "200" ]; then
-              echo "::error title=pages verify::$url returned HTTP $code"; fail=1; return
+              echo "::error title=pages verify::$url returned HTTP $code"; fail=1; return 0
             fi
-            if ! grep -q "$marker" /tmp/page.html; then
-              echo "::error title=pages verify::$url is 200 but missing marker '$marker'"; fail=1; return
+            if ! grep -qF -- "$marker" /tmp/page.html; then
+              echo "::error title=pages verify::$url is 200 but missing marker '$marker'"; fail=1; return 0
             fi
             echo "OK  $url  ($(wc -c < /tmp/page.html) bytes)"
           }
@@ -50,5 +50,10 @@ jobs:
           check "$BASE/origination/methods.html" "Methods"
           check "$BASE/origination/data/history.json" "points"
           check "$BASE/origination/style.css" "--accent"
+          # this session's provenance register
+          check "$BASE/verification.html" "Verified Data — source register"
+          check "$BASE/index.html" "Executive summary"
+          check "$BASE/connections.html" "Connected Tools"
+          check "$BASE/leaderboard.html" "Registered strategies"
           test "$fail" = "0" || exit 1
           echo "all published pages verified"
