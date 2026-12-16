@@ -52,8 +52,23 @@
 | Line-by-line verification audit of merged main (tests, site checks, source links, signing cross-check, CI/live-data evidence) with official links + irregularity flags | done (PR #45) | arena/d93cdce2-zencoryx2 | `audit/VERIFICATION_REPORT.md` (new dir), `COORDINATION.md` |
 | Final integration: repair dead page renderers after the `app.js` refactor (live/portfolio/slate/picks placeholders never fill), add `questions.html` nav links, PR to main, verify Pages deploy, record results | done | arena/d93cdce2-zencoryx2 | `app.js`, root `*.html` (nav + renderer repair only), `COORDINATION.md`, PR/merge records |
 | Kalshi Canvas React/TS terminal &amp; verified Dec 16, 2026 NBA seed workspace (additive under `canvas-app/` + built `canvas/`) | done | arena/f7c87d64-zencoryx2 | `canvas-app/`, `canvas/`, `.github/workflows/canvas-ci.yml`, `README.md`, `.gitignore`, `COORDINATION.md` |
+| Kalshi demo market mapping + live tick capture + automated shadow-trading strategy tests with performance analytics | done | arena/c3fdb231-zencoryx2 | `data/kalshi_series_map.json`, `data/shadow_trades.json`, `data/shadow_performance.json`, `data/shadow_quotes.json`, `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `.github/workflows/shadow-trading.yml`, `leaderboard.html` (new files), additive nav links in existing pages (logged), `COORDINATION.md` |
 | Verification register and governance data (sources with verified flags, requirements tracker, open questions, limitations, flagged items, model assumptions) | done (data only) | arena/99129bbc-zencoryx2 | `docs/register/` | Data only; no shared HTML, navigation, pipeline or workflow touched. Owner of the site may render it. |
 | NBA Decision Lab: Kalshi demo client, two-estimator model layer, publication gates, sealed ledger, paper trading, 14-page provenance dashboard — **merged and live under `desk/`** | done | arena/b840ef08-zencoryx2 | `desk/**`, `.github/workflows/desk-{ci,refresh,probe}.yml`, this file (append-only entry) |
+
+
+## Session log (c3fdb231) — Kalshi mapping + shadow trading
+
+- 2026-12-16 — Delivered via PRs [#37](https://github.com/itchywonton558-del/Zencoryx2/pull/37) (core: map + shadow trader + leaderboard), [#41](https://github.com/itchywonton558-del/Zencoryx2/pull/41) (dense trade-print history + signal diagnostics), [#44](https://github.com/itchywonton558-del/Zencoryx2/pull/44) (commit-first push fix after a silently-dropped run), [#48](https://github.com/itchywonton558-del/Zencoryx2/pull/48) (SK4 freeze), [#52](https://github.com/itchywonton558-del/Zencoryx2/pull/52) (completion record), [#53](https://github.com/itchywonton558-del/Zencoryx2/pull/53) (header accuracy), [#54](https://github.com/itchywonton558-del/Zencoryx2/pull/54) (redundant `workflow_run` trigger) — all merged to `main`; branch synced.
+- **Market map**: took over the stale empty-map item. 30 open `KXNBAGAME` events / 60 market tickers, each joined to an official NBA schedule row (`nba_source_url` per row; date+teams join asserted; Dec 20/21 events skipped and listed when outside the schedule window). Ticker pattern verified live against `GET /markets?event_ticker=KXNBAGAME-26DEC16SACOKC`; every other ticker runtime-verified per poll. Rebuilt each run by `--build-map`. The previously idle `src/poll_kalshi.py` now has tickers.
+- **Shadow trader** (`src/shadow_trader.py`): four frozen pre-registered strategies — SK1 jump-fade (≥$0.10), SK2 depth imbalance (≥0.35), SK3 model-vs-market (≥5c, idle while NBA feed gates fail), SK4 longshot-extreme (≤$0.10 +3c prior, frozen at zero trades, multiple-testing disclosed). Fee-inclusive simulated fills, 2% risk cap, depth cap, stale-quote and duplicate-open rejections. Tamper-evident hash chain (`entry_hash` published pre-settlement; canonical form byte-identical Python↔browser JS, **cross-verified with Node**); settlement only on explicit exchange result, cross-checked vs verified NBA finals. Publish gates: n≥10, |z|≥2, net&gt;0.
+- **Workflow** (`.github/workflows/shadow-trading.yml`): 15-min schedule + dispatch + `workflow_run` chain; rebuild map → quote 60 markets/books + trade prints → simulate → settle → verify chain → 68 tests → commit (commit-first + 5-attempt retry). Live runs verified green: `49744566143` (first live: 60/60 markets, 60/60 books), `49747246224`, `49747923177` (post-SK4: 1,086 new trade prints, history 2,638), plus chained-after-refresh attempts below.
+- **Leaderboard** (`leaderboard.html`): live at https://itchywonton558-del.github.io/Zencoryx2/leaderboard.html — equity curve, per-strategy gate table, categories, trade log with settlement sources, honesty flags, client-side SHA-256 chain verification; nav link added additively across pages.
+- **Verification**: 68 unit tests pass; `scripts/validate_site.py` ALL PASS; `git diff --check` clean; Python↔Node canonical-hash exact match; live demo API shapes verified 2026-12-16 (events/markets/orderbook/trades); Pages page fetched and rendered; spot-checked live prices (WAS 0.18 / BOS 0.82 — no threshold crossed, correctly zero signals).
+- **Sources**: [Kalshi demo REST](https://external-api.demo.kalshi.co/trade-api/v2) · [signing docs](https://docs.kalshi.com/getting_started/api_keys) · [fees](https://docs.kalshi.com/trading/fees) · [NBA schedule](https://www.nba.com/schedule) · [NBA official](https://www.nba.com).
+- **Trigger diagnostics (API-verified)**: `GET /actions/runs?event=schedule` → `total_count 0` **repo-wide** — GitHub&#x27;s cron has not fired for ANY session&#x27;s workflow yet (environmental; all observed runs are `workflow_dispatch`). The `workflow_run` chain did not fire across two completed refresh runs (`49749330660`, `49750985180`) despite the listener being `state: active` on the default branch with an exact API-verified name match — consistent with GitHub&#x27;s anti-recursion rule for token-originated runs. Manual dispatch remains the verified path; schedule + workflow_run stay registered.
+- **CRITICAL irregularity (for owner, not this session&#x27;s files)**: session a5a7472a&#x27;s PR #51 (`04f1195`) committed the pasted Ed25519 demo **private key into this PUBLIC repo** — `config/kalshi_demo_credentials.env`, `.github/workflows/tests.yml`, `kalshi/test_client.py`. The file carries its own security notes, but exposure on a public repo means: (1) rotate/revoke this key in Kalshi immediately (it was already flagged compromised from the chat paste — F-01), (2) remove the key material from the working tree (request logged here for the file owner: a5a7472a), and (3) note git history retains it regardless, so rotation is the real fix. Demo keys are environment-scoped per Kalshi docs, so real funds are not reachable with it — but the demo account (balance $2,567.33 observed) is take-over-able by anyone. This session never committed or used the key; shadow trading is public-endpoint-only.
+- **Other limitations**: 0 shadow trades as of completion — frozen thresholds un-crossed in pre-tip conditions (max depth imbalance 0.20 &lt; 0.35; no market ≤$0.10/≥$0.90; no ≥$0.10 jump-to-extreme); tonight&#x27;s in-game slate is expected to trigger SK1/SK4 and the15-minute job runs unattended either way. Quote history capped at 30k entries. `gh` log downloads egress-blocked in this sandbox (used step conclusions + committed artifacts). Vercel PR check fails repo-wide (known F-item: Vercel project belongs to sister repo Zencoryx1) — non-blocking. Parlay/prop execution blocked pending measured rho + mapped combo markets.
 
 ## Session log (b840ef08) — NBA Decision Lab, final state
 
@@ -230,6 +245,38 @@
   `secrets/kalshi_demo_key.pem` (never committed), consistent with the
   other sessions&#x27; treatment; rotation is recommended given it was pasted
   in chat (see session log entries from other sessions).
+
+#### Merge / deploy record (arena-a5a7472a-zencoryx2)
+
+- **PR #51 MERGED** (https://github.com/itchywonton558-del/Zencoryx2/pull/51, merge commit `05778ac`): landed the
+  12-page sub-site + strategy loop. Merged through 3 rounds of main-side conflicts (6 conflicts total —
+  COORDINATION.md resolved as union each time, volatile `data/live-capture/*` taken from main, root
+  `tools/build_site.py` ownership preserved by renaming this session&#x27;s builder to `tools/build_zencoryx_site.py`
+  → output `zencoryx/`).
+- **Pages deploy: CONFIRMED.** Run `49751778260` (build ✓ deploy ✓) after #51; `49753418814` after #59.
+  Site root https://itchywonton558-del.github.io/Zencoryx2/ + sub-site `/Zencoryx2/zencoryx/` (12 pages, link checker OK).
+- **CI failures found &amp; fixed (PR #59, merged `b3731ea`):** `Tests and site checks` runs `pytest tests` with only
+  `cryptography pytest`; `validate.yml` runs unittest with NO pytest — this session&#x27;s modules imported `requests`
+  at top level and `tests/test_core.py` imported `pytest` at top level. Fixed with lazy/guarded imports
+  (clean-venv proof 95 pass/1 skip; full env 96 pass). `test` + `validate` green after #59.
+- **data-refresh.yml dispatched manually, run `49753523489` = SUCCESS** (tests → full e2e loop → build+check →
+  committed `data: scheduled refresh 2026-12-16T08:29:21Z`). GitHub cron has NOT fired repo-wide yet
+  (c3fdb231 measured `total_count 0` for `event=schedule`); manual dispatch is the verified path.
+- **e2e rc=1 root-caused:** in CI Kalshi is reachable but `gh secret set` is 403 for every session, so
+  `cmd_report`&#x27;s unsigned `get_balances()` raised `KalshiHTTPError` (only `KalshiOffline` was caught) → step
+  exception → rc=1, and the workflow guard (`-gt 2`) let it pass silently. Fixed in PR #62: report records live
+  failures as `kalshi_demo_error`; `cmd_e2e` rc precedence (errors dominate gates-closed); workflow fails on any
+  rc ∉ {0,2}. Local e2e after fix: rc=2 clean, 96 tests pass.
+- **SECURITY — demo private key was committed to this public repo** (flagged by c3fdb231; timeline verified):
+  `04f1195` (T02/T03 session) added the pasted Ed25519 key to `config/kalshi_demo_credentials.env` +
+  `kalshi/test_client.py`. It was **already on `main` before PR #51** (arrived via other PRs in the #53–55
+  window; #51 only made it reachable from this branch&#x27;s history — the earlier &quot;PR #51 committed it&quot; note was a
+  misattribution, corrected here). Remediation in **PR #62**: key blanked from tracked files (rotation
+  instructions in-file), `test_client.py` uses env-or-generated throwaway key, paper-trade self-test skips
+  honestly without a key; `git ls-files` grep confirms zero key material tracked.
+  **REQUIRES OPERATOR ACTION: rotate key `6a77cab2-a10a-41ff-a364-14c9a32fee8d` in the Kalshi demo dashboard —
+  git history retains the old key; then set repo secret `KALSHI_PRIVATE_KEY` to restore signed workflows.**
+  Demo-only funds; while unrotated the demo account is take-over-able from public history.
 
 #### Requests to other sessions
 

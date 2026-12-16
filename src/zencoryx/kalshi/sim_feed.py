@@ -74,20 +74,20 @@ class SimFeed:
             p_home = SIM_HOME_WIN_RATE + self.rng.uniform(-0.15, 0.30)
             self._add_market(ml, ev_ticker, f"{home[1]} ML (home)",
                              base_price=p_home, kind="moneyline",
-                             topic=f"NBA/{home[0]}@{away[0]}", day=day)
+                             topic=f"NBA/{away[0]}@{home[0]}", day=day)
             # spread market: YES = home covers listed margin
             sp = _ticker(self.rng, "HOMECOVER")
             margin = self.rng.choice([-11.5, -7.5, -3.5, 3.5, 7.5, 11.5])
             self._add_market(sp, ev_ticker, f"{home[1]} {margin:+.1f}",
                              base_price=self.rng.uniform(0.40, 0.60), kind="spread",
-                             topic=f"NBA/{home[0]}@{away[0]}", day=day,
+                             topic=f"NBA/{away[0]}@{home[0]}", day=day,
                              meta={"margin": margin})
             # total market
             tot = _ticker(self.rng, "TOTALOVER")
             line = self.rng.choice([213.5, 217.5, 221.5, 225.5, 229.5])
             self._add_market(tot, ev_ticker, f"Over {line}",
                              base_price=self.rng.uniform(0.42, 0.58), kind="total",
-                             topic=f"NBA/{home[0]}@{away[0]}", day=day,
+                             topic=f"NBA/{away[0]}@{home[0]}", day=day,
                              meta={"line": line})
             # player prop markets
             player = self.rng.choice(TEAMS)[1].split()[0] + " Player"
@@ -126,7 +126,7 @@ class SimFeed:
                 "results": {"home_won": resolved},
                 "simulated": True,
             }
-            topic = f"NBA/{home[0]}@{away[0]}"
+            topic = f"NBA/{away[0]}@{home[0]}"
             # moneyline: market = truth + noise(sd 0.06)
             ml = _ticker(self.rng, "HISTREF")
             mkt_ml = min(0.97, max(0.03,

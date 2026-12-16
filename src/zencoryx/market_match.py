@@ -18,6 +18,21 @@ from .kalshi.sim_feed import TEAMS
 NAME_TO_TRI = {name: tri for tri, name in TEAMS}
 
 
+def tri_from_name(name: str) -> str | None:
+    """Team code from a display name. Sim feeds use nicknames ("Magic"),
+    official Kalshi/NBA titles use full names ("Orlando Magic") — nicknames
+    are unique across the 30 teams, so an endswith match is unambiguous."""
+    name = (name or "").strip()
+    if not name:
+        return None
+    if name in NAME_TO_TRI:
+        return NAME_TO_TRI[name]
+    for tri, nick in TEAMS:
+        if name.endswith(nick):
+            return tri
+    return None
+
+
 def classify_kind(title: str) -> str | None:
     t = (title or "").lower()
     if any(w in t for w in ("over", "under")) and re.search(r"\d", t):
@@ -42,7 +57,7 @@ def _event_home_away(feed, event_ticker: str) -> tuple[str | None, str | None]:
     if " at " not in title:
         return None, None
     away_name, home_name = title.split(" at ", 1)
-    return NAME_TO_TRI.get(home_name.strip()), NAME_TO_TRI.get(away_name.strip())
+    return tri_from_name(home_name), tri_from_name(away_name)
 
 
 def attach(rows: list[dict], feed: Any, max_markets: int = 400) -> list[dict]:
@@ -68,20 +83,32 @@ def attach(rows: list[dict], feed: Any, max_markets: int = 400) -> list[dict]:
         if base is None:
             continue
         title = m.get("title") or ""
-        named = [tri for tri in (home, away)
-                 if _name_of(tri) and _name_of(tri).lower() in title.lower()]
-        if len(named) != 1:
+        ticker = m.get("ticker") or ""
+        suffix = ticker.rsplit("-", 1)[-1]
+        kind = classify_kind(title)
+        listed = None
+        if suffix in (home, away):
+            # Deterministic: the ticker suffix IS the listed team (same rule
+            # the verified series map uses). Per-team game moneylines often
+            # carry no classifiable title ("X win vs Y" names both teams).
+            listed = suffix
+            if kind is None and et.startswith("KXNBAGAME-"):
+                kind = "moneyline"
+        if listed is None:
+            named = [tri for tri in (home, away)
+                     if _name_of(tri) and _name_of(tri).lower() in title.lower()]
+            if len(named) == 1:
+                listed = named[0]
+        if listed is None:
             log["skipped"].append(
                 {"ticker": m.get("ticker"),
-                 "why": f"ambiguous team naming in title {title!r} "
-                        "(never guessed)"})
+                 "why": f"listed team not derivable from ticker suffix or "
+                        f"title {title!r} (never guessed)"})
             continue
-        kind = classify_kind(title)
         if kind is None:
             log["skipped"].append({"ticker": m.get("ticker"),
                                    "why": f"unclassifiable kind: {title!r}"})
             continue
-        listed = named[0]
         mid = ((m.get("yes_bid") or 0) + (m.get("yes_ask") or 0)) / 200.0
         flip = listed == away  # YES on this market = visitor wins
         row = dict(base)

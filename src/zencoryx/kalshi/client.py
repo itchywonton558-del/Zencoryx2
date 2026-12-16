@@ -103,6 +103,9 @@ class KalshiClient:
     def get_event(self, event_ticker: str) -> dict:
         return self._request("GET", f"/events/{event_ticker}")
 
+    def get_events(self, params: dict | None = None) -> dict:
+        return self._request("GET", "/events", params=params or {})
+
     def get_orderbook(self, ticker: str, depth: int | None = None) -> dict:
         return self._request("GET", f"/markets/{ticker}/orderbook", params={"depth": depth})
 

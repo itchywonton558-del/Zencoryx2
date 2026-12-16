@@ -29,11 +29,14 @@ from zencoryx.kalshi.sim_feed import SimFeed  # noqa: E402
 
 
 def get_feed():
-    """Live Kalshi demo feed when reachable, else SIMULATED (labeled)."""
+    """Live Kalshi demo feed (adapter exposing the SimFeed interface) when
+    reachable, else SIMULATED (labeled). The raw client is never handed to
+    consumers — pipeline/matcher/backtest/settle all expect feed methods."""
+    from zencoryx.kalshi.official_feed import OfficialFeed
     c = KalshiClient()
     try:
         c.get_markets(limit=1)
-        return c, "live-demo"
+        return OfficialFeed(c), "live-demo"
     except KalshiOffline:
         return SimFeed(), "simulated"
 
