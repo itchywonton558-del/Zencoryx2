@@ -1,5 +1,57 @@
 {
- "updated_at": "2026-12-16T21:12:48Z",
+ "updated_at": "2026-12-16T21:19:02Z",
  "mode": "kalshi-demo-live",
- "trades": []
+ "trades": [
+  {
+   "strategy_id": "SK2_DEPTH_IMBALANCE",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
+   "side": "yes",
+   "contracts": 10,
+   "entry_price": 0.61,
+   "fee_estimate": 0.1666,
+   "cost_cents": 627,
+   "model_prob": 0.65,
+   "ev_at_entry": 0.2334,
+   "signal_detail": {
+    "imbalance": 1.0,
+    "yes_depth": 23.53,
+    "no_depth": 0.0,
+    "entry_price": 0.61
+   },
+   "quote_age_min": 0.9,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-16T21:19:00Z",
+   "status": "pending_settlement",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-70a9b300f6f9",
+   "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+   "market_title": "Toronto wins",
+   "nba_game_id": "0022600374",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256962.6,
+   "ledger_hash": "b5bd83b061b9feb0abac1fe3f226f0576ca510bd0df00482fa40aead929a8b20",
+   "client_order_id": "DB8-70a9b300f6f9",
+   "order_route": "v2",
+   "order_http_status": 201,
+   "order_id": "01a280b9-09a0-72d0-8350-a837202d4c30",
+   "order_response": {
+    "average_fee_paid": "0.0166",
+    "average_fill_price": "0.6100",
+    "client_order_id": "DB8-70a9b300f6f9",
+    "fill_count": "10.00",
+    "order_id": "01a280b9-09a0-72d0-8350-a837202d4c30",
+    "remaining_count": "0.00",
+    "ts_ms": 1797455940870
+   },
+   "order_placed_at": "2026-12-16T21:19:00Z",
+   "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+   "order_sha256": "f245d945bf2d1d5b4a310107a693873a627a7fe36a64513ce3c16c97b7dc2170",
+   "fill_count": 10.0,
+   "fill_yes_cost": 6.1,
+   "actual_fees": 0.1666
+  }
+ ]
 }

@@ -244,3 +244,9 @@ cycle: markets 51/64 signals={} new_placed=0 rejected={} route=v2
 settle: settled_now=0 balance=2559.376 portfolio_value=10.25 open=0c
 report: settled=0 wins=0 net=0c roi=None z=None chain_ok=True open=0
 ledger entries=1 ok=True problems=[]
+probe: AUTH OK balance=2559.376 (balance_dollars) portfolio_value=10.25 (portfolio_value_dollars)
+self-test: cooldown (242 min old); skipping
+cycle: markets 64/64 signals={'SK2_DEPTH_IMBALANCE': 1} new_placed=1 rejected={} route=v2
+settle: settled_now=0 balance=2553.1094 portfolio_value=16.3 open=627c
+report: settled=0 wins=0 net=0c roi=None z=None chain_ok=True open=1
+ledger entries=3 ok=True problems=[]
