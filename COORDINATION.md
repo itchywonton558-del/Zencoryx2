@@ -212,6 +212,38 @@
   other sessions' treatment; rotation is recommended given it was pasted
   in chat (see session log entries from other sessions).
 
+#### Merge / deploy record (arena-a5a7472a-zencoryx2)
+
+- **PR #51 MERGED** (https://github.com/itchywonton558-del/Zencoryx2/pull/51, merge commit `05778ac`): landed the
+  12-page sub-site + strategy loop. Merged through 3 rounds of main-side conflicts (6 conflicts total —
+  COORDINATION.md resolved as union each time, volatile `data/live-capture/*` taken from main, root
+  `tools/build_site.py` ownership preserved by renaming this session's builder to `tools/build_zencoryx_site.py`
+  → output `zencoryx/`).
+- **Pages deploy: CONFIRMED.** Run `49751778260` (build ✓ deploy ✓) after #51; `49753418814` after #59.
+  Site root https://itchywonton558-del.github.io/Zencoryx2/ + sub-site `/Zencoryx2/zencoryx/` (12 pages, link checker OK).
+- **CI failures found & fixed (PR #59, merged `b3731ea`):** `Tests and site checks` runs `pytest tests` with only
+  `cryptography pytest`; `validate.yml` runs unittest with NO pytest — this session's modules imported `requests`
+  at top level and `tests/test_core.py` imported `pytest` at top level. Fixed with lazy/guarded imports
+  (clean-venv proof 95 pass/1 skip; full env 96 pass). `test` + `validate` green after #59.
+- **data-refresh.yml dispatched manually, run `49753523489` = SUCCESS** (tests → full e2e loop → build+check →
+  committed `data: scheduled refresh 2026-12-16T08:29:21Z`). GitHub cron has NOT fired repo-wide yet
+  (c3fdb231 measured `total_count 0` for `event=schedule`); manual dispatch is the verified path.
+- **e2e rc=1 root-caused:** in CI Kalshi is reachable but `gh secret set` is 403 for every session, so
+  `cmd_report`'s unsigned `get_balances()` raised `KalshiHTTPError` (only `KalshiOffline` was caught) → step
+  exception → rc=1, and the workflow guard (`-gt 2`) let it pass silently. Fixed in PR #62: report records live
+  failures as `kalshi_demo_error`; `cmd_e2e` rc precedence (errors dominate gates-closed); workflow fails on any
+  rc ∉ {0,2}. Local e2e after fix: rc=2 clean, 96 tests pass.
+- **SECURITY — demo private key was committed to this public repo** (flagged by c3fdb231; timeline verified):
+  `04f1195` (T02/T03 session) added the pasted Ed25519 key to `config/kalshi_demo_credentials.env` +
+  `kalshi/test_client.py`. It was **already on `main` before PR #51** (arrived via other PRs in the #53–55
+  window; #51 only made it reachable from this branch's history — the earlier "PR #51 committed it" note was a
+  misattribution, corrected here). Remediation in **PR #62**: key blanked from tracked files (rotation
+  instructions in-file), `test_client.py` uses env-or-generated throwaway key, paper-trade self-test skips
+  honestly without a key; `git ls-files` grep confirms zero key material tracked.
+  **REQUIRES OPERATOR ACTION: rotate key `6a77cab2-a10a-41ff-a364-14c9a32fee8d` in the Kalshi demo dashboard —
+  git history retains the old key; then set repo secret `KALSHI_PRIVATE_KEY` to restore signed workflows.**
+  Demo-only funds; while unrotated the demo account is take-over-able from public history.
+
 #### Requests to other sessions
 
 - Root-navigation owners (final-integration rows above): please add one

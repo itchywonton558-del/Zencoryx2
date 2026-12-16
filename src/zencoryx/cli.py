@@ -231,6 +231,9 @@ def cmd_report(_args) -> int:
             out["kalshi_source"] = "https://trading-api.readme.io/reference/getportfolio"
         except KalshiOffline as e:
             out["kalshi_demo_error"] = str(e)
+        except Exception as e:  # noqa: BLE001 — unsigned 401 / network errors
+            # report must never crash the loop: record the failure honestly
+            out["kalshi_demo_error"] = f"{type(e).__name__}: {e}"
     _save("report.json", out)
     print(json.dumps(perf, indent=2))
     print("categories -> data/runs/report.json")
@@ -260,15 +263,25 @@ def cmd_e2e(_args) -> int:
              ("trade", cmd_trade), ("settle", cmd_settle),
              ("backtest", cmd_backtest), ("report", cmd_report),
              ("verify", cmd_verify)]
+    # rc semantics: 0 = clean; 2 = official-data gates closed (expected,
+    # visible); any step exception or rc=1 → 1 (unexpected error); rc>2 passes
+    # through. Errors dominate gates-closed so the workflow fails loudly.
     rc = 0
+    error = False
     for name, fn in steps:
         print(f"\n=== {name} ===")
         try:
             r = fn(_args)
-            rc = rc or r
         except Exception as e:  # noqa: BLE001
             print(f"STEP FAILED: {name}: {e}")
-            rc = 1
+            error = True
+            continue
+        if r not in (0, 2):
+            error = True
+            rc = max(rc, r) if r > 2 else rc
+        rc = rc or r
+    if error and rc < 3:
+        rc = 1
     print(f"\ne2e finished with rc={rc}")
     return rc
 

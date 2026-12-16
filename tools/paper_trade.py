@@ -494,6 +494,16 @@ def self_test_order() -> int:
         return 0
     m = markets[0]
     client = KalshiClient()
+    if client.private_key is None:
+        print("self-test SKIPPED: no KALSHI_PRIVATE_KEY configured "
+              "(key removed from public repo — rotate and set the secret); "
+              "unsigned mode cannot exercise the order path")
+        os.makedirs(OUT_DIR, exist_ok=True)
+        with open(f"{OUT_DIR}/self_test.json", "w", encoding="utf-8") as fh:
+            json.dump({"at": utcnow(), "skipped": True,
+                       "reason": "no private key configured (post-rotation state)"},
+                      fh, indent=1)
+        return 0
     out = {"at": utcnow(), "ticker": m.get("ticker"), "purpose":
            "auth/order-path health check (not a strategy trade)"}
     try:

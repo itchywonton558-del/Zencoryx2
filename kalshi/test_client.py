@@ -22,21 +22,23 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from kalshi.client import load_private_key, sign_message, verify_message
 
-# The demo account key supplied by the operator (demo/paper environment only).
-DEMO_PEM = """-----BEGIN PRIVATE KEY-----
-MC4CAQAwBQYDK2VwBCIEIP2Rm1lblICPJxVnMHt/g/CPsKZLDO0WS7xqCS4kCXkq
------END PRIVATE KEY-----"""
-
-DEMO_KEY_ID = "6a77cab2-a10a-41ff-a364-14c9a32fee8d"
+# REMOVED 2026-12-16: the operator's demo key was embedded here and is
+# PUBLIC in git history — rotate it (see config/kalshi_demo_credentials.env).
+# Tests use KALSHI_PRIVATE_KEY from the environment when present, otherwise a
+# freshly generated throwaway key (same Ed25519 types, not the account key).
+DEMO_KEY_ID = "6a77cab2-a10a-41ff-a364-14c9a32fee8d"  # public identifier only
 
 
 def _key_from_env_or_demo():
-    pem = os.environ.get("KALSHI_PRIVATE_KEY", DEMO_PEM)
-    return load_private_key(pem)
+    pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
+    if pem:
+        return load_private_key(pem)
+    return Ed25519PrivateKey.generate()
 
 
 def test_demo_key_loads_as_ed25519():
@@ -109,7 +111,12 @@ def test_deterministic_for_identical_inputs():
 
 
 def test_single_line_pem_normalizes():
-    oneline = "-----BEGIN PRIVATE KEY----- MC4CAQAwBQYDK2VwBCIEIP2Rm1lblICPJxVnMHt/g/CPsKZLDO0WS7xqCS4kCXkq -----END PRIVATE KEY-----"
+    raw = Ed25519PrivateKey.generate().private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    ).decode()
+    oneline = " ".join(raw.split())
     key = load_private_key(oneline)
     assert isinstance(key, Ed25519PrivateKey)
 
