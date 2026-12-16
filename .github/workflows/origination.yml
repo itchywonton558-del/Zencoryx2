@@ -49,14 +49,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test dependencies
-        run: pip install pytest cryptography pypdf requests
+        run: pip install pytest cryptography pypdf requests pyyaml
       - name: Unit tests (origination + integrity repairs + full suite)
         run: python -m pytest tests -q
       - name: Deterministic build
         run: |
           python tools/origination_refresh.py --from-capture
           python tools/origination_build.py
-      - name: Site checks (links, sources, ledger, no third-party scripts)
+      - name: "Site checks (links, sources, ledger, no third-party scripts)"
         run: python tools/origination_check.py
       - name: Ledger chain + pre-registration audit
         run: |
@@ -83,31 +83,67 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install pytest cryptography pypdf requests
-      - name: Try a live public quote fetch (falls back to the committed capture)
-        run: python tools/origination_refresh.py || python tools/origination_refresh.py --from-capture
-      - name: Originate, seal, settle, rebuild the site
-        run: python tools/origination_build.py
+        run: pip install pytest cryptography pypdf requests pyyaml
+      - name: "Fetch live public Kalshi quotes (fallback: committed capture)"
+        id: quotes
+        run: |
+          set +e
+          python tools/origination_refresh.py > /tmp/live.log 2>&1
+          rc=$?
+          cat /tmp/live.log
+          if [ $rc -ne 0 ]; then
+            echo "::warning title=origination live fetch::live fetch exited $rc; using the committed capture"
+            python tools/origination_refresh.py --from-capture
+          fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - name: "Originate, seal, settle, rebuild (live quotes)"
+        id: build_live
+        run: |
+          set +e
+          python tools/origination_build.py > /tmp/build.log 2>&1
+          rc=$?
+          cat /tmp/build.log
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ $rc -ne 0 ]; then python tools/ci_annotate.py; fi
+      - name: Fallback rebuild from the committed capture
+        if: steps.build_live.outputs.rc != '0'
+        run: |
+          python tools/origination_refresh.py --from-capture
+          python tools/origination_build.py
       - name: Verify before publishing
         run: |
           python -m pytest tests -q
           python tools/origination_check.py
       - name: Commit refreshed data + pages
+        id: commit
         run: |
+          set +e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/origination origination
           if git diff --cached --quiet; then
             echo "no change this run"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -q -m "chore(origination): refresh $(date -u +%FT%H:%MZ) [skip ci]"
-          for i in 1 2 3 4 5; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
-            sleep $((i * 5))
+          pushed=false
+          for i in 1 2 3 4 5 6; do
+            if git pull -q --rebase --autostash origin main > /tmp/pull.log 2>&1 && git push -q origin HEAD:main > /tmp/push.log 2>&1; then
+              pushed=true; break
+            fi
+            tail -5 /tmp/pull.log /tmp/push.log 2>/dev/null
+            git rebase --abort 2>/dev/null
+            sleep $((i * 8))
           done
-          echo "push failed after retries"; exit 1
+          echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
+          if [ "$pushed" != "true" ]; then
+            # main is being written by several sessions; do not fail the desk for a rebase race
+            echo "::warning title=origination publish::could not push after 6 attempts (main busy); the site keeps the previous data and the next run retries"
+            exit 0
+          fi
       - name: Redeploy Pages after a data commit
+        if: steps.commit.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run pages.yml --ref main || echo "dispatch not permitted; push trigger will deploy"
+        run: gh workflow run pages.yml --ref main || echo "dispatch not permitted; the push trigger will deploy"

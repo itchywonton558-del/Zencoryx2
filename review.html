@@ -21,7 +21,7 @@
         <a href="nbaref/index.html">NBA Reference</a>
         <a href="questions.html">Questions &amp; Answers</a>
         <a href="origination/index.html">Origination Desk</a>
-        <a href="review.html">Flagged &amp; Review</a>
+        <a href="verification.html">Verified Data</a><a href="review.html">Flagged &amp; Review</a>
         <a href="audit.html">Official-Source Audit</a>
       <a href="register.html">Register</a><a href="connections.html">Connections</a></nav>
     </div>
@@ -348,6 +348,81 @@
         <a href="data/live-capture/nba_live_scoreboard.json">nba_live_scoreboard.json</a>.
       </p>
     </section>
+
+    <section class="panel" id="integration-pass">
+      <h2>Integration verification pass — session <code>arena/b8a44c75</code> (2026-12-16 16:00Z)</h2>
+      <p class="panel-desc">
+        First end-to-end shadow-trading run under the new forward arm, plus a machine-checked source register.
+        The defects below were found by running the system, not by reading it. None of them is hidden: each row
+        names the artifact that shows it.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Severity</th><th>Observed fact</th><th>Action taken</th><th>Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-flagged" id="f23">
+              <td>F-23 — SK5 pre-registration timestamp is wrong</td>
+              <td><span class="badge badge-warn">Documentation defect</span></td>
+              <td><code>SK5_fav_longshot_demo_calibration.json</code> records <code>frozen_at: 2026-12-16T16:35:00Z</code>, which is <em>later</em> than the first fill at <code>15:56:42.981Z</code>. The hand-typed timestamp is wrong.</td>
+              <td>The frozen file was <strong>not</strong> edited (that would void every SK5 trade under its own kill criterion). Addendum <code>SK5-ADD-01</code> records the true ordering: the file and its REGISTER hash were committed at <code>15:55:56Z</code>, 46 s before the first fill.</td>
+              <td><a href="strategies/prereg/SK5_addendum_01_event_dedupe.json">SK5-ADD-01</a> · commit <code>bba9c85</code> · <a href="data/shadow_trades.json">ledger</a><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/strategies/prereg/SK5_addendum_01_event_dedupe.json" target="_blank" rel="noopener">addendum ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f24">
+              <td>F-24 — first fills double-counted one outcome</td>
+              <td><span class="badge badge-warn">Execution defect (fixed)</span></td>
+              <td>At <code>15:56:42Z</code> the trader opened <strong>both</strong> tickers of <code>KXNBAGAME-26DEC16MILHOU</code> (MIL-NO and HOU-YES at 0.89). Those are the same outcome, so a 1-contract rule became 2 contracts on one result.</td>
+              <td><code>dedupe_by_event</code> added: at most one open position per event, tagged <code>rule_version = SK5-ADD-01</code>. Both pre-addendum fills stay in the hash chain and count toward n.</td>
+              <td><a href="strategies/prereg/SK5_addendum_01_event_dedupe.json">SK5-ADD-01</a> · <a href="leaderboard.html">Leaderboard</a><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/shadow_trades.json" target="_blank" rel="noopener">ledger ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f25">
+              <td>F-25 — source register: 31 files have no official source</td>
+              <td><span class="badge badge-danger">Flagged for Review</span></td>
+              <td>Of <span id="vf-files2">—</span> committed data files: <span id="vf-vrows">—</span> have a row-level official source, <span id="vf-vdoc">—</span> record one at document level, <span id="vf-partial">—</span> are partial, <span id="vf-unv">—</span> are unverified, <span id="vf-int">—</span> are internal records. <span id="vf-nosrc">—</span> row-level records carry no per-row URL.</td>
+              <td>Published verbatim on <a href="verification.html">Verified Data</a> with per-file counts. Blank stays blank; nothing is inferred to close the gap.</td>
+              <td><a href="data/verification.json">data/verification.json</a> · <code>scripts/verify_sources.py</code><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/verification.json" target="_blank" rel="noopener">register ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f26">
+              <td>F-26 — no authenticated demo order has ever been placed</td>
+              <td><span class="badge badge-danger">Blocked (environment)</span></td>
+              <td>Authenticated calls return <code>HTTP 401 token_authentication_failure</code>; the demo private key was scrubbed from <code>config/kalshi_demo_credentials.env</code>, and <code>gh secret set</code> is refused with <code>403</code>. Every "trade" in this repo is a simulated fill against real public quotes.</td>
+              <td>Shadow trading stays public-data-only; the ledger labels each fill <code>shadow-simulated</code>. The remediation is one operator action, logged as INT-01.</td>
+              <td><a href="data/paper/equity.json">data/paper/equity.json</a> · <a href="connections.html">Connections</a><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi auth ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f27">
+              <td>F-27 — two paper books disagree</td>
+              <td><span class="badge badge-warn">Inconsistency</span></td>
+              <td><code>data/paper.json</code> / <code>data/paper/trades.json</code> (last run 08:49Z) still report <strong>0 trades</strong> and a $1,000 seed, while <code>data/shadow_trades.json</code> (15:56Z) holds 2 fills and $998.21. Two loops write different books.</td>
+              <td>Not merged blindly: the shadow ledger is hash-chained and is the one the leaderboard reads. The discrepancy is flagged here so the <a href="portfolio.html">Portfolio</a> page is not read as the source of truth.</td>
+              <td><a href="data/paper/trades.json">data/paper/trades.json</a> vs <a href="data/shadow_trades.json">data/shadow_trades.json</a><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper/trades.json" target="_blank" rel="noopener">paper book ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f28">
+              <td>F-28 — SK4 points against the measured bias</td>
+              <td><span class="badge badge-warn">Design review</span></td>
+              <td><code>SK4_LONGSHOT_EXTREME</code> buys longshots with a <code>+3c</code> prior, but the measured data shows the longshot side settled YES only <strong>2.91%</strong> of the time at a mean price of 4.37% — a <em>negative</em> gap.</td>
+              <td>SK4 stays frozen at its original thresholds and has never fired. Its results, if it ever fires, must be read as a bias-direction test, never as an edge claim. Reported in <a href="leaderboard.html">the performance flags</a>.</td>
+              <td><a href="data/backtest_h1.json">data/backtest_h1.json</a><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/backtest_h1.json" target="_blank" rel="noopener">backtest ↗</a></td>
+            </tr>
+            <tr>
+              <td>Fixed — a failing strategy loop could look green</td>
+              <td><span class="badge badge-proj">Fixed</span></td>
+              <td><code>shadow-trading.yml</code> ran the trader with <code>continue-on-error: true</code>, so a crash still produced a green run and a stale report.</td>
+              <td>The exit code is now recorded in <code>data/shadow_run_status.json</code>, committed with the data, and a final step fails the run if it is non-zero.</td>
+              <td><a href=".github/workflows/shadow-trading.yml">workflow</a> · <a href="data/shadow_run_status.json">run status</a><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener">workflow runs ↗</a></td>
+            </tr>
+            <tr>
+              <td>Fixed — Connected Tools page stated things that were not true</td>
+              <td><span class="badge badge-proj">Corrected</span></td>
+              <td>It listed Vercel projects that do not exist (<code>zencoryx-kalshi-api</code>), called the Kalshi key "authenticated", and claimed the key was never committed — it was (PR #51) and later scrubbed.</td>
+              <td><a href="connections.html">Connections</a> was rewritten from measurements taken this session, with an evidence column per row and a limitations log (INT-01 … INT-07).</td>
+              <td><a href="connections.html">Connected Tools &amp; Limitations</a><a class="src-link" href="https://vercel.com/docs/deployments" target="_blank" rel="noopener">Vercel deployments ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -355,5 +430,19 @@
   </footer>
 
   <script src="app.js"></script><script src="audit/review.js"></script>
+  <script>
+    // live counts from the register — no hard-coded provenance claims
+    fetch("data/verification.json", { cache: "no-store" }).then(function (r) { return r ? r.json() : null; }).then(function (v) {
+      if (!v || !v.totals || !v.status_counts) return;
+      var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      set("vf-files2", v.totals.files);
+      set("vf-vrows", v.status_counts.verified_rows || 0);
+      set("vf-vdoc", v.status_counts.verified_document || 0);
+      set("vf-partial", v.status_counts.partial_rows || 0);
+      set("vf-unv", v.status_counts.unverified || 0);
+      set("vf-int", v.status_counts.internal_record || 0);
+      set("vf-nosrc", v.totals.rows_without_source.toLocaleString());
+    }).catch(function () {});
+  </script>
 </body>
 </html>
