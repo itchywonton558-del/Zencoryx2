@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T17:28:31Z",
+ "generated_at": "2026-12-16T17:34:31Z",
  "mode": "kalshi-demo-live (real demo-account orders, play money)",
  "tested_family": [
   "SK1_JUMP_FADE",
@@ -24,12 +24,12 @@
  "by_category": {},
  "open_picks": 0,
  "settled_picks": 0,
- "equity_series_points": 3,
+ "equity_series_points": 4,
  "account": {
-  "balance": 255937.0,
-  "portfolio_value": 1030.0,
+  "balance": 2559.376,
+  "portfolio_value": 10.3,
   "auth_ok": true,
-  "retrieved_at": "2026-12-16T17:28:31Z"
+  "retrieved_at": "2026-12-16T17:34:31Z"
  },
  "route": {},
  "self_test": {
@@ -47,13 +47,18 @@
   "problems": []
  },
  "last_run": {
-  "at": "2026-12-16T17:28:30Z",
+  "at": "2026-12-16T17:34:30Z",
   "tickers": 62,
   "markets_ok": 62,
   "signals": {},
   "route": "v2"
  },
  "flags": [
+  {
+   "id": "D-10",
+   "severity": "medium",
+   "text": "Self-test order could not be cancelled (DELETE https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8 -> HTTP 410: {\"error\":{\"code\":) — a 1-cent resting order may remain open; each cycle retries via cancel_orphan_selftests()."
+  },
   {
    "id": "D-05",
    "severity": "medium",

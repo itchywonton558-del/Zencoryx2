@@ -14,5 +14,15 @@
  },
  "client_order_id": "DB8-SELF-1082c0f884",
  "cancel_ok": false,
- "cancel_error": "DELETE https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8 -> HTTP 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}"
+ "cancel_error": "DELETE https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8 -> HTTP 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}",
+ "orphan_cancels_at": "2026-12-16T17:34:30Z",
+ "orphan_cancels": [
+  {
+   "order_id": "01a27fda-6588-7f45-ab4e-413eb377c0a8",
+   "client_order_id": "DB8-SELF-1082c0f884",
+   "cancelled": true,
+   "cancel_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders/01a27fda-6588-7f45-ab4e-413eb377c0a8",
+   "http_status": 200
+  }
+ ]
 }
