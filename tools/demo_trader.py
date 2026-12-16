@@ -201,6 +201,35 @@ def parse_account_money(data: dict, key: str) -> tuple[Optional[float], str]:
     return val, "raw_dollars"
 
 
+def _http_status(exc: BaseException) -> Optional[int]:
+    return getattr(exc, "status", None)
+
+
+TRANSIENT_STATUSES = {0, 429, 500, 502, 503, 504}
+
+
+def retry_transient(fn: Callable[[], Any], attempts: int = 3,
+                    base_delay: float = 12.0) -> Any:
+    """Retry transient HTTP failures (429/5xx/network) with linear backoff.
+
+    The demo API rate-limits bursts (observed HTTP 429 too_many_requests on
+    the portfolio read at 20:33Z while other sessions share the account).
+    Auth failures (401/403) are NOT transient and raise immediately.
+    """
+    last: Optional[BaseException] = None
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as exc:  # noqa: BLE001 - classified by status
+            last = exc
+            if _http_status(exc) in TRANSIENT_STATUSES and i < attempts - 1:
+                time.sleep(base_delay * (i + 1))
+                continue
+            raise
+    assert last is not None
+    raise last
+
+
 def load_config() -> dict:
     cfg = load_json(CONFIG_PATH, {}) or {}
     return {
@@ -606,7 +635,7 @@ def cmd_probe() -> int:
     try:
         client = signed_client()
         guard_demo_base(client.base_url)
-        data, prov = client.get_balance()
+        data, prov = retry_transient(lambda: client.get_balance())
         bal_d, bal_src = parse_account_money(data, "balance")
         pv_d, pv_src = parse_account_money(data, "portfolio_value")
         out.update({"auth_ok": True, "http_status": prov.status,
@@ -621,9 +650,23 @@ def cmd_probe() -> int:
               f"portfolio_value={pv_d} ({pv_src})")
         return 0
     except Exception as exc:  # noqa: BLE001 - record and classify
-        out.update({"auth_ok": False, "error": str(exc)[:400]})
+        status = _http_status(exc)
+        if status in TRANSIENT_STATUSES:
+            # Not an auth verdict: rate limits/network blips must NOT kill the
+            # chain (guard: only positive auth failure stops dispatches).
+            prev = load_json(AUTH_PATH, {}) or {}
+            out.update({"auth_ok": bool(prev.get("auth_ok")),
+                        "auth_unconfirmed": True, "http_status": status,
+                        "error": str(exc)[:400],
+                        "note": "transient status after retries — chain "
+                                "continues on prior proven auth"})
+            write_json(AUTH_PATH, out)
+            print(f"probe: TRANSIENT status={status} {str(exc)[:160]} "
+                  f"— continuing on prior auth={prev.get('auth_ok')}")
+            return 0
+        out.update({"auth_ok": False, "http_status": status,
+                    "error": str(exc)[:400]})
         write_json(AUTH_PATH, out)
-        status = getattr(exc, "status", 0)
         print(f"probe: AUTH FAILED status={status} {str(exc)[:200]}")
         return 3
 
@@ -957,13 +1000,26 @@ def cmd_settle() -> int:
     client = signed_client()
     guard_demo_base(client.base_url)
     try:
-        orders_data, _ = client.get_orders({"limit": 200})
-        fills_data, _ = client.get_fills({"limit": 200})
-        sett_data, _ = client.get_settlements({"limit": 200})
-        bal_data, bal_prov = client.get_balance()
+        orders_data, _ = retry_transient(
+            lambda: client.get_orders({"limit": 200}))
+        fills_data, _ = retry_transient(
+            lambda: client.get_fills({"limit": 200}))
+        sett_data, _ = retry_transient(
+            lambda: client.get_settlements({"limit": 200}))
+        bal_data, bal_prov = retry_transient(
+            lambda: client.get_balance())
     except Exception as exc:  # noqa: BLE001
-        print(f"settle: account read failed: {str(exc)[:200]}")
-        ledger_append("settle_error", {"error": str(exc)[:300]})
+        status = _http_status(exc)
+        print(f"settle: account read failed status={status}: {str(exc)[:200]}")
+        if status in TRANSIENT_STATUSES:
+            # Best-effort refresh: rate limits are expected while other
+            # sessions share the demo account; skip this cycle's equity point
+            # instead of failing the run (probe already gates real auth).
+            ledger_append("settle_skipped",
+                          {"reason": "transient", "status": status,
+                           "error": str(exc)[:200]})
+            return 0
+        ledger_append("settle_error", {"error": str(exc)[:300], "status": status})
         return 1
     orders = orders_data.get("orders") or []
     fills = fills_data.get("fills") or []
