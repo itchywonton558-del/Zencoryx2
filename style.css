@@ -293,3 +293,71 @@ footer.site-footer {
   .page-header h1 { font-size: 1.35rem; }
   .container { padding: 0.85rem; }
 }
+
+/* ======================================================================
+   Legacy-page compatibility — final integration (arena/d93cdce2-zencoryx2)
+   Pages still using the original <header class="top"> chrome (connections,
+   live, picks, portfolio, slate, suggestions) lost their styling when the
+   design system above was replaced. Every selector in this block is ABSENT
+   from the new design, so new-design pages are unaffected. Do not delete:
+   removing it re-breaks those six pages.
+   ====================================================================== */
+header.top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap; padding: 14px 24px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+.brand b { color: var(--proj); }
+header.top nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+header.top nav a { color: #46554d; font-size: 14px; font-weight: 500; }
+header.top nav a:hover { color: var(--accent); text-decoration: none; }
+header.top nav a.active { color: var(--accent); font-weight: 700; text-decoration: underline; }
+
+main:not(.container) { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+main:not(.container) footer {
+  border-top: 1px solid var(--border); margin-top: 36px; padding-top: 16px;
+  color: var(--ink-muted); font-size: 13px;
+}
+h1, h2, h3 { font-family: var(--sans); line-height: 1.25; color: var(--ink); }
+
+.pagehead { padding: 10px 0 24px; }
+.pagehead h1 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.02em; margin: 10px 0; }
+.pagehead p { color: var(--ink-muted); max-width: 760px; }
+.eyebrow {
+  font-size: 11px; letter-spacing: 0.14em; font-weight: 700;
+  color: var(--proj); text-transform: uppercase; margin: 0;
+}
+
+main:not(.container) .panel, article.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem; box-shadow: var(--shadow);
+}
+.callout {
+  background: var(--warn-bg); border: 1px solid #f0d9a8;
+  border-left: 4px solid #d9a441; border-radius: var(--radius);
+  padding: 16px 18px; margin: 16px 0;
+}
+.callout strong { display: block; margin-bottom: 6px; }
+.locked-panel {
+  background: var(--surface); border: 2px dashed #c9a227;
+  border-radius: 12px; padding: 22px; margin: 16px 0;
+}
+.locked-panel h2 { margin-top: 0; }
+
+.tag {
+  display: inline-block; border-radius: 100px; padding: 3px 9px;
+  background: var(--proj-bg); font-size: 12px; font-weight: 700; color: var(--proj);
+}
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--danger-bg); color: var(--danger); }
+.badge.lock { background: var(--surface-alt); color: var(--ink-soft); }
+
+.tick-list { max-height: 260px; overflow: auto; margin: 8px 0; padding-left: 20px; }
+.chart-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin: 16px 0;
+}
+canvas.chart { width: 100%; height: 340px; display: block; }
