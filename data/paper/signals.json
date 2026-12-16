@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:49:21Z",
+ "generated_at": "2026-12-16T16:11:09Z",
  "signals": [],
  "gates": {
   "gates": [
@@ -11,19 +11,129 @@
    {
     "gate": "freshness_nba_results",
     "pass": true,
-    "detail": "source=nbaref/data/status.json age 1.2 h (limit 48)"
+    "detail": "source=nbaref/data/status.json age 8.5 h (limit 48)"
    },
    {
-    "gate": "prereg_frozen",
+    "gate": "universe_present",
+    "pass": true,
+    "detail": "62 open KXNBAGAME market(s) in snapshot (snapshot markets=400); strategy universe present"
+   },
+   {
+    "gate": "prereg_frozen_H1",
     "pass": true,
     "detail": "H1 hash verified against REGISTER.json"
    },
    {
+    "gate": "prereg_frozen_H1b",
+    "pass": true,
+    "detail": "H1b hash verified against REGISTER.json"
+   },
+   {
     "gate": "disagreement_gate",
     "pass": true,
-    "detail": "applied <= 8pp to 0 candidate(s)"
+    "detail": "H4 sizing applied (<=4pp full / 4-8pp half / >8pp none, cap 8.0pp) to 0 candidate(s) across 2 evaluable strategy(ies)"
+   },
+   {
+    "gate": "auth_mode",
+    "pass": true,
+    "detail": "UNSIGNED: KALSHI_PRIVATE_KEY is empty (key material removed from the public repo in PR #62; rotation is operator-required). Portfolio routes return HTTP 401, so no order is sent; fills are SIMULATED at the quoted ask and labelled fill_mode=simulated_at_quoted_ask."
    }
   ],
-  "blocked_reasons": []
+  "blocked_reasons": [],
+  "strategy_stages": {
+   "H1": {
+    "universe_markets": 400,
+    "not_game_series": 338,
+    "already_settled": 0,
+    "missing_yes_ask": 0,
+    "above_longshot_max": 61,
+    "no_depth_below_min": 1,
+    "close_time_unknown": 0,
+    "under_2h_to_close": 0,
+    "estimators_unavailable": 0,
+    "disagreement_above_max": 0,
+    "h4_size_zero": 0,
+    "edge_below_min": 0,
+    "signal": 0
+   },
+   "H1b": {
+    "universe_markets": 400,
+    "not_game_series": 338,
+    "already_settled": 0,
+    "missing_yes_ask": 0,
+    "above_longshot_max": 61,
+    "no_depth_below_min": 1,
+    "close_time_unknown": 0,
+    "under_2h_to_close": 0,
+    "estimators_unavailable": 0,
+    "disagreement_above_max": 0,
+    "h4_size_zero": 0,
+    "edge_below_min": 0,
+    "signal": 0
+   }
+  },
+  "strategy_status": {
+   "H1": {
+    "evaluable": true,
+    "signals": 0,
+    "prereg_file": "strategies/prereg/H1_fav_longshot.json",
+    "stages": {
+     "universe_markets": 400,
+     "not_game_series": 338,
+     "already_settled": 0,
+     "missing_yes_ask": 0,
+     "above_longshot_max": 61,
+     "no_depth_below_min": 1,
+     "close_time_unknown": 0,
+     "under_2h_to_close": 0,
+     "estimators_unavailable": 0,
+     "disagreement_above_max": 0,
+     "h4_size_zero": 0,
+     "edge_below_min": 0,
+     "signal": 0
+    }
+   },
+   "H1b": {
+    "evaluable": true,
+    "signals": 0,
+    "prereg_file": "strategies/prereg/H1b_fav_longshot_015_forward.json",
+    "stages": {
+     "universe_markets": 400,
+     "not_game_series": 338,
+     "already_settled": 0,
+     "missing_yes_ask": 0,
+     "above_longshot_max": 61,
+     "no_depth_below_min": 1,
+     "close_time_unknown": 0,
+     "under_2h_to_close": 0,
+     "estimators_unavailable": 0,
+     "disagreement_above_max": 0,
+     "h4_size_zero": 0,
+     "edge_below_min": 0,
+     "signal": 0
+    }
+   },
+   "H2": {
+    "evaluable": false,
+    "prereg_frozen": true,
+    "blocked_reasons": [
+     "freshness_nba_schedule: official schedule fetch fails on runners (see data/nba/gates.json schedule_fetch) \u2014 rest/B2B/3-in-4 cannot be computed without inferring, which is forbidden"
+    ],
+    "note": "pre-registration verified; execution blocked upstream"
+   },
+   "H3": {
+    "evaluable": false,
+    "prereg_frozen": true,
+    "blocked_reasons": [
+     "injury_diff_fresh: requires two consecutive official injury-report revisions (revision + retrieval times) before a jump can be attributed; no attribution => no trade"
+    ],
+    "note": "pre-registration verified; execution blocked upstream"
+   }
+  },
+  "execution": {
+   "auth_available": false,
+   "auto_place": true,
+   "mode": "simulated_fill_unsigned"
+  }
  }
 }
