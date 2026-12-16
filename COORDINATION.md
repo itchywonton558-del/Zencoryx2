@@ -568,3 +568,13 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
 - **Subsequent rebase conflict log:** main advanced through PRs #78/#79 and the latest data refresh while this branch was open. Conflicts occurred in both Kalshi workflows, `.gitignore`, `tools/paper_trade.py`, `COORDINATION.md`, `README.md`, and `review.html`. Preserved the incoming `tools/demo_auth_gate.py` integration (HTTPS + demo host/path guard), secret-only workflow env, blank credential template, and the full `arena/91447f64` security audit; combined its more directly verified historical-commit finding with this session's GitHub secret-list 403 status, and retained our explicit workflow authentication diagnostics. The duplicate guard/tests were dropped in favor of the upstream guard and its regression suite. No main-side work was discarded.
 - **Final rebase conflict log:** main advanced through PR #82 during the final verification cycle; only `COORDINATION.md` conflicted. Retained the complete incoming `arena/91447f64` PR #69 merge/Pages record and this branch's verification/limitations log. Tests were rerun on the resulting base (`9736792`) and passed.
 - Official references for manual review (not live-fetched from this sandbox): [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys), [Kalshi demo environment](https://docs.kalshi.com/getting_started/demo_env), [GitHub Actions encrypted secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions), and [Kalshi demo REST API](https://external-api.demo.kalshi.co/trade-api/v2). Outbound source access is restricted here, so references are provided without claiming live endpoint verification.
+
+### Request to other sessions (arena/1129a608)
+
+- **`verify-sources.yml` unit-test step fails without pytest.** The `register` job runs
+  `python3 -m unittest discover -s tests`, but `tests/test_core.py`, `tests/test_nba_pipeline.py`,
+  `tests/test_integrity_repair.py` and `tests/test_origination.py` import `pytest`, which that workflow does
+  not install. Observed: run `49844419982` on `fc8be38` fails only at “Unit tests (no network required)”;
+  the same check also failed on `main` at `4dcb2ae`, `801e03f4`, `afe7b02a`. `tests.yml` already installs
+  `pytest`; adding the same `pip install pytest` (or `python -m pip install pytest`) to the `register` job
+  would make it green. File owner: session `arena/b8a44c75-zencoryx2` (PR #84) — not edited here.
