@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suggestions &amp; Tools · Zencoryx2 NBA Decision Lab</title>
+  <meta name="description" content="Connected tools audit, live/interactive roadmap, chart simplification, and decision questions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Zencoryx2 <span class="brand-sub">NBA Decision Lab</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a><a href="projection.html">Projection</a><a href="bet.html" class="nav-bet">Bet (0)</a><a href="markets.html">Markets</a><a href="injuries.html">Injuries</a><a href="strategy.html">Strategy</a><a href="standings.html">Standings</a><a href="ledger.html">Ledger</a><a href="data.html">Data</a><a href="suggestions.html" class="active" aria-current="page">Suggestions</a><a href="review.html" class="nav-review">Review</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <section class="hero">
+      <span class="badge badge-neutral">Roadmap &amp; Integrations</span>
+      <h1>Suggestions, Chart Simplification &amp; Connected Tools</h1>
+      <p class="lead">Concrete, prioritized ways to make this site more live, interactive, and legible — plus the exact audited status of all 7 requested tools and the key questions needed before making capital or architecture decisions.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Connected Tools &amp; Limitations (All 7 Audited)</h2><span class="badge badge-blue">GitHub-Only Execution Honored</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Status</th><th>What Was Verified / Resolved</th><th>Limitation</th><th>Safe Next Step</th><th>Docs</th></tr></thead>
+          <tbody><tr><td class="cell-main">GitHub</td><td><span class="tag tag-blue">Enabled</span> <span class="cell-sub">Enabled (CLI)</span></td><td>Active via `git` and `gh` CLI; hosts repo, PRs, Actions workflows, and GitHub Pages. (`github` MCP connector slug is unsupported, handled directly via CLI.)</td><td>`gh secret list` returns HTTP 403 for the sandbox integration token; raw NBA PDF archiving runs in Actions rather than sandbox bash.</td><td>Add rotated Kalshi demo key to Actions secrets and optionally switch Pages source to GitHub Actions.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Vercel</td><td><span class="tag tag-blue">Enabled</span> <span class="cell-sub">Enabled (Untouched)</span></td><td>Connector verified enabled (account `itchywonton558-6749`). Visible projects (`zencoryx-kalshi-api`, `zencoryx1-kalshi-relay`, `zencoryx-kalshi-demo`) belong to `Zencoryx1` (plus `zencoryx-demo-exec`).</td><td>Left untouched to honor &#x27;Use only github for these sessions&#x27; and avoid modifying `Zencoryx1`. `list_projects` output was middle-truncated, so a full project count was not claimed.</td><td>Only create a `Zencoryx2` read-only relay if you later relax the GitHub-only rule and need CORS-free live browser polling/WebSockets.</td><td><a href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Supabase</td><td><span class="tag tag-red">Disconnected</span> <span class="cell-sub">Disconnected</span></td><td>Checked via `list_connector_tools`; not connected to this conversation.</td><td>Cannot persist high-frequency orderbook ticks, historical closing lines, or multi-season SQL tables remotely.</td><td>Use versioned JSON/Parquet snapshots in GitHub for now, or connect Supabase later for Postgres time-series storage.</td><td><a href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Linear</td><td><span class="tag tag-red">Disconnected</span> <span class="cell-sub">Disconnected</span></td><td>Checked via `list_connector_tools`; not connected to this conversation.</td><td>Cannot auto-create issue tickets for review items or broken provenance gates.</td><td>Track open tasks in `COORDINATION.md` and GitHub Issues, or connect Linear to sync high-severity review items.</td><td><a href="https://linear.app/docs" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Notion</td><td><span class="tag tag-red">Disconnected</span> <span class="cell-sub">Disconnected</span></td><td>Checked via `list_connector_tools`; not connected to this conversation.</td><td>Cannot push strategy pre-registrations or daily post-mortems to a Notion wiki.</td><td>Store immutable pre-registrations as SHA-256-hashed JSON files in `data/preregistrations/`.</td><td><a href="https://developers.notion.com/" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Google Docs</td><td><span class="tag tag-red">Disconnected</span> <span class="cell-sub">Disconnected</span></td><td>Checked via `list_connector_tools`; not connected to this conversation.</td><td>Cannot generate narrative executive memos inside Google Drive.</td><td>Use `index.html`, `review.html`, and `README.md` as the version-controlled narrative record.</td><td><a href="https://developers.google.com/docs/api" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Google Sheets</td><td><span class="tag tag-red">Disconnected</span> <span class="cell-sub">Disconnected</span></td><td>Checked via `list_connector_tools`; not connected to this conversation.</td><td>Cannot push live ledger rows into a spreadsheet automatically.</td><td>Consume `data/ledger.json` and `data/generated/dashboard.json` directly, or add a scheduled CSV export workflow on GitHub.</td><td><a href="https://developers.google.com/sheets/api" target="_blank" rel="noopener noreferrer">Docs</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Making the Site More Live &amp; Interactive</h2>
+        <ul class="clean-list">
+          <li><strong>Game-day refresh &amp; non-destructive mount (`evidence/`):</strong> This dashboard is mounted under <code>evidence/</code> (alongside the root dashboard, <code>canvas/</code>, <code>lab/</code>, and <code>desk/</code>) so parallel-session work stays intact. Its workflow <code>.github/workflows/evidence-refresh.yml</code> is <code>workflow_dispatch</code>-only to avoid a fourth competing cron writer to <code>main</code> (alongside <code>refresh.yml</code>, <code>nba_refresh.yml</code>, and <code>desk-refresh.yml</code>).</li>
+          <li><strong>CORS-free read-only quote &amp; WebSocket relay:</strong> Static GitHub Pages cannot keep Kalshi WebSockets open or bypass browser CORS reliably. A tiny stateless read-only proxy (zero trading keys) would power true second-by-second live charts.</li>
+          <li><strong>Full 30-team rotation &amp; player-log ingestion:</strong> Expand <code>pipeline/ingest.py</code> to pull all 30 <code>TeamID</code> pages so every matchup on <code>projection.html</code> displays exact top-8 availability rather than injury counts alone.</li>
+          <li><strong>Automated post-game settlement &amp; calibration tracking:</strong> Run a 10:00 UTC daily job matching official NBA finals (<code>game_status == 3</code>) against yesterday's SHA-256 ledger, updating a cumulative OOS log-loss &amp; Brier chart.</li>
+          <li><strong>Link PR #7 live monitor once merged:</strong> Another parallel session owns <code>monitor.html</code> / <code>monitor.js</code> (left untouched to avoid conflicts). Once merged, add a single nav link or embed its widget from <code>markets.html</code>.</li>
+          <li><strong>Switch GitHub Pages to Actions-only source:</strong> Eliminates duplicate legacy vs workflow deployment cancellations on push to <code>main</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Simplifying Charts &amp; Reducing Noise</h2>
+        <ul class="clean-list">
+          <li><strong>Keep one Y-axis (probability / dollars $0–$1):</strong> Never overlay raw contract volume on a dual Y-axis; show volume in the hover tooltip or a compact separate bar strip.</li>
+          <li><strong>Separate pre-game vs in-game scales:</strong> Pre-game markets trade in tight ~$0.05 bands (zoom Y-axis to highlight ticks), whereas live Q4 markets swing $0.00–$1.00 (anchor full 0–1 scale so $0.10+ jumps stay visually proportional).</li>
+          <li><strong>Annotate only threshold-crossing jumps (&ge; $0.10):</strong> Avoid cluttering charts with minor 1–2&cent; noise; pair each jump dot with a synchronized table row containing contemporaneous official links.</li>
+          <li><strong>Progressive disclosure for depth ladders:</strong> Show best bid/ask + spread in the main table and reveal the full 10-level orderbook only for the selected market.</li>
+          <li><strong>Lead with disagreement, not fake precision:</strong> Display <code>|Est A &minus; Est B|</code> first with tabular-aligned decimals rounded to 0.1% — never imply false certainty like 58.3742%.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Questions &amp; Missing Info Needed Before Decisions</h2><span class="badge badge-amber">5 Key Decisions</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="num">#</th><th>Question / Missing Info</th><th>Decision Blocked</th><th>How to Discover / Resolve</th><th>Ref</th></tr></thead>
+          <tbody><tr><td class="num">1</td><td class="cell-main">Have you revoked key 6a77cab2-a10a-41ff-a364-14c9a32fee8d and stored a new key in GitHub Actions secrets?</td><td>Required before any authenticated Kalshi demo balance/order call.</td><td>Check Kalshi Demo API Keys page &amp; GitHub Settings → Secrets.</td><td><a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener noreferrer">Ref</a></td></tr><tr><td class="num">2</td><td class="cell-main">Should `Zencoryx2` stay strictly GitHub-only, or may it later add a read-only relay (e.g., Vercel) or database (Supabase)?</td><td>Static GitHub Pages cannot maintain persistent WebSocket streams or hide API keys.</td><td>Clarify deployment budget &amp; session scope in `COORDINATION.md`.</td><td><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">Ref</a></td></tr><tr><td class="num">3</td><td class="cell-main">What exact paper bankroll, fee schedule, and max daily exposure limit should apply once a strategy passes G1–G6?</td><td>Required for fractional-Kelly sizing inside `PaperPortfolio` and demo execution.</td><td>Confirm current Kalshi taker/maker fee table and risk tolerance.</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Ref</a></td></tr><tr><td class="num">4</td><td class="cell-main">Which specific Pro Canvas widgets matter most (since `pro.kalshi.com/canvas` is behind a login wall)?</td><td>Guides layout evolution of `markets.html` beyond chart, jumps, and depth ladder.</td><td>Share a public description or screenshot of preferred panels.</td><td><a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener noreferrer">Ref</a></td></tr><tr><td class="num">5</td><td class="cell-main">Should we purchase/ingest historical NBA closing odds &amp; multi-season injury archives to speed up OOS gate testing?</td><td>Live accumulation takes ~2–3 months to reach N=150+ games; historical data accelerates calibration (watch for lookahead bias).</td><td>Audit Kalshi historical candlestick retention &amp; NBA stats archives.</td><td><a href="https://www.nba.com/stats" target="_blank" rel="noopener noreferrer">Ref</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Zencoryx2 · Evidence</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
+      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="../index.html">&larr; Main site</a> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

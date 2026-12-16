@@ -1,0 +1,23 @@
+{
+  "strategy_id": "STRAT-001",
+  "version": "1.0.0",
+  "name": "Dual-Estimator Possessions × PPP Market-Anchored Winner & Totals",
+  "category": "single",
+  "frozen_utc": "2026-12-16T06:58:00Z",
+  "status": "frozen_pre_bet",
+  "universe": "NBA 2026-27 regular-season games listed in Kalshi KXNBAGAME (game winner) and KXNBATOTAL (full-game total) where both teams have official injury reports submitted (NOT 'NOT YET SUBMITTED') and >= 10 games played.",
+  "signal": "Two independent estimators: (A) expected possessions (pace_a * pace_h / league_pace) multiplied by opponent-adjusted PPP with pinned home-court advantage from measured league home-win rate; (B) independent Four-Factors (eFG%, TOV%, OREB%, FTM/FGA) + Laplace-smoothed home/road split log-odds. Headline confidence is |p_A - p_B|. Blend is anchored to devigged Kalshi closing-line prior with weight w_model learned solely from historical out-of-sample log-loss minimization.",
+  "thresholds": {
+    "max_estimator_disagreement": 0.08,
+    "min_edge_over_ask_after_fees": 0.03,
+    "max_team_luck_abs_z": 1.96,
+    "min_orderbook_depth_contracts": 500,
+    "max_bid_ask_spread": 0.03,
+    "min_oos_sample_bets": 150,
+    "min_walk_forward_folds": 5,
+    "fdr_alpha": 0.05
+  },
+  "settlement_rule": "Settle binary YES/NO strictly from official NBA.com final score (game_status == 3, Final or Final/OT) after both Kalshi production and NBA.com confirm final status. NEVER settle from Kalshi demo sandbox status alone (due to observed early-settlement anomaly on Dec 17 contracts). Postponed games cancelled >48h after scheduled tip resolve void/fair per Kalshi rules_secondary.",
+  "sizing_rule": "Demo/paper only until all 6 validation gates pass; fractional Kelly <= 0.25x, capped at 2.0% of paper bankroll per game, max 8% daily exposure.",
+  "source_url": "https://docs.kalshi.com/"
+}
