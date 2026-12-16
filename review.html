@@ -20,6 +20,7 @@
         <a href="data.html">Data &amp; Arenas</a>
         <a href="nbaref/index.html">NBA Reference</a>
         <a href="questions.html">Questions &amp; Answers</a>
+        <a href="origination/index.html">Origination Desk</a>
         <a href="review.html">Flagged &amp; Review</a>
         <a href="audit.html">Official-Source Audit</a>
       <a href="register.html">Register</a><a href="connections.html">Connections</a></nav>
@@ -45,9 +46,9 @@
     <section class="panel" id="security" style="border-left:5px solid var(--danger)">
       <h2>Immediate Security Action — Compromised Demo Credential</h2>
       <p>
-        Kalshi demo API key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> and its Ed25519 private key were pasted in the user prompt.
-        Treat that key pair as <strong>permanently compromised</strong>. It is NOT committed to Git, embedded in HTML/JS, or reproduced in logs.
-        Revoke and rotate it in Kalshi Demo Account Settings, then provide the new key strictly via environment variables (<code>KALSHI_DEMO_KEY_ID</code>, <code>KALSHI_DEMO_PRIVATE_KEY_PATH</code> / <code>_PEM</code>) on a server-side relay.
+        The Kalshi demo key pair was pasted in the request and its private-key material was committed to public Git history (commit <code>04f1195</code>; historical Git objects remain exposed). Prior session records report an authenticated demo-balance request using it. The current working tree contains only a blank credential template, and current workflows no longer load it. Treat the original key pair as <strong>compromised</strong>; this session cannot revoke it at Kalshi. Rotate/revoke in Kalshi Demo Account Settings. The current GitHub integration returns HTTP 403 when listing Actions secrets, so replacement-secret presence is unknown. Until both rotated credentials are configured as Actions secrets, authenticated portfolio reads and demo orders remain unavailable. Current sync/trade workflows read secrets only, pin to the demo host, and fail closed without them.
+        <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API key guidance ↗</a> ·
+        <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a>
       </p>
     </section>
 
@@ -90,9 +91,9 @@
             <tr class="row-flagged">
               <td>Exposed Kalshi Demo Key</td>
               <td><span class="badge badge-danger">Critical</span></td>
-              <td>Key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> private key pasted in prompt</td>
-              <td>Excluded from repo; automated trade runner disabled; secret scan added to CI</td>
-              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Keys ↗</a></td>
+              <td>Demo key pair was pasted in the request; private-key material is present in historical public Git content and must be treated as compromised. Prior session records report authenticated demo use; rotation status remains unverified.</td>
+              <td>Tracked credential template is blank and no workflow sources it. Workflows use GitHub Actions secrets only and do not authenticate or place orders until replacement credentials are configured; the GitHub integration returned HTTP 403 when listing secrets. Historical copies cannot be removed by this change.</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Keys ↗</a> · <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions Secrets ↗</a></td>
             </tr>
             <tr class="row-flagged">
               <td>PHI Arena Name Conflict</td>

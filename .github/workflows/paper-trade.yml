@@ -26,6 +26,12 @@ jobs:
   trade:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Authenticated demo actions require rotated credentials stored in GitHub
+    # Actions secrets. Without them, trade attempts are disabled fail-closed.
+    env:
+      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,13 +46,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Load demo credentials
+      - name: Report authentication mode (never print credential values)
         run: |
-          set -a
-          . config/kalshi_demo_credentials.env
-          set +a
-          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
+            echo "Signed demo trading is configured; model and preregistration gates still apply."
+          else
+            echo "::warning::No rotated Kalshi demo secrets configured; orders will be recorded but not submitted."
+          fi
 
       - name: Unit tests (Ed25519 signing)
         run: python kalshi/test_client.py

@@ -1,0 +1,60 @@
+name: Mission CI — build, test, verify ledger & provenance
+
+on:
+  push:
+    branches: [main]
+    paths: ["mission/**", ".github/workflows/mission-ci.yml", ".github/workflows/mission-refresh.yml", "index.html"]
+  pull_request:
+    paths: ["mission/**", ".github/workflows/mission-ci.yml", ".github/workflows/mission-refresh.yml", "index.html"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mission-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps (Ed25519 signing only; dashboard build is stdlib)
+        run: pip install cryptography pytest
+      - name: Mission unit + integration tests (stdlib unittest)
+        run: python3 -m unittest discover -s mission/tests -v
+      - name: Root test suites (regression guard for shared data)
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m pytest tests -q
+      - name: Build dashboard in-memory (--check writes nothing) + verify committed ledger
+        run: |
+          python3 mission/pipeline/build.py --check
+          python3 mission/pipeline/build.py --verify-ledger
+      - name: Root site validators
+        run: |
+          python3 scripts/validate_site.py
+          python3 tools/check_site.py
+      - name: Mission page sanity (relative assets, dashboard data present, no secrets)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(".")
+          html = (root/"mission/index.html").read_text()
+          assert 'href="style.css"' in html and 'src="app.js"' in html, "mission assets must be relative"
+          assert "http://127.0.0.1" not in html and "localhost" not in html, "preview-breaking host in mission page"
+          d = json.loads((root/"mission/data/dashboard.json").read_text())
+          assert d["markets"] and all(m.get("source_url") for m in d["markets"]), "every market row needs a source_url"
+          assert d["meta"]["ledger_verify"]["ok"], "committed ledger chain broken"
+          marker = "BEGIN " + "PRIVATE KEY"
+          for p in (root/"mission").rglob("*"):
+              if p.is_file() and p.suffix in {".py",".html",".js",".json",".md",".yml",".jsonl",".css"}:
+                  t = p.read_text(errors="ignore")
+                  assert marker not in t, f"secret material pattern in {p}"
+          print("mission sanity OK:", d["counts"])
+          PY

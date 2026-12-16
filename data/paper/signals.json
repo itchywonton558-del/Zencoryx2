@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:49:21Z",
+ "generated_at": "2026-12-16T16:05:13Z",
  "signals": [],
  "gates": {
   "gates": [
@@ -11,7 +11,7 @@
    {
     "gate": "freshness_nba_results",
     "pass": true,
-    "detail": "source=nbaref/data/status.json age 1.2 h (limit 48)"
+    "detail": "source=nbaref/data/status.json age 8.4 h (limit 48)"
    },
    {
     "gate": "prereg_frozen",
@@ -24,6 +24,8 @@
     "detail": "applied <= 8pp to 0 candidate(s)"
    }
   ],
-  "blocked_reasons": []
+  "blocked_reasons": [
+   "demo_credentials_missing_or_non_demo_host"
+  ]
  }
 }

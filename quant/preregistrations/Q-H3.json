@@ -1,0 +1,17 @@
+{
+  "strategy_id": "Q-H3",
+  "title": "Schedule Fatigue & Travel Differential (B2B / 3-in-4 / >800mi)",
+  "status": "RESEARCH_GATED",
+  "frozen_at_utc": "2026-12-16T16:00:00Z",
+  "universe": "Regular-season games with asymmetric rest (one team B2B or 3-in-4 vs rested opponent)",
+  "signal": "Adjusted E1/E2 delta incorporating measured rest/travel penalty learned strictly on training folds",
+  "thresholds": {
+    "min_travel_miles": 800,
+    "min_edge_net": 0.05,
+    "min_forward_n": 100
+  },
+  "settlement_rule": "Official NBA verified final cross-checked with Kalshi market.result",
+  "kill_criteria": "Drop if B2B adjustment fails to reduce out-of-sample log loss on expanding walk-forward folds",
+  "official_source": "https://www.nba.com/schedule",
+  "prereg_sha256": "692f3d3edffcc7f8970ff22673d542a0d98b25572a3439be9fb84f65a834fb14"
+}
