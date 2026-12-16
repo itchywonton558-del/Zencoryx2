@@ -36,3 +36,10 @@ Run `python3 scripts/validate_site.py` to check required pages, local links, and
 
 ## Parallel offline toolkit (PR #11, preserved)
 `research/strategy_engine.py` is an independent offline, CSV-driven validation/paper-simulation engine with its own tests (`tests/test_strategy_engine.py`) and site validator (`scripts/validate_site.py`). Both toolkits are retained; they share the same fail-closed, provenance-first rules.
+
+## Kalshi Canvas Terminal & Verified Dec 16, 2026 Quant Workspace (PR #14, additive)
+- **Live SPA:** [`/Zencoryx2/canvas/`](https://itchywonton558-del.github.io/Zencoryx2/canvas/) (compiled static bundle in `canvas/`).
+- **Source & Data:** `canvas-app/` (isolated from root `src/*.py`, `data/*.json`, and `*.html` so all PR #1–#13 workflows remain untouched).
+- Includes verified 2026–27 seed datasets (30 arenas, 30 teams NBA.com + BRef Four Factors, 12 verified finals + `DEN@POR` pending, 32-game Dec 16–19 slate, injury PDF diffs, Dec 15 `SAS@CLE` box logs), pinned HCA (`51.05%` → `+0.33 pts`), Pythagorean luck gate (`PHI z=+1.93`), July 7, 2026 Kalshi fee math, frozen pre-registrations `S1`–`S5`, tamper-evident 14-entry SHA-256 ledger, and 12-page React/TS/Vite/Tailwind terminal inspired by `pro.kalshi.com/canvas`.
+- CI gate: `.github/workflows/canvas-ci.yml`.
+
