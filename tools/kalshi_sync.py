@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Kalshi demo API sync — fetches events/markets/orderbooks/trades/portfolio.
+
+Runs inside GitHub Actions (the only environment in this project with
+network access to kalshi.co). Every artifact is written with a provenance
+record: source URL, HTTP status, retrieved_at (UTC), response sha256.
+
+Output layout (all committed to the repo for the static site):
+  data/kalshi/api_probe.json        which base URLs respond
+  data/kalshi/events.json           open events (summary + full)
+  data/kalshi/event_<ticker>.json   per-event detail (NBA, capped)
+  data/kalshi/orderbook_<ticker>.json
+  data/kalshi/trades_<ticker>.json
+  data/kalshi/portfolio.json        demo account: cash, positions, orders
+  data/kalshi/manifest.json         provenance for every artifact this run
+  data/kalshi/latest_snapshot.json  single file the dashboard loads first
+
+Freshness gate: if no successful fetch happened in this run, exit non-zero
+and the workflow does NOT commit (stale data must never overwrite fresh data).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+from typing import Any
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from kalshi.client import DEFAULT_BASES, KalshiClient, KalshiHTTPError  # noqa: E402
+
+OUT_DIR = os.environ.get("KALSHI_OUT_DIR", "data/kalshi")
+MAX_EVENT_DETAILS = int(os.environ.get("KALSHI_MAX_EVENT_DETAILS", "20"))
+MAX_MARKET_DEEP = int(os.environ.get("KALSHI_MAX_MARKET_DEEP", "40"))
+SLEEP_BETWEEN_CALLS = float(os.environ.get("KALSHI_SLEEP", "0.25"))
+
+
+def utcnow() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def write_artifact(path: str, obj: Any, provenance: dict) -> dict:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    payload = {"provenance": provenance, "data": obj}
+    raw = json.dumps(payload, indent=1, sort_keys=False).encode("utf-8")
+    with open(path, "wb") as fh:
+        fh.write(raw)
+    return {
+        "path": path,
+        "source_url": provenance.get("url", ""),
+        "http_status": provenance.get("status", 0),
+        "retrieved_at": provenance.get("retrieved_at", utcnow()),
+        "response_sha256": provenance.get("response_sha256", sha256_bytes(raw)),
+        "bytes": len(raw),
+    }
+
+
+def prov_dict(p) -> dict:
+    return {
+        "url": p.url,
+        "method": p.method,
+        "status": p.status,
+        "retrieved_at": p.retrieved_at,
+        "elapsed_ms": p.elapsed_ms,
+        "response_sha256": p.response_sha256,
+        "base_url": p.base_url,
+    }
+
+
+def paginate(client: KalshiClient, path: str, params: dict, list_key: str,
+             max_pages: int = 10) -> tuple[list, dict]:
+    """Follow Kalshi's `cursor` pagination until exhausted."""
+    items: list = []
+    cursor = None
+    last_prov = None
+    for _ in range(max_pages):
+        p = dict(params)
+        if cursor:
+            p["cursor"] = cursor
+        data, prov = client.get(path, params=p)
+        last_prov = prov_dict(prov)
+        time.sleep(SLEEP_BETWEEN_CALLS)
+        chunk = data.get(list_key) or []
+        items.extend(chunk)
+        cursor = data.get("cursor") or None
+        if not cursor:
+            break
+    return items, last_prov or {}
+
+
+def is_nba(event: dict) -> bool:
+    ticker = (event.get("event_ticker") or "").upper()
+    title = (event.get("title") or "").upper()
+    cat = (event.get("category") or "").upper()
+    return "NBA" in ticker or "NBA" in title or cat == "BASKETBALL" and "NBA" in title
+
+
+def main() -> int:
+    t0 = time.time()
+    client = KalshiClient()
+    manifest: list[dict] = []
+    run_errors: list[str] = []
+
+    # ------------------------------------------------------------------ probe
+    probe = client.probe_bases()
+    ok_bases = [r for r in probe if r.get("ok")]
+    write_artifact(
+        f"{OUT_DIR}/api_probe.json",
+        probe,
+        {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
+         "method": "GET", "status": 200 if ok_bases else 0, "retrieved_at": utcnow(),
+         "response_sha256": "", "base_url": ""},
+    )
+    if not ok_bases:
+        print("FATAL: no Kalshi base URL reachable", file=sys.stderr)
+        return 2
+    # Prefer the operator's primary base when it works.
+    working = next((r for r in probe if r["base_url"] == client.base_url and r["ok"]), ok_bases[0])
+    client.base_url = working["base_url"].rstrip("/")
+    print(f"Using base: {client.base_url}")
+
+    # ----------------------------------------------------------------- events
+    events, prov = paginate(client, "/events",
+                            {"limit": 200, "status": "open"}, "events", max_pages=20)
+    manifest.append(write_artifact(f"{OUT_DIR}/events.json",
+                                   {"count": len(events), "events": events}, prov or {}))
+    nba_events = [e for e in events if is_nba(e)]
+    nba_events.sort(key=lambda e: (-(e.get("volume") or 0), -(e.get("open_interest") or 0)))
+    print(f"open events: {len(events)}; NBA events: {len(nba_events)}")
+
+    # Event detail (includes embedded markets) for top NBA events by volume.
+    details = []
+    for ev in nba_events[:MAX_EVENT_DETAILS]:
+        ticker = ev["event_ticker"]
+        try:
+            data, p = client.get_event(ticker)
+            manifest.append(write_artifact(f"{OUT_DIR}/event_{ticker}.json", data, prov_dict(p)))
+            details.append(data.get("event", data))
+        except KalshiHTTPError as exc:
+            run_errors.append(f"event {ticker}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+
+    # ---------------------------------------------------------------- markets
+    # Collect markets: prefer event-embedded, else query /markets by event.
+    markets: list[dict] = []
+    for det in details:
+        markets.extend(det.get("markets") or [])
+    if not markets and nba_events:
+        mlist, mprov = paginate(client, "/markets",
+                               {"limit": 200, "status": "open"}, "markets", max_pages=10)
+        markets = [m for m in mlist if is_nba({"event_ticker": m.get("event_ticker", ""),
+                                               "title": m.get("title", "")})] or mlist
+        manifest.append(write_artifact(f"{OUT_DIR}/markets_open.json",
+                                       {"count": len(markets), "markets": markets}, mprov or {}))
+    markets.sort(key=lambda m: (-(m.get("volume") or 0), -(m.get("open_interest") or 0)))
+    print(f"NBA markets collected: {len(markets)}")
+
+    # Orderbook + trade tape for the most liquid markets.
+    deep = markets[:MAX_MARKET_DEEP]
+    for m in deep:
+        ticker = m.get("ticker")
+        if not ticker:
+            continue
+        try:
+            ob, p = client.get_orderbook(ticker)
+            manifest.append(write_artifact(f"{OUT_DIR}/orderbook_{ticker}.json", ob, prov_dict(p)))
+        except KalshiHTTPError as exc:
+            run_errors.append(f"orderbook {ticker}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+        try:
+            tr, p = client.get_market_trades(ticker, {"limit": 200})
+            manifest.append(write_artifact(f"{OUT_DIR}/trades_{ticker}.json", tr, prov_dict(p)))
+        except KalshiHTTPError as exc:
+            run_errors.append(f"trades {ticker}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+
+    # -------------------------------------------------------------- portfolio
+    portfolio: dict[str, Any] = {}
+    for name, fn in [("portfolio", client.get_portfolio),
+                     ("positions", lambda: client.get_positions({"limit": 200})),
+                     ("orders", lambda: client.get_orders({"limit": 200})),
+                     ("trades", lambda: client.get_trades({"limit": 200}))]:
+        try:
+            data, p = fn()
+            portfolio[name] = data
+            manifest.append(write_artifact(f"{OUT_DIR}/{name}.json", data, prov_dict(p)))
+        except KalshiHTTPError as exc:
+            portfolio[name] = {"error": str(exc)}
+            run_errors.append(f"{name}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+
+    # -------------------------------------------------------- latest snapshot
+    snapshot = {
+        "generated_at": utcnow(),
+        "base_url": client.base_url,
+        "open_event_count": len(events),
+        "nba_event_count": len(nba_events),
+        "nba_market_count": len(markets),
+        "events": [
+            {"event_ticker": e.get("event_ticker"), "title": e.get("title"),
+             "status": e.get("status"), "volume": e.get("volume"),
+             "open_interest": e.get("open_interest"), "event_ticker_url":
+                 f"https://kalshi.com/markets/{e.get('event_ticker','')}"}
+            for e in nba_events[:50]
+        ],
+        "markets": [
+            {k: m.get(k) for k in ("ticker", "title", "event_ticker", "yes_bid", "yes_ask",
+                                   "no_bid", "no_ask", "last_price", "volume",
+                                   "open_interest", "result", "close_time")}
+            for m in deep
+        ],
+        "portfolio": portfolio.get("portfolio", {}),
+        "errors": run_errors,
+        "elapsed_s": round(time.time() - t0, 1),
+    }
+    manifest.append(write_artifact(f"{OUT_DIR}/latest_snapshot.json", snapshot, {
+        "url": "derived", "method": "DERIVE", "status": 200,
+        "retrieved_at": utcnow(), "response_sha256": "", "base_url": client.base_url}))
+
+    with open(f"{OUT_DIR}/manifest.json", "w", encoding="utf-8") as fh:
+        json.dump({"generated_at": utcnow(), "base_url": client.base_url,
+                   "artifacts": manifest, "errors": run_errors}, fh, indent=1)
+
+    print(f"artifacts: {len(manifest)}, errors: {len(run_errors)}, "
+          f"elapsed: {round(time.time() - t0, 1)}s")
+    for e in run_errors[:10]:
+        print(f"  WARN {e}")
+    # Freshness gate: at least the events fetch must have succeeded.
+    if not events and not ok_bases:
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

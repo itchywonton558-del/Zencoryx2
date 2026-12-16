@@ -1,0 +1,71 @@
+name: kalshi-sync
+
+# Fetches live Kalshi demo API data (events, markets, orderbooks, trades,
+# portfolio) on a schedule and commits provenance-stamped JSON snapshots.
+# All external network access happens here (GitHub-hosted runner); the
+# sandboxed dev environment cannot reach kalshi.co (see COORDINATION.md).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/20 * * * *'   # every 20 minutes: price snapshots for charts
+  push:
+    branches: ['main', 'arena/**', 'session-**']
+    paths:
+      - 'tools/kalshi_sync.py'
+      - '.github/workflows/kalshi-sync.yml'
+
+concurrency:
+  group: kalshi-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Load demo credentials
+        run: |
+          set -a
+          . config/kalshi_demo_credentials.env
+          set +a
+          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
+          # Keep the PEM on one line; the client normalizes it.
+          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+
+      - name: Run unit tests (Ed25519 signing)
+        run: python kalshi/test_client.py
+
+      - name: Fetch Kalshi demo data
+        run: python tools/kalshi_sync.py
+
+      - name: Commit refreshed snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/kalshi || true
+          if git diff --cached --quiet; then
+            echo "No data changes; skipping commit."
+            exit 0
+          fi
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && break || sleep 5
+          done
+          git commit -m "data(kalshi): refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

@@ -1,0 +1,16 @@
+# Local environment / secrets — never commit
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# Generated PDFs of injury reports are stored under data/ with provenance;
+# nothing else is ignored — all data artifacts are committed on purpose so the
+# static site can render them and git history provides tamper-evidence.
