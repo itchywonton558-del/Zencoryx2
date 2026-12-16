@@ -13,6 +13,13 @@ Strategies (frozen parameters — pre-registered in code, see STRATEGIES):
   SK3_MODEL_VALUE    two-estimator model probability vs executable price
                      (only when data/projections.json exists and joins to
                      the mapped game; idle otherwise — fail closed)
+  SK4_LONGSHOT_EXTREME buy the longshot side at <= $0.10 under a +3c prior
+                     (frozen at zero trades; see the measured-bias note below)
+  SK5_FAV_LONGSHOT_CALIBRATION forward arm of the measured favourite-longshot
+                     bias with demo-executable gates: buy the FAVOURITE side
+                     when the longshot side is executable at <= $0.15, >= 2h
+                     before close, 1 contract. Pre-registered in
+                     strategies/prereg/SK5_fav_longshot_demo_calibration.json.
 
 Every fill records strategy_id, category, model_prob, market price, fee and
 the exact settlement rule, so results can be categorised and analysed.
@@ -94,6 +101,38 @@ STRATEGIES = {
                  "buy the side whose executable price is >= min_edge_cents below model prob, "
                  "only if EV after taker fee > 0",
         "model_prob": "two-estimator mean (disagreement reported alongside, never blended away)",
+    },
+    # Forward arm of the MEASURED favourite-longshot bias. The 0.15 threshold is
+    # not a new discovery: data/backtest_h1.json measured it in-sample on 344
+    # settled KXNBAGAME markets (longshot side settled YES 2.91% of the time;
+    # BUY-NO net-of-fee ROI +3.62c/contract, net z=+2.711) BEFORE this file
+    # existed. Only the executability gates differ from H1b, because the demo
+    # order book cannot satisfy H1b's depth-50 gate and the model-edge gate needs
+    # data/projections.json, which stays gated while the NBA feeds fail closed.
+    # Pre-registration: strategies/prereg/SK5_fav_longshot_demo_calibration.json
+    "SK5_FAV_LONGSHOT_CALIBRATION": {
+        "category": "single",
+        "hypothesis": "The favourite-longshot bias measured on 344 settled KXNBAGAME markets "
+                      "persists forward: a side executable at <= $0.15 wins less often than its "
+                      "price implies after taker fees, so buying the opposite (favourite) side is +EV.",
+        "universe": "mapped KXNBAGAME markets, active, >= 2h before close, favourite side executable <= 0.93",
+        "thresholds": {"longshot_max_price": 0.15, "fav_max_price": 0.93,
+                       "min_hours_to_close": 2.0, "fav_win_prior": 0.9709,
+                       "max_contracts": 1, "max_open_positions": 4},
+        "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+        "entry": "yes_ask <= 0.15 -> BUY NO at (1 - yes_bid); (1 - yes_bid) <= 0.15 -> BUY YES at yes_ask; "
+                 "only when the favourite price is <= fav_max_price and EV after taker fee > 0",
+        "model_prob": "fav_win_prior 0.9709 = measured non-longshot win rate in the <=0.15 band "
+                      "(data/backtest_h1.json, IN-SAMPLE, declared; used only for the EV gate)",
+        "multiple_testing_note": "tested alongside SK1-SK4; per-strategy gates plus the disclosed strategy count apply; "
+                                 "SK5 cannot satisfy H1b's publication gate and never stands in for it",
+        "max_contracts": 1,
+        "max_open_positions": 4,
+        # Addendum SK5-ADD-01 (written after the first two fills, disclosed):
+        # the two tickers of a game event are complementary outcomes, so a
+        # single event must never yield two open positions.
+        "dedupe_by_event": True,
+        "rule_version": "SK5-ADD-01",
     },
 }
 CATEGORIES = {"single": "single", "parlay": "parlay", "prop": "player-prop"}
@@ -497,6 +536,65 @@ def signal_sk3(quotes_by_ticker) -> list[dict]:
     return out
 
 
+def signal_sk5(quotes_by_ticker, now=None) -> list[dict]:
+    """Forward arm of the measured favourite-longshot bias (pre-registered).
+
+    Buys the FAVOURITE side when the longshot side is executable at <= $0.15,
+    at least 2h before close, and the favourite price is <= $0.93. Demo-book
+    executable gates (depth) are enforced in execute(); the frozen parameters
+    live in STRATEGIES["SK5_FAV_LONGSHOT_CALIBRATION"] and in
+    strategies/prereg/SK5_fav_longshot_demo_calibration.json.
+    """
+    th = STRATEGIES["SK5_FAV_LONGSHOT_CALIBRATION"]["thresholds"]
+    now = now or datetime.now(timezone.utc)
+    out = []
+    for t, q in quotes_by_ticker.items():
+        if not q.get("market_ok") or q.get("status") not in ("active", "open"):
+            continue
+        if q.get("yes_ask") is None or q.get("yes_bid") is None:
+            continue
+        # pre-tip window only: never open inside the last 2h before close
+        close_h = _hours_to_close(q.get("close_time"), now)
+        if close_h is None or close_h < th["min_hours_to_close"]:
+            continue
+        no_ask = round(1 - q["yes_bid"], 4)
+        # case 1: YES is the longshot -> buy NO (the favourite)
+        if q["yes_ask"] <= th["longshot_max_price"]:
+            if no_ask <= th["fav_max_price"]:
+                out.append({"strategy_id": "SK5_FAV_LONGSHOT_CALIBRATION", "ticker": t,
+                            "side": "no",
+                            "model_prob": th["fav_win_prior"],
+                            "detail": {"longshot_side": "yes",
+                                       "longshot_price": q["yes_ask"],
+                                       "fav_price": no_ask,
+                                       "hours_to_close": round(close_h, 2)}})
+            continue
+        # case 2: NO is the longshot -> buy YES (the favourite)
+        if no_ask <= th["longshot_max_price"] and q["yes_ask"] <= th["fav_max_price"]:
+            out.append({"strategy_id": "SK5_FAV_LONGSHOT_CALIBRATION", "ticker": t,
+                        "side": "yes",
+                        "model_prob": th["fav_win_prior"],
+                        "detail": {"longshot_side": "no",
+                                   "longshot_price": no_ask,
+                                   "fav_price": q["yes_ask"],
+                                   "hours_to_close": round(close_h, 2)}})
+    return out
+
+
+def _hours_to_close(close_time, now: datetime) -> float | None:
+    """Hours from `now` to an ISO-8601 close_time; None when unparseable."""
+    if not close_time or not isinstance(close_time, str):
+        return None
+    txt = close_time.strip().replace("Z", "+00:00")
+    try:
+        ts = datetime.fromisoformat(txt)
+    except ValueError:
+        return None
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=timezone.utc)
+    return (ts - now).total_seconds() / 3600.0
+
+
 # ---------------------------------------------------------------------------
 # execution (simulated fills only)
 # ---------------------------------------------------------------------------
@@ -504,9 +602,18 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
     placed = []
     open_keys = {(t.get("ticker"), t.get("strategy_id")) for t in book.get("trades", [])
                  if t.get("status") == "open"}
+    open_by_strategy = {}
+    open_events = {}
+    for t in book.get("trades", []):
+        if t.get("status") == "open":
+            open_by_strategy[t["strategy_id"]] = open_by_strategy.get(t["strategy_id"], 0) + 1
+            ev = t.get("event_ticker")
+            if ev:
+                open_events.setdefault(t["strategy_id"], set()).add(ev)
     now = datetime.now(timezone.utc)
     for s in signals:
         sid = s["strategy_id"]
+        cfg = STRATEGIES.get(sid, {})
         st = stats.setdefault(sid, {"evaluated": 0, "traded": 0, "rejected": {}})
         st["evaluated"] += 1
 
@@ -516,6 +623,15 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
 
         if (s["ticker"], sid) in open_keys:
             reject("open_position_exists")
+            continue
+        max_open = cfg.get("max_open_positions")
+        if max_open is not None and open_by_strategy.get(sid, 0) >= max_open:
+            reject("max_open_positions_reached")
+            continue
+        _q = quotes_by_ticker.get(s["ticker"]) or {}
+        if cfg.get("dedupe_by_event") and _q.get("event_ticker") \
+                and _q["event_ticker"] in open_events.get(sid, set()):
+            reject("event_already_open")
             continue
         q = quotes_by_ticker.get(s["ticker"])
         if not q or not q.get("market_ok"):
@@ -548,6 +664,9 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
         risk_budget = book.get("balance", STARTING_BALANCE) * RISK_FRAC
         contracts = int(risk_budget // price)
         contracts = min(contracts, int(depth))
+        max_contracts = cfg.get("max_contracts")
+        if max_contracts is not None:
+            contracts = min(contracts, int(max_contracts))
         if contracts < 1:
             reject("size_below_1_after_caps")
             continue
@@ -569,9 +688,13 @@ def execute(book, signals, quotes_by_ticker, stats) -> list[dict]:
             "quote_age_min": round(age, 1),
             "entry_at": now_iso(), "status": "open", "mode": "shadow-simulated",
         }
+        if cfg.get("rule_version"):
+            trade["rule_version"] = cfg["rule_version"]
         append_trade(book, trade)
         book["balance"] = round(book.get("balance", STARTING_BALANCE) - cost, 4)
         open_keys.add((s["ticker"], sid))
+        if q.get("event_ticker"):
+            open_events.setdefault(sid, set()).add(q["event_ticker"])
         st["traded"] += 1
         placed.append(trade)
     return placed
@@ -726,7 +849,20 @@ def build_report(book) -> dict:
     for s in STRATEGIES:
         if s not in by_strategy and s == "SK3_MODEL_VALUE":
             flags.append("SK3_MODEL_VALUE idle until data/projections.json exists (NBA feed gates currently failing) — fail closed, nothing invented.")
-    flags.append("Four single-game strategies (SK1-SK4) are tested simultaneously — multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.")
+    flags.append("Five single-game strategies (SK1-SK5) are tested simultaneously — multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.")
+    flags.append("SK5_FAV_LONGSHOT_CALIBRATION is a FORWARD arm of the measured favourite-longshot bias "
+                 "(data/backtest_h1.json, n=344, in-sample, net z=+2.711 before this arm existed). Its "
+                 "prior is in-sample by construction; only forward settled results may be cited, and its "
+                 "results can never be used to claim H1b passed. Pre-registration: "
+                 "strategies/prereg/SK5_fav_longshot_demo_calibration.json.")
+    flags.append("SK5 pre-addendum fills: 2 positions were opened at 15:56:42Z on one event "
+                 "(KXNBAGAME-26DEC16MILHOU, both complementary tickers, the same 'HOU wins' outcome) "
+                 "because execute() deduped per ticker, not per event. Disclosed in addendum SK5-ADD-01; "
+                 "the event-dedupe rule applies to every fill after it. Both fills count toward SK5 n.")
+    flags.append("SK4_LONGSHOT_EXTREME buys the longshot with a +3c prior, which points the opposite way "
+                 "from the measured bias in data/backtest_h1.json (longshot side settled YES 2.91% at mean "
+                 "price 4.37%). SK4 stays frozen at its original thresholds; if it ever fires its results "
+                 "should be read as a bias-direction test, not an edge claim.")
     flags.append("Parlay (S3) and player-prop combo (S4) execution remains blocked: needs measured rho from settled samples and mapped combo/prop markets — see strategy.html.")
     flags.append("Shadow mode: simulated fills against live demo quotes; no orders are sent to the exchange and no demo-account credentials are used.")
 
@@ -849,7 +985,8 @@ def run(build=False, verify_only=False):
     signals = (signal_sk1(quotes_by_ticker, hist)
                + signal_sk2(quotes_by_ticker)
                + signal_sk3(quotes_by_ticker)
-               + signal_sk4(quotes_by_ticker))
+               + signal_sk4(quotes_by_ticker)
+               + signal_sk5(quotes_by_ticker))
     sig_counts = {}
     for s in signals:
         sig_counts[s["strategy_id"]] = sig_counts.get(s["strategy_id"], 0) + 1

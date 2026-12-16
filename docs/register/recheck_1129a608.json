@@ -1,0 +1,913 @@
+{
+  "rechecked_by": "arena/1129a608-zencoryx2",
+  "rechecked_at": "2026-12-16T16:04:05Z",
+  "base_commit": "fa25c167295055fc9662ced04dc671022c07661e",
+  "base_branch": "arena/1129a608-zencoryx2",
+  "method": "Read repository files at base_commit; queried GitHub API (Pages, Actions, branches) and the Vercel connector (list_projects/get_deployment/list_connector_tools). No external source URL was fetched from this sandbox (egress allowlist: github/npm/pypi only).",
+  "egress_note": "External source CONTENT is not re-verified here; only URL well-formedness, official domain, and in-repo provenance fields are checked. Prior session claims are preserved and labelled.",
+  "connectors": [
+    {
+      "name": "GitHub",
+      "slug": "github",
+      "status": "enabled (gh CLI; connector slug unsupported)",
+      "evidence": "gh auth status; git push"
+    },
+    {
+      "name": "Vercel",
+      "slug": "vercel",
+      "status": "enabled",
+      "evidence": "list_connector_tools=enabled; list_projects returned zencoryx2-demo-relay"
+    },
+    {
+      "name": "Supabase",
+      "slug": "supabase",
+      "status": "disconnected",
+      "evidence": "list_connector_tools=disconnected"
+    },
+    {
+      "name": "Linear",
+      "slug": "linear",
+      "status": "disconnected",
+      "evidence": "list_connector_tools=disconnected"
+    },
+    {
+      "name": "Notion",
+      "slug": "notion",
+      "status": "disconnected",
+      "evidence": "list_connector_tools=disconnected"
+    },
+    {
+      "name": "Google Docs",
+      "slug": "google_docs",
+      "status": "disconnected",
+      "evidence": "list_connector_tools=disconnected"
+    },
+    {
+      "name": "Google Sheets",
+      "slug": "google_sheets",
+      "status": "disconnected",
+      "evidence": "list_connector_tools=disconnected"
+    }
+  ],
+  "vercel_relay": {
+    "project_id": "prj_rlndvtoANjIkOchofNxzmHgcrZko",
+    "project_name": "zencoryx2-demo-relay",
+    "root_directory": "vercel",
+    "git_repo": "itchywonton558-del/Zencoryx2",
+    "production_branch": "main",
+    "env_keys_present": [
+      "KALSHI_BASE_URL",
+      "ENABLE_DEMO_TRADES",
+      "KALSHI_KEY_ID",
+      "KALSHI_PRIVATE_KEY",
+      "DEMO_RELAY_TOKEN"
+    ],
+    "enable_demo_trades": "0",
+    "latest_production_deployment": "dpl_6jigWjfcipU3ob5VdY4uXdwTFYqN",
+    "latest_production_ready_state": "ERROR",
+    "latest_production_error": "The `vercel.json` schema validation failed with the following message: should NOT have additional property `note`",
+    "latest_production_commit": "cd2ff3b633433d7c23fb84f80beff0ef32a4d871",
+    "diagnosis": "The last production deploy predates the vercel.json fix (PR #65 removed the invalid `note` key). Current main vercel/vercel.json is valid ($schema, functions, rewrites only), but no deploy has used it.",
+    "resolution_blocker": "create_deployment returned HTTP 402 'Resource is limited - try again in 24 hours (more than 100, code: api-deployments-free-per-day)'. Owner must redeploy from main after the free-tier daily quota resets (or via the Vercel dashboard).",
+    "action": "Owner: redeploy zencoryx2-demo-relay from main once the daily deployment quota resets."
+  },
+  "pages": [
+    {
+      "page": "index.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "projection.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "bet.html",
+      "in_validate_site": true,
+      "in_check_site": false
+    },
+    {
+      "page": "kalshi.html",
+      "in_validate_site": true,
+      "in_check_site": false
+    },
+    {
+      "page": "kalshi-live.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "injuries.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "strategy.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "data.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "review.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "questions.html",
+      "in_validate_site": true,
+      "in_check_site": true
+    },
+    {
+      "page": "suggestions.html",
+      "in_validate_site": false,
+      "in_check_site": true
+    },
+    {
+      "page": "live.html",
+      "in_validate_site": false,
+      "in_check_site": true
+    },
+    {
+      "page": "picks.html",
+      "in_validate_site": false,
+      "in_check_site": true
+    },
+    {
+      "page": "portfolio.html",
+      "in_validate_site": false,
+      "in_check_site": true
+    },
+    {
+      "page": "slate.html",
+      "in_validate_site": false,
+      "in_check_site": true
+    },
+    {
+      "page": "leaderboard.html",
+      "in_validate_site": false,
+      "in_check_site": false
+    },
+    {
+      "page": "connections.html",
+      "in_validate_site": false,
+      "in_check_site": false
+    },
+    {
+      "page": "register.html",
+      "in_validate_site": false,
+      "in_check_site": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://docs.kalshi.com/getting_started/demo_env",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S02",
+      "url": "https://docs.kalshi.com/getting_started/demo_env",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S03",
+      "url": "https://docs.kalshi.com/getting_started/demo_env",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S04",
+      "url": "https://docs.kalshi.com/getting_started/demo_env",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S05",
+      "url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S06",
+      "url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S07",
+      "url": "https://docs.kalshi.com/getting_started/demo_env",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S08",
+      "url": "https://docs.kalshi.com/api-reference/market/get-market",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S09",
+      "url": "https://docs.kalshi.com/api-reference/market/get-market-orderbook",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.kalshi.com/api-reference/market/get-markets",
+      "https": true,
+      "official_domain": true,
+      "register_verified": false,
+      "recheck_note": "Still UNVERIFIED in this recheck: no value taken; official URL retained for manual review."
+    },
+    {
+      "id": "S11",
+      "url": "https://kalshi.com/fee-schedule",
+      "https": true,
+      "official_domain": true,
+      "register_verified": false,
+      "recheck_note": "Still UNVERIFIED in this recheck: no value taken; official URL retained for manual review."
+    },
+    {
+      "id": "S12",
+      "url": "https://pro.kalshi.com/canvas",
+      "https": true,
+      "official_domain": true,
+      "register_verified": false,
+      "recheck_note": "Still UNVERIFIED in this recheck: no value taken; official URL retained for manual review."
+    },
+    {
+      "id": "S13",
+      "url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S14",
+      "url": "https://www.nba.com/players/injury-report",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S15",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_04_15PM.pdf",
+      "https": true,
+      "official_domain": true,
+      "register_verified": false,
+      "recheck_note": "Still UNVERIFIED in this recheck: no value taken; official URL retained for manual review."
+    },
+    {
+      "id": "S16",
+      "url": "https://www.nba.com/schedule",
+      "https": true,
+      "official_domain": true,
+      "register_verified": false,
+      "recheck_note": "Still UNVERIFIED in this recheck: no value taken; official URL retained for manual review."
+    },
+    {
+      "id": "S17",
+      "url": "https://www.nba.com/stats/teams/traditional",
+      "https": true,
+      "official_domain": true,
+      "register_verified": false,
+      "recheck_note": "Still UNVERIFIED in this recheck: no value taken; official URL retained for manual review."
+    },
+    {
+      "id": "S18",
+      "url": "https://www.nba.com/teams",
+      "https": true,
+      "official_domain": true,
+      "register_verified": false,
+      "recheck_note": "Still UNVERIFIED in this recheck: no value taken; official URL retained for manual review."
+    },
+    {
+      "id": "S19",
+      "url": "https://docs.github.com/en/pages",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    },
+    {
+      "id": "S20",
+      "url": "https://pypi.org/project/cryptography/",
+      "https": true,
+      "official_domain": true,
+      "register_verified": true,
+      "recheck_note": "Prior session claims it fetched this page on 2026-12-16; URL is well-formed HTTPS on an official domain. Content NOT re-fetched from this sandbox (egress allowlist)."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R01",
+      "area": "Kalshi",
+      "register_status": "Partial",
+      "recheck_status": "Done (live, public endpoints)",
+      "evidence": "kalshi-live.html + src/poll_kalshi.py (V2 rewrite); data/live-capture/capture_status.json 15:53Z: 1,437 open markets, 6,766 settled, 77 games tracked; data/kalshi_resolutions.json"
+    },
+    {
+      "id": "R02",
+      "area": "Kalshi",
+      "register_status": "Partial",
+      "recheck_status": "Partial",
+      "evidence": "Demo balance verified HTTP 200 $2,567.3326 (data/kalshi/balance.json); 0 orders placed, 0 settled shadow trades (data/shadow_performance.json); bet surface LOCKED (data/status.json)"
+    },
+    {
+      "id": "R03",
+      "area": "Kalshi",
+      "register_status": "Done (UI)",
+      "recheck_status": "Done (live)",
+      "evidence": "kalshi-live.html/kalshi-live.js candlestick chart with 60s/15m/1h/6h/24h windows; src/poll_kalshi.py captures candles"
+    },
+    {
+      "id": "R04",
+      "area": "Kalshi",
+      "register_status": "Partial",
+      "recheck_status": "Done (live)",
+      "evidence": "data/live-capture/kalshi_orderbooks.json + embedded book ladders; kalshi-live.html liquidity ladder"
+    },
+    {
+      "id": "R05",
+      "area": "Kalshi",
+      "register_status": "Partial",
+      "recheck_status": "Partial",
+      "evidence": "jumps detected (data/live-capture/kalshi_flow_events.json; last capture jumps_ge_10c=0); cause attribution still UNATTRIBUTED (no verified news source)"
+    },
+    {
+      "id": "R06",
+      "area": "Kalshi",
+      "register_status": "Partial",
+      "recheck_status": "Partial",
+      "evidence": "grouping by series_ticker/event_ticker implemented; topic taxonomy not defined"
+    },
+    {
+      "id": "R07",
+      "area": "NBA",
+      "register_status": "Blocked",
+      "recheck_status": "Partial",
+      "evidence": "nbaref/data/status.json: 30/30 official team pages, 1,298-game schedule, 383 verified finals; desk injury 27 rows; root pipeline data/nba/gates.json still fails (cdn/stats egress)"
+    },
+    {
+      "id": "R08",
+      "area": "NBA",
+      "register_status": "Blocked",
+      "recheck_status": "Partial",
+      "evidence": "nbaref/data/results.json: 383 verified finals (0 unverified withheld); root data/results.json still 0 rows; settlement gates require verified finals"
+    },
+    {
+      "id": "R09",
+      "area": "NBA",
+      "register_status": "Done (code), Unverified run",
+      "recheck_status": "Done (live)",
+      "evidence": "desk/data/injuries/<date>/ PDFs with sha256+retrieval time; nbaref 11 revisions; data/live-capture/injury_pdfs/ 121 rows parsed from 2026-12-16 01:30 ET PDF"
+    },
+    {
+      "id": "R10",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "strategies/prereg/, data/prereg/, src/zencoryx/strategies freeze+hash; no bet placed"
+    },
+    {
+      "id": "R11",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "data/ledger/sealed_picks.jsonl 13-record SHA-256 chain valid; src/tamper_ledger.py + src/nba_lab/ledger.py"
+    },
+    {
+      "id": "R12",
+      "area": "Site",
+      "register_status": "Done",
+      "recheck_status": "Done",
+      "evidence": "projection.html vs bet.html separated; desk/projection.html vs desk/bet.html; evidence/ surfaces; bet gated"
+    },
+    {
+      "id": "R13",
+      "area": "Model",
+      "register_status": "Partial",
+      "recheck_status": "Done (code)",
+      "evidence": "src/zencoryx/model two estimators + src/line_originator.py; disagreement published in zencoryx/ and desk/; root projection partial"
+    },
+    {
+      "id": "R14",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done",
+      "evidence": "data/site_bundle.json pinned_hca measured 194-186 = 51.05%; nbaref/data/home_court.json"
+    },
+    {
+      "id": "R15",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "data/site_bundle.json luck_table; src/validate.py fails closed on empty luck; PHI z=+2.06 flagged outside band"
+    },
+    {
+      "id": "R16",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "src/features.py rest_flags; needs official schedule (nbaref schedule.json supplies 1,298 games)"
+    },
+    {
+      "id": "R17",
+      "area": "Model",
+      "register_status": "Blocked",
+      "recheck_status": "Done",
+      "evidence": "data/arenas.json 30 coords; nbaref/data/venues.json 36 venues with coordinates; haversine implemented"
+    },
+    {
+      "id": "R18",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "data/site_bundle.json minutes_redistribution_examples; nbaref/data/rotation.json"
+    },
+    {
+      "id": "R19",
+      "area": "Site",
+      "register_status": "Not started",
+      "recheck_status": "Partial",
+      "evidence": "zencoryx/ publishes disagreement as headline; root projection.html still blend-first (register note)"
+    },
+    {
+      "id": "R20",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "data/site_bundle.json parlay_rho_reference_grid; src/zencoryx copula pricing prints naive product beside correlated"
+    },
+    {
+      "id": "R21",
+      "area": "Site",
+      "register_status": "Not started",
+      "recheck_status": "Not started",
+      "evidence": "picks.html exists; bet surface locked; rotation column not added"
+    },
+    {
+      "id": "R22",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "src/zencoryx market_blend_weight by OOS log-loss; needs closing lines"
+    },
+    {
+      "id": "R23",
+      "area": "Model",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "src/line_originator.py models total as possessions x PPP"
+    },
+    {
+      "id": "R24",
+      "area": "Site",
+      "register_status": "Done (UI)",
+      "recheck_status": "Done",
+      "evidence": "injuries.html banner shows revision + retrieval time; data/live-capture capture_status.json carries both"
+    },
+    {
+      "id": "R25",
+      "area": "Model",
+      "register_status": "Blocked",
+      "recheck_status": "Partial",
+      "evidence": "ledger settle logic exists; 0 settled bets; depends on verified finals (nbaref supplies)"
+    },
+    {
+      "id": "R26",
+      "area": "Data",
+      "register_status": "Blocked",
+      "recheck_status": "Partial",
+      "evidence": "nbaref 30/30 official team pages fetched; root stats.nba.com cuts blocked from runners"
+    },
+    {
+      "id": "R27",
+      "area": "Data",
+      "register_status": "Blocked",
+      "recheck_status": "Done",
+      "evidence": "nbaref/data/player_logs.csv 13,392 rows; data/player_game_logs.json"
+    },
+    {
+      "id": "R28",
+      "area": "Research",
+      "register_status": "Partial",
+      "recheck_status": "Partial",
+      "evidence": "leaderboard.html + zencoryx strategies; strategies/prereg H1-H4 frozen; 0 promoted"
+    },
+    {
+      "id": "R29",
+      "area": "Research",
+      "register_status": "Partial",
+      "recheck_status": "Partial",
+      "evidence": "bet types in prereg schema; no player-prop data source verified"
+    },
+    {
+      "id": "R30",
+      "area": "Research",
+      "register_status": "Done (code)",
+      "recheck_status": "Done (code)",
+      "evidence": "src/validate.py 8 gates; zencoryx 8 validation gates + critique"
+    },
+    {
+      "id": "R31",
+      "area": "Research",
+      "register_status": "Partial",
+      "recheck_status": "Partial",
+      "evidence": "nbaref/data/prop_correlations.json; rho measured for props; parlay rho still withheld until settled samples"
+    },
+    {
+      "id": "R32",
+      "area": "Research",
+      "register_status": "Blocked",
+      "recheck_status": "Blocked",
+      "evidence": "bet surface LOCKED; data/status.json 3/8 gates pass"
+    },
+    {
+      "id": "R33",
+      "area": "Research",
+      "register_status": "Partial",
+      "recheck_status": "Partial",
+      "evidence": "rotation redistribution model; production data not verified"
+    },
+    {
+      "id": "R34",
+      "area": "Site",
+      "register_status": "Done",
+      "recheck_status": "Done",
+      "evidence": "index.html executive summary; docs/EXECUTIVE_SUMMARY.md; zencoryx/executive-summary.html"
+    },
+    {
+      "id": "R35",
+      "area": "Site",
+      "register_status": "Done",
+      "recheck_status": "Done",
+      "evidence": "suggestions.html with review status"
+    },
+    {
+      "id": "R36",
+      "area": "Site",
+      "register_status": "Done",
+      "recheck_status": "Done",
+      "evidence": "questions.html; this register recheck"
+    },
+    {
+      "id": "R37",
+      "area": "Repo",
+      "register_status": "Done",
+      "recheck_status": "Done",
+      "evidence": "audit/VERIFICATION_REPORT.md; this recheck file"
+    },
+    {
+      "id": "R38",
+      "area": "Repo",
+      "register_status": "Done",
+      "recheck_status": "Done",
+      "evidence": "COORDINATION.md claims + logs"
+    },
+    {
+      "id": "R39",
+      "area": "Repo",
+      "register_status": "Done (policy)",
+      "recheck_status": "Done (policy)",
+      "evidence": "Conflict logged: vercel connector is ENABLED (this session queried it); supabase/linear/notion/google_docs/google_sheets disconnected; GitHub-only data work honoured"
+    },
+    {
+      "id": "R40",
+      "area": "Ops",
+      "register_status": "Partial",
+      "recheck_status": "Unchanged",
+      "evidence": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "register_state": "Unknown: sandbox cannot reach external-api.demo.kalshi.co",
+      "recheck_state": "CLOSED: Ed25519 auth verified live; GET /portfolio/balance HTTP 200 (data/kalshi/balance.json, 2026-12-16T08:18:16Z). Demo balance $2,567.3326."
+    },
+    {
+      "id": "Q02",
+      "register_state": "Unverified",
+      "recheck_state": "CLOSED: V2 /markets shape verified on runner (status:'active', cursor); src/poll_kalshi.py rewritten to *_dollars/*_fp fields."
+    },
+    {
+      "id": "Q03",
+      "register_state": "Keyword match only",
+      "recheck_state": "PARTIAL: series tickers verified live (KXNBAGAME, KXNBATOTAL, KXNBASPREAD, KXNBAPTS, KXNBA2H); no config filter file."
+    },
+    {
+      "id": "Q04",
+      "register_state": "Unverified; paper fills need a fee input",
+      "recheck_state": "PARTIAL: fee table 21 rows embedded in data/site_bundle.json (fee_table_21_rows); shadow trader applies fees; live fee endpoint not re-fetched here."
+    },
+    {
+      "id": "Q05",
+      "register_state": "Not selected or verified",
+      "recheck_state": "PARTIAL: nbaref verified finals use official schedule x box score x quarter sums; exact endpoint recorded in nbaref/data/manifest.json."
+    },
+    {
+      "id": "Q06",
+      "register_state": "Not re-read",
+      "recheck_state": "PARTIAL: nbaref fetched 30/30 official team pages; root stats.nba.com blocked from runners."
+    },
+    {
+      "id": "Q07",
+      "register_state": "Blank",
+      "recheck_state": "CLOSED: nbaref/data/venues.json 36 venues with coordinates; data/arenas.json 30 teams."
+    },
+    {
+      "id": "Q08",
+      "register_state": "Only text extraction tested on the synthetic test; sample not downloaded",
+      "recheck_state": "CLOSED: 121 rows parsed from official 2026-12-16 01:30 ET PDF; 11 revisions archived; parser fails closed."
+    },
+    {
+      "id": "Q09",
+      "register_state": "No data",
+      "recheck_state": "OPEN: 0 settled bets; no out-of-sample edge measurable yet."
+    },
+    {
+      "id": "Q10",
+      "register_state": "Not measured",
+      "recheck_state": "PARTIAL: nbaref/data/prop_correlations.json measured; parlay rho withheld until settled samples."
+    },
+    {
+      "id": "Q11",
+      "register_state": "Modelling assumption",
+      "recheck_state": "OPEN: exponent 13.91 still an assumption."
+    },
+    {
+      "id": "Q12",
+      "register_state": "Unattributed",
+      "recheck_state": "OPEN: 0 jumps >= $0.10 in last capture; cause attribution unimplemented."
+    },
+    {
+      "id": "Q13",
+      "register_state": "Key was posted in chat",
+      "recheck_state": "OPEN: the pasted key must be rotated; config/kalshi_demo_credentials.env now holds no key material (blanked in PR #80), but the key ID persists in Git history."
+    },
+    {
+      "id": "Q14",
+      "register_state": "Request conflicts (both 'use only GitHub' and connector list)",
+      "recheck_state": "ANSWERED (this session): vercel ENABLED and queried; supabase/linear/notion/google_docs/google_sheets DISCONNECTED. GitHub-only data work honoured; relay deployment limited by Vercel free-tier quota."
+    },
+    {
+      "id": "Q15",
+      "register_state": "Branches exist on origin; contents not readable from this session",
+      "recheck_state": "CLOSED: origin branches enumerated via GitHub API; active claims read from each branch COORDINATION.md."
+    }
+  ],
+  "flagged": [
+    {
+      "id": "F01",
+      "type": "Security",
+      "register_status": "Open",
+      "recheck_status": "Open",
+      "recheck_evidence": "config/kalshi_demo_credentials.env now carries NO key material (KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY both blanked, PR #80); the compromised key ID persists in Git history and must be rotated."
+    },
+    {
+      "id": "F02",
+      "type": "Access",
+      "register_status": "Open",
+      "recheck_status": "Partial",
+      "recheck_evidence": "Sandbox egress still blocked, but GitHub runners reach Kalshi demo (HTTP 200) and www.nba.com; cdn/stats.nba.com blocked from runners."
+    },
+    {
+      "id": "F03",
+      "type": "Source",
+      "register_status": "Open",
+      "recheck_status": "Closed",
+      "recheck_evidence": "V2 /markets shape verified live on runner; poller rewritten."
+    },
+    {
+      "id": "F04",
+      "type": "Source",
+      "register_status": "Open",
+      "recheck_status": "Partial",
+      "recheck_evidence": "nbaref verified 383 finals + 30 team pages + schedule; arena coords sourced; root pipeline still blocked."
+    },
+    {
+      "id": "F05",
+      "type": "Scope",
+      "register_status": "Open",
+      "recheck_status": "Answered",
+      "recheck_evidence": "Connector states verified this session: vercel enabled, others disconnected; conflict documented in connections.html."
+    },
+    {
+      "id": "F06",
+      "type": "Secrets",
+      "register_status": "Open",
+      "recheck_status": "Open",
+      "recheck_evidence": "GitHub secrets API still 403 for this integration token; no repo secrets can be set from sessions."
+    },
+    {
+      "id": "F07",
+      "type": "Model",
+      "register_status": "Open",
+      "recheck_status": "Open",
+      "recheck_evidence": "Pythagorean exponent 13.91 remains an assumption."
+    },
+    {
+      "id": "F08",
+      "type": "Chart",
+      "register_status": "Open",
+      "recheck_status": "Partial",
+      "recheck_evidence": "kalshi-live.html polls demo API every 5s directly from the browser (CORS verified); runner poller still 15-min."
+    },
+    {
+      "id": "F09",
+      "type": "Pages",
+      "register_status": "Open",
+      "recheck_status": "Closed",
+      "recheck_evidence": "GitHub Pages status 'built' at 2026-12-16T15:54:13Z; Actions pages.yml deploy success."
+    },
+    {
+      "id": "F10",
+      "type": "Overlap",
+      "register_status": "Open",
+      "recheck_status": "Open",
+      "recheck_evidence": "Duplicate freeze/ledger implementations remain (research/strategy_engine.py vs src/nba_lab, src/zencoryx)."
+    },
+    {
+      "id": "F11",
+      "type": "Automation",
+      "register_status": "Open",
+      "recheck_status": "Open",
+      "recheck_evidence": "Multiple scheduled workflows still push to main; cadence unchanged."
+    },
+    {
+      "id": "F12",
+      "type": "Connector scope",
+      "register_status": "Open",
+      "recheck_status": "Answered",
+      "recheck_evidence": "vercel ENABLED; supabase/linear/notion/google_docs/google_sheets DISCONNECTED (list_connector_tools ground truth 2026-12-16)."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L01",
+      "area": "Network allowlist",
+      "recheck_note": "Still true for this sandbox; runners reach Kalshi demo + www.nba.com but not cdn/stats.nba.com."
+    },
+    {
+      "id": "L02",
+      "area": "Connectors",
+      "recheck_note": "Resolved this session: vercel enabled; other five connectors disconnected (ground truth via list_connector_tools)."
+    },
+    {
+      "id": "L03",
+      "area": "Credentials",
+      "recheck_note": "Still open: rotate the pasted demo key; config/kalshi_demo_credentials.env now holds no key material (blanked)."
+    },
+    {
+      "id": "L04",
+      "area": "Branch model",
+      "recheck_note": "Still true: platform requires the current branch only."
+    },
+    {
+      "id": "L05",
+      "area": "Shared board",
+      "recheck_note": "Closed: 29 origin branches enumerated via GitHub API; active claims read."
+    },
+    {
+      "id": "L06",
+      "area": "Official data",
+      "recheck_note": "Superseded: nbaref + desk + live-capture provide verified official snapshots; root pipeline still blocked."
+    },
+    {
+      "id": "L07",
+      "area": "Storage",
+      "recheck_note": "Still true: raw PDFs not committed; snapshots appended to git."
+    },
+    {
+      "id": "L08",
+      "area": "Model assumptions",
+      "recheck_note": "Still true: assumptions listed in model_assumptions.json."
+    },
+    {
+      "id": "L09",
+      "area": "Chart resolution",
+      "recheck_note": "Superseded for the browser board: kalshi-live.html polls every 5s; runner poller still 15-min."
+    },
+    {
+      "id": "L10",
+      "area": "Pages build",
+      "recheck_note": "Still true: static site built/committed; Pages built 2026-12-16T15:54:13Z."
+    }
+  ],
+  "model_assumptions": [
+    {
+      "id": "M01",
+      "name": "PYTHAG_EXPONENT",
+      "value": "13.91",
+      "basis": "Modelling assumption; not from an official source"
+    },
+    {
+      "id": "M02",
+      "name": "LUCK_BAND (|z| threshold)",
+      "value": "2.0",
+      "basis": "Modelling convention"
+    },
+    {
+      "id": "M03",
+      "name": "Price move threshold",
+      "value": "0.10 USD",
+      "basis": "Requested by user"
+    },
+    {
+      "id": "M04",
+      "name": "Validation: min out-of-sample bets",
+      "value": "200 (set per pre-registration)",
+      "basis": "Modelling choice"
+    },
+    {
+      "id": "M05",
+      "name": "Validation: significance",
+      "value": "alpha = 0.05; FDR q < 0.10",
+      "basis": "Modelling convention"
+    },
+    {
+      "id": "M06",
+      "name": "Fee per contract in paper trades",
+      "value": "none (must be passed explicitly)",
+      "basis": "Fee schedule unverified"
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "G01",
+      "suggestion": "Show a 'last verified' timestamp on every table row (not only in the banner).",
+      "review_status": "Open",
+      "rationale": "Trust and auditability"
+    },
+    {
+      "id": "G02",
+      "suggestion": "Add a per-market detail page: rules text, close time, settlement value, and the official source link.",
+      "review_status": "Open",
+      "rationale": "Decision support"
+    },
+    {
+      "id": "G03",
+      "suggestion": "Add WebSocket streaming for prices instead of 15-minute snapshots, so the chart is truly live.",
+      "review_status": "Open",
+      "rationale": "Live interactivity (needs demo WebSocket test)"
+    },
+    {
+      "id": "G04",
+      "suggestion": "Add email/Discord alert for moves >= $0.10 once attribution is in place.",
+      "review_status": "Open",
+      "rationale": "Live tracking"
+    },
+    {
+      "id": "G05",
+      "suggestion": "Add a reviewer column (accept / reject) to this table, editable via a GitHub issue template.",
+      "review_status": "Open",
+      "rationale": "Review workflow"
+    },
+    {
+      "id": "G06",
+      "suggestion": "Publish the ledger verify result on the home page with the chain head hash.",
+      "review_status": "Open",
+      "rationale": "Tamper evidence"
+    },
+    {
+      "id": "G07",
+      "suggestion": "Pin the chart to a fixed time-window selector with seconds/minutes/hours and a zoom reset.",
+      "review_status": "Open",
+      "rationale": "Usability"
+    },
+    {
+      "id": "G08",
+      "suggestion": "Split the nav into 'Trade' and 'Research' groups to keep topics separate.",
+      "review_status": "Open",
+      "rationale": "Simplicity"
+    }
+  ]
+}

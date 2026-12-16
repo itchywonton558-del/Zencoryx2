@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limitations · Zencoryx NBA origination</title>
+<meta name="description" content="Connected-tool and environment limitations, with the manual review each one needs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html"><span></span>Zencoryx · NBA origination</a>
+  <span class="note" style="color:#9fc4b7">Kalshi demo · paper only · not financial advice</span>
+</div>
+<nav class="main"><a href="index.html" class="">Overview</a><a href="live.html" class="">Live board</a><a href="lines.html" class="">Lines &amp; slate</a><a href="picks.html" class="">Picks</a><a href="leaderboard.html" class="">Strategies</a><a href="portfolio.html" class="">Portfolio</a><a href="results.html" class="">Official results</a><a href="data.html" class="">Data &amp; sources</a><a href="questions.html" class="">Open questions</a><a href="suggestions.html" class="">Suggestions</a><a href="limitations.html" class="on">Limitations</a><a href="review.html" class="">Flagged for review</a><a href="methods.html" class="">Methods</a><a href="../index.html">← repo dashboard</a></nav>
+</header>
+<main>
+<h1>Limitations</h1>
+<p class="sub">Connected-tool and environment limitations, with the manual review each one needs.</p>
+
+<div class="banner warn"><strong>Connected-tool limitations for manual review.</strong> This project is GitHub-only by
+instruction. The table records the state of every connected tool as observed in this session — nothing is upgraded to
+“working” without evidence.</div>
+<table><thead><tr><th class="">Tool</th><th class="">State</th><th class="">What works</th><th class="">Limitation</th><th class="">Needs your review</th></tr></thead><tbody><tr><td class="">GitHub</td><td class="">connected (git + gh CLI)</td><td class="">Branches, PRs, Actions runs, Pages deploys, API reads.</td><td class="">This token cannot write repository secrets or read Actions logs (403), and no scheduled workflow has ever fired.</td><td class="">Set the demo key as a repo secret; check Settings → Actions permissions for the schedule.</td></tr><tr><td class="">Vercel</td><td class="">enabled for this conversation</td><td class="">Status checks appear on PRs.</td><td class="">The Vercel project is mapped to the sister repository (Zencoryx1), so the check fails on every PR here; deployment was not requested — GitHub Pages is the published surface.</td><td class="">Either map a Vercel project to this repo or disable the check.</td></tr><tr><td class="">Supabase</td><td class="">not connected</td><td class="">—</td><td class="">No connection in this conversation; all state lives in git-committed JSON.</td><td class="">Connect it if you want SQL/BI over the picks; not needed for the current design.</td></tr><tr><td class="">Linear</td><td class="">not connected</td><td class="">—</td><td class="">Task tracking is COORDINATION.md; suggestions are on the Suggestions page.</td><td class="">Connect to mirror the suggestion backlog into issues.</td></tr><tr><td class="">Notion</td><td class="">not connected</td><td class="">—</td><td class="">Documentation lives in this repo (methods page + README + COORDINATION.md).</td><td class="">Connect to publish the executive summary externally.</td></tr><tr><td class="">Google Docs</td><td class="">not connected</td><td class="">—</td><td class="">No document export; the methods page is the canonical write-up.</td><td class="">Connect if a shareable doc is required.</td></tr><tr><td class="">Google Sheets</td><td class="">not connected</td><td class="">—</td><td class="">Tables are static HTML/JSON; no sheet sync.</td><td class="">Connect for a spreadsheet mirror of picks and settlements.</td></tr><tr><td class="">Kalshi demo REST</td><td class="">public endpoints reachable from CI only</td><td class="">GET /markets and /markets/{ticker}/orderbook captured with timestamps.</td><td class="">The authoring sandbox cannot reach kalshi.co at all; authenticated calls need a rotated key.</td><td class="">Rotate the pasted demo key and decide whether paper fills should hit the real demo account.</td></tr></tbody></table>
+<h2>Environment limits measured this session</h2>
+<table><thead><tr><th class="">Limit</th><th class="">Evidence</th><th class="">Impact</th><th class="">Workaround</th></tr></thead><tbody><tr><td class="">Authoring sandbox egress</td><td class="">curl to nba.com and kalshi.co returns 000; only github.com/api.github.com/pypi/npm resolve.</td><td class="">All external fetching happens in GitHub Actions; the sandbox reads committed snapshots.</td><td class="">Refresh workflows capture data; the build is offline and deterministic.</td></tr><tr><td class="">No scheduled workflow runs</td><td class="">Actions API: 0 runs with event=schedule out of 818 total.</td><td class="">Freshness depends on dispatch/push; quote age is printed on the live board.</td><td class="">Workflow triggers on push + dispatch; cron stays registered.</td></tr><tr><td class="">Secret writes forbidden</td><td class="">gh secret set → HTTP 403 &#x27;Resource not accessible by integration&#x27;.</td><td class="">No authenticated demo call; no order placement.</td><td class="">Simulated fills at quoted prices, labelled paper.</td></tr><tr><td class="">cdn.nba.com / stats.nba.com blocked from runners</td><td class="">403 Access Denied and read timeouts recorded in nbaref/data/manifest.json.</td><td class="">JSON schedule/box-score feeds unavailable; HTML team pages used instead.</td><td class="">nbaref page-scrape path with per-artifact provenance.</td></tr><tr><td class="">Vercel check failing repo-wide</td><td class="">Every PR shows a failed Vercel status; project belongs to Zencoryx1.</td><td class="">Noisy checks; does not block Pages.</td><td class="">GitHub Pages is the published surface.</td></tr><tr><td class="">Actions log download blocked</td><td class="">Log endpoints are not reachable from the sandbox.</td><td class="">Diagnosis uses step conclusions and committed artifacts.</td><td class="">Workflows write machine-readable failure artifacts.</td></tr></tbody></table>
+<h2>What this desk cannot do yet</h2>
+<ul class="tight">
+  <li><strong>Place a demo order.</strong> The published Ed25519 demo key was pasted in chat and is treated as compromised; it
+  is not in the repository, and <span class="mono">gh secret set</span> is 403 for this session's token. Every fill here is simulated at a quoted price.</li>
+  <li><strong>Price the market anchor.</strong> The blend weight needs a measured closing-line log-loss; the closings file is
+  empty until forward captures accumulate.</li>
+  <li><strong>Read NBA's JSON endpoints from CI.</strong> <span class="mono">cdn.nba.com</span> returns 403 and
+  <span class="mono">stats.nba.com</span> times out from GitHub runners, so official data arrives through the
+  <span class="mono">nbaref</span> page-scrape path instead.</li>
+  <li><strong>Rely on scheduled runs.</strong> Zero <span class="mono">event=schedule</span> runs exist for this repository;
+  freshness depends on dispatched or push-triggered runs.</li>
+</ul>
+
+</main>
+<footer><div class="in">
+  Every published row links an official source. Values that could not be confirmed are rendered
+  <span class="chip tag-unv">UNVERIFIED</span> and listed on <a href="review.html">Flagged for review</a>.
+  Generated 2026-12-16 16:42 UTC · engine: <a href="methods.html">methods</a>
+  · repo: <a href="https://github.com/itchywonton558-del/Zencoryx2">GitHub</a>
+</div></footer>
+
+</body>
+</html>

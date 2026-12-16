@@ -1,0 +1,137 @@
+{
+  "generated_at_utc": "2026-12-16T16:00:00Z",
+  "pipeline": "quant/pipeline/analyze.py",
+  "ledger_verify": {
+    "ok": true,
+    "entries": 18,
+    "head_hash": "b300404283bc996e51e8e3dfee5c76d77f93b4e8b9d549bced602c1b3b5ab747",
+    "problems": []
+  },
+  "inputs": [
+    {
+      "path": "nbaref/data/results.json",
+      "bytes": 161251,
+      "sha256": "d090f01fd3bae29d6c419cbaec1ba6957e3787d28362597101549676f6e53dfc",
+      "source_url": "https://www.nba.com/schedule"
+    },
+    {
+      "path": "nbaref/data/box/*.json (383 verified)",
+      "bytes": null,
+      "sha256": "aggregate:383-files",
+      "source_url": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "path": "nbaref/data/venues.json",
+      "bytes": 13429,
+      "sha256": "9aa637b697101c7f3ef3fafdf3ab40c931a5d32483d31ec1e954dfe9390cfa48",
+      "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html"
+    },
+    {
+      "path": "nbaref/data/rotation.json",
+      "bytes": 38183,
+      "sha256": "452912fd2877f998262689a5343f8b258ef6a60628538d8e0c548112e52f8bfb",
+      "source_url": "https://www.nba.com/stats/players/traditional"
+    },
+    {
+      "path": "nbaref/data/injury_report.json",
+      "bytes": 34176,
+      "sha256": "2776940ae62c9748a9710478667570bbf34cd545bb39a3dec4a465c2e2695d6e",
+      "source_url": "https://official.nba.com/nba-injury-report/"
+    },
+    {
+      "path": "nbaref/data/prop_correlations.json",
+      "bytes": 79183,
+      "sha256": "9066feae40d495900ae6367ff7b02700bc6da73002d4a7370eb2e0eaa9278ef6",
+      "source_url": "https://www.nba.com/stats/players/traditional"
+    },
+    {
+      "path": "data/kalshi/settled_series_KXNBAGAME.json",
+      "bytes": 5543776,
+      "sha256": "b15961d4c6bee3ba5ab3253feae9f3243403cabaccfa6cd3a1273d54ce80dad9",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "path": "data/kalshi/settled_series_KXNBASPREAD.json",
+      "bytes": 12535853,
+      "sha256": "cb8ce809b9e12a1a0377cd4264d430328c52719b32cf269030b6d9d6f143128f",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBASPREAD&status=settled"
+    },
+    {
+      "path": "data/kalshi/settled_series_KXNBATOTAL.json",
+      "bytes": 12242827,
+      "sha256": "f3c93966db8b08ae2aa25fa0c6b1e323c393ea5746e3f0afda216d222f427170",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=settled"
+    },
+    {
+      "path": "data/kalshi/balance.json",
+      "bytes": 849,
+      "sha256": "3a86f3556eb5421b8edb3c9a8f5a0901340a9fe8a38532e75bc7fe310539023c",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance"
+    },
+    {
+      "path": "data/shadow_quotes.json",
+      "bytes": 803596,
+      "sha256": "44c694cefe166e9b11e009b213e161ae9e353f599968b83115bb297a1d0b8143",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+    },
+    {
+      "path": "data/live-capture/kalshi_orderbooks.json",
+      "bytes": 29581,
+      "sha256": "9e107cf817f893337711306fc139826b51e312285e7707e0c774e8f5bed1806a",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+    },
+    {
+      "path": "data/live-capture/kalshi_resolutions.json",
+      "bytes": 170435,
+      "sha256": "12a5b70ecfe184408782ff9802ce55ef9a00d973d303ae7aab84926c849d6305",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "quant/data/forensic_audit.json",
+      "sha256": "ade926a7e8a2a36e74e4caad05d86b7e18192d1ed4fdeb719c2469cda4e35c01",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/walkforward.json",
+      "sha256": "e13225ef6aac734e23fff46b87b8c9639152dc97dad599d56a80e05234fceec1",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/slate_projections.json",
+      "sha256": "9efe149148f373365cbcf7f9b42c32d956fa580f3055bac64e3042d0503a4c0b",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/parlays.json",
+      "sha256": "ea3b5a2cae7e41ccdb1d4683c2c932452ce6a177d45f9b5c6dd32de946faacd3",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/live_feed.json",
+      "sha256": "4b0674f521877d4692ebb90e821a966e2ce9eff95c53d42a6612a94bc7f0ffaf",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/preregs_summary.json",
+      "sha256": "8695131df118a550078464cfeb68992160886a940962f6dc506e2cc4d7bdd38d",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/gates.json",
+      "sha256": "8b0bc4126f9909445298773c4481513aa9ca0aa467af1032b99d498724e882ea",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/governance.json",
+      "sha256": "8f7d1bf0c153512cac0435a2eb635ddc747e8661cc5ff0341db4d4ee40977203",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "path": "quant/data/games_sample.json",
+      "sha256": "4d27ee3276e8b6a53570767744577daa2189705d040cc1b34e377284b223d2fc",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    }
+  ]
+}

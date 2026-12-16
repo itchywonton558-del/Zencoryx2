@@ -15,4 +15,15 @@ Machine-readable registers produced by session `99129bbc` and kept as data only.
 
 Rules: no value is filled in without an official source; blanks are kept blank and flagged. Source IDs (S01–S20) refer to `sources.json`.
 
+## Rendered page and recheck
+
+- `register.html` (repository root) renders every register file plus the recheck overlay. Rebuild with
+  `python3 tools/build_register.py`.
+- `recheck_1129a608.json` is the independent recheck by session `arena/1129a608-zencoryx2` (2026-12-16). It
+  records connector ground truth (`list_connector_tools`), the Vercel relay deployment diagnosis
+  (`get_deployment`), page/validator coverage, and a status + evidence line for every requirement, question,
+  flagged item and limitation. The original register files above are left unchanged; the recheck is an overlay.
+- External source **content** is not re-fetched from the authoring sandbox (egress allowlist), so external rows
+  are labelled “not re-fetched” and keep their official URL for manual review.
+
 Build history: the earlier, parallel implementation (`nba_lab/`, `scripts/run_job.py`, a separate 16-page generator, and a separate cron job) was superseded by the existing pipeline on `main` and is preserved in commit `10fa4d7` on this branch. It was not merged, to avoid a second scheduled job pushing to `main` and a second site overwriting the current one.

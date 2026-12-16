@@ -4,7 +4,7 @@ Quantitative NBA research dashboard, tamper-evident prediction ledger, and guard
 
 - **Live Dashboard (GitHub Pages):** https://itchywonton558-del.github.io/Zencoryx2/
 - **Default Environment:** Kalshi **Demo** API (`https://external-api.demo.kalshi.co/trade-api/v2`) & offline paper replay
-- **Zero Secrets Policy:** API private keys are NEVER committed to Git, PRs, logs, or built static bundles. Configure rotated credentials strictly in GitHub Actions Secrets (`KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`) or local `.env`.
+- **Secret handling:** API private keys must not be committed to Git, PRs, logs, or built static bundles. The prior demo private key was exposed in public Git history; the current working tree has been scrubbed, but history remains exposed and rotation is unverified. Configure only a replacement key in GitHub Actions Secrets or a local ignored `.env`.
 
 ## Key Architecture & Integrity Guarantees
 
@@ -45,4 +45,4 @@ python3 scripts/verify_site.py
 
 ## Security Note (`REV-001`)
 
-A Kalshi demo Ed25519 private key was pasted in chat during initial planning. It was **never** stored anywhere in this repository (`validate_gates.py` enforces zero secrets). Rotate the demo key in Kalshi Account Settings before enabling Actions secrets.
+A Kalshi demo Ed25519 private key was pasted in chat and was also committed in an earlier public Git commit. Prior session records report an authenticated demo-balance request using it. The current working tree no longer contains the private-key value, but Git history remains exposed and rotation is unverified. CI scans current files; it does not erase or certify Git history. The root paper runner now blocks order submission until both replacement Actions secrets are present and the API host is an approved demo host. Revoke/rotate the exposed key before configuring replacement secrets.

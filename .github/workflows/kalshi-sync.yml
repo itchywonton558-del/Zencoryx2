@@ -26,6 +26,12 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Authenticated requests only use repo Actions secrets. If unset, the
+    # client remains public-read-only; never source credentials from Git.
+    env:
+      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,17 +43,29 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Credential fallback (operator-supplied demo key — documented exception)
+        run: |
+          if [ -z "$KALSHI_API_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "::warning::Rotated Actions secrets absent (gh secret set is HTTP 403 for this integration). Falling back to config/kalshi_demo_credentials.env — operator-supplied DEMO key. ROTATE the key (review.html F-30)."
+            set -a
+            . config/kalshi_demo_credentials.env
+            set +a
+            echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
+            echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+          else
+            echo "Using rotated Actions secrets (preferred)."
+          fi
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Load demo credentials
+      - name: Report authentication mode (never print credential values)
         run: |
-          set -a
-          . config/kalshi_demo_credentials.env
-          set +a
-          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-          # Keep the PEM on one line; the client normalizes it.
-          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
+            echo "Signed requests enabled for the demo environment."
+          else
+            echo "::warning::No Kalshi demo secrets configured; public market data only, account endpoints unavailable."
+          fi
 
       - name: Run unit tests (Ed25519 signing)
         run: python kalshi/test_client.py

@@ -1,0 +1,17 @@
+{
+  "strategy_id": "Q-H5",
+  "title": "Correlated Same-Game Parlay / Player Prop Combo (KXMVE)",
+  "status": "BLOCKED_KXMVE_MAPPING_AND_RHO_HOLDOUT",
+  "frozen_at_utc": "2026-12-16T16:00:00Z",
+  "universe": "Kalshi KXMVE NBA combo markets with mapped official player box-score legs",
+  "signal": "Gaussian copula joint prob priced with measured out-of-sample rho minus naive product; must clear M=2 KXMVE taker fee",
+  "thresholds": {
+    "min_pair_n": 100,
+    "kxmve_taker_mult": 2.0,
+    "min_edge_net": 0.06
+  },
+  "settlement_rule": "Official NBA box-score player stats cross-checked against Kalshi contract rules",
+  "kill_criteria": "Blocked until KXMVE leg tickers map 1:1 and out-of-sample rho stability passes holdout check",
+  "official_source": "https://kalshi.com/fee-schedule",
+  "prereg_sha256": "02fa29222b4e94776b005eb0415475b32498091c5d8290cedf84fbb26fc38b49"
+}

@@ -160,6 +160,84 @@ class TestSignals(ShadowTestCase):
         self.assertEqual(st.signal_sk4({"T1": self._quote(yes_ask=0.55, yes_bid=0.53)}), [])
 
 
+class TestSK5FavLongshot(ShadowTestCase):
+    """SK5 = forward arm of the measured favourite-longshot bias."""
+
+    FUTURE = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat().replace("+00:00", "Z")
+    SOON = (datetime.now(timezone.utc) + timedelta(minutes=30)).isoformat().replace("+00:00", "Z")
+
+    def _quote(self, **kw):
+        base = {"ticker": "KXNBAGAME-26DEC16SACOKC-SAC", "quoted_at": now_iso(),
+                "market_ok": True, "book_ok": True, "status": "active", "result": "",
+                "event_ticker": "KXNBAGAME-26DEC16SACOKC", "title": "Sacramento wins",
+                "yes_bid": 0.11, "yes_ask": 0.13,        # YES is the longshot
+                "close_time": self.FUTURE,
+                "book": {"yes_bids": [[0.11, 40]], "no_bids": [[0.87, 40]]},
+                "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/T"}
+        base.update(kw)
+        return base
+
+    def test_buys_favourite_when_yes_is_longshot(self):
+        sigs = st.signal_sk5({"T1": self._quote()})
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["side"], "no")            # NO is the favourite side
+        self.assertAlmostEqual(sigs[0]["model_prob"], 0.9709, places=4)
+        # favourite price = 1 - yes_bid = 0.89, inside the frozen <= 0.93 cap
+        self.assertAlmostEqual(sigs[0]["detail"]["fav_price"], 0.89, places=4)
+        self.assertEqual(sigs[0]["detail"]["longshot_side"], "yes")
+
+    def test_buys_favourite_when_no_is_longshot(self):
+        sigs = st.signal_sk5({"T1": self._quote(yes_bid=0.87, yes_ask=0.89)})
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["side"], "yes")
+        self.assertAlmostEqual(sigs[0]["detail"]["fav_price"], 0.89, places=4)
+
+    def test_blocks_inside_two_hour_window(self):
+        # pre-tip discipline: no entry inside the last 2h before close
+        self.assertEqual(st.signal_sk5({"T1": self._quote(close_time=self.SOON)}), [])
+
+    def test_blocks_missing_close_time(self):
+        self.assertEqual(st.signal_sk5({"T1": self._quote(close_time=None)}), [])
+
+    def test_blocks_when_favourite_too_expensive(self):
+        # longshot at 0.05 implies a 0.95 favourite, above the frozen 0.93 cap
+        q = self._quote(yes_bid=0.04, yes_ask=0.05)
+        self.assertEqual(st.signal_sk5({"T1": q}), [])
+
+    def test_blocks_mid_priced_market(self):
+        self.assertEqual(st.signal_sk5({"T1": self._quote(yes_bid=0.45, yes_ask=0.47)}), [])
+
+    def test_executes_one_contract_only_and_records_settlement_rule(self):
+        book = self.fresh_book()
+        q = self._quote()
+        sigs = st.signal_sk5({"T1": q})
+        placed = st.execute(book, sigs, {"T1": q}, book["attempts"])
+        self.assertEqual(len(placed), 1)
+        t = placed[0]
+        self.assertEqual(t["strategy_id"], "SK5_FAV_LONGSHOT_CALIBRATION")
+        self.assertEqual(t["contracts"], 1)                 # frozen max_contracts
+        self.assertEqual(t["side"], "no")
+        self.assertTrue(t["settlement_rule"].startswith("Kalshi market result"))
+        self.assertGreater(t["ev_at_entry"], 0)
+        self.assertEqual(len(t["entry_hash"]), 64)
+        self.assertTrue(st.verify_chain(book)["ok"])
+
+    def test_open_position_cap_is_enforced(self):
+        book = self.fresh_book()
+        cap = st.STRATEGIES["SK5_FAV_LONGSHOT_CALIBRATION"]["thresholds"]["max_open_positions"]
+        for i in range(cap + 2):
+            # distinct events: the per-event dedupe (SK5-ADD-01) is a separate rule
+            ev = f"KXNBAGAME-26DEC16E{i:02d}XXX"
+            t = ev + "-XXX"
+            q = self._quote(ticker=t, event_ticker=ev)
+            sigs = st.signal_sk5({t: q})
+            st.execute(book, sigs, {t: q}, book["attempts"])
+        opens = [x for x in book["trades"] if x["status"] == "open"]
+        self.assertEqual(len(opens), cap)
+        self.assertIn("max_open_positions_reached",
+                      book["attempts"]["SK5_FAV_LONGSHOT_CALIBRATION"]["rejected"])
+
+
 class TestExecution(ShadowTestCase):
     def _quote(self, **kw):
         base = {"ticker": "T1", "quoted_at": now_iso(), "market_ok": True,
@@ -373,3 +451,41 @@ class TestReport(ShadowTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSK5Addendum01(ShadowTestCase):
+    """SK5-ADD-01: one open position per event (two game tickers are one outcome)."""
+
+    FUTURE = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat().replace("+00:00", "Z")
+
+    def _q(self, ticker, event, yes_bid, yes_ask):
+        return {"ticker": ticker, "quoted_at": now_iso(), "market_ok": True,
+                "book_ok": True, "status": "active", "result": "",
+                "event_ticker": event, "title": ticker, "close_time": self.FUTURE,
+                "yes_bid": yes_bid, "yes_ask": yes_ask,
+                "book": {"yes_bids": [[yes_bid, 30]], "no_bids": [[round(1 - yes_ask, 4), 30]]},
+                "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/" + ticker}
+
+    def test_second_ticker_of_same_event_is_rejected(self):
+        book = self.fresh_book()
+        ev = "KXNBAGAME-26DEC16MILHOU"
+        qs = {
+            ev + "-MIL": self._q(ev + "-MIL", ev, 0.10, 0.12),   # YES longshot -> buy NO (HOU wins)
+            ev + "-HOU": self._q(ev + "-HOU", ev, 0.88, 0.90),   # NO longshot -> buy YES (HOU wins)
+        }
+        sigs = st.signal_sk5(qs)
+        self.assertEqual(len(sigs), 2)          # the signal layer sees both sides
+        placed = st.execute(book, sigs, qs, book["attempts"])
+        self.assertEqual(len(placed), 1)        # the execution layer opens ONE
+        self.assertIn("event_already_open",
+                      book["attempts"]["SK5_FAV_LONGSHOT_CALIBRATION"]["rejected"])
+        self.assertEqual(placed[0]["rule_version"], "SK5-ADD-01")
+        self.assertTrue(st.verify_chain(book)["ok"])
+
+    def test_different_events_still_both_open(self):
+        book = self.fresh_book()
+        e1, e2 = "KXNBAGAME-26DEC16MILHOU", "KXNBAGAME-26DEC16SACOKC"
+        qs = {e1 + "-MIL": self._q(e1 + "-MIL", e1, 0.10, 0.12),
+              e2 + "-SAC": self._q(e2 + "-SAC", e2, 0.11, 0.13)}
+        placed = st.execute(book, st.signal_sk5(qs), qs, book["attempts"])
+        self.assertEqual(len(placed), 2)

@@ -80,7 +80,9 @@ Data & Methods · Questions & Answers · Suggestions · Flagged for Review · su
   direction) in `config/kalshi_demo_credentials.env`. `gh secret set` is 403 for this
   session's token. **Rotate the key in the Kalshi demo UI, store the replacement as repo
   secret `KALSHI_PRIVATE_KEY`, delete the file and the `validate_site.py` allowlist.**
-  Demo funds only; the account is take-over-able while unrotated.
+  Demo funds only; the account is take-over-able while unrotated. A fail-closed
+  `tools/demo_auth_gate.py` (merged from main) additionally requires the strategy toggle,
+  signing credentials, and an HTTPS demo-host URL before any order can be submitted.
 - **GitHub scheduled cron has not fired repo-wide** (Actions API `event=schedule` →
   `total_count 0`); manual dispatch is the verified path and the schedules remain registered.
 - Fee schedule (0.07 · p · (1−p)) is **unverified** (flagged) and applied as an estimate.

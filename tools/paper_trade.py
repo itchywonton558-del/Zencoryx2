@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from kalshi.client import KalshiClient, KalshiHTTPError  # noqa: E402
 from tools.estimators import estimate_game, load_results  # noqa: E402
+from tools.demo_auth_gate import demo_ordering_enabled  # noqa: E402
 
 OUT_DIR = "data/paper"
 SNAPSHOT = "data/kalshi/latest_snapshot.json"
@@ -540,7 +541,8 @@ def h6_signals(snapshot: dict, history: list[dict], prunes: dict,
 def main() -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
     config = load_json(CONFIG_PATH) or {}
-    auto_place = bool(config.get("auto_place_demo_orders", False))
+    auto_place_requested = bool(config.get("auto_place_demo_orders", False))
+    auto_place = auto_place_requested
     max_per_trade = int(config.get("max_contracts_per_trade", 5))
     max_exposure = int(config.get("max_open_exposure_cents", 5000))
     max_trades = int(config.get("max_trades_per_run", 3))
@@ -555,6 +557,11 @@ def main() -> int:
         return 6
 
     client = KalshiClient()
+    # A config toggle alone must never enable unsigned order requests. Demo
+    # order placement requires both rotated credentials and an HTTPS demo URL.
+    if auto_place and not demo_ordering_enabled(auto_place, client):
+        print("DEMO ORDER BLOCKED: rotated credentials and approved HTTPS demo host are required")
+        auto_place = False
     results = load_results()
     snapshot = load_json(SNAPSHOT) or {}
 
@@ -594,6 +601,8 @@ def main() -> int:
         for r in d.get("blocked_reasons", []):
             diag["blocked_reasons"].append(f"{tag}:{r}")
     signals = signals + h5_sigs + h6_sigs
+    if auto_place_requested and not auto_place:
+        diag["blocked_reasons"].append("demo_credentials_missing_or_non_demo_host")
     placed = []
     for sig in signals:
         if len(placed) >= max_trades:
@@ -627,7 +636,9 @@ def main() -> int:
                 rec["order_error"] = str(exc)[:300]
             time.sleep(0.4)
         else:
-            rec["status"] = "recorded_not_placed (auto_place off)"
+            rec["status"] = ("recorded_not_placed (credentials or demo-host gate)"
+                             if auto_place_requested else
+                             "recorded_not_placed (auto_place off)")
         placed.append(rec)
         open_cost += cost
 
@@ -696,14 +707,12 @@ def self_test_order() -> int:
         return 0
     m = markets[0]
     client = KalshiClient()
-    if client.private_key is None:
-        print("self-test SKIPPED: no KALSHI_PRIVATE_KEY configured "
-              "(key removed from public repo — rotate and set the secret); "
-              "unsigned mode cannot exercise the order path")
+    if not demo_ordering_enabled(True, client):
+        reason = "missing rotated credentials or approved HTTPS demo base URL"
+        print(f"self-test SKIPPED: {reason}; no order submitted")
         os.makedirs(OUT_DIR, exist_ok=True)
         with open(f"{OUT_DIR}/self_test.json", "w", encoding="utf-8") as fh:
-            json.dump({"at": utcnow(), "skipped": True,
-                       "reason": "no private key configured (post-rotation state)"},
+            json.dump({"at": utcnow(), "skipped": True, "reason": reason},
                       fh, indent=1)
         return 0
     out = {"at": utcnow(), "ticker": m.get("ticker"), "purpose":
