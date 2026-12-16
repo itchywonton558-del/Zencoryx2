@@ -2,6 +2,22 @@
   "runs": [
     {
       "command": "build",
+      "started_at": "2026-12-16T08:11:44Z",
+      "finished_at": "2026-12-16T08:11:44Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-16T08:11:44Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
       "started_at": "2026-12-16T08:06:51Z",
       "finished_at": "2026-12-16T08:06:51Z",
       "ok": true,
@@ -1362,38 +1378,6 @@
           "step": "ratings",
           "ok": false,
           "detail": "need >= 8 completed games and >= 30 decided games to pin home-court advantage; the official schedule feed supplies them over time",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T07:21:18Z"
-        }
-      ]
-    },
-    {
-      "command": "settle",
-      "started_at": "2026-12-16T07:21:18Z",
-      "finished_at": "2026-12-16T07:21:18Z",
-      "ok": false,
-      "steps": [
-        {
-          "step": "refresh official finals",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
-          "error": "HTTP 403",
-          "ts": "2026-12-16T07:21:18Z"
-        },
-        {
-          "step": "paper settlement",
-          "ok": true,
-          "detail": "0 positions settled",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-16T07:21:18Z"
-        },
-        {
-          "step": "ledger settlement",
-          "ok": true,
-          "detail": "0 picks settled; chain ok=True",
           "source": null,
           "error": null,
           "ts": "2026-12-16T07:21:18Z"
