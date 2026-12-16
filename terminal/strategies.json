@@ -1,0 +1,66 @@
+{
+  "schema": "terminal-strategies-v1",
+  "frozen_at": "2026-12-16T15:51:00Z",
+  "strategies": [
+    {
+      "id": "T01_JUMP_CONFIRM",
+      "name": "Jump confirmation fade",
+      "category": "single",
+      "status": "exploratory",
+      "hypothesis": "A sharp move followed by an opposite next print may reflect temporary order-book imbalance; an executable reversal after a confirmation could outperform a naive post-jump fade after fees.",
+      "universe": "Kalshi demo KXNBAGAME binary winner markets; exact date and team join to official NBA schedule; active contract; no ambiguous ticker or missing official game ID.",
+      "signal": "Consecutive same-ticker trade prints: absolute YES-price change >= $0.10 in <=300 seconds, jump-end price in [$0.20,$0.80]; next print in <=300 seconds must reverse by >=$0.02. Buy YES after a down jump, NO after an up jump. At most one entry per ticker per 15 minutes.",
+      "thresholds": {"jump_cents": 10, "confirmation_cents": 2, "max_gap_seconds": 300, "cooldown_seconds": 900, "min_jump_price": 0.20, "max_jump_price": 0.80, "adverse_fill_cents": 1, "contracts": 1, "min_live_depth": 20, "max_spread_cents": 6},
+      "settlement": "Only an explicit Kalshi YES/NO result agreeing with a verified official NBA final (status FINAL and quarter sums equal final score); otherwise open/held. No exchange-only settlement. A replay benchmark is retrospective and not a forward pick.",
+      "forward_gates": {"min_settled": 100, "min_dates": 30, "min_abs_z": 2, "net_after_fees_positive": true, "max_team_profit_share": 0.20, "max_date_profit_share": 0.20, "pre_tip_hash": true, "official_final_required": true, "multiple_testing": "Holm across declared family; report unadjusted and adjusted"},
+      "fee_source": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "market_source": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades",
+      "nba_source": "https://www.nba.com/schedule"
+    },
+    {
+      "id": "T02_MODEL_DISAGREEMENT",
+      "name": "Market-anchored disagreement",
+      "category": "single",
+      "status": "gated",
+      "hypothesis": "Independent Elo and possessions-times-PPP probabilities can beat a market baseline only when they agree directionally and their weights were learned on earlier non-overlapping slates.",
+      "universe": "KXNBAGAME winner markets exactly joined to official NBA schedule and both estimator outputs; T-60 minutes; no post-tip features.",
+      "signal": "Both estimators choose the same side; absolute disagreement <= 0.05; calibrated market-anchored probability must exceed executable ask plus $0.05; spread <= $0.06; touch depth >=20; per-team luck |z| <=1.65.",
+      "thresholds": {"decision_minutes_before_tip": 60, "max_disagreement": 0.05, "min_edge": 0.05, "min_depth": 20, "max_spread_cents": 6, "luck_z_band": 1.65, "max_risk_fraction": 0.02, "contracts_cap": 1},
+      "settlement": "Kalshi result must match a verified NBA final (quarters sum); no demo-only or third-party-only settlement.",
+      "forward_gates": {"min_settled": 100, "min_dates": 30, "market_log_loss_improvement_95ci_positive": true, "net_after_fees_positive": true, "calibration": true, "pre_tip_hash": true, "official_final_required": true},
+      "fee_source": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "market_source": "https://docs.kalshi.com/api-reference/market/get-market-candlesticks",
+      "nba_source": "https://www.nba.com/stats/teams/advanced"
+    },
+    {
+      "id": "T03_PARLAY_RHO",
+      "name": "Measured-rho parlay",
+      "category": "parlay",
+      "status": "research-only",
+      "hypothesis": "A measured, paired dependency estimate can correct the naive independence product for same-game combinations; without a measured rho, the naive product is shown but no combo edge is claimed.",
+      "universe": "Two-leg combinations only; at least 30 paired official outcomes and a mapped Kalshi combo contract; no cross-topic inference.",
+      "signal": "Show naive p1*p2 and rho-adjusted Gaussian-copula price side by side; use a training-fold measured rho, not a freely fitted parameter.",
+      "thresholds": {"min_pairs": 30, "max_legs": 2, "min_edge": 0.05},
+      "settlement": "All legs settle only after official NBA verification and a matching Kalshi combo result; mismatch held.",
+      "forward_gates": {"min_settled": 100, "min_dates": 30, "rho_measured": true, "official_final_required": true},
+      "fee_source": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "market_source": "https://docs.kalshi.com/trading/fees",
+      "nba_source": "https://www.nba.com/stats/players/boxscores-traditional"
+    },
+    {
+      "id": "T04_INJURY_ROTATION",
+      "name": "Injury / rotation prop combo",
+      "category": "player-prop",
+      "status": "research-only",
+      "hypothesis": "A verified injury revision can redistribute minutes to identified replacements; only sourced top-8 shares and player logs may support a prop signal.",
+      "universe": "Players explicitly on the latest official injury report with verified prior game logs, opponent and minutes; mapped Kalshi player-prop markets only.",
+      "signal": "Status change Out/Doubtful/Questionable; compare top-8 and replacement shares. No substitution is inferred when player or replacement logs are missing.",
+      "thresholds": {"min_player_logs": 8, "min_pairs": 30, "min_edge": 0.05},
+      "settlement": "Official NBA player box score plus Kalshi market result; missing data remains unverified and unsettled.",
+      "forward_gates": {"min_settled": 100, "min_dates": 30, "injury_revision_fresh": true, "rotation_verified": true, "official_final_required": true},
+      "fee_source": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "market_source": "https://docs.kalshi.com/api-reference/market/get-markets",
+      "nba_source": "https://www.nba.com/players/injury-report"
+    }
+  ]
+}
