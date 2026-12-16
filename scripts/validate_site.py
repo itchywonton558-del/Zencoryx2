@@ -16,6 +16,7 @@ PAGES = [
     "projection.html",
     "bet.html",
     "kalshi.html",
+    "kalshi-live.html",
     "injuries.html",
     "strategy.html",
     "data.html",
