@@ -1,6 +1,7 @@
-/* Zencoryx2 Kalshi DEMO relay — read-only account + public market endpoints.
+/* Zencoryx2 Kalshi DEMO relay — capped auto-trade + account + public market endpoints.
  *
  * GET /api/demo?action=health
+ * GET /api/demo?action=execute[&dry_run=1]                   (capped M3 demo order; see ../execute.js)
  * GET /api/demo?action=balance|positions|orders|fills        (auth: x-desk-token)
  * GET /api/demo?action=markets&series=KXNBAGAME&status=open  (public, no key needed)
  * GET /api/demo?action=events&series=KXNBATOTAL&limit=5      (public)
@@ -11,9 +12,11 @@
  */
 'use strict';
 const { call, cors, tokenOk, configured, tradesEnabled, env, DEMO_BASE } = require('./_lib');
+const { runExecute } = require('../execute');
 
 const PUBLIC_ACTIONS = new Set(['markets', 'market', 'events', 'orderbook', 'balance_public_none']);
 const PRIVATE_ACTIONS = new Set(['balance', 'positions', 'orders', 'fills', 'settlements']);
+const EXECUTE_ACTIONS = new Set(['execute']);
 
 module.exports = async (req, res) => {
   cors(req, res);
@@ -57,6 +60,14 @@ module.exports = async (req, res) => {
         return;
       }
     }
+    if (EXECUTE_ACTIONS.has(action)) {
+      // Capped, gated demo execution — engine in ../execute.js. Signal source is
+      // the committed mission dashboard; the caller cannot steer ticker/side/size.
+      const dryRun = String((req.query && req.query.dry_run) || '') === '1';
+      const result = await runExecute({ dryRun });
+      res.status(200).json(result);
+      return;
+    }
     if (PRIVATE_ACTIONS.has(action)) {
       if (!configured()) { res.status(503).json({ error: 'relay_not_configured', detail: 'Set KALSHI_KEY_ID and KALSHI_PRIVATE_KEY in Vercel env vars' }); return; }
       if (!tokenOk(req)) { res.status(401).json({ error: 'desk_token_required' }); return; }
@@ -70,7 +81,7 @@ module.exports = async (req, res) => {
       res.status(out.status).json({ upstream_status: out.status, data: out.json || out.text });
       return;
     }
-    res.status(400).json({ error: 'unknown action', allowed: ['health', ...PUBLIC_ACTIONS, ...PRIVATE_ACTIONS] });
+    res.status(400).json({ error: 'unknown action', allowed: ['health', ...PUBLIC_ACTIONS, ...EXECUTE_ACTIONS, ...PRIVATE_ACTIONS] });
   } catch (e) {
     res.status(502).json({ error: 'upstream_unavailable', detail: String(e && e.message ? e.message : e) });
   }

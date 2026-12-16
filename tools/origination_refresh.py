@@ -139,45 +139,106 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
     session.headers.update({"User-Agent": "zencoryx2-origination/1.0 (research; public data)"})
     quotes: List[Dict[str, Any]] = []
     fetched_at = _now()
+    seen: set = set()
+    sources: List[str] = []
+
+    def _collect(market: Dict[str, Any], series: str) -> None:
+        ticker = market.get("ticker")
+        if not ticker or ticker in seen:
+            return
+        if (market.get("status") or "").lower() in {"settled", "finalized", "closed"}:
+            return
+        seen.add(ticker)
+        quotes.append(
+            {
+                "market_ticker": ticker,
+                "event_ticker": market.get("event_ticker"),
+                "series": market.get("series_ticker") or series,
+                "title": market.get("title"),
+                "yes_sub_title": market.get("yes_sub_title"),
+                "status": market.get("status"),
+                "result": market.get("result"),
+                "yes_bid": _price(market, "yes_bid"),
+                "yes_ask": _price(market, "yes_ask"),
+                "last_price": _price(market, "last_price"),
+                "volume": _dollars(market.get("volume_fp") or market.get("volume")),
+                "open_interest": _dollars(market.get("open_interest_fp") or market.get("open_interest")),
+                "close_time": market.get("close_time"),
+                "floor_strike": market.get("floor_strike"),
+                "retrieved_at": fetched_at,
+                "source_url": f"{DEMO_BASE}/markets/{ticker}",
+                "capture_file": "live fetch",
+            }
+        )
+
+    # Route 1 (authoritative): /events with nested markets. Plain /markets?series_ticker=
+    # only returns a slice of the catalogue on the demo API — measured 439 rows across
+    # 44 events, missing every moneyline market for the games tipping tonight.
+    event_rows = 0
     for series in SERIES:
-        cursor = None
-        for _ in range(6):
-            params = {"series_ticker": series, "status": "open", "limit": 200}
-            if cursor:
-                params["cursor"] = cursor
-            r = session.get(f"{DEMO_BASE}/markets", params=params, timeout=30)
-            r.raise_for_status()
-            body = r.json()
-            for m in body.get("markets", []):
-                if not m.get("ticker"):
-                    continue
-                quotes.append(
-                    {
-                        "market_ticker": m.get("ticker"),
-                        "event_ticker": m.get("event_ticker"),
-                        "series": series,
-                        "title": m.get("title"),
-                        "yes_sub_title": m.get("yes_sub_title"),
-                        "status": m.get("status"),
-                        "result": m.get("result"),
-                        "yes_bid": _price(m, "yes_bid"),
-                        "yes_ask": _price(m, "yes_ask"),
-                        "last_price": _price(m, "last_price"),
-                        "volume": m.get("volume_fp"),
-                        "open_interest": m.get("open_interest_fp"),
-                        "close_time": m.get("close_time"),
-                        "floor_strike": m.get("floor_strike"),
-                        "retrieved_at": fetched_at,
-                        "source_url": f"{DEMO_BASE}/markets/{m.get('ticker')}",
-                        "capture_file": "live fetch",
-                    }
-                )
-            cursor = body.get("cursor")
-            if not cursor:
-                break
+        before_series = len(quotes)
+        for status in ("active", "open"):
+            cursor = None
+            pages = 0
+            while pages < 10:
+                params = {
+                    "series_ticker": series,
+                    "status": status,
+                    "with_nested_markets": "true",
+                    "limit": 200,
+                }
+                if cursor:
+                    params["cursor"] = cursor
+                try:
+                    r = session.get(f"{DEMO_BASE}/events", params=params, timeout=30)
+                    if r.status_code != 200:
+                        break
+                    body = r.json() or {}
+                except Exception:  # noqa: BLE001 - recorded via coverage, never fatal
+                    break
+                events = body.get("events") or []
+                if not events:
+                    break
+                for ev in events:
+                    for market in ev.get("markets") or []:
+                        market.setdefault("event_ticker", ev.get("event_ticker"))
+                        before = len(quotes)
+                        _collect(market, series)
+                        event_rows += len(quotes) - before
+                cursor = body.get("cursor")
+                pages += 1
+                if not cursor:
+                    break
+            if len(quotes) > before_series:
+                break  # this series is covered; do not also try the other status
+    if event_rows:
+        sources.append(f"{DEMO_BASE}/events?series_ticker=<series>&with_nested_markets=true")
+
+    # Route 2 (fallback): plain series listing, used only when route 1 returned nothing.
+    if not quotes:
+        for series in SERIES:
+            cursor = None
+            for _ in range(10):
+                params = {"series_ticker": series, "limit": 1000}
+                if cursor:
+                    params["cursor"] = cursor
+                try:
+                    r = session.get(f"{DEMO_BASE}/markets", params=params, timeout=30)
+                    r.raise_for_status()
+                    body = r.json() or {}
+                except Exception:  # noqa: BLE001
+                    break
+                for market in body.get("markets") or []:
+                    _collect(market, series)
+                cursor = body.get("cursor")
+                if not cursor:
+                    break
+        if quotes:
+            sources.append(f"{DEMO_BASE}/markets?series_ticker=<series>")
 
     game_quotes = [q for q in quotes if q["series"] == "KXNBAGAME"]
-    game_quotes.sort(key=lambda q: -(_dollars(q.get("volume")) or 0.0))
+    # nearest games first, so the slate that is actually about to tip gets order books
+    game_quotes.sort(key=lambda q: (q.get("close_time") or "9999", -(_dollars(q.get("volume")) or 0.0)))
     for q in game_quotes[:max_books]:
         try:
             r = session.get(
@@ -210,6 +271,7 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
         "generated_at": _now(),
         "captured_at": fetched_at,
         "source": "Kalshi demo REST (public endpoints, live fetch)",
+        "endpoints": sources or [f"{DEMO_BASE}/markets"],
         "rest_base": DEMO_BASE,
         "mode": "live",
         "count": len(quotes),
