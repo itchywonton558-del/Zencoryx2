@@ -32,4 +32,8 @@ python3 scripts/validate_site.py
 python3 tools/check_site.py
 ```
 
-See `COORDINATION.md` for full cross-session audit history and `review.html` for flagged irregularities, connector limitations, and open questions.
+## Preserved Parallel-Session Docs & Add-Ons
+
+- **Automation:** `.github/workflows/nba_refresh.yml` (6h cron verification), `.github/workflows/refresh.yml` (30m cron PR #12 poller), `.github/workflows/pages.yml` (GitHub Pages deploy running both site validators), `.github/workflows/tests.yml`, `.github/workflows/validate.yml`, `.github/workflows/canvas-ci.yml`.
+- **Kalshi Canvas Terminal SPA (PR #14, additive):** [`/Zencoryx2/canvas/`](https://itchywonton558-del.github.io/Zencoryx2/canvas/) (source in `canvas-app/`, compiled static bundle in `canvas/`).
+- **Docs & Coordination:** `docs/EXECUTIVE_SUMMARY.md` · `docs/RESEARCH_SOURCES.md` · `docs/TEST_REPORT.md` · `review.html` · `COORDINATION.md`.

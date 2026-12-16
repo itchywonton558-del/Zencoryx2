@@ -1,0 +1,37 @@
+name: CI & Quality Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "arena/**"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Run Python unit tests (stdlib + Ed25519)
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Run data provenance, surface split, ledger & zero-secret gates
+        run: python3 scripts/validate_gates.py
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck & Vite production build
+        run: npm run build
+
+      - name: Verify built GitHub Pages bundle
+        run: python3 scripts/verify_site.py
