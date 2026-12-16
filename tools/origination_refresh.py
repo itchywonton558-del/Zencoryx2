@@ -175,9 +175,13 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
     # only returns a slice of the catalogue on the demo API — measured 439 rows across
     # 44 events, missing every moneyline market for the games tipping tonight.
     event_rows = 0
+    route_counts: List[str] = []
     for series in SERIES:
         before_series = len(quotes)
-        for status in ("active", "open"):
+        # Every status is queried: a series can return *some* markets under "active"
+        # while the games tipping tonight sit under "open"/"unopened", so stopping at
+        # the first non-empty status silently hides the live slate.
+        for status in ("active", "open", "unopened"):
             cursor = None
             pages = 0
             while pages < 10:
@@ -209,8 +213,7 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
                 pages += 1
                 if not cursor:
                     break
-            if len(quotes) > before_series:
-                break  # this series is covered; do not also try the other status
+            route_counts.append(f"{series}/{status}: {len(quotes) - before_series} new")
     if event_rows:
         sources.append(f"{DEMO_BASE}/events?series_ticker=<series>&with_nested_markets=true")
 
@@ -272,6 +275,7 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
         "captured_at": fetched_at,
         "source": "Kalshi demo REST (public endpoints, live fetch)",
         "endpoints": sources or [f"{DEMO_BASE}/markets"],
+        "route_counts": route_counts,
         "rest_base": DEMO_BASE,
         "mode": "live",
         "count": len(quotes),
