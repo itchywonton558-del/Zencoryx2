@@ -257,6 +257,46 @@ class TestSettlement(ShadowTestCase):
         self.assertEqual(book["trades"][0]["status"], "open")
 
 
+class TestTradePrints(ShadowTestCase):
+    def test_merge_dedupes_by_trade_id_and_caps(self):
+        hist = [{"ticker": "T1", "price": 0.50, "quoted_at": "2026-12-16T07:00:00Z",
+                 "src": "snapshot"}]
+        prints = [
+            {"ticker": "T1", "price": 0.51, "quoted_at": "2026-12-16T07:01:00Z",
+             "id": "a1", "src": "trade-print"},
+            {"ticker": "T1", "price": 0.52, "quoted_at": "2026-12-16T07:02:00Z",
+             "id": "a2", "src": "trade-print"},
+        ]
+        merged, n_new, n_dup = st.merge_trade_prints(hist, prints)
+        self.assertEqual((n_new, n_dup), (2, 0))
+        self.assertEqual(len(merged), 3)
+        # same prints again -> all duplicates, snapshot kept
+        merged2, n_new2, n_dup2 = st.merge_trade_prints(merged, prints)
+        self.assertEqual((n_new2, n_dup2), (0, 2))
+        self.assertEqual(len(merged2), 3)
+        # ordering by quoted_at
+        self.assertEqual([m["price"] for m in merged2], [0.50, 0.51, 0.52])
+
+    def test_sk1_uses_chronologically_last_pair(self):
+        # history stored out of order (interleaved appends) -> must sort
+        hist = [
+            {"ticker": "T1", "price": 0.30, "quoted_at": "2026-12-16T07:10:00Z"},
+            {"ticker": "T1", "price": 0.17, "quoted_at": "2026-12-16T07:20:00Z"},
+            {"ticker": "T1", "price": 0.35, "quoted_at": "2026-12-16T07:05:00Z"},
+        ]
+        q = {"ticker": "T1", "quoted_at": now_iso(), "market_ok": True,
+             "status": "active", "yes_bid": 0.17, "yes_ask": 0.18}
+        sigs = st.signal_sk1({"T1": q}, hist)
+        # last pair chronologically is 0.30 -> 0.17 = -0.13 jump, ask 0.18 <= 0.20
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["side"], "yes")
+
+    def test_sk2_imbalance_helper(self):
+        self.assertIsNone(st._sk2_imbalance({"book_ok": False}))
+        q = {"book_ok": True, "book": {"yes_bids": [[0.5, 90]], "no_bids": [[0.5, 10]]}}
+        self.assertAlmostEqual(st._sk2_imbalance(q), 0.8)
+
+
 class TestLedger(ShadowTestCase):
     def test_chain_verifies_then_detects_tampering(self):
         book = self.fresh_book()

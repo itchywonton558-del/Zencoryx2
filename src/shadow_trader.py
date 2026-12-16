@@ -272,6 +272,18 @@ def _depth(book, side, levels=3):
     return round(total, 2)
 
 
+def _sk2_imbalance(q, levels=3):
+    """SK2 depth imbalance for a quote, or None when no book is available."""
+    if not q or not q.get("book_ok"):
+        return None
+    book = q.get("book") or {}
+    yes_d = _depth(book, "yes_bids", levels)
+    no_d = _depth(book, "no_bids", levels)
+    if yes_d + no_d <= 0:
+        return None
+    return round((yes_d - no_d) / (yes_d + no_d), 4)
+
+
 # ---------------------------------------------------------------------------
 # ledger (hash chain; entry_hash published at entry, before settlement)
 # ---------------------------------------------------------------------------
@@ -339,7 +351,8 @@ def signal_sk1(quotes_by_ticker, hist) -> list[dict]:
     for t, q in quotes_by_ticker.items():
         if not q.get("market_ok") or q.get("status") not in ("active", "open"):
             continue
-        ticks = [h for h in hist if h.get("ticker") == t][-2:]
+        ticks = sorted((h for h in hist if h.get("ticker") == t),
+                       key=lambda x: x.get("quoted_at", ""))[-2:]
         if len(ticks) < 2:
             continue
         delta = ticks[-1]["price"] - ticks[-2]["price"]
@@ -713,6 +726,44 @@ def _load_quotes_history():
     return []
 
 
+def merge_trade_prints(hist, prints, cap=30000):
+    """Merge public trade prints into quote history, deduped by trade_id.
+
+    Prints give second-level price detail between poll snapshots; snapshot
+    entries (no id) are always kept. Returns (merged, n_new, n_dup)."""
+    seen = {h.get("id") for h in hist if h.get("id")}
+    merged = list(hist)
+    n_new = n_dup = 0
+    for p in prints:
+        pid = p.get("id")
+        if pid and pid in seen:
+            n_dup += 1
+            continue
+        if pid:
+            seen.add(pid)
+        merged.append(p)
+        n_new += 1
+    merged.sort(key=lambda x: x.get("quoted_at", ""))
+    return merged[-cap:], n_new, n_dup
+
+
+def fetch_trade_prints(cli, tickers, limit=100):
+    """Recent executed trades per ticker from the public demo endpoint."""
+    prints = []
+    for t in tickers:
+        r = cli._pub(f"/markets/trades?ticker={t}&limit={limit}")
+        if not r.get("ok"):
+            continue
+        for tr in (r["data"].get("trades") or []):
+            price = _f(tr.get("yes_price_dollars"))
+            if price is None:
+                continue
+            prints.append({"ticker": tr.get("ticker", t), "price": price,
+                           "quoted_at": tr.get("created_time"),
+                           "id": tr.get("trade_id"), "src": "trade-print"})
+    return prints
+
+
 def run(build=False, verify_only=False):
     map_cfg = _load_or(MAP_FILE, {}) or {}
     if verify_only:
@@ -737,16 +788,19 @@ def run(build=False, verify_only=False):
     quotes = fetch_quotes(cli, tickers)
     quotes_by_ticker = {q["ticker"]: q for q in quotes}
 
-    # append quote history (bounded) for jump detection
+    # append quote history (bounded) for jump detection: poll snapshots +
+    # dense public trade prints (second-level detail between snapshots)
     hist = _load_quotes_history()
     for q in quotes:
         if q.get("market_ok") and q.get("yes_bid") is not None:
             hist.append({"ticker": q["ticker"], "price": q["yes_bid"],
-                         "quoted_at": q["quoted_at"]})
-    write_json(QUOTES_FILE, {"quotes": hist[-20000:],
+                         "quoted_at": q["quoted_at"], "src": "snapshot"})
+    prints = fetch_trade_prints(cli, tickers)
+    hist, n_new_prints, n_dup_prints = merge_trade_prints(hist, prints)
+    write_json(QUOTES_FILE, {"quotes": hist[-30000:],
                              "source_url": "https://external-api.demo.kalshi.co/trade-api/v2",
                              "updated_at": now_iso(),
-                             "note": "yes_bid ticks from shadow-trader quote fetches; used for jump detection"})
+                             "note": "yes prices from shadow-trader snapshot polls + public trade prints (src=trade-print); used for jump detection"})
 
     book = _load_or(TRADES_FILE, None) or {
         "starting_balance": STARTING_BALANCE, "balance": STARTING_BALANCE,
@@ -757,13 +811,26 @@ def run(build=False, verify_only=False):
     signals = (signal_sk1(quotes_by_ticker, hist)
                + signal_sk2(quotes_by_ticker)
                + signal_sk3(quotes_by_ticker))
+    sig_counts = {}
+    for s in signals:
+        sig_counts[s["strategy_id"]] = sig_counts.get(s["strategy_id"], 0) + 1
     placed = execute(book, signals, quotes_by_ticker, book.setdefault("attempts", {}))
     settled = settle_all(book, quotes_by_ticker, map_cfg.get("events", []))
 
     book["updated_at"] = now_iso()
     book["quote_run"] = {"quoted_at": now_iso(), "tickers": len(tickers),
                          "markets_ok": sum(1 for q in quotes if q.get("market_ok")),
-                         "books_ok": sum(1 for q in quotes if q.get("book_ok"))}
+                         "books_ok": sum(1 for q in quotes if q.get("book_ok")),
+                         "signals": sig_counts,
+                         "trade_prints_new": n_new_prints,
+                         "trade_prints_duplicate": n_dup_prints,
+                         "history_entries": len(hist),
+                         "latest_quotes": [
+                             {"ticker": q["ticker"], "status": q.get("status"),
+                              "yes_bid": q.get("yes_bid"), "yes_ask": q.get("yes_ask"),
+                              "result": q.get("result"),
+                              "sk2_imbalance": _sk2_imbalance(q)}
+                             for q in quotes if q.get("market_ok")]}
     write_json(TRADES_FILE, book)
     report = build_report(book)
     write_json(PERF_FILE, report)
