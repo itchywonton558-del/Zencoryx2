@@ -1,0 +1,18 @@
+# Secrets & local environment — NEVER commit API keys or private keys
+.env
+.env.*
+*.pem
+*.key
+*.p8
+kalshi*.txt
+secrets/
+
+# Python / Node / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.DS_Store
+*.log

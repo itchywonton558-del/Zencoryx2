@@ -3,6 +3,8 @@
 | Task | Status | Owner | Scope |
 |---|---|---|---|
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
+| Offline provenance validation and citation fixes | done | arena/acb75bd5-zencoryx2 | `scripts/validate_site.py`, `.github/workflows/validate.yml`, `projection.html`, `strategy.html`, `style.css` |
+| End-to-end verified 2026-27 NBA data pipeline, quantitative modeling engine, tamper-evident ledger, Kalshi demo client (env-only secrets), automated refresh workflow, and upgraded 8-page interactive dashboard | in progress | arena/4716ed14-zencoryx2 | `data/`, `src/nba_lab/`, `scripts/`, `tests/`, `.github/workflows/`, `.gitignore`, `requirements.txt`, `*.html`, `style.css`, `app.js`, `README.md`, `COORDINATION.md` |
 
 ## Session log
 
