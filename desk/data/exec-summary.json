@@ -14,13 +14,16 @@
         "Kalshi demo REST host, Ed25519 auth scheme, V2 order payload, bid-only order book, and the taker/maker fee coefficients were each read from official docs on 2026-12-16.",
         "The official NBA scoreboard and season-schedule JSON were fetched and parsed; a real final (SAS 117 @ CLE 113) and a real live game (DEN @ POR) were captured with quarter scores from the same payload.",
         "Real Kalshi demo NBA markets exist for the 2026-12-16 SAC@OKC game; a real order book was captured (YES 0.13 bid, three levels of 561.88 contracts).",
-        "The official injury-report index and PDF URL pattern were confirmed from NBA.com."
+        "Scheduled runs now reach the demo API every 40 minutes: 281 open NBA contracts, game series trading (WAS@BOS 93,720 contracts), order books for the ten most active, and candlestick series for the fourteen most active (596 minute points in the last run).",
+        "The official injury-report page and its PDF host (ak-static.cms.nba.com) both answer from a runner: four revisions stored with hashes and 27 player rows parsed from the 12/16/26 12:00 AM ET report.",
+        "Contract price charts are drawn from Kalshi candlesticks, not from synthetic data."
       ]
     },
     {
       "heading": "What is blocked, and why",
       "points": [
         "Paper orders on the demo account need repository secrets the agent's GitHub integration cannot create (the Actions secrets API returned 403). Until they exist, the bet surface stays disabled and no trade is invented.",
+        "Measured from the runner on 2026-12-16: cdn.nba.com answers HTTP 403 (Access Denied) and stats.nba.com times out, so the scoreboard, season schedule, box scores and team-stat cuts cannot be refreshed from GitHub-hosted runners. The official injury page, its PDF host and the Kalshi demo API do answer, so the injury, market and chart surfaces are live.",
         "stats.nba.com team/player endpoints could not be probed from the authoring sandbox. The pipeline probes them on every run and publishes the HTTP status; an unverified endpoint blocks the bet surface rather than silently degrading the model.",
         "The injury PDF text layout was not verified in-session, so parsed availability rows are labelled machine-extracted and excluded from the bet gate."
       ]
@@ -61,7 +64,7 @@
     },
     {
       "label": "Live NBA markets tracked",
-      "value": 281
+      "value": 241
     },
     {
       "label": "Pre-registered strategies",
@@ -100,5 +103,5 @@
     },
     "trading_mode": "disabled"
   },
-  "generated_at": "2026-12-16T07:54:27Z"
+  "generated_at": "2026-12-16T08:01:37Z"
 }

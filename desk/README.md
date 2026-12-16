@@ -15,6 +15,20 @@ Why this lives in `desk/`: other sessions own the repository-root dashboard (`in
 `data/`). This desk is self-contained so that work is never overwritten — see the promotion request in
 [`COORDINATION.md`](../COORDINATION.md).
 
+## Live status (measured 2026-12-16 on GitHub-hosted runners)
+
+| Surface | State | Evidence |
+|---|---|---|
+| Kalshi demo markets | **live** — 281 open NBA contracts, order books for the 10 most active | `data/markets.json`, `data/probe.json` |
+| Price charts | **live** — 14 contracts, 596 minute points from candlesticks | `data/series.json` |
+| Official injury reports | **live** — 4 PDF revisions stored with hashes, 27 parsed player rows | `data/injuries.json` |
+| NBA scoreboard / schedule / box scores | **blocked** — `cdn.nba.com` 403, `stats.nba.com` timeout | `data/probe.json`, gate table |
+| Publication gates | **7 / 14 pass** — bet surface locked | `data/status.json` |
+| Demo orders | **blocked** — repository secrets cannot be created by this integration (403) | gate `credentials:kalshi` |
+
+Everything above is regenerated every 40 minutes by `desk-refresh.yml` and committed, so the dashboard is a view of
+stored evidence rather than a claim.
+
 ## What runs
 
 | Layer | State | Where |
@@ -41,8 +55,12 @@ Why this lives in `desk/`: other sessions own the repository-root dashboard (`in
 3. **stats.nba.com.** Team and player stat endpoints were unreachable from the authoring sandbox and their shape is
    unverified. Each run probes them and publishes the HTTP status as a gate; failure blocks the bet surface rather
    than silently degrading the model.
-4. **Injury PDF text.** Index and URL pattern are verified; the PDF text layout is not. Parsed rows are labelled
-   machine-extracted and excluded from the bet gate.
+4. **Injury PDF text.** The index and the PDF host both answer, and the seven-column table layout has been verified
+   against the 12/16/26 report, so rows parse. They stay labelled machine-extracted until a human confirms them, and
+   are excluded from the bet gate.
+5. **NBA CDN egress.** `cdn.nba.com` returns HTTP 403 and `stats.nba.com` times out from GitHub runners, so official
+   finals, schedules, box scores and stat cuts cannot refresh there. Injury data, Kalshi data and charts are unaffected.
+   `desk-probe.yml` re-measures this weekly and commits the result to `data/probe.json`.
 
 ## Run locally
 

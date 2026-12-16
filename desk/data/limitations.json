@@ -107,8 +107,17 @@
       "impact": "First live proof happens in Actions, not locally.",
       "workaround": "Offline unit tests cover parsing, fees, models, ledger and gates; live verification is recorded in COORDINATION.md with run links.",
       "source": "https://docs.github.com/en/actions"
+    },
+    {
+      "tool": "NBA CDN (cdn.nba.com) and stats.nba.com",
+      "connected": "no",
+      "used_for": "Scoreboard, season schedule, box scores, team/player stat cuts.",
+      "limitation": "Both refuse the GitHub runner: cdn.nba.com returns HTTP 403 Access Denied for every user agent tried and stats.nba.com times out (measured 2026-12-16T07:17Z, stored in data/probe.json).",
+      "impact": "Ratings, projections and box-score settlement stay gated; only the one captured official final can be used until an allowed egress exists.",
+      "workaround": "The official injury page and its PDF host do answer, so injury data is live; the gate table names the blocked feeds instead of hiding them.",
+      "source": "desk/data/probe.json"
     }
   ],
-  "count": 12,
-  "generated_at": "2026-12-16T07:54:27Z"
+  "count": 13,
+  "generated_at": "2026-12-16T08:01:37Z"
 }
