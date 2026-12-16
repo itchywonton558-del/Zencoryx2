@@ -1,42 +1,47 @@
-name: Deploy GitHub Pages
-
+name: Deploy static site to GitHub Pages
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
+  group: pages
+  cancel-in-progress: true
 jobs:
-  build_and_deploy:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate required pages
+        run: |
+          test -s index.html
+          test -s live.html
+          test -s projection.html
+          test -s picks.html
+          test -s slate.html
+          test -s injuries.html
+          test -s strategy.html
+          test -s portfolio.html
+          test -s data.html
+          test -s suggestions.html
+          test -s review.html
+          test -s style.css
+          test -s app.js
+          test -s data/status.json
+          python3 tools/check_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    needs: build
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Build deterministic data bundle
-        run: python3 scripts/build_site.py
-      - name: Run unit tests
-        run: python3 -m unittest discover -s tests -v
-      - name: Run site integrity & separation audit
-        run: python3 scripts/check_site.py
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

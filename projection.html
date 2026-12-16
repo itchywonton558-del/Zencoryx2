@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Projection — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
+<title>Projection · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="projection.html" class="active">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="portfolio.html">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">SAFE TO PUBLISH · NO PICKS</p><h1>Projection board.</h1><p>Neutral estimate surface. <b>Headline = disagreement</b> between two independent estimators; any blend sits underneath. Home-court advantage is pinned to the measured home-win rate. Totals = possessions × points-per-possession.</p></section>
+<div class="banner" id="injury-banner">Loading injury-report freshness…</div>
+<p id="home-court" class="small">Home-court pinning loads from <code>data/projections.json</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Game / date</th><th>Estimator A<br>(net rating)</th><th>Estimator B<br>(point-diff)</th><th>DISAGREEMENT<br>(headline)</th><th>Blend (underneath)</th><th>Rest / B2B / 3-in-4 · Travel · Total</th><th>Provenance</th></tr></thead><tbody id="proj-rows"></tbody></table></div>
+<section class="grid">
+<article class="panel"><h2>Why disagreement first?</h2><p>A single blended rating hides model uncertainty. Publishing |A−B| as the primary signal lets a reader refuse fragile edges. The blend is display-only here; it earns weight only via out-of-sample log-loss on prior folds (Strategy Lab).</p></article>
+<article class="panel"><h2>Rotation availability column</h2><p>Rest/back-to-back/3-in-4 derive from the official schedule; travel miles use the sourced arena table (flagged approximate, F-11). Injuries & minutes redistribution live on <a href="injuries.html">Injuries & Minutes</a> with revision timestamps.</p></article></section>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
+never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script src="app.js"></script></body></html>
