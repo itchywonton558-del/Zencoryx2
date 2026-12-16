@@ -1,6 +1,6 @@
 {
   "starting_balance": 1000.0,
-  "balance": 998.2062,
+  "balance": 997.3377,
   "trades": [
     {
       "strategy_id": "SK5_FAV_LONGSHOT_CALIBRATION",
@@ -57,47 +57,76 @@
       "mode": "shadow-simulated",
       "prev_hash": "6220eaac9890446be95ff14c57f88809c72bb54fdfcdf7b5f75e603eb6007b20",
       "entry_hash": "89ee79f02a4433ecc5e95a277926e0504d5628a1dcd145e98fea37e4eb4db48b"
+    },
+    {
+      "strategy_id": "SK5_FAV_LONGSHOT_CALIBRATION",
+      "category": "single",
+      "ticker": "KXNBAGAME-26DEC16SACOKC-SAC",
+      "event_ticker": "KXNBAGAME-26DEC16SACOKC",
+      "market_title": "Sacramento wins",
+      "side": "no",
+      "contracts": 1,
+      "entry_price": 0.86,
+      "fee": 0.0085,
+      "cost": 0.8685,
+      "model_prob": 0.9709,
+      "ev_at_entry": 0.1024,
+      "signal_detail": {
+        "longshot_side": "yes",
+        "longshot_price": 0.15,
+        "fav_price": 0.86,
+        "hours_to_close": 56.71
+      },
+      "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+      "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC",
+      "quote_age_min": 0.7,
+      "entry_at": "2026-12-16T16:17:32.785889+00:00",
+      "status": "open",
+      "mode": "shadow-simulated",
+      "rule_version": "SK5-ADD-01",
+      "prev_hash": "89ee79f02a4433ecc5e95a277926e0504d5628a1dcd145e98fea37e4eb4db48b",
+      "entry_hash": "16aab72bdd654753b8f1f3448dfde748a0ed72d8b8ec7a0bd71dae3cb1a9210e"
     }
   ],
-  "chain_head": "89ee79f02a4433ecc5e95a277926e0504d5628a1dcd145e98fea37e4eb4db48b",
+  "chain_head": "16aab72bdd654753b8f1f3448dfde748a0ed72d8b8ec7a0bd71dae3cb1a9210e",
   "attempts": {
     "SK5_FAV_LONGSHOT_CALIBRATION": {
-      "evaluated": 4,
-      "traded": 2,
+      "evaluated": 7,
+      "traded": 3,
       "rejected": {
-        "open_position_exists": 2
+        "open_position_exists": 4
       }
     }
   },
   "note": "Simulated (shadow) trades against live Kalshi demo quotes. No orders are sent.",
-  "updated_at": "2026-12-16T15:58:56.366930+00:00",
+  "updated_at": "2026-12-16T16:17:32.786133+00:00",
   "quote_run": {
-    "quoted_at": "2026-12-16T15:58:56.366938+00:00",
+    "quoted_at": "2026-12-16T16:17:32.786136+00:00",
     "tickers": 58,
     "markets_ok": 58,
     "books_ok": 58,
     "signals": {
-      "SK5_FAV_LONGSHOT_CALIBRATION": 2
+      "SK5_FAV_LONGSHOT_CALIBRATION": 3
     },
-    "trade_prints_new": 425,
-    "trade_prints_duplicate": 1801,
-    "history_entries": 5217,
+    "trade_prints_new": 966,
+    "trade_prints_duplicate": 1344,
+    "history_entries": 6241,
     "latest_quotes": [
       {
         "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
         "status": "active",
-        "yes_bid": 0.38,
+        "yes_bid": 0.39,
         "yes_ask": 0.4,
         "result": "",
-        "sk2_imbalance": 0.1047
+        "sk2_imbalance": -0.0755
       },
       {
         "ticker": "KXNBAGAME-26DEC16CLEORL-ORL",
         "status": "active",
         "yes_bid": 0.6,
-        "yes_ask": 0.62,
+        "yes_ask": 0.61,
         "result": "",
-        "sk2_imbalance": -0.0514
+        "sk2_imbalance": -0.0299
       },
       {
         "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
@@ -105,15 +134,15 @@
         "yes_bid": 0.4,
         "yes_ask": 0.41,
         "result": "",
-        "sk2_imbalance": 0.0186
+        "sk2_imbalance": 0.0034
       },
       {
         "ticker": "KXNBAGAME-26DEC16GSWIND-IND",
         "status": "active",
-        "yes_bid": 0.6,
+        "yes_bid": 0.59,
         "yes_ask": 0.61,
         "result": "",
-        "sk2_imbalance": -0.0095
+        "sk2_imbalance": 0.0148
       },
       {
         "ticker": "KXNBAGAME-26DEC16LACCHA-LAC",
@@ -129,12 +158,12 @@
         "yes_bid": 0.57,
         "yes_ask": 0.6,
         "result": "",
-        "sk2_imbalance": 0.0078
+        "sk2_imbalance": 0.0228
       },
       {
         "ticker": "KXNBAGAME-26DEC16PHXDET-PHX",
         "status": "active",
-        "yes_bid": 0.35,
+        "yes_bid": 0.34,
         "yes_ask": 0.36,
         "result": "",
         "sk2_imbalance": 0.0
@@ -153,7 +182,7 @@
         "yes_bid": 0.17,
         "yes_ask": 0.18,
         "result": "",
-        "sk2_imbalance": -0.0645
+        "sk2_imbalance": -0.0048
       },
       {
         "ticker": "KXNBAGAME-26DEC16WASBOS-BOS",
@@ -161,7 +190,7 @@
         "yes_bid": 0.82,
         "yes_ask": 0.83,
         "result": "",
-        "sk2_imbalance": -0.0249
+        "sk2_imbalance": 0.0117
       },
       {
         "ticker": "KXNBAGAME-26DEC16DALBKN-DAL",
@@ -182,10 +211,10 @@
       {
         "ticker": "KXNBAGAME-26DEC16SASTOR-SAS",
         "status": "active",
-        "yes_bid": 0.47,
-        "yes_ask": 0.48,
+        "yes_bid": 0.48,
+        "yes_ask": 0.49,
         "result": "",
-        "sk2_imbalance": -0.0457
+        "sk2_imbalance": -0.1021
       },
       {
         "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
@@ -193,7 +222,7 @@
         "yes_bid": 0.51,
         "yes_ask": 0.52,
         "result": "",
-        "sk2_imbalance": 0.0513
+        "sk2_imbalance": 0.0301
       },
       {
         "ticker": "KXNBAGAME-26DEC16MIAMEM-MIA",
@@ -230,34 +259,34 @@
       {
         "ticker": "KXNBAGAME-26DEC16SACOKC-SAC",
         "status": "active",
-        "yes_bid": 0.15,
-        "yes_ask": 0.16,
+        "yes_bid": 0.14,
+        "yes_ask": 0.15,
         "result": "",
-        "sk2_imbalance": 0.0028
+        "sk2_imbalance": 0.0618
       },
       {
         "ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
         "status": "active",
         "yes_bid": 0.84,
-        "yes_ask": 0.85,
+        "yes_ask": 0.86,
         "result": "",
-        "sk2_imbalance": -0.0433
+        "sk2_imbalance": 0.0827
       },
       {
         "ticker": "KXNBAGAME-26DEC16UTACHI-UTA",
         "status": "active",
         "yes_bid": 0.49,
-        "yes_ask": 0.51,
+        "yes_ask": 0.5,
         "result": "",
-        "sk2_imbalance": 0.0
+        "sk2_imbalance": 0.0003
       },
       {
         "ticker": "KXNBAGAME-26DEC16UTACHI-CHI",
         "status": "active",
         "yes_bid": 0.49,
-        "yes_ask": 0.51,
+        "yes_ask": 0.5,
         "result": "",
-        "sk2_imbalance": 0.0
+        "sk2_imbalance": -0.0005
       },
       {
         "ticker": "KXNBAGAME-26DEC16MILHOU-MIL",
@@ -279,9 +308,9 @@
         "ticker": "KXNBAGAME-26DEC16LALMIN-LAL",
         "status": "active",
         "yes_bid": 0.41,
-        "yes_ask": 0.43,
+        "yes_ask": 0.44,
         "result": "",
-        "sk2_imbalance": 0.0
+        "sk2_imbalance": 0.0006
       },
       {
         "ticker": "KXNBAGAME-26DEC16LALMIN-MIN",
@@ -334,7 +363,7 @@
       {
         "ticker": "KXNBAGAME-26DEC18OKCCHA-CHA",
         "status": "active",
-        "yes_bid": 0.36,
+        "yes_bid": 0.35,
         "yes_ask": 0.37,
         "result": "",
         "sk2_imbalance": 0.0
@@ -438,8 +467,8 @@
       {
         "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
         "status": "active",
-        "yes_bid": 0.44,
-        "yes_ask": 0.47,
+        "yes_bid": 0.43,
+        "yes_ask": 0.46,
         "result": "",
         "sk2_imbalance": 0.0
       },
@@ -478,7 +507,7 @@
       {
         "ticker": "KXNBAGAME-26DEC18SACNOP-NOP",
         "status": "active",
-        "yes_bid": 0.68,
+        "yes_bid": 0.69,
         "yes_ask": 0.71,
         "result": "",
         "sk2_imbalance": 0.0
@@ -486,26 +515,26 @@
       {
         "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
         "status": "active",
-        "yes_bid": 0.59,
-        "yes_ask": 0.69,
+        "yes_bid": 0.61,
+        "yes_ask": 0.68,
         "result": "",
         "sk2_imbalance": 0.0
       },
       {
         "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
         "status": "active",
-        "yes_bid": 0.28,
-        "yes_ask": 0.38,
+        "yes_bid": 0.3,
+        "yes_ask": 0.36,
         "result": "",
         "sk2_imbalance": 0.0
       },
       {
         "ticker": "KXNBAGAME-26DEC19ORLATL-ORL",
         "status": "active",
-        "yes_bid": 0.45,
+        "yes_bid": 0.42,
         "yes_ask": 0.46,
         "result": "",
-        "sk2_imbalance": -0.1959
+        "sk2_imbalance": 0.0
       },
       {
         "ticker": "KXNBAGAME-26DEC19ORLATL-ATL",
@@ -542,8 +571,8 @@
       {
         "ticker": "KXNBAGAME-26DEC19LALDEN-DEN",
         "status": "active",
-        "yes_bid": 0.52,
-        "yes_ask": 0.55,
+        "yes_bid": 0.53,
+        "yes_ask": 0.56,
         "result": "",
         "sk2_imbalance": 0.0
       }
