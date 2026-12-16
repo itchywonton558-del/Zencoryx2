@@ -95,7 +95,7 @@ def _stats(trades: list[dict], min_n: int) -> dict:
         return base
     pnls = [t["pnl"] for t in trades]
     wins = sum(t["win"] for t in trades)
-    implied = mean(t["implied"] for t in trades)
+    implied = mean(t.get("implied", t.get("entry", t.get("price"))) for t in trades)
     gross = mean(t["pnl"] + t["fee"] for t in trades)
     net = mean(pnls)
     z = gates.binom_z(wins, n, implied)
@@ -103,7 +103,8 @@ def _stats(trades: list[dict], min_n: int) -> dict:
     boot = gates.bootstrap_mean_ci(pnls)
     _, tail = gates.time_split(pnls, 0.7)
     oos = mean(tail) if tail else None
-    luck = gates.luck_z([t["win"] - t["implied"] for t in trades])
+    luck = gates.luck_z([t["win"] - t.get("implied", t.get("entry", t.get("price")))
+                         for t in trades])
     return {"n": n, "net_roi": round(net, 4), "gross_roi": round(gross, 4),
             "z": round(z, 2) if z is not None else None,
             "oos_roi": round(oos, 4) if oos is not None else None,
@@ -149,11 +150,13 @@ def hz2(data: dict) -> dict:
     events: list[dict] = []
     xs: list[float] = []
     ys: list[float] = []
+    paper: list[dict] = []
     for tick, s in data["minute"].items():
         pts = s.get("points") or []
-        closes = [p[1] for p in pts]
-        if len(closes) < lb + fwd + 1:
+        if len(pts) < lb + fwd + 1:
             continue
+        closes = [p[1] for p in pts]
+        mids = [p[2] if p[2] is not None else p[1] for p in pts]
         hits = total = 0
         for i in range(lb, len(closes) - fwd):
             move = closes[i] - closes[i - lb]
@@ -165,6 +168,17 @@ def hz2(data: dict) -> dict:
                 hits += 1
             xs.append(move)
             ys.append(forward)
+            # paper trade: follow the move in the direction it points, exit fwd later
+            entry = mids[i]
+            exit_ = mids[i + fwd]
+            if move < 0:  # buy NO: price is 1 - mid
+                entry, exit_ = 1 - entry, 1 - exit_
+            fee = taker_fee_dollars(1, entry) + taker_fee_dollars(1, exit_)
+            pnl = (exit_ - entry) - fee
+            paper.append({"ticker": tick, "ts": pts[i][0], "side": "YES" if move > 0 else "NO",
+                          "entry": round(entry, 4), "exit": round(exit_, 4),
+                          "fee": round(fee, 4), "pnl": round(pnl, 4),
+                          "win": 1 if pnl > 0 else 0})
         if total:
             events.append({"ticker": tick, "event_ticker": s.get("event_ticker"),
                            "n": total, "hits": hits, "rate": hits / total})
@@ -173,6 +187,7 @@ def hz2(data: dict) -> dict:
     rate = hits / n if n else None
     z = gates.binom_z(hits, n, 0.5) if n else None
     ci = gates.binom_ci(hits, n) if n else None
+    ps = _stats(paper, MIN_N_Z2)
     corr = None
     if len(xs) > 2:
         mx, my = mean(xs), mean(ys)
@@ -183,20 +198,25 @@ def hz2(data: dict) -> dict:
     per_event = [{"ticker": e["ticker"], "n": e["n"], "rate": round(e["rate"], 3)}
                  for e in events]
     critique = gates.critique(
-        "H-Z2 sharp-move continuation", n=n, net_roi=None, z=z, oos_roi=None,
-        gross_roi=None, min_n=MIN_N_Z2, luck=None,
+        "H-Z2 sharp-move continuation", n=n, net_roi=ps["net_roi"], z=z,
+        oos_roi=ps["oos_roi"], gross_roi=ps["gross_roi"], min_n=MIN_N_Z2,
+        luck=ps["luck"],
         extra=[
             f"continuation rate = {rate:.4f}" if rate is not None else "no events",
             f"pearson(move, forward) = {corr}",
             f"events with a rate above 0.5: {sum(1 for e in events if e['rate'] > 0.5)}"
             f" of {len(events)}",
-            "this is a price-path test, not a funded strategy; fees are not applied",
+            f"paper follow-the-move trade: n={ps['n']}, net ROI/contract={ps['net_roi']}, "
+            f"bootstrap CI={ps['boot']} (entry/exit at the period mid, taker fees both sides)",
+            "the sign test and the tradability test are reported separately; a positive "
+            "hit rate alone is not published as an edge",
         ])
     return {"hypothesis": h, "n": n, "hits": hits,
             "rate": round(rate, 4) if rate is not None else None,
             "z": round(z, 2) if z is not None else None,
             "ci": [round(ci[0], 4), round(ci[1], 4)] if ci else None,
-            "corr": corr, "events": per_event, "critique": critique}
+            "corr": corr, "events": per_event, "paper_stats": ps, "trades": paper,
+            "critique": critique}
 
 
 # --------------------------------------------------------------------------------------------

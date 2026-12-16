@@ -246,6 +246,7 @@ def _result_table(hid: str, obj: dict) -> str:
 <tr><td>bootstrap 95% CI of net ROI</td><td>{s['boot']}</td><td>{c['boot']}</td></tr>
 </tbody></table>"""
     if hid == "H-Z2":
+        p = obj.get("paper_stats") or {}
         return f"""<table><tbody>
 <tr><td>sharp-move events</td><td>{obj['n']}</td></tr>
 <tr><td>continuation hits</td><td>{obj['hits']}</td></tr>
@@ -254,6 +255,10 @@ def _result_table(hid: str, obj: dict) -> str:
 <tr><td>binomial z vs 50%</td><td>{obj['z']}</td></tr>
 <tr><td>pearson(move, forward)</td><td>{obj['corr']}</td></tr>
 <tr><td>markets with rate &gt; 0.5</td><td>{sum(1 for e in obj['events'] if e['rate'] > 0.5)} of {len(obj['events'])}</td></tr>
+<tr><td>paper follow-the-move trades</td><td>{p.get('n')}</td></tr>
+<tr><td>paper net ROI/contract (after both fees)</td><td>{p.get('net_roi')}</td></tr>
+<tr><td>paper bootstrap 95% CI</td><td>{p.get('boot')}</td></tr>
+<tr><td>paper out-of-sample ROI/contract</td><td>{p.get('oos_roi')} (n={p.get('n_oos')})</td></tr>
 </tbody></table>"""
     if hid == "H-Z4":
         rows = ""
