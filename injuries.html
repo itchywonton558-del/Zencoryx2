@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Injury Reports, Diffs &amp; Player Logs — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a>
+        <a href="data.html">Data &amp; Arenas</a>
+<a href="nbaref/index.html">NBA Reference</a><a href="questions.html">Questions &amp; Answers</a>
+                <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Official Injury Reports, Revision Diff &amp; Game Logs</h1>
+        <p class="subtitle">
+          Every official NBA injury PDF snapshot is archived with SHA-256 checksum, revision timestamp, and retrieval timestamp.
+          Consecutive reports are diffed automatically for participation-status changes and spelling corrections.
+        </p>
+      </div>
+      <a class="btn" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">Official NBA Index ↗</a>
+    </div>
+
+    <div class="banner banner-info" id="revision-banner">
+      Loading official report revision &amp; retrieval timestamps…
+    </div>
+
+    <section class="panel">
+      <h2>Archived Snapshot Checksums &amp; Consecutive Diff Log</h2>
+      <p class="panel-desc">Shows exact diff from <code>12:00 AM ET</code> → <code>01:15 AM ET</code> → <code>01:30 AM ET</code> (Dec 16, 2026). 0 participation-status flips; 1 official PDF spelling correction caught automatically.</p>
+      <div class="table-wrap" style="margin-bottom:0.85rem">
+        <table>
+          <thead>
+            <tr>
+              <th>Snapshot File</th>
+              <th>Report Revision (ET)</th>
+              <th>Retrieved (UTC)</th>
+              <th class="num">Rows</th>
+              <th>SHA-256</th>
+              <th>Official PDF</th>
+            </tr>
+          </thead>
+          <tbody id="archive-tbody"><tr><td colspan="6">Loading archive…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="diff-cards"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Interactive Minutes Redistribution Explorer (Verified Dec 15 <code>SAS@CLE</code> Box Score)</h2>
+      <p class="panel-desc">
+        Explicit <strong>top-8 rotation share + replacement tier</strong> model capped at <strong>38.5 min/player</strong>, always summing to exactly <strong>240.0 team minutes</strong>.
+        Toggle players Out below to inspect live reallocation computed from the verified <a href="https://www.nba.com/game/sas-vs-cle-0022600366/box-score" target="_blank" rel="noopener">SAS@CLE box score ↗</a>.
+      </p>
+      <div class="controls">
+        <button class="team-toggle active" data-team="SAS">San Antonio Spurs (SAS)</button>
+        <button class="team-toggle" data-team="CLE">Cleveland Cavaliers (CLE)</button>
+        <span class="small" id="min-summary"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mark Out</th>
+              <th>Player</th>
+              <th>Tier</th>
+              <th class="num">Dec 15 Min</th>
+              <th class="num">Projected Min</th>
+              <th class="num">Δ Min</th>
+              <th class="num">Dec 15 PTS / REB / AST</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+          <tbody id="min-tbody"><tr><td colspan="8">Loading box score…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Full Dec 16–17 Injury Report (122 Verbatim Rows)</h2>
+      <div class="controls">
+        <input type="search" id="inj-search" placeholder="Search player, team, matchup, or reason…" style="min-width:260px" />
+        <select id="inj-status">
+          <option value="ALL">All statuses</option>
+          <option value="Out">Out</option>
+          <option value="Doubtful">Doubtful</option>
+          <option value="Questionable">Questionable</option>
+          <option value="Probable">Probable</option>
+          <option value="Available">Available</option>
+          <option value="NOT YET SUBMITTED">NOT YET SUBMITTED</option>
+        </select>
+        <label><input type="checkbox" id="inj-hide-gl" /> Hide G-League / Two-Way</label>
+        <span class="small" id="inj-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date / Tip ET</th>
+              <th>Matchup</th>
+              <th>Team</th>
+              <th>Player</th>
+              <th>Status</th>
+              <th>Official Reason</th>
+              <th>Official PDF</th>
+            </tr>
+          </thead>
+          <tbody id="inj-tbody"><tr><td colspan="7">Loading verbatim injury report…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2026-27 Top-14 PPG Leaders (Cross-Referenced to Dec 16 Report)</h2>
+      <p class="panel-desc">Coverage note: remaining injury-report players outside this Top-14 and Dec 15 <code>SAS@CLE</code> require scheduled <code>stats.nba.com</code> multi-game log ingestion. Unfetched cells (Austin Reaves AST / +/−) remain blank (<code>—</code>) and are never inferred.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Player</th>
+              <th>Team</th>
+              <th class="num">GP</th>
+              <th class="num">MPG</th>
+              <th class="num">PPG</th>
+              <th class="num">REB</th>
+              <th class="num">AST</th>
+              <th class="num">+/−</th>
+              <th>Dec 16 Status</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+          <tbody id="leaders-tbody"><tr><td colspan="11">Loading leaders…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Official NBA Injury Reports &amp; Box Scores · Revision &amp; retrieval timestamps shown explicitly · Unfetched fields kept blank.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let bundle = null;
+    let activeTeam = "SAS";
+    let outSet = { SAS: new Set(["Victor Wembanyama"]), CLE: new Set(["Donovan Mitchell"]) };
+
+    function statusBadge(s) {
+      if (s === "Out") return `<span class="badge badge-danger">Out</span>`;
+      if (s === "Doubtful") return `<span class="badge badge-bet">Doubtful</span>`;
+      if (s === "Questionable") return `<span class="badge badge-warn">Questionable</span>`;
+      if (s === "Probable") return `<span class="badge badge-info">Probable</span>`;
+      if (s === "Available") return `<span class="badge badge-proj">Available</span>`;
+      return `<span class="badge badge-neutral">NOT SUBMITTED</span>`;
+    }
+
+    function redistributeLocal(rows, outs, cap = 38.5, target = 240.0) {
+      const sorted = rows.slice().sort((a, b) => b.min_float - a.min_float);
+      const baseSum = sorted.reduce((acc, r) => acc + r.min_float, 0);
+      const scale = baseSum > 0 ? target / baseSum : 1;
+      const alloc = {};
+      const tier = {};
+      sorted.forEach((p, idx) => {
+        alloc[p.player] = p.min_float * scale;
+        tier[p.player] = idx < 8 ? "top8" : "replacement";
+      });
+      let vacated = 0;
+      Object.keys(alloc).forEach((n) => { if (outs.has(n)) { vacated += alloc[n]; alloc[n] = 0; } });
+      let rem = vacated;
+      while (rem > 1e-6) {
+        const elig = Object.keys(alloc).filter((n) => tier[n] === "top8" && !outs.has(n) && alloc[n] < cap - 1e-6);
+        if (!elig.length) break;
+        const wsum = elig.reduce((a, n) => a + Math.max(alloc[n], 1), 0);
+        let absorbed = 0;
+        elig.forEach((n) => {
+          const add = Math.min(rem * (Math.max(alloc[n], 1) / wsum), cap - alloc[n]);
+          alloc[n] += add; absorbed += add;
+        });
+        rem -= absorbed;
+        if (absorbed < 1e-6) break;
+      }
+      const replActive = Object.keys(alloc).filter((n) => tier[n] === "replacement" && !outs.has(n));
+      let synth = 0;
+      if (rem > 1e-6) {
+        if (replActive.length) replActive.forEach((n) => { alloc[n] += rem / replActive.length; });
+        else synth = rem;
+      }
+      return { vacated, total: Object.values(alloc).reduce((a, b) => a + b, 0) + synth, synth, sorted, alloc, tier, scale };
+    }
+
+    function renderMinutes() {
+      if (!bundle) return;
+      const teamRows = bundle.player_logs_sas_cle.filter((r) => r.team === activeTeam);
+      const outs = outSet[activeTeam];
+      const res = redistributeLocal(teamRows, outs);
+      document.getElementById("min-summary").textContent =
+        `Vacated: ${res.vacated.toFixed(2)} min · Total allocated: ${res.total.toFixed(2)} / 240.00 min · Cap: 38.5 min`;
+      const html = res.sorted.map((p) => {
+        const base = p.min_float * res.scale;
+        const proj = res.alloc[p.player];
+        const delta = proj - base;
+        return `
+          <tr class="${outs.has(p.player) ? 'row-out' : ''}">
+            <td><input type="checkbox" class="out-chk" data-player="${NBALab.esc(p.player)}" ${outs.has(p.player) ? 'checked' : ''} /></td>
+            <td><strong>${NBALab.esc(p.player)}</strong></td>
+            <td>${res.tier[p.player] === 'top8' ? '<span class="badge badge-info">Top-8</span>' : '<span class="badge badge-neutral">Repl</span>'}</td>
+            <td class="num mono">${base.toFixed(2)}</td>
+            <td class="num mono"><strong>${proj.toFixed(2)}</strong></td>
+            <td class="num mono ${delta > 0.05 ? 'pos' : (delta < -0.05 ? 'neg' : '')}">${NBALab.numFmt(delta, 2, true)}</td>
+            <td class="num mono">${p.pts} / ${p.reb} / ${p.ast}</td>
+            <td>${NBALab.srcLink(p.source_url, "Box Score")}</td>
+          </tr>`;
+      });
+      if (res.synth > 0.01) {
+        html.push(`<tr><td>—</td><td><em>Replacement Pool (overflow)</em></td><td><span class="badge badge-neutral">Repl</span></td><td class="num">0.00</td><td class="num mono"><strong>${res.synth.toFixed(2)}</strong></td><td class="num pos">+${res.synth.toFixed(2)}</td><td class="num">—</td><td>${NBALab.srcLink(teamRows[0].source_url, "Box Score")}</td></tr>`);
+      }
+      document.getElementById("min-tbody").innerHTML = html.join("");
+      document.querySelectorAll(".out-chk").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          if (chk.checked) outs.add(chk.dataset.player); else outs.delete(chk.dataset.player);
+          renderMinutes();
+        });
+      });
+    }
+
+    function renderInjuries() {
+      if (!bundle) return;
+      const q = document.getElementById("inj-search").value.trim().toLowerCase();
+      const st = document.getElementById("inj-status").value;
+      const hideGL = document.getElementById("inj-hide-gl").checked;
+      const pdfUrl = bundle.injury_latest.source_url;
+      const filtered = bundle.injury_latest.entries.filter((e) => {
+        if (st !== "ALL" && e.status !== st) return false;
+        if (hideGL && /G League/i.test(e.reason || "")) return false;
+        if (q) {
+          const hay = `${e.player || ""} ${e.team} ${e.matchup} ${e.reason || ""} ${e.status}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("inj-count").textContent = `Showing ${filtered.length} of ${bundle.injury_latest.entries.length} rows`;
+      document.getElementById("inj-tbody").innerHTML = filtered.map((e) => `
+        <tr class="${e.status === 'NOT YET SUBMITTED' ? 'row-flagged' : ''}">
+          <td>${NBALab.esc(e.date)}<span class="subtext">${NBALab.esc(e.tip_et)} ET</span></td>
+          <td class="mono">${NBALab.esc(e.matchup)}</td>
+          <td><strong>${NBALab.esc(e.team)}</strong></td>
+          <td>${NBALab.esc(e.player || "— (Team submission)")}</td>
+          <td>${statusBadge(e.status)}</td>
+          <td class="small">${NBALab.esc(e.reason)}</td>
+          <td>${NBALab.srcLink(pdfUrl, "NBA PDF")}</td>
+        </tr>`).join("");
+    }
+
+    NBALab.loadBundle().then((b) => {
+      bundle = b;
+      const diff = b.injury_diff;
+      document.getElementById("revision-banner").innerHTML =
+        `<strong>OFFICIAL REPORT REVISION:</strong> <code>${NBALab.esc(diff.latest_revision_et)}</code> (Dec 16, 2026 01:30 AM ET) &nbsp;|&nbsp; ` +
+        `<strong>RETRIEVED AT:</strong> <code>${NBALab.esc(diff.latest_retrieved_at_utc)}</code> &nbsp;|&nbsp; ` +
+        `<strong>ARCHIVED SNAPSHOTS:</strong> ${diff.snapshot_count} · ${NBALab.srcLink(diff.latest_source_url, "Latest Official PDF")}`;
+
+      document.getElementById("archive-tbody").innerHTML = diff.archive.map((a) => `
+        <tr>
+          <td class="mono small">${NBALab.esc(a.filename)}</td>
+          <td class="mono small">${NBALab.esc(a.report_revision_et)}</td>
+          <td class="mono small">${NBALab.esc(a.retrieved_at_utc)}</td>
+          <td class="num">${a.row_count}</td>
+          <td class="mono small" title="${NBALab.esc(a.sha256)}">${NBALab.esc(a.sha256.slice(0, 14))}…</td>
+          <td>${NBALab.srcLink(a.source_url, "PDF")}</td>
+        </tr>`).join("");
+
+      document.getElementById("diff-cards").innerHTML = diff.consecutive_diffs.map((d) => {
+        const typos = d.name_corrections.map((c) =>
+          `<li><span class="badge badge-warn">SPELLING FIX</span> <strong>${NBALab.esc(c.team)}</strong>: <code>${NBALab.esc(c.from_player)}</code> → <code>${NBALab.esc(c.to_player)}</code> (similarity ${(c.similarity*100).toFixed(1)}%, status unchanged: ${NBALab.esc(c.status)})</li>`
+        ).join("");
+        return `<details open>
+          <summary><code>${NBALab.esc(d.from_revision_et)}</code> → <code>${NBALab.esc(d.to_revision_et)}</code> — ${d.total_status_changes} status changes, ${d.name_corrections.length} spelling fixes</summary>
+          <ul class="clean">${typos || '<li>Identical rows — 0 participation-status, reason, or name changes.</li>'}</ul>
+        </details>`;
+      }).join("");
+
+      document.getElementById("leaders-tbody").innerHTML = b.season_leaders_top14.map((p) => `
+        <tr>
+          <td class="num">${p.rank}</td>
+          <td><strong>${NBALab.esc(p.player)}</strong></td>
+          <td>${NBALab.esc(p.team)}</td>
+          <td class="num">${p.gp}</td>
+          <td class="num">${NBALab.numFmt(p.mpg, 1)}</td>
+          <td class="num"><strong>${NBALab.numFmt(p.pts, 1)}</strong></td>
+          <td class="num">${NBALab.numFmt(p.reb, 1)}</td>
+          <td class="num">${NBALab.numFmt(p.ast, 1)}</td>
+          <td class="num">${NBALab.numFmt(p.plus_minus, 1, true)}</td>
+          <td class="small">${NBALab.esc(p.injury_report_2026_12_16)}</td>
+          <td>${NBALab.srcLink(p.source_url, "NBA Players")}</td>
+        </tr>`).join("");
+
+      renderMinutes();
+      renderInjuries();
+    });
+
+    document.querySelectorAll(".team-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".team-toggle").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTeam = btn.dataset.team;
+        renderMinutes();
+      });
+    });
+    ["inj-search", "inj-status", "inj-hide-gl"].forEach((id) =>
+      document.getElementById(id).addEventListener("input", renderInjuries)
+    );
+  </script>
+</body>
+</html>

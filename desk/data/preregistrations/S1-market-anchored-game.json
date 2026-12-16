@@ -1,0 +1,18 @@
+{
+  "strategy_id": "S1-market-anchored-game",
+  "name": "Market-anchored game winner",
+  "hypothesis": "A two-estimator projection blended with the executable price at a weight measured by out-of-sample log-loss beats the price alone on held-out slates.",
+  "signal": "blend(p_estimator_A, p_estimator_B, executable_implied) where blend weight is fitted on prior folds",
+  "thresholds": {
+    "min_edge": 0.03,
+    "max_spread_cents": 6,
+    "min_depth_contracts": 20
+  },
+  "universe": "KXNBAGAME markets on the rolling slate, moneyline legs only",
+  "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+  "decision_time": "T-60 minutes to tip, using only data retrieved before that time",
+  "model_version": "2026.12.16-1",
+  "frozen_at": "2026-12-16T07:09:45Z",
+  "notes": "Frozen before the first simulated bet. Any change requires a new strategy id.",
+  "hash": "d590749028cc22d113b3a21670b5d94d5ca0963c98b27c14c37a397fc61ac320"
+}

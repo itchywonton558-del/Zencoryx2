@@ -12,15 +12,11 @@ sys.path.insert(0, str(ROOT / "src"))
 
 # ---------------------------------------------------------------- kalshi
 def test_ed25519_signing_roundtrip():
-    from zencoryx.kalshi.auth import auth_headers, load_private_key, sign_request
-    pem = """-----BEGIN PRIVATE KEY-----
-MC4CAQAwBQYDK2VwBCIEIP2Rm1lblICPJxVnMHt/g/CPsKZLDO0WS7xqCS4kCXkq
------END PRIVATE KEY-----"""
-    # the supplied demo key is a seed-form PKCS8; if it parses, signing works
-    try:
-        key = load_private_key(pem)
-    except Exception:
-        pytest.skip("supplied demo key format not parseable offline")
+    # throwaway key generated in-test; real credentials never enter the repo
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import \
+        Ed25519PrivateKey
+    from zencoryx.kalshi.auth import auth_headers, sign_request
+    key = Ed25519PrivateKey.generate()
     ts = "2026-12-16T00:00:00Z"
     sig = sign_request(key, ts, "GET", "/markets?limit=1", "")
     h = auth_headers("kid", key, "GET", "/markets?limit=1", "", ts=ts)

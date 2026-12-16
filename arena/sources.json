@@ -1,0 +1,86 @@
+{
+  "audit_date": "2026-12-16",
+  "audit_window_utc": "2026-12-16T06:55:00Z/2026-12-16T07:28:26Z",
+  "audit_method": "Official NBA pages and Kalshi demo REST payloads were read through Arena's web fetch; exact values below were transcribed from those responses. The audit window is not an official source update time. Existing repository JSON is not treated as independently verified unless explicitly identified.",
+  "official": {
+    "schedule": "https://www.nba.com/schedule",
+    "standings": "https://www.nba.com/standings",
+    "traditional": "https://www.nba.com/stats/teams/traditional?Season=2026-27",
+    "opponent": "https://www.nba.com/stats/teams/opponent?Season=2026-27",
+    "advanced": "https://www.nba.com/stats/teams/advanced?Season=2026-27",
+    "injuries": "https://www.nba.com/players/injury-report",
+    "kalshi_docs": "https://docs.kalshi.com/",
+    "kalshi_fees": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "kalshi_keys": "https://docs.kalshi.com/getting_started/api_keys",
+    "kalshi_environments": "https://docs.kalshi.com/getting_started/api_environments",
+    "kalshi_websockets": "https://docs.kalshi.com/getting_started/quick_start_websockets",
+    "canvas": "https://pro.kalshi.com/canvas",
+    "github_pages": "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages",
+    "github_secrets": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+  },
+  "finals": [
+    {"game_id":"0022600357","date":"2026-12-14","away":"PHI","home":"ORL","status":"FINAL","quarters_away":[29,23,23,26],"quarters_home":[34,34,33,32],"final_away":101,"final_home":133,"source_url":"https://www.nba.com/game/phi-vs-orl-0022600357","gamebook":"https://statsdmz.nba.com/pdfs/20261214/20261214_PHIORL_book.pdf"},
+    {"game_id":"0022600358","date":"2026-12-14","away":"WAS","home":"BOS","status":"FINAL","quarters_away":[22,25,29,27],"quarters_home":[40,31,33,30],"final_away":103,"final_home":134,"source_url":"https://www.nba.com/game/was-vs-bos-0022600358","gamebook":"https://statsdmz.nba.com/pdfs/20261214/20261214_WASBOS_book.pdf"},
+    {"game_id":"0022600364","date":"2026-12-14","away":"MIN","home":"UTA","status":"FINAL","quarters_away":[35,26,27,31],"quarters_home":[23,19,37,36],"final_away":119,"final_home":115,"source_url":"https://www.nba.com/game/min-vs-uta-0022600364","gamebook":"https://statsdmz.nba.com/pdfs/20261214/20261214_MINUTA_book.pdf"},
+    {"game_id":"0022600365","date":"2026-12-14","away":"NOP","home":"LAL","status":"FINAL","quarters_away":[30,25,26,22],"quarters_home":[28,29,22,32],"final_away":103,"final_home":111,"source_url":"https://www.nba.com/game/nop-vs-lal-0022600365","gamebook":"https://statsdmz.nba.com/pdfs/20261214/20261214_NOPLAL_book.pdf"},
+    {"game_id":"0022600366","date":"2026-12-15","away":"SAS","home":"CLE","status":"FINAL","quarters_away":[34,31,24,28],"quarters_home":[34,25,28,26],"final_away":117,"final_home":113,"source_url":"https://www.nba.com/game/sas-vs-cle-0022600366","gamebook":"https://statsdmz.nba.com/pdfs/20261215/20261215_SASCLE_book.pdf","note":"The NBA game page explicitly corrects the AP recap from 29 to 19 Wembanyama fourth-quarter points; its official team quarter linescore is the settlement authority."},
+    {"game_id":"0022600367","date":"2026-12-15","away":"DEN","home":"POR","status":"FINAL","quarters_away":[24,32,34,30],"quarters_home":[26,19,28,38],"final_away":120,"final_home":111,"source_url":"https://www.nba.com/game/den-vs-por-0022600367","gamebook":"https://statsdmz.nba.com/pdfs/20261215/20261215_DENPOR_book.pdf","cdn_url":"https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600367.json","official_response_time":"2026-12-16T01:59:55.087022Z","note":"The earlier shared snapshot still showed Q4 2:45. The NBA game page and CDN box score independently show FINAL in this audit; the CDN response timestamp is the upstream value, not the audit time."}
+  ],
+  "schedule_examples": [
+    {"game_id":"0022600380","date":"2026-12-16","away":"LAL","home":"MIN","tip_et":"21:30","tip_utc":"2026-12-17T02:30:00Z","source_url":"https://www.nba.com/game/lal-vs-min-0022600380"},
+    {"game_id":"0022600399","date":"2026-12-19","away":"LAL","home":"DEN","tip_et":"21:00","tip_utc":"2026-12-20T02:00:00Z","source_url":"https://www.nba.com/game/lal-vs-den-0022600399"}
+  ],
+  "team_stats": [
+    {"team":"BOS","gp":26,"w":18,"l":8,"off_rtg":115.9,"def_rtg":106.0,"pace":96.56,"source_url":"https://www.nba.com/stats/teams/advanced?Season=2026-27"},
+    {"team":"LAL","gp":25,"w":19,"l":6,"off_rtg":117.6,"def_rtg":111.9,"pace":99.29,"source_url":"https://www.nba.com/stats/teams/advanced?Season=2026-27"},
+    {"team":"MIN","gp":27,"w":20,"l":7,"off_rtg":115.0,"def_rtg":106.4,"pace":100.39,"source_url":"https://www.nba.com/stats/teams/advanced?Season=2026-27"},
+    {"team":"PHI","gp":27,"w":18,"l":9,"off_rtg":112.6,"def_rtg":113.9,"pace":98.72,"source_url":"https://www.nba.com/stats/teams/advanced?Season=2026-27"},
+    {"team":"SAS","gp":27,"w":22,"l":5,"off_rtg":117.7,"def_rtg":107.4,"pace":98.83,"source_url":"https://www.nba.com/stats/teams/advanced?Season=2026-27"},
+    {"team":"DEN","gp":23,"w":13,"l":10,"off_rtg":115.5,"def_rtg":116.6,"pace":98.82,"source_url":"https://www.nba.com/stats/teams/advanced?Season=2026-27"}
+  ],
+  "injury_reports": [
+    {"revision_et":"2026-12-16T00:00:00-05:00","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf","upstream_json":"data/injury_reports/Injury-Report_2026-12-16_12_00AM.json"},
+    {"revision_et":"2026-12-16T00:15:00-05:00","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_15AM.pdf","upstream_json":null},
+    {"revision_et":"2026-12-16T00:30:00-05:00","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_30AM.pdf","upstream_json":null},
+    {"revision_et":"2026-12-16T00:45:00-05:00","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_45AM.pdf","upstream_json":null},
+    {"revision_et":"2026-12-16T01:00:00-05:00","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_00AM.pdf","upstream_json":null},
+    {"revision_et":"2026-12-16T01:15:00-05:00","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf","upstream_json":"data/injury_reports/Injury-Report_2026-12-16_01_15AM.json"},
+    {"revision_et":"2026-12-16T01:30:00-05:00","url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf","upstream_json":"data/injury_reports/Injury-Report_2026-12-16_01_30AM.json"}
+  ],
+  "injury_examples": [
+    {"team":"GSW","player":"Green, Draymond","status":"Questionable","reason":"Injury/Illness - Right Shoulder Impingement","source_url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"team":"ORL","player":"Banchero, Paolo","status":"Out","reason":"Injury/Illness - Right High Ankle Sprain","source_url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"team":"DET","player":"Duren, Jalen","status":"Questionable","reason":"Injury/Illness - Right Hamstring Strain, Left Ankle Sprain","source_url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"team":"LAL","player":"Doncic, Luka","status":"Questionable","reason":"Injury/Illness - Right Calf Contusion","source_url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"team":"CLE","player":null,"status":"NOT YET SUBMITTED","reason":null,"source_url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"team":"SAS","player":null,"status":"NOT YET SUBMITTED","reason":null,"source_url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"}
+  ],
+  "player_logs": [
+    {"player":"Luka Dončić","team":"LAL","date":"2026-12-06","opponent":"OKC","minutes":37,"points":27,"rebounds":10,"assists":8,"source_url":"https://www.nba.com/stats/player/1629029/boxscores","injury_source":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"player":"Luka Dončić","team":"LAL","date":"2026-12-02","opponent":"NOP","minutes":38,"points":45,"rebounds":12,"assists":11,"source_url":"https://www.nba.com/stats/player/1629029/boxscores","injury_source":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"player":"Paolo Banchero","team":"ORL","date":"2026-10-23","opponent":"MIN","minutes":26,"points":14,"rebounds":6,"assists":5,"source_url":"https://www.nba.com/stats/player/1631094/boxscores","injury_source":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"player":"Paolo Banchero","team":"ORL","date":"2026-10-21","opponent":"ATL","minutes":41,"points":35,"rebounds":7,"assists":10,"source_url":"https://www.nba.com/stats/player/1631094/boxscores","injury_source":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"player":"Anthony Edwards","team":"MIN","date":"2026-10-26","opponent":"CLE","minutes":41,"points":47,"rebounds":4,"assists":4,"source_url":"https://www.nba.com/stats/player/1630162/boxscores","injury_source":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"},
+    {"player":"Anthony Edwards","team":"MIN","date":"2026-10-25","opponent":"TOR","minutes":28,"points":26,"rebounds":1,"assists":3,"source_url":"https://www.nba.com/stats/player/1630162/boxscores","injury_source":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"}
+  ],
+  "market": {
+    "ticker":"KXNBAGAME-26DEC16LALMIN-LAL","event":"KXNBAGAME-26DEC16LALMIN","environment":"demo","market_url":"https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL","event_url":"https://external-api.demo.kalshi.co/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16LALMIN&status=open&limit=100","book_url":"https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL/orderbook","updated_time":"2026-12-13T03:06:03.221651Z","occurrence_datetime":"2026-12-17T05:30:00Z","close_time":"2026-12-19T02:30:00Z","status":"active","result":"","last_price":"0.4400","previous_price":"0.4700","yes_bid":"0.4200","yes_ask":"0.4400","no_bid":"0.5600","no_ask":"0.5800","yes_bid_size":"281.96","yes_ask_size":"254.96","rules":"If Los Angeles L wins the Los Angeles L vs Minnesota Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.","book":{"yes":[["0.4000","281.96"],["0.4100","282.96"],["0.4200","281.96"]],"no":[["0.5400","281.96"],["0.5500","282.96"],["0.5600","254.96"]]},"book_timestamp":null,"executable":false,"exclusion":"Demo occurrence is 05:30Z versus NBA 02:30Z (a 3-hour discrepancy) for the Dec 16 LAL@MIN game. The public quote is stale; there is no authenticated account, no confirmed market-to-NBA mapping for execution, and no closing line. Do not use this quote as a trading signal."
+  },
+  "review": [
+    {"id":"A-01","severity":"critical","title":"Exposed Kalshi demo key","detail":"The key pasted into chat is treated as compromised. No signing material was stored or used. Rotate it before any authenticated use; replacement belongs in GitHub Actions secrets. This cockpit never places a live or demo order.","source_url":"https://docs.kalshi.com/getting_started/api_keys","action":"Rotate the credential; keep authenticated account reads and execution off until a replacement is securely configured."},
+    {"id":"A-02","severity":"high","title":"Demo occurrence and NBA tip disagree","detail":"Kalshi demo occurrence 05:30Z vs official NBA 02:30Z on Dec 17 for LAL@MIN (three hours). The quote is not executable and is not treated as a mapped market for a strategy.","source_url":"https://www.nba.com/game/lal-vs-min-0022600380","extra_source":"https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL","action":"Do not infer the corrected time; use a verified mapping and synchronized schedule before execution."},
+    {"id":"A-03","severity":"high","title":"Injury archive is incomplete","detail":"Seven timestamped PDFs were linked by the NBA at audit time; existing repository JSON transcriptions cover 12:00, 01:15 and 01:30 ET only. No raw PDF bytes were verified or archived by this cockpit. The four intervening reports were viewed through the official fetch tool but are not stored as binary PDFs; no complete consecutive diff is claimed.","source_url":"https://www.nba.com/players/injury-report","action":"Archive all linked PDF bytes with SHA-256 and compute every consecutive diff; do not infer missing revisions."},
+    {"id":"A-04","severity":"high","title":"Market history and authenticated account unavailable","detail":"No timestamped price history, live WebSocket feed, closing market prior, demo balance, fills, orders or positions were independently verified. The static public quote is stale and a single point cannot demonstrate a $0.10 move.","source_url":"https://docs.kalshi.com/getting_started/quick_start_websockets","extra_source":"https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL","action":"Keep account fields blank and execution locked; collect timestamped history and sourced context before annotating moves."},
+    {"id":"A-05","severity":"medium","title":"Shared data conflicts: final and balance labels","detail":"The shared data/game_results.json and site bundle were stale for DEN@POR and still labeled it IN_PROGRESS; official NBA now shows FINAL 120–111 with quarter sums matching. The shared paper balance is a configured local seed, not an observed Kalshi balance; the shared engine's luck gate and backtest artifacts are not independently validated here.","source_url":"https://www.nba.com/game/den-vs-por-0022600367","extra_source":"https://docs.kalshi.com/getting_started/api_environments","action":"Update shared artifacts during final integration and label the seed explicitly; do not present it as account evidence."},
+    {"id":"A-06","severity":"medium","title":"Official injury text extraction differs","detail":"The official PDF extraction in this audit showed Bogojlub at 01:15/01:30 ET while the earlier shared transcription records Bogoljub and the 12:15–01:00 PDFs rendered Bogoljub. Preserve both observations and review the raw PDFs; no status change is inferred.","source_url":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf","extra_source":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_15AM.pdf","action":"Recheck the raw PDF and record a sourced diff rather than normalizing names silently."},
+    {"id":"A-07","severity":"medium","title":"Arena travel and complete player logs not independently verified","detail":"The independent audit captured six team-stat examples, sampled official injury rows and six player-log rows for three injury-listed players, not a complete player-log history or arena-coordinate dataset. The shared projection model reports its own methods; this cockpit does not certify them.","source_url":"https://www.nba.com/stats/teams/advanced?Season=2026-27","extra_source":"https://www.nba.com/players/injury-report","action":"Independently source arena coordinates and each injury-listed player's logs before enabling rotation-dependent picks."}
+  ],
+  "integrations": [
+    {"name":"Vercel","status":"Not used / GitHub-only","detail":"Connector was enabled for availability inspection only. No Vercel project, deployment or operation was used; unrelated projects were not touched.","source_url":"https://vercel.com/docs"},
+    {"name":"Supabase","status":"Disconnected / not used","detail":"Connector availability returned disconnected; no database or service was used. GitHub is the implementation and publication surface.","source_url":"https://supabase.com/docs"},
+    {"name":"Linear","status":"Disconnected / not used","detail":"Connector availability returned disconnected; coordination stays in GitHub and COORDINATION.md.","source_url":"https://linear.app/docs"},
+    {"name":"Notion","status":"Disconnected / not used","detail":"Connector availability returned disconnected; no page or database was accessed.","source_url":"https://www.notion.com/help"},
+    {"name":"Google Docs","status":"Disconnected / not used","detail":"Connector availability returned disconnected; no documents were created or read.","source_url":"https://developers.google.com/workspace/docs/api/how-tos/overview"},
+    {"name":"Google Sheets","status":"Disconnected / not used","detail":"Connector availability returned disconnected; no spreadsheet was created or read.","source_url":"https://developers.google.com/workspace/sheets/api/guides/concepts"}
+  ]
+}

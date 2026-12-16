@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist"
+DIST = ROOT / "zencoryx"
 
 # domains every external link must belong to (official sources only)
 ALLOWED = {
@@ -40,7 +40,7 @@ TABLE_RE = re.compile(r'<table class="data">(.*?)</table>', re.S)
 def check() -> list[str]:
     problems: list[str] = []
     if not DIST.exists():
-        return ["dist/ missing — run tools/build_site.py first"]
+        return ["dist/ missing — run tools/build_zencoryx_site.py first"]
     pages = sorted(DIST.glob("*.html"))
     if not pages:
         return ["no pages in dist/"]

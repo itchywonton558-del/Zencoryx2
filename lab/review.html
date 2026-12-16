@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Discrepancies, Security &amp; Review Queue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Review Queue — Cross-Source Discrepancies &amp; Security</h1>
+      <p>Every anomaly, typo, rename conflict, incomplete feed, and security blocker surfaced during verification (<code>REV-01</code>–<code>REV-12</code>), with direct primary-source evidence and fail-closed owners.</p>
+    </div>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>REV-01 Security Remediation Checklist (Kalshi Demo Key)</h2>
+        <span class="badge b-rose">ACTION REQUIRED BY USER</span>
+      </div>
+      <ol class="small muted" style="margin:0;padding-left:18px">
+        <li>Log into the Kalshi Demo portal and <strong>revoke/delete</strong> the Ed25519 API key that was pasted into chat.</li>
+        <li>Generate a fresh Demo Ed25519 key pair locally (never paste private keys into chat or commit them to Git).</li>
+        <li>Store <code>KALSHI_KEY_ID</code> and <code>KALSHI_PRIVATE_KEY_PEM</code> strictly in GitHub Actions Secrets / local environment variables (note: <code>gh secret list</code> returned HTTP 403 in this sandbox — user must add secrets via GitHub Repo Settings).</li>
+        <li>Verify <code>scripts/check_site.py</code> passes with <strong>0 secret hits</strong> on every push.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Flagged Items (<span id="rev-count"></span>)</h2>
+        <div class="seg" id="sev-filter">
+          <button data-s="ALL" class="active">All</button>
+          <button data-s="CRITICAL">Critical</button>
+          <button data-s="HIGH">High</button>
+          <button data-s="MEDIUM">Medium</button>
+          <button data-s="LOW">Low / Info</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Severity</th><th>Status</th><th>Title &amp; Evidence</th><th>Action Required</th><th>Sources</th></tr>
+          </thead>
+          <tbody id="rev-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("review.html");
+    const D = window.ZENCORYX_DATA;
+    const items = D.review_items.items || [];
+    let sev = "ALL";
+    function render() {
+      const list = items.filter(r => {
+        if (sev === "ALL") return true;
+        if (sev === "LOW") return r.severity === "LOW" || r.severity === "INFO";
+        return r.severity === sev;
+      });
+      document.getElementById("rev-count").textContent = list.length;
+      document.getElementById("rev-tbody").innerHTML = list.map(r => `<tr class="${r.severity==="CRITICAL"?"row-alert":(r.severity==="HIGH"?"row-warn":"")}">
+        <td class="mono small"><strong>${ZUI.esc(r.id)}</strong></td>
+        <td>${ZUI.sevBadge(r.severity)}</td>
+        <td>${ZUI.statusBadge(r.status || "open")}</td>
+        <td class="small"><strong>${ZUI.esc(r.question)}</strong> <span class="badge b-slate">${ZUI.esc(r.category || "")}</span><div class="xsmall muted mt-1">${ZUI.esc(r.why || "")}</div></td>
+        <td class="xsmall">${ZUI.esc(r.resolution || "")}</td>
+        <td>${r.source_url ? ZUI.srcLink(r.source_url, "ref") : '<span class="dim">—</span>'}</td>
+      </tr>`).join("");
+    }
+    document.querySelectorAll("#sev-filter button").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#sev-filter button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); sev = b.getAttribute("data-s"); render();
+    }));
+    render();
+  </script>
+</body>
+</html>

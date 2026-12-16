@@ -1,0 +1,24 @@
+{
+  "strategy_id": "STRAT-002",
+  "version": "1.0.0",
+  "name": "Schedule Fatigue & Travel Asymmetry (B2B / 3-in-4 / Haversine)",
+  "category": "single",
+  "frozen_utc": "2026-12-16T06:58:00Z",
+  "status": "frozen_pre_bet",
+  "universe": "NBA 2026-27 regular-season Kalshi KXNBAGAME single-game winner markets featuring a verified rest asymmetry (one team on 0 days rest / B2B or 3-in-4, opponent >= 1 day rest and not 3-in-4).",
+  "signal": "Schedule-derived rest differential (rest_days, B2B, 3-in-4) plus great-circle Haversine travel distance from sourced 30-arena coordinates, evaluated as incremental feature delta on top of market-anchored prior. Requires both teams' injury reports to be submitted before entry so rest/B2B is not confounded by late scratch announcements.",
+  "thresholds": {
+    "min_rest_delta_days": 1,
+    "min_travel_miles_for_long_haul": 1200,
+    "max_estimator_disagreement": 0.08,
+    "min_edge_over_ask_after_fees": 0.035,
+    "max_team_luck_abs_z": 1.96,
+    "require_b2b_injury_report_submitted": true,
+    "min_oos_sample_bets": 100,
+    "min_walk_forward_folds": 5,
+    "fdr_alpha": 0.05
+  },
+  "settlement_rule": "Official NBA.com final score (game_status == 3) required before settlement stamp is written; Kalshi demo finalized status is ignored unless corroborated by official NBA final.",
+  "sizing_rule": "Paper/demo flat 1.0% unit sizing during gate testing; zero live capital.",
+  "source_url": "https://www.nba.com/schedule"
+}

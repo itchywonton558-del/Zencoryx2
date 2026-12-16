@@ -1,0 +1,113 @@
+{
+  "suggestions": [
+    {
+      "id": "SG1",
+      "area": "Dashboard",
+      "suggestion": "Add a per-event drawer that overlays the moneyline series for both sides on one time axis, so a jump on one leg is visible against its complement.",
+      "why": "Binary complements must sum to one; two separate charts hide arbitrage and stale-quote windows.",
+      "effort": "medium",
+      "status": "proposed"
+    },
+    {
+      "id": "SG2",
+      "area": "Signals",
+      "suggestion": "Attach an event-cause strip under each jump >= $0.10: latest official scoreboard state, latest injury report, and the Kalshi Canvas event link.",
+      "why": "A price jump without context cannot be attributed; the strip keeps attribution honest by listing candidate context rather than asserting a cause.",
+      "effort": "low",
+      "status": "implemented (candidate context only)"
+    },
+    {
+      "id": "SG3",
+      "area": "Data",
+      "suggestion": "Store every injury PDF revision locally with its hash and diff consecutive reports, then publish a timeline of status changes per player.",
+      "why": "Availability is the largest single driver of NBA prices; the diff is the tradeable fact.",
+      "effort": "medium",
+      "status": "implemented (index + hash + diff scaffold)"
+    },
+    {
+      "id": "SG4",
+      "area": "Model",
+      "suggestion": "Publish the two estimators side by side and show the blend underneath, with the blend weight printed as a measured number.",
+      "why": "A single blended rating hides model disagreement, which is the honest confidence signal.",
+      "effort": "low",
+      "status": "implemented"
+    },
+    {
+      "id": "SG5",
+      "area": "Risk",
+      "suggestion": "Cap total exposure per game at one unit so a single bad injury headline cannot hit several correlated positions at once.",
+      "why": "Moneyline and totals on the same game are highly dependent; independent sizing overstates diversification.",
+      "effort": "low",
+      "status": "proposed"
+    },
+    {
+      "id": "SG6",
+      "area": "Verification",
+      "suggestion": "Require a second, independent source for every final score before settlement (scoreboard feed plus the season schedule feed).",
+      "why": "Settlement is the moment a result becomes money; a single feed has no cross-check.",
+      "effort": "low",
+      "status": "implemented"
+    },
+    {
+      "id": "SG7",
+      "area": "Operations",
+      "suggestion": "Move the paper book to a branch that only the workflow writes, and open a pull request for each data refresh instead of committing to main.",
+      "why": "Keeps the audit trail reviewable and prevents a bad run from publishing directly.",
+      "effort": "medium",
+      "status": "proposed"
+    },
+    {
+      "id": "SG8",
+      "area": "Interface",
+      "suggestion": "Add a single 'decision card' per game: price, model probability, disagreement, edge after fees, liquidity at the touch, and the gate that would block a bet.",
+      "why": "Traders need one screen with the decision inputs and the reason not to act.",
+      "effort": "medium",
+      "status": "partially implemented (Live board columns)"
+    },
+    {
+      "id": "SG9",
+      "area": "Data",
+      "suggestion": "Re-read the three official team-stat pages (traditional, opponent, advanced) on a schedule and re-cut model inputs when the schema shifts.",
+      "why": "The stats endpoints are the least verified part of the pipeline; schema drift must fail loudly.",
+      "effort": "medium",
+      "status": "gated"
+    },
+    {
+      "id": "SG10",
+      "area": "Review",
+      "suggestion": "Keep a Flagged-for-Review page that lists every unverified value with its source link, and never let one of those values reach the bet surface.",
+      "why": "It is the only way to publish promptly without pretending an unverified number is true.",
+      "effort": "low",
+      "status": "implemented"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Replaced the static research scaffold with a working pipeline: Kalshi client with Ed25519 signing, fees, order book parsing, and candlesticks."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added official NBA scoreboard, schedule, injury-report index and PDF archival with content hashes."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added two independent estimators with pinned home-court advantage, possessions x PPP totals, top-8 minute redistribution, luck z-scores and tetrachoric parlay pricing."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added pre-registration freeze files, a hash-chained pick ledger, promotion gates and a walk-forward backtest harness."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added paper execution on the Kalshi demo account plus a recorded-quote simulator, with settlement from verified official finals."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Rebuilt the site as a dashboard: live board with time-axis price charts, liquidity ladder, strategies, portfolio, validation, injuries, results, questions, suggestions, limitations and a flagged-for-review page."
+    }
+  ],
+  "count": 10,
+  "generated_at": "2026-12-16T07:54:27Z",
+  "how_to_review": "Each suggestion has a status. 'proposed' means it is a decision for a human; 'implemented' means the code and data path exist in this repository."
+}

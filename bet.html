@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bet Surface (Gated) &amp; SHA-256 Ledger — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a>
+        <a href="data.html">Data &amp; Arenas</a>
+<a href="nbaref/index.html">NBA Reference</a><a href="questions.html">Questions &amp; Answers</a>
+                <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Bet Surface <span class="badge badge-bet">STRICTLY GATED · 0 ACTIVE PICKS</span></h1>
+        <p class="subtitle">
+          Zero strategies have passed validation gates. No live or simulated bet recommendations are published here until every fail-closed gate turns green, closing lines are captured, and the ledger proves out-of-sample edge net of Kalshi fees.
+        </p>
+      </div>
+      <a class="btn" href="projection.html">← Projection Surface</a>
+    </div>
+
+    <div class="banner banner-warn">
+      <strong>Hard Separation Rule:</strong> Projection rows sealed in the SHA-256 ledger below are <code>surface: "projection"</code> accountability timestamps — <strong>not</strong> wagers.
+      They are sealed pre-tip and will settle exclusively from verified <code>status == "FINAL"</code> NBA gamebooks after each game day concludes.
+    </div>
+
+    <section class="panel">
+      <h2>Fail-Closed Promotion Gates (Required Before Any Pick Appears)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gate</th><th>Requirement</th><th>Current Status</th><th>Verification Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sample Size</td>
+              <td>≥ 100–200 OOS settled games / trades per strategy</td>
+              <td><span class="badge badge-danger">BLOCKED (0 settled)</span></td>
+              <td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/tree/main/data/ledger/preregistrations" target="_blank" rel="noopener">Pre-Regs ↗</a></td>
+            </tr>
+            <tr>
+              <td>Closing Market Line &amp; Log-Loss Anchor</td>
+              <td>OOS Brier improvement ≥ 0.002 vs closing line; optimal weight <code>w*</code> measured</td>
+              <td><span class="badge badge-danger">BLOCKED (no closing lines)</span></td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API ↗</a></td>
+            </tr>
+            <tr>
+              <td>Fee-Adjusted Positive EV</td>
+              <td>Net PnL &gt; 0 &amp; profit factor ≥ 1.10 after July 7, 2026 fees (<code>M=1</code> std / <code>M=2</code> KXMVE)</td>
+              <td><span class="badge badge-danger">BLOCKED (no fills)</span></td>
+              <td><a class="src-link" href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener">Fee PDF ↗</a></td>
+            </tr>
+            <tr>
+              <td>Robustness Critique</td>
+              <td>Positive net PnL with top 3 outlier trades removed (<code>leave_top3_out &gt; 0</code>), max DD ≤ 15%</td>
+              <td><span class="badge badge-danger">BLOCKED (0 trades)</span></td>
+              <td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/nba_lab/kalshi_client.py" target="_blank" rel="noopener">Gate Code ↗</a></td>
+            </tr>
+            <tr>
+              <td>Luck Noise-Band Filter</td>
+              <td>Zero leaning picks on teams outside <code>|z| ≤ 1.65</code> (currently blocks <code>PHI z=+2.06</code>)</td>
+              <td><span class="badge badge-warn">ACTIVE FILTER (1 team blocked)</span></td>
+              <td><a class="src-link" href="https://www.nba.com/standings" target="_blank" rel="noopener">Standings ↗</a></td>
+            </tr>
+            <tr>
+              <td>Credential Safety</td>
+              <td>Rotated Kalshi demo Ed25519 key loaded via env vars / relay only</td>
+              <td><span class="badge badge-danger">BLOCKED (key exposed)</span></td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Auth Spec ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Official Game Results &amp; Settlement Feed (One Row per Game)</h2>
+      <p class="panel-desc">Settlement fires <strong>only</strong> when <code>verified_final == true</code>, <code>status == "FINAL"</code>, and Q1–Q4 scores sum exactly to the official final score. Live/in-progress games (<code>DEN@POR</code>) stay explicitly UNSETTLED.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Game ID</th>
+              <th>Matchup</th>
+              <th>Status</th>
+              <th class="num">Final Score</th>
+              <th>Linescore (Q1–Q4 Away / Home)</th>
+              <th>Audit Note</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody">
+            <tr><td colspan="8">Loading official game results…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Tamper-Evident SHA-256 Hash-Chained Pre-Tip Ledger</h2>
+      <p class="panel-desc">
+        Every Dec 16 projection record in <code>data/ledger/sealed_picks.jsonl</code> is canonically serialized, verified <code>published_at_utc &lt; tip_utc</code>, and chained from the 64-zero genesis hash.
+        Verify the entire chain independently right inside your browser using the WebCrypto API:
+      </p>
+      <div class="controls">
+        <button id="verify-chain-btn" class="primary">Verify SHA-256 Chain in Browser</button>
+        <span id="verify-chain-result" class="small">Not yet verified in browser.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Seq</th>
+              <th>Matchup / Game</th>
+              <th>Published UTC (Pre-Tip)</th>
+              <th>Tip UTC</th>
+              <th class="num">Sealed Blend Tot / Mgn</th>
+              <th>Record Hash (SHA-256)</th>
+              <th>Prev Hash</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody">
+            <tr><td colspan="8">Loading sealed ledger…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Reward-Style Strategy Validation Leaderboard</h2>
+      <p class="panel-desc">Frozen strategies awaiting verified out-of-sample history. Scores remain blank until real settled samples exist — never populated with invented backtest returns.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Strategy ID</th>
+              <th>Title</th>
+              <th>Status</th>
+              <th class="num">OOS Trades</th>
+              <th class="num">Brier vs Mkt</th>
+              <th class="num">Net PnL</th>
+              <th class="num">Ex-Top-3</th>
+              <th>Fee Schedule</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody">
+            <tr><td colspan="8">Loading pre-registered strategies…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Bet Surface (Gated) · Zero live wagers placed · SHA-256 ledger verified in Python CI and browser WebCrypto.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let ledgerRecords = [];
+    NBALab.loadBundle().then((b) => {
+      // Official game results
+      const rtb = document.getElementById("results-tbody");
+      rtb.innerHTML = b.game_results.map((g) => {
+        const badge = g.verified_final
+          ? `<span class="badge badge-proj">FINAL · VERIFIED</span>`
+          : `<span class="badge badge-warn">UNSETTLED (${NBALab.esc(g.status)})</span>`;
+        const finalStr = g.verified_final
+          ? `<strong>${g.final_away} – ${g.final_home}</strong>`
+          : `<span class="subtext">null (live snapshot ${g.live_snapshot_away}–${g.live_snapshot_home}, ${NBALab.esc(g.live_clock)})</span>`;
+        const qStr = g.verified_final
+          ? `<span class="mono">${NBALab.esc(g.away)}: ${g.quarters_away.join("-")} (${g.final_away})</span><span class="subtext mono">${NBALab.esc(g.home)}: ${g.quarters_home.join("-")} (${g.final_home})</span>`
+          : "—";
+        return `
+          <tr class="${g.verified_final ? '' : 'row-flagged'}">
+            <td>${NBALab.esc(g.date)}</td>
+            <td class="mono">${NBALab.esc(g.game_id)}</td>
+            <td><strong>${NBALab.esc(g.away)}@${NBALab.esc(g.home)}</strong></td>
+            <td>${badge}</td>
+            <td class="num">${finalStr}</td>
+            <td>${qStr}</td>
+            <td class="small">${NBALab.esc(g.audit_note || "Quarter sums match final.")}</td>
+            <td>${NBALab.srcLink(g.source_url, "NBA Game")}</td>
+          </tr>`;
+      }).join("");
+
+      // Sealed SHA-256 ledger
+      ledgerRecords = b.ledger.sealed_picks;
+      const ltb = document.getElementById("ledger-tbody");
+      ltb.innerHTML = ledgerRecords.map((rec) => {
+        const p = rec.payload;
+        return `
+          <tr>
+            <td class="num">${rec.seq}</td>
+            <td><strong>${NBALab.esc(p.matchup)}</strong><span class="subtext mono">${NBALab.esc(p.game_id)} · ${NBALab.esc(p.surface)}</span></td>
+            <td class="mono small">${NBALab.esc(p.published_at_utc)}</td>
+            <td class="mono small">${NBALab.esc(p.tip_utc)}</td>
+            <td class="num mono">${p.blend_total.toFixed(2)} / ${NBALab.numFmt(p.blend_home_margin, 2, true)}</td>
+            <td class="mono small" title="${NBALab.esc(rec.record_hash)}">${NBALab.esc(rec.record_hash.slice(0, 14))}…</td>
+            <td class="mono small" title="${NBALab.esc(rec.prev_hash)}">${NBALab.esc(rec.prev_hash.slice(0, 10))}…</td>
+            <td>${NBALab.srcLink(p.source_url, "NBA Game")}</td>
+          </tr>`;
+      }).join("");
+
+      // Pre-registered leaderboard
+      const lb = document.getElementById("leaderboard-tbody");
+      lb.innerHTML = b.preregistrations.map((s) => `
+        <tr>
+          <td class="mono"><strong>${NBALab.esc(s.strategy_id)}</strong></td>
+          <td>${NBALab.esc(s.title)}<span class="subtext">Frozen ${NBALab.esc(s.frozen_at_utc)}</span></td>
+          <td><span class="badge badge-warn">${NBALab.esc(s.status)}</span></td>
+          <td class="num">0</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td>${NBALab.srcLink(s.fee_model.source_url, `M=${s.fee_model.taker_multiplier}/${s.fee_model.maker_multiplier}`)}</td>
+        </tr>`).join("");
+    });
+
+    document.getElementById("verify-chain-btn").addEventListener("click", async () => {
+      const out = document.getElementById("verify-chain-result");
+      out.textContent = "Hashing all records via WebCrypto SHA-256…";
+      const res = await NBALab.verifyLedgerChain(ledgerRecords);
+      if (res.valid) {
+        out.innerHTML = `<span class="badge badge-proj">VALID</span> All ${res.count} records verified · head <code>${res.head_hash.slice(0, 16)}…</code>`;
+      } else {
+        out.innerHTML = `<span class="badge badge-danger">TAMPER DETECTED</span> ${NBALab.esc(res.error)}`;
+      }
+    });
+  </script>
+</body>
+</html>

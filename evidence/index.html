@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · Zencoryx2 NBA Decision Lab</title>
+  <meta name="description" content="Evidence-first NBA line origination and Kalshi demo tracking dashboard.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Zencoryx2 <span class="brand-sub">NBA Decision Lab</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="nav" aria-label="Primary">
+        <a href="index.html" class="active" aria-current="page">Overview</a><a href="projection.html">Projection</a><a href="bet.html" class="nav-bet">Bet (0)</a><a href="markets.html">Markets</a><a href="injuries.html">Injuries</a><a href="strategy.html">Strategy</a><a href="standings.html">Standings</a><a href="ledger.html">Ledger</a><a href="data.html">Data</a><a href="suggestions.html">Suggestions</a><a href="review.html" class="nav-review">Review</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <div class="callout callout-red">
+      <strong>Immediate security action required — rotate exposed Kalshi demo API key</strong>
+      <p>A Kalshi demo Ed25519 private key (key ID <span class="mono">6a77cab2-a10a-41ff-a364-14c9a32fee8d</span>) was pasted in the session prompt. Treat it as compromised, revoke and rotate it immediately in Kalshi Demo, and store the new key strictly in environment variables / GitHub Actions secrets. No private key is committed anywhere in this repository. <a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener noreferrer">Kalshi API key docs →</a></p>
+    </div>
+
+    <section class="hero">
+      <span class="badge badge-green">2026-27 NBA Season · Dec 16, 2026 Slate</span>
+      <span class="badge badge-neutral">0 Gated Bets Published</span>
+      <h1>Evidence-First NBA Decision Lab &amp; Kalshi Demo Tracker</h1>
+      <p class="lead">Transparent line origination, strategy pre-registration, tamper-evident SHA-256 pre-tip logging, and official Kalshi Trade API v2 tracking. Projections are strictly separated from gated bet recommendations, and every table row links directly to its official source.</p>
+      <div class="hero-meta">
+        <span><strong>NBA snapshot:</strong> 2026-12-16 06:47 UTC (381 completed games)</span>
+        <span><strong>Injury PDF revision:</strong> 2026-12-16 01:30 AM ET (06:30 UTC)</span>
+        <span><strong>Kalshi prod snapshot:</strong> 2026-12-16 06:48–06:55 UTC</span>
+        <span><strong>Demo exchange:</strong> active &amp; trading</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Headline metrics">
+      <div class="kpi">
+        <div class="kpi-label">Dec 16 Slate (Projections)</div>
+        <div class="kpi-value">13 games</div>
+        <div class="kpi-sub">Matched 1:1 with Kalshi <span class="mono">KXNBAGAME</span> · 871,932 contracts vol</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gated Bet Surface</div>
+        <div class="kpi-value">0 picks</div>
+        <div class="kpi-sub">0/4 strategies pass all 6 validation gates (<span class="mono">N=0</span> OOS history)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pinned Home-Court Adv.</div>
+        <div class="kpi-value">51.05%</div>
+        <div class="kpi-sub">194–186 non-neutral (+0.32 pts) · not freely fitted</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Provenance &amp; Review</div>
+        <div class="kpi-value">8 PASS · 4 WARN</div>
+        <div class="kpi-sub">0 FAIL · 20 items logged on <a href="review.html">Flagged for review</a></div>
+      </div>
+    </section>
+
+    <div class="callout callout-amber">
+      <strong>Critical data finding — Kalshi demo sandbox settled future Dec 17 games early</strong>
+      <p>While auditing <span class="mono">demo-api.kalshi.co</span>, two scheduled Dec 17 NBA markets (<span class="mono">KXNBAGAME-26DEC17PORIND-IND</span> and <span class="mono">KXNBAGAME-26DEC17ATLDEN-DEN</span>) appeared as <strong>finalized</strong> on 2026-12-15 at 01:17 UTC — nearly 3 days before tip-off. Accordingly, our settlement guard (<code>pipeline/ledger.py</code>) blocks demo-only settlement and accepts <strong>official NBA.com Final (<span class="mono">game_status == 3</span>)</strong> scores exclusively. <a href="markets.html">Inspect anomaly →</a></p>
+    </div>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Executive Summary</h2>
+          <span class="badge badge-blue">Status: Research Phase</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Verified data ingested:</strong> Full 30-team 2026-27 NBA standings, Traditional/Opponent/Advanced team stats, Dec 12–17 schedules, 114 verbatim entries from the 01:30 AM ET injury PDF (diffed vs 01:15 AM ET: <strong>0 status changes</strong>), and all 13 Dec 16 Kalshi game-winner markets plus orderbooks, trades, and candlesticks.</li>
+          <li><strong>Measured HCA is unusually flat:</strong> Across 380 non-neutral games in 2026-27, home teams are <strong>194–186 (51.05%, 95% Wilson CI 46.0%–56.0%)</strong>, pinning HCA at just <strong>+0.32 pts</strong> rather than a freely fitted ~+3 pts.</li>
+          <li><strong>Tamper-evident ledger initialized:</strong> 17 SHA-256 canonical hashes recorded (4 frozen pre-registrations + 13 pre-tip Dec 16 projection snapshots, hashed &gt;17 hours before tip). <strong>0 bet hashes</strong> emitted.</li>
+          <li><strong>Why 0 bets are published:</strong> Zero archived historical pre-tip closing-line and injury-revision rows exist yet (<span class="mono">N=0</span> OOS). Until the scheduled pipeline records &ge; 5 walk-forward folds and clears all 6 gates, the bet surface stays locked at zero.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Strict Surface Separation</h2>
+          <span class="badge badge-neutral">Contract Enforced</span>
+        </div>
+        <p class="card-sub">Projections and bets live on separate routes, separate JSON keys (<code>surfaces.projection</code> vs <code>surfaces.bet</code>), and separate ledger tags. They are never merged.</p>
+        <div class="grid-2" style="gap:12px; margin-bottom:0;">
+          <a class="link-card" href="projection.html" style="border-color:var(--mint-border); background:#f8fcf9;">
+            <span class="badge badge-green">Projection · Safe Now</span>
+            <h3 style="margin-top:8px;">13 Dec 16 Matchups</h3>
+            <p>Two independent estimators, headline disagreement first, possessions&times;PPP totals, rotation availability column, and Kalshi reference mid.</p>
+          </a>
+          <a class="link-card" href="bet.html" style="border-color:var(--amber-border); background:#fffcf4;">
+            <span class="badge badge-amber">Bet · Gated (0)</span>
+            <h3 style="margin-top:8px;">0 Eligible Picks</h3>
+            <p>Requires passing all 6 validation gates + luck-band check + rotated demo key. Houses the 6-gate release checklist and demo portfolio tracker.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Most-Active Dec 16 Projection Preview (Not Bets)</h2>
+        <a class="btn btn-sm" href="projection.html">View all 13 games →</a>
+      </div>
+      <p class="card-sub">Sorted by combined Kalshi production volume. Headline signal is <strong>|Est A &minus; Est B| disagreement</strong>; unweighted blend sits underneath for transparency only.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Matchup (ET)</th>
+              <th class="num">Headline Disagreement</th>
+              <th class="num">Unweighted Blend (Home)</th>
+              <th class="num">Kalshi Devig Mid (Home)</th>
+              <th class="num">Total (Poss&times;PPP)</th>
+              <th>Official Sources</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><div class="cell-main">SAC @ OKC</div><div class="cell-sub">8:00 PM ET</div></td><td class="num"><strong>19.3%</strong> <span class="tag tag-red">HIGH</span></td><td class="num">79.2%</td><td class="num">85.5%</td><td class="num">224.4</td><td><a href="https://www.nba.com/game/sac-vs-okc-0022600378" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16SACOKC" target="_blank" rel="noopener noreferrer">Kalshi</a></td></tr><tr><td><div class="cell-main">WAS @ BOS</div><div class="cell-sub">7:00 PM ET</div></td><td class="num"><strong>31.5%</strong> <span class="tag tag-red">HIGH</span></td><td class="num">76.2%</td><td class="num">83.5%</td><td class="num">212.9</td><td><a href="https://www.nba.com/game/was-vs-bos-0022600368" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16WASBOS" target="_blank" rel="noopener noreferrer">Kalshi</a></td></tr><tr><td><div class="cell-main">SAS @ TOR</div><div class="cell-sub">7:30 PM ET</div></td><td class="num"><strong>22.2%</strong> <span class="tag tag-red">HIGH</span></td><td class="num">35.0%</td><td class="num">48.2%</td><td class="num">221.8</td><td><a href="https://www.nba.com/game/sas-vs-tor-0022600374" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16SASTOR" target="_blank" rel="noopener noreferrer">Kalshi</a></td></tr><tr><td><div class="cell-main">GSW @ IND</div><div class="cell-sub">7:00 PM ET</div></td><td class="num"><strong>4.0%</strong> <span class="tag tag-amber">MODERATE</span></td><td class="num">49.4%</td><td class="num">52.0%</td><td class="num">228.6</td><td><a href="https://www.nba.com/game/gsw-vs-ind-0022600371" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16GSWIND" target="_blank" rel="noopener noreferrer">Kalshi</a></td></tr><tr><td><div class="cell-main">LAL @ MIN</div><div class="cell-sub">9:30 PM ET</div></td><td class="num"><strong>12.0%</strong> <span class="tag tag-red">HIGH</span></td><td class="num">54.6%</td><td class="num">57.3%</td><td class="num">225.8</td><td><a href="https://www.nba.com/game/lal-vs-min-0022600380" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16LALMIN" target="_blank" rel="noopener noreferrer">Kalshi</a></td></tr><tr><td><div class="cell-main">PHX @ DET</div><div class="cell-sub">7:00 PM ET</div></td><td class="num"><strong>20.2%</strong> <span class="tag tag-red">HIGH</span></td><td class="num">59.3%</td><td class="num">63.2%</td><td class="num">217.2</td><td><a href="https://www.nba.com/game/phx-vs-det-0022600370" target="_blank" rel="noopener noreferrer">NBA</a> · <a href="https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16PHXDET" target="_blank" rel="noopener noreferrer">Kalshi</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <a class="link-card" href="markets.html">
+        <span class="badge badge-blue">Kalshi Live</span>
+        <h3 style="margin-top:8px;">Markets &amp; Jump Chart</h3>
+        <p>Seconds / Minutes / Hours SVG price chart, 5 real &ge;$0.10 Q4 jumps on SAS@CLE, 10-level depth ladders, and separated NFL/NBA topics.</p>
+      </a>
+      <a class="link-card" href="injuries.html">
+        <span class="badge badge-amber">01:30 AM ET PDF</span>
+        <h3 style="margin-top:8px;">Injuries &amp; Rotations</h3>
+        <p>114 official entries, 15-min diff (0 status changes), interactive top-8 minutes redistribution for LAL/MIN/ORL, and 5 player game logs.</p>
+      </a>
+      <a class="link-card" href="strategy.html">
+        <span class="badge badge-neutral">4 Frozen Specs</span>
+        <h3 style="margin-top:8px;">Strategy Lab &amp; Parlays</h3>
+        <p>6-gate leaderboard, skill-vs-luck FDR harness, critique notes, and Gaussian-copula parlay calculator (measured &rho; vs naive product).</p>
+      </a>
+      <a class="link-card" href="standings.html">
+        <span class="badge badge-green">30 Teams</span>
+        <h3 style="margin-top:8px;">Standings, Luck &amp; Travel</h3>
+        <p>Pinned HCA, Pythagorean luck z-score noise-band gate (flagging outliers), and Dec 16 B2B / 3-in-4 / Haversine travel distances.</p>
+      </a>
+      <a class="link-card" href="ledger.html">
+        <span class="badge badge-green">17 SHA-256 Hashes</span>
+        <h3 style="margin-top:8px;">Ledger &amp; Results</h3>
+        <p>In-browser WebCrypto SHA-256 hash verification, frozen pre-registrations, and official Dec 12–15 scores (with Q1–Q4 on Dec 15).</p>
+      </a>
+      <a class="link-card" href="suggestions.html">
+        <span class="badge badge-neutral">7 Tools Audited</span>
+        <h3 style="margin-top:8px;">Suggestions &amp; Tools</h3>
+        <p>Connected-tools status matrix (GitHub, Vercel, Supabase, Linear, Notion, Docs, Sheets), live-UX ideas, chart simplification, and open questions.</p>
+      </a>
+    </section>
+    
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Zencoryx2 · Evidence</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
+      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="../index.html">&larr; Main site</a> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

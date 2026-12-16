@@ -1,0 +1,51 @@
+name: Evidence manual data refresh
+on:
+  # Intentionally workflow_dispatch-only to avoid a fourth competing cron writer to main
+  # alongside refresh.yml, nba_refresh.yml, and desk-refresh.yml.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Fetch and verify gates without writing files (true/false)"
+        required: false
+        default: "true"
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: evidence-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Refresh official feeds and run provenance gates
+        working-directory: evidence
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 -m pipeline.ingest --dry-run --archive-pdf
+          else
+            python3 -m pipeline.ingest --archive-pdf
+          fi
+      - name: Rebuild static dashboard & validate
+        if: inputs.dry_run != 'true'
+        working-directory: evidence
+        run: |
+          python3 -m pipeline.build_site --live-clock
+          python3 -m pipeline.build_site --verify-ledger
+          python3 scripts/validate_site.py
+      - name: Commit verified snapshot updates
+        if: inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/data/ evidence/*.html
+          if git diff --cached --quiet; then
+            echo "No verified evidence changes to commit."
+          else
+            git commit -m "chore(evidence): manual verified NBA & Kalshi snapshot refresh"
+            git push
+          fi

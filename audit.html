@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Line-by-line NBA and Kalshi official-source cross-checks and flagged discrepancies — NBA Decision Lab">
+  <title>Official-Source Audit · NBA Decision Lab</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a><nav class="nav" aria-label="Primary"><a href="index.html">Overview</a><a href="projection.html">Projection</a><a href="bet.html">Bet Surface (Gated)</a><a href="portfolio.html">Portfolio</a><a href="review.html">Flagged for Review</a><a href="audit.html" class="active">Official-Source Audit</a></nav></div></header>
+<main class="container">
+  <section class="page-header"><div><p class="kpi-label">POINT-IN-TIME PUBLIC SOURCES</p><h1>Official-source audit</h1><p class="subtitle">Independent cross-checks performed 2026-12-16 UTC. This is an additive audit, not a replacement for the repository’s main data feeds. It does not place trades or assert strategy profitability.</p></div><a class="btn" href="audit/observations.json">Machine-readable observations →</a></section>
+  <div class="banner banner-warn"><strong>Evidence boundary:</strong> A source link is not verification. Rows below were directly inspected; missing authenticated account data and continuous history stay blank and flagged. <a href="review.html#f20">Review the flagged fixture mismatch →</a></div>
+
+  <section class="panel" id="finals"><h2>Verified official finals — one row per game</h2><p class="panel-desc">Settlement is not performed by this audit. The NBA box-score status is <code>3 / Final</code> and all four quarters sum to the published final for each team. The Denver final also cross-checks <a href="review.html#f21">F-21: stale historical snapshot</a>.</p><div class="table-wrap"><table><thead><tr><th>Game / date</th><th>Matchup</th><th>Final (away–home)</th><th>Q1–Q4 away / home</th><th>NBA source timestamp (as printed)</th><th>Official sources</th></tr></thead><tbody>
+    <tr><td><code>0022600366</code> · Dec 15</td><td>SAS @ CLE</td><td>117–113</td><td>34–31–24–28 / 34–25–28–26</td><td><code>2026-12-16 01:24:08.072237</code></td><td><a class="src-link" href="https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600366.json">NBA JSON ↗</a> · <a class="src-link" href="https://www.nba.com/game/sas-vs-cle-0022600366/box-score">Box score ↗</a></td></tr>
+    <tr><td><code>0022600367</code> · Dec 15</td><td>DEN @ POR</td><td>120–111</td><td>24–32–34–30 / 26–19–28–38</td><td><code>2026-12-16 01:59:55.087022</code></td><td><a class="src-link" href="https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600367.json">NBA JSON ↗</a> · <a class="src-link" href="https://www.nba.com/game/den-vs-por-0022600367/box-score">Box score ↗</a></td></tr>
+  </tbody></table></div></section>
+
+  <section class="panel" id="game-ids"><h2>F-20 — Dec 16 fixture game-ID mismatch</h2><p class="panel-desc">The upstream <code>data/dashboard_data.json</code> fixture uses the following IDs for Dec 16. NBA’s own game pages resolve all four to Dec 21 matchups; the data was not overwritten here.</p><div class="table-wrap"><table><thead><tr><th>Stored ID</th><th>Stored Dec 16 matchup</th><th>Official game for that ID</th><th>Official date</th><th>Official sources</th></tr></thead><tbody>
+    <tr class="row-flagged"><td><code>0022600412</code></td><td>CLE @ BOS</td><td>SAC @ ORL</td><td>Dec 21</td><td><a class="src-link" href="https://www.nba.com/game/sac-vs-orl-0022600412">NBA game ↗</a> · <a class="src-link" href="https://www.nba.com/schedule?date=2026-12-16">Dec 16 schedule ↗</a></td></tr>
+    <tr class="row-flagged"><td><code>0022600413</code></td><td>NYK @ MEM</td><td>POR @ BKN</td><td>Dec 21</td><td><a class="src-link" href="https://www.nba.com/game/por-vs-bkn-0022600413">NBA game ↗</a> · <a class="src-link" href="https://www.nba.com/schedule?date=2026-12-16">Dec 16 schedule ↗</a></td></tr>
+    <tr class="row-flagged"><td><code>0022600414</code></td><td>OKC @ DEN</td><td>CHI @ MIA</td><td>Dec 21</td><td><a class="src-link" href="https://www.nba.com/game/chi-vs-mia-0022600414">NBA game ↗</a> · <a class="src-link" href="https://www.nba.com/schedule?date=2026-12-16">Dec 16 schedule ↗</a></td></tr>
+    <tr class="row-flagged"><td><code>0022600415</code></td><td>LAL @ GSW</td><td>PHX @ MIN</td><td>Dec 21</td><td><a class="src-link" href="https://www.nba.com/game/phx-vs-min-0022600415">NBA game ↗</a> · <a class="src-link" href="https://www.nba.com/schedule?date=2026-12-16">Dec 16 schedule ↗</a></td></tr>
+  </tbody></table></div><p class="small">The official Dec 16 schedule instead lists WAS@BOS, NYK@NOP, SAC@OKC and LAL@MIN for those teams; see the schedule link above.</p></section>
+
+  <section class="panel" id="slate"><h2>Official Dec 16 slate — 13 games</h2><p class="panel-desc">Away @ home; times are ET. The machine-readable audit contains all 13 rows with a direct NBA game link for each. <a href="https://www.nba.com/schedule?date=2026-12-16">Official NBA Dec 16 schedule ↗</a>.</p><div class="table-wrap"><table><thead><tr><th>Time ET</th><th>Matchup / game ID</th><th>Official source</th></tr></thead><tbody>
+    <tr><td>19:00</td><td>WAS @ BOS · <code>0022600368</code></td><td><a class="src-link" href="https://www.nba.com/game/was-vs-bos-0022600368">NBA game ↗</a></td></tr>
+    <tr><td>19:00</td><td>LAC @ CHA · <code>0022600369</code></td><td><a class="src-link" href="https://www.nba.com/game/lac-vs-cha-0022600369">NBA game ↗</a></td></tr>
+    <tr><td>19:00</td><td>PHX @ DET · <code>0022600370</code></td><td><a class="src-link" href="https://www.nba.com/game/phx-vs-det-0022600370">NBA game ↗</a></td></tr>
+    <tr><td>19:00</td><td>GSW @ IND · <code>0022600371</code></td><td><a class="src-link" href="https://www.nba.com/game/gsw-vs-ind-0022600371">NBA game ↗</a></td></tr>
+    <tr><td>19:00</td><td>CLE @ ORL · <code>0022600372</code></td><td><a class="src-link" href="https://www.nba.com/game/cle-vs-orl-0022600372">NBA game ↗</a></td></tr>
+    <tr><td>19:30</td><td>DAL @ BKN · <code>0022600373</code></td><td><a class="src-link" href="https://www.nba.com/game/dal-vs-bkn-0022600373">NBA game ↗</a></td></tr>
+    <tr><td>19:30</td><td>SAS @ TOR · <code>0022600374</code></td><td><a class="src-link" href="https://www.nba.com/game/sas-vs-tor-0022600374">NBA game ↗</a></td></tr>
+    <tr><td>20:00</td><td>UTA @ CHI · <code>0022600375</code></td><td><a class="src-link" href="https://www.nba.com/game/uta-vs-chi-0022600375">NBA game ↗</a></td></tr>
+    <tr><td>20:00</td><td>MIA @ MEM · <code>0022600376</code></td><td><a class="src-link" href="https://www.nba.com/game/mia-vs-mem-0022600376">NBA game ↗</a></td></tr>
+    <tr><td>20:00</td><td>NYK @ NOP · <code>0022600377</code></td><td><a class="src-link" href="https://www.nba.com/game/nyk-vs-nop-0022600377">NBA game ↗</a></td></tr>
+    <tr><td>20:00</td><td>SAC @ OKC · <code>0022600378</code></td><td><a class="src-link" href="https://www.nba.com/game/sac-vs-okc-0022600378">NBA game ↗</a></td></tr>
+    <tr><td>20:30</td><td>MIL @ HOU · <code>0022600379</code></td><td><a class="src-link" href="https://www.nba.com/game/mil-vs-hou-0022600379">NBA game ↗</a></td></tr>
+    <tr><td>21:30</td><td>LAL @ MIN · <code>0022600380</code></td><td><a class="src-link" href="https://www.nba.com/game/lal-vs-min-0022600380">NBA game ↗</a></td></tr>
+  </tbody></table></div></section>
+
+  <section class="panel" id="injury-revisions"><h2>F-22 — Official injury PDF name drift</h2><p class="panel-desc">Selected row only; this is not a claim of a complete report diff. The status remained Out in all five inspected revisions.</p><div class="table-wrap"><table><thead><tr><th>Report ET</th><th>Team</th><th>Name exactly as printed</th><th>Status</th><th>Official source</th></tr></thead><tbody>
+    <tr><td>12:00 AM</td><td>MIL</td><td>Markovic, Bogoljub</td><td>Out</td><td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf">NBA PDF ↗</a></td></tr>
+    <tr><td>01:15 AM</td><td>MIL</td><td>Markovic, Bogojlub</td><td>Out</td><td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf">NBA PDF ↗</a></td></tr>
+    <tr><td>01:30 AM</td><td>MIL</td><td>Markovic, Bogoljub</td><td>Out</td><td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf">NBA PDF ↗</a></td></tr>
+    <tr><td>01:45 AM</td><td>MIL</td><td>Markovic, Bogoljub</td><td>Out</td><td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_45AM.pdf">NBA PDF ↗</a></td></tr>
+    <tr><td>02:00 AM</td><td>MIL</td><td>Markovic, Bogojub</td><td>Out</td><td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_00AM.pdf">NBA PDF ↗</a></td></tr>
+  </tbody></table></div></section>
+
+  <section class="panel"><h2>Sources, missing data and limitations</h2><div class="table-wrap"><table><thead><tr><th>Area</th><th>What was checked</th><th>What remains unverified</th><th>Official source</th></tr></thead><tbody>
+    <tr><td>NBA data</td><td>Schedule, standings, traditional/opponent/advanced stats, injury index and selected PDFs were fetched and inspected.</td><td>No claim of a continuously refreshed feed or complete player logs in this audit.</td><td><a class="src-link" href="https://www.nba.com/players/injury-report">NBA injury index ↗</a> · <a class="src-link" href="https://www.nba.com/standings">Standings ↗</a></td></tr>
+    <tr><td>Kalshi public demo</td><td>Public series/events and order-book documentation were inspected without authentication.</td><td>No authenticated balance, positions, fills, orders or continuous ticks; no profitability claim.</td><td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments">Kalshi environments ↗</a> · <a class="src-link" href="https://demo-api.kalshi.co/trade-api/v2/series/KXNBAGAME">Demo NBA series ↗</a></td></tr>
+    <tr><td>Gate / ledger</td><td>F-13 flags a raw luck-gate pass without published z-scores; finals above are independently cross-checked.</td><td>No new pre-tip ledger entry or trade settlement was generated by this audit.</td><td><a class="src-link" href="https://www.nba.com/standings">NBA standings ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/validate.py">Gate code ↗</a></td></tr>
+  </tbody></table></div></section>
+</main>
+<footer class="site-footer">GitHub only for session coordination · No private key used · <a href="review.html">Flagged for Review</a> · <a href="portfolio.html">Portfolio</a></footer>
+<script src="app.js"></script>
+</body></html>

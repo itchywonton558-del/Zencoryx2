@@ -1,0 +1,22 @@
+{
+  "strategy_id": "STRAT-003",
+  "version": "1.0.0",
+  "name": "Injury-Report Diff & Top-8 Minutes Redistribution",
+  "category": "single",
+  "frozen_utc": "2026-12-16T06:58:00Z",
+  "status": "frozen_pre_bet",
+  "universe": "NBA 2026-27 regular-season games where both teams have full top-8 season minutes data fetched and a consecutive 15-minute official NBA injury PDF diff records a status transition for a top-8 rotation player (e.g., Questionable -> Out or Doubtful -> Available).",
+  "signal": "Explicit minutes redistribution across remaining active top-8 and next-up (#9-#12) players, weighted by baseline minutes share with a 42-minute cap, tracking net rotation-availability delta and replacement-share shift. Evaluated net of immediate post-announcement spread widening and Kalshi order-book slippage.",
+  "thresholds": {
+    "min_top8_minutes_share_shift": 0.08,
+    "require_full_30_team_rotations": true,
+    "max_latency_seconds_after_pdf_revision": 900,
+    "max_bid_ask_spread": 0.04,
+    "max_team_luck_abs_z": 1.96,
+    "min_oos_sample_bets": 100,
+    "fdr_alpha": 0.05
+  },
+  "settlement_rule": "Official NBA.com final score (game_status == 3) and official boxscore minutes verification; timestamped SHA-256 of the triggering injury PDF must precede the pick commit hash.",
+  "sizing_rule": "Paper/demo <= 1.0% bankroll per event; skipped if top-of-book depth < 250 contracts.",
+  "source_url": "https://www.nba.com/players/injury-report"
+}

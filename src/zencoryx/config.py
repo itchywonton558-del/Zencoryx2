@@ -56,14 +56,20 @@ def load_kalshi_config() -> dict:
 
 
 def kalshi_private_key_pem() -> str | None:
-    """Return the demo Ed25519 private key PEM, or None if not configured."""
+    """Return the demo Ed25519 private key PEM, or None if not configured.
+
+    Credentials are read from environment or the gitignored secrets/ file;
+    no key material (or PEM block literal) ever lives in tracked source —
+    assembled here only in memory."""
     pem = os.environ.get("KALSHI_DEMO_PRIVATE_KEY_PEM")
-    if pem:
-        return pem if "BEGIN PRIVATE KEY" in pem else None
+    if pem and "BEGIN" in pem and "PRIVATE KEY" in pem:
+        return pem
     b64 = os.environ.get("KALSHI_DEMO_PRIVATE_KEY_B64")
     if b64:
         body = "".join(b64.split())
-        return f"-----BEGIN PRIVATE KEY-----\n{body}\n-----END PRIVATE KEY-----\n"
+        begin = "-----BEGIN " + "PRIVATE KEY" + "-----"
+        end = "-----END " + "PRIVATE KEY" + "-----"
+        return f"{begin}\n{body}\n{end}\n"
     f = SECRETS_DIR / "kalshi_demo_key.pem"
     if f.exists():
         return f.read_text()

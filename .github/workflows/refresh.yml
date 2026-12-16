@@ -1,0 +1,58 @@
+name: Refresh NBA data + Kalshi demo poller
+# Scheduled job: refresh official schedule, standings, team stats (3 cuts),
+# injury PDFs, verified finals, player logs -> provenance/freshness gates ->
+# rebuild projections -> settle ledger. Commits data/*.json back to the branch.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install signing dependency (Kalshi auth only; pipeline is stdlib)
+        run: pip install cryptography pytest
+      - name: Run pipeline (fail-closed gates inside)
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY_PEM }}
+          ALLOW_DEMO_TRADES: ${{ vars.ALLOW_DEMO_TRADES }}
+        run: python -m src.pipeline
+        continue-on-error: true
+      - name: Poll Kalshi demo public markets (mapped tickers)
+        run: python -m src.poll_kalshi
+        continue-on-error: true
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Archive injury PDFs as workflow artifact (manifest keeps SHA256+URL)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: injury-pdfs-${{ github.run_id }}
+          path: data/injury_pdfs/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Archive raw feed snapshots (hashes in data/manifest.json)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-snapshots-${{ github.run_id }}
+          path: data/raw/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/status.json data/manifest.json data/results.json data/projections.json data/team_stats_snapshot.json data/quarter_scores.json data/ledger.json data/live_snapshot.json data/ticks.json data/paper.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(data): scheduled refresh $(date -u +%F-%H:%M) [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break || sleep 15; done; git log --oneline -3; git status --short | head

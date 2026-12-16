@@ -1,0 +1,104 @@
+{
+  "summary": [
+    {
+      "heading": "What this system is",
+      "points": [
+        "An end-to-end research pipeline: official NBA feeds in, two independent estimators, gated strategies, a sealed pick ledger, then paper execution on the Kalshi demo account.",
+        "Two publication surfaces that never mix: projection (estimates with provenance) and bet (picks and orders, enabled only when every gate passes).",
+        "Every number on the site is written by the pipeline into data/*.json with its source URL, retrieval timestamp and content hash. A number with no source is not rendered."
+      ]
+    },
+    {
+      "heading": "What is actually verified",
+      "points": [
+        "Kalshi demo REST host, Ed25519 auth scheme, V2 order payload, bid-only order book, and the taker/maker fee coefficients were each read from official docs on 2026-12-16.",
+        "The official NBA scoreboard and season-schedule JSON were fetched and parsed; a real final (SAS 117 @ CLE 113) and a real live game (DEN @ POR) were captured with quarter scores from the same payload.",
+        "Real Kalshi demo NBA markets exist for the 2026-12-16 SAC@OKC game; a real order book was captured (YES 0.13 bid, three levels of 561.88 contracts).",
+        "The official injury-report index and PDF URL pattern were confirmed from NBA.com."
+      ]
+    },
+    {
+      "heading": "What is blocked, and why",
+      "points": [
+        "Paper orders on the demo account need repository secrets the agent's GitHub integration cannot create (the Actions secrets API returned 403). Until they exist, the bet surface stays disabled and no trade is invented.",
+        "stats.nba.com team/player endpoints could not be probed from the authoring sandbox. The pipeline probes them on every run and publishes the HTTP status; an unverified endpoint blocks the bet surface rather than silently degrading the model.",
+        "The injury PDF text layout was not verified in-session, so parsed availability rows are labelled machine-extracted and excluded from the bet gate."
+      ]
+    },
+    {
+      "heading": "The strategy hypothesis being tested",
+      "points": [
+        "Primary: a market-anchored two-estimator blend, re-weighted by measured out-of-sample log-loss, beats the executable price on held-out slates after Kalshi fees.",
+        "Supporting: explicit top-8 minute redistribution around injury reports, possessions x points-per-possession totals, rest/back-to-back spots, rho-priced parlays, and a luck-fade rule that refuses to lean on teams inside the noise band.",
+        "The headline confidence signal is the disagreement between the two estimators, not a single blended rating."
+      ]
+    },
+    {
+      "heading": "How a claim gets promoted",
+      "points": [
+        "Pre-register the strategy (signal, thresholds, universe, settlement rule) before the first simulated bet; the freeze hash is public.",
+        "Seal every pick in a hash chain before tip and re-verify after settlement.",
+        "Beat the market's own log-loss, survive fees and slippage, clear 100 resolved picks, keep the bootstrap lower bound above zero, and pass a Benjamini-Hochberg correction across strategies before appearing on the leaderboard."
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "label": "Kalshi environment",
+      "value": "demo"
+    },
+    {
+      "label": "Feeds with a stored hash",
+      "value": 4
+    },
+    {
+      "label": "Verified official finals stored",
+      "value": 1
+    },
+    {
+      "label": "Training games available",
+      "value": 1
+    },
+    {
+      "label": "Live NBA markets tracked",
+      "value": 281
+    },
+    {
+      "label": "Pre-registered strategies",
+      "value": 6
+    },
+    {
+      "label": "Sealed ledger entries",
+      "value": 0
+    },
+    {
+      "label": "Resolved paper trades",
+      "value": 0
+    }
+  ],
+  "surfaces": {
+    "projection": {
+      "enabled": false,
+      "blocked_by": [
+        "provenance:nba scoreboard",
+        "provenance:nba schedule"
+      ],
+      "rule": "estimates with provenance; no orders, no picks"
+    },
+    "bet": {
+      "enabled": false,
+      "blocked_by": [
+        "provenance:nba scoreboard",
+        "provenance:nba schedule",
+        "source:team-stats",
+        "credentials:kalshi",
+        "reconciliation",
+        "sample:team ratings",
+        "sample:resolved picks"
+      ],
+      "rule": "every gate must pass before a pick or paper order is published"
+    },
+    "trading_mode": "disabled"
+  },
+  "generated_at": "2026-12-16T07:54:27Z"
+}

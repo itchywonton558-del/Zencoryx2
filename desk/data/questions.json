@@ -1,0 +1,107 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Can this runner authenticate to the Kalshi demo account?",
+      "have": "Ed25519 signer implemented and unit-tested; credential ids read from environment only.",
+      "missing": "Repository secrets KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY (the integration got HTTP 403 from the Actions secrets API).",
+      "how_to_resolve": "A repository admin adds both secrets in Settings, a reviewer confirms the demo balance appears on the Portfolio page.",
+      "status": "blocked",
+      "source": "https://docs.kalshi.com/getting_started/api_keys",
+      "live_state": "credentials missing"
+    },
+    {
+      "id": "Q2",
+      "question": "Does the demo environment price NBA markets like production?",
+      "have": "One live demo capture: SAC 0.13/0.15, OKC 0.85/0.86, ~4.4k contracts traded.",
+      "missing": "A production cross-check; demo liquidity is a simulator and may not reflect real depth.",
+      "how_to_resolve": "Compare the same ticker on production (public market data needs no key), store both snapshots side by side.",
+      "status": "open",
+      "source": "https://docs.kalshi.com/getting_started/api_environments",
+      "live_state": "see gates"
+    },
+    {
+      "id": "Q3",
+      "question": "What fee multiplier applies to the NBA series?",
+      "have": "General taker 0.07 / maker 0.0175 coefficients; the fee page lists series-specific overrides for other markets.",
+      "missing": "An explicit KXNBAGAME row in the series fee table (not present in the published list at time of reading).",
+      "how_to_resolve": "Check https://kalshi.com/fee-schedule for a KXNBA row and record it; the fee model already accepts a per-series multiplier.",
+      "status": "open",
+      "source": "https://kalshi.com/fee-schedule",
+      "live_state": "see gates"
+    },
+    {
+      "id": "Q4",
+      "question": "Is the official injury-report PDF layout stable enough to parse automatically?",
+      "have": "Official index + PDF URL pattern and cadence (every 15 minutes).",
+      "missing": "A verified text extraction; no PDF was readable from this sandbox, so no parsed status is published as verified.",
+      "how_to_resolve": "Run the ingest workflow once with pypdf installed, inspect data/injuries/*.json against the PDF, then set the parser gate.",
+      "status": "blocked",
+      "source": "https://www.nba.com/players/injury-report",
+      "live_state": "4 PDFs stored, 27 rows machine-parsed"
+    },
+    {
+      "id": "Q5",
+      "question": "Which distribution and variance should convert a projected margin into a win probability?",
+      "have": "Normal approximation with residual sd estimated from the fitted model (>= 4 points).",
+      "missing": "Out-of-sample calibration evidence for that choice; NBA margins are not perfectly normal.",
+      "how_to_resolve": "Backtest the probability transform on a full season of official finals and compare log-loss against an empirical distribution.",
+      "status": "open",
+      "source": "https://www.nba.com/stats",
+      "live_state": "see gates"
+    },
+    {
+      "id": "Q6",
+      "question": "How many completed games are available to fit ratings?",
+      "have": "Official schedule feed supplies every completed regular-season game with final scores.",
+      "missing": "Nothing structural; the sample simply grows over the season. The gate needs 40 games before publishing a bet.",
+      "how_to_resolve": "Accumulate schedule finals; the model refuses to publish until the gate passes.",
+      "status": "measurable",
+      "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+      "live_state": "1 games available"
+    },
+    {
+      "id": "Q7",
+      "question": "Where do arena coordinates for travel distance come from?",
+      "have": "Arena name, city and state for every game from the official schedule.",
+      "missing": "A sourced coordinate table. No official NBA file with coordinates was found, so nothing is guessed.",
+      "how_to_resolve": "Adopt a public coordinate dataset with a citable licence, store it as data/arenas.json, and keep the travel feature gated until then.",
+      "status": "missing",
+      "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+      "live_state": "see gates"
+    },
+    {
+      "id": "Q8",
+      "question": "Does Kalshi publish player-prop NBA markets with attributable settlement rules?",
+      "have": "KXNBAGAME moneyline markets observed live; combos reference KXNBA legs.",
+      "missing": "A confirmed prop series ticker and its settlement source.",
+      "how_to_resolve": "List open series and record any NBA prop series with its rules text; do not assume tickers.",
+      "status": "open",
+      "source": "https://docs.kalshi.com/api-reference/market/get-markets",
+      "live_state": "see gates"
+    },
+    {
+      "id": "Q9",
+      "question": "Will the scheduled jobs run on this repository?",
+      "have": "Workflows defined for ingest/settle/refresh with least-privilege permissions.",
+      "missing": "A completed scheduled run and a Pages build confirmation.",
+      "how_to_resolve": "Dispatch the workflow manually once, then read the run log and the Pages deployment status.",
+      "status": "open",
+      "source": "https://docs.github.com/en/pages",
+      "live_state": "workflow run recorded"
+    },
+    {
+      "id": "Q10",
+      "question": "What would make a strategy's result distinguishable from luck?",
+      "have": "Bootstrap intervals, an exact binomial test against a coin flip, a Benjamini-Hochberg correction, and per-team luck z-scores.",
+      "missing": "Enough resolved bets for those tests to have power (the promotion gate requires 100).",
+      "how_to_resolve": "Let the paper book run and report intervals rather than point estimates; refuse promotion below the gate.",
+      "status": "gated",
+      "source": "https://docs.kalshi.com/getting_started/api_keys",
+      "live_state": "see gates"
+    }
+  ],
+  "count": 10,
+  "generated_at": "2026-12-16T07:54:27Z",
+  "note": "A question is answered only when a gate passes or a source is stored. Everything else is listed with the specific evidence that is missing."
+}
