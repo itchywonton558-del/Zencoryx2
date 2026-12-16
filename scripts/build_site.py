@@ -29,7 +29,15 @@ def e(x):
 SRC = {s["id"]: s for s in J("sources.json", [])}
 
 
-def src_links(ids: str) -> str:
+REPO = "https://github.com/itchywonton558-del/Zencoryx2/blob/main/"
+
+
+def repo_link(path: str, label: str = "repository record") -> str:
+    """Internal records (not official sites) link to their file in the repository, over HTTPS."""
+    return f'<a href="{e(REPO + path)}" rel="noopener">{e(label)}</a>'
+
+
+def src_links(ids: str, fallback: str = "data/sources.json") -> str:
     out = []
     for sid in [x.strip() for x in (ids or "").split(",") if x.strip()]:
         s = SRC.get(sid)
@@ -37,8 +45,12 @@ def src_links(ids: str) -> str:
             mark = "" if s["verified"] else ' <span class="bad">UNVERIFIED</span>'
             out.append(f'<a href="{e(s["official_url"])}" rel="noopener">{e(sid)}</a>{mark}')
         else:
-            out.append(e(sid))
-    return " · ".join(out) if out else '<span class="bad">no source</span>'
+            out.append(f'{e(sid)} <span class="ref">(internal)</span> ' + repo_link(fallback, "record"))
+    return " · ".join(out) if out else repo_link(fallback, "repository record (no external source)")
+
+
+def ext(url: str, label: str | None = None) -> str:
+    return f'<a href="{e(url)}" rel="noopener">{e(label or url)}</a>'
 
 
 def status_chip(s: str) -> str:
@@ -131,12 +143,11 @@ The scheduled job (GitHub Actions) is where live pulls and paper trades run.</p>
 <p><a class="button" href="kalshi.html">Open live markets</a> <a class="button secondary" href="summary.html">Read executive summary</a>
 <a class="button secondary" href="review.html">See flagged items</a></p></section>
 <section class="panel"><h2>Categories</h2>
-{table(["Area", "What it covers", "Open"], [
-  ["Trade (Kalshi)", "Live price charts, liquidity, >= $0.10 moves, resolutions", '<a href="kalshi.html">kalshi.html</a>'],
-  ["Research", "Projections (safe to publish), gated bets, strategy pre-registrations, ledger", '<a href="strategy.html">strategy.html</a>'],
-  ["NBA data", "Injury PDF archive, results feed, data and method notes", '<a href="injuries.html">injuries.html</a>'],
-  ["Governance", "Sources, open questions, suggestions, limitations, flagged items", '<a href="sources.html">sources.html</a>']],
-  )}</section>"""
+{table(["Area", "What it covers", "Open", "Source"], [
+  ["Trade (Kalshi)", "Live price charts, liquidity, >= $0.10 moves, resolutions", '<a href="kalshi.html">kalshi.html</a>', ext("https://docs.kalshi.com/getting_started/demo_env", "Kalshi demo docs (S01)")],
+  ["Research", "Projections (safe to publish), gated bets, strategy pre-registrations, ledger", '<a href="strategy.html">strategy.html</a>', repo_link("research/README.md", "research toolkit README")],
+  ["NBA data", "Injury PDF archive, results feed, data and method notes", '<a href="injuries.html">injuries.html</a>', ext("https://official.nba.com/nba-injury-report-2025-26-season/", "NBA official injury report (S13)")],
+  ["Governance", "Sources, open questions, suggestions, limitations, flagged items", '<a href="sources.html">sources.html</a>', repo_link("data/sources.json", "source register")]])}</section>"""
     page("index.html", "NBA Decision Lab", body,
          "Evidence-first NBA projections and Kalshi paper-trading research. Start here.")
 
@@ -150,11 +161,11 @@ verified official NBA feed, and no settled paper trades yet.</p></section>
 <section class="panel"><h2>What exists</h2>{table(["Component", "State", "Source"], [
   ["Kalshi client (Ed25519 signing, order-book parsing, paper fills)", "Written and unit-tested; not run against live demo", src_links("S01,S05,S09")],
   ["Injury PDF archive with diff", "Written and tested on synthetic PDF lines; live retrieval blocked in sandbox", src_links("S13,S14")],
-  ["Pre-registration + freeze + bet refusal", "Written and tested", "n/a (internal)"],
-  ["Validation gates (bootstrap CI, permutation, BH-FDR, luck z)", "Written and tested", "n/a (internal)"],
-  ["Hash-chain ledger", "Written and tested", "n/a (internal)"],
+  ["Pre-registration + freeze + bet refusal", "Written and tested", repo_link("nba_lab/prereg.py", "code")],
+  ["Validation gates (bootstrap CI, permutation, BH-FDR, luck z)", "Written and tested", repo_link("nba_lab/validation.py", "code")],
+  ["Hash-chain ledger", "Written and tested", repo_link("nba_lab/ledger.py", "code")],
   ["Official NBA schedule / results / team stats", "Not connected", src_links("S16,S17")],
-  ], )}</section>
+  ])}</section>
 <section class="panel"><h2>Decisions that cannot yet be made</h2>
 <p>See the <a href="questions.html">open questions</a>. The key blockers are: the Kalshi live listing has not been
 verified, no official results feed is connected, no fee schedule is verified, and no model output has been tested out of sample.</p></section>
@@ -168,17 +179,17 @@ verified, no official results feed is connected, no fee schedule is verified, an
 
 def build_projection():
     rows = []
-    for t, note in [("Team ratings (two estimators)", "Blocked: needs official team stats (S17)"),
-                    ("Home-win rate (pinned)", "Blocked: needs official final scores (S16)"),
-                    ("Rest / back-to-back / 3-in-4", "Code ready; needs official schedule (S16)"),
-                    ("Travel distance", "Blocked: arena coordinates unverified (S18)"),
-                    ("Injury-adjusted minutes", "Code ready; needs player minutes (S17)"),
-                    ("Projected total (possessions x PPP)", "Code ready; needs official pace/PPP (S17)")]:
-        rows.append([e(t), '<span class="bad">no value</span>', e(note)])
+    for t, note, ids in [("Team ratings (two estimators)", "Blocked: needs official team stats", "S17"),
+                    ("Home-win rate (pinned)", "Blocked: needs official final scores", "S16"),
+                    ("Rest / back-to-back / 3-in-4", "Code ready; needs official schedule", "S16"),
+                    ("Travel distance", "Blocked: arena coordinates unverified", "S18"),
+                    ("Injury-adjusted minutes", "Code ready; needs player minutes", "S17"),
+                    ("Projected total (possessions x PPP)", "Code ready; needs official pace/PPP", "S17")]:
+        rows.append([e(t), '<span class="bad">blank (no verified value)</span>', e(note), src_links(ids)])
     body = f"""
 <section class="panel notice"><strong>Projection surface</strong> — safe to publish. Contains estimates only, with no
 betting recommendations. Values stay blank until they come from a verified official source.</section>
-<section class="panel"><h2>Projection inputs and status</h2>{table(["Input", "Value", "Status / blocker"], rows)}</section>"""
+<section class="panel"><h2>Projection inputs and status</h2>{table(["Input", "Value", "Status / blocker", "Source"], rows)}</section>"""
     page("projection.html", "Projection (publishable)", body, "Model inputs and estimates. No bets are offered here.")
 
 
@@ -191,11 +202,12 @@ def build_bet():
         ["Team luck within noise band", "Locked", "No team data yet"],
         ["Kalshi demo connection verified", "Locked", "Not run from sandbox (L01)"],
     ]
+    gates = [g + [src_links(sid, "data/config/model_assumptions.json")] for g, sid in zip(gates, ["S16", "S20", "", "S16", "S17", "S05"])]
     body = f"""
 <section class="panel notice bad-border"><strong>Bet surface is locked.</strong> No picks, parlays, or
 player-prop combinations are published. Each gate below must pass before any pick appears on this page.</section>
-<section class="panel"><h2>Gates</h2>{table(["Gate", "State", "Reason"], gates)}</section>
-<section class="panel"><h2>Picks</h2>{table(["Slate", "Matchup", "Pick", "Rotation availability", "Model vs market", "Ledger hash", "Settled"], [], empty="No picks: all gates locked.")}</section>"""
+<section class="panel"><h2>Gates</h2>{table(["Gate", "State", "Reason", "Source"], gates)}</section>
+<section class="panel"><h2>Picks</h2>{table(["Slate", "Matchup", "Pick", "Rotation availability", "Model vs market", "Ledger hash", "Settled", "Source"], [], empty="No picks: all gates locked.")}</section>"""
     page("bet.html", "Bet (gated)", body, "Gated surface. Kept separate from projections.")
 
 
@@ -205,7 +217,8 @@ def build_strategy():
     for p in sorted(pdir.glob("*.json")):
         rec = json.loads(p.read_text())
         preg.append([e(rec["spec"]["strategy_id"]), e(rec["frozen_at"]), e(rec["spec_sha256"][:16]) + "…",
-                     e(", ".join(rec["spec"].get("bet_types", []))), src_links(",".join(rec["spec"].get("sources", [])) or "")])
+                     e(", ".join(rec["spec"].get("bet_types", []))), src_links(",".join(rec["spec"].get("sources", [])) or "", "data/prereg/" + p.name)])
+    hyps_src = ["S16", "S14", "S16", "S17", "S16"]
     hyps = [
         ["H1 Market-anchored model", "Blend model line with closing line; weight by out-of-sample log-loss", "Closing lines + official results", "untested", "S16"],
         ["H2 Injury minutes redistribution", "Star-out replacement shares mispriced by market", "Injury PDFs (S13,S14) + minutes", "untested", "S14"],
@@ -213,6 +226,7 @@ def build_strategy():
         ["H4 Total via possessions x PPP", "Totals line mispriced vs possessions x PPP", "Official team stats", "untested", "S17"],
         ["H5 Parlay correlation", "Correlated legs priced naively by market", "Measured rho from settled data", "untested", "S16"],
     ]
+    hyps = [h[:4] + [src_links(h[4], "data/requirements.json")] for h in hyps]
     body = f"""
 <section class="panel"><h2>Pre-registered strategies</h2>
 <p>A strategy is frozen (signal, thresholds, universe, settlement rule) before its first bet. Edits after freezing
@@ -237,13 +251,13 @@ can show today, not a promise.</p>{table(["ID", "Area", "Requirement", "Status",
 def build_ledger():
     entries = ledger.load(DATA / "ledger/ledger.jsonl")
     v = J("ledger/verify.json", {}) or {}
-    rows = [[e(x["seq"]), e(x["recorded_at"]), e(x["kind"]), e(x["entry_hash"][:16]) + "…", e(x["prev_hash"][:16]) + "…"] for x in entries[-200:]]
+    rows = [[e(x["seq"]), e(x["recorded_at"]), e(x["kind"]), e(x["entry_hash"][:16]) + "…", e(x["prev_hash"][:16]) + "…", repo_link("data/ledger/ledger.jsonl", "ledger file")] for x in entries[-200:]]
     chk = "OK" if v.get("ok") else ("not run" if not v else "FAILED")
     body = f"""<section class="panel"><h2>Verification</h2>
 <p>Result: <strong>{e(chk)}</strong> · entries: {e(v.get('count', 0))} · head hash: <code>{e(str(v.get('head', ''))[:32])}…</code></p>
 <p>Each entry hashes its payload and links to the previous entry. Publishing the head hash in a git commit before tip-off
 fixes the time; re-running verification after settlement detects any edit.</p></section>
-<section class="panel"><h2>Entries (latest 200)</h2>{table(["Seq", "Recorded (UTC)", "Kind", "Entry hash", "Prev hash"], rows, empty="Ledger is empty: no picks have been published.")}</section>"""
+<section class="panel"><h2>Entries (latest 200)</h2>{table(["Seq", "Recorded (UTC)", "Kind", "Entry hash", "Prev hash", "Source"], rows, empty="Ledger is empty: no picks have been published.")}</section>"""
     page("ledger.html", "Tamper-evident ledger", body, "Hash-chained record of published picks and data batches.")
 
 
@@ -275,7 +289,7 @@ after the official final score is verified. Settlement of the sealed ledger wait
 
 
 def build_data():
-    rows = [[e(a["id"]), e(a["name"]), e(a["value"]), e(a["basis"]), src_links(a["ref"])] for a in SAS]
+    rows = [[e(a["id"]), e(a["name"]), e(a["value"]), e(a["basis"]), src_links(a["ref"] if a["ref"].startswith("S") else "", "data/config/model_assumptions.json")] for a in SAS]
     body = f"""<section class="panel"><h2>Model assumptions (for review)</h2>{table(["ID", "Name", "Value", "Basis", "Ref"], rows)}</section>
 <section class="panel"><h2>Method summary</h2><ul>
 <li><strong>Luck:</strong> z = (actual wins - expected) / sqrt(sum p(1-p)); outside |z| &gt; 2 blocks picks that lean on the team.</li>
@@ -301,23 +315,23 @@ read in this session. Unverified rows remain blank in the data and are not used 
 
 
 def build_questions():
-    rows = [[e(q["id"]), e(q["question"]), e(q["current_state"]), e(q["how_to_close"]), src_links(q["source_or_ref"]) if q["source_or_ref"].startswith(("S", "R")) else e(q["source_or_ref"])] for q in QS]
+    rows = [[e(q["id"]), e(q["question"]), e(q["current_state"]), e(q["how_to_close"]), src_links(q["source_or_ref"] if q["source_or_ref"][:1] in "SR" and q["source_or_ref"][1:2].isdigit() else "", "data/questions.json")] for q in QS]
     body = f"""<section class="panel"><p>Questions that must be answered before any decision can reasonably be made, and how to close each.</p>
-{table(["ID", "Question", "Current state", "How to close", "Source / ref"], rows)}</section>"""
+{table(["ID", "Question", "Current state", "How to close", "Source"], rows)}</section>"""
     page("questions.html", "Open questions", body, "What we know, what we do not, and how to find the missing information.")
 
 
 def build_suggestions():
-    rows = [[e(s["id"]), e(s["suggestion"]), e(s["review_status"]), e(s["rationale"])] for s in SUGG]
+    rows = [[e(s["id"]), e(s["suggestion"]), e(s["review_status"]), e(s["rationale"]), repo_link("data/suggestions.json")] for s in SUGG]
     body = f"""<section class="panel"><p>Site and process suggestions. Status changes are made by editing data/suggestions.json in a reviewed change.</p>
-{table(["ID", "Suggestion", "Review status", "Why"], rows)}</section>"""
+{table(["ID", "Suggestion", "Review status", "Why", "Source"], rows)}</section>"""
     page("suggestions.html", "Suggestions", body, "Ideas to improve decision-making, for review and change requests.")
 
 
 def build_limitations():
-    rows = [[e(x["id"]), e(x["area"]), e(x["detail"]), e(x["action"])] for x in LIM]
+    rows = [[e(x["id"]), e(x["area"]), e(x["detail"]), e(x["action"]), repo_link("data/limitations.json")] for x in LIM]
     body = f"""<section class="panel"><p>Limits of the connected tools and this session, for manual review.</p>
-{table(["ID", "Area", "Detail", "Action"], rows)}</section>"""
+{table(["ID", "Area", "Detail", "Action", "Source"], rows)}</section>"""
     page("limitations.html", "Limitations", body, "Connected-tool and environment limits, logged for review.")
 
 
@@ -325,7 +339,7 @@ def build_review():
     rows = []
     for f in FLAG:
         rows.append([e(f["id"]), e(f["type"]), e(f["detail"]), e(f["action"]),
-                     f'<a href="{e(f["source_url"])}">{e(f["source_url"])}</a>' if f["source_url"] else '<span class="bad">no source</span>',
+                     f'<a href="{e(f["source_url"])}">{e(f["source_url"])}</a>' if f["source_url"] else repo_link("data/flagged.json", "flag record (no external source)"),
                      e(f["status"])])
     body = f"""<section class="panel notice"><strong>Flagged for Review.</strong> These irregularities and unverified items do not
 block the site. They are listed here with source links for manual review and change requests.</section>

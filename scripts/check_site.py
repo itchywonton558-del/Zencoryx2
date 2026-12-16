@@ -19,9 +19,23 @@ class Links(HTMLParser):
         super().__init__()
         self.refs, self.has_nav, self.has_title = [], False, False
         self._in_title = False
+        self.rows, self._row = [], None  # each data row: cells count + https link present
+        self._in_td = False
+        self._row_has_https = False
+        self._row_cells = 0
+        self._in_thead = False
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
+        if tag == "thead":
+            self._in_thead = True
+        if tag == "tr" and not self._in_thead:
+            self._row_cells, self._row_has_https, self._row = 0, False, True
+        if tag == "td":
+            self._row_cells += 1
+            self._in_td = True
+        if tag == "a" and d.get("href", "").startswith("https://") and self._in_td:
+            self._row_has_https = True
         if tag in ("a", "link") and d.get("href"):
             self.refs.append(d["href"])
         if tag == "script" and d.get("src"):
@@ -34,6 +48,14 @@ class Links(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
+        if tag == "thead":
+            self._in_thead = False
+        if tag == "td":
+            self._in_td = False
+        if tag == "tr" and self._row:
+            if self._row_cells > 1:
+                self.rows.append((self._row_cells, self._row_has_https))
+            self._row = None
 
     def handle_data(self, data):
         if self._in_title and data.strip():
@@ -52,6 +74,9 @@ def main():
             problems.append(f"{p.name}: no <title>")
         if not parser.has_nav:
             problems.append(f"{p.name}: no navigation block")
+        for i, (cells, has) in enumerate(parser.rows, 1):
+            if not has:
+                problems.append(f"{p.name}: table data row {i} has no HTTPS source link")
         for ref in parser.refs:
             u = urlparse(ref)
             if u.scheme in ("http", "https", "mailto"):

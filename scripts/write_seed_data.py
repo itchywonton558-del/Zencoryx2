@@ -133,15 +133,18 @@ ASSUMPTIONS = [
 ]
 
 FLAGGED = [
- ("F01","Security","Kalshi demo private key was pasted in the request. Treated as exposed.","Rotate in Kalshi; do not reuse.","https://docs.kalshi.com/getting_started/quick_start_authenticated_requests","Open"),
- ("F02","Access","Kalshi demo host and nba.com unreachable from sandbox (HTTP 000). No live values were verified.","Run the scheduled job in Actions and inspect status.json.","https://docs.kalshi.com/getting_started/demo_env","Open"),
- ("F03","Source","Kalshi GET /markets listing response shape was not fetched.","Verify on first run.","https://docs.kalshi.com/api-reference/market/get-markets","Open"),
- ("F04","Source","NBA schedule, scores, team stats and arena coordinates have no verified endpoint.","Record exact URLs and samples.","https://www.nba.com/stats","Open"),
- ("F05","Scope","Request says 'use only GitHub' and also lists other connectors.","Owner decision.","","Open"),
- ("F06","Coordination","Other remote session branches exist, but their claims are not visible.","Review after the integration step.","","Open"),
- ("F07","Model","Pythagorean exponent 13.91 is a modelling assumption, not sourced.","Fit and document.","","Open"),
- ("F08","Chart","Chart uses 15-minute snapshot cadence, not seconds.","WebSocket upgrade.","https://docs.kalshi.com/getting_started/demo_env","Open"),
- ("F09","Pages","Pages source is the branch root; a second Actions workflow also exists in pages.yml.","Pick one deploy method.","https://docs.github.com/en/pages","Open"),
+ ("F01","Security","Kalshi demo private key was pasted in the request. Treated as exposed. Not written to any file or secret.","Owner: rotate in Kalshi; do not reuse.","https://docs.kalshi.com/getting_started/quick_start_authenticated_requests","Open"),
+ ("F02","Access","Kalshi demo host, nba.com and cdn.nba.com returned no response from the build sandbox (HTTP 000). No live values were verified.","First scheduled run in Actions must show kalshi.state = ok in data/status.json.","https://docs.kalshi.com/getting_started/demo_env","Open"),
+ ("F03","Source","Kalshi GET /markets listing response shape was not fetched; code handles the documented keys defensively.","Verify on the first live run; log any difference.","https://docs.kalshi.com/api-reference/market/get-market","Open"),
+ ("F04","Source","NBA schedule, scores, standings, team stats and arena coordinates have no verified endpoint in this repository.","Record exact URLs and a sample of each, with retrieval time.","https://www.nba.com/stats","Open"),
+ ("F05","Scope","The request says 'use only GitHub' and also lists Vercel, Supabase, Linear, Notion, Google Docs and Google Sheets.","Owner decision (Q14).","","Open"),
+ ("F06","Secrets","Writing KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY repository secrets failed with HTTP 403. The scheduled job cannot authenticate to Kalshi until the owner adds them.","Owner: add both secrets in repository settings. Nothing was committed as a workaround.","https://docs.github.com/en/actions/security-guides/encrypted-secrets","Open"),
+ ("F07","Model","Pythagorean exponent 13.91 is a modelling assumption, not from an official source.","Fit and document on held-out seasons.","","Open"),
+ ("F08","Chart","The live chart uses the job's snapshot cadence (15 minutes), not seconds.","WebSocket upgrade (suggestion G03).","https://docs.kalshi.com/getting_started/demo_env","Open"),
+ ("F09","Pages","Pages is deployed by the upstream .github/workflows/pages.yml (Actions). The branch-source setting was observed as legacy on main earlier; the build type must be confirmed after this merge.","Confirm Pages build type and the deployed commit after merge.","https://docs.github.com/en/pages","Open"),
+ ("F10","Overlap","nba_lab/prereg.py and nba_lab/ledger.py duplicate research/strategy_engine.py (freeze and ledger) with different formats.","Owner to pick one format; until then both are documented.","https://github.com/itchywonton558-del/Zencoryx2/blob/main/research/README.md","Open"),
+ ("F11","Automation","The scheduled job (job.yml) pushes to main every 15 minutes. This can race with PRs and makes history noisy.","Review the cadence and add a bot branch if preferred.","https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule","Open"),
+ ("F12","Connector scope","Vercel, Supabase, Linear, Notion and Google connectors were not used (GitHub-only instruction).","Owner decision.","","Open"),
 ]
 
 SOURCES_OUT = [dict(zip(["id","category","item","value","official_url","verified","how_checked"], s)) for s in SOURCES]

@@ -2,73 +2,97 @@
   {
     "id": "F01",
     "type": "Security",
-    "detail": "Kalshi demo private key was pasted in the request. Treated as exposed.",
-    "action": "Rotate in Kalshi; do not reuse.",
+    "detail": "Kalshi demo private key was pasted in the request. Treated as exposed. Not written to any file or secret.",
+    "action": "Owner: rotate in Kalshi; do not reuse.",
     "source_url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
     "status": "Open"
   },
   {
     "id": "F02",
     "type": "Access",
-    "detail": "Kalshi demo host and nba.com unreachable from sandbox (HTTP 000). No live values were verified.",
-    "action": "Run the scheduled job in Actions and inspect status.json.",
+    "detail": "Kalshi demo host, nba.com and cdn.nba.com returned no response from the build sandbox (HTTP 000). No live values were verified.",
+    "action": "First scheduled run in Actions must show kalshi.state = ok in data/status.json.",
     "source_url": "https://docs.kalshi.com/getting_started/demo_env",
     "status": "Open"
   },
   {
     "id": "F03",
     "type": "Source",
-    "detail": "Kalshi GET /markets listing response shape was not fetched.",
-    "action": "Verify on first run.",
-    "source_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "detail": "Kalshi GET /markets listing response shape was not fetched; code handles the documented keys defensively.",
+    "action": "Verify on the first live run; log any difference.",
+    "source_url": "https://docs.kalshi.com/api-reference/market/get-market",
     "status": "Open"
   },
   {
     "id": "F04",
     "type": "Source",
-    "detail": "NBA schedule, scores, team stats and arena coordinates have no verified endpoint.",
-    "action": "Record exact URLs and samples.",
+    "detail": "NBA schedule, scores, standings, team stats and arena coordinates have no verified endpoint in this repository.",
+    "action": "Record exact URLs and a sample of each, with retrieval time.",
     "source_url": "https://www.nba.com/stats",
     "status": "Open"
   },
   {
     "id": "F05",
     "type": "Scope",
-    "detail": "Request says 'use only GitHub' and also lists other connectors.",
-    "action": "Owner decision.",
+    "detail": "The request says 'use only GitHub' and also lists Vercel, Supabase, Linear, Notion, Google Docs and Google Sheets.",
+    "action": "Owner decision (Q14).",
     "source_url": "",
     "status": "Open"
   },
   {
     "id": "F06",
-    "type": "Coordination",
-    "detail": "Other remote session branches exist, but their claims are not visible.",
-    "action": "Review after the integration step.",
-    "source_url": "",
+    "type": "Secrets",
+    "detail": "Writing KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY repository secrets failed with HTTP 403. The scheduled job cannot authenticate to Kalshi until the owner adds them.",
+    "action": "Owner: add both secrets in repository settings. Nothing was committed as a workaround.",
+    "source_url": "https://docs.github.com/en/actions/security-guides/encrypted-secrets",
     "status": "Open"
   },
   {
     "id": "F07",
     "type": "Model",
-    "detail": "Pythagorean exponent 13.91 is a modelling assumption, not sourced.",
-    "action": "Fit and document.",
+    "detail": "Pythagorean exponent 13.91 is a modelling assumption, not from an official source.",
+    "action": "Fit and document on held-out seasons.",
     "source_url": "",
     "status": "Open"
   },
   {
     "id": "F08",
     "type": "Chart",
-    "detail": "Chart uses 15-minute snapshot cadence, not seconds.",
-    "action": "WebSocket upgrade.",
+    "detail": "The live chart uses the job's snapshot cadence (15 minutes), not seconds.",
+    "action": "WebSocket upgrade (suggestion G03).",
     "source_url": "https://docs.kalshi.com/getting_started/demo_env",
     "status": "Open"
   },
   {
     "id": "F09",
     "type": "Pages",
-    "detail": "Pages source is the branch root; a second Actions workflow also exists in pages.yml.",
-    "action": "Pick one deploy method.",
+    "detail": "Pages is deployed by the upstream .github/workflows/pages.yml (Actions). The branch-source setting was observed as legacy on main earlier; the build type must be confirmed after this merge.",
+    "action": "Confirm Pages build type and the deployed commit after merge.",
     "source_url": "https://docs.github.com/en/pages",
+    "status": "Open"
+  },
+  {
+    "id": "F10",
+    "type": "Overlap",
+    "detail": "nba_lab/prereg.py and nba_lab/ledger.py duplicate research/strategy_engine.py (freeze and ledger) with different formats.",
+    "action": "Owner to pick one format; until then both are documented.",
+    "source_url": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/research/README.md",
+    "status": "Open"
+  },
+  {
+    "id": "F11",
+    "type": "Automation",
+    "detail": "The scheduled job (job.yml) pushes to main every 15 minutes. This can race with PRs and makes history noisy.",
+    "action": "Review the cadence and add a bot branch if preferred.",
+    "source_url": "https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule",
+    "status": "Open"
+  },
+  {
+    "id": "F12",
+    "type": "Connector scope",
+    "detail": "Vercel, Supabase, Linear, Notion and Google connectors were not used (GitHub-only instruction).",
+    "action": "Owner decision.",
+    "source_url": "",
     "status": "Open"
   }
 ]

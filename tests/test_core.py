@@ -48,6 +48,14 @@ class PreregTests(unittest.TestCase):
         self.assertTrue(prereg.validate({"strategy_id": "x"}))
 
 
+try:
+    import cryptography  # noqa: F401
+    HAS_CRYPTO = True
+except ImportError:
+    HAS_CRYPTO = False
+
+
+@unittest.skipUnless(HAS_CRYPTO, "cryptography not installed (install requirements.txt)")
 class KalshiTests(unittest.TestCase):
     def test_pem_or_bare_der_key_loads_and_signs(self):
         # Synthetic Ed25519 key generated for the test only (not the user's key).

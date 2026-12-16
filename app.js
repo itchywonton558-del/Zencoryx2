@@ -100,7 +100,7 @@
     const groups = {};
     ms.forEach((m) => { const g = (m.ticker || "").split("-")[0] || "other"; (groups[g] = groups[g] || []).push(m); });
     $("markets").innerHTML = Object.keys(groups).sort().map((g) => `<h3>${esc(g)}</h3>
-      <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Title</th><th>Last</th><th>Bid</th><th>Ask</th><th>Book bid</th><th>Book ask</th><th>Volume</th><th>Status</th></tr></thead><tbody>
+      <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Title</th><th>Last</th><th>Bid</th><th>Ask</th><th>Book bid</th><th>Book ask</th><th>Volume</th><th>Status</th><th>Source</th></tr></thead><tbody>
       ${groups[g].map((m) => `<tr data-t="${esc(m.ticker)}"><td><button class="link" data-t="${esc(m.ticker)}">${esc(m.ticker)}</button></td><td>${esc(m.title)}</td>
       <td>${usd(m.last)}</td><td>${usd(m.yes_bid)}</td><td>${usd(m.yes_ask)}</td><td>${usd(m.best_yes_bid_book)}</td><td>${usd(m.best_yes_ask_book)}</td>
       <td>${m.volume == null ? "—" : Number(m.volume).toFixed(0)}</td><td>${esc(m.status)}</td></tr>`).join("")}
