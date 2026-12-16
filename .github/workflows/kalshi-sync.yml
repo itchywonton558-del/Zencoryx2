@@ -46,6 +46,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Report authentication mode (never print credential values)
+        run: |
+          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
+            echo "Signed requests enabled for the demo environment."
+          else
+            echo "::warning::No Kalshi demo secrets configured; public market data only, account endpoints unavailable."
+          fi
+
       - name: Run unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
 

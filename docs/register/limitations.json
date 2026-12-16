@@ -14,8 +14,8 @@
   {
     "id": "L03",
     "area": "Credentials",
-    "detail": "A Kalshi demo private key was pasted in the request. It is not written to the repository. It must be rotated by the owner.",
-    "action": "Owner action (Q13)."
+    "detail": "The pasted Kalshi demo private key was committed in an earlier public Git commit; current working-tree source is scrubbed, but Git history remains exposed and rotation status is unknown. The GitHub integration returned HTTP 403 for Actions secret listing, so replacement secret availability cannot be determined.",
+    "action": "Owner action: revoke/rotate in Kalshi Demo and add replacement credentials only through repository Actions Secrets; no credentials are stored in repository files."
   },
   {
     "id": "L04",
