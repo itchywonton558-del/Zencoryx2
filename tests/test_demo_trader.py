@@ -462,6 +462,45 @@ class OrphanCancelTests(unittest.TestCase):
             dt.SELFTEST_PATH = orig
 
 
+class RetryTests(unittest.TestCase):
+    def test_retries_transient_then_succeeds(self):
+        calls = {"n": 0}
+
+        def flaky():
+            calls["n"] += 1
+            if calls["n"] < 3:
+                err = RuntimeError("429 too_many_requests")
+                err.status = 429
+                raise err
+            return "ok"
+
+        self.assertEqual(dt.retry_transient(flaky, attempts=3, base_delay=0),
+                         "ok")
+        self.assertEqual(calls["n"], 3)
+
+    def test_auth_failure_raises_immediately(self):
+        calls = {"n": 0}
+
+        def unauthorized():
+            calls["n"] += 1
+            err = RuntimeError("401")
+            err.status = 401
+            raise err
+
+        with self.assertRaises(RuntimeError):
+            dt.retry_transient(unauthorized, attempts=3, base_delay=0)
+        self.assertEqual(calls["n"], 1)  # no retry on auth verdicts
+
+    def test_exhausted_attempts_raise_last_error(self):
+        def always_429():
+            err = RuntimeError("429")
+            err.status = 429
+            raise err
+
+        with self.assertRaises(RuntimeError):
+            dt.retry_transient(always_429, attempts=2, base_delay=0)
+
+
 class EventParseTests(unittest.TestCase):
     def test_parse_event_ticker(self):
         out = dt.parse_event_ticker("KXNBAGAME-26DEC16CLEORL")
