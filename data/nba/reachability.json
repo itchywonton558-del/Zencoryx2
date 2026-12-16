@@ -1,17 +1,17 @@
 {
  "provenance": {
   "source_url": "derived from probe fetches",
-  "retrieved_at": "2026-12-16T07:52:08Z",
+  "retrieved_at": "2026-12-16T08:13:05Z",
   "http_status": 200
  },
  "data": {
-  "generated_at": "2026-12-16T07:52:08Z",
+  "generated_at": "2026-12-16T08:13:05Z",
   "environment": "github-actions-runner",
   "results": [
    {
     "label": "kalshi_demo",
     "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status",
-    "checked_at": "2026-12-16T07:51:16Z",
+    "checked_at": "2026-12-16T08:12:13Z",
     "http_status": 200,
     "marker_found": true,
     "error": "",
@@ -20,7 +20,7 @@
    {
     "label": "cdn_schedule",
     "url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
-    "checked_at": "2026-12-16T07:51:17Z",
+    "checked_at": "2026-12-16T08:12:14Z",
     "http_status": 403,
     "marker_found": false,
     "error": ""
@@ -28,7 +28,7 @@
    {
     "label": "cdn_scoreboard",
     "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
-    "checked_at": "2026-12-16T07:51:17Z",
+    "checked_at": "2026-12-16T08:12:14Z",
     "http_status": 403,
     "marker_found": false,
     "error": ""
@@ -36,7 +36,7 @@
    {
     "label": "cdn_boxscore_example",
     "url": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600366.0.json",
-    "checked_at": "2026-12-16T07:51:17Z",
+    "checked_at": "2026-12-16T08:12:14Z",
     "http_status": 403,
     "marker_found": false,
     "error": ""
@@ -44,25 +44,27 @@
    {
     "label": "www_schedule",
     "url": "https://www.nba.com/schedule",
-    "checked_at": "2026-12-16T07:51:17Z",
+    "checked_at": "2026-12-16T08:12:14Z",
     "http_status": 200,
     "marker_found": true,
     "error": "",
-    "bytes_sampled": 207138
+    "bytes_sampled": 207239,
+    "raw_saved": "data/nba/raw/www_schedule.html"
    },
    {
     "label": "www_standings",
     "url": "https://www.nba.com/standings",
-    "checked_at": "2026-12-16T07:51:17Z",
+    "checked_at": "2026-12-16T08:12:14Z",
     "http_status": 200,
     "marker_found": true,
     "error": "",
-    "bytes_sampled": 228197
+    "bytes_sampled": 228437,
+    "raw_saved": "data/nba/raw/www_standings.html"
    },
    {
     "label": "www_static_schedule",
     "url": "https://www.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
-    "checked_at": "2026-12-16T07:51:17Z",
+    "checked_at": "2026-12-16T08:12:14Z",
     "http_status": 404,
     "marker_found": false,
     "error": ""
@@ -70,7 +72,7 @@
    {
     "label": "stats_standings",
     "url": "https://stats.nba.com/stats/leaguestandingsv3?LeagueID=00&Season=2026-27&SeasonType=Regular+Season",
-    "checked_at": "2026-12-16T07:51:17Z",
+    "checked_at": "2026-12-16T08:12:14Z",
     "http_status": 0,
     "marker_found": false,
     "error": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=25)"
@@ -78,7 +80,7 @@
    {
     "label": "stats_teamstats",
     "url": "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Base&PerMode=PerGame&Season=2026-27&SeasonType=Regular+Season",
-    "checked_at": "2026-12-16T07:51:42Z",
+    "checked_at": "2026-12-16T08:12:40Z",
     "http_status": 0,
     "marker_found": false,
     "error": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=25)"
@@ -86,16 +88,17 @@
    {
     "label": "official_injury_page",
     "url": "https://official.nba.com/nba-injury-report/",
-    "checked_at": "2026-12-16T07:52:07Z",
+    "checked_at": "2026-12-16T08:13:05Z",
     "http_status": 200,
     "marker_found": true,
     "error": "",
-    "bytes_sampled": 210199
+    "bytes_sampled": 210602,
+    "raw_saved": "data/nba/raw/official_injury_page.html"
    },
    {
     "label": "ak_static_injury_pdf",
     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_12-15-26_6PM.pdf",
-    "checked_at": "2026-12-16T07:52:07Z",
+    "checked_at": "2026-12-16T08:13:05Z",
     "http_status": 403,
     "marker_found": false,
     "error": ""
