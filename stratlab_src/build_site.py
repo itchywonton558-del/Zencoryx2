@@ -87,6 +87,8 @@ def pill(status: str) -> str:
 def render_index(report: dict, data: dict) -> str:
     r = report["results"]
     z1, z2, z3 = r["H-Z1"], r["H-Z2"], r["H-Z3"]
+    z4, z5 = r.get("H-Z4", {}), r.get("H-Z5", {})
+    n_hyp = len([k for k in ("H-Z1", "H-Z2", "H-Z3", "H-Z4", "H-Z5") if k in r])
     prov = report.get("provenance", {})
     cs = prov.get("collect_summary.json", {}) or {}
     summary = cs.get("summary", {}) if isinstance(cs, dict) else {}
@@ -107,7 +109,8 @@ Kalshi demo public REST API on a GitHub Actions runner. Nothing here is a real o
 <table><thead><tr><th>ID</th><th>Hypothesis</th><th>Verdict</th></tr></thead><tbody>
 {''.join(f"<tr><td><code>{hid}</code></td><td>{esc(obj['hypothesis']['title'])}</td>"
          f"<td>{pill(obj['critique']['status'])}</td></tr>"
-         for hid, obj in (('H-Z1', z1), ('H-Z2', z2), ('H-Z3', z3)))}
+         for hid, obj in (('H-Z1', z1), ('H-Z2', z2), ('H-Z3', z3),
+                          ('H-Z4', z4), ('H-Z5', z5)) if hid in r)}
 </tbody></table>
 <p class="muted">Full statistics, gates and the robustness critique are on
 <a href="results.html">Results &amp; critique</a>. Every published number is gated; a hypothesis is
@@ -203,7 +206,9 @@ CHART_JS = r"""
 def render_results(report: dict) -> str:
     r = report["results"]
     out = []
-    for hid in ("H-Z1", "H-Z2", "H-Z3"):
+    for hid in ("H-Z1", "H-Z2", "H-Z3", "H-Z4", "H-Z5"):
+        if hid not in r:
+            continue
         obj = r[hid]
         h = obj["hypothesis"]
         out.append(f'<div class="card"><h2><code>{hid}</code> — {esc(h["title"])}</h2>')
@@ -249,6 +254,28 @@ def _result_table(hid: str, obj: dict) -> str:
 <tr><td>binomial z vs 50%</td><td>{obj['z']}</td></tr>
 <tr><td>pearson(move, forward)</td><td>{obj['corr']}</td></tr>
 <tr><td>markets with rate &gt; 0.5</td><td>{sum(1 for e in obj['events'] if e['rate'] > 0.5)} of {len(obj['events'])}</td></tr>
+</tbody></table>"""
+    if hid == "H-Z4":
+        rows = ""
+        for b in obj["buckets"]:
+            rows += (f"<tr><td>[{b['lo']:.1f}, {b['hi']:.1f})</td><td>{b['n']}</td>"
+                     f"<td>{b['implied']}</td><td>{b['empirical']}</td>"
+                     f"<td>{b['z']}</td><td>{'YES' if b['survives'] else 'no'}</td></tr>")
+        return f"""<table><thead><tr><th>T0 mid bucket</th><th>n</th><th>mean implied</th>
+<th>empirical</th><th>z</th><th>survives Bonferroni (|z|&ge;{obj['zcrit']})</th></tr></thead>
+<tbody>{rows}</tbody></table>"""
+    if hid == "H-Z5":
+        s = obj["stats"]
+        return f"""<table><tbody>
+<tr><td>n</td><td>{s['n']}</td></tr>
+<tr><td>implied probability (mean)</td><td>{s['implied']}</td></tr>
+<tr><td>win rate</td><td>{s['win_rate']}</td></tr>
+<tr><td>95% CI (Wilson)</td><td>{s['ci']}</td></tr>
+<tr><td>net ROI/contract (after fees)</td><td>{s['net_roi']}</td></tr>
+<tr><td>binomial z</td><td>{s['z']}</td></tr>
+<tr><td>out-of-sample ROI/contract</td><td>{s['oos_roi']} (n={s['n_oos']})</td></tr>
+<tr><td>luck z</td><td>{s['luck']}</td></tr>
+<tr><td>bootstrap 95% CI of net ROI</td><td>{s['boot']}</td></tr>
 </tbody></table>"""
     return f"""<table><tbody>
 <tr><td>markets</td><td>{obj['n']}</td></tr>
