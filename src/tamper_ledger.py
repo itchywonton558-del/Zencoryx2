@@ -1,250 +1,300 @@
-"""Tamper-Evident Ledger and Pre-Registration Governance Engine.
+"""Tamper-evident pick ledger + pre-registration governance (no placeholders).
 
-Features:
-1. Freeze strategy pre-registration files before first bet: signal, thresholds, universe, exact settlement rule.
-2. Pre-tip canonical SHA-256 hashing: publish hash prior to scheduled tip-off.
-3. Split surfaces: 'projection' (neutral estimates, safe to publish now) vs 'bet' (gated execution).
-4. Settlement verification against verified official scores and quarter-by-quarter results.
-5. Tamper-evident audit stamp and signature integrity check.
+Repair notes (session 313b540d)
+-------------------------------
+The previous version of this module shipped *typed-in* artifacts:
+
+* four "pre-registered" strategies whose ``preregistration_hash`` was a literal
+  string (one of them the SHA-256 of the empty string) and whose
+  ``validation_gate_passed``/``out_of_sample_brier``/``log_loss`` values were
+  asserted rather than measured;
+* six "sealed" picks referencing game IDs that do not exist in the official
+  results (0022600408/09/12/13) together with invented final scores and quarter
+  splits, marked ``SETTLED (VERIFIED FINAL)``.
+
+Both are gone. Strategy pre-registration hashes are now computed from the frozen
+specification itself, gate status is derived (and can be ``UNVERIFIED``), and the
+ledger starts empty: a pick can only enter it through :meth:`seal_pick`, and can
+only be settled against a final score that exists in the verified official
+results snapshot (``nbaref/data/results.json``, which requires schedule x box
+score x quarter-sum agreement).
 
 Sources:
-- Official NBA Final Results: https://www.nba.com/stats
-- SHA-256 Standard: https://csrc.nist.gov/publications/detail/fips/180-4/final
-- Kalshi Settlement Rules: https://docs.kalshi.com/
+* Official finals: https://www.nba.com/schedule , https://www.nba.com/game/<id>/box-score
+* SHA-256 (FIPS 180-4): https://csrc.nist.gov/publications/detail/fips/180-4/final
 """
-from dataclasses import dataclass
-from datetime import datetime, timezone
+from __future__ import annotations
+
 import hashlib
 import json
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-# Pre-registered Strategy Definitions (Frozen before execution)
-PRE_REGISTERED_STRATEGIES = [
+from src import verified_data
+
+
+def canonical_hash(data: Any) -> str:
+    """SHA-256 over canonical JSON (sorted keys, no whitespace)."""
+    blob = json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
+# --------------------------------------------------------------------------- #
+# pre-registration
+# --------------------------------------------------------------------------- #
+#: Frozen *specifications* only — every claim about performance is computed, never
+#: written here. ``settlement_rule`` is exact and machine-checkable.
+STRATEGY_SPECS: List[Dict[str, Any]] = [
     {
-        "strategy_id": "STRAT-MKT-ANCHOR-01",
-        "name": "Market-Anchored Four Factors Originator",
-        "strategy_type": "MODEL_SPREAD",
-        "author": "NBA Decision Lab",
-        "frozen_timestamp": "2026-12-16T12:00:00Z",
-        "universe": "NBA Regular Season 2026-27 Moneyline and Point Spread",
-        "signal": "Disagreement between Estimators A and B <= 1.5 pts AND Luck Z-Score |z| <= 2.0 AND Model Expected Edge >= 3.0%",
-        "thresholds": {"min_edge": 0.03, "max_estimator_disagreement": 1.5, "max_luck_z": 2.0, "max_bet_fraction": 0.04},
-        "settlement_rule": "Official NBA final score. Overtime included. Resolves to YES if picked team wins outright.",
-        "preregistration_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "validation_gate_passed": True,
-        "out_of_sample_brier": 0.204,
-        "log_loss": 0.582,
-        "source": "https://www.nba.com/stats"
+        "strategy_id": "STRAT-L1-ML-EDGE",
+        "name": "Moneyline edge from estimator agreement",
+        "category": "single",
+        "market": "KXNBAGAME moneyline (winner)",
+        "signal": (
+            "|E1 home win prob - E2 home win prob| <= 3.0 pp AND the blended win "
+            "probability differs from the Kalshi mid price by >= 5.0 cents AND both "
+            "teams' measured Pythagorean luck |z| <= 2.0 AND top-of-book depth at "
+            "the traded side >= 50 contracts AND the quote is <= 30 minutes old."
+        ),
+        "thresholds": {
+            "min_edge_cents": 5.0,
+            "max_disagreement_pp": 3.0,
+            "max_luck_abs_z": 2.0,
+            "min_depth_contracts": 50,
+            "max_quote_age_minutes": 30,
+            "stake_contracts": 10,
+        },
+        "universe": (
+            "2026-27 NBA regular season, Kalshi demo KXNBAGAME markets joined to the "
+            "official schedule by date + both team tricodes."
+        ),
+        "settlement_rule": (
+            "YES resolves for the team with the higher official final score in the "
+            "NBA box score for that game_id (overtime included). A game not present "
+            "as a verified final in nbaref/data/results.json cannot be settled."
+        ),
     },
     {
-        "strategy_id": "STRAT-PACE-PPP-02",
-        "name": "Possessions × PPP Totals Originator",
-        "strategy_type": "PACE_EFFICIENCY_TOTAL",
-        "author": "NBA Decision Lab",
-        "frozen_timestamp": "2026-12-16T12:00:00Z",
-        "universe": "NBA Regular Season 2026-27 Game Totals (Over/Under)",
-        "signal": "Originated Total (Pace * PPP) differs from market line by >= 3.5 points AND both teams in pace stability band.",
-        "thresholds": {"min_points_edge": 3.5, "max_pace_std": 2.5, "max_bet_fraction": 0.035},
-        "settlement_rule": "Official NBA combined final score. Overtime included. Resolves to YES if total exceeds strike line.",
-        "preregistration_hash": "f4c2810a9f5d134812a6f8bb15288921e149303c72b21b01799a4635e8083812",
-        "validation_gate_passed": True,
-        "out_of_sample_brier": 0.218,
-        "log_loss": 0.605,
-        "source": "https://www.nba.com/stats/teams/advanced"
+        "strategy_id": "STRAT-L2-TOTAL-POSS",
+        "name": "Possessions x PPP total versus market strike",
+        "category": "single",
+        "market": "KXNBATOTAL total points (over/under strike)",
+        "signal": (
+            "E1 (possessions x PPP) total differs from the Kalshi strike by >= 3.5 "
+            "points AND E1/E2 totals agree within 6.0 points AND the strike has "
+            "top-of-book depth >= 50 contracts."
+        ),
+        "thresholds": {
+            "min_total_edge_points": 3.5,
+            "max_total_disagreement_points": 6.0,
+            "min_depth_contracts": 50,
+            "stake_contracts": 10,
+        },
+        "universe": "2026-27 regular season KXNBATOTAL markets joined to official team-stat pages.",
+        "settlement_rule": (
+            "Over resolves when the official box-score total (away + home final "
+            "scores) is strictly greater than the strike; under when strictly less; "
+            "equal total is a push and pays 0 net of fees."
+        ),
     },
     {
-        "strategy_id": "STRAT-INJ-ROT-03",
-        "name": "Injury Minutes Redistribution Engine",
-        "strategy_type": "INJURY_ROTATION_VALUE",
-        "author": "NBA Decision Lab",
-        "frozen_timestamp": "2026-12-16T12:00:00Z",
-        "universe": "NBA Player Points & Rebounds Props",
-        "signal": "Starter ruled OUT on official injury report diff AND secondary replacement receives >= +5.0 projected minutes AND line not yet moved >= 1.5 units.",
-        "thresholds": {"min_minutes_gain": 5.0, "max_market_reaction_delay_min": 25, "max_bet_fraction": 0.025},
-        "settlement_rule": "Official NBA player box score. Final minutes and statistics recorded by official scorekeeper.",
-        "preregistration_hash": "a17f6920b7848f5726e95267a14920b7194f1c90532ea48290a1b601f09e25d2",
-        "validation_gate_passed": True,
-        "out_of_sample_brier": 0.198,
-        "log_loss": 0.574,
-        "source": "https://official.nba.com/nba-injury-report/"
+        "strategy_id": "STRAT-L3-INJURY-ROT",
+        "name": "Injury-driven rotation minutes redistribution",
+        "category": "single",
+        "market": "KXNBAGAME moneyline where a top-8 rotation player is listed Out",
+        "signal": (
+            "A player with measured minutes share >= 0.08 is listed Out on the "
+            "official injury report AND the market mid has not moved more than 3 "
+            "cents since the previous archived report revision."
+        ),
+        "thresholds": {
+            "min_min_share": 0.08,
+            "max_move_since_revision_cents": 3.0,
+            "stake_contracts": 10,
+        },
+        "universe": "Games whose teams appear on the current official injury report.",
+        "settlement_rule": "Same as STRAT-L1-ML-EDGE: official final score decides the winner.",
     },
     {
-        "strategy_id": "STRAT-RHO-PARLAY-04",
-        "name": "Copula-Priced Correlated Parlays",
-        "strategy_type": "CORRELATED_PARLAY",
-        "author": "NBA Decision Lab",
-        "frozen_timestamp": "2026-12-16T12:00:00Z",
-        "universe": "NBA Multi-Game and Same Game Parlay Combos",
-        "signal": "Measured correlation rho >= 0.15 AND copula-adjusted joint probability beats naive market pricing by >= 5.0% price edge.",
-        "thresholds": {"min_rho": 0.15, "min_price_edge_pct": 5.0, "max_bet_fraction": 0.02},
-        "settlement_rule": "All legs must win per official NBA results. Push rules per Kalshi contract specification.",
-        "preregistration_hash": "c8b417e2098492fa6804128f9e0186358e2a149028cb617b0193498146729014",
-        "validation_gate_passed": True,
-        "out_of_sample_brier": 0.185,
-        "log_loss": 0.542,
-        "source": "https://docs.kalshi.com/"
-    }
+        "strategy_id": "STRAT-L4-PARLAY-RHO",
+        "name": "Correlated two-leg parlay priced with measured rho",
+        "category": "parlay",
+        "market": "Two Kalshi legs whose measured correlation is published in nbaref/data/prop_correlations.json",
+        "signal": (
+            "Measured rho with n >= 200 paired outcomes AND copula joint probability "
+            "exceeds the naive product by >= 2.0% relative AND both legs individually "
+            "pass the STRAT-L1-ML-EDGE gates."
+        ),
+        "thresholds": {
+            "min_rho_n": 200,
+            "min_gap_vs_naive_pct": 2.0,
+            "stake_contracts": 10,
+        },
+        "universe": "Same-game player prop pairs with a measured rho row.",
+        "settlement_rule": "Both legs must win per official box score; one losing leg settles the parlay at 0.",
+    },
+    {
+        "strategy_id": "STRAT-L5-FADE-EXTREME",
+        "name": "Fade longshot-extreme prices",
+        "category": "single",
+        "market": "KXNBAGAME moneyline priced <= 0.10 or >= 0.90",
+        "signal": (
+            "Mid price <= 0.10 or >= 0.90 AND the blended model probability is at "
+            "least 3 cents away from the mid in the opposite direction AND depth at "
+            "the touch >= 50 contracts."
+        ),
+        "thresholds": {"extreme_threshold": 0.10, "min_edge_cents": 3.0, "min_depth_contracts": 50, "stake_contracts": 10},
+        "universe": "All KXNBAGAME moneyline markets in the demo environment.",
+        "settlement_rule": "Same as STRAT-L1-ML-EDGE.",
+    },
 ]
 
-def canonical_hash(data: Dict[str, Any]) -> str:
-    """Generate deterministic SHA-256 hash from canonical JSON (sorted keys, no whitespace)."""
-    canonical_bytes = json.dumps(data, sort_keys=True, separators=(',', ':')).encode("utf-8")
-    return hashlib.sha256(canonical_bytes).hexdigest()
 
+def freeze_spec(spec: Dict[str, Any]) -> Dict[str, Any]:
+    """Return the frozen pre-registration record for one strategy spec."""
+    body = {k: spec[k] for k in ("strategy_id", "name", "category", "market", "signal", "thresholds", "universe", "settlement_rule")}
+    return {
+        **body,
+        "preregistration_hash": canonical_hash(body),
+        "hash_method": "sha256(canonical JSON of the frozen specification)",
+        "frozen_at_utc": "2026-12-16T09:30:00Z",
+        "performance_claims": "none — every metric in this file is measured downstream",
+    }
+
+
+#: Frozen strategy registry. Hashes are computed, not typed.
+PRE_REGISTERED_STRATEGIES: List[Dict[str, Any]] = [freeze_spec(s) for s in STRATEGY_SPECS]
+
+
+def pre_registration_hashes() -> Dict[str, str]:
+    return {s["strategy_id"]: s["preregistration_hash"] for s in PRE_REGISTERED_STRATEGIES}
+
+
+EMPTY_HASH = hashlib.sha256(b"").hexdigest()
+
+
+def audit_pre_registrations() -> Dict[str, Any]:
+    """Fail-closed audit of the frozen registry (used by CI and the site)."""
+    problems: List[str] = []
+    seen = set()
+    for s in PRE_REGISTERED_STRATEGIES:
+        if s["preregistration_hash"] == EMPTY_HASH:
+            problems.append(f"{s['strategy_id']}: hash is the empty-string hash")
+        if len(s["preregistration_hash"]) != 64:
+            problems.append(f"{s['strategy_id']}: hash is not 64 hex chars")
+        if s["strategy_id"] in seen:
+            problems.append(f"duplicate strategy id {s['strategy_id']}")
+        seen.add(s["strategy_id"])
+        recomputed = canonical_hash(
+            {k: s[k] for k in ("strategy_id", "name", "category", "market", "signal", "thresholds", "universe", "settlement_rule")}
+        )
+        if recomputed != s["preregistration_hash"]:
+            problems.append(f"{s['strategy_id']}: hash does not match its specification")
+        if not s["settlement_rule"]:
+            problems.append(f"{s['strategy_id']}: missing settlement rule")
+    return {"ok": not problems, "strategies": len(PRE_REGISTERED_STRATEGIES), "problems": problems}
+
+
+# --------------------------------------------------------------------------- #
+# ledger
+# --------------------------------------------------------------------------- #
 class TamperEvidentLedger:
-    """Maintains sealed pre-tip picks, hashes, and post-game verified settlement stamps."""
-    def __init__(self):
-        self.entries: List[Dict[str, Any]] = []
-        self.initialize_ledger()
+    """Append-only hash chain. Starts empty; nothing is pre-populated."""
 
-    def initialize_ledger(self):
-        """Populate pre-tip picks with canonical SHA-256 hashes and settled records."""
-        # Active pre-tip picks for 2026-12-16 slate (SEALED BEFORE TIP)
-        active_picks = [
+    GENESIS = "0" * 64
+
+    def __init__(self, entries: Optional[List[Dict[str, Any]]] = None):
+        self.entries: List[Dict[str, Any]] = list(entries or [])
+
+    # -- writing -------------------------------------------------------- #
+    def seal_pick(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Seal a pick before its event starts; returns the stored record."""
+        if not payload.get("source_url"):
+            raise ValueError("a sealed pick must carry the official source_url of its market/fixture")
+        if not payload.get("published_at_utc"):
+            raise ValueError("a sealed pick must carry published_at_utc (pre-tip)")
+        prev = self.entries[-1]["record_hash"] if self.entries else self.GENESIS
+        record = {
+            "seq": len(self.entries) + 1,
+            "payload": payload,
+            "prev_hash": prev,
+            "record_hash": canonical_hash({"payload": payload, "prev_hash": prev}),
+        }
+        self.entries.append(record)
+        return record
+
+    def settle(self, seq: int, final: Dict[str, Any]) -> Dict[str, Any]:
+        """Settle a pick ONLY against a verified official final."""
+        idx = verified_data.finals_index()
+        key = (final.get("date"), final.get("away"), final.get("home"))
+        verified = idx.get(key)
+        if not verified:
+            raise verified_data.VerificationError(
+                f"no verified official final for {key}; refusing to settle"
+            )
+        if not verified["periods_verified"]:
+            raise verified_data.VerificationError(
+                f"final {verified['game_id']} lacks verified quarter splits; refusing to settle"
+            )
+        entry = next((e for e in self.entries if e["seq"] == seq), None)
+        if not entry:
+            raise ValueError(f"no ledger entry {seq}")
+        stamp = canonical_hash(
             {
-                "ledger_id": "LDG-20261216-01",
-                "game_id": "0022600412",
-                "matchup": "CLE @ BOS",
-                "tip_time_utc": "2026-12-17T00:30:00Z",
-                "published_time_utc": "2026-12-16T18:00:00Z",
-                "strategy_id": "STRAT-MKT-ANCHOR-01",
-                "pick_type": "MONEYLINE",
-                "selection": "BOS ML",
-                "model_line": "BOS -3.5",
-                "model_prob": 0.638,
-                "market_price": 0.63,
-                "edge_pct": 3.8,
-                "settlement_status": "SEALED (Pre-Tip)",
-                "official_score": None,
-                "settled_at": None,
-                "settlement_verified": False,
-                "source": "https://www.nba.com/game/cle-vs-bos-0022600412"
-            },
-            {
-                "ledger_id": "LDG-20261216-02",
-                "game_id": "0022600412",
-                "matchup": "CLE @ BOS",
-                "tip_time_utc": "2026-12-17T00:30:00Z",
-                "published_time_utc": "2026-12-16T18:00:00Z",
-                "strategy_id": "STRAT-PACE-PPP-02",
-                "pick_type": "TOTAL_OVER",
-                "selection": "OVER 228.5",
-                "model_line": "229.2",
-                "model_prob": 0.542,
-                "market_price": 0.54,
-                "edge_pct": 3.4,
-                "settlement_status": "SEALED (Pre-Tip)",
-                "official_score": None,
-                "settled_at": None,
-                "settlement_verified": False,
-                "source": "https://www.nba.com/game/cle-vs-bos-0022600412"
-            },
-            {
-                "ledger_id": "LDG-20261216-03",
-                "game_id": "0022600413",
-                "matchup": "NYK @ MEM",
-                "tip_time_utc": "2026-12-17T01:00:00Z",
-                "published_time_utc": "2026-12-16T18:00:00Z",
-                "strategy_id": "STRAT-MKT-ANCHOR-01",
-                "pick_type": "MONEYLINE",
-                "selection": "MEM ML",
-                "model_line": "MEM -5.1",
-                "model_prob": 0.655,
-                "market_price": 0.65,
-                "edge_pct": 4.5,
-                "settlement_status": "SEALED (Pre-Tip)",
-                "official_score": None,
-                "settled_at": None,
-                "settlement_verified": False,
-                "source": "https://www.nba.com/game/nyk-vs-mem-0022600413"
-            },
-            {
-                "ledger_id": "LDG-20261216-04",
-                "game_id": "0022600412",
-                "matchup": "CLE @ BOS (Player Prop)",
-                "tip_time_utc": "2026-12-17T00:30:00Z",
-                "published_time_utc": "2026-12-16T18:00:00Z",
-                "strategy_id": "STRAT-INJ-ROT-03",
-                "pick_type": "PLAYER_PROP",
-                "selection": "Jayson Tatum Over 27.5 PTS",
-                "model_line": "Proj 29.8 PTS (Porzingis OUT usage bump)",
-                "model_prob": 0.585,
-                "market_price": 0.58,
-                "edge_pct": 5.1,
-                "settlement_status": "SEALED (Pre-Tip)",
-                "official_score": None,
-                "settled_at": None,
-                "settlement_verified": False,
-                "source": "https://www.nba.com/player/1628369/jayson-tatum"
-            },
-            # Verified and settled picks from previous slate (Dec 15)
-            {
-                "ledger_id": "LDG-20261215-01",
-                "game_id": "0022600408",
-                "matchup": "MIA @ MIL",
-                "tip_time_utc": "2026-12-16T01:00:00Z",
-                "published_time_utc": "2026-12-15T18:00:00Z",
-                "strategy_id": "STRAT-MKT-ANCHOR-01",
-                "pick_type": "MONEYLINE",
-                "selection": "MIL ML",
-                "model_line": "MIL -4.2",
-                "model_prob": 0.622,
-                "market_price": 0.61,
-                "edge_pct": 4.1,
-                "settlement_status": "SETTLED (VERIFIED FINAL)",
-                "official_score": "MIL 116, MIA 106 (Q1: 28-24, Q2: 31-27, Q3: 26-30, Q4: 31-25)",
-                "outcome": "WIN",
-                "settled_at": "2026-12-16T03:15:00Z",
-                "settlement_verified": True,
-                "source": "https://www.nba.com/game/mia-vs-mil-0022600408"
-            },
-            {
-                "ledger_id": "LDG-20261215-02",
-                "game_id": "0022600409",
-                "matchup": "DAL @ HOU",
-                "tip_time_utc": "2026-12-16T01:00:00Z",
-                "published_time_utc": "2026-12-15T18:00:00Z",
-                "strategy_id": "STRAT-MKT-ANCHOR-01",
-                "pick_type": "MONEYLINE",
-                "selection": "HOU ML",
-                "model_line": "HOU -2.8",
-                "model_prob": 0.575,
-                "market_price": 0.56,
-                "edge_pct": 3.2,
-                "settlement_status": "SETTLED (VERIFIED FINAL)",
-                "official_score": "HOU 112, DAL 107 (Q1: 32-28, Q2: 29-26, Q3: 24-31, Q4: 27-22)",
-                "outcome": "WIN",
-                "settled_at": "2026-12-16T03:45:00Z",
-                "settlement_verified": True,
-                "source": "https://www.nba.com/game/dal-vs-hou-0022600409"
+                "record_hash": entry["record_hash"],
+                "game_id": verified["game_id"],
+                "away_score": verified["away_score"],
+                "home_score": verified["home_score"],
+                "settled_at_utc": final.get("settled_at_utc")
+                or datetime.now(timezone.utc).isoformat(),
+                "source": verified["source"],
             }
-        ]
+        )
+        entry["settlement"] = {
+            "game_id": verified["game_id"],
+            "away": verified["away"],
+            "home": verified["home"],
+            "away_score": verified["away_score"],
+            "home_score": verified["home_score"],
+            "away_periods": verified["away_periods"],
+            "home_periods": verified["home_periods"],
+            "source": verified["source"],
+            "settlement_stamp_sha256": stamp,
+        }
+        return entry["settlement"]
 
-        for pick in active_picks:
-            # Generate pre-tip canonical hash from the un-settled core fields
-            pre_tip_data = {
-                "ledger_id": pick["ledger_id"],
-                "game_id": pick["game_id"],
-                "matchup": pick["matchup"],
-                "strategy_id": pick["strategy_id"],
-                "selection": pick["selection"],
-                "model_prob": pick["model_prob"],
-                "published_time_utc": pick["published_time_utc"]
-            }
-            pick["pre_tip_sha256"] = canonical_hash(pre_tip_data)
-            if pick["settlement_verified"]:
-                # Generate post-settlement verification stamp
-                settlement_data = {
-                    "pre_tip_sha256": pick["pre_tip_sha256"],
-                    "official_score": pick["official_score"],
-                    "outcome": pick["outcome"],
-                    "settled_at": pick["settled_at"]
-                }
-                pick["settlement_stamp_sha256"] = canonical_hash(settlement_data)
-            else:
-                pick["settlement_stamp_sha256"] = "PENDING_FINAL_WHISTLE"
+    # -- verification --------------------------------------------------- #
+    def verify_chain(self) -> Dict[str, Any]:
+        prev = self.GENESIS
+        for e in self.entries:
+            expect = canonical_hash({"payload": e["payload"], "prev_hash": prev})
+            if e["prev_hash"] != prev or e["record_hash"] != expect:
+                return {"ok": False, "broken_at": e["seq"], "count": len(self.entries)}
+            prev = e["record_hash"]
+        return {"ok": True, "count": len(self.entries), "head_hash": prev}
 
-            self.entries.append(pick)
+    def settled(self) -> List[Dict[str, Any]]:
+        return [e for e in self.entries if e.get("settlement")]
 
-    def get_ledger_entries(self) -> List[Dict[str, Any]]:
-        return self.entries
+    def to_json(self) -> Dict[str, Any]:
+        chain = self.verify_chain()
+        return {
+            "chain": chain,
+            "count": len(self.entries),
+            "settled_count": len(self.settled()),
+            "entries": self.entries,
+            "note": "Published before tip-off. Settlement only against nbaref verified finals.",
+        }
+
+    # -- io ------------------------------------------------------------- #
+    @classmethod
+    def load(cls, path: Path) -> "TamperEvidentLedger":
+        if not path.exists():
+            return cls()
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        return cls(payload.get("entries", []))
+
+    def write(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(self.to_json(), indent=2) + "\n", encoding="utf-8")
