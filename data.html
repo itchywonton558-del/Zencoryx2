@@ -1,1 +1,164 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data & Methods · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="pagehead"><p class="eyebrow">PROVENANCE FIRST</p><h1>Data and methods</h1><p>Planned ingestion inventory. An official source link does not mean its data has been fetched, archived, or validated. Each record must carry retrieval time, source revision, schema version, and quality checks.</p></section><div class="table-wrap"><table><thead><tr><th>Dataset / method</th><th>Primary source</th><th>Required fields / checks</th><th>Current state</th></tr></thead><tbody><tr><td>Schedule, standings, team statistics (traditional, opponent, advanced)</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>Slate/game IDs, teams, dates, season; snapshot time; freshness and completeness gates.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Official game results and quarter scores</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>One row per game: date, teams, final and quarter scores; final status verified before settlement.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Injury reports and revisions</td><td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td><td>Preserve each report with report timestamp and retrieval timestamp; diff adjacent reports and detect status changes.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Player game logs</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>Injury-report players: minutes, points, rebounds, assists, opponent, game date; validate coverage.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Markets, order book, fills and settlements</td><td><a href="https://docs.kalshi.com/">Kalshi API documentation</a> · <a href="https://external-api.demo.kalshi.co/trade-api/v2">Demo API base</a></td><td>Contract mapping, quote timestamp, price/liquidity levels, fills, fees, market status and settlement record. Verify current endpoints/authentication against docs.</td><td><span class="tag warn">Not connected</span></td></tr><tr><td>Historical event trend context</td><td><a href="https://pro.kalshi.com/canvas">Kalshi Pro Canvas</a></td><td>Use only documented, permissioned data with timestamp and reproducible capture. Do not assume public Canvas signals imply predictive edge.</td><td><span class="tag warn">Not assessed</span></td></tr><tr><td>Travel and rest features</td><td><a href="https://www.nba.com/">NBA official site</a></td><td>Derive rest/back-to-back/3-in-4 from verified official schedule. Travel requires a sourced arena-coordinate table and documented distance method.</td><td><span class="tag warn">Not computed</span></td></tr><tr><td>Luck / schedule-adjusted team residuals</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>Define residual model and reference population before z-scores; show uncertainty. Do not label unadjusted residuals skill.</td><td><span class="tag warn">Not computed</span></td></tr></tbody></table></div><section class="grid"><article class="panel"><h2>Model design notes</h2><ul><li>Estimate totals as possessions × points per possession; validate both components separately.</li><li>Pin home-court advantage to a measured home-win rate with season/time-window and uncertainty stated, rather than a freely fitted hidden parameter.</li><li>Maintain two independent estimators; show their disagreement first, blend only if out-of-sample log-loss supports it.</li><li>Estimate parlay dependence (rho) from appropriate paired outcomes, with uncertainty and sample sufficiency; show naive product and adjusted probability side by side.</li><li>Model top-eight minutes allocation and replacement shares explicitly, but do not publish without timestamped availability evidence.</li></ul></article><article class="panel"><h2>Live chart requirements</h2><p>Store timestamped prices and order-book depth. Chart contract price over selectable seconds, minutes, or hours; display contracts available at each price. Detect absolute price moves ≥ $0.10 and annotate only contemporaneous, source-linked context. Correlation in time is not proof of cause; label news as context, never causation without evidence.</p></article></section><footer><a href="index.html">Home</a> · <a href="review.html">Open review register</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Team Stats, Verified Scores, 30 Arenas &amp; Sources</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Data Quality, 2026-27 Team Stats, Verified Scores &amp; 30 Arenas</h1>
+      <p>Complete primary-source backing behind every Zencoryx2 computation: all 30 teams verbatim, Dec 14–15 quarter-score reconciliation, all 30 Wikipedia-verified arena coordinates, and the 17-entry source registry with freshness SLAs.</p>
+    </div>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>All 30 NBA Teams — 2026-27 Verbatim Stats &amp; Luck z-Score</h2>
+        <span class="xsmall muted">Click column headers to sort · Source: <a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">nba.com/stats/teams/advanced ↗</a></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-k="team">Team</th>
+              <th class="sortable r" data-k="w">W-L</th>
+              <th class="r">Home / Road</th>
+              <th class="sortable r" data-k="off_rtg">OffRtg</th>
+              <th class="sortable r" data-k="def_rtg">DefRtg</th>
+              <th class="sortable r" data-k="net_rtg">NetRtg</th>
+              <th class="sortable r" data-k="pace">Pace</th>
+              <th class="sortable r" data-k="pts">PTS</th>
+              <th class="sortable r" data-k="opp_pts">OppPTS</th>
+              <th class="sortable r" data-k="luck_z">Luck z</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="team-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>Dec 14–15 Games &amp; Cross-Source Quarter Reconciliation</h2>
+        <span class="badge b-amber">REV-02: SAS@CLE Wembanyama Q4 29 vs 19</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Game ID</th><th>Matchup</th><th>Score</th><th>Status</th><th>Q1–Q4 Splits (Away / Home)</th><th>Cross-Check Notes</th><th>Source</th></tr>
+          </thead>
+          <tbody id="games-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>All 30 NBA Arenas (Wikipedia-Verified WGS84 Coordinates)</h2>
+        <span class="xsmall muted">Amber rows flag recent renames (PHI Xfinity Mobile Arena, PHX Mortgage Matchup Center, LAC Intuit Dome)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Team</th><th>Official Arena Name</th><th>City</th><th class="r">Lat</th><th class="r">Lon</th><th class="r">Cap.</th><th>Rename / Flag</th><th>Sources</th></tr>
+          </thead>
+          <tbody id="arenas-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Canonical Source Registry (<span id="src-count"></span> Sources)</h2>
+        <span class="xsmall muted">Freshness SLA audit computed at build time</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Label</th><th>Status</th><th>Retrieved (UTC)</th><th class="r">SLA (min)</th><th>Link</th></tr>
+          </thead>
+          <tbody id="src-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("data.html");
+    const D = window.ZENCORYX_DATA;
+    const luck = D.computed.luck_by_team;
+
+    let sortKey = "net_rtg", sortDir = -1;
+    function renderTeams() {
+      const rows = D.team_stats.teams.map(t => ({ ...t, luck_z: luck[t.team].luck_z, out: luck[t.team].outside_noise_band }));
+      rows.sort((a, b) => {
+        const av = a[sortKey], bv = b[sortKey];
+        if (typeof av === "string") return av.localeCompare(bv) * sortDir;
+        return (Number(av) - Number(bv)) * sortDir;
+      });
+      document.getElementById("team-tbody").innerHTML = rows.map(t => `<tr class="${t.out?"row-alert":""}">
+        <td><strong>${ZUI.esc(t.team)}</strong> <span class="xsmall muted">${ZUI.esc(t.name || t.conf || "")}</span></td>
+        <td class="r mono">${t.w}-${t.l}</td>
+        <td class="r mono xsmall muted">${t.home_w}-${t.home_l} / ${t.road_w}-${t.road_l}</td>
+        <td class="r mono">${ZUI.fmtNum(t.off_rtg,1)}</td>
+        <td class="r mono">${ZUI.fmtNum(t.def_rtg,1)}</td>
+        <td class="r mono" style="color:${t.net_rtg>=0?"var(--emerald)":"var(--rose)"}"><strong>${ZUI.fmtSigned(t.net_rtg,1)}</strong></td>
+        <td class="r mono">${ZUI.fmtNum(t.pace,2)}</td>
+        <td class="r mono">${ZUI.fmtNum(t.pts,1)}</td>
+        <td class="r mono">${ZUI.fmtNum(t.opp_pts,1)}</td>
+        <td class="r mono">${t.out ? '<span class="badge b-rose">' + ZUI.fmtSigned(t.luck_z,2) + '</span>' : ZUI.fmtSigned(t.luck_z,2)}</td>
+        <td>${ZUI.srcLink(t.source_url || "https://www.nba.com/stats/teams/advanced", "NBA")}</td>
+      </tr>`).join("");
+    }
+    document.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
+      const k = th.getAttribute("data-k");
+      if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = k === "team" ? 1 : -1; }
+      renderTeams();
+    }));
+    renderTeams();
+
+    document.getElementById("games-tbody").innerHTML = D.games.games.map(g => {
+      const qStr = g.quarter_scores ? `<code>${g.quarter_scores.away.join("-")}</code> / <code>${g.quarter_scores.home.join("-")}</code>` : '<span class="dim">not retrieved</span>';
+      return `<tr class="${g.status!=="Final"?"row-warn":(g.flag?"row-alert":"")}">
+        <td class="mono xsmall">${ZUI.esc(g.date)}</td>
+        <td class="mono xsmall">${ZUI.esc(g.game_id)}</td>
+        <td><strong>${g.away} @ ${g.home}</strong></td>
+        <td class="mono">${g.away_score}-${g.home_score}</td>
+        <td>${ZUI.statusBadge(g.status)}</td>
+        <td class="xsmall">${qStr}</td>
+        <td class="xsmall muted">${ZUI.esc(g.flag || (g.status==="Final"?"Verified Final":"Held — refused for settlement"))}</td>
+        <td>${ZUI.srcLink(g.source_url, "Box")} ${g.quarter_scores && g.quarter_scores.source_url ? ZUI.srcLink(g.quarter_scores.source_url, "Q-Src") : ""}</td>
+      </tr>`;
+    }).join("");
+
+    document.getElementById("arenas-tbody").innerHTML = D.arenas.arenas.map(a => `<tr class="${a.rename_note?"row-warn":""}">
+      <td><strong>${ZUI.esc(a.team)}</strong></td>
+      <td>${ZUI.esc(a.arena)}</td>
+      <td class="small muted">${ZUI.esc(a.city)}</td>
+      <td class="r mono xsmall">${a.lat.toFixed(4)}</td>
+      <td class="r mono xsmall">${a.lon.toFixed(4)}</td>
+      <td class="r mono xsmall">${a.capacity ? a.capacity.toLocaleString() : "—"}</td>
+      <td class="xsmall">${a.rename_note ? '<span class="badge b-amber">RENAME</span> ' + ZUI.esc(a.rename_note) : '<span class="dim">—</span>'}</td>
+      <td>${ZUI.srcLink(a.coord_source_url, "Wiki")} ${a.source_url ? ZUI.srcLink(a.source_url, "NBA") : ""}</td>
+    </tr>`).join("");
+
+    const srcs = D.sources.sources;
+    document.getElementById("src-count").textContent = srcs.length;
+    document.getElementById("src-tbody").innerHTML = srcs.map(s => `<tr>
+      <td class="mono xsmall">${ZUI.esc(s.id)}</td>
+      <td class="small"><strong>${ZUI.esc(s.label || s.name || s.id)}</strong><div class="xsmall muted">${ZUI.esc(s.notes || s.scope || "")}</div></td>
+      <td>${ZUI.statusBadge(s.status || "active")}</td>
+      <td class="mono xsmall">${ZUI.esc(s.retrieved_at_utc || "—")}</td>
+      <td class="r mono xsmall">${s.freshness_sla_minutes != null ? s.freshness_sla_minutes : "—"}</td>
+      <td>${ZUI.srcLink(s.url, "open")}</td>
+    </tr>`).join("");
+  </script>
+</body>
+</html>

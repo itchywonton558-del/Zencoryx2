@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-12-16",
+  "retrieved_at_utc": "2026-12-16T06:46:00Z",
+  "sources": [
+    {
+      "id": "nba_games_2026_12_16",
+      "label": "NBA Official Slate (2026-12-16)",
+      "url": "https://www.nba.com/games?date=2026-12-16",
+      "kind": "schedule",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:46:00Z",
+      "freshness_sla_minutes": 360,
+      "notes": "13 scheduled regular-season games with official game IDs, ET tip times, and records."
+    },
+    {
+      "id": "nba_games_2026_12_15",
+      "label": "NBA Official Scoreboard (2026-12-15)",
+      "url": "https://www.nba.com/games?date=2026-12-15",
+      "kind": "results",
+      "status": "partial",
+      "retrieved_at_utc": "2026-12-16T06:46:00Z",
+      "freshness_sla_minutes": 180,
+      "notes": "SAS 117 @ CLE 113 is Final; DEN 115 @ POR 103 was Q4 2:45 at retrieval (refused for settlement)."
+    },
+    {
+      "id": "nba_games_2026_12_14",
+      "label": "NBA Official Scoreboard (2026-12-14)",
+      "url": "https://www.nba.com/games?date=2026-12-14",
+      "kind": "results",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:50:00Z",
+      "freshness_sla_minutes": 1440,
+      "notes": "Final scores and quarter lines retrieved for WAS@BOS, NOP@LAL, MIL@DAL, BKN@DET."
+    },
+    {
+      "id": "nba_standings_2026_27",
+      "label": "NBA 2026-27 Regular Season Standings",
+      "url": "https://www.nba.com/standings",
+      "kind": "standings",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:49:00Z",
+      "freshness_sla_minutes": 720,
+      "notes": "All 30 teams W/L, Home, Road, Neutral, OT, Last 10, Streak. Used to measure exact league home-win rate."
+    },
+    {
+      "id": "nba_teams_advanced",
+      "label": "NBA Team Advanced Stats (2026-27)",
+      "url": "https://www.nba.com/stats/teams/advanced",
+      "kind": "team_stats",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:54:00Z",
+      "freshness_sla_minutes": 720,
+      "notes": "All 30 teams: GP, W, L, MIN, OffRtg, DefRtg, NetRtg, AST%, AST/TO, OREB%, DREB%, REB%, TOV%, eFG%, TS%, PACE, PIE, POSS."
+    },
+    {
+      "id": "nba_teams_traditional",
+      "label": "NBA Team Traditional Stats (2026-27)",
+      "url": "https://www.nba.com/stats/teams/traditional",
+      "kind": "team_stats",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:54:00Z",
+      "freshness_sla_minutes": 720,
+      "notes": "All 30 teams PTS, FG%, 3P%, FT%, REB, AST, TOV, STL, BLK, +/-."
+    },
+    {
+      "id": "nba_teams_opponent",
+      "label": "NBA Team Opponent Stats (2026-27)",
+      "url": "https://www.nba.com/stats/teams/opponent",
+      "kind": "team_stats",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:54:00Z",
+      "freshness_sla_minutes": 720,
+      "notes": "All 30 teams OppFG%, Opp3P%, OppFT%, OppREB, OppAST, OppTOV, OppPTS."
+    },
+    {
+      "id": "nba_injury_index",
+      "label": "NBA Official Injury Report Index",
+      "url": "https://www.nba.com/players/injury-report",
+      "kind": "injury_index",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:54:00Z",
+      "freshness_sla_minutes": 60,
+      "notes": "Redirected from official.nba.com/nba-injury-report-2026-27-season/. Lists PDFs every 15 minutes."
+    },
+    {
+      "id": "nba_injury_2026_12_16_0130",
+      "label": "NBA Injury Report PDF (2026-12-16 01:30 AM ET)",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
+      "kind": "injury_pdf",
+      "status": "verified",
+      "revision_time_et": "2026-12-16 01:30 AM ET",
+      "retrieved_at_utc": "2026-12-16T06:54:00Z",
+      "freshness_sla_minutes": 180,
+      "notes": "Latest fetched official PDF. CLE and SAS are NOT YET SUBMITTED (B2B 1:00 PM local deadline). Dec 17 games NOT YET SUBMITTED."
+    },
+    {
+      "id": "nba_injury_2026_12_16_0115",
+      "label": "NBA Injury Report PDF (2026-12-16 01:15 AM ET)",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_15AM.pdf",
+      "kind": "injury_pdf",
+      "status": "verified",
+      "revision_time_et": "2026-12-16 01:15 AM ET",
+      "retrieved_at_utc": "2026-12-16T06:35:00Z",
+      "freshness_sla_minutes": 180,
+      "notes": "Consecutive snapshot archived for diffing. Zero status changes vs 01:30 AM ET."
+    },
+    {
+      "id": "nba_injury_2026_12_16_0000",
+      "label": "NBA Injury Report PDF (2026-12-16 12:00 AM ET)",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_12_00AM.pdf",
+      "kind": "injury_pdf",
+      "status": "verified",
+      "revision_time_et": "2026-12-16 12:00 AM ET",
+      "retrieved_at_utc": "2026-12-16T06:49:00Z",
+      "freshness_sla_minutes": 180,
+      "notes": "Midnight ET snapshot archived for revision audit."
+    },
+    {
+      "id": "nba_injury_2026_12_15_2030",
+      "label": "NBA Injury Report PDF (2026-12-15 08:30 PM ET)",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_08_30PM.pdf",
+      "kind": "injury_pdf",
+      "status": "verified",
+      "revision_time_et": "2026-12-15 08:30 PM ET",
+      "retrieved_at_utc": "2026-12-16T06:50:00Z",
+      "freshness_sla_minutes": 1440,
+      "notes": "Prior-day snapshot showing SAS@CLE & DEN@POR plus Dec 16 submissions. Note spelling drift: Champagnie vs Champagne (WAS)."
+    },
+    {
+      "id": "nba_arenas_official",
+      "label": "All 30 NBA Arenas by Team (NBA.com)",
+      "url": "https://www.nba.com/news/all-30-nba-arenas-by-team",
+      "kind": "arenas",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:36:00Z",
+      "freshness_sla_minutes": 43200,
+      "notes": "Updated Oct 28, 2026. Lists Intuit Dome (LAC) and Mortgage Matchup Center (PHX); still lists Wells Fargo Center (PHI) despite Aug 2025 rename to Xfinity Mobile Arena."
+    },
+    {
+      "id": "bos_players_traditional",
+      "label": "Boston Celtics 2026-27 Players Traditional",
+      "url": "https://www.nba.com/stats/team/1610612738/players-traditional",
+      "kind": "roster_minutes",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:50:00Z",
+      "freshness_sla_minutes": 720,
+      "notes": "Used for explicit top-8 minutes redistribution demo when Derrick White is listed Doubtful (Rest)."
+    },
+    {
+      "id": "kalshi_api_docs",
+      "label": "Kalshi Trade API v2 Documentation",
+      "url": "https://docs.kalshi.com/",
+      "kind": "market_docs",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:30:00Z",
+      "freshness_sla_minutes": 10080,
+      "notes": "Ed25519/RSA-PSS auth headers, demo REST/WS endpoints, orderbook_fp reciprocal bid structure, candlesticks intervals (1, 60, 1440 min)."
+    },
+    {
+      "id": "kalshi_demo_api",
+      "label": "Kalshi Demo REST API Base",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "kind": "market_api",
+      "status": "not_connected",
+      "retrieved_at_utc": null,
+      "freshness_sla_minutes": 5,
+      "notes": "Live authenticated demo connection disabled until exposed key is revoked/rotated and placed into a secret manager."
+    },
+    {
+      "id": "kalshi_pro_canvas",
+      "label": "Kalshi Pro Canvas Workspace Docs",
+      "url": "https://kalshi.com/pro/help/canvas-workspace",
+      "kind": "ui_reference",
+      "status": "verified",
+      "retrieved_at_utc": "2026-12-16T06:30:00Z",
+      "freshness_sla_minutes": 43200,
+      "notes": "Pro Canvas URL: https://pro.kalshi.com/canvas (tiled orderbook, order panel, chart, sibling markets, bottom blotter dock)."
+    }
+  ]
+}

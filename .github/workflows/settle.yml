@@ -1,0 +1,23 @@
+name: Scheduled Final-Only Settlement Check
+
+on:
+  schedule:
+    # 09:00 UTC daily (~04:00 AM ET) after West Coast games reach official Final status
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify_and_settle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify tamper-evident ledger chain and run settlement gate check
+        run: |
+          python3 scripts/ledger.py --verify
+          python3 -m unittest discover -s tests -v

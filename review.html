@@ -1,1 +1,83 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flagged for Review · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="pagehead"><p class="eyebrow">MANUAL REVIEW REQUIRED</p><h1>Flagged for review</h1><p>Missing inputs, unverified assumptions, and integration limitations. Blank values are intentional; no unverified claim should be treated as a forecast or trading recommendation.</p></section><div class="table-wrap"><table><thead><tr><th>Question / missing information</th><th>Why it matters</th><th>How to resolve</th><th>Official review link</th></tr></thead><tbody><tr><td>What is the official current slate, schedule and team-stat snapshot?</td><td>Projection universe and freshness cannot be established.</td><td>Implement scheduled ingestion; retain raw snapshots and retrieval timestamps; fail closed on stale/incomplete data.</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td></tr><tr><td>What injury report revision was known at each decision time?</td><td>Without revision history, retrospective leakage contaminates results.</td><td>Archive every official PDF and timestamp, diff consecutive reports, and retain retrieval time separately.</td><td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td></tr><tr><td>What is the exact verified final and quarter score for each game?</td><td>Trade settlement and model scoring require trustworthy labels.</td><td>Maintain one final-verified row per game and settle only after official final status.</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td></tr><tr><td>What Kalshi market/contract represents each NBA outcome, and what are its exact settlement terms?</td><td>Ambiguous mapping or settlement creates invalid backtests and accidental orders.</td><td>Review live/demo market schema and rules; store ticker, rule text, prices, and market status for each mapping.</td><td><a href="https://docs.kalshi.com/">Kalshi API docs</a></td></tr><tr><td>Does demo authentication/API access work with a rotated, protected key?</td><td>No authenticated call or actual demo-account performance has been verified.</td><td>Revoke exposed key; issue replacement; store in secret manager; test read-only demo connectivity and account reconciliation.</td><td><a href="https://docs.kalshi.com/">Kalshi API docs</a></td></tr><tr><td>Can model performance survive out-of-sample tests and costs?</td><td>No trades, historical data, or tested estimators exist in this repository.</td><td>Pre-register; walk-forward test; report net returns, log-loss, calibration, drawdown, uncertainty and fill assumptions.</td><td><a href="https://www.nba.com/stats">NBA Stats</a> · <a href="https://docs.kalshi.com/">Kalshi docs</a></td></tr><tr><td>Which integrations are available and authorized?</td><td>Supabase, Linear, Notion, Google Docs/Sheets, and Vercel connections/data permissions were not verified; GitHub-only work was requested.</td><td>Review app authorization and data-retention policies manually before enabling. This static site does not send data to third parties.</td><td><a href="https://github.com/">GitHub</a></td></tr><tr><td>Can GitHub Pages be deployed from this repository?</td><td>Repository settings and required Actions permissions are outside the checked-out files.</td><td>Enable Pages with GitHub Actions in repository settings and inspect the deployment workflow run after push.</td><td><a href="https://docs.github.com/en/pages">GitHub Pages documentation</a></td></tr></tbody></table></div><section class="panel" style="margin-top:18px"><h2>Immediate security action</h2><p>A demo private key was included in the request. Treat it as compromised: revoke/rotate it in Kalshi, then store any replacement only in a protected secret store. It was not copied into this site or used. Do not commit credentials or expose signing material in browser code.</p></section><footer><a href="index.html">Home</a> · <a href="COORDINATION.md">Coordination log</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Discrepancies, Security &amp; Review Queue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Review Queue — Cross-Source Discrepancies &amp; Security</h1>
+      <p>Every anomaly, typo, rename conflict, incomplete feed, and security blocker surfaced during verification (<code>REV-01</code>–<code>REV-12</code>), with direct primary-source evidence and fail-closed owners.</p>
+    </div>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>REV-01 Security Remediation Checklist (Kalshi Demo Key)</h2>
+        <span class="badge b-rose">ACTION REQUIRED BY USER</span>
+      </div>
+      <ol class="small muted" style="margin:0;padding-left:18px">
+        <li>Log into the Kalshi Demo portal and <strong>revoke/delete</strong> the Ed25519 API key that was pasted into chat.</li>
+        <li>Generate a fresh Demo Ed25519 key pair locally (never paste private keys into chat or commit them to Git).</li>
+        <li>Store <code>KALSHI_KEY_ID</code> and <code>KALSHI_PRIVATE_KEY_PEM</code> strictly in GitHub Actions Secrets / local environment variables (note: <code>gh secret list</code> returned HTTP 403 in this sandbox — user must add secrets via GitHub Repo Settings).</li>
+        <li>Verify <code>scripts/check_site.py</code> passes with <strong>0 secret hits</strong> on every push.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Flagged Items (<span id="rev-count"></span>)</h2>
+        <div class="seg" id="sev-filter">
+          <button data-s="ALL" class="active">All</button>
+          <button data-s="CRITICAL">Critical</button>
+          <button data-s="HIGH">High</button>
+          <button data-s="MEDIUM">Medium</button>
+          <button data-s="LOW">Low / Info</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Severity</th><th>Status</th><th>Title &amp; Evidence</th><th>Action Required</th><th>Sources</th></tr>
+          </thead>
+          <tbody id="rev-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("review.html");
+    const D = window.ZENCORYX_DATA;
+    const items = D.review_items.items || [];
+    let sev = "ALL";
+    function render() {
+      const list = items.filter(r => {
+        if (sev === "ALL") return true;
+        if (sev === "LOW") return r.severity === "LOW" || r.severity === "INFO";
+        return r.severity === sev;
+      });
+      document.getElementById("rev-count").textContent = list.length;
+      document.getElementById("rev-tbody").innerHTML = list.map(r => `<tr class="${r.severity==="CRITICAL"?"row-alert":(r.severity==="HIGH"?"row-warn":"")}">
+        <td class="mono small"><strong>${ZUI.esc(r.id)}</strong></td>
+        <td>${ZUI.sevBadge(r.severity)}</td>
+        <td>${ZUI.statusBadge(r.status || "open")}</td>
+        <td class="small"><strong>${ZUI.esc(r.question)}</strong> <span class="badge b-slate">${ZUI.esc(r.category || "")}</span><div class="xsmall muted mt-1">${ZUI.esc(r.why || "")}</div></td>
+        <td class="xsmall">${ZUI.esc(r.resolution || "")}</td>
+        <td>${r.source_url ? ZUI.srcLink(r.source_url, "ref") : '<span class="dim">—</span>'}</td>
+      </tr>`).join("");
+    }
+    document.querySelectorAll("#sev-filter button").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#sev-filter button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); sev = b.getAttribute("data-s"); render();
+    }));
+    render();
+  </script>
+</body>
+</html>
