@@ -34,8 +34,14 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-import requests
-from cryptography.hazmat.primitives import serialization
+try:
+    import requests
+except ImportError:  # public collector and unit tests can run without optional deps
+    requests = None
+try:
+    from cryptography.hazmat.primitives import serialization
+except ImportError:
+    serialization = None
 
 DEFAULT_BASES = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
@@ -72,6 +78,8 @@ class KalshiHTTPError(RuntimeError):
 
 def load_private_key(pem_or_path: str):
     """Load an Ed25519 private key from a PEM string or a file path."""
+    if serialization is None:
+        raise KalshiAuthError("cryptography is required for signed requests")
     raw = pem_or_path
     if os.path.exists(pem_or_path):
         with open(pem_or_path, "r", encoding="utf-8") as fh:
@@ -165,8 +173,9 @@ class KalshiClient:
             self.auth_reason = "rotated demo credentials present"
         self.base_url = demo_base_only(base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0])
         self.timeout = timeout
-        self.session = requests.Session()
-        self.session.headers.update({"User-Agent": "zencoryx2-research/1.0"})
+        self.session = requests.Session() if requests is not None else None
+        if self.session is not None:
+            self.session.headers.update({"User-Agent": "zencoryx2-research/1.0"})
         self.last_provenance: Optional[Provenance] = None
         self.probe_results: list[dict] = []
 
@@ -221,6 +230,8 @@ class KalshiClient:
         body = json.dumps(json_body, separators=(",", ":"), sort_keys=True) if json_body is not None else ""
         headers = self._headers(method, sign_path, body) if signed else {"Content-Type": "application/json"}
 
+        if self.session is None:
+            raise KalshiHTTPError(0, "requests dependency unavailable", url, method)
         started = time.time()
         try:
             resp = self.session.request(
