@@ -62,24 +62,26 @@
   "chain_head": "89ee79f02a4433ecc5e95a277926e0504d5628a1dcd145e98fea37e4eb4db48b",
   "attempts": {
     "SK5_FAV_LONGSHOT_CALIBRATION": {
-      "evaluated": 2,
+      "evaluated": 4,
       "traded": 2,
-      "rejected": {}
+      "rejected": {
+        "open_position_exists": 2
+      }
     }
   },
   "note": "Simulated (shadow) trades against live Kalshi demo quotes. No orders are sent.",
-  "updated_at": "2026-12-16T15:56:42.981337+00:00",
+  "updated_at": "2026-12-16T15:58:56.366930+00:00",
   "quote_run": {
-    "quoted_at": "2026-12-16T15:56:42.981339+00:00",
+    "quoted_at": "2026-12-16T15:58:56.366938+00:00",
     "tickers": 58,
     "markets_ok": 58,
     "books_ok": 58,
     "signals": {
       "SK5_FAV_LONGSHOT_CALIBRATION": 2
     },
-    "trade_prints_new": 760,
-    "trade_prints_duplicate": 1485,
-    "history_entries": 4734,
+    "trade_prints_new": 425,
+    "trade_prints_duplicate": 1801,
+    "history_entries": 5217,
     "latest_quotes": [
       {
         "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
@@ -87,7 +89,7 @@
         "yes_bid": 0.38,
         "yes_ask": 0.4,
         "result": "",
-        "sk2_imbalance": 0.0333
+        "sk2_imbalance": 0.1047
       },
       {
         "ticker": "KXNBAGAME-26DEC16CLEORL-ORL",
@@ -95,7 +97,7 @@
         "yes_bid": 0.6,
         "yes_ask": 0.62,
         "result": "",
-        "sk2_imbalance": -0.037
+        "sk2_imbalance": -0.0514
       },
       {
         "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
@@ -103,7 +105,7 @@
         "yes_bid": 0.4,
         "yes_ask": 0.41,
         "result": "",
-        "sk2_imbalance": 0.0557
+        "sk2_imbalance": 0.0186
       },
       {
         "ticker": "KXNBAGAME-26DEC16GSWIND-IND",
@@ -111,13 +113,13 @@
         "yes_bid": 0.6,
         "yes_ask": 0.61,
         "result": "",
-        "sk2_imbalance": 0.0269
+        "sk2_imbalance": -0.0095
       },
       {
         "ticker": "KXNBAGAME-26DEC16LACCHA-LAC",
         "status": "active",
-        "yes_bid": 0.41,
-        "yes_ask": 0.43,
+        "yes_bid": 0.4,
+        "yes_ask": 0.41,
         "result": "",
         "sk2_imbalance": 0.0
       },
@@ -132,18 +134,18 @@
       {
         "ticker": "KXNBAGAME-26DEC16PHXDET-PHX",
         "status": "active",
-        "yes_bid": 0.36,
-        "yes_ask": 0.37,
+        "yes_bid": 0.35,
+        "yes_ask": 0.36,
         "result": "",
         "sk2_imbalance": 0.0
       },
       {
         "ticker": "KXNBAGAME-26DEC16PHXDET-DET",
         "status": "active",
-        "yes_bid": 0.63,
-        "yes_ask": 0.64,
+        "yes_bid": 0.64,
+        "yes_ask": 0.65,
         "result": "",
-        "sk2_imbalance": 0.0277
+        "sk2_imbalance": 0.0003
       },
       {
         "ticker": "KXNBAGAME-26DEC16WASBOS-WAS",
@@ -151,7 +153,7 @@
         "yes_bid": 0.17,
         "yes_ask": 0.18,
         "result": "",
-        "sk2_imbalance": 0.0023
+        "sk2_imbalance": -0.0645
       },
       {
         "ticker": "KXNBAGAME-26DEC16WASBOS-BOS",
@@ -159,7 +161,7 @@
         "yes_bid": 0.82,
         "yes_ask": 0.83,
         "result": "",
-        "sk2_imbalance": -0.0145
+        "sk2_imbalance": -0.0249
       },
       {
         "ticker": "KXNBAGAME-26DEC16DALBKN-DAL",
@@ -183,7 +185,7 @@
         "yes_bid": 0.47,
         "yes_ask": 0.48,
         "result": "",
-        "sk2_imbalance": 0.0361
+        "sk2_imbalance": -0.0457
       },
       {
         "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
@@ -191,7 +193,7 @@
         "yes_bid": 0.51,
         "yes_ask": 0.52,
         "result": "",
-        "sk2_imbalance": -0.003
+        "sk2_imbalance": 0.0513
       },
       {
         "ticker": "KXNBAGAME-26DEC16MIAMEM-MIA",
@@ -229,9 +231,9 @@
         "ticker": "KXNBAGAME-26DEC16SACOKC-SAC",
         "status": "active",
         "yes_bid": 0.15,
-        "yes_ask": 0.17,
+        "yes_ask": 0.16,
         "result": "",
-        "sk2_imbalance": -0.0112
+        "sk2_imbalance": 0.0028
       },
       {
         "ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
@@ -239,7 +241,7 @@
         "yes_bid": 0.84,
         "yes_ask": 0.85,
         "result": "",
-        "sk2_imbalance": -0.0653
+        "sk2_imbalance": -0.0433
       },
       {
         "ticker": "KXNBAGAME-26DEC16UTACHI-UTA",
@@ -279,7 +281,7 @@
         "yes_bid": 0.41,
         "yes_ask": 0.43,
         "result": "",
-        "sk2_imbalance": 0.0006
+        "sk2_imbalance": 0.0
       },
       {
         "ticker": "KXNBAGAME-26DEC16LALMIN-MIN",
@@ -332,7 +334,7 @@
       {
         "ticker": "KXNBAGAME-26DEC18OKCCHA-CHA",
         "status": "active",
-        "yes_bid": 0.34,
+        "yes_bid": 0.36,
         "yes_ask": 0.37,
         "result": "",
         "sk2_imbalance": 0.0
@@ -356,7 +358,7 @@
       {
         "ticker": "KXNBAGAME-26DEC18ORLBKN-ORL",
         "status": "active",
-        "yes_bid": 0.62,
+        "yes_bid": 0.63,
         "yes_ask": 0.64,
         "result": "",
         "sk2_imbalance": 0.0
@@ -453,7 +455,7 @@
         "ticker": "KXNBAGAME-26DEC18PHXMIL-PHX",
         "status": "active",
         "yes_bid": 0.65,
-        "yes_ask": 0.67,
+        "yes_ask": 0.68,
         "result": "",
         "sk2_imbalance": 0.0
       },
