@@ -52,6 +52,11 @@ FLAGS = [
     {"id": "SL-06", "severity": "low",
      "text": ("The universe is the most recent settled KXNBAGAME events available on "
               "the demo edge; it is a convenience sample, not a random sample.")},
+    {"id": "SL-07", "severity": "medium",
+     "text": ("Multiple testing: five hypotheses are evaluated on the same capture. "
+              "H-Z4 applies a Bonferroni correction across its seven buckets; H-Z5 is "
+              "explicitly forward-only because its threshold was chosen after inspecting "
+              "the first sample. No ungted data-mined threshold is published as validated.")},
 ]
 
 
