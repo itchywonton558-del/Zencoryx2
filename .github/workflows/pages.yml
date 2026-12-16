@@ -1,41 +1,50 @@
 name: Deploy static site to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate required pages
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify required pages & assets
         run: |
-          test -s index.html
-          test -s live.html
-          test -s projection.html
-          test -s picks.html
-          test -s slate.html
-          test -s injuries.html
-          test -s strategy.html
-          test -s portfolio.html
-          test -s data.html
-          test -s suggestions.html
-          test -s review.html
-          test -s style.css
-          test -s app.js
-          test -s data/status.json
+          for f in index.html projection.html bet.html kalshi.html injuries.html strategy.html data.html review.html live.html picks.html portfolio.html slate.html suggestions.html style.css app.js data/site_bundle.json data/status.json; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+
+      - name: Run site checks (both validators)
+        run: |
+          python3 scripts/validate_site.py
           python3 tools/check_site.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
   deploy:
     environment:
       name: github-pages

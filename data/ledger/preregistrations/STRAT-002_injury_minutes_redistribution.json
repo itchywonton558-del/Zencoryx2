@@ -1,0 +1,30 @@
+{
+  "strategy_id": "STRAT-002",
+  "title": "Injury-Driven Rotation Minutes Redistribution",
+  "status": "PRE_REGISTERED_NO_LIVE_BETS",
+  "surface": "bet_gated",
+  "frozen_at_utc": "2026-12-16T06:50:00Z",
+  "signal": "When an official NBA injury report flips a top-8 rotation player to Out (or Doubtful with >70% historical sit rate), reallocate vacated minutes across remaining top-8 players and replacement bench tier; compare implied team margin/prop shift against market price.",
+  "thresholds": {
+    "min_vacated_minutes": 18.0,
+    "max_minutes_cap_per_player": 38.5,
+    "min_report_lead_time_minutes": 45,
+    "max_team_luck_abs_z": 1.65,
+    "min_oos_sample_games": 100
+  },
+  "universe": "2026-27 NBA Regular Season games where BOTH teams have submitted official NBA injury reports for the current slate.",
+  "settlement_rule": "Official NBA gamebook final score / player box-score minutes, points, rebounds, assists. Settle only after verified FINAL.",
+  "fee_model": {
+    "schedule_effective_date": "2026-07-07",
+    "series_prefix": "KXNBAGAME / KXNBASPREAD",
+    "taker_multiplier": 1,
+    "maker_multiplier": 0,
+    "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  },
+  "source_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/stats/players/traditional",
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  ],
+  "notes": "Frozen before first bet. Currently BLOCKED from 'bet' surface: full multi-game per-player logs for all injury-report players and pre-tip injury-timestamp market quotes are not yet ingested."
+}

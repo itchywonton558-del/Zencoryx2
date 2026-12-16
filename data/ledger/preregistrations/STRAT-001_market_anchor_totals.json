@@ -1,0 +1,33 @@
+{
+  "strategy_id": "STRAT-001",
+  "title": "Market-Anchored Possessions × PPP Totals",
+  "status": "PRE_REGISTERED_NO_LIVE_BETS",
+  "surface": "bet_gated",
+  "frozen_at_utc": "2026-12-16T06:50:00Z",
+  "signal": "Projected total = projected_possessions * (off_ppp_home_adj + off_ppp_away_adj), blended with closing market total via out-of-sample log-loss optimal weight w*.",
+  "thresholds": {
+    "min_estimator_agreement_pts": 2.5,
+    "min_net_edge_after_fees_pct": 2.5,
+    "max_team_luck_abs_z": 1.65,
+    "max_missing_rotation_share": 0.25,
+    "min_oos_sample_games": 150,
+    "min_brier_improvement_vs_market": 0.002
+  },
+  "universe": "2026-27 NBA Regular Season full-game totals (KXNBATOTAL); excludes teams with |luck z| > 1.65, unsubmitted B2B injury reports, or live/unsettled games.",
+  "settlement_rule": "Official NBA gamebook final score sum (away_final + home_final) including overtime. Void/no-action if game postponed or canceled. Verify status == FINAL and sum(quarters) == final before settling.",
+  "fee_model": {
+    "schedule_effective_date": "2026-07-07",
+    "series_prefix": "KXNBATOTAL",
+    "taker_multiplier": 1,
+    "maker_multiplier": 0,
+    "formula_taker": "round_up(M * 0.07 * C * P * (1 - P))",
+    "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  },
+  "source_urls": [
+    "https://www.nba.com/stats/teams/advanced",
+    "https://www.nba.com/stats/teams/traditional",
+    "https://www.nba.com/stats/teams/opponent",
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  ],
+  "notes": "Frozen before first bet. Currently BLOCKED from 'bet' surface: closing market lines and 150-game out-of-sample log-loss calibration are not yet ingested."
+}

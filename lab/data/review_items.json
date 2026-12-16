@@ -1,0 +1,125 @@
+{
+  "updated_at": "2026-12-16",
+  "items": [
+    {
+      "id": "REV-01",
+      "severity": "Critical",
+      "category": "Security",
+      "question": "Has the Kalshi demo Ed25519 API key pasted into chat been revoked and rotated?",
+      "why": "Any private key placed in chat or logs must be treated as compromised. Repository code never stores or uses it.",
+      "resolution": "Revoke the exposed key in Kalshi Demo dashboard, generate a replacement, store ONLY in a secret manager or GitHub Actions secret (`KALSHI_KEY_ID`, `KALSHI_PRIVATE_KEY_PEM`), and test read-only access first.",
+      "status": "Open — user action required",
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys"
+    },
+    {
+      "id": "REV-02",
+      "severity": "High",
+      "category": "Data Discrepancy",
+      "question": "Why does NBA.com's SAS@CLE recap say Wembanyama scored 29 points in Q4 when SAS only scored 28 team points in Q4?",
+      "why": "Official recap copy on nba.com/game/sas-vs-cle-0022600366 prints '29 of his 39 points in the fourth quarter', while ESPN's AP recap prints '19 of his 39 points in the fourth quarter'. SAS Q4 team total was 28, so 29 is mathematically impossible.",
+      "resolution": "Cross-check against play-by-play shot log before citing individual quarter scoring. Final score (SAS 117 – CLE 113) and Q1–Q4 lines (34/31/24/28 vs 34/25/28/26) match across both sources.",
+      "status": "Flagged discrepancy",
+      "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366"
+    },
+    {
+      "id": "REV-03",
+      "severity": "Medium",
+      "category": "Venue Metadata",
+      "question": "Which arena name is authoritative for Philadelphia 76ers: Wells Fargo Center or Xfinity Mobile Arena?",
+      "why": "nba.com/news/all-30-nba-arenas-by-team (updated Oct 28, 2026) still prints 'Wells Fargo Center', whereas Comcast Spectacor & HBSE announced the rename to 'Xfinity Mobile Arena' effective Aug 14, 2025. Coordinates (39.90111, -75.17194) are unchanged.",
+      "resolution": "Store 'Xfinity Mobile Arena' with alias 'Wells Fargo Center' and note the discrepancy until NBA.com updates its directory.",
+      "status": "Flagged discrepancy",
+      "source_url": "https://corporate.comcast.com/press/releases/home-of-the-flyers-76ers-new-name-xfinity-mobile-arena"
+    },
+    {
+      "id": "REV-04",
+      "severity": "High",
+      "category": "Injury Report Coverage",
+      "question": "Why are Cleveland Cavaliers and San Antonio Spurs missing from the 12/16 01:30 AM ET injury PDF?",
+      "why": "Both played on Dec 15 (2nd night of a back-to-back). Per NBA policy, B2B2 teams report by 1:00 PM local time on game day. Projections for CLE@ORL and SAS@TOR are incomplete until submitted.",
+      "resolution": "Re-run scheduled ingestion after 1:00 PM ET on Dec 16; refuse to unlock bet gating while any game shows NOT YET SUBMITTED.",
+      "status": "Pending official submission",
+      "source_url": "https://www.nba.com/players/injury-report"
+    },
+    {
+      "id": "REV-05",
+      "severity": "Medium",
+      "category": "Injury Feed Anomaly",
+      "question": "Should 'Champagne, Justin' (12/16 PDF) and 'Champagnie, Justin' (12/15 PDF) be normalized?",
+      "why": "Naive exact-string diffing treats the typo as two separate players (one removed, one added) instead of the same Washington Wizards player.",
+      "resolution": "Flagged in diff_latest.json; add NBA player_id crosswalk / edit-distance matcher in scripts/nba_ingest.py.",
+      "status": "Flagged anomaly",
+      "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"
+    },
+    {
+      "id": "REV-06",
+      "severity": "High",
+      "category": "Settlement Safety",
+      "question": "Has DEN @ POR (game 0022600367, Dec 15) reached official Final status?",
+      "why": "At retrieval time (Dec 16 06:46 UTC), nba.com/games?date=2026-12-15 showed DEN 115 @ POR 103 with Q4 2:45 remaining. Unfinalized scores must never trigger settlement.",
+      "resolution": "data/games.json marks status='in_progress' and scripts/ledger.py refuses to settle it until status='Final' is re-fetched and verified.",
+      "status": "Open — awaiting Final",
+      "source_url": "https://www.nba.com/games?date=2026-12-15"
+    },
+    {
+      "id": "REV-07",
+      "severity": "Critical",
+      "category": "Model Validation",
+      "question": "Where are the multi-season historical game results, closing market lines, and paired prop outcomes needed for OOS log-loss & parlay rho?",
+      "why": "Without chronological out-of-sample history and closing lines, Estimator A/B blend weights are uncalibrated priors, parlay dependence rho is blank (null), and NO strategy can pass Gate 2–5.",
+      "resolution": "Provide or approve ingestion of historical NBA boxscores + historical Kalshi/closing prices, then run walk-forward calibration before enabling Bet Surface.",
+      "status": "Open — blocks Bet Surface",
+      "source_url": "https://docs.kalshi.com/getting_started/quick_start_market_data"
+    },
+    {
+      "id": "REV-08",
+      "severity": "High",
+      "category": "Market Mapping & Live Feed",
+      "question": "Which exact Kalshi series/tickers map to all 13 Dec 16 games, spreads, totals, and player props?",
+      "why": "Only 4 KXNBAGAME event tickers were discovered via public search (LAC@CHA, DAL@BKN, SAS@TOR, LAL@MIN). Remaining 9 games plus spreads/totals/props need live API verification.",
+      "resolution": "Query GET /markets?series_ticker=KXNBAGAME&status=open via scripts/kalshi_client.py once network/relay access is available.",
+      "status": "Partial (4 of 13 mapped)",
+      "source_url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec16laccha"
+    },
+    {
+      "id": "REV-09",
+      "severity": "Medium",
+      "category": "Permissions / Secrets Audit",
+      "question": "Are repository Actions secrets clean and scoped?",
+      "why": "gh secret list returned HTTP 403 (Resource not accessible by integration), so secrets cannot be audited from this session.",
+      "resolution": "Inspect Settings → Secrets and variables → Actions manually on GitHub.",
+      "status": "Unverified (HTTP 403)",
+      "source_url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+    },
+    {
+      "id": "REV-10",
+      "severity": "Low",
+      "category": "Connected Apps",
+      "question": "Should Supabase, Linear, Notion, Google Docs, or Google Sheets be connected later?",
+      "why": "All five are currently disconnected; Vercel is enabled but unused per GitHub-only constraint. Static JSON/JSONL works cleanly for now but limits remote time-series archival.",
+      "resolution": "Review data/connected_tools.json and authorize only integrations you want enabled for future phases.",
+      "status": "Documented limitation",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "id": "REV-11",
+      "severity": "Medium",
+      "category": "Player Game Logs Coverage",
+      "question": "How do we capture complete game logs for every player on an injury report (not just featured stars)?",
+      "why": "nba.com/stats/player/{id}/gamelogs returned 'No data available' in static HTML rendering, so ESPN snippets covered 7 key players plus BOS full roster averages from NBA.com.",
+      "resolution": "Use authenticated/header-matched NBA stats API JSON endpoints or scheduled boxscore accumulation in GitHub Actions to build full rolling logs.",
+      "status": "Partial coverage",
+      "source_url": "https://www.nba.com/stats/team/1610612738/players-traditional"
+    },
+    {
+      "id": "REV-12",
+      "severity": "Low",
+      "category": "Repository Coordination",
+      "question": "How should parallel open PRs (#5, #7, #8) in Zencoryx2 be reconciled?",
+      "why": "Three other Arena branches had open/draft PRs on Dec 16. This branch does not touch or close other sessions' PRs.",
+      "resolution": "Review COORDINATION.md and merge/close superseded PRs intentionally on GitHub.",
+      "status": "Awareness note",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2/pulls"
+    }
+  ]
+}
