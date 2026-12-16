@@ -673,9 +673,10 @@ def self_test_order() -> int:
         try:
             prev = json.load(open(st_path, encoding="utf-8"))
             a = age_minutes(prev.get("at", ""))
-            # Cooldown applies only to REAL attempts; a skip record (no market /
-            # no key) must not block the next run's order-path verification.
-            if a is not None and a < 360 and not prev.get("skipped"):
+            # Cooldown arms only after a SUCCESSFUL place+cancel (its purpose is
+            # to keep the demo order log readable); skip records and failed
+            # attempts must never block the next run's order-path verification.
+            if a is not None and a < 360 and prev.get("order_ok") is True:
                 print(f"self-test cooldown ({a:.0f} min old); skipping")
                 return 0
         except (ValueError, OSError):
