@@ -1,0 +1,47 @@
+name: probe-endpoints
+on:
+  push:
+    branches: [arena/63359614-zencoryx2]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe official endpoints
+        run: |
+          mkdir -p /tmp/probe
+          probe() {
+            name="$1"; url="$2"; shift 2
+            code=$(curl -sS -L -m 25 -o "/tmp/probe/$name.body" -w "%{http_code}" -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36" "$@" "$url" || echo "ERR")
+            size=$(wc -c < "/tmp/probe/$name.body" 2>/dev/null || echo 0)
+            echo "{\"name\":\"$name\",\"url\":\"$url\",\"status\":\"$code\",\"bytes\":$size,\"head\":\"$(head -c 200 "/tmp/probe/$name.body" | tr -d '\n"\\' | cut -c1-180)\"}" >> /tmp/probe/results.jsonl
+          }
+          : > /tmp/probe/results.jsonl
+          probe nba_scoreboard "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+          probe nba_schedule_v2 "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json"
+          probe nba_stats_team_trad "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Base&PaceAdjust=N&PlusMinus=N&Rank=N&ISTRound=&Month=0&OpponentTeamID=0&Period=0&LastNGames=0&Location=&Outcome=&SeasonSegment=&DateFrom=&DateTo=&VsConference=&VsDivision=&Conference=&Division=&GameScope=&GameSegment=&PlayerExperience=&PlayerPosition=&StarterBench=&TwoWay=0&GameWindow=&TeamID=0" -H "Referer: https://www.nba.com/" -H "Origin: https://www.nba.com"
+          probe nba_stats_team_adv "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Advanced" -H "Referer: https://www.nba.com/"
+          probe nba_stats_opp "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Opponent" -H "Referer: https://www.nba.com/"
+          probe nba_standings "https://stats.nba.com/stats/leaguestandingsv3?LeagueID=00&Season=2026-27&SeasonType=Regular+Season" -H "Referer: https://www.nba.com/"
+          probe nba_injury_page "https://official.nba.com/nba-injury-report/"
+          probe nba_injury_pdf "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"
+          probe espn_scoreboard "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215"
+          probe espn_schedule "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216"
+          probe kalshi_events "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&with_nested_markets=true&limit=5"
+          probe kalshi_markets_nba "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&limit=5"
+          probe kalshi_series "https://external-api.demo.kalshi.co/trade-api/v2/series?category=Sports&limit=5"
+          probe kalshi_candles "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16CLEORL-CLE/candlesticks?start_ts=1765800000&end_ts=1765920000&period_interval=60"
+          probe kalshi_orderbook "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/orderbook"
+          cat /tmp/probe/results.jsonl
+          cp /tmp/probe/results.jsonl probe-results.jsonl
+      - name: Commit probe results to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-results.jsonl
+          git commit -m "chore(probe): endpoint reachability probe [skip ci]" || echo "nothing to commit"
+          git pull --rebase origin arena/63359614-zencoryx2 || true
+          git push origin HEAD:arena/63359614-zencoryx2
