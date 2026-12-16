@@ -899,7 +899,7 @@ RENDER.review = async (root, status) => {
 
 /* ---------------------------------------------------------------- data / sources / limitations */
 RENDER.data = async (root, status) => {
-  const [srcs, manifest] = await Promise.all([load("sources"), load("manifest")]);
+  const [srcs, manifest, probe] = await Promise.all([load("sources"), load("manifest"), load("probe")]);
   const feeds = status.feeds || [];
   const counts = status.counts || {};
   root.innerHTML = `
@@ -920,6 +920,15 @@ RENDER.data = async (root, status) => {
         `<span class="small">${esc(ts(f.retrieved_at))}<br>${esc(ago(f.retrieved_at))}</span>`,
         `<span class="mono small">${esc(f.sha256 || "—")}</span>`, src(f.url, "open")] })),
       { empty: "No feeds recorded." }))}
+    ${probe && !probe.__error ? section("Feed reachability from the runner",
+        table([{ label: "Candidate" }, { label: "HTTP" }, { label: "Bytes", num: true },
+               { label: "Attempts", num: true }, { label: "Server" }, { label: "Retrieved" }, { label: "Link" }],
+          (probe.candidates || []).map((c) => ({ cells: [
+            `<strong>${esc(c.label)}</strong><div class="small mono">${esc(String(c.url).slice(0, 70))}</div>`,
+            c.status ? tag(c.status === 200 ? "ok" : "bad", String(c.status)) : tag("bad", c.error ? "error" : "—"),
+            num(c.bytes), num(c.attempts), esc(c.server || "—"),
+            `<span class="small">${esc(ts(c.retrieved_at))}</span>`, src(c.url, "open")] })),
+          { note: `Measured ${esc(ts(probe.generated_at))} on the runner that has network access; a 403 here means the endpoint refuses datacenter clients, not that the pipeline is broken.` })) : ""}
     ${section("Pipeline commands", `<pre class="mono small" style="white-space:pre-wrap;margin:0">python -m engine.cli ingest    # Kalshi public market data, books, candles; NBA scoreboard, schedule, injuries
 python -m engine.cli settle    # verified finals -> results, paper positions, sealed ledger
 python -m engine.cli project   # two estimators, pinned HCA, slate projections

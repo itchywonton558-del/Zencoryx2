@@ -611,6 +611,42 @@ class TestFailurePublishing(unittest.TestCase):
             status = json.loads((data / "status.json").read_text())
             self.assertEqual(status["last_error"]["stage"], "ingest")
 
+    def test_http_retries_a_403_under_a_different_profile(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from engine import http as httpmod
+
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                ua = self.headers.get("User-Agent", "")
+                seen.append(ua)
+                if len(seen) == 1:
+                    self.send_response(403)
+                    self.end_headers()
+                    self.wfile.write(b"denied")
+                else:
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b'{"ok": true}')
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            port = server.server_address[1]
+            resp = httpmod.get(f"http://127.0.0.1:{port}/x", retries=1, timeout=5)
+        finally:
+            server.shutdown()
+            server.server_close()
+        self.assertEqual(resp.status, 200)
+        self.assertEqual(resp.attempts, 2)
+        self.assertNotEqual(seen[0], seen[1], "second attempt must use a different user agent")
+
     def test_http_reports_attempts_and_never_raises(self):
         from engine import http
         resp = http.get("https://example.invalid/never", retries=1, timeout=2)

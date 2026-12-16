@@ -55,7 +55,7 @@ const checks = [
   ["index.html", "", ["NBA Decision Lab", "Gates passed"]],
   ["live.html", "", ["Live events"]],
   ["projection.html", "", ["Projections"]],
-  ["strategies.html", "", ["Strategies", "pre-registered"]],
+  ["strategies.html", "", ["Strategies", "Freeze hash"]],
   ["portfolio.html", "", ["Portfolio"]],
   ["validation.html", "", ["Validation", "Publication gates"]],
   ["injuries.html", "", ["Injuries"]],
