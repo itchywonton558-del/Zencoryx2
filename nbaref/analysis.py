@@ -456,8 +456,9 @@ def prop_correlations(logs: list, teams: dict, min_games: int = 8, min_mpg: floa
             "pooled": pooled, "teammate_pairs": pairs}
 
 
-def with_without(logs: list, focus: list, teams: dict, top_n: int = 8) -> list:
-    """For each focus player (player_id, team): teammates' MIN/PTS in games the player played vs missed."""
+def with_without(logs: list, focus: list, teams: dict, top_n: int = 8, min_mpg: float = 15.0) -> list:
+    """For each focus player (player_id, team) who averaged >= min_mpg when playing: teammates' MIN/PTS
+    in games the player played vs missed (inactive or did not play)."""
     by_team_game = defaultdict(dict)
     for r in logs:
         if r["season_type"] == "Regular Season":
@@ -468,6 +469,8 @@ def with_without(logs: list, focus: list, teams: dict, top_n: int = 8) -> list:
         played = [g for g, v in games if v[pid]["min"]]
         missed = [g for g, v in games if not v[pid]["min"]]
         if not played or not missed:
+            continue
+        if statistics.fmean(by_team_game[(team, g)][pid]["min"] for g in played) < min_mpg:
             continue
         mins = defaultdict(float)
         for g, v in games:
