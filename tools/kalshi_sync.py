@@ -155,7 +155,11 @@ def main() -> int:
         try:
             data, p = client.get_event(ticker)
             manifest.append(write_artifact(f"{OUT_DIR}/event_{ticker}.json", data, prov_dict(p)))
-            details.append(data.get("event", data))
+            # Response shape: {"event": {...}, "markets": [...]} — markets are a
+            # SIBLING of event (verified from settled_event payloads).
+            details.append({"event": data.get("event", data),
+                            "markets": data.get("markets")
+                            or (data.get("event") or {}).get("markets") or []})
         except KalshiHTTPError as exc:
             run_errors.append(f"event {ticker}: {exc}")
         time.sleep(SLEEP_BETWEEN_CALLS)
@@ -256,8 +260,8 @@ def main() -> int:
     for ev in nba_settled_events[:60]:
         try:
             data, p2 = client.get_event(ev["event_ticker"])
-            det = data.get("event", data)
-            for m in det.get("markets") or []:
+            det_markets = data.get("markets") or (data.get("event") or {}).get("markets") or []
+            for m in det_markets:
                 if m.get("ticker") and m["ticker"] not in by_ticker:
                     by_ticker[m["ticker"]] = m
                     extra_details += 1
