@@ -1,0 +1,48 @@
+name: Desk CI — tests, bundles, links, headless render
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "desk/**"
+      - ".github/workflows/desk-ci.yml"
+  pull_request:
+    paths:
+      - "desk/**"
+      - ".github/workflows/desk-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Pipeline tests and bundle build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install runtime deps
+        run: pip install -r requirements.txt
+      - name: Unit tests (offline)
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild bundles from committed snapshots
+        run: |
+          python -m engine.cli build
+          git status --short -- data
+      - name: Ledger chain verification
+        run: python -m engine.cli verify
+      - name: app.js syntax
+        run: node --check app.js
+      - name: Headless render of every page against the committed bundles
+        run: |
+          npm install --prefix /tmp/sitetest jsdom@24 --no-audit --no-fund
+          node tests/render_check.mjs

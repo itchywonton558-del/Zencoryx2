@@ -1,0 +1,444 @@
+{
+  "strategies": [
+    {
+      "id": "S1-market-anchored-game",
+      "name": "Market-anchored game winner",
+      "hypothesis": "A two-estimator projection blended with the executable price at a weight measured by out-of-sample log-loss beats the price alone on held-out slates.",
+      "signal": "blend(p_estimator_A, p_estimator_B, executable_implied) where blend weight is fitted on prior folds",
+      "thresholds": {
+        "min_edge": 0.03,
+        "max_spread_cents": 6,
+        "min_depth_contracts": 20
+      },
+      "universe": "KXNBAGAME markets on the rolling slate, moneyline legs only",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+      "decision_time": "T-60 minutes to tip, using only data retrieved before that time",
+      "preregistration": {
+        "frozen": false,
+        "hash": null
+      },
+      "gates": [
+        {
+          "id": "S1-market-anchored-game:prereg",
+          "label": "pre-registered before first bet",
+          "passed": false,
+          "detail": "no freeze file",
+          "sources": [
+            "data/preregistrations/"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S1-market-anchored-game:freeze",
+          "label": "frozen definition matches code",
+          "passed": false,
+          "detail": "definition changed after freeze: requires a new strategy id",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S1-market-anchored-game:ledger",
+          "label": "ledger chain intact",
+          "passed": false,
+          "detail": "chain verification failed or empty",
+          "sources": [
+            "data/ledger.json"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S1-market-anchored-game:sample",
+          "label": "resolved bets >= promotion gate",
+          "passed": false,
+          "detail": "0 resolved (need 100)",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S1-market-anchored-game:market-baseline",
+          "label": "market baseline measured",
+          "passed": false,
+          "detail": "no stored historical Kalshi price series yet, so no market log-loss baseline",
+          "sources": [
+            "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+          ],
+          "blocks": []
+        }
+      ],
+      "evidence": {},
+      "status": "not pre-registered"
+    },
+    {
+      "id": "S2-injury-minutes-shock",
+      "name": "Injury minutes redistribution",
+      "hypothesis": "Explicit top-8 minute redistribution plus replacement efficiency forecasts the game better than a model without availability features, after the injury report is published.",
+      "signal": "delta_points from Rotation.redistribute() applied to the pinned-HCA projection",
+      "thresholds": {
+        "min_abs_delta_points": 2.0,
+        "min_edge": 0.03,
+        "requires": "verified injury rows"
+      },
+      "universe": "games whose injury report changed since the previous report",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+      "decision_time": "after the latest injury report, before tip",
+      "preregistration": {
+        "frozen": false,
+        "hash": null
+      },
+      "gates": [
+        {
+          "id": "S2-injury-minutes-shock:prereg",
+          "label": "pre-registered before first bet",
+          "passed": false,
+          "detail": "no freeze file",
+          "sources": [
+            "data/preregistrations/"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S2-injury-minutes-shock:freeze",
+          "label": "frozen definition matches code",
+          "passed": false,
+          "detail": "definition changed after freeze: requires a new strategy id",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S2-injury-minutes-shock:ledger",
+          "label": "ledger chain intact",
+          "passed": false,
+          "detail": "chain verification failed or empty",
+          "sources": [
+            "data/ledger.json"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S2-injury-minutes-shock:sample",
+          "label": "resolved bets >= promotion gate",
+          "passed": false,
+          "detail": "0 resolved (need 100)",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S2-injury-minutes-shock:market-baseline",
+          "label": "market baseline measured",
+          "passed": false,
+          "detail": "no stored historical Kalshi price series yet, so no market log-loss baseline",
+          "sources": [
+            "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+          ],
+          "blocks": []
+        }
+      ],
+      "evidence": {},
+      "status": "not pre-registered"
+    },
+    {
+      "id": "S3-rest-schedule-spot",
+      "name": "Rest, back-to-back and 3-in-4",
+      "hypothesis": "Rest disadvantage computed from the official schedule predicts a margin adjustment the market under-prices.",
+      "signal": "rest_days, back_to_back, three_in_four computed from official schedule timestamps",
+      "thresholds": {
+        "rest_gap_days": 1,
+        "min_edge": 0.03,
+        "travel": "requires a sourced arena-coordinate table (not loaded)"
+      },
+      "universe": "slate games where one side is on a back-to-back and the other is not",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+      "decision_time": "after the official schedule is refreshed, before tip",
+      "preregistration": {
+        "frozen": false,
+        "hash": null
+      },
+      "gates": [
+        {
+          "id": "S3-rest-schedule-spot:prereg",
+          "label": "pre-registered before first bet",
+          "passed": false,
+          "detail": "no freeze file",
+          "sources": [
+            "data/preregistrations/"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S3-rest-schedule-spot:freeze",
+          "label": "frozen definition matches code",
+          "passed": false,
+          "detail": "definition changed after freeze: requires a new strategy id",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S3-rest-schedule-spot:ledger",
+          "label": "ledger chain intact",
+          "passed": false,
+          "detail": "chain verification failed or empty",
+          "sources": [
+            "data/ledger.json"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S3-rest-schedule-spot:sample",
+          "label": "resolved bets >= promotion gate",
+          "passed": false,
+          "detail": "0 resolved (need 100)",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S3-rest-schedule-spot:market-baseline",
+          "label": "market baseline measured",
+          "passed": false,
+          "detail": "no stored historical Kalshi price series yet, so no market log-loss baseline",
+          "sources": [
+            "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+          ],
+          "blocks": []
+        }
+      ],
+      "evidence": {},
+      "status": "not pre-registered"
+    },
+    {
+      "id": "S4-total-possessions",
+      "name": "Possessions x points-per-possession total",
+      "hypothesis": "A total built from predicted possessions and per-possession efficiency is better calibrated than an average of team scoring averages.",
+      "signal": "possessions x (home_ppp + away_ppp), opponent-adjusted",
+      "thresholds": {
+        "min_edge": 0.03,
+        "min_possessions_history": 20
+      },
+      "universe": "KXNBATOTAL markets (series subject to verification)",
+      "settlement_rule": "Resolves YES if the combined official final score is strictly greater than the listed threshold; pushes void.",
+      "decision_time": "T-60 minutes to tip",
+      "preregistration": {
+        "frozen": false,
+        "hash": null
+      },
+      "gates": [
+        {
+          "id": "S4-total-possessions:prereg",
+          "label": "pre-registered before first bet",
+          "passed": false,
+          "detail": "no freeze file",
+          "sources": [
+            "data/preregistrations/"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S4-total-possessions:freeze",
+          "label": "frozen definition matches code",
+          "passed": false,
+          "detail": "definition changed after freeze: requires a new strategy id",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S4-total-possessions:ledger",
+          "label": "ledger chain intact",
+          "passed": false,
+          "detail": "chain verification failed or empty",
+          "sources": [
+            "data/ledger.json"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S4-total-possessions:sample",
+          "label": "resolved bets >= promotion gate",
+          "passed": false,
+          "detail": "0 resolved (need 100)",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S4-total-possessions:market-baseline",
+          "label": "market baseline measured",
+          "passed": false,
+          "detail": "no stored historical Kalshi price series yet, so no market log-loss baseline",
+          "sources": [
+            "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+          ],
+          "blocks": []
+        }
+      ],
+      "evidence": {},
+      "status": "not pre-registered"
+    },
+    {
+      "id": "S5-parlay-measured-rho",
+      "name": "Correlated parlay pricing",
+      "hypothesis": "Pricing combos with a measured correlation beats pricing them as independent, and the measured rho is stable enough to quote.",
+      "signal": "tetrachoric rho from joint leg outcomes, applied to the bivariate joint probability",
+      "thresholds": {
+        "min_joint_table": 30,
+        "min_edge": 0.03
+      },
+      "universe": "two-leg combos of same-game moneyline and total markets",
+      "settlement_rule": "Resolves YES only if every leg resolves YES under its own official settlement rule; a void leg voids the parlay.",
+      "decision_time": "T-60 minutes to tip",
+      "preregistration": {
+        "frozen": false,
+        "hash": null
+      },
+      "gates": [
+        {
+          "id": "S5-parlay-measured-rho:prereg",
+          "label": "pre-registered before first bet",
+          "passed": false,
+          "detail": "no freeze file",
+          "sources": [
+            "data/preregistrations/"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S5-parlay-measured-rho:freeze",
+          "label": "frozen definition matches code",
+          "passed": false,
+          "detail": "definition changed after freeze: requires a new strategy id",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S5-parlay-measured-rho:ledger",
+          "label": "ledger chain intact",
+          "passed": false,
+          "detail": "chain verification failed or empty",
+          "sources": [
+            "data/ledger.json"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S5-parlay-measured-rho:sample",
+          "label": "resolved bets >= promotion gate",
+          "passed": false,
+          "detail": "0 resolved (need 100)",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S5-parlay-measured-rho:market-baseline",
+          "label": "market baseline measured",
+          "passed": false,
+          "detail": "no stored historical Kalshi price series yet, so no market log-loss baseline",
+          "sources": [
+            "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+          ],
+          "blocks": []
+        }
+      ],
+      "evidence": {},
+      "status": "not pre-registered"
+    },
+    {
+      "id": "S6-fade-luck",
+      "name": "Fade luck-driven teams",
+      "hypothesis": "Teams whose win total exceeds expectation by more than the noise band are overpriced by the market on subsequent games.",
+      "signal": "team luck z-score from published probabilities; trade against out-of-band teams",
+      "thresholds": {
+        "luck_band_z": 2.0,
+        "min_edge": 0.03
+      },
+      "universe": "games where exactly one side is outside the luck band",
+      "settlement_rule": "Resolves YES if the named team wins the game as determined by the official NBA final score (gameStatus==3). Postponed/cancelled games void the pick.",
+      "decision_time": "T-60 minutes to tip",
+      "preregistration": {
+        "frozen": false,
+        "hash": null
+      },
+      "gates": [
+        {
+          "id": "S6-fade-luck:prereg",
+          "label": "pre-registered before first bet",
+          "passed": false,
+          "detail": "no freeze file",
+          "sources": [
+            "data/preregistrations/"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S6-fade-luck:freeze",
+          "label": "frozen definition matches code",
+          "passed": false,
+          "detail": "definition changed after freeze: requires a new strategy id",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S6-fade-luck:ledger",
+          "label": "ledger chain intact",
+          "passed": false,
+          "detail": "chain verification failed or empty",
+          "sources": [
+            "data/ledger.json"
+          ],
+          "blocks": []
+        },
+        {
+          "id": "S6-fade-luck:sample",
+          "label": "resolved bets >= promotion gate",
+          "passed": false,
+          "detail": "0 resolved (need 100)",
+          "sources": [],
+          "blocks": []
+        },
+        {
+          "id": "S6-fade-luck:market-baseline",
+          "label": "market baseline measured",
+          "passed": false,
+          "detail": "no stored historical Kalshi price series yet, so no market log-loss baseline",
+          "sources": [
+            "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+          ],
+          "blocks": []
+        }
+      ],
+      "evidence": {},
+      "status": "not pre-registered"
+    }
+  ],
+  "generated_at": "2026-12-16T06:56:14Z",
+  "code_version": "2026.12.16-1",
+  "note": "Status reflects gates only. No strategy is claimed to be profitable; the leaderboard ranks resolved, net-of-fee results with bootstrap intervals.",
+  "preregistrations": [
+    {
+      "spec": "S1-market-anchored-game",
+      "frozen": false,
+      "hash": null
+    },
+    {
+      "spec": "S2-injury-minutes-shock",
+      "frozen": false,
+      "hash": null
+    },
+    {
+      "spec": "S3-rest-schedule-spot",
+      "frozen": false,
+      "hash": null
+    },
+    {
+      "spec": "S4-total-possessions",
+      "frozen": false,
+      "hash": null
+    },
+    {
+      "spec": "S5-parlay-measured-rho",
+      "frozen": false,
+      "hash": null
+    },
+    {
+      "spec": "S6-fade-luck",
+      "frozen": false,
+      "hash": null
+    }
+  ]
+}
