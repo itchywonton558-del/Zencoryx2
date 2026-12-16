@@ -96,6 +96,13 @@ def write(name: str, obj) -> None:
 
 
 # ----------------------------------------------------------------------------- Kalshi
+def kalshi_url(event: dict) -> str:
+    """Public market page pattern used by kalshi.com (best-effort link; API URL is the authoritative source)."""
+    series = (event.get("series_ticker") or "").lower()
+    et = (event.get("event_ticker") or "").lower()
+    return f"https://kalshi.com/markets/{series}/x/{et}"
+
+
 def fetch_kalshi_events(series: str, status: str, limit: int = 100, pages: int = 3):
     """Paginate /events (with nested markets). Returns (events, provenance)."""
     events, prov = [], []
@@ -148,7 +155,7 @@ def market_row(m: dict, event: dict, retrieved_at: str) -> dict:
         "rules_primary": m.get("rules_primary"),
         "retrieved_at_utc": retrieved_at,
         "source_url": f"{KALSHI_BASE}/markets/{ticker}",
-        "kalshi_url": KALSHI_SITE + (event.get("series_ticker") or "").lower(),
+        "kalshi_url": kalshi_url(event),
         "settlement_sources": event.get("settlement_sources") or [],
     }
 
@@ -309,11 +316,12 @@ def fetch_scoreboard(days_back: int = 3):
 
 
 # ----------------------------------------------------------------------------- NBA injury PDF
-INJURY_KEYS = ("game_date", "game_time", "matchup", "team", "player", "status", "reason")
+INJURY_HEADER = ["game date", "game time", "matchup", "team", "player name", "current status", "reason"]
+KNOWN_STATUSES = {"Out", "Questionable", "Probable", "Available", "Doubtful", "Day-To-Day", "Inactive", "NOT YET SUBMITTED"}
 
 
 def pdf_lines(data: bytes) -> list[str]:
-    """Best-effort text extraction from FlateDecode streams (layout order = array order)."""
+    """Best-effort text tokens from FlateDecode streams, preserving EMPTY strings so table columns keep alignment."""
     out = []
     for m in re.finditer(rb"stream\r?\n(.*?)endstream", data, re.S):
         try:
@@ -323,56 +331,80 @@ def pdf_lines(data: bytes) -> list[str]:
         for txt in re.findall(rb"\((?:[^()\\]|\\.)*\)", raw):
             s = txt[1:-1].decode("latin-1")
             s = s.replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\")
-            s = s.strip()
-            if s:
-                out.append(s)
+            out.append(s.strip())
     return out
 
 
-def parse_injury_pdf(data: bytes) -> list[dict]:
-    """Parse the official NBA injury report table.
-    The PDF is a 7-column table: Game Date | Game Time | Matchup | Team | Player Name | Current Status | Reason.
-    Rows repeat the header on each page. Continuation rows omit date/time/matchup/team."""
-    lines = pdf_lines(data)
-    rows, header_idx = [], None
-    # locate the 7 header labels in sequence
+def _is_date(tok: str) -> bool:
+    return bool(re.match(r"^\d{1,2}/\d{1,2}/\d{2,4}$", tok or ""))
+
+
+def _is_status(tok: str) -> bool:
+    tok = (tok or "").strip()
+    if tok in KNOWN_STATUSES:
+        return True
+    return any(tok.startswith(k + " ") or tok == k for k in KNOWN_STATUSES)
+
+
+def parse_injury_pdf(data: bytes) -> tuple[list[dict], dict]:
+    """Parse the official NBA injury report table (7 columns).
+    Returns (rows, diagnostics). Rows are ONLY returned when a validation check passes;
+    otherwise rows=[] and diagnostics.explain why (fail closed, never guess)."""
+    tokens = pdf_lines(data)
+    diag = {"tokens": len(tokens)}
+    if not tokens:
+        diag["parse_warning"] = "no FlateDecode text tokens found"
+        return [], diag
+    # strip page banners + repeated column headers (each page repeats both)
+    cleaned = []
+    skip_next = 0
     i = 0
-    while i < len(lines) - 6:
-        if lines[i].strip().lower().startswith("game date") and lines[i + 1].strip().lower().startswith("game time"):
-            header_idx = i
-            break
-        i += 1
-    if header_idx is None:
-        return []
-    i = header_idx + 7
-    while i + 6 < len(lines) + 1 and i < len(lines):
-        chunk = lines[i:i + 7]
-        if len(chunk) < 7:
-            break
-        if chunk[0].strip().lower().startswith("game date"):
-            i += 7
+    while i < len(tokens):
+        t = tokens[i].strip()
+        low = t.lower()
+        if low.startswith("injury report:"):
+            i += 1
             continue
-        game_date, game_time, matchup, team, player, status, reason = [c.strip() for c in chunk]
-        rows.append({"game_date": game_date, "game_time": game_time, "matchup": matchup, "team": team,
-                     "player": player, "status": status, "reason": reason})
-        i += 7
-    return rows
+        if low == INJURY_HEADER[0]:
+            # verify this is the header row (next 6 tokens are the other labels)
+            nxt = [x.strip().lower() for x in tokens[i + 1:i + 7]]
+            if nxt[:6] == INJURY_HEADER[1:]:
+                i += 7
+                continue
+        cleaned.append(tokens[i])
+        i += 1
+    diag["tokens_after_header_strip"] = len(cleaned)
+    if len(cleaned) % 7 != 0:
+        diag["parse_warning"] = f"token count {len(cleaned)} not divisible by 7 (page-break split?)"
+        return [], diag
+    rows = []
+    for j in range(0, len(cleaned), 7):
+        gd, gt, mu, tm, pl, st, rs = cleaned[j:j + 7]
+        rows.append({"game_date": gd, "game_time": gt, "matchup": mu, "team": tm, "player": pl, "status": st, "reason": rs})
+    ok = sum(1 for r in rows if _is_status(r["status"]))
+    diag["rows"] = len(rows)
+    diag["rows_with_known_status"] = ok
+    if rows and ok / len(rows) < 0.9:
+        diag["parse_warning"] = f"only {ok}/{len(rows)} rows have a known status value — refusing to publish parse"
+        return [], diag
+    diag["parse_ok"] = True
+    return rows, diag
 
 
-def normalize_injury_rows(raw_rows: list) -> list[dict]:
-    """Forward-fill the continuation rows so every row has date/time/matchup/team/player."""
+def normalize_injury_rows(raw_rows: list[dict]) -> list[dict]:
+    """Forward-fill continuation rows so every row has date/time/matchup/team/player."""
     out, ctx = [], {}
     for r in raw_rows:
         for k in ("game_date", "game_time", "matchup", "team"):
             if r.get(k):
                 ctx[k] = r[k]
-        player = r.get("player") or ""
-        status = r.get("status") or ""
+        player = (r.get("player") or "").strip()
+        status = (r.get("status") or "").strip()
         if not player and not status:
             continue
         out.append({
             "game_date": ctx.get("game_date"), "game_time_et": ctx.get("game_time"), "matchup": ctx.get("matchup"),
-            "team": ctx.get("team"), "player": player, "status": status, "reason": r.get("reason") or "",
+            "team": ctx.get("team"), "player": player, "status": status, "reason": (r.get("reason") or "").strip(),
         })
     return out
 
@@ -382,13 +414,13 @@ def fetch_injury_report():
     r = http_get(NBA_INJURY_PDF)
     meta.update({"retrieved_at_utc": r["retrieved_at_utc"], "ok": r["ok"], "http_status": r["status"], "error": r.get("error")})
     if not r["ok"]:
-        return {"meta": meta, "rows": []}
-    raw = parse_injury_pdf(r["body"])
+        return {"meta": meta, "rows": [], "diagnostics": {"parse_warning": "fetch failed"}}
+    raw, diag = parse_injury_pdf(r["body"])
     rows = normalize_injury_rows(raw)
     meta["pdf_bytes"] = len(r["body"])
-    meta["raw_rows"] = len(raw)
     meta["parsed_rows"] = len(rows)
-    return {"meta": meta, "rows": rows}
+    meta["sha256"] = __import__("hashlib").sha256(r["body"]).hexdigest()
+    return {"meta": meta, "rows": rows, "diagnostics": diag}
 
 
 # ----------------------------------------------------------------------------- main
@@ -405,7 +437,7 @@ def main() -> int:
                 for m in e.get("markets") or []:
                     row = market_row(m, e, p[-1]["retrieved_at_utc"] if p else now_iso())
                     row["source_url"] = f"{KALSHI_BASE}/events?series_ticker={series}&status={status}"
-                    row["kalshi_url"] = f"https://kalshi.com/markets/{(e.get('series_ticker') or '').lower()}/{(e.get('event_ticker') or '').lower().replace('_', '-')}"
+                    row["kalshi_url"] = kalshi_url(e)
                     all_rows.append(row)
                     (open_rows if status == "open" else settled_rows).append(row)
             if not p or not p[-1]["ok"]:
