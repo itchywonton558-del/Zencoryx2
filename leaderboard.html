@@ -23,6 +23,20 @@
 <p class="small">Single-game binaries are testable now. Parlay and player-prop combo execution stays blocked until measured rho (from settled samples) and mapped combo/prop markets exist — see <a href="strategy.html">Strategy Lab</a>.</p></article>
 </section>
 
+<article class="panel"><h3>Registered strategies (frozen before any bet)</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>What it bets</th><th>Frozen rule</th><th>Pre-registration</th><th>State</th></tr></thead><tbody>
+<tr><td><strong>SK1</strong> jump-fade</td><td>Fades a ≥ $0.10 tick-to-tick move when price is already extreme</td><td>jump ≥ 0.10 · ask ≤ 0.20 (or NO ≤ 0.20) · +0.04 reversion prior</td><td class="small">in-code (STRATEGIES)</td><td><span class="badge badge-neutral">Waiting</span></td></tr>
+<tr><td><strong>SK2</strong> depth imbalance</td><td>Top-of-book depth skew predicts short-horizon direction</td><td>|imbalance| ≥ 0.35 over 3 levels</td><td class="small">in-code (STRATEGIES)</td><td><span class="badge badge-neutral">Waiting</span></td></tr>
+<tr><td><strong>SK3</strong> model value</td><td>Two-estimator probability vs executable price</td><td>edge ≥ 5c after fees; idle until <code>data/projections.json</code> exists</td><td class="small">in-code (STRATEGIES)</td><td><span class="badge badge-warn">Blocked (NBA feeds)</span></td></tr>
+<tr><td><strong>SK4</strong> longshot extreme</td><td>Buys the longshot at ≤ $0.10 under a +3c prior (bias-direction test)</td><td>executable ≤ 0.10 · prior +0.03</td><td class="small">in-code (STRATEGIES)</td><td><span class="badge badge-warn">Frozen · direction contradicted by measurement (<a href="review.html#f28">F-28</a>)</span></td></tr>
+<tr><td><strong>SK5</strong> fav-longshot forward</td><td>Buys the <em>favourite</em> side when the longshot is executable at ≤ $0.15, ≥ 2h before close</td><td>1 contract · fav price ≤ 0.93 · one position per event · prior 0.9709 (in-sample, disclosed)</td><td class="small"><a href="strategies/prereg/SK5_fav_longshot_demo_calibration.json">SK5</a> + <a href="strategies/prereg/SK5_addendum_01_event_dedupe.json">ADD-01</a></td><td><span class="badge badge-proj">Live — 2 fills open</span></td></tr>
+</tbody></table></div>
+<p class="small">H1 / H1b / H2 / H3 / H4 are the separate pre-registration files in <code>strategies/prereg/</code> (hash-verified against <code>REGISTER.json</code> on every paper-trade run). No strategy is called profitable before n ≥ 10 settled, |z| ≥ 2 and positive net PnL.</p></article>
+
+<article class="panel"><h3>Why signals did or did not fire</h3>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Signals evaluated</th><th>Traded</th><th>Rejected (reason → count)</th></tr></thead><tbody id="lb-attempt-rows"></tbody></table></div>
+<p class="small">Read straight from <code>attempts</code> in <code>data/shadow_trades.json</code> on the last run. This is the answer to "why are there no trades?" — the binding gate is named, not guessed.</p></article>
+
 <article class="panel"><h3>Recent trades</h3>
 <div class="table-wrap"><table><thead><tr><th>Entered (UTC)</th><th>Strategy</th><th>Market · side</th><th>Contracts @ price</th><th>Fee</th><th>Model prob · EV</th><th>Status</th><th>Settlement</th></tr></thead><tbody id="lb-trade-rows"></tbody></table></div>
 <p class="small">Every row is written by <code>src/shadow_trader.py</code>; settlement cites the Kalshi demo market result (and the verified NBA final when available) — never inferred.</p></article>
@@ -142,6 +156,15 @@
           "</td><td>"+fmt(t.model_prob,3)+" · $"+fmt(t.ev_at_entry)+
           "</td><td>"+esc(t.status)+"</td><td>"+settle+"</td></tr>";
       }).join("") : "<tr><td colspan='8' class='small'>No trades recorded yet.</td></tr>";
+
+      const att=(book&&book.attempts)||{};
+      const attKeys=Object.keys(att);
+      document.getElementById("lb-attempt-rows").innerHTML = attKeys.length? attKeys.map(k=>{
+        const a=att[k]||{};
+        const rej=Object.entries(a.rejected||{}).map(([r,c])=>esc(r)+" → "+esc(c)).join(" · ")||"—";
+        return "<tr><td><strong>"+esc(k)+"</strong></td><td>"+esc(a.evaluated||0)+"</td><td>"+esc(a.traded||0)+
+          "</td><td class='small'>"+rej+"</td></tr>";
+      }).join("") : "<tr><td colspan='4' class='small'>No signal evaluations recorded yet.</td></tr>";
 
       document.getElementById("lb-flags").innerHTML = (perf.flags||[]).map(f=>"<li>"+esc(f)+"</li>").join("");
       drawEquity(perf.equity_path);

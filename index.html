@@ -84,55 +84,55 @@
               <td>Validation gates on the bet surface</td>
               <td><strong>3 of 8 passing</strong> — freshness, verified finals, sample size, market log-loss and net PnL all fail</td>
               <td><a href="data/status.json">data/status.json</a> (built 2026-12-16T07:09:37Z) · <a href="picks.html">Picks</a></td>
-              <td><span class="badge badge-warn">Gated</span></td>
+              <td><span class="badge badge-warn">Gated</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">status.json ↗</a></td>
             </tr>
             <tr>
               <td>Kalshi demo API — public endpoints</td>
               <td><strong>58 / 58</strong> mapped game markets quoted, 47 order books, 2,686 trade prints of history</td>
               <td>Actions run <code>49839182548</code> · <a href="data/shadow_trades.json">data/shadow_trades.json</a></td>
-              <td><span class="badge badge-proj">Live</span></td>
+              <td><span class="badge badge-proj">Live</span><a class="src-link" href="https://external-api.demo.kalshi.co/trade-api/v2" target="_blank" rel="noopener">Kalshi demo REST ↗</a></td>
             </tr>
             <tr>
               <td>Kalshi demo API — authenticated endpoints</td>
               <td><strong>HTTP 401</strong> <code>token_authentication_failure</code>; balance unknown, no order ever sent</td>
               <td><a href="data/paper/equity.json">data/paper/equity.json</a> (2026-12-16T08:49:21Z) · <a href="connections.html">limitations log INT-01</a></td>
-              <td><span class="badge badge-danger">Blocked</span></td>
+              <td><span class="badge badge-danger">Blocked</span><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
             </tr>
             <tr>
               <td>Automated simulated trading</td>
               <td><strong>2 fills</strong> at 0.89 on <code>KXNBAGAME-26DEC16MILHOU</code>, hash-chained, balance $998.21 of $1,000; 0 settled yet</td>
               <td><a href="data/shadow_trades.json">ledger</a> · <a href="leaderboard.html">Leaderboard</a> · addendum <code>SK5-ADD-01</code></td>
-              <td><span class="badge badge-info">Open</span></td>
+              <td><span class="badge badge-info">Open</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/shadow_trades.json" target="_blank" rel="noopener">shadow ledger ↗</a></td>
             </tr>
             <tr>
               <td>Source verification of every committed data file</td>
               <td><strong>203 files</strong>, 103,397 row-level records, 2,794 rows on official hosts, <strong>31 files</strong> unverified</td>
               <td><a href="verification.html">Verified Data</a> · <a href="data/verification.json">data/verification.json</a></td>
-              <td><span class="badge badge-warn">Mixed — flagged</span></td>
+              <td><span class="badge badge-warn">Mixed — flagged</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/verification.json" target="_blank" rel="noopener">register JSON ↗</a></td>
             </tr>
             <tr>
               <td>Frozen pre-registrations</td>
               <td><strong>7 files</strong> SHA-256 registered (H1, H1b, H2, H3, H4, SK5, SK5-ADD-01)</td>
               <td><a href="strategies/prereg/REGISTER.json">REGISTER.json</a> · <a href="strategy.html">Strategy Lab</a></td>
-              <td><span class="badge badge-proj">Verified</span></td>
+              <td><span class="badge badge-proj">Verified</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/strategies/prereg/REGISTER.json" target="_blank" rel="noopener">REGISTER.json ↗</a></td>
             </tr>
             <tr>
               <td>Test + site integrity</td>
               <td><strong>78 unit tests OK</strong>, 12 pages checked with 0 failures, secret scan pass</td>
               <td><code>python3 -m unittest discover -s tests</code> · <code>python3 tools/check_site.py</code></td>
-              <td><span class="badge badge-proj">Verified</span></td>
+              <td><span class="badge badge-proj">Verified</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener">CI runs ↗</a></td>
             </tr>
             <tr>
               <td>Connected-tool availability</td>
               <td><strong>GitHub + Vercel enabled</strong>; Supabase, Linear, Notion, Google Docs, Google Sheets disconnected</td>
               <td><a href="connections.html">Connected Tools</a> (each state re-checked this session)</td>
-              <td><span class="badge badge-neutral">Logged</span></td>
+              <td><span class="badge badge-neutral">Logged</span><a class="src-link" href="https://vercel.com/docs" target="_blank" rel="noopener">Vercel docs ↗</a></td>
             </tr>
             <tr>
               <td>Is any strategy profitable?</td>
               <td><strong>Unproven.</strong> One in-sample bias measurement exists (+3.62c/contract, z=2.71, n=344 close-price)</td>
               <td><a href="data/backtest_h1.json">data/backtest_h1.json</a> · forward arm <a href="leaderboard.html">SK5</a></td>
-              <td><span class="badge badge-danger">No claim</span></td>
+              <td><span class="badge badge-danger">No claim</span><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/backtest_h1.json" target="_blank" rel="noopener">backtest JSON ↗</a></td>
             </tr>
           </tbody>
         </table>

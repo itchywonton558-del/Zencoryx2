@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:00:08Z",
+ "generated_at": "2026-12-16T16:01:14Z",
  "methodology": "Every .json/.jsonl file under data/ is parsed and walked. A 'row' is any mapping inside a list. Each row's URL-valued keys are classified by host: OFFICIAL_HOSTS (NBA league properties + Kalshi exchange properties) satisfy the policy; anything else is third-party and is flagged, not accepted. Rows with no URL are counted as unverified. No value is ever inferred or filled in by this script \u2014 it only counts, classifies and lists.",
  "official_hosts": [
   "ak-static.cms.nba.com",
@@ -52,11 +52,11 @@
  },
  "totals": {
   "files": 203,
-  "rows": 103397,
+  "rows": 103880,
   "rows_with_source": 2888,
   "rows_official": 2794,
   "rows_third_party_only": 94,
-  "rows_without_source": 100509
+  "rows_without_source": 100992
  },
  "status_counts": {
   "partial_rows": 13,
@@ -3858,7 +3858,7 @@
   {
    "file": "data/kalshi_series_map.json",
    "bytes": 19515,
-   "sha256": "43298c1c44944859565fd590b6c095e846be1d04d776e51ab0b32bc88898c875",
+   "sha256": "a9440ce8dcc9d43c8ad3bcb02e49fc9a8f0cc8c0172ccaa4b0020ebacec0d4a2",
    "rows": 89,
    "rows_with_source": 29,
    "rows_official": 29,
@@ -3903,7 +3903,7 @@
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
     "2026-12-16T06:50:00Z",
-    "2026-12-16T15:56:12.260898+00:00"
+    "2026-12-16T15:58:24.985993+00:00"
    ],
    "parse_error": null,
    "status": "partial_rows",
@@ -5134,8 +5134,8 @@
   },
   {
    "file": "data/shadow_performance.json",
-   "bytes": 2463,
-   "sha256": "e850e9704bc8de803bd5c72f8432f80adc1318b578b6a7a6940074c04f22877b",
+   "bytes": 2840,
+   "sha256": "eec76770b77da6bb1af32d22e28554461c6a63f7ed431ed921238edd2e8f6542",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -5147,7 +5147,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:56:42.982126+00:00"
+    "2026-12-16T15:58:56.367818+00:00"
    ],
    "parse_error": null,
    "status": "unverified",
@@ -5155,13 +5155,13 @@
   },
   {
    "file": "data/shadow_quotes.json",
-   "bytes": 972283,
-   "sha256": "05496db079f28b4903dbec6cf7250ce566223fd04020bb67ea87c88ac29a9812",
-   "rows": 4734,
+   "bytes": 1070695,
+   "sha256": "58251a1b3316a43ea6a09eda57ceb8304218bb472d465d88b0d9dca4a42df4b7",
+   "rows": 5217,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 4734,
+   "rows_without_source": 5217,
    "official_urls": [
     "https://external-api.demo.kalshi.co/trade-api/v2"
    ],
@@ -5170,20 +5170,20 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:56:33.883322Z",
-    "2026-12-16T15:56:34.421259Z",
-    "2026-12-16T15:56:42.958598+00:00"
+    "2026-12-16T15:58:45.517772Z",
+    "2026-12-16T15:58:46.078454Z",
+    "2026-12-16T15:58:56.338210+00:00"
    ],
    "parse_error": null,
    "status": "verified_document",
    "notes": [
-    "4734 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2)"
+    "5217 row(s) have no per-row URL; the file records its source once at document level (https://external-api.demo.kalshi.co/trade-api/v2)"
    ]
   },
   {
    "file": "data/shadow_run_status.json",
    "bytes": 114,
-   "sha256": "7ef6d2a8deaee8b7574de3f367fa0730a6c83dd682f01289577c770d7b80603f",
+   "sha256": "34e2e69833f44247f2aa7903851e2c1bda1aa3953a9398fbd0e5d7af4472454f",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -5201,8 +5201,8 @@
   },
   {
    "file": "data/shadow_trades.json",
-   "bytes": 14284,
-   "sha256": "1aacfc04b33a38804eb8c8443a4537c2aafdc283ea882fbd146f4271761e8ec8",
+   "bytes": 14324,
+   "sha256": "457767c7f1e51d4b1547079692ddea67a462f099b8788bae533318edfc715ebe",
    "rows": 60,
    "rows_with_source": 2,
    "rows_official": 2,
@@ -5217,8 +5217,8 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:56:42.981337+00:00",
-    "2026-12-16T15:56:42.981339+00:00"
+    "2026-12-16T15:58:56.366930+00:00",
+    "2026-12-16T15:58:56.366938+00:00"
    ],
    "parse_error": null,
    "status": "internal_record",
@@ -5482,7 +5482,7 @@
   {
    "file": "data/verification.json",
    "bytes": 185115,
-   "sha256": "d13a10d64d26b9378ed754210c965f86a3c8fc8fcdde95f2027cd564451ad349",
+   "sha256": "a317bd69970e8526c767bfad38bdd184e395196ece70cbb76fad763d1cbff832",
    "rows": 203,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -5494,7 +5494,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:59:24Z"
+    "2026-12-16T16:00:08Z"
    ],
    "parse_error": null,
    "status": "internal_record",
