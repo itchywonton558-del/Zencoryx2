@@ -21,6 +21,8 @@ class TerminalEngineTests(unittest.TestCase):
         known = "0be18920d3ba1d97fa57c9f64d3cc30cf1f1391ebd02e36b132ea7e98cc340fb"
         self.assertEqual(engine.COMPROMISED_ID_HASH, known)
         self.assertEqual(engine.credentials({})[1], "missing_protected_secret")
+        with patch.object(engine, "COMPROMISED_ID_HASH", hashlib.sha256(b"test-id").hexdigest()):
+            self.assertEqual(engine.credentials({"KALSHI_API_KEY_ID": "test-id", "KALSHI_PRIVATE_KEY_PEM": "not-used"})[1], "refused_compromised_key")
 
     def test_canonical_hash_and_tamper(self):
         records = []
@@ -30,6 +32,28 @@ class TerminalEngineTests(unittest.TestCase):
         records[0]["payload"]["b"] = 4
         self.assertFalse(engine.verify_records(records)["valid"])
         self.assertEqual(engine.canonical({"b": 2.0, "a": 1}), '{"a":1,"b":2}')
+
+    def test_signing_excludes_query_and_body(self):
+        class Key:
+            def sign(self, message):
+                self.message = message
+                return b"signed"
+        key = Key()
+        with patch.object(engine.time, "time", return_value=123.456), patch.object(engine, "request", return_value={"ok": True}) as req:
+            engine.signed("/portfolio/orders?limit=1", "POST", {"count": 1}, auth=("id", key))
+            self.assertEqual(key.message, b"123456POST/trade-api/v2/portfolio/orders")
+            self.assertEqual(req.call_args.args[2], {"count": 1})
+
+    def test_exploratory_demo_requires_fresh_signal_and_depth(self):
+        now = datetime.now(timezone.utc)
+        ticker = "KXNBAGAME-26DEC19LALDEN-LAL"
+        points = [{"t": (now-timedelta(seconds=3)).isoformat(), "p": .50}, {"t": (now-timedelta(seconds=2)).isoformat(), "p": .38}, {"t": (now-timedelta(seconds=1)).isoformat(), "p": .40}]
+        snapshot = {"history": {ticker: points}, "markets": [{"ticker": ticker, "status": "active", "yes_bid": .39, "yes_ask": .40, "retrieved_at": now.isoformat()}], "books": [{"ticker": ticker, "contracts_at_no_touch": 25, "implied_yes_ask": .40, "retrieved_at": now.isoformat()}], "games": [{"game_id": "x", "date": "2026-12-19", "away": "LAL", "home": "DEN", "tip": (now+timedelta(hours=2)).isoformat(), "source_url": "https://www.nba.com/game/x"}], "demo": {"balance": 10}, "injuries": {"revision": (now.astimezone(__import__("zoneinfo").ZoneInfo("America/New_York"))).strftime("%Y-%m-%d %H:%M ET"), "retrieved": now.isoformat()}}
+        candidates = engine.exploratory_candidates(snapshot, now)
+        self.assertEqual(len(candidates), 1)
+        self.assertTrue(engine.exploratory_gate(snapshot, candidates[0], now)["pass"])
+        snapshot["books"][0]["contracts_at_no_touch"] = 1
+        self.assertFalse(engine.exploratory_gate(snapshot, candidates[0], now)["pass"])
 
     def test_fee_rounds_up_to_centicent(self):
         self.assertEqual(engine.taker_fee(.5), .0175)

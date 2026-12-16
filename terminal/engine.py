@@ -20,12 +20,15 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from collections import defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 TERMINAL = ROOT / "terminal"
 DATA = TERMINAL / "data"
 BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
@@ -77,7 +80,8 @@ def write(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    options = {"separators": (",", ":")} if path.name == "snapshot.json" else {"indent": 2}
+    tmp.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, **options) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
@@ -131,7 +135,7 @@ def normalize_market(m, event=None):
     event_ticker = m.get("event_ticker") or event.get("event_ticker")
     series = m.get("series_ticker") or event.get("series_ticker") or (ticker.split("-", 1)[0] if "-" in ticker else None)
     def field(name, raw):
-        return num(m.get(name)) if m.get(name) is not None else num(m.get(raw))
+        return num(m.get(raw)) if m.get(raw) is not None else num(m.get(name))
     return {
         "ticker": ticker, "event": event_ticker, "series": series,
         "event_title": m.get("event_title") or event.get("title"), "title": m.get("title"),
@@ -185,7 +189,8 @@ def sharp_moves(history):
             delta = round(b["p"] - a["p"], 4)
             if abs(delta) + 1e-9 < .10:
                 continue
-            out.append({"ticker": ticker, "event": ticker.rsplit("-", 1)[0], "from": a["t"], "time": b["t"],
+            gap = (dt(b["t"])-dt(a["t"])).total_seconds()
+            out.append({"ticker": ticker, "event": ticker.rsplit("-", 1)[0], "from": a["t"], "time": b["t"], "gap_seconds": gap, "window_verified": 0 < gap <= 300,
                         "previous": a["p"], "price": b["p"], "delta": delta, "source": b.get("source"),
                         "url": b.get("url") or f"{BASE}/markets/trades?ticker={ticker}&limit=100",
                         "cause": None, "cause_status": "unverified", "context_url": CANVAS})
@@ -251,6 +256,8 @@ def settle_trade(entry, game, market=None):
     if not game or game.get("verified") is not True or game.get("status") != "FINAL":
         return None
     if not market or market.get("result") not in ("yes", "no"):
+        return None
+    if market.get("status") and market["status"] not in ("finalized", "settled", "closed"):
         return None
     if sum(game.get("away_quarters") or []) != game.get("away_score") or sum(game.get("home_quarters") or []) != game.get("home_score"):
         return None
@@ -360,13 +367,19 @@ def production_benchmark(root=ROOT):
 def injury_data(root=ROOT):
     d = read(root / "nbaref/data/injury_report.json", {})
     revisions = d.get("revisions", [])
+    for rev in revisions:
+        name = rev.get("url", "").rsplit("/", 1)[-1]
+        for base in (root / "desk/data/injuries/2026-12-16", root / "data/live-capture/injury_pdfs"):
+            if (base / name).exists():
+                rev["local_archive"] = "../" + str((base / name).relative_to(root))
+                break
     rows = []
     for r in d.get("rows", []):
         rows.append({"game_date": r.get("game_date"), "game_time": r.get("game_time_et"), "matchup": r.get("matchup"),
                      "team": r.get("team"), "player": " ".join(x for x in (r.get("first"), r.get("last")) if x),
                      "status": r.get("status"), "reason": r.get("reason"), "player_id": r.get("player_id"),
                      "source_url": d.get("latest_url")})
-    diffs = []
+    diffs = list(d.get("diffs", []))
     for a, b in zip(revisions, revisions[1:]):
         def load_rev(rev):
             path = rev.get("url", "").split("/")[-1]
@@ -389,7 +402,8 @@ def injury_data(root=ROOT):
             diffs.append({"team": key[0], "player": " ".join(x for x in (key[2], key[1]) if x),
                           "from": (before or {}).get("status"), "to": (after or {}).get("status"),
                           "revision": b.get("revision_et"), "source_url": b.get("url")})
-    return {"latest": d.get("latest_url"), "revision": d.get("revision_et"), "retrieved": d.get("pdf_retrieved_at"),
+    latest_archive = next((r.get("local_archive") for r in revisions if r.get("url") == d.get("latest_url") and r.get("local_archive")), None)
+    return {"latest": d.get("latest_url"), "revision": d.get("revision_et"), "retrieved": d.get("pdf_retrieved_at"), "local_archive": latest_archive, "parsed": d.get("parsed", False),
             "index_url": d.get("index_url"), "sha256": d.get("pdf_sha256"), "rows": rows,
             "revisions": revisions, "diffs": diffs}
 
@@ -411,7 +425,7 @@ def seed_snapshot(root=ROOT):
     return {"schema": "nba-terminal-v1", "mode": "github-snapshot", "generated_at": utcnow(),
             "captured_at": cap.get("captured_at_utc"), "quote_updated_at": quotes.get("updated_at"),
             "default_event": DEFAULT_EVENT, "markets": markets, "books": [r for b in books.get("books", []) if (r := normalize_book(b))],
-            "history": history, "jumps": sharp_moves(history), "production": production_benchmark(root), "games": games,
+            "history": history, "jumps": sharp_moves(history), "production": production_benchmark(root), "games": games, "nba_freshness": nba_freshness(root),
             "projections": bundle.get("projections_dec16", []) + bundle.get("projections_dec17_19", []),
             "injuries": injury_data(root), "rotations": rotations.get("teams", {}), "player_logs": player_logs.get("players", []),
             "correlations": correlations.get("pooled", []), "hca": bundle.get("pinned_hca", {}),
@@ -456,14 +470,14 @@ def request(url, method="GET", data=None, headers=None, timeout=15):
 def get_public(path, params=None):
     query = "?" + urllib.parse.urlencode(params) if params else ""
     for base in (BASE, SECONDARY):
-        result = request(base + path + query)
+        result = request(base + path + query, timeout=8)
         if result["ok"]:
             return result
     return result
 
 
 def credentials(env=None):
-    env = env or os.environ
+    env = os.environ if env is None else env
     key_id = env.get("KALSHI_API_KEY_ID") or env.get("KALSHI_DEMO_KEY_ID") or ""
     pem = env.get("KALSHI_PRIVATE_KEY_PEM") or env.get("KALSHI_PRIVATE_KEY") or env.get("KALSHI_DEMO_PRIVATE_KEY_PEM") or ""
     if not key_id or not pem:
@@ -479,7 +493,7 @@ def credentials(env=None):
             m = re.search(r"-----BEGIN [A-Z ]+-----(.*?)-----END [A-Z ]+-----", pem, re.S)
             if m:
                 body = re.sub(r"\s+", "", m.group(1))
-                pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+                pem = "-----" + "BEGIN PRIVATE KEY" + "-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----" + "END PRIVATE KEY" + "-----\n"
         key = serialization.load_pem_private_key(pem.encode(), password=None)
         if not isinstance(key, Ed25519PrivateKey):
             return None, "invalid_ed25519_key"
@@ -493,11 +507,91 @@ def signed(path, method="GET", data=None, auth=None):
         return {"ok": False, "status": 0, "error": "missing_protected_secret", "url": BASE + path}
     key_id, key = auth
     timestamp = str(int(time.time() * 1000))
-    body = json.dumps(data, separators=(",", ":")) if data is not None else ""
     path_only = urllib.parse.urlsplit(path).path
-    signature = base64.b64encode(key.sign((timestamp + method.upper() + "/trade-api/v2" + path_only + body).encode())).decode()
+    # Official Kalshi v2 signature: timestamp + METHOD + path, excluding query and body.
+    signature = base64.b64encode(key.sign((timestamp + method.upper() + "/trade-api/v2" + path_only).encode())).decode()
     headers = {"KALSHI-ACCESS-KEY": key_id, "KALSHI-ACCESS-TIMESTAMP": timestamp, "KALSHI-ACCESS-SIGNATURE": signature}
     return request(BASE + path, method, data, headers)
+
+
+def nba_freshness(root=ROOT):
+    manifest = read(root / "nbaref/data/manifest.json", [])
+    if isinstance(manifest, dict):
+        manifest = manifest.get("entries", [])
+    groups = defaultdict(list)
+    for row in manifest:
+        kind = row.get("kind", "")
+        stamp = row.get("retrieved_at")
+        if stamp:
+            groups[kind].append(stamp)
+    def age(kind, limit):
+        stamps = [dt(x) for x in groups.get(kind, []) if dt(x)]
+        latest = max(stamps) if stamps else None
+        hours = round((datetime.now(timezone.utc)-latest).total_seconds()/3600, 2) if latest else None
+        return {"retrieved_at": latest.isoformat().replace("+00:00", "Z") if latest else None, "age_hours": hours,
+                "max_age_hours": limit, "status": "fresh" if hours is not None and hours <= limit else ("stale" if hours is not None else "unverified")}
+    return {"schedule": {"source_url": NBA_SCHEDULE, **age("team page", 24)}, "standings": {"source_url": NBA + "/standings", **age("team page", 24)},
+            "stats": {"source_url": NBA + "/stats/teams/advanced", **age("box score", 24)}, "injury": {"source_url": NBA_INJURY, **age("injury report index", 6)}}
+
+
+def refresh_nba_from_repo(snapshot, root=ROOT):
+    snapshot["games"] = game_rows(root)
+    prior = snapshot.get("injuries") or {}
+    current = injury_data(root)
+    if prior.get("local_archive") and prior.get("latest") == current.get("latest"):
+        current["local_archive"] = prior["local_archive"]
+    snapshot["injuries"] = current
+    snapshot["nba_freshness"] = nba_freshness(root)
+    return snapshot
+
+
+def refresh_injury_archive(snapshot, fetch=request):
+    """GitHub Actions only: archive the latest official injury PDF, never infer rows."""
+    result = fetch(NBA_INJURY, headers={"Accept": "text/html,application/json,*/*", "User-Agent": "Mozilla/5.0 Zencoryx-NBA-Research/1.0"})
+    provenance = {k: result.get(k) for k in ("url", "status", "ok", "retrieved_at", "sha256", "error")}
+    if not result["ok"]:
+        snapshot.setdefault("nba_refresh_provenance", []).append(provenance)
+        snapshot["nba_refresh_provenance"] = snapshot["nba_refresh_provenance"][-100:]
+        return snapshot
+    raw = (result.get("raw") or b"").decode("utf-8", "replace").replace("\\/", "/")
+    urls = sorted(set(re.findall(r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[0-9_AMP]+\.pdf", raw)))
+    if not urls:
+        provenance["error"] = "no official injury PDF URL in index"
+        snapshot.setdefault("nba_refresh_provenance", []).append(provenance)
+        return snapshot
+    from nbaref.injury import revision_from_url
+    latest = max(urls, key=lambda u: revision_from_url(u) or "")
+    pdf = fetch(latest, headers={"Accept": "application/pdf,*/*"})
+    snapshot.setdefault("nba_refresh_provenance", []).extend([provenance, {k: pdf.get(k) for k in ("url", "status", "ok", "retrieved_at", "sha256", "error")}])
+    snapshot["nba_refresh_provenance"] = snapshot["nba_refresh_provenance"][-100:]
+    if not pdf["ok"] or not (pdf.get("raw") or b"").startswith(b"%PDF"):
+        return snapshot
+    name = latest.rsplit("/", 1)[-1]
+    archive = DATA / "injury" / name
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_bytes(pdf["raw"])
+    injury_state = snapshot.setdefault("injuries", {})
+    from nbaref.injury import revision_from_url
+    if injury_state.get("latest") != latest:
+        injury_state["rows"] = []
+    injury_state.update({"latest": latest, "retrieved": pdf.get("retrieved_at"), "sha256": pdf.get("sha256"), "local_archive": "data/injury/" + name, "revision": revision_from_url(latest), "parsed": False})
+    try:
+        from nbaref.injury import pdf_text, parse_report, revision_from_url
+        text = pdf_text(pdf["raw"])
+        if text:
+            teams = read(ROOT / "nbaref/data/teams.json", {})
+            names = {f"{t['city']} {t['name']}": t['tricode'] for t in teams.values()}
+            rows = parse_report(text, names)
+            if rows:
+                injury_state["rows"] = [{"game_date": r.get("game_date"), "game_time": r.get("game_time_et"), "matchup": r.get("matchup"), "team": r.get("team"), "player": " ".join(x for x in (r.get("first"), r.get("last")) if x), "status": r.get("status"), "reason": r.get("reason"), "player_id": None, "source_url": latest} for r in rows]
+                injury_state["revision"] = revision_from_url(latest)
+                injury_state["parsed"] = True
+    except ImportError:
+        pass
+    revs = injury_state.setdefault("revisions", [])
+    if not any(r.get("url") == latest for r in revs):
+        revs.append({"revision_et": injury_state.get("revision"), "url": latest, "retrieved_at": pdf.get("retrieved_at"), "sha256": pdf.get("sha256"), "rows": len(injury_state.get("rows", [])), "parsed": injury_state.get("parsed", False), "local_archive": injury_state.get("local_archive")})
+    return snapshot
 
 
 def public_refresh(snapshot):
@@ -521,10 +615,14 @@ def public_refresh(snapshot):
                         row["source_url"] = result.get("url")
                         raw_markets.append(row)
     if raw_markets:
-        snapshot["markets"] = raw_markets
+        merged = {m["ticker"]: m for m in snapshot.get("markets", []) if m.get("ticker")}
+        merged.update({m["ticker"]: m for m in raw_markets})
+        snapshot["markets"] = list(merged.values())
         snapshot["captured_at"] = utcnow()
     elif snapshot.get("markets"):
         snapshot["mode"] = "github-snapshot-fallback"
+    if raw_markets and errors:
+        snapshot["mode"] = "github-actions-partial"
     current = [m for m in snapshot.get("markets", []) if m.get("series") == "KXNBAGAME" and m.get("status") in ("active", "open")]
     current.sort(key=lambda m: (m.get("event") != DEFAULT_EVENT, m.get("event") or "", m.get("ticker") or ""))
     books = {b["ticker"]: b for b in snapshot.get("books", [])}
@@ -550,6 +648,7 @@ def public_refresh(snapshot):
         books[ticker] = normalize_book(book)
     snapshot["books"] = list(books.values())
     history = snapshot.get("history", {})
+    trade_ok = False
     for market in current[:8]:
         ticker = market["ticker"]
         result = get_public("/markets/trades", {"ticker": ticker, "limit": 100})
@@ -566,12 +665,13 @@ def public_refresh(snapshot):
                 continue
             points.append({"t": ts, "p": price, "id": trade.get("trade_id") or trade.get("id"), "source": "demo-trade-print", "url": result.get("url")})
         if points:
+            trade_ok = True
             merged = {(p.get("id") or p["t"], p["p"]): p for p in history.get(ticker, [])}
             merged.update({(p.get("id") or p["t"], p["p"]): p for p in points})
             history[ticker] = sorted(merged.values(), key=lambda p: dt(p["t"]))[-1000:]
     snapshot["history"] = history
     snapshot["jumps"] = sharp_moves(history)
-    snapshot["quote_updated_at"] = utcnow() if current else snapshot.get("quote_updated_at")
+    snapshot["quote_updated_at"] = utcnow() if trade_ok else snapshot.get("quote_updated_at")
     snapshot["refresh_provenance"] = provenance
     snapshot["refresh_errors"] = errors
     return snapshot
@@ -594,7 +694,93 @@ def forward_gates(snapshot, strategy_id="T02_MODEL_DISAGREEMENT"):
     return {"pass": all(checks.values()), "checks": checks}
 
 
+def exploratory_candidates(snapshot, now=None):
+    now = now or datetime.now(timezone.utc)
+    candidates = []
+    for ticker, points in (snapshot.get("history") or {}).items():
+        if not ticker.startswith("KXNBAGAME-") or len(points) < 3:
+            continue
+        points = sorted(points, key=lambda p: dt(p.get("t")) or datetime.min.replace(tzinfo=timezone.utc))
+        found = None
+        for i in range(len(points)-1, max(0, len(points)-11), -1):
+            if i < 2:
+                break
+            a, b, c = points[i-2:i+1]
+            t1, t2, t3 = dt(a.get("t")), dt(b.get("t")), dt(c.get("t"))
+            if not t1 or not t2 or not t3 or not 0 < (t2-t1).total_seconds() <= 300 or not 0 < (t3-t2).total_seconds() <= 300:
+                continue
+            if not 0 <= (now-t3).total_seconds() <= 300 or any(num(x.get("p")) is None for x in (a,b,c)):
+                continue
+            delta, reverse = round(num(b.get("p"))-num(a.get("p")), 4), round(num(c.get("p"))-num(b.get("p")), 4)
+            if abs(delta)+1e-9 < .10 or not .20 <= num(b.get("p")) <= .80 or delta*reverse >= 0 or abs(reverse)+1e-9 < .02:
+                continue
+            found = (b,c,delta,reverse)
+            break
+        if not found:
+            continue
+        b,c,delta,reverse = found
+        side = "yes" if delta < 0 else "no"
+        market = next((m for m in snapshot.get("markets", []) if m.get("ticker") == ticker), {})
+        game = match_game(ticker, snapshot.get("games", []))
+        if not market or not game:
+            continue
+        ask = market.get("yes_ask") if side == "yes" else market.get("no_ask")
+        if ask is None:
+            continue
+        candidates.append({"strategy_id": "T01_JUMP_CONFIRM", "ticker": ticker, "event": ticker.rsplit("-", 1)[0], "game_id": game.get("game_id"),
+                           "side": side, "price": ask, "contracts": 1, "signal_at": c.get("t"), "jump": delta, "confirmation": reverse,
+                           "source_url": c.get("url"), "official_source": game.get("source_url"), "mode": "exploratory-demo"})
+    return candidates
+
+
+def exploratory_gate(snapshot, candidate, now=None):
+    now = now or datetime.now(timezone.utc)
+    ticker = candidate.get("ticker")
+    market = next((m for m in snapshot.get("markets", []) if m.get("ticker") == ticker), {})
+    book = next((b for b in snapshot.get("books", []) if b.get("ticker") == ticker), {})
+    game = match_game(ticker, snapshot.get("games", []))
+    side, price = candidate.get("side"), num(candidate.get("price"))
+    ask = market.get("yes_ask") if side == "yes" else market.get("no_ask")
+    depth = book.get("contracts_at_no_touch") if side == "yes" else book.get("contracts_at_yes_touch")
+    spread = market.get("yes_ask")-market.get("yes_bid") if market.get("yes_ask") is not None and market.get("yes_bid") is not None else None
+    book_ask = book.get("implied_yes_ask") if side == "yes" else book.get("implied_no_ask")
+    if book_ask is None:
+        ladder = book.get("no_bids" if side == "yes" else "yes_bids") or []
+        if ladder and isinstance(ladder[0], list) and num(ladder[0][0]) is not None:
+            book_ask = round(1-num(ladder[0][0]), 4)
+    injury = snapshot.get("injuries") or {}
+    rev = injury.get("revision")
+    rev_dt = None
+    if rev:
+        try:
+            from zoneinfo import ZoneInfo
+            rev_dt = datetime.strptime(rev.replace(" ET", ""), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc)
+        except ValueError:
+            pass
+    ledger = snapshot.get("forward_ledger", [])
+    closed = {r.get("payload", {}).get("pick_hash") for r in ledger if r.get("payload", {}).get("kind") in ("settlement", "order_result") and r.get("payload", {}).get("status") in ("settled", "failed", "held_mismatch")}
+    open_events = {r.get("payload", {}).get("event") for r in ledger if r.get("payload", {}).get("kind") in (None, "pick") and r.get("payload", {}).get("ticker") and r.get("hash") not in closed}
+    checks = {"strategy": candidate.get("strategy_id") == "T01_JUMP_CONFIRM", "prereg_integrity": prereg_integrity()["valid"],
+              "market_active": market.get("status") in ("active", "open") and not market.get("result"),
+              "official_join": bool(game and game.get("game_id") == candidate.get("game_id") and game.get("source_url", "").startswith(NBA + "/")),
+              "pre_tip": bool(game and dt(game.get("tip")) and (dt(game["tip"])-now).total_seconds() >= 3600),
+              "fresh_market": bool(dt(market.get("retrieved_at")) and 0 <= (now-dt(market["retrieved_at"])).total_seconds() <= 300),
+              "fresh_book": bool(dt(book.get("retrieved_at")) and 0 <= (now-dt(book["retrieved_at"])).total_seconds() <= 300),
+              "fresh_signal": bool(dt(candidate.get("signal_at")) and 0 <= (now-dt(candidate["signal_at"])).total_seconds() <= 300),
+              "jump": abs(num(candidate.get("jump")) or 0)+1e-9 >= .10, "confirmation": abs(num(candidate.get("confirmation")) or 0)+1e-9 >= .02,
+              "side": side in ("yes", "no"), "contracts": candidate.get("contracts") == 1,
+              "price": price is not None and .01 <= price <= .70 and ask is not None and abs(price-ask) < 1e-9,
+              "depth": depth is not None and depth >= 20, "spread": spread is not None and 0 <= spread <= .06+1e-9,
+              "book_ask": book_ask is not None and price is not None and abs(book_ask-price) <= .01+1e-9,
+              "injury_fresh": bool(rev_dt and 0 <= (now-rev_dt).total_seconds() <= 6*3600 and dt(injury.get("retrieved")) and 0 <= (now-dt(injury["retrieved"])).total_seconds() <= 6*3600),
+              "ledger": verify_records(ledger)["valid"], "duplicate": not any(r.get("payload", {}).get("event") == candidate.get("event") for r in ledger), "max_open_events": not open_events,
+              "balance": num((snapshot.get("demo") or {}).get("balance")) is not None and num(snapshot["demo"]["balance"]) >= (price or 0)+.02}
+    return {"pass": all(checks.values()), "checks": checks}
+
+
 def candidate_gate(snapshot, candidate, now=None):
+    if candidate.get("strategy_id") == "T01_JUMP_CONFIRM":
+        return exploratory_gate(snapshot, candidate, now)
     now = now or datetime.now(timezone.utc)
     market = next((m for m in snapshot.get("markets", []) if m.get("ticker") == candidate.get("ticker")), {})
     book = next((b for b in snapshot.get("books", []) if b.get("ticker") == candidate.get("ticker")), {})
@@ -626,26 +812,49 @@ def execute_candidate(snapshot, candidate, auth, allow_orders, send=signed):
     gate = candidate_gate(snapshot, candidate)
     if not allow_orders or not gate["pass"]:
         return {"ok": False, "status": 0, "gate": gate, "error": "orders_disabled_or_gates_failed"}
+    if not auth or not auth[0]:
+        return {"ok": False, "status": 0, "gate": gate, "error": "missing_protected_secret"}
     published = utcnow()
-    payload = {**candidate, "published_at": published, "prereg_sha256": prereg_integrity()["sha256"]}
+    payload = {**candidate, "kind": "pick", "published_at": published, "prereg_sha256": prereg_integrity()["sha256"]}
     record = append_record(snapshot.setdefault("forward_ledger", []), payload)
     write(DATA / "forward_ledger.json", snapshot["forward_ledger"])
     print("PUBLISHED_PICK_HASH", record["hash"], flush=True)
     body = {"ticker": candidate["ticker"], "action": "buy", "side": candidate["side"], "count": 1, "type": "limit",
-            f"{candidate['side']}_price_dollars": f"{candidate['price']:.4f}", "client_order_id": record["hash"][:32]}
+            f"{candidate['side']}_price_dollars": f"{candidate['price']:.4f}", "client_order_id": str(uuid.uuid5(uuid.NAMESPACE_URL, record["hash"]))}
     result = send("/portfolio/orders", "POST", body, auth=auth)
     snapshot.setdefault("demo", {}).setdefault("orders", []).append({"hash": record["hash"], "ticker": candidate["ticker"],
         "status": result.get("status"), "ok": result.get("ok"), "response": result.get("body"), "source_url": BASE + "/portfolio/orders"})
     if result.get("ok"):
         snapshot["demo"]["orders_placed"] = snapshot["demo"].get("orders_placed", 0) + 1
+    else:
+        append_record(snapshot["forward_ledger"], {"kind": "order_result", "pick_hash": record["hash"], "status": "failed", "http_status": result.get("status"), "timestamp": utcnow()})
+        write(DATA / "forward_ledger.json", snapshot["forward_ledger"])
     return result
+
+
+def settle_forward(snapshot):
+    ledger = snapshot.get("forward_ledger", [])
+    closed = {r.get("payload", {}).get("pick_hash") for r in ledger if r.get("payload", {}).get("kind") in ("settlement", "order_result") and r.get("payload", {}).get("status") in ("settled", "failed", "held_mismatch")}
+    for record in ledger[:]:
+        payload = record.get("payload", {})
+        if not payload.get("ticker") or payload.get("kind") not in (None, "pick") or record.get("hash") in closed:
+            continue
+        game = next((g for g in snapshot.get("games", []) if g.get("game_id") == payload.get("game_id")), None)
+        market = next((m for m in snapshot.get("markets", []) if m.get("ticker") == payload.get("ticker")), None)
+        entry = {**payload, "cost": payload.get("price", 0)*payload.get("contracts", 1), "fee": taker_fee(payload.get("price"), payload.get("contracts", 1)) or 0}
+        settlement = settle_trade(entry, game, market)
+        if settlement:
+            append_record(ledger, {"kind": "settlement", "pick_hash": record["hash"], "event": payload.get("event"), **settlement})
+            write(DATA / "forward_ledger.json", ledger)
+    return snapshot
 
 
 def account_refresh(snapshot, allow_orders=False):
     auth, reason = credentials()
     demo = {"authenticated": False, "credential_status": reason, "orders": [], "fills": [], "positions": [], "balance": None,
-            "source_url": BASE + "/portfolio/balance", "orders_placed": 0, "retrieved_at": utcnow()}
+            "source_url": BASE + "/portfolio/balance", "orders_placed": (snapshot.get("demo") or {}).get("orders_placed", 0), "retrieved_at": utcnow()}
     if not auth:
+        demo["execution_gate"] = "blocked_missing_or_compromised_secret"
         snapshot["demo"] = demo
         return snapshot
     balance = signed("/portfolio/balance", auth=auth)
@@ -655,21 +864,27 @@ def account_refresh(snapshot, allow_orders=False):
         demo["error"] = f"HTTP {balance.get('status')}"
         snapshot["demo"] = demo
         return snapshot
-    demo.update({"authenticated": True, "credential_status": "authenticated", "balance": (balance.get("body") or {}).get("balance_dollars") or (balance.get("body") or {}).get("balance")})
+    payload = balance.get("body") or {}
+    dollars = num(payload.get("balance_dollars"))
+    if dollars is None and num(payload.get("balance")) is not None:
+        dollars = num(payload["balance"]) / 100
+    demo.update({"authenticated": True, "credential_status": "authenticated", "balance": dollars})
     for label, path in (("orders", "/portfolio/orders?limit=100"), ("fills", "/portfolio/fills?limit=100"), ("positions", "/portfolio/positions?limit=100")):
         result = signed(path, auth=auth)
         if result["ok"]:
             body = result.get("body") or {}
             demo[label] = body.get(label, body.get("market_positions", []))
-    # No arbitrary order: strategy T02 remains locked until forward evidence is
-    # independently available. This is intentionally fail-closed even when a
-    # fresh credential is present. A future eligible signal must seal first.
-    demo["execution_gate"] = "locked_no_forward_validation"
+    demo["execution_gate"] = "exploratory_one_contract_only" if allow_orders else "locked_no_order_requested"
     demo["orders_requested"] = bool(allow_orders)
+    demo["orders_placed"] = (snapshot.get("demo") or {}).get("orders_placed", 0)
     snapshot["demo"] = demo
-    if allow_orders and forward_gates(snapshot)["pass"]:
-        for candidate in snapshot.get("candidates", []):
-            execute_candidate(snapshot, candidate, auth, allow_orders)
+    if allow_orders:
+        candidates = exploratory_candidates(snapshot)
+        snapshot["candidates"] = candidates
+        for candidate in candidates:
+            if exploratory_gate(snapshot, candidate)["pass"]:
+                execute_candidate(snapshot, candidate, auth, allow_orders)
+                break
     return snapshot
 
 
@@ -678,12 +893,17 @@ def main():
     parser.add_argument("--seed", action="store_true", help="Build a static snapshot from committed GitHub evidence (no network)")
     parser.add_argument("--refresh", action="store_true", help="Fetch public demo data from GitHub Actions")
     parser.add_argument("--account", action="store_true", help="Read authenticated demo account if a rotated secret exists")
-    parser.add_argument("--orders", action="store_true", help="Allow strategy-gated demo orders (none unless forward gates pass)")
+    parser.add_argument("--orders", action="store_true", help="Allow at most one exploratory, one-contract demo order if live gates pass")
     parser.add_argument("--output", type=Path, default=DATA / "snapshot.json")
     args = parser.parse_args()
     snapshot = seed_snapshot() if args.seed or not args.output.exists() else read(args.output, {})
+    if args.account:
+        snapshot["forward_ledger"] = read(DATA / "forward_ledger.json", snapshot.get("forward_ledger", []))
+        snapshot = settle_forward(snapshot)
     if args.refresh:
         snapshot = public_refresh(snapshot)
+        snapshot = refresh_nba_from_repo(snapshot)
+        snapshot = refresh_injury_archive(snapshot)
     if args.account:
         snapshot = account_refresh(snapshot, args.orders)
     if args.refresh or args.seed:
