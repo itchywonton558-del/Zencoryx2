@@ -46,7 +46,9 @@ def detect_jumps(history):
 
 def main():
     cfg = load_json(ROOT/"data"/"kalshi_series_map.json") if (ROOT/"data"/"kalshi_series_map.json").exists() else {"series_tickers": []}
-    tickers = cfg.get("tickers", [])
+    # Accept both key names: data/kalshi_series_map.json defines "series_tickers";
+    # older notes used "tickers". Either way, empty = poller stays idle.
+    tickers = cfg.get("series_tickers") or cfg.get("tickers") or []
     out = {"polled_at": now_iso(), "note": "No tickers mapped yet (data/kalshi_series_map.json empty) — poller idle, nothing invented." if not tickers else ""}
     if tickers:
         snap = poll_once(tickers); out.update(snap)
