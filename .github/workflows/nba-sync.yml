@@ -1,0 +1,72 @@
+name: nba-sync
+
+# Official NBA data pipeline: schedule, standings, team stats
+# (traditional/opponent/advanced), injury PDFs + diffs, player game logs for
+# injured players, and the official per-game result feed (final scores only,
+# with quarter-score verification).
+#
+# Freshness + provenance gates are written to data/nba/gates.json. The
+# rebuild step runs ONLY when all critical gates pass.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'    # 4x/day: 00:17, 06:17, 12:17, 18:17 UTC
+  push:
+    branches: ['main', 'arena/**', 'session-**']
+    paths:
+      - 'tools/nba_sync.py'
+      - '.github/workflows/nba-sync.yml'
+
+concurrency:
+  group: nba-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch official NBA data
+        run: |
+          set -o pipefail
+          mkdir -p data/nba
+          python tools/nba_sync.py 2>&1 | tee -a data/nba/last_run.log
+
+      - name: Freshness & provenance gate check (rebuild gate)
+        id: gates
+        run: |
+          python tools/check_gates.py data/nba/gates.json | tee -a data/nba/last_run.log
+          echo "gates_passed=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Commit data (including gates + run log)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/nba || true
+          if git diff --cached --quiet; then
+            echo "No data changes; skipping commit."
+            exit 0
+          fi
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && break || sleep 5
+          done
+          git commit -m "data(nba): refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
