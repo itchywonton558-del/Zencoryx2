@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T15:58:09Z",
+ "generated_at": "2026-12-16T16:00:08Z",
  "methodology": "Every .json/.jsonl file under data/ is parsed and walked. A 'row' is any mapping inside a list. Each row's URL-valued keys are classified by host: OFFICIAL_HOSTS (NBA league properties + Kalshi exchange properties) satisfy the policy; anything else is third-party and is flagged, not accepted. Rows with no URL are counted as unverified. No value is ever inferred or filled in by this script \u2014 it only counts, classifies and lists.",
  "official_hosts": [
   "ak-static.cms.nba.com",
@@ -52,11 +52,11 @@
  },
  "totals": {
   "files": 203,
-  "rows": 103396,
+  "rows": 103397,
   "rows_with_source": 2888,
   "rows_official": 2794,
   "rows_third_party_only": 94,
-  "rows_without_source": 100508
+  "rows_without_source": 100509
  },
  "status_counts": {
   "partial_rows": 13,
@@ -5481,25 +5481,25 @@
   },
   {
    "file": "data/verification.json",
-   "bytes": 184408,
-   "sha256": "b485d67fd8be3147604af797f9ff102f0013634e2fb17ff999be8c2b33c83fe0",
-   "rows": 202,
+   "bytes": 185115,
+   "sha256": "d13a10d64d26b9378ed754210c965f86a3c8fc8fcdde95f2027cd564451ad349",
+   "rows": 203,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 202,
+   "rows_without_source": 203,
    "official_urls": [],
    "third_party_hosts": [],
    "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-16T15:57:23Z"
+    "2026-12-16T15:59:24Z"
    ],
    "parse_error": null,
    "status": "internal_record",
    "notes": [
-    "202 row(s) carry no source URL \u2014 blank, not inferred"
+    "203 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   }
  ]
