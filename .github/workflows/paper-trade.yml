@@ -26,6 +26,8 @@ jobs:
   trade:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Only expose a non-sensitive presence flag job-wide; credentials are
+    # scoped to API/order steps below.
     env:
       KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
     steps:
@@ -57,6 +59,7 @@ jobs:
         env:
           KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
         run: |
           set -o pipefail
           mkdir -p data/kalshi data/paper
@@ -66,6 +69,7 @@ jobs:
         env:
           KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
         run: |
           set -o pipefail
           python tools/paper_trade.py 2>&1 | tee -a data/paper/last_run.log
@@ -75,6 +79,7 @@ jobs:
         env:
           KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
         run: |
           set -o pipefail
           python tools/paper_trade.py --self-test-order 2>&1 | tee -a data/paper/last_run.log
