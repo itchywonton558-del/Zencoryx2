@@ -9,7 +9,7 @@ Evidence-first 2026-27 NBA projection engine, official injury-report diff archiv
 1. **Strict surface separation:** `projection.html` (safe to publish, descriptive modeling) is strictly separated from `bet.html` (fail-closed, gated — 0 active picks until validation gates pass).
 2. **Line-by-line provenance:** Every data file and table row links an official HTTPS source (`nba.com`, `ak-static.cms.nba.com`, `kalshi.com`, `docs.kalshi.com`). Unverified/truncated values remain blank/null and flagged on `review.html`.
 3. **Zero external runtime dependencies:** Primary 8-page dashboard (`index`, `projection`, `bet`, `kalshi`, `injuries`, `strategy`, `data`, `review`), `style.css`, `app.js`, inline SVG charts, and `src/nba_lab/` run completely offline using Python 3.11+ stdlib only.
-4. **Secret hygiene:** A Kalshi demo private key pasted in chat is treated as compromised and must be rotated before any authenticated call. No credential file is tracked; scheduled workflows read only GitHub Actions Secrets (`KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`). Without both values, the system runs public-data-only and skips authenticated reads and order-path checks.
+4. **Secret hygiene:** A Kalshi demo private key pasted in chat is treated as compromised and must be rotated before any authenticated call. The tracked credential template contains blank values only; scheduled workflows read credentials only from GitHub Actions Secrets (`KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`). Without both values, the system runs public-data-only and skips authenticated reads and order-path checks.
 
 ## Integrated Repository Architecture
 
