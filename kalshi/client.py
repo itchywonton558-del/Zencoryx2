@@ -6,14 +6,18 @@ probed by the kalshi-sync workflow and the working one is recorded in
 data/kalshi/api_probe.json).
 
 Auth: Ed25519 (key type "Ed25519" per the demo account credentials).
-The signed message is exactly:
+The signed message is exactly (verified against the live demo API after a
+failed first attempt with a newline/seconds variant — see COORDINATION.md):
 
-    timestamp + "\n" + METHOD + "\n" + path_with_query + "\n" + body
+    timestamp_ms + METHOD + path + body
 
-with `timestamp` in unix seconds and `body` the raw request body (empty
-string for GET). The base64-encoded signature is sent in the
-Kalshi-Access-Signature header alongside Kalshi-Access-Key and
-Kalshi-Access-Timestamp.
+with `timestamp` in unix MILLISECONDS, `path` the URL path INCLUDING the
+`/trade-api/v2` prefix but WITHOUT the query string, and `body` the raw
+request body (empty string for GET). The base64-encoded signature is sent in
+the KALSHI-ACCESS-SIGNATURE header alongside KALSHI-ACCESS-KEY and
+KALSHI-ACCESS-TIMESTAMP. This matches the scheme implemented independently on
+main in src/kalshi_client.py, scripts/kalshi_paper_runner.py and
+canvas-app/api/kalshi.ts (which cite https://docs.kalshi.com/getting_started/api_keys).
 
 Every network call returns a provenance record (url, method, status,
 retrieved_at UTC, elapsed ms, response sha256) so data artifacts can be
@@ -89,9 +93,14 @@ def load_private_key(pem_or_path: str):
     return key
 
 
-def sign_message(private_key, timestamp: str, method: str, path_with_query: str, body: str) -> str:
-    """Return the base64 Ed25519 signature for a Kalshi API request."""
-    message = f"{timestamp}\n{method.upper()}\n{path_with_query}\n{body}".encode("utf-8")
+def sign_message(private_key, timestamp: str, method: str, path: str, body: str = "") -> str:
+    """Return the base64 Ed25519 signature for a Kalshi API request.
+
+    `timestamp` = unix milliseconds as a string; `path` includes the
+    /trade-api/v2 prefix and excludes the query string; `body` is the raw
+    JSON body ("" for GET/DELETE).
+    """
+    message = f"{timestamp}{method.upper()}{path}{body}".encode("utf-8")
     signature = private_key.sign(message)
     return base64.b64encode(signature).decode("ascii")
 
@@ -101,7 +110,7 @@ def verify_message(public_key, signature_b64: str, timestamp: str, method: str,
     """Verify a signature (used by unit tests to prove round-trip correctness)."""
     from cryptography.exceptions import InvalidSignature
 
-    message = f"{timestamp}\n{method.upper()}\n{path_with_query}\n{body}".encode("utf-8")
+    message = f"{timestamp}{method.upper()}{path_with_query}{body}".encode("utf-8")
     try:
         public_key.verify(base64.b64decode(signature_b64), message)
         return True
@@ -144,18 +153,26 @@ class KalshiClient:
         self.probe_results: list[dict] = []
 
     # -- auth -------------------------------------------------------------
-    def _headers(self, method: str, path_with_query: str, body: str) -> dict:
+    @staticmethod
+    def _sign_path(base_url: str, path: str) -> str:
+        """URL path for signing: /trade-api/v2 prefix + path, no query."""
+        from urllib.parse import urlparse
+
+        prefix = urlparse(base_url).path.rstrip("/")
+        return f"{prefix}{path}"
+
+    def _headers(self, method: str, sign_path: str, body: str) -> dict:
         if not self.api_key_id or self.private_key is None:
             # Unauthenticated GETs are allowed for public market data on Kalshi;
             # portfolio/order endpoints will fail with 401 and be reported.
             return {"Content-Type": "application/json"}
-        ts = str(int(time.time()))
-        sig = sign_message(self.private_key, ts, method, path_with_query, body)
+        ts = str(int(time.time() * 1000))  # Kalshi wants unix MILLISECONDS
+        sig = sign_message(self.private_key, ts, method, sign_path, body)
         return {
             "Content-Type": "application/json",
-            "Kalshi-Access-Key": self.api_key_id,
-            "Kalshi-Access-Timestamp": ts,
-            "Kalshi-Access-Signature": sig,
+            "KALSHI-ACCESS-KEY": self.api_key_id,
+            "KALSHI-ACCESS-TIMESTAMP": ts,
+            "KALSHI-ACCESS-SIGNATURE": sig,
         }
 
     # -- core request -----------------------------------------------------
@@ -176,11 +193,9 @@ class KalshiClient:
             from urllib.parse import urlencode
 
             query = "?" + urlencode(sorted(params.items()))
-        path_with_query = f"{path}{query}"
+        sign_path = self._sign_path(base, path)  # query excluded from signature
         body = json.dumps(json_body, separators=(",", ":"), sort_keys=True) if json_body is not None else ""
-        headers = self._headers(method, path_with_query, body) if signed else {"Content-Type": "application/json"}
-        if not signed:
-            headers.pop("Kalshi-Access-Signature", None)
+        headers = self._headers(method, sign_path, body) if signed else {"Content-Type": "application/json"}
 
         started = time.time()
         try:

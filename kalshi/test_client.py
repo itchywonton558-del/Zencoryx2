@@ -58,16 +58,38 @@ def test_sign_verify_roundtrip():
 
 
 def test_message_format_is_exact():
+    """Verified scheme: ts_ms + METHOD + path + body (no separators, ms epoch,
+    path with /trade-api/v2 prefix, no query). Matches src/kalshi_client.py,
+    scripts/kalshi_paper_runner.py and canvas-app/api/kalshi.ts on main, and was
+    validated live against /portfolio/balance after the newline/seconds variant
+    returned INCORRECT_API_KEY_SIGNATURE."""
     key = _key_from_env_or_demo()
     pub = key.public_key()
-    ts, method, path, body = "1765881600", "POST", "/trade-api/v2/portfolio/orders", '{"a":1}'
+    ts, method, path, body = "1765881600000", "POST", "/trade-api/v2/portfolio/orders", '{"a":1}'
     sig = sign_message(key, ts, method, path, body)
-    # Reconstruct the expected message independently and verify byte-for-byte.
-    expected = f"{ts}\n{method}\n{path}\n{body}".encode()
+    expected = f"{ts}{method}{path}{body}".encode()
     pub.verify(base64.b64decode(sig), expected)
     # Method is upper-cased even if passed lower-case (idempotent).
     sig2 = sign_message(key, ts, method.lower(), path, body)
     assert sig2 == sig
+
+
+def test_sign_path_includes_prefix_excludes_query():
+    from kalshi.client import KalshiClient
+
+    sp = KalshiClient._sign_path("https://host/trade-api/v2", "/portfolio/balance")
+    assert sp == "/trade-api/v2/portfolio/balance"
+    sp2 = KalshiClient._sign_path("https://host/trade-api/v2", "/markets")
+    assert sp2 == "/trade-api/v2/markets"
+
+
+def test_timestamp_is_milliseconds():
+    import inspect
+
+    from kalshi import client as client_mod
+
+    src = inspect.getsource(client_mod.KalshiClient._headers)
+    assert "time.time() * 1000" in src, "Kalshi timestamps are unix milliseconds"
 
 
 def test_signature_changes_when_any_field_changes():
