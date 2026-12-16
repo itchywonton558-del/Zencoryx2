@@ -72,7 +72,7 @@
             <td><strong>Vercel</strong></td>
             <td><span class="tag">ENABLED</span> <span class="small">connector <code>vercel</code> returned <code>enabled</code>; project inventory read this session</span></td>
             <td>Project read, env-var management and deployment creation are available to the connector. Three projects exist: <code>zencoryx2-demo-relay</code> (root <code>vercel/</code>, production branch <code>main</code>), <code>zencoryx1-kalshi-relay</code> (sister repo), <code>zencoryx-demo-exec</code>.</td>
-            <td><code>zencoryx2-demo-relay</code> has <strong>no successful deployment</strong>: the latest production and preview deployments all report <code>readyState: ERROR</code>. Its env carries <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code> (sensitive) and <code>ENABLE_DEMO_TRADES=0</code>, so the signing key is <em>not</em> in git — but the relay cannot be called until it builds. The sandbox cannot reach <code>*.vercel.app</code> to test it either way.</td>
+            <td><code>zencoryx2-demo-relay</code> has <strong>no successful production deployment</strong>: the latest production builds of <code>main</code> report <code>readyState: ERROR</code> (they predate the <code>vercel.json</code> schema fix in PR #65). Preview deployments from the fix branch are <code>READY</code> (e.g. <code>dpl_F58ySF5u…</code>, <code>dpl_8c1uFmWz…</code>, observed via the connector), so the schema fix builds; a fresh production deployment awaits the next push to <code>main</code>. Its env carries <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code> (sensitive) and <code>ENABLE_DEMO_TRADES=0</code>, so the signing key is <em>not</em> in git — but the relay cannot be called until it builds. The sandbox cannot reach <code>*.vercel.app</code> to test it either way.</td>
             <td>Either redeploy <code>vercel/</code> after fixing the build, or retire the relay and use Actions secrets for signing. Do not put the private key back in git.</td>
             <td><a href="https://vercel.com/docs/deployments/troubleshoot-a-build">Vercel build troubleshooting</a></td>
           </tr>
@@ -171,7 +171,7 @@
             <td><code>INT-04</code></td>
             <td>2026-12-16</td>
             <td>Vercel demo relay never built successfully</td>
-            <td><code>zencoryx2-demo-relay</code> latest deployments: <code>readyState ERROR</code> (production <code>dpl_6jigWjfci…</code>, previews <code>dpl_3rVMatdK…</code>, <code>dpl_ANsG2uWSA…</code>); the repo's Vercel status check on every PR resolves to <code>upgradeToPro=build-rate-limit</code> on the Hobby plan</td>
+            <td>Production builds of <code>main</code> returned <code>readyState ERROR</code> (<code>vercel.json</code> schema rejected a non-schema <code>note</code> key; fixed in PR #65); older previews also ERROR. After the fix, preview deployments are <code>READY</code> (<code>dpl_F58ySF5u…</code>, <code>dpl_8c1uFmWz…</code>), so the remaining gap is a production rebuild on the next <code>main</code> push. The repo's Vercel status check on PRs also reports <code>upgradeToPro=build-rate-limit</code> on the Hobby plan</td>
             <td>GitHub Pages remains the published surface; the relay is optional infrastructure</td>
             <td>Fix the build or retire the project; keep the key in Vercel env, never in git</td>
           </tr>
