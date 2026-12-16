@@ -1,30 +1,79 @@
 {
-  "generated_at": "2026-12-16T06:49:29Z",
-  "kalshi": {
-    "state": "blocked",
-    "reason": "KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY not set in environment"
+  "built_at": "2026-12-16T06:48:33.524301+00:00",
+  "season": "2026-27",
+  "feeds_ok": 0,
+  "feeds_total": 6,
+  "finals": 0,
+  "upcoming_games": 0,
+  "gates": {
+    "surface": "LOCKED",
+    "gates": [
+      {
+        "gate": "freshness",
+        "pass": false,
+        "detail": "0 ok / 6 feeds; max age h=None (limit 36)"
+      },
+      {
+        "gate": "provenance",
+        "pass": true,
+        "detail": "every snapshot carries source_url + retrieved_at"
+      },
+      {
+        "gate": "finals_verified",
+        "pass": false,
+        "detail": "0 verified finals (need >=20)"
+      },
+      {
+        "gate": "preregistration_frozen",
+        "pass": true,
+        "detail": "frozen hash matches"
+      },
+      {
+        "gate": "luck_band",
+        "pass": true,
+        "detail": "teams outside |z|>=2.0: none"
+      },
+      {
+        "gate": "sample_size",
+        "pass": false,
+        "detail": "OOS n=0 (need >=30)"
+      },
+      {
+        "gate": "beats_market_oos",
+        "pass": false,
+        "detail": "model logloss vs market: beats_market=None (None = market baseline unavailable)"
+      },
+      {
+        "gate": "net_profitable_after_fees",
+        "pass": false,
+        "detail": "net pnl after taker fees = None"
+      }
+    ],
+    "passed": 3,
+    "total": 8
   },
-  "injuries": {
-    "state": "blocked",
-    "reason": "no official injury PDF retrievable: Injury-Report_2026-12-16_01_45AM.pdf: URLError; Injury-Report_2026-12-16_01_30AM.pdf: URLError; Injury-Report_2026-12-16_01_15AM.pdf: URLError",
-    "new_archived": 0,
-    "archived_total": 0,
-    "banner": {
-      "latest_revision": null,
-      "latest_retrieval": null,
-      "status": "no official report archived yet"
-    }
+  "blocked_reasons": [
+    "freshness: 0 ok / 6 feeds; max age h=None (limit 36)",
+    "finals_verified: 0 verified finals (need >=20)",
+    "sample_size: OOS n=0 (need >=30)",
+    "beats_market_oos: model logloss vs market: beats_market=None (None = market baseline unavailable)",
+    "net_profitable_after_fees: net pnl after taker fees = None"
+  ],
+  "injury_reports_archived": 0,
+  "injured_players_matched": [],
+  "player_logs_fetched": 0,
+  "schedule_provenance": {
+    "source_url": "https://www.nba.com/schedule",
+    "retrieved_at": "2026-12-16T06:48:33.522443+00:00",
+    "ok": false,
+    "http_status": null,
+    "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
   },
-  "nba_schedule_and_results": {
-    "state": "blocked",
-    "reason": "no verified official schedule/final-score feed implemented yet"
+  "ledger_verify": {
+    "ok": true,
+    "entries": 0,
+    "head_hash": "0000000000000000000000000000000000000000000000000000000000000000"
   },
-  "team_stats": {
-    "state": "blocked",
-    "reason": "official team-stat pages not yet ingested"
-  },
-  "predictions_and_bets": {
-    "state": "gated",
-    "reason": "no frozen pre-registration passed validation gates"
-  }
+  "ledger_settled_this_run": false,
+  "bet_surface": "LOCKED"
 }

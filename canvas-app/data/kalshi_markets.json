@@ -1,0 +1,216 @@
+{
+  "metadata": {
+    "retrieved_at_utc": "2026-12-16T06:52:00Z",
+    "mode": "OFFLINE_VERIFIED_SNAPSHOT",
+    "environments": {
+      "demo_rest_primary": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "demo_rest_alt": "https://demo-api.kalshi.co/trade-api/v2",
+      "demo_ws_primary": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+      "demo_ws_alt": "wss://demo-api.kalshi.co/trade-api/ws/v2",
+      "prod_rest_readonly": "https://external-api.kalshi.com/trade-api/v2",
+      "source_url": "https://docs.kalshi.com/getting_started/api_environments"
+    },
+    "auth": {
+      "key_type_recommended": "Ed25519 (RFC 8032)",
+      "headers": ["KALSHI-ACCESS-KEY", "KALSHI-ACCESS-SIGNATURE", "KALSHI-ACCESS-TIMESTAMP"],
+      "signing_message": "timestamp_ms + HTTP_METHOD + path_without_query_string",
+      "timestamp_window_seconds": 30,
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys"
+    },
+    "fee_schedule": {
+      "effective_date": "2026-07-07",
+      "taker_formula": "round_up(M * 0.07 * C * P * (1 - P))",
+      "maker_formula": "round_up(M * 0.0175 * C * P * (1 - P))",
+      "rounding": "Centicent ($0.0001) for direct members; whole cent ($0.01) for conservative/FCM rounding",
+      "default_taker_m": 1,
+      "default_maker_m": 0,
+      "nba_designated_maker_m": 1,
+      "kxmve_combo_maker_m": 2,
+      "settlement_fee_usd": 0.0,
+      "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+    }
+  },
+  "topics": [
+    {
+      "topic_id": "nba_games",
+      "label": "NBA Games & Lines",
+      "series_tickers": ["KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL", "KXNBATEAMTOTAL"],
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16SASTOR-SAS",
+          "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+          "title": "San Antonio Spurs at Toronto Raptors — Winner",
+          "subtitle": "SAS wins Dec 16, 2026 game",
+          "category": "single",
+          "status": "OPEN",
+          "yes_price": 0.52,
+          "no_price": 0.48,
+          "volume_usd": 184574,
+          "quote_timestamp_et": "2026-12-16 01:17 AM ET",
+          "snapshot_type": "VERIFIED_PUBLIC_SNAPSHOT",
+          "spread_ref": -1.5,
+          "total_ref": 217.5,
+          "settlement_rule": "Resolves YES if San Antonio wins the Dec 16, 2026 game (OT included). Verified from Governing League & ESPN.",
+          "source_url": "https://kalshi.com/markets/kxnbagame/spurs-vs-raptors/kxnbagame-26dec16sastor",
+          "orderbook_replay": {
+            "note": "Illustrative depth ladder around verified 0.52 YES mid — live contracts at each price come from Demo WS/REST in GitHub Actions / Vercel relay.",
+            "is_simulated_depth": true,
+            "yes_bids": [
+              {"price": 0.51, "contracts": 1450},
+              {"price": 0.50, "contracts": 3200},
+              {"price": 0.49, "contracts": 4850},
+              {"price": 0.48, "contracts": 6100},
+              {"price": 0.45, "contracts": 9400}
+            ],
+            "no_bids": [
+              {"price": 0.47, "contracts": 1380},
+              {"price": 0.46, "contracts": 2950},
+              {"price": 0.45, "contracts": 4100},
+              {"price": 0.44, "contracts": 5600},
+              {"price": 0.41, "contracts": 8800}
+            ]
+          },
+          "history_replay": {
+            "note": "Illustrative replay anchored to verified Dec 16 01:17 AM ET mid (0.52) and Dec 15 10:30 PM ET Harper downgrade; clearly tagged SIMULATED REPLAY in UI.",
+            "is_simulated": true,
+            "points": [
+              {"label": "-6h", "t_sec": -21600, "price": 0.56, "event": null, "event_url": null},
+              {"label": "-5h", "t_sec": -18000, "price": 0.55, "event": null, "event_url": null},
+              {"label": "-4h", "t_sec": -14400, "price": 0.54, "event": null, "event_url": null},
+              {"label": "-3h", "t_sec": -10800, "price": 0.44, "event": "Harper downgraded Out (10:30 PM ET PDF) / SAS B2B fatigue repricing (-$0.10 replay illustration)", "event_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_10_30PM.pdf"},
+              {"label": "-2h", "t_sec": -7200, "price": 0.48, "event": null, "event_url": null},
+              {"label": "-1h", "t_sec": -3600, "price": 0.51, "event": null, "event_url": null},
+              {"label": "-30m", "t_sec": -1800, "price": 0.52, "event": null, "event_url": null},
+              {"label": "Now", "t_sec": 0, "price": 0.52, "event": "Verified Kalshi public quote: SAS 52% / TOR 48%, $184,574 vol (1:17 AM ET)", "event_url": "https://kalshi.com/markets/kxnbagame/spurs-vs-raptors/kxnbagame-26dec16sastor"}
+            ]
+          }
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC14BKNDET-DET",
+          "event_ticker": "KXNBAGAME-26DEC14BKNDET",
+          "title": "Brooklyn Nets at Detroit Pistons — Settled NO (Upset)",
+          "subtitle": "Pre-game DET 75% → Final BKN 108, DET 106",
+          "category": "single",
+          "status": "SETTLED_NO",
+          "yes_price": 0.00,
+          "no_price": 1.00,
+          "pregame_yes_price": 0.75,
+          "volume_usd": 240775,
+          "quote_timestamp_et": "2026-12-14 04:03 PM ET (pre-game)",
+          "snapshot_type": "VERIFIED_SETTLED_CASE_STUDY",
+          "spread_ref": -9.5,
+          "total_ref": 211.5,
+          "settlement_rule": "Settled NO after Brooklyn upset Detroit 108-106 on Dec 14, 2026 (Q4: BKN 31, DET 25).",
+          "source_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec14bkndet",
+          "orderbook_replay": {
+            "note": "Market closed after final score verification (BKN 108 @ DET 106).",
+            "is_simulated_depth": false,
+            "yes_bids": [],
+            "no_bids": [{"price": 1.00, "contracts": 0}]
+          },
+          "history_replay": {
+            "note": "Anchored to verified pre-game 0.75 (Dec 14 4:03 PM ET) and verified final 0.00 (BKN 108-106); intraday path marked replay.",
+            "is_simulated": true,
+            "points": [
+              {"label": "Pre", "t_sec": -14400, "price": 0.75, "event": "Verified pre-game Kalshi DET 75% ($240,775 vol)", "event_url": "https://kalshi.com/markets/kxnbagame/x/kxnbagame-26dec14bkndet"},
+              {"label": "Q1", "t_sec": -9000, "price": 0.81, "event": null, "event_url": null},
+              {"label": "Half", "t_sec": -5400, "price": 0.62, "event": "BKN outscores DET 30-24 in Q2 (-$0.19 move)", "event_url": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261214_BKN@DET/"},
+              {"label": "Q3", "t_sec": -2400, "price": 0.68, "event": null, "event_url": null},
+              {"label": "Final", "t_sec": 0, "price": 0.00, "event": "FINAL: BKN 108, DET 106 — Contract settles NO (-$0.68 drop)", "event_url": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261214_BKN@DET/"}
+            ]
+          }
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16LACCHA-CHA",
+          "event_ticker": "KXNBAGAME-26DEC16LACCHA",
+          "title": "LA Clippers at Charlotte Hornets — Winner",
+          "subtitle": "Market listed; price timestamp flagged REV-006",
+          "category": "single",
+          "status": "OPEN",
+          "yes_price": null,
+          "no_price": null,
+          "volume_usd": null,
+          "quote_timestamp_et": "UNVERIFIED (conflicting snippet timestamp)",
+          "snapshot_type": "UNVERIFIED_PRICE_FLAGGED",
+          "spread_ref": -3.5,
+          "total_ref": 213.5,
+          "settlement_rule": "Resolves YES if Charlotte wins Dec 16, 2026 game (postponement rule: 48h window else fair price).",
+          "source_url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec16laccha",
+          "orderbook_replay": {"note": "Unverified — awaiting live Demo API fetch.", "is_simulated_depth": true, "yes_bids": [], "no_bids": []},
+          "history_replay": {"note": "No verified intraday quotes yet.", "is_simulated": false, "points": []}
+        }
+      ]
+    },
+    {
+      "topic_id": "nba_combos_props",
+      "label": "NBA Parlays & Player Props",
+      "series_tickers": ["KXMVE", "KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBAPRA"],
+      "markets": [
+        {
+          "ticker": "KXMVE-DEMO-SASML-WEMBY30",
+          "event_ticker": "KXMVE-DEMO-26DEC16SASTOR",
+          "title": "Combo (Demo): SAS Win + Wembanyama 30+ PTS (Correlated)",
+          "subtitle": "Maker M=2 per July 7, 2026 fee schedule — priced with ρ vs naive",
+          "category": "parlay",
+          "status": "SIMULATED_TEMPLATE",
+          "yes_price": null,
+          "no_price": null,
+          "volume_usd": null,
+          "quote_timestamp_et": "Template only (no live KXMVE quote)",
+          "snapshot_type": "PRICING_TEMPLATE",
+          "spread_ref": null,
+          "total_ref": null,
+          "settlement_rule": "All legs must resolve YES. Demo pricing shows Gaussian-copula correlated joint probability alongside naive p1*p2.",
+          "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+          "orderbook_replay": {"note": "Template awaiting live Demo API KXMVE discovery.", "is_simulated_depth": true, "yes_bids": [], "no_bids": []},
+          "history_replay": {"note": "No live quote series available offline.", "is_simulated": false, "points": []}
+        }
+      ]
+    },
+    {
+      "topic_id": "macro_crypto",
+      "label": "Macro & Crypto (Separate Topic)",
+      "series_tickers": ["KXFEDDECISION", "KXBTCTHRESHOLD", "KXBTCY"],
+      "markets": [
+        {
+          "ticker": "KXFEDDECISION-27JAN",
+          "event_ticker": "KXFEDDECISION",
+          "title": "Fed January 2027 Decision: +25 bps Hike",
+          "subtitle": "Reference context from Kalshi News (Dec 11, 2026) — separated from NBA",
+          "category": "macro",
+          "status": "OPEN",
+          "yes_price": 0.65,
+          "no_price": 0.35,
+          "volume_usd": null,
+          "quote_timestamp_et": "2026-12-11 (Kalshi News article)",
+          "snapshot_type": "VERIFIED_PUBLIC_SNAPSHOT",
+          "spread_ref": null,
+          "total_ref": null,
+          "settlement_rule": "Resolves YES if FOMC hikes federal funds target range by 25 bps at Jan 2027 meeting (post-Dec 9 hike to 4.00%-4.25%).",
+          "source_url": "https://news.kalshi.com/p/perps-outlook-bitcoin-gold-anthropic-caterpillar-fall",
+          "orderbook_replay": {"note": "News snapshot only; live depth pulled via Demo API.", "is_simulated_depth": true, "yes_bids": [{"price": 0.64, "contracts": 2200}, {"price": 0.63, "contracts": 4500}], "no_bids": [{"price": 0.34, "contracts": 2100}, {"price": 0.33, "contracts": 4200}]},
+          "history_replay": {"note": "No intraday ticks archived offline.", "is_simulated": false, "points": [{"label": "Dec 11", "t_sec": 0, "price": 0.65, "event": "Kalshi News report: 65% Jan +25 bps hike odds after Dec 9 hike", "event_url": "https://news.kalshi.com/p/perps-outlook-bitcoin-gold-anthropic-caterpillar-fall"}]}
+        },
+        {
+          "ticker": "KXBTCY-26-50T55",
+          "event_ticker": "KXBTCY-26",
+          "title": "Bitcoin End-of-Year 2026 Range: $50,000–$54,999.99",
+          "subtitle": "Fee exempt (M=0 maker & taker per Jul 7, 2026 PDF) — Dec 9 snapshot",
+          "category": "crypto",
+          "status": "OPEN",
+          "yes_price": 0.23,
+          "no_price": 0.77,
+          "volume_usd": null,
+          "quote_timestamp_et": "2026-12-09 (Kalshi News article)",
+          "snapshot_type": "VERIFIED_PUBLIC_SNAPSHOT",
+          "spread_ref": null,
+          "total_ref": null,
+          "settlement_rule": "KXBTCY series verified zero maker/taker fee multiplier on page 4 of Kalshi Fee Schedule PDF (July 7, 2026).",
+          "source_url": "https://news.kalshi.com/p/bitcoin-rebounds-ahead-of-federal-reserve-rate-decision-will-it-finish-the-year-above-50-000",
+          "orderbook_replay": {"note": "Dec 9 article snapshot only (stale vs Dec 11 BTC $46,605).", "is_simulated_depth": true, "yes_bids": [], "no_bids": []},
+          "history_replay": {"note": "Macro/crypto volatility reference.", "is_simulated": true, "points": [{"label": "Dec 9", "t_sec": -172800, "price": 0.23, "event": "BTC rebounds above $50k ahead of Fed decision ($600M+ ETF inflow)", "event_url": "https://news.kalshi.com/p/bitcoin-rebounds-ahead-of-federal-reserve-rate-decision-will-it-finish-the-year-above-50-000"}, {"label": "Dec 11", "t_sec": 0, "price": 0.11, "event": "BTC slips to $46,605 post-Fed hike (illustrative repricing -$0.12)", "event_url": "https://kalshi.com/markets/kxbtcthreshold/bitcoin-daily-thresholds/kxbtcthreshold-11dec26"}]}
+        }
+      ]
+    }
+  ]
+}

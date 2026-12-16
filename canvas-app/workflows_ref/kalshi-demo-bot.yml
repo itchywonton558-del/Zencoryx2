@@ -1,0 +1,49 @@
+name: Kalshi Demo Bot (Guarded Paper/Demo Execution)
+
+on:
+  schedule:
+    # Hourly check during rolling slates; refuses live orders unless KALSHI_ENABLE_DEMO_TRADING=true
+    - cron: "30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trade-cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies (cryptography for Ed25519)
+        run: pip install -r requirements.txt
+
+      - name: Run guarded paper/demo trader cycle
+        env:
+          KALSHI_ENV: demo
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_ENABLE_DEMO_TRADING: ${{ vars.KALSHI_ENABLE_DEMO_TRADING || 'false' }}
+          KALSHI_MAX_ORDER_CONTRACTS: "10"
+          KALSHI_MAX_DAILY_RISK_USD: "25.00"
+        run: python3 scripts/paper_trader.py
+
+      - name: Verify gates (including zero-secret check)
+        run: python3 scripts/validate_gates.py
+
+      - name: Persist updated runtime_status.json
+        run: |
+          if [ -n "$(git status --porcelain data/runtime_status.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/runtime_status.json
+            git commit -m "chore(bot): update kalshi demo runtime status"
+            git push
+          else
+            echo "No runtime status changes."
+          fi

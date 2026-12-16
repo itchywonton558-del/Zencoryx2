@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "projection.html", "strategy.html", "data.html", "review.html"]
+PAGES = ["index.html", "live.html", "projection.html", "picks.html", "slate.html", "injuries.html", "strategy.html", "portfolio.html", "data.html", "suggestions.html", "review.html"]
 
 class AuditParser(HTMLParser):
     def __init__(self):

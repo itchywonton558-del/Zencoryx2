@@ -1,0 +1,23 @@
+{
+  "strategy": {
+    "strategy_id": "S2-injury-minutes",
+    "category": "single",
+    "hypothesis": "Explicit top-8 minutes redistribution for out/questionable players improves held-out forecast vs identical model without availability features.",
+    "signal": "redistribution-adjusted spread moves >=2.0 pts vs baseline spread AND injury revision retrieved <6h before decision",
+    "thresholds": {
+      "min_spread_move_pts": 2.0,
+      "max_report_age_hours": 6
+    },
+    "universe": "Games where the official injury report (revision timestamped) lists an Out/Questionable top-8 rotation player",
+    "settlement_rule": "Official NBA final as in S1. Availability features use ONLY the report revision known at decision_time (no later revisions).",
+    "decision_time": ">=60 minutes before tip",
+    "controls": [
+      "timestamped report revisions archived + diffed",
+      "player game logs (MIN/PTS/REB/AST/OPP) for listed players",
+      "ablation vs no-availability model"
+    ]
+  },
+  "frozen_at": "2026-12-16T06:48:10.595473+00:00",
+  "schema": "prereg-v1",
+  "prereg_hash": "37d919416482d3e02fcab882ad693e1f1a2c19aed157ecceb80501073aae8466"
+}

@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Injuries · NBA Decision Lab</title><link rel="stylesheet" href="style.css">
-<meta name="description" content="Evidence-first NBA and Kalshi research dashboard. Paper trading only.">
-</head><body>
-<aside class="side"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><div class="navgroup"><span>Overview</span><a href="index.html">Home</a><a href="summary.html">Executive summary</a></div><div class="navgroup"><span>Trade (Kalshi)</span><a href="kalshi.html">Live markets</a></div><div class="navgroup"><span>Research</span><a href="projection.html">Projection (publishable)</a><a href="bet.html">Bet (gated)</a><a href="strategy.html">Strategy lab</a><a href="requirements.html">Requirements</a><a href="ledger.html">Ledger</a></div><div class="navgroup"><span>NBA data</span><a href="injuries.html" class="on">Injuries</a><a href="results.html">Results feed</a><a href="data.html">Data &amp; methods</a></div><div class="navgroup"><span>Governance</span><a href="sources.html">Sources</a><a href="questions.html">Open questions</a><a href="suggestions.html">Suggestions</a><a href="limitations.html">Limitations</a><a href="review.html">Flagged for review</a></div>
-<p class="fine">Paper trading only. Not financial advice.<br>Generated 2026-12-16T06:49:29Z</p></aside>
-<main><header class="pagehead"><h1>Injuries</h1><p class="lede">Official injury report archive with revision and retrieval times.</p></header>
-<section class="panel banner">Latest revision: <strong>none</strong> · Retrieved (UTC): <strong>none</strong> · Status: no official report archived yet</section>
-<section class="panel notice"><p>Official rules and PDF location: <a href="https://official.nba.com/nba-injury-report-2025-26-season/">official.nba.com injury report</a> (S13). Every archived PDF is stored with its retrieval time and sha256; consecutive reports are diffed line by line.</p></section>
-<section class="panel"><h2>Archived reports</h2><p class="empty">No injury PDF archived yet. The scheduled job retrieves the official PDFs; the last attempt was blocked in this sandbox (see status).</p></section>
-<section class="panel"><h2>Player status changes</h2><p class="empty">None yet.</p></section>
-<footer>Values without an official source are shown as UNVERIFIED or left blank. Repository:
-<a href="https://github.com/itchywonton558-del/Zencoryx2">github.com/itchywonton558-del/Zencoryx2</a> ·
-<a href="COORDINATION.md">Coordination log</a></footer></main></body></html>
+<meta name="description" content="Injuries & Minutes — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
+<title>Injuries & Minutes · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html" class="active">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="portfolio.html">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">OFFICIAL INJURY REPORT · MINUTES REDISTRIBUTION</p><h1>Injuries & rotation minutes.</h1><p>Every official PDF is archived with SHA256. The banner shows report <b>revision time</b> and <b>retrieval time</b> separately. Consecutive reports are diffed by <code>src/injuries.py</code> to surface status changes.</p></section>
+<div class="banner" id="injury-banner">Loading latest report…</div>
+<div class="table-wrap"><table><thead><tr><th>Revision → Retrieved</th><th>Archived PDF (SHA256)</th><th>Status mentions (navigation aid)</th><th>Official source</th></tr></thead><tbody id="inj-rows"></tbody></table></div>
+<section class="grid"><article class="panel"><h2>Minutes redistribution model</h2>
+<p>Top-8 baseline shares per team; an Out player's share is redistributed pro-rata to remaining shares and renormalised (<code>models.minutes_redistribution</code>). Replacement uncertainty is reported, not hidden. Player game logs (MIN/PTS/REB/AST/opponent) are fetched for injury-report players by the pipeline.</p></article>
+<article class="panel"><h2>Leakage rule</h2><p>Only the report revision known at decision time may feed a strategy. Later revisions are diffed for audit but never backfilled into a past pick.</p></article></section>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
+never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script src="app.js"></script></body></html>

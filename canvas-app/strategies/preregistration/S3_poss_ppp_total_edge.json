@@ -1,0 +1,20 @@
+{
+  "strategy_id": "S3_poss_ppp_total_edge",
+  "title": "Possessions × PPP Game Total Origination",
+  "category": "single",
+  "series": ["KXNBATOTAL"],
+  "frozen_before_first_bet": true,
+  "frozen_at_utc": "2026-12-16T06:55:00Z",
+  "signal": "Originate total as expected_possessions × (PPP_home_matchup + PPP_away_matchup) — never average of team PPG — compare against market total with Normal SD=18.5 (flagged uncalibrated until OOS fit).",
+  "thresholds": {
+    "min_total_diff_points": 3.5,
+    "max_estimator_disagreement_points": 4.0,
+    "min_after_cost_ev": 0.03,
+    "min_oos_resolved_samples": 30
+  },
+  "universe": "2026-27 NBA regular-season full-game totals (KXNBATOTAL) with verified pace & ORtg/DRtg inputs.",
+  "luck_gate": "Exclude games involving teams with |luck_z| > 1.50 until shooting/close-game variance regresses.",
+  "fee_model": "Kalshi July 7, 2026 schedule (M=1 taker, M=1 NBA designated maker).",
+  "exact_settlement_rule": "Resolves YES if official combined points (including OT) strictly exceed contract strike X.5.",
+  "status": "FROZEN_AWAITING_OOS_SAMPLES"
+}

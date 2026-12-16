@@ -1,8 +1,13 @@
+.venv/
 __pycache__/
 *.pyc
-.venv/
-data-raw/
+# Injury PDFs are archived as GitHub Actions artifacts (30-day retention);
+# data/manifest.json retains SHA256 + official URL for each revision.
+data/injury_pdfs/*.pdf
+data/raw/*.bin
 .env
-.env.*
-*.pem
-*.key
+kalshi*.key
+kalshi*.pem
+node_modules/
+canvas-app/node_modules/
+canvas-app/dist/
