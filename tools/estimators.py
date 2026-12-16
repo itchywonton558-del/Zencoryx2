@@ -93,12 +93,12 @@ def load_results() -> list[dict]:
             if hp != g.get("home_score") or ap != g.get("away_score"):
                 continue
             try:
-                mon, day, yr = g["date_et"].split("-")
+                yr, mon, day = g["date_et"].split("-")
                 date = f"{mon}/{day}/{yr}"
             except (KeyError, ValueError):
                 continue
             rows.append({
-                "game_id": g.get("game_id"), "date": date,
+                "game_id": g.get("game_id"), "date": date, "date_iso": g.get("date_et"),
                 "home": {"tri": g.get("home"), "score": g.get("home_score")},
                 "away": {"tri": g.get("away"), "score": g.get("away_score")},
                 "home_sum_matches_final": True, "away_sum_matches_final": True,
@@ -128,7 +128,15 @@ def estimator_elo(results: list[dict]) -> dict[str, Any]:
     h_const = 400.0 * math.log10(hw / (1 - hw)) if 0 < hw < 1 else 0.0
     ratings: dict[str, float] = {}
     K = 20.0
-    for r in sorted(results, key=lambda x: x.get("date") or ""):
+    def date_key(row):
+        if row.get("date_iso"):
+            return row["date_iso"]
+        try:
+            mon, day, yr = (row.get("date") or "").split("/")
+            return f"{yr}-{mon.zfill(2)}-{day.zfill(2)}"
+        except ValueError:
+            return ""
+    for r in sorted(results, key=date_key):
         h = str(r["home"]["tri"]); a = str(r["away"]["tri"])
         rh = ratings.get(h, 1500.0); ra = ratings.get(a, 1500.0)
         exp_h = 1.0 / (1.0 + 10 ** (-(rh - ra + h_const) / 400.0))

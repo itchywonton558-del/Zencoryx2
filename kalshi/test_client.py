@@ -6,9 +6,9 @@ Run:  .venv/bin/python -m pytest kalshi/test_client.py -q
 These tests prove:
   1. a freshly generated throwaway Ed25519 key loads and yields a matching public key;
   2. sign -> verify round-trips for the exact Kalshi message format;
-  3. the message format is timestamp\\nMETHOD\\npath?query\\nbody (order fixed);
+  3. the message format is timestamp + METHOD + path_without_query (no body);
   4. signatures are deterministic for identical inputs (Ed25519 property) and
-     change when any field changes (tamper evidence);
+     change when timestamp, method, or path changes (body and query excluded);
   5. single-line PEM normalization works;
   6. a wrong key fails verification (negative control).
 """
@@ -52,18 +52,15 @@ def test_sign_verify_roundtrip():
 
 
 def test_message_format_is_exact():
-    """Verified scheme: ts_ms + METHOD + path + body (no separators, ms epoch,
-    path with /trade-api/v2 prefix, no query). Matches src/kalshi_client.py,
-    scripts/kalshi_paper_runner.py and canvas-app/api/kalshi.ts on main, and was
-    validated live against /portfolio/balance after the newline/seconds variant
-    returned INCORRECT_API_KEY_SIGNATURE."""
+    """Kalshi official starter: ts_ms + METHOD + path without query; body excluded."""
     key = _throwaway_key()
     pub = key.public_key()
-    ts, method, path, body = "1765881600000", "POST", "/trade-api/v2/portfolio/orders", '{"a":1}'
+    ts, method, path, body = "1765881600000", "POST", "/trade-api/v2/portfolio/events/orders", '{"a":1}'
     sig = sign_message(key, ts, method, path, body)
-    expected = f"{ts}{method}{path}{body}".encode()
+    expected = f"{ts}{method}{path}".encode()
     pub.verify(base64.b64decode(sig), expected)
-    # Method is upper-cased even if passed lower-case (idempotent).
+    assert sig == sign_message(key, ts, method, path, '{"different":2}')
+    assert sig == sign_message(key, ts, method, path + "?unused=1", body)
     sig2 = sign_message(key, ts, method.lower(), path, body)
     assert sig2 == sig
 
@@ -92,7 +89,7 @@ def test_signature_changes_when_any_field_changes():
     assert base != sign_message(key, "1765881601", "GET", "/x", ""), "timestamp must matter"
     assert base != sign_message(key, "1765881600", "POST", "/x", ""), "method must matter"
     assert base != sign_message(key, "1765881600", "GET", "/y", ""), "path must matter"
-    assert base != sign_message(key, "1765881600", "GET", "/x", "z"), "body must matter"
+    assert base == sign_message(key, "1765881600", "GET", "/x", "z"), "body must not be signed"
 
 
 def test_deterministic_for_identical_inputs():

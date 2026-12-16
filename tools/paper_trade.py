@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import uuid
@@ -31,12 +32,14 @@ from typing import Any, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from kalshi.client import KalshiClient, KalshiHTTPError  # noqa: E402
+from kalshi.client import KalshiAuthError, KalshiClient, KalshiHTTPError  # noqa: E402
 from tools.estimators import estimate_game, load_results  # noqa: E402
 from tools.demo_auth_gate import demo_ordering_enabled  # noqa: E402
+from src.market import kalshi_taker_fee  # noqa: E402
 
 OUT_DIR = "data/paper"
 SNAPSHOT = "data/kalshi/latest_snapshot.json"
+TERMINAL = "data/market-terminal/live.json"
 NBA_GATES = "data/nba/gates.json"
 NBA_RESULTS = "data/nba/results.json"
 CONFIG_PATH = "strategies/config.json"
@@ -64,12 +67,32 @@ def load_json(path: str) -> Optional[Any]:
     return doc.get("data", doc) if isinstance(doc, dict) and "data" in doc else doc
 
 
-def age_minutes(ts: str) -> Optional[float]:
-    try:
-        t = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        return (datetime.now(timezone.utc) - t).total_seconds() / 60.0
-    except (ValueError, TypeError):
+def parse_time(ts):
+    if not isinstance(ts, str) or not ts:
         return None
+    try:
+        dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def age_minutes(ts: str) -> Optional[float]:
+    dt = parse_time(ts)
+    return (datetime.now(timezone.utc) - dt).total_seconds() / 60.0 if dt else None
+
+
+def snapshot_for_signals():
+    terminal = load_json(TERMINAL) or {}
+    legacy = load_json(SNAPSHOT) or {}
+    candidates = [terminal, legacy]
+    def game_count(doc):
+        return sum(1 for m in (doc.get("markets") or []) if (m.get("ticker") or "").startswith("KXNBAGAME"))
+    def freshness(doc):
+        stamp = doc.get("latest_market_retrieved_at") or doc.get("generated_at")
+        age = age_minutes(stamp)
+        return age if age is not None and age >= 0 else float("inf")
+    return min(candidates, key=lambda d: (0 if game_count(d) else 1, freshness(d))) if any(candidates) else {}
 
 
 # ------------------------------------------------------------- prereg / ledger
@@ -84,12 +107,15 @@ def verify_preregs() -> tuple[dict, list[str]]:
         if not os.path.exists(f):
             problems.append(f"prereg file missing: {f}")
             continue
-        actual = sha256_hex(open(f, "rb").read())
+        with open(f, "rb") as fh:
+            actual = sha256_hex(fh.read())
         if actual != e["sha256"]:
             problems.append(f"PREREG HASH MISMATCH (tamper?): {f}")
             continue
         try:
-            prunes[json.load(open(f, encoding="utf-8"))["id"]] = json.load(open(f, encoding="utf-8"))
+            with open(f, encoding="utf-8") as fh:
+                prereg = json.load(fh)
+            prunes[prereg["id"]] = prereg
         except (ValueError, KeyError, OSError):
             problems.append(f"prereg unreadable: {f}")
     return prunes, problems
@@ -102,11 +128,13 @@ def canonical(entry: dict) -> bytes:
 def append_ledger(entry: dict) -> str:
     prev = ""
     if os.path.exists(LEDGER):
-        lines = [l for l in open(LEDGER, encoding="utf-8").read().splitlines() if l.strip()]
+        with open(LEDGER, encoding="utf-8") as fh:
+            lines = [l for l in fh.read().splitlines() if l.strip()]
         if lines:
             prev = json.loads(lines[-1])["entry_hash"]
-    entry["prev_hash"] = prev
-    entry["entry_hash"] = sha256_hex(prev.encode() + canonical(entry))
+    body = {k: v for k, v in entry.items() if k not in ("entry_hash", "prev_hash")}
+    entry = {**body, "prev_hash": prev}
+    entry["entry_hash"] = sha256_hex(prev.encode() + canonical(body))
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(LEDGER, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, sort_keys=True) + "\n")
@@ -119,44 +147,49 @@ def verify_ledger() -> tuple[list[dict], list[str]]:
     if not os.path.exists(LEDGER):
         return entries, problems
     prev = ""
-    for i, line in enumerate(open(LEDGER, encoding="utf-8")):
-        line = line.strip()
-        if not line:
-            continue
-        e = json.loads(line)
-        body = {k: v for k, v in e.items() if k not in ("entry_hash", "prev_hash")}
-        expect = sha256_hex(e.get("prev_hash", "").encode() + canonical(body))
-        if e.get("prev_hash") != prev:
-            problems.append(f"ledger link broken at seq {e.get('seq', i)}")
-        if e.get("entry_hash") != expect:
-            problems.append(f"ledger hash mismatch at seq {e.get('seq', i)}")
-        prev = e.get("entry_hash", "")
-        entries.append(e)
+    with open(LEDGER, encoding="utf-8") as fh:
+        for i, line in enumerate(fh):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                e = json.loads(line)
+            except ValueError:
+                problems.append(f"ledger JSON invalid at line {i + 1}")
+                continue
+            body = {k: v for k, v in e.items() if k not in ("entry_hash", "prev_hash")}
+            expect = sha256_hex(e.get("prev_hash", "").encode() + canonical(body))
+            if e.get("prev_hash") != prev:
+                problems.append(f"ledger link broken at seq {e.get('seq', i)}")
+            if e.get("entry_hash") != expect:
+                problems.append(f"ledger hash mismatch at seq {e.get('seq', i)}")
+            prev = e.get("entry_hash", "")
+            entries.append(e)
     return entries, problems
 
 
 # ---------------------------------------------------------------- settlement
+def ticker_details(ticker: str) -> dict:
+    """Kalshi ticker order is AWAY then HOME; suffix identifies the YES team."""
+    m = re.fullmatch(r"KXNBAGAME-(\d{2}[A-Z]{3}\d{2})([A-Z]{3})([A-Z]{3})-([A-Z]{3})", ticker or "")
+    if not m:
+        return {}
+    date, away, home, yes = m.groups()
+    if yes not in (away, home):
+        return {}
+    return {"date_part": date, "away": away, "home": home, "yes_team": yes}
+
+
 def ticker_teams(ticker: str) -> tuple[Optional[str], Optional[str], Optional[str]]:
-    """KXNBAGAME-26DEC16SACOKC -> ('26DEC16', 'SAC', 'OKC')."""
-    try:
-        tail = ticker.split("-", 1)[1]
-        date_part = tail[:7]          # 26DEC16
-        teams = tail[7:]              # SACOKC (6) — some slates use 4-char codes
-        if len(teams) == 6:
-            return date_part, teams[:3], teams[3:]
-        if len(teams) >= 6:
-            return date_part, teams[:3], teams[3:6]
-    except (IndexError, ValueError):
-        pass
-    return None, None, None
+    d = ticker_details(ticker)
+    return (d.get("date_part"), d.get("away"), d.get("home")) if d else (None, None, None)
 
 
-def official_result_for(date_part: str, home: str, away: str,
+def official_result_for(date_part: str, first: str, second: str,
                         results: list[dict]) -> Optional[dict]:
-    """Match a Kalshi game ticker to the official results row (verified finals)."""
-    if not date_part or not home or not away:
+    """Match date and team set, and require independently verified quarter sums."""
+    if not date_part or not first or not second:
         return None
-    # 26DEC16 -> 12/16/2026 (assume 20xx for the two-digit year)
     try:
         day = int(date_part[5:7]); mon_abbr = date_part[2:5]
         yr = 2000 + int(date_part[0:2])
@@ -164,13 +197,21 @@ def official_result_for(date_part: str, home: str, away: str,
                "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11,
                "DEC": 12}[mon_abbr]
         want = f"{mon:02d}/{day:02d}/{yr}"
+        iso = f"{yr}-{mon:02d}-{day:02d}"
     except (ValueError, KeyError, IndexError):
         return None
     for r in results:
-        if r.get("date") != want:
+        if r.get("date") not in (want, iso) and r.get("date_iso") != iso:
             continue
-        tris = {r["home"].get("tri"), r["away"].get("tri")}
-        if {home, away} <= tris:
+        if r.get("verified") is False or r.get("home_sum_matches_final") is False or r.get("away_sum_matches_final") is False:
+            continue
+        if r.get("home_sum_matches_final") is not True or r.get("away_sum_matches_final") is not True:
+            if not (r.get("home_periods") and r.get("away_periods")):
+                continue
+            if sum(r["home_periods"]) != r.get("home", {}).get("score") or sum(r["away_periods"]) != r.get("away", {}).get("score"):
+                continue
+        tris = {r.get("home", {}).get("tri"), r.get("away", {}).get("tri")}
+        if {first, second} <= tris and r.get("home", {}).get("score") is not None and r.get("away", {}).get("score") is not None:
             return r
     return None
 
@@ -183,7 +224,7 @@ def settle_open_picks(client: KalshiClient, entries: list[dict],
         trades = []
     new_settlements: list[dict] = []
     for tr in trades:
-        if tr.get("status") not in ("open", "pending_official"):
+        if tr.get("status") not in ("open", "pending_official", "settlement_mismatch"):
             continue
         ticker = tr["ticker"]
         try:
@@ -195,62 +236,83 @@ def settle_open_picks(client: KalshiClient, entries: list[dict],
         result = market.get("result")
         if result not in ("yes", "no"):
             continue
-        won = (result == tr["side"])  # we bought `side`; win if that side settles 1
-        pnl_cents = (100 - tr["price_cents"]) * tr["count"] if won \
-            else -tr["price_cents"] * tr["count"]
-        dp, th, ta = ticker_teams(ticker)
-        off = official_result_for(dp or "", th or "", ta or "", results)
-        official_winner = None
-        if off:
-            official_winner = off["home"]["tri"] if int(off["home"]["score"]) > int(off["away"]["score"]) \
-                else off["away"]["tri"]
-        kalshi_winner = th if result == "yes" else ta  # YES = home? not guaranteed
-        cross_check = "official_row_not_yet_available"
-        if off:
-            # Derive winner from the ticker's team mapping + Kalshi result by
-            # comparing against official score for the same teams.
-            tk_home, tk_away = th, ta
-            off_home, off_away = off["home"]["tri"], off["away"]["tri"]
-            # Map ticker teams onto the official row's sides.
-            if {tk_home, tk_away} == {off_home, off_away}:
-                off_winner = off_home if int(off["home"]["score"]) > int(off["away"]["score"]) else off_away
-                # Kalshi YES side = the event's listed team (title check below
-                # is skipped; we compare via market title when available).
-                title = (market.get("title") or "") + " " + (market.get("yes_sub_title") or "")
-                yes_team = None
-                for tri in (tk_home, tk_away):
-                    if tri and tri.lower() in title.lower():
-                        yes_team = tri
-                        break
-                if yes_team:
-                    implied = yes_team if result == "yes" else (tk_away if yes_team == tk_home else tk_home)
-                    cross_check = "match" if implied == off_winner else \
-                        f"MISMATCH kalshi={implied} official={off_winner}"
-        tr["status"] = "settled" if cross_check in ("match", "official_row_not_yet_available") \
-            else "settled_with_crosscheck_flag"
-        tr["settled_result"] = result
-        tr["pnl_cents"] = pnl_cents
-        tr["official_winner"] = official_winner
-        tr["cross_check"] = cross_check
-        tr["settled_at"] = utcnow()
-        new_settlements.append({"pick_id": tr["pick_id"], "ticker": ticker,
-                                "side": tr["side"], "price_cents": tr["price_cents"],
-                                "count": tr["count"], "result": result,
-                                "pnl_cents": pnl_cents,
-                                "cross_check": cross_check,
-                                "official_source": off.get("settled_from") if off else None,
-                                "settled_at": tr["settled_at"]})
+        d = ticker_details(ticker)
+        if not d:
+            tr["status"] = "pending_official"
+            tr["cross_check"] = "ticker_mapping_unverified"
+            continue
+        off = official_result_for(d["date_part"], d["away"], d["home"], results)
+        tr["exchange_result"] = result
+        tr["exchange_source"] = f"https://external-api.demo.kalshi.co/trade-api/v2/markets/{ticker}"
+        if not off:
+            tr["status"] = "pending_official"
+            tr["cross_check"] = "official_row_not_yet_available"
+            continue
+        home, away = off["home"], off["away"]
+        if home["score"] == away["score"]:
+            tr["status"] = "pending_official"
+            tr["cross_check"] = "official_tie_unresolved"
+            continue
+        official_winner = home["tri"] if int(home["score"]) > int(away["score"]) else away["tri"]
+        yes_team = d["yes_team"]
+        expected = "yes" if official_winner == yes_team else "no"
+        if result != expected:
+            tr["status"] = "settlement_mismatch"
+            tr["cross_check"] = f"MISMATCH kalshi={result} official={expected}"
+            tr["official_winner"] = official_winner
+            continue
+        won = (result == tr["side"])
+        gross = (100 - tr["price_cents"]) * tr["count"] if won else -tr["price_cents"] * tr["count"]
+        fee = float(tr.get("fee_cents") or 0)
+        tr.update({"status": "settled", "settled_result": result, "gross_pnl_cents": gross,
+                   "pnl_cents": round(gross - fee, 4), "official_winner": official_winner,
+                   "cross_check": "match", "official_source": off.get("settled_from"), "settled_at": utcnow()})
+        new_settlements.append({"pick_id": tr["pick_id"], "ticker": ticker, "side": tr["side"],
+                                "price_cents": tr["price_cents"], "count": tr["count"], "result": result,
+                                "gross_pnl_cents": gross, "fee_cents": fee, "pnl_cents": tr["pnl_cents"],
+                                "cross_check": "match", "official_source": off.get("settled_from"),
+                                "exchange_source": tr["exchange_source"], "settled_at": tr["settled_at"]})
     return trades, new_settlements
 
 
 # ------------------------------------------------------------------ signals
+def game_tip(d: dict):
+    schedule = load_json("nbaref/data/schedule.json") or []
+    if not isinstance(schedule, list):
+        return None
+    try:
+        day = int(d["date_part"][5:7]); mon = d["date_part"][2:5]; yr = 2000 + int(d["date_part"][:2])
+        date = datetime.strptime(f"{yr}-{mon}-{day:02d}", "%Y-%b-%d").strftime("%Y-%m-%d")
+    except (ValueError, KeyError):
+        return None
+    for row in schedule:
+        if row.get("date_et") == date and row.get("away") == d.get("away") and row.get("home") == d.get("home"):
+            return parse_time(row.get("datetime_utc"))
+    return None
+
+
+def team_luck(team):
+    rows = load_json("nbaref/data/luck.json") or []
+    for row in rows if isinstance(rows, list) else []:
+        if row.get("tricode") == team:
+            try:
+                return float(row.get("luck_z"))
+            except (ValueError, TypeError):
+                return None
+    return None
+
+
+def fee_cents(count, price_cents):
+    return round(kalshi_taker_fee(count, price_cents / 100) * 100, 4)
+
+
 def h1_signals(client: KalshiClient, prunes: dict, results: list[dict],
                snapshot: dict) -> tuple[list[dict], dict]:
     diag: dict[str, Any] = {"gates": [], "blocked_reasons": []}
-    snap_age = age_minutes(snapshot.get("generated_at", ""))
-    ok = snap_age is not None and snap_age <= KALSHI_SNAPSHOT_MAX_AGE_MIN
+    snap_age = age_minutes(snapshot.get("latest_market_retrieved_at") or snapshot.get("generated_at", ""))
+    ok = snap_age is not None and 0 <= snap_age <= KALSHI_SNAPSHOT_MAX_AGE_MIN
     diag["gates"].append({"gate": "freshness_kalshi", "pass": ok,
-                          "detail": f"snapshot age {snap_age and round(snap_age,1)} min "
+                          "detail": f"snapshot age {round(snap_age,1) if snap_age is not None else 'unavailable'} min "
                                     f"(limit {KALSHI_SNAPSHOT_MAX_AGE_MIN})"})
     if not ok:
         diag["blocked_reasons"].append("freshness_kalshi")
@@ -303,48 +365,61 @@ def h1_signals(client: KalshiClient, prunes: dict, results: list[dict],
     markets = snapshot.get("markets") or []
     for m in markets:
         ticker = m.get("ticker") or ""
-        if not ticker.upper().startswith("KXNBAGAME"):
+        if not ticker.startswith("KXNBAGAME") or m.get("status") in ("settled", "finalized", "closed") or m.get("result") in ("yes", "no"):
             continue
-        if m.get("result") in ("yes", "no"):
+        d = ticker_details(ticker)
+        if not d:
+            continue
+        quote_age = age_minutes(m.get("retrieved_at"))
+        if quote_age is not None and not 0 <= quote_age <= KALSHI_SNAPSHOT_MAX_AGE_MIN:
+            continue
+        close = parse_time(m.get("close_time"))
+        tip = game_tip(d)
+        if not close or (close - datetime.now(timezone.utc)).total_seconds() < 7200 or not tip or (tip - datetime.now(timezone.utc)).total_seconds() < 7200:
             continue
         yes_ask = m.get("yes_ask")
-        if yes_ask is None or float(yes_ask) > thr["longshot_max_yes_price"]:
+        if yes_ask is None or not 0 < float(yes_ask) <= thr["longshot_max_yes_price"]:
             continue
-        # Depth gate: NO-ask size == YES-bid size (complementary books).
         no_depth = m.get("no_ask_size")
+        if no_depth is None:
+            no_depth = m.get("yes_bid_size")
         if no_depth is None or float(no_depth) < thr["min_no_depth"]:
             continue
-        dp, th, ta = ticker_teams(ticker)
-        if not th or not ta:
+        luck = {team: team_luck(team) for team in (d["away"], d["home"])}
+        if any(z is None for z in luck.values()) or any(abs(z) >= 2.5 for z in luck.values()):
             continue
-        est = estimate_game(th, ta, results)
+        est = estimate_game(d["home"], d["away"], results)
         if est.get("disagreement_pp") is None:
             diag["blocked_reasons"].append("estimators_unavailable")
             diag["gates"].append({"gate": "estimators_available", "pass": False,
                                   "detail": est.get("headline", "")})
             return [], diag
         if est["disagreement_pp"] > thr["max_estimator_disagreement_pp"]:
-            continue  # H4 gate: disagreement too large => no trade
-        p_fair = est["blend"]["p"]
-        no_ask = m.get("no_ask")
-        if no_ask is None:
             continue
+        p_home = est["blend"]["p"]
+        p_fair = p_home if d["yes_team"] == d["home"] else 1 - p_home
+        no_ask = m.get("no_ask")
+        if no_ask is None and m.get("yes_bid") is not None:
+            no_ask = round(1 - float(m["yes_bid"]), 4)
+        if no_ask is None or not 0 < float(no_ask) < 1:
+            continue
+        price_cents = int(round(float(no_ask) * 100))
+        if not 1 <= price_cents <= 99:
+            continue
+        count = h1["signal"]["size_contracts"]
         edge = (1.0 - p_fair) - float(no_ask)
-        if edge * 100 < thr["min_edge_vs_model_cents"]:
+        if edge * 100 - fee_cents(count, price_cents) / count < thr["min_edge_vs_model_cents"]:
             continue
         signals.append({
-            "pick_id": f"P-{uuid.uuid4().hex[:12]}",
-            "strategy": "H1",
-            "prereg_file": "strategies/prereg/H1_fav_longshot.json",
-            "ticker": ticker,
-            "action": "buy", "side": "no",
-            "price_cents": int(round(float(no_ask) * 100)),
-            "count": h1["signal"]["size_contracts"],
-            "yes_ask": yes_ask, "no_ask": no_ask,
-            "no_ask_depth": no_depth,
-            "p_fair_yes": p_fair, "edge_cents": round(edge * 100, 2),
-            "estimators": est,
-            "created_at": utcnow(),
+            "pick_id": f"P-{uuid.uuid4().hex[:12]}", "strategy": "H1",
+            "prereg_file": "strategies/prereg/H1_fav_longshot.json", "ticker": ticker,
+            "action": "buy", "side": "no", "price_cents": price_cents, "count": count,
+            "yes_ask": float(yes_ask), "no_ask": float(no_ask), "no_ask_depth": float(no_depth),
+            "p_fair_yes": round(p_fair, 4), "edge_cents": round(edge * 100, 2),
+            "fee_cents": fee_cents(count, price_cents), "estimators": est, "luck_z": luck,
+            "home": d["home"], "away": d["away"], "yes_team": d["yes_team"],
+            "tip_utc": tip.isoformat().replace("+00:00", "Z"), "created_at": utcnow(),
+            "source_url": m.get("source_url") or f"https://external-api.demo.kalshi.co/trade-api/v2/markets/{ticker}",
         })
     diag["gates"].append({"gate": "disagreement_gate", "pass": True,
                           "detail": f"applied <= {thr['max_estimator_disagreement_pp']}pp "
@@ -559,11 +634,11 @@ def main() -> int:
     client = KalshiClient()
     # A config toggle alone must never enable unsigned order requests. Demo
     # order placement requires both rotated credentials and an HTTPS demo URL.
-    if auto_place and not demo_ordering_enabled(auto_place, client):
-        print("DEMO ORDER BLOCKED: rotated credentials and approved HTTPS demo host are required")
+    if auto_place and (not demo_ordering_enabled(auto_place, client) or os.environ.get("ENABLE_DEMO_TRADES", "1") == "0"):
+        print("DEMO ORDER BLOCKED: rotated credentials and approved HTTPS demo host are required; explicit environment disable is also honored")
         auto_place = False
     results = load_results()
-    snapshot = load_json(SNAPSHOT) or {}
+    snapshot = snapshot_for_signals()
 
     # ---- settle ----
     trades, new_setts = settle_open_picks(client, entries, results)
@@ -572,24 +647,26 @@ def main() -> int:
                        "pick_id": s["pick_id"], "data": s})
         entries = verify_ledger()[0]
 
-    # ---- equity ----
+    # ---- equity (simulated fills only; demo account balance is separate) ----
+    def executed(tr):
+        return tr.get("execution") == "simulated" and tr.get("status") in ("open", "pending_official", "settled", "settlement_mismatch")
     cash = START_PAPER_CASH_CENTS
     for tr in trades:
-        if tr["status"] in ("open", "pending_official", "settled",
-                            "settled_with_crosscheck_flag"):
-            if tr.get("pnl_cents") is None:
-                cash -= tr["price_cents"] * tr["count"]
-            else:
-                cash += tr["price_cents"] * tr["count"] + tr["pnl_cents"]
+        if executed(tr):
+            cash -= tr["price_cents"] * tr["count"] + float(tr.get("fee_cents") or 0)
+            if tr.get("status") == "settled" and tr.get("settled_result") == tr.get("side"):
+                cash += 100 * tr["count"]
     open_cost = sum(tr["price_cents"] * tr["count"] for tr in trades
-                    if tr.get("pnl_cents") is None and tr.get("status") in
-                    ("open", "pending_official", "order_placed"))
+                    if executed(tr) and tr.get("status") in ("open", "pending_official", "settlement_mismatch"))
     account_balance = None
-    try:
-        bal, _ = client.get_balance()
-        account_balance = bal
-    except KalshiHTTPError as exc:
-        account_balance = {"error": str(exc)[:200]}
+    if client.private_key is not None:
+        try:
+            bal, _ = client.get_balance()
+            account_balance = bal
+        except KalshiHTTPError as exc:
+            account_balance = {"error": str(exc)[:200]}
+    else:
+        account_balance = {"error": client.auth_reason}
 
     # ---- signals + orders (H1 model value, H5 depth imbalance, H6 jump fade) ----
     signals, diag = h1_signals(client, prunes, results, snapshot)
@@ -603,46 +680,69 @@ def main() -> int:
     signals = signals + h5_sigs + h6_sigs
     if auto_place_requested and not auto_place:
         diag["blocked_reasons"].append("demo_credentials_missing_or_non_demo_host")
+    diag["demo_auth"] = client.auth_reason
+    diag["execution_mode"] = "kalshi_demo" if auto_place and demo_ordering_enabled(True, client) and os.environ.get("ENABLE_DEMO_TRADES", "1") != "0" else "simulated"
     placed = []
     for sig in signals:
         if len(placed) >= max_trades:
             break
+        if any(t.get("ticker") == sig["ticker"] and t.get("status") in ("open", "pending_official", "order_accepted_unfilled", "settlement_mismatch") for t in trades):
+            continue
         cost = sig["price_cents"] * min(sig["count"], max_per_trade)
         if open_cost + cost > max_exposure:
             diag["blocked_reasons"].append("max_open_exposure")
             break
         sig["count"] = min(sig["count"], max_per_trade)
-        # PRE-TIP: hash the pick into the ledger BEFORE any order.
+        sig["fee_cents"] = fee_cents(sig["count"], sig["price_cents"])
+        # PRE-TIP: hash the pick into the ledger BEFORE any order or simulated fill.
         h = append_ledger({"seq": len(entries) + 1, "ts": utcnow(),
                            "kind": "pick_pre_tip", "pick_id": sig["pick_id"],
                            "data": {k: sig[k] for k in
-                                    ("strategy", "ticker", "action", "side",
-                                     "price_cents", "count", "p_fair_yes",
-                                     "edge_cents", "prereg_file")}})
+                                    ("strategy", "ticker", "action", "side", "price_cents", "count", "p_fair_yes",
+                                     "edge_cents", "fee_cents", "prereg_file", "tip_utc", "source_url")}})
         entries = verify_ledger()[0]
         sig["ledger_hash"] = h
         rec = dict(sig)
-        if auto_place:
+        if auto_place and demo_ordering_enabled(True, client) and os.environ.get("ENABLE_DEMO_TRADES", "1") != "0":
             try:
                 order, prov = client.create_order(
-                    ticker=sig["ticker"], action="buy", side=sig["side"],
-                    count=sig["count"], price=sig["price_cents"],
-                    order_type="limit", client_order_id=sig["pick_id"])
-                rec["status"] = "order_placed"
+                    ticker=sig["ticker"], action="buy", side=sig["side"], count=sig["count"], price=sig["price_cents"],
+                    order_type="limit", client_order_id=str(uuid.uuid5(uuid.NAMESPACE_URL, sig["pick_id"])))
+                rec["execution"] = "kalshi_demo"
                 rec["order_response"] = order
                 rec["order_http_status"] = prov.status
-            except KalshiHTTPError as exc:
+                order_obj = order.get("order", order)
+                filled = int(float(order_obj.get("fill_count") or order_obj.get("filled_count") or 0))
+                rec["filled_count"] = filled
+                rec["status"] = "open" if filled > 0 else "order_accepted_unfilled"
+                if filled > 0:
+                    rec["count"] = filled
+            except (KalshiHTTPError, KalshiAuthError) as exc:
                 rec["status"] = "order_failed"
+                rec["execution"] = "kalshi_demo"
                 rec["order_error"] = str(exc)[:300]
             time.sleep(0.4)
         else:
             rec["status"] = ("recorded_not_placed (credentials or demo-host gate)"
                              if auto_place_requested else
                              "recorded_not_placed (auto_place off)")
+            rec["status"] = "open"
+            rec["execution"] = "simulated"
+            rec["execution_note"] = "simulated fill at recorded executable ask; no order sent"
         placed.append(rec)
-        open_cost += cost
+        if rec.get("status") == "open" and rec.get("execution") == "simulated":
+            open_cost += cost
 
     trades.extend(placed)
+
+    # Recompute simulated equity after extending the ledger so new fills are
+    # included exactly once (the earlier cash value covers previous trades).
+    cash = START_PAPER_CASH_CENTS
+    for tr in trades:
+        if executed(tr):
+            cash -= tr["price_cents"] * tr["count"] + float(tr.get("fee_cents") or 0)
+            if tr.get("status") == "settled" and tr.get("settled_result") == tr.get("side"):
+                cash += 100 * tr["count"]
 
     # ---- outputs ----
     with open(f"{OUT_DIR}/trades.json", "w", encoding="utf-8") as fh:
@@ -651,20 +751,21 @@ def main() -> int:
     with open(f"{OUT_DIR}/signals.json", "w", encoding="utf-8") as fh:
         json.dump({"generated_at": utcnow(), "signals": signals,
                    "gates": diag}, fh, indent=1)
-    realized = sum(t.get("pnl_cents") or 0 for t in trades)
+    simulated = [t for t in trades if t.get("execution") == "simulated"]
+    demo = [t for t in trades if t.get("execution") == "kalshi_demo"]
+    realized = sum(t.get("pnl_cents") or 0 for t in simulated if t.get("status") == "settled")
+    demo_realized = sum(t.get("pnl_cents") or 0 for t in demo if t.get("status") == "settled")
     with open(f"{OUT_DIR}/equity.json", "w", encoding="utf-8") as fh:
         json.dump({"generated_at": utcnow(),
-                   "paper_start_cash_cents": START_PAPER_CASH_CENTS,
-                   "paper_cash_cents": cash,
-                   "realized_pnl_cents": realized,
+                   "paper_start_cash_cents": START_PAPER_CASH_CENTS, "paper_cash_cents": round(cash, 4),
+                   "realized_pnl_cents": round(realized, 4), "demo_realized_pnl_cents": round(demo_realized, 4),
                    "open_exposure_cents": open_cost,
-                   "open_picks": sum(1 for t in trades if t.get("pnl_cents") is None
-                                     and t.get("status") in ("open", "pending_official",
-                                                             "order_placed")),
-                   "settled_picks": sum(1 for t in trades if t.get("pnl_cents") is not None),
+                   "open_picks": sum(1 for t in simulated if t.get("status") in ("open", "pending_official", "settlement_mismatch")),
+                   "settled_picks": sum(1 for t in simulated if t.get("status") == "settled"),
+                   "demo_open_picks": sum(1 for t in demo if t.get("status") in ("open", "pending_official", "settlement_mismatch")),
+                   "demo_settled_picks": sum(1 for t in demo if t.get("status") == "settled"),
                    "kalshi_demo_balance": account_balance,
-                   "note": "paper cash is simulated; kalshi_demo_balance is the "
-                           "real demo-account API value when reachable"}, fh, indent=1)
+                   "note": "paper cash is simulated; demo account balance and demo PnL are separate and never pooled"}, fh, indent=1)
 
     print(f"signals={len(signals)} placed={len(placed)} settled={len(new_setts)} "
           f"open_exposure={open_cost}c cash={cash}c")
@@ -692,7 +793,7 @@ def self_test_order() -> int:
                 return 0
         except (ValueError, OSError):
             pass
-    snapshot = load_json(SNAPSHOT) or {}
+    snapshot = snapshot_for_signals()
     markets = [m for m in (snapshot.get("markets") or [])
                if (m.get("ticker") or "").upper().startswith("KXNBAGAME")
                and m.get("result") not in ("yes", "no")]
@@ -705,23 +806,22 @@ def self_test_order() -> int:
                                  "(checked latest_snapshot.json)"},
                       fh, indent=1)
         return 0
-    m = markets[0]
+    m = next((m for m in markets if m.get("yes_bid") is not None and float(m["yes_bid"]) > 0.05), markets[0])
     client = KalshiClient()
-    if not demo_ordering_enabled(True, client):
-        reason = "missing rotated credentials or approved HTTPS demo base URL"
+    if not demo_ordering_enabled(True, client) or os.environ.get("ENABLE_DEMO_TRADES", "1") == "0":
+        reason = client.auth_reason if client.private_key is None else "demo trading explicitly disabled or approved HTTPS demo host unavailable"
         print(f"self-test SKIPPED: {reason}; no order submitted")
         os.makedirs(OUT_DIR, exist_ok=True)
         with open(f"{OUT_DIR}/self_test.json", "w", encoding="utf-8") as fh:
-            json.dump({"at": utcnow(), "skipped": True, "reason": reason},
-                      fh, indent=1)
+            json.dump({"at": utcnow(), "skipped": True, "reason": reason}, fh, indent=1)
         return 0
     out = {"at": utcnow(), "ticker": m.get("ticker"), "purpose":
            "auth/order-path health check (not a strategy trade)"}
     try:
         order, prov = client.create_order(ticker=m["ticker"], action="buy",
                                           side="yes", count=1, price=1,
-                                          order_type="limit",
-                                          client_order_id=f"SELFTEST-{uuid.uuid4().hex[:8]}")
+                                          order_type="limit", time_in_force="good_till_canceled",
+                                          client_order_id=str(uuid.uuid4()))
         out["order_ok"] = True
         out["http_status"] = prov.status
         out["response"] = order

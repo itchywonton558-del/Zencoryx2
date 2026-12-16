@@ -43,6 +43,16 @@ DEFAULT_BASES = [
 ]
 
 SIGNING_VERSION = "v1"  # Ed25519 (RSA keys historically used a different scheme)
+EXPOSED_DEMO_KEY_ID = "6a77cab2-a10a-41ff-a364-14c9a32fee8d"  # public ID; never reuse
+
+
+def demo_base_only(base_url: str) -> str:
+    """Reject any non-demo host before a request can carry credentials."""
+    from urllib.parse import urlparse
+    parsed = urlparse(base_url)
+    if parsed.scheme != "https" or parsed.hostname not in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"} or parsed.path.rstrip("/") != "/trade-api/v2":
+        raise KalshiAuthError("only the Kalshi DEMO REST base is permitted")
+    return base_url.rstrip("/")
 
 
 class KalshiAuthError(RuntimeError):
@@ -97,20 +107,20 @@ def sign_message(private_key, timestamp: str, method: str, path: str, body: str 
     """Return the base64 Ed25519 signature for a Kalshi API request.
 
     `timestamp` = unix milliseconds as a string; `path` includes the
-    /trade-api/v2 prefix and excludes the query string; `body` is the raw
-    JSON body ("" for GET/DELETE).
+    /trade-api/v2 prefix and excludes the query string. `body` is retained as
+    a backwards-compatible argument but is intentionally NOT signed.
     """
-    message = f"{timestamp}{method.upper()}{path}{body}".encode("utf-8")
+    message = f"{timestamp}{method.upper()}{path.split('?', 1)[0]}".encode("utf-8")
     signature = private_key.sign(message)
     return base64.b64encode(signature).decode("ascii")
 
 
 def verify_message(public_key, signature_b64: str, timestamp: str, method: str,
-                   path_with_query: str, body: str) -> bool:
+                   path_with_query: str, body: str = "") -> bool:
     """Verify a signature (used by unit tests to prove round-trip correctness)."""
     from cryptography.exceptions import InvalidSignature
 
-    message = f"{timestamp}{method.upper()}{path_with_query}{body}".encode("utf-8")
+    message = f"{timestamp}{method.upper()}{path_with_query.split('?', 1)[0]}".encode("utf-8")
     try:
         public_key.verify(base64.b64decode(signature_b64), message)
         return True
@@ -144,8 +154,16 @@ class KalshiClient:
     ):
         self.api_key_id = api_key_id or os.environ.get("KALSHI_API_KEY_ID", "")
         pem = private_key_pem or os.environ.get("KALSHI_PRIVATE_KEY", "")
-        self.private_key = load_private_key(pem) if pem else None
-        self.base_url = (base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0]).rstrip("/")
+        self.private_key = None
+        self.auth_reason = "no rotated demo credentials in environment"
+        if self.api_key_id == EXPOSED_DEMO_KEY_ID:
+            self.auth_reason = "exposed demo key ID is disabled; rotate it in Kalshi"
+        elif self.api_key_id and pem:
+            if "\\n" in pem and "BEGIN" in pem:
+                pem = pem.replace("\\n", "\n")
+            self.private_key = load_private_key(pem)
+            self.auth_reason = "rotated demo credentials present"
+        self.base_url = demo_base_only(base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0])
         self.timeout = timeout
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "zencoryx2-research/1.0"})
@@ -191,7 +209,7 @@ class KalshiClient:
         base_url: Optional[str] = None,
         signed: bool = True,
     ) -> tuple[Any, Provenance]:
-        base = (base_url or self.base_url).rstrip("/")
+        base = demo_base_only(base_url or self.base_url)
         url = f"{base}{path}"
         query = ""
         if params:
@@ -356,6 +374,8 @@ class KalshiClient:
         p (pay 1, kept 1-p); if NO settles you keep 1-p (= +1-p profit on a p
         cost). Same economics as the legacy side="no" order.
         """
+        if self.private_key is None:
+            raise KalshiAuthError(self.auth_reason)
         import uuid as _uuid
 
         if price is None:
@@ -395,4 +415,4 @@ class KalshiClient:
             return self.request("DELETE", f"/portfolio/events/orders/{order_id}")
 
     def get_order(self, order_id: str) -> tuple[Any, Provenance]:
-        return self.get(f"/portfolio/orders/{order_id}")
+        return self.get(f"/portfolio/events/orders/{order_id}")

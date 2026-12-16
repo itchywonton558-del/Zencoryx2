@@ -17,10 +17,13 @@ on:
     paths:
       - 'tools/paper_trade.py'
       - 'tools/execute_trades.py'
+      - 'tools/market_terminal.py'
+      - 'kalshi/client.py'
+      - 'kalshi/test_client.py'
       - '.github/workflows/paper-trade.yml'
 
 concurrency:
-  group: kalshi-sync-${{ github.ref }}   # serializes with kalshi-sync
+  group: market-terminal-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -36,6 +39,7 @@ jobs:
       KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
       KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
       KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+      ENABLE_DEMO_TRADES: '1'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -71,14 +75,16 @@ jobs:
             echo "::warning::No rotated Kalshi demo secrets configured; orders will be recorded but not submitted."
           fi
 
-      - name: Unit tests (Ed25519 signing)
-        run: python kalshi/test_client.py
+      - name: Unit tests (official signing and terminal)
+        run: |
+          python kalshi/test_client.py
+          python -m unittest tests.test_market_terminal -v
 
-      - name: Refresh Kalshi snapshot
+      - name: Refresh NBA market terminal (public, provenance-stamped)
         run: |
           set -o pipefail
-          mkdir -p data/kalshi data/paper
-          python tools/kalshi_sync.py 2>&1 | tee -a data/kalshi/last_run.log
+          mkdir -p data/market-terminal data/paper
+          python tools/market_terminal.py --live --probe-order-routes 2>&1 | tee -a data/paper/last_run.log
 
       - name: Run paper trader (gated demo orders)
         run: |
@@ -124,14 +130,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/paper data/kalshi || true
+          git add -A data/paper data/market-terminal || true
           if git diff --cached --quiet; then
             echo "No changes; skipping commit."
             exit 0
           fi
           git commit -m "data(paper): demo trades $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           for i in 1 2 3 4 5; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" || echo "rebase attempt $i failed (continuing)"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || { echo "rebase conflict — stopping without discarding work"; git status; exit 1; }
             if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
               echo "pushed"; exit 0
             fi
