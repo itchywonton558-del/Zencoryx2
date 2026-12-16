@@ -1,0 +1,51 @@
+{
+ "generated_at": "2026-12-16T17:40:04Z",
+ "sources": {
+  "relay_health": {
+   "url": "https://zencoryx2-demo-relay.vercel.app/api/demo?action=health",
+   "http_status": 200,
+   "sha256": "ff37f58ab12d487b0e6bd166f2dfb20e4dbe6a5000b2b48ddfc8ebde6a95db77",
+   "mode": "file"
+  },
+  "kalshi_markets": {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=200",
+   "http_status": 200,
+   "sha256": "2b202f9de2beb78025d08305013308dd33f75fb314fbebe2b7629f70253109b6",
+   "mode": "file"
+  }
+ },
+ "relay_health": {
+  "ok": true,
+  "service": "zencoryx2-kalshi-demo-relay",
+  "environment": "demo",
+  "key_configured": true,
+  "trades_enabled": true,
+  "time": "2026-12-16T17:00:00Z"
+ },
+ "market_count": 1,
+ "jumps_since_previous": [],
+ "jumps_threshold": 0.1,
+ "prices": {
+  "KXNBAGAME-26DEC19LALDEN-LAL": 0.52
+ },
+ "markets": [
+  {
+   "ticker": "KXNBAGAME-26DEC19LALDEN-LAL",
+   "event_ticker": null,
+   "title": null,
+   "status": "active",
+   "close_time": null,
+   "yes_bid": 0.44,
+   "yes_ask": 0.48,
+   "spread": 0.04,
+   "bid_size": 10.0,
+   "ask_size": 10.0,
+   "depth": 20.0,
+   "last_price": 0.52,
+   "volume_24h": 5.0,
+   "open_interest": null,
+   "updated_time": null
+  }
+ ],
+ "jumps_are_stale": true
+}
