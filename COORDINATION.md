@@ -2,6 +2,7 @@
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
+| Kalshi NBA market-efficiency lab: pre-registered hypotheses (closing-line value, sharp-move continuation/reversal), live demo candlestick capture on GitHub runners, walk-forward backtest + robustness gates + trade log, `stratlab/` sub-site | in progress | arena/f8582d35-zencoryx2 | `stratlab_src/**`, `stratlab/**` (new sub-site), `.github/workflows/stratlab.yml`, `tests/test_stratlab.py`, `COORDINATION.md` (new files only; no shared root HTML/validator edits) |
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
 | Offline strategy pre-registration, data gates, paper simulation, and tamper-evident ledger toolkit | done | arena/29e9c16a-zencoryx2 | research/strategy_engine.py, research/README.md, tests/test_strategy_engine.py, .github/workflows/validate.yml, COORDINATION.md |
 | NBA model hypotheses and robustness protocol supplement | done | arena/d056c92a-zencoryx2 | `research/strategy-preregistration.md`, `COORDINATION.md` |
