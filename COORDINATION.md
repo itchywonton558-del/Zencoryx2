@@ -575,3 +575,10 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
   Follow-up adds `pip install pytest` to that workflow.
 - **Pages:** `Deploy static site to GitHub Pages` succeeded on `main` (run `49842400826`); `pages` API status
   verified `built` at https://itchywonton558-del.github.io/Zencoryx2/ .
+
+### Incident (self-reported) — corrupted JSON on `main`, fixed
+
+- **What happened:** resolving a merge by script, a generic "nav link" resolver was handed *every* conflicted path, including `data/kalshi/**` and `data/paper/*.json`. It inserted `<a href="verification.html">Verified Data</a>` into three JSON files, and that corruption was merged to `main` in PR #79 (commit `b48ed27`).
+- **How it was caught:** `json.load` over `data/**/*.json` during post-merge verification — a check that exists precisely because a silent parse error would otherwise surface as a blank table.
+- **Fix:** the three files (`data/paper/equity.json`, `trades.json`, `signals.json`) were restored byte-for-byte from `f9216b3` (last valid version, verified parseable), and the whole `data/` tree re-verified: `bad json: none`. The affected `data/kalshi/**` files had already been restored verbatim in the same pass.
+- **Lesson recorded:** data files are never resolved by a text heuristic; JSON is resolved by taking one side wholesale (`git checkout --theirs`). Recorded here rather than quietly fixed because the merge did reach `main`.

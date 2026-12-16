@@ -115,21 +115,35 @@ jobs:
           python -m pytest tests -q
           python tools/origination_check.py
       - name: Commit refreshed data + pages
+        id: commit
         run: |
+          set +e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/origination origination
           if git diff --cached --quiet; then
             echo "no change this run"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -q -m "chore(origination): refresh $(date -u +%FT%H:%MZ) [skip ci]"
-          for i in 1 2 3 4 5; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
-            sleep $((i * 5))
+          pushed=false
+          for i in 1 2 3 4 5 6; do
+            if git pull -q --rebase --autostash origin main > /tmp/pull.log 2>&1 && git push -q origin HEAD:main > /tmp/push.log 2>&1; then
+              pushed=true; break
+            fi
+            tail -5 /tmp/pull.log /tmp/push.log 2>/dev/null
+            git rebase --abort 2>/dev/null
+            sleep $((i * 8))
           done
-          echo "push failed after retries"; exit 1
+          echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
+          if [ "$pushed" != "true" ]; then
+            # main is being written by several sessions; do not fail the desk for a rebase race
+            echo "::warning title=origination publish::could not push after 6 attempts (main busy); the site keeps the previous data and the next run retries"
+            exit 0
+          fi
       - name: Redeploy Pages after a data commit
+        if: steps.commit.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run pages.yml --ref main || echo "dispatch not permitted; the push trigger will deploy"
