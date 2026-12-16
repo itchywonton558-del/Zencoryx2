@@ -1,5 +1,5 @@
 {
- "retrieved_at": "20261216T172142Z",
+ "retrieved_at": "20261216T172410Z",
  "http_status": 200,
  "relay_url": "https://zencoryx2-demo-relay.vercel.app/api/demo?action=execute",
  "source": {
@@ -8,10 +8,10 @@
   "preregistration": "mission/strategies/preregistration.json (M3, frozen 2026-12-16)"
  },
  "response": {
-  "ok": true,
+  "ok": false,
   "mode": "kalshi-demo-signed",
   "dry_run": false,
-  "executed_at": "2026-12-16T17:21:43.209Z",
+  "executed_at": "2026-12-16T17:24:10.169Z",
   "strategy": {
    "id": "M3_MODEL_VS_MARKET",
    "preregistration": "mission/strategies/preregistration.json (M3, frozen 2026-12-16)",
@@ -67,44 +67,16 @@
     "model_prob_home": 0.6493,
     "home": "MEM",
     "away": "MIA",
-    "decision": "ORDER_PLACED",
-    "client_order_id": "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500",
-    "signal_age_hours": 8.7,
-    "market_status": "active",
-    "live_yes_ask": 0.48,
-    "close_time": "2026-12-19T01:00:00Z",
-    "yes_probability": 0.6493,
-    "fee_per_contract": 0.017472,
-    "live_net_edge_usd": 0.1518,
-    "contracts": 10,
-    "estimated_cost_usd": 4.8,
-    "estimated_fee_usd": 0.17,
-    "http_status": 201
+    "decision": "skip_already_held",
+    "client_order_id": "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500"
    }
   ],
-  "order": {
-   "status": "PLACED",
-   "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM",
-   "side": "YES",
-   "strategy": "M3_MODEL_VS_MARKET",
-   "client_order_id": "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500",
-   "order_id": "01a27fdf-cc58-7022-8dc5-fce7893fb316",
-   "requested_count": "10.00",
-   "fill_count": "10.00",
-   "remaining_count": "0.00",
-   "average_fill_price": "0.4800",
-   "price_limit": "0.4800",
-   "estimated_fee_usd": 0.17,
-   "http_status": 201,
-   "placed_at": "2026-12-16T17:21:43.728Z",
-   "signal_id": "M3_MODEL_VS_MARKET|KXNBAGAME-26DEC16MIAMEM-MEM|YES|2026-12-16T08:37:21.637617+00:00",
-   "dashboard_url": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json",
-   "docs": "https://docs.kalshi.com/api-reference/orders/create-order-v2"
-  },
+  "order": null,
   "portfolio": {
-   "balance_cents": 256435,
-   "open_market_positions": 5,
+   "balance_cents": 255937,
+   "open_market_positions": 6,
    "held_tickers": [
+    "KXNBAGAME-26DEC16MIAMEM-MEM",
     "KXNBAGAME-26DEC16GSWIND-GSW",
     "KXNBAGAME-26DEC16SACOKC-OKC",
     "KXBTCY-27JAN0100-B32500",
@@ -112,6 +84,7 @@
     "KXBTCY-27JAN0100-B42500"
    ],
    "recent_client_order_ids": [
+    "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500",
     "DB8-SELF-1082c0f884",
     "P-3eb8ec218c86",
     "P-b16a6b0bb242",
@@ -130,6 +103,6 @@
    "mission_dashboard": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json"
   },
   "notes": "DEMO/play money only. Signals come from the committed mission dashboard; this endpoint cannot be steered by the caller.",
-  "detail": "placed 10 YES @ <=0.4800 on KXNBAGAME-26DEC16MIAMEM-MEM (live net edge 0.1518)"
+  "detail": "no order placed (KXNBAGAME-26DEC16MIAMEM-MEM:skip_already_held)"
  }
 }
