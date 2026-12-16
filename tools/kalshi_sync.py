@@ -36,7 +36,15 @@ from kalshi.client import DEFAULT_BASES, KalshiClient, KalshiHTTPError  # noqa: 
 OUT_DIR = os.environ.get("KALSHI_OUT_DIR", "data/kalshi")
 MAX_EVENT_DETAILS = int(os.environ.get("KALSHI_MAX_EVENT_DETAILS", "20"))
 MAX_MARKET_DEEP = int(os.environ.get("KALSHI_MAX_MARKET_DEEP", "40"))
+MAX_SNAPSHOT_MARKETS = int(os.environ.get("KALSHI_MAX_SNAPSHOT_MARKETS", "400"))
 SLEEP_BETWEEN_CALLS = float(os.environ.get("KALSHI_SLEEP", "0.25"))
+# Series that MUST be present in every snapshot: the frozen pre-registrations
+# (strategies/prereg/H1*, H2) trade the KXNBAGAME moneyline universe, and the
+# spread/total series back the dashboard's depth and totals surfaces.
+OPEN_SERIES = tuple(s for s in
+                    os.environ.get("KALSHI_OPEN_SERIES",
+                                   "KXNBAGAME,KXNBASPREAD,KXNBATOTAL").split(",")
+                    if s.strip())
 
 
 def utcnow() -> str:
@@ -75,13 +83,22 @@ def prov_dict(p) -> dict:
     }
 
 
-def paginate(client: KalshiClient, path: str, params: dict, list_key: str,
-             max_pages: int = 10) -> tuple[list, dict]:
-    """Follow Kalshi's `cursor` pagination until exhausted."""
+def paginate_ex(client: KalshiClient, path: str, params: dict, list_key: str,
+                max_pages: int = 10) -> tuple[list, dict, bool]:
+    """Follow Kalshi's `cursor` pagination until exhausted.
+
+    Returns (items, provenance, truncated). `truncated` is True when the API
+    still offered a cursor after `max_pages` — i.e. the window is INCOMPLETE
+    and must not be treated as the full universe. (2026-12-16 incident: the
+    generic /events window stopped at exactly 4000 = 20 x 200 and the
+    KXNBAGAME game events sat outside it, so no game market ever reached the
+    snapshot and the paper trader reported "0 candidates".)
+    """
     items: list = []
     cursor = None
     last_prov = None
-    for _ in range(max_pages):
+    truncated = False
+    for page in range(max_pages):
         p = dict(params)
         if cursor:
             p["cursor"] = cursor
@@ -92,8 +109,45 @@ def paginate(client: KalshiClient, path: str, params: dict, list_key: str,
         items.extend(chunk)
         cursor = data.get("cursor") or None
         if not cursor:
+            truncated = False
             break
-    return items, last_prov or {}
+        truncated = True
+        if page == max_pages - 1:
+            break
+    return items, last_prov or {}, truncated
+
+
+def paginate(client: KalshiClient, path: str, params: dict, list_key: str,
+             max_pages: int = 10) -> tuple[list, dict]:
+    """Back-compatible wrapper over :func:`paginate_ex`."""
+    items, prov, _truncated = paginate_ex(client, path, params, list_key, max_pages)
+    return items, prov
+
+
+def merge_by_key(dst: list, src: list, key: str) -> list:
+    """Append `src` items onto `dst`, skipping keys already present.
+
+    Used to union the generic window fetch with series-scoped fetches so a
+    series never disappears just because the generic window was capped.
+    """
+    seen = {it.get(key) for it in dst if isinstance(it, dict) and it.get(key)}
+    for it in src:
+        if not isinstance(it, dict):
+            continue
+        k = it.get(key)
+        if not k:
+            continue
+        if k in seen:
+            # Keep the richer record: an event-detail payload beats a summary.
+            for i, cur in enumerate(dst):
+                if isinstance(cur, dict) and cur.get(key) == k:
+                    if len(it) > len(cur):
+                        dst[i] = it
+                    break
+            continue
+        dst.append(it)
+        seen.add(k)
+    return dst
 
 
 def is_nba(event: dict) -> bool:
@@ -144,15 +198,50 @@ def main() -> int:
               "subsequent requests.")
 
     # ----------------------------------------------------------------- events
-    events, prov = paginate(client, "/events",
-                            {"limit": 200, "status": "open"}, "events", max_pages=20)
-    manifest.append(write_artifact(f"{OUT_DIR}/events.json",
-                                   {"count": len(events), "events": events}, prov or {}))
-    nba_events = [e for e in events if is_nba(e)]
-    nba_events.sort(key=lambda e: (-(e.get("volume") or 0), -(e.get("open_interest") or 0)))
-    print(f"open events: {len(events)}; NBA events: {len(nba_events)}")
+    # Generic window (capped). `events_truncated` records whether the window
+    # stopped early — a capped window must never be treated as the universe.
+    events, prov, events_truncated = paginate_ex(
+        client, "/events", {"limit": 200, "status": "open"}, "events", max_pages=20)
+    series_open_counts: dict[str, int] = {}
+    series_fetch_truncated: dict[str, bool] = {}
 
-    # Event detail (includes embedded markets) for top NBA events by volume.
+    # Series-scoped open capture — THE FIX for the 2026-12-16 "0 candidates"
+    # incident. The generic window above is ordered by the exchange and capped
+    # at 4000 rows; KXNBAGAME game events sit outside it, so building the
+    # snapshot from that window alone silently produced zero game markets.
+    # series_ticker is a documented /events and /markets filter.
+    for series in OPEN_SERIES:
+        try:
+            sevs, sp, trunc = paginate_ex(
+                client, "/events",
+                {"limit": 200, "status": "open", "series_ticker": series},
+                "events", max_pages=10)
+            merge_by_key(events, sevs, "event_ticker")
+            series_open_counts[f"events_{series}"] = len(sevs)
+            series_fetch_truncated[f"events_{series}"] = trunc
+        except KalshiHTTPError as exc:
+            run_errors.append(f"open events series {series}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+
+    manifest.append(write_artifact(
+        f"{OUT_DIR}/events.json",
+        {"count": len(events), "events": events,
+         "capture": {"generic_window_rows": len(events),
+                     "generic_window_truncated": events_truncated,
+                     "series_open_counts": series_open_counts,
+                     "series_fetch_truncated": series_fetch_truncated}}, prov or {}))
+    nba_events = [e for e in events if is_nba(e)]
+    # Game markets are the trading universe: sort them first so the detail cap
+    # (MAX_EVENT_DETAILS) can never push them out of the snapshot again.
+    nba_events.sort(key=lambda e: (0 if (e.get("event_ticker") or "")
+                                   .upper().startswith("KXNBAGAME") else 1,
+                                   -(e.get("volume") or 0),
+                                   -(e.get("open_interest") or 0)))
+    print(f"open events: {len(events)} (generic truncated={events_truncated}); "
+          f"NBA events: {len(nba_events)}; series: {series_open_counts}")
+
+    # Event detail (includes embedded markets) for top NBA events by volume,
+    # game events first.
     details = []
     for ev in nba_events[:MAX_EVENT_DETAILS]:
         ticker = ev["event_ticker"]
@@ -169,21 +258,67 @@ def main() -> int:
         time.sleep(SLEEP_BETWEEN_CALLS)
 
     # ---------------------------------------------------------------- markets
-    # Collect markets: prefer event-embedded, else query /markets by event.
+    # Collect markets three ways and UNION them so no series can vanish:
+    #   1. event-embedded payloads from the detail loop above,
+    #   2. series-scoped /markets?status=open (authoritative for the universe),
+    #   3. generic /markets?status=open fallback when both above are empty.
     markets: list[dict] = []
     for det in details:
-        markets.extend(det.get("markets") or [])
-    if not markets and nba_events:
-        mlist, mprov = paginate(client, "/markets",
-                               {"limit": 200, "status": "open"}, "markets", max_pages=10)
+        merge_by_key(markets, det.get("markets") or [], "ticker")
+    for series in OPEN_SERIES:
+        try:
+            sms, sp, trunc = paginate_ex(
+                client, "/markets",
+                {"limit": 200, "status": "open", "series_ticker": series},
+                "markets", max_pages=15)
+            merge_by_key(markets, sms, "ticker")
+            series_open_counts[f"markets_{series}"] = len(sms)
+            series_fetch_truncated[f"markets_{series}"] = trunc
+        except KalshiHTTPError as exc:
+            run_errors.append(f"open markets series {series}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+    if not markets:
+        mlist, mprov, mtrunc = paginate_ex(client, "/markets",
+                                           {"limit": 200, "status": "open"},
+                                           "markets", max_pages=10)
         markets = [m for m in mlist if is_nba({"event_ticker": m.get("event_ticker", ""),
                                                "title": m.get("title", "")})] or mlist
+        series_fetch_truncated["markets_generic"] = mtrunc
         manifest.append(write_artifact(f"{OUT_DIR}/markets_open.json",
-                                       {"count": len(markets), "markets": markets}, mprov or {}))
-    markets.sort(key=lambda m: (-(m.get("volume") or 0), -(m.get("open_interest") or 0)))
-    print(f"NBA markets collected: {len(markets)}")
+                                       {"count": len(markets), "markets": markets},
+                                       mprov or {}))
+    markets = [m for m in markets
+               if is_nba({"event_ticker": m.get("event_ticker", ""),
+                          "title": m.get("title", "")})]
+    # Game markets first, then liquidity — the snapshot must always contain the
+    # strategy universe even when it is larger than the deep-fetch cap.
+    markets.sort(key=lambda m: (0 if (m.get("ticker") or "").upper()
+                                .startswith("KXNBAGAME") else 1,
+                                -(m.get("volume") or 0),
+                                -(m.get("open_interest") or 0)))
+    game_open = [m for m in markets
+                 if (m.get("ticker") or "").upper().startswith("KXNBAGAME")]
+    print(f"NBA markets collected: {len(markets)} "
+          f"(KXNBAGAME open: {len(game_open)}); series: "
+          f"{ {k: v for k, v in series_open_counts.items() if k.startswith('markets_')} }")
+    if not game_open:
+        run_errors.append(
+            "capture: 0 open KXNBAGAME markets after series-scoped fetch — "
+            "signal generation will be empty (flagged for review)")
 
-    # Orderbook + trade tape for the most liquid markets.
+    manifest.append(write_artifact(
+        f"{OUT_DIR}/markets_open.json",
+        {"count": len(markets), "game_count": len(game_open),
+         "series_open_counts": series_open_counts,
+         "series_fetch_truncated": series_fetch_truncated,
+         "markets": markets},
+        {"url": " | ".join(f"/markets?series_ticker={s}&status=open"
+                           for s in OPEN_SERIES),
+         "method": "GET", "status": 200, "retrieved_at": utcnow(),
+         "response_sha256": "", "base_url": client.base_url}))
+
+    # Deep-fetch targets: game markets first, then liquidity. Only these get an
+    # orderbook + tape file; snapshot quotes cover the whole `markets` list.
     deep = markets[:MAX_MARKET_DEEP]
     for m in deep:
         ticker = m.get("ticker")
@@ -312,8 +447,22 @@ def main() -> int:
         "open_event_count": len(events),
         "nba_event_count": len(nba_events),
         "nba_market_count": len(markets),
+        "game_market_count": len(game_open),
         "settled_nba_market_count": len(nba_settled),
         "settled_with_result_count": len(settled_with_result),
+        # Capture diagnostics: prove the strategy universe is present instead of
+        # letting a capped window silently yield "0 candidates" downstream.
+        "capture": {
+            "generic_window_truncated": events_truncated,
+            "series_open_counts": series_open_counts,
+            "series_fetch_truncated": series_fetch_truncated,
+            "open_series": list(OPEN_SERIES),
+            "snapshot_market_cap": MAX_SNAPSHOT_MARKETS,
+            "deep_fetch_count": len(deep),
+            "game_markets_in_snapshot": sum(
+                1 for m in markets[:MAX_SNAPSHOT_MARKETS]
+                if (m.get("ticker") or "").upper().startswith("KXNBAGAME")),
+        },
         "events": [
             {"event_ticker": e.get("event_ticker"), "title": e.get("title"),
              "status": e.get("status"), "volume": e.get("volume"),
@@ -343,7 +492,7 @@ def main() -> int:
                               if m.get("open_interest_fp") is not None else None,
              "result": m.get("result"), "close_time": m.get("close_time"),
              "close_time_dollars_note": None}
-            for m in deep
+            for m in markets[:MAX_SNAPSHOT_MARKETS]
         ],
         "portfolio": portfolio,
         "errors": run_errors,

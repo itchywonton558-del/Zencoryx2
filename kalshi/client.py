@@ -34,7 +34,14 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-import requests
+try:
+    import requests
+except ImportError:  # pragma: no cover - optional runtime dependency
+    # requirements.txt: unit tests are stdlib-only by design. Importing this
+    # module must therefore not require `requests`; any actual HTTP call then
+    # fails with a clear, actionable error instead of an ImportError.
+    requests = None  # type: ignore[assignment]
+
 from cryptography.hazmat.primitives import serialization
 
 DEFAULT_BASES = [
@@ -43,6 +50,10 @@ DEFAULT_BASES = [
 ]
 
 SIGNING_VERSION = "v1"  # Ed25519 (RSA keys historically used a different scheme)
+
+# Never references `requests` attributes directly, so the module imports in a
+# stdlib-only test environment (empty tuple => the except clause never matches).
+_REQUEST_EXCEPTION = requests.RequestException if requests is not None else ()
 
 
 class KalshiAuthError(RuntimeError):
@@ -147,8 +158,9 @@ class KalshiClient:
         self.private_key = load_private_key(pem) if pem else None
         self.base_url = (base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0]).rstrip("/")
         self.timeout = timeout
-        self.session = requests.Session()
-        self.session.headers.update({"User-Agent": "zencoryx2-research/1.0"})
+        self.session = requests.Session() if requests is not None else None
+        if self.session is not None:
+            self.session.headers.update({"User-Agent": "zencoryx2-research/1.0"})
         self.last_provenance: Optional[Provenance] = None
         self.probe_results: list[dict] = []
 
@@ -187,6 +199,11 @@ class KalshiClient:
     ) -> tuple[Any, Provenance]:
         base = (base_url or self.base_url).rstrip("/")
         url = f"{base}{path}"
+        if self.session is None:
+            raise KalshiHTTPError(
+                0, "the 'requests' package is not installed — run "
+                   "`pip install -r requirements.txt` before live Kalshi calls",
+                url, method)
         query = ""
         if params:
             # Deterministic ordering keeps the signed path stable.
@@ -206,7 +223,7 @@ class KalshiClient:
                 data=body if body else None,
                 timeout=self.timeout,
             )
-        except requests.RequestException as exc:
+        except _REQUEST_EXCEPTION as exc:
             prov = Provenance(
                 url=url + query, method=method.upper(), status=0,
                 retrieved_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

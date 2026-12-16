@@ -32,6 +32,7 @@ from typing import Any, Optional
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from kalshi.client import KalshiClient, KalshiHTTPError  # noqa: E402
+from src.market import kalshi_taker_fee  # noqa: E402  (single fee source of truth)
 from tools.estimators import estimate_game, load_results  # noqa: E402
 
 OUT_DIR = "data/paper"
@@ -41,6 +42,12 @@ NBA_RESULTS = "data/nba/results.json"
 CONFIG_PATH = "strategies/config.json"
 PREREG_REGISTER = "strategies/prereg/REGISTER.json"
 LEDGER = f"{OUT_DIR}/ledger.jsonl"
+# Frozen pre-registration files this runner may execute (hash-verified against
+# REGISTER.json before any signal is produced; never edited here).
+PREREG_FILES = {
+    "H1": "strategies/prereg/H1_fav_longshot.json",
+    "H1b": "strategies/prereg/H1b_fav_longshot_015_forward.json",
+}
 
 START_PAPER_CASH_CENTS = 100_000  # $1,000.00 simulated bankroll
 KALSHI_SNAPSHOT_MAX_AGE_MIN = 60
@@ -182,7 +189,10 @@ def settle_open_picks(client: KalshiClient, entries: list[dict],
         trades = []
     new_settlements: list[dict] = []
     for tr in trades:
-        if tr.get("status") not in ("open", "pending_official"):
+        # A position settles regardless of how it was opened (signed demo
+        # order, unsigned simulated fill) and regardless of whether it is
+        # still open or already awaiting an official final.
+        if tr.get("status") not in SETTLEABLE_STATUSES:
             continue
         ticker = tr["ticker"]
         try:
@@ -195,8 +205,16 @@ def settle_open_picks(client: KalshiClient, entries: list[dict],
         if result not in ("yes", "no"):
             continue
         won = (result == tr["side"])  # we bought `side`; win if that side settles 1
+        # H1's settlement rule: report GROSS pnl and the Kalshi taker fee
+        # separately; net = gross - fee is what decides profitability.
+        fee_cents = tr.get("fee_cents")
+        if fee_cents is None:
+            fee_cents = round(kalshi_taker_fee(tr["count"],
+                                               tr["price_cents"] / 100.0) * 100, 4)
         pnl_cents = (100 - tr["price_cents"]) * tr["count"] if won \
             else -tr["price_cents"] * tr["count"]
+        tr["fee_cents"] = fee_cents
+        tr["net_pnl_cents"] = round(pnl_cents - fee_cents, 4)
         dp, th, ta = ticker_teams(ticker)
         off = official_result_for(dp or "", th or "", ta or "", results)
         official_winner = None
@@ -236,6 +254,8 @@ def settle_open_picks(client: KalshiClient, entries: list[dict],
                                 "side": tr["side"], "price_cents": tr["price_cents"],
                                 "count": tr["count"], "result": result,
                                 "pnl_cents": pnl_cents,
+                                "fee_cents": fee_cents,
+                                "net_pnl_cents": tr["net_pnl_cents"],
                                 "cross_check": cross_check,
                                 "official_source": off.get("settled_from") if off else None,
                                 "settled_at": tr["settled_at"]})
@@ -243,9 +263,175 @@ def settle_open_picks(client: KalshiClient, entries: list[dict],
 
 
 # ------------------------------------------------------------------ signals
-def h1_signals(client: KalshiClient, prunes: dict, results: list[dict],
-               snapshot: dict) -> tuple[list[dict], dict]:
-    diag: dict[str, Any] = {"gates": [], "blocked_reasons": []}
+# Statuses that represent an actual (filled or simulated) position and must
+# therefore be settled. NOTE: `order_placed` was previously MISSING from this
+# tuple, so a successfully placed demo order was counted as open equity but
+# never settled — fixed 2026-12-16 with a regression test.
+SETTLEABLE_STATUSES = ("open", "pending_official", "order_placed", "simulated_fill")
+POSITION_STATUSES = SETTLEABLE_STATUSES
+NON_POSITION_STATUSES = ("order_failed", "recorded_not_placed (auto_place off)")
+
+# Frozen strategies this runner can evaluate from a Kalshi snapshot plus the
+# verified results feed alone. H2 (rest/B2B) additionally needs the official
+# schedule and H3 (injury-driven jump fade) needs consecutive official injury
+# report diffs — both feeds are currently gated upstream, so they are reported
+# as NOT EVALUABLE instead of being silently skipped.
+SNAPSHOT_ONLY_STRATEGIES = ("H1", "H1b")
+BLOCKED_STRATEGIES: dict[str, list[str]] = {
+    "H2": ["freshness_nba_schedule: official schedule fetch fails on runners "
+           "(see data/nba/gates.json schedule_fetch) — rest/B2B/3-in-4 cannot "
+           "be computed without inferring, which is forbidden"],
+    "H3": ["injury_diff_fresh: requires two consecutive official injury-report "
+           "revisions (revision + retrieval times) before a jump can be "
+           "attributed; no attribution => no trade"],
+}
+MIN_HOURS_TO_CLOSE = 2.0  # H1 and H1b both preregister ">= 2h to close"
+
+
+def hours_to_close(close_time: Any) -> Optional[float]:
+    """Hours from now until the market's close. None when unknown/unparseable.
+
+    Fail-closed: an unknown close time can never satisfy the >= 2h gate, so a
+    missing field skips the trade instead of assuming it is far from close.
+    """
+    if not isinstance(close_time, str) or not close_time:
+        return None
+    try:
+        # Slice off any trailing 'Z'/'offset' before parsing the naive stamp.
+        t = datetime.strptime(close_time[:19], "%Y-%m-%dT%H:%M:%S") \
+            .replace(tzinfo=timezone.utc)
+    except (ValueError, TypeError):
+        return None
+    return (t - datetime.now(timezone.utc)).total_seconds() / 3600.0
+
+
+def h4_size(disagreement_pp: Optional[float], base: int) -> int:
+    """H4 frozen sizing gate (strategies/prereg/H4_disagreement_sizing.json).
+
+    agree <= 4pp -> full size; 4-8pp -> half size (floor 2); > 8pp -> no trade.
+    H4 is a size gate on top of H1/H1b, never a standalone entry.
+    """
+    if disagreement_pp is None:
+        return 0
+    if disagreement_pp <= 4.0:
+        return base
+    if disagreement_pp <= 8.0:
+        return max(2, base // 2)
+    return 0
+
+
+def evaluate_longshot(strategy_id: str, prereg: dict, markets: list[dict],
+                      results: list[dict]) -> tuple[list[dict], dict[str, int]]:
+    """Evaluate one frozen favourite-longshot pre-registration (H1 / H1b).
+
+    Every gate is counted per stage so a zero-signal run is explainable rather
+    than mysterious ("applied <= 8pp to 0 candidate(s)" was not diagnosable).
+    """
+    thr = prereg.get("thresholds") or {}
+    sig = prereg.get("signal") or {}
+    max_yes = float(thr.get("longshot_max_yes_price", 0.12))
+    min_depth = float(thr.get("min_no_depth", 50))
+    max_dis = float(thr.get("max_estimator_disagreement_pp", 8))
+    min_edge = float(thr.get("min_edge_vs_model_cents", 3))
+    # H1b's frozen condition states the edge is "net of fee"; H1's thresholds
+    # state a plain model edge. Honour each file exactly as written.
+    edge_is_net = "net of fee" in str(sig.get("condition", "")).lower()
+    base_size = int(sig.get("size_contracts", 5))
+
+    stages: dict[str, int] = {
+        "universe_markets": len(markets), "not_game_series": 0,
+        "already_settled": 0, "missing_yes_ask": 0, "above_longshot_max": 0,
+        "no_depth_below_min": 0, "close_time_unknown": 0,
+        "under_2h_to_close": 0, "estimators_unavailable": 0,
+        "disagreement_above_max": 0, "h4_size_zero": 0,
+        "edge_below_min": 0, "signal": 0,
+    }
+    out: list[dict] = []
+    for m in markets:
+        ticker = m.get("ticker") or ""
+        if not ticker.upper().startswith("KXNBAGAME"):
+            stages["not_game_series"] += 1
+            continue
+        if m.get("result") in ("yes", "no"):
+            stages["already_settled"] += 1
+            continue
+        yes_ask = m.get("yes_ask")
+        if yes_ask is None:
+            stages["missing_yes_ask"] += 1
+            continue
+        if float(yes_ask) > max_yes:
+            stages["above_longshot_max"] += 1
+            continue
+        # Depth gate: NO-ask size == YES-bid size (complementary books).
+        no_depth = m.get("no_ask_size")
+        if no_depth is None or float(no_depth) < min_depth:
+            stages["no_depth_below_min"] += 1
+            continue
+        h2c = hours_to_close(m.get("close_time"))
+        if h2c is None:
+            stages["close_time_unknown"] += 1
+            continue
+        if h2c < MIN_HOURS_TO_CLOSE:
+            stages["under_2h_to_close"] += 1
+            continue
+        no_ask = m.get("no_ask")
+        if no_ask is None:
+            stages["missing_yes_ask"] += 1
+            continue
+        dp, th, ta = ticker_teams(ticker)
+        if not th or not ta:
+            stages["not_game_series"] += 1
+            continue
+        est = estimate_game(th, ta, results)
+        if est.get("disagreement_pp") is None:
+            stages["estimators_unavailable"] += 1
+            continue
+        if est["disagreement_pp"] > max_dis:
+            stages["disagreement_above_max"] += 1
+            continue
+        p_fair = est["blend"]["p"]
+        edge_gross = (1.0 - p_fair) - float(no_ask)
+        fee_per_ct = kalshi_taker_fee(1, float(no_ask))
+        edge_net = edge_gross - fee_per_ct
+        edge_used = edge_net if edge_is_net else edge_gross
+        if edge_used * 100 < min_edge:
+            stages["edge_below_min"] += 1
+            continue
+        count = h4_size(est["disagreement_pp"], base_size)
+        if count <= 0:
+            stages["h4_size_zero"] += 1
+            continue
+        stages["signal"] += 1
+        out.append({
+            "pick_id": f"P-{uuid.uuid4().hex[:12]}",
+            "strategy": strategy_id,
+            "prereg_file": prereg.get("_file", ""),
+            "ticker": ticker,
+            "action": "buy", "side": "no",
+            "price_cents": int(round(float(no_ask) * 100)),
+            "count": count,
+            "yes_ask": yes_ask, "no_ask": no_ask,
+            "no_ask_depth": no_depth,
+            "hours_to_close": round(h2c, 2),
+            "p_fair_yes": p_fair,
+            "edge_cents": round(edge_used * 100, 2),
+            "edge_gross_cents": round(edge_gross * 100, 2),
+            "edge_net_of_fee_cents": round(edge_net * 100, 2),
+            "edge_is_net_of_fee": edge_is_net,
+            "fee_per_contract_cents": round(fee_per_ct * 100, 4),
+            "h4_size_note": (f"full ({count})" if count == base_size
+                             else f"half-floor ({count} of {base_size})"),
+            "estimators": est,
+            "created_at": utcnow(),
+        })
+    return out, stages
+
+
+def longshot_signals(prunes: dict, results: list[dict],
+                     snapshot: dict) -> tuple[list[dict], dict]:
+    """Generate signals for every frozen snapshot-evaluable strategy (H1, H1b)."""
+    diag: dict[str, Any] = {"gates": [], "blocked_reasons": [],
+                            "strategy_stages": {}, "strategy_status": {}}
     snap_age = age_minutes(snapshot.get("generated_at", ""))
     ok = snap_age is not None and snap_age <= KALSHI_SNAPSHOT_MAX_AGE_MIN
     diag["gates"].append({"gate": "freshness_kalshi", "pass": ok,
@@ -285,69 +471,78 @@ def h1_signals(client: KalshiClient, prunes: dict, results: list[dict],
     if not ok_r:
         diag["blocked_reasons"].append("freshness_nba_results")
 
-    h1 = prunes.get("H1")
-    if not h1:
-        diag["blocked_reasons"].append("prereg_H1_missing_or_tampered")
-        diag["gates"].append({"gate": "prereg_frozen", "pass": False,
-                              "detail": "H1 pre-registration unavailable"})
-        return [], diag
-    diag["gates"].append({"gate": "prereg_frozen", "pass": True,
-                          "detail": "H1 hash verified against REGISTER.json"})
+    markets = snapshot.get("markets") or []
+    game_markets = [m for m in markets
+                    if (m.get("ticker") or "").upper().startswith("KXNBAGAME")]
+    diag["gates"].append({
+        "gate": "universe_present", "pass": bool(game_markets),
+        "detail": f"{len(game_markets)} open KXNBAGAME market(s) in snapshot "
+                  f"(snapshot markets={len(markets)}); "
+                  + ("strategy universe present" if game_markets else
+                     "STRATEGY UNIVERSE EMPTY — kalshi_sync series-scoped "
+                     "capture did not return game markets (see "
+                     "data/kalshi/latest_snapshot.json .capture)")})
+    if not game_markets:
+        diag["blocked_reasons"].append("universe_empty_no_game_markets")
 
     signals: list[dict] = []
-    if diag["blocked_reasons"]:
-        return signals, diag
-
-    thr = h1["thresholds"]
-    markets = snapshot.get("markets") or []
-    for m in markets:
-        ticker = m.get("ticker") or ""
-        if not ticker.upper().startswith("KXNBAGAME"):
+    for sid in SNAPSHOT_ONLY_STRATEGIES:
+        prereg = prunes.get(sid)
+        if not prereg:
+            diag["blocked_reasons"].append(f"prereg_{sid}_missing_or_tampered")
+            diag["gates"].append({"gate": f"prereg_frozen_{sid}", "pass": False,
+                                  "detail": f"{sid} pre-registration unavailable"})
             continue
-        if m.get("result") in ("yes", "no"):
+        prereg["_file"] = PREREG_FILES.get(sid, "")
+        diag["gates"].append({"gate": f"prereg_frozen_{sid}", "pass": True,
+                              "detail": f"{sid} hash verified against REGISTER.json"})
+        # Stale inputs or a missing register block execution outright. An EMPTY
+        # universe does not: evaluating it still produces the stage counts that
+        # explain exactly where the candidates disappeared.
+        hard = [b for b in diag["blocked_reasons"]
+                if b in ("freshness_kalshi", "freshness_nba_results")
+                or b.startswith("prereg_")]
+        if hard:
+            diag["strategy_status"][sid] = {
+                "evaluable": False, "blocked_reasons": list(hard)}
             continue
-        yes_ask = m.get("yes_ask")
-        if yes_ask is None or float(yes_ask) > thr["longshot_max_yes_price"]:
-            continue
-        # Depth gate: NO-ask size == YES-bid size (complementary books).
-        no_depth = m.get("no_ask_size")
-        if no_depth is None or float(no_depth) < thr["min_no_depth"]:
-            continue
-        dp, th, ta = ticker_teams(ticker)
-        if not th or not ta:
-            continue
-        est = estimate_game(th, ta, results)
-        if est.get("disagreement_pp") is None:
+        sigs, stages = evaluate_longshot(sid, prereg, markets, results)
+        diag["strategy_stages"][sid] = stages
+        # Estimator availability is a hard gate for every strategy: if E1/E2
+        # cannot be computed the pick must not be published (never guess).
+        if stages.get("estimators_unavailable", 0) == len(game_markets) \
+                and game_markets:
             diag["blocked_reasons"].append("estimators_unavailable")
             diag["gates"].append({"gate": "estimators_available", "pass": False,
-                                  "detail": est.get("headline", "")})
-            return [], diag
-        if est["disagreement_pp"] > thr["max_estimator_disagreement_pp"]:
-            continue  # H4 gate: disagreement too large => no trade
-        p_fair = est["blend"]["p"]
-        no_ask = m.get("no_ask")
-        if no_ask is None:
-            continue
-        edge = (1.0 - p_fair) - float(no_ask)
-        if edge * 100 < thr["min_edge_vs_model_cents"]:
-            continue
-        signals.append({
-            "pick_id": f"P-{uuid.uuid4().hex[:12]}",
-            "strategy": "H1",
-            "prereg_file": "strategies/prereg/H1_fav_longshot.json",
-            "ticker": ticker,
-            "action": "buy", "side": "no",
-            "price_cents": int(round(float(no_ask) * 100)),
-            "count": h1["signal"]["size_contracts"],
-            "yes_ask": yes_ask, "no_ask": no_ask,
-            "no_ask_depth": no_depth,
-            "p_fair_yes": p_fair, "edge_cents": round(edge * 100, 2),
-            "estimators": est,
-            "created_at": utcnow(),
-        })
-    diag["gates"].append({"gate": "disagreement_gate", "pass": True,
-                          "detail": f"applied <= {thr['max_estimator_disagreement_pp']}pp "
-                                    f"to {len(signals)} candidate(s)"})
+                                  "detail": "E1/E2 unavailable for every game market"})
+        signals.extend(sigs)
+        diag["strategy_status"][sid] = {
+            "evaluable": True, "signals": len(sigs),
+            "prereg_file": prereg["_file"],
+            "stages": stages,
+        }
+
+    # Frozen strategies that exist but cannot be evaluated right now — report
+    # them explicitly so nothing preregistered is silently ignored.
+    for sid, reasons in BLOCKED_STRATEGIES.items():
+        present = sid in prunes
+        diag["strategy_status"][sid] = {
+            "evaluable": False,
+            "prereg_frozen": present,
+            "blocked_reasons": reasons,
+            "note": ("pre-registration verified; execution blocked upstream"
+                     if present else "pre-registration not loaded"),
+        }
+
+    dis_max = max((float((prunes.get(s) or {}).get("thresholds", {})
+                         .get("max_estimator_disagreement_pp", 8))
+                   for s in SNAPSHOT_ONLY_STRATEGIES if s in prunes), default=8)
+    diag["gates"].append({
+        "gate": "disagreement_gate", "pass": True,
+        "detail": f"H4 sizing applied (<=4pp full / 4-8pp half / >8pp none, "
+                  f"cap {dis_max}pp) to {len(signals)} candidate(s) across "
+                  f"{len([s for s in SNAPSHOT_ONLY_STRATEGIES if s in prunes])} "
+                  f"evaluable strategy(ies)"})
     return signals, diag
 
 
@@ -381,17 +576,23 @@ def main() -> int:
         entries = verify_ledger()[0]
 
     # ---- equity ----
+    # Accounting: an open position pays cost + fee now; a settled position
+    # contributes (gross pnl - fee), where gross pnl already nets out cost
+    # (pnl = payout - cost). Non-position records (order_failed / recorded
+    # only) are excluded so they can never inflate or deflate the bankroll.
     cash = START_PAPER_CASH_CENTS
     for tr in trades:
-        if tr["status"] in ("open", "pending_official", "settled",
-                            "settled_with_crosscheck_flag"):
-            if tr.get("pnl_cents") is None:
-                cash -= tr["price_cents"] * tr["count"]
-            else:
-                cash += tr["price_cents"] * tr["count"] + tr["pnl_cents"]
-    open_cost = sum(tr["price_cents"] * tr["count"] for tr in trades
-                    if tr.get("pnl_cents") is None and tr.get("status") in
-                    ("open", "pending_official", "order_placed"))
+        if tr.get("status") in NON_POSITION_STATUSES:
+            continue
+        fee = float(tr.get("fee_cents") or 0.0)
+        if tr.get("pnl_cents") is None:
+            cash -= tr["price_cents"] * tr["count"] + fee
+        else:
+            cash += tr["pnl_cents"] - fee
+    open_cost = sum(tr["price_cents"] * tr["count"] + float(tr.get("fee_cents") or 0.0)
+                    for tr in trades
+                    if tr.get("pnl_cents") is None
+                    and tr.get("status") in POSITION_STATUSES)
     account_balance = None
     try:
         bal, _ = client.get_balance()
@@ -400,16 +601,32 @@ def main() -> int:
         account_balance = {"error": str(exc)[:200]}
 
     # ---- signals + orders ----
-    signals, diag = h1_signals(client, prunes, results, snapshot)
+    signals, diag = longshot_signals(prunes, results, snapshot)
+    auth_available = client.private_key is not None
+    diag["gates"].append({
+        "gate": "auth_mode", "pass": True,
+        "detail": ("Ed25519 key present — signed demo orders will be placed"
+                   if auth_available else
+                   "UNSIGNED: KALSHI_PRIVATE_KEY is empty (key material removed "
+                   "from the public repo in PR #62; rotation is operator-"
+                   "required). Portfolio routes return HTTP 401, so no order "
+                   "is sent; fills are SIMULATED at the quoted ask and "
+                   "labelled fill_mode=simulated_at_quoted_ask.")})
+    diag["execution"] = {"auth_available": auth_available,
+                         "auto_place": auto_place,
+                         "mode": ("signed_demo_order" if auth_available
+                                  else "simulated_fill_unsigned")}
     placed = []
     for sig in signals:
         if len(placed) >= max_trades:
             break
-        cost = sig["price_cents"] * min(sig["count"], max_per_trade)
+        sig["count"] = min(sig["count"], max_per_trade)
+        fee_cents = round(kalshi_taker_fee(sig["count"],
+                                           sig["price_cents"] / 100.0) * 100, 4)
+        cost = sig["price_cents"] * sig["count"] + fee_cents
         if open_cost + cost > max_exposure:
             diag["blocked_reasons"].append("max_open_exposure")
             break
-        sig["count"] = min(sig["count"], max_per_trade)
         # PRE-TIP: hash the pick into the ledger BEFORE any order.
         h = append_ledger({"seq": len(entries) + 1, "ts": utcnow(),
                            "kind": "pick_pre_tip", "pick_id": sig["pick_id"],
@@ -420,21 +637,37 @@ def main() -> int:
         entries = verify_ledger()[0]
         sig["ledger_hash"] = h
         rec = dict(sig)
-        if auto_place:
+        rec["fee_cents"] = fee_cents
+        if auto_place and auth_available:
             try:
                 order, prov = client.create_order(
                     ticker=sig["ticker"], action="buy", side=sig["side"],
                     count=sig["count"], price=sig["price_cents"],
                     order_type="limit", client_order_id=sig["pick_id"])
                 rec["status"] = "order_placed"
+                rec["fill_mode"] = "signed_demo_order"
                 rec["order_response"] = order
                 rec["order_http_status"] = prov.status
             except KalshiHTTPError as exc:
                 rec["status"] = "order_failed"
+                rec["fill_mode"] = None
                 rec["order_error"] = str(exc)[:300]
             time.sleep(0.4)
+        elif auto_place:
+            # Unsigned mode: the strategy must still be TESTED end to end, so a
+            # fill is simulated against the live quoted ask. Clearly labelled —
+            # this is a paper fill, never an exchange order.
+            rec["status"] = "simulated_fill"
+            rec["fill_mode"] = "simulated_at_quoted_ask"
+            rec["auth_mode"] = "unsigned"
+            rec["simulated"] = True
+            rec["filled_at"] = utcnow()
+            rec["fill_price_cents"] = sig["price_cents"]
+            diag["execution"]["simulated_fills"] = \
+                diag["execution"].get("simulated_fills", 0) + 1
         else:
             rec["status"] = "recorded_not_placed (auto_place off)"
+            rec["fill_mode"] = None
         placed.append(rec)
         open_cost += cost
 
@@ -443,27 +676,45 @@ def main() -> int:
     # ---- outputs ----
     with open(f"{OUT_DIR}/trades.json", "w", encoding="utf-8") as fh:
         json.dump({"generated_at": utcnow(), "mode": "demo/simulated",
+                   "execution_mode": diag["execution"]["mode"],
                    "trades": trades}, fh, indent=1)
     with open(f"{OUT_DIR}/signals.json", "w", encoding="utf-8") as fh:
         json.dump({"generated_at": utcnow(), "signals": signals,
                    "gates": diag}, fh, indent=1)
-    realized = sum(t.get("pnl_cents") or 0 for t in trades)
+    realized_gross = sum(t.get("pnl_cents") or 0 for t in trades
+                         if t.get("pnl_cents") is not None)
+    realized_fees = sum(float(t.get("fee_cents") or 0) for t in trades
+                        if t.get("pnl_cents") is not None)
+    realized_net = round(realized_gross - realized_fees, 4)
     with open(f"{OUT_DIR}/equity.json", "w", encoding="utf-8") as fh:
         json.dump({"generated_at": utcnow(),
                    "paper_start_cash_cents": START_PAPER_CASH_CENTS,
                    "paper_cash_cents": cash,
-                   "realized_pnl_cents": realized,
+                   "realized_pnl_cents": realized_gross,
+                   "realized_fees_cents": realized_fees,
+                   "realized_net_pnl_cents": realized_net,
                    "open_exposure_cents": open_cost,
-                   "open_picks": sum(1 for t in trades if t.get("pnl_cents") is None
-                                     and t.get("status") in ("open", "pending_official",
-                                                             "order_placed")),
-                   "settled_picks": sum(1 for t in trades if t.get("pnl_cents") is not None),
+                   "open_picks": sum(1 for t in trades
+                                     if t.get("pnl_cents") is None
+                                     and t.get("status") in POSITION_STATUSES),
+                   "settled_picks": sum(1 for t in trades
+                                        if t.get("pnl_cents") is not None),
+                   "signed_order_picks": sum(
+                       1 for t in trades if t.get("fill_mode") == "signed_demo_order"),
+                   "simulated_fill_picks": sum(
+                       1 for t in trades if t.get("fill_mode") ==
+                       "simulated_at_quoted_ask"),
+                   "execution_mode": diag["execution"]["mode"],
                    "kalshi_demo_balance": account_balance,
                    "note": "paper cash is simulated; kalshi_demo_balance is the "
-                           "real demo-account API value when reachable"}, fh, indent=1)
+                           "real demo-account API value when reachable; "
+                           "net pnl = gross pnl - Kalshi taker fees "
+                           "(src/market.py, fee schedule 2026-07-07)"}, fh, indent=1)
 
     print(f"signals={len(signals)} placed={len(placed)} settled={len(new_setts)} "
-          f"open_exposure={open_cost}c cash={cash}c")
+          f"open_exposure={open_cost}c cash={cash}c mode={diag['execution']['mode']}")
+    for sid, st in sorted(diag.get("strategy_stages", {}).items()):
+        print(f"  stages[{sid}] " + " ".join(f"{k}={v}" for k, v in st.items()))
     if diag["blocked_reasons"]:
         print("blocked:", sorted(set(diag["blocked_reasons"])))
     return 0
