@@ -3,12 +3,12 @@
   "url": "derived",
   "method": "DERIVE",
   "status": 200,
-  "retrieved_at": "2026-12-16T07:05:10Z",
+  "retrieved_at": "2026-12-16T07:19:32Z",
   "response_sha256": "",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
-  "generated_at": "2026-12-16T07:05:10Z",
+  "generated_at": "2026-12-16T07:19:32Z",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
   "open_event_count": 4000,
   "nba_event_count": 11,
@@ -666,7 +666,21 @@
    }
   ],
   "portfolio": {
-   "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio -> HTTP 404: 404 page not found"
+   "balance": {
+    "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
+   },
+   "positions": {
+    "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
+   },
+   "orders": {
+    "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
+   },
+   "fills": {
+    "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
+   },
+   "settlements": {
+    "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/settlements -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
+   }
   },
   "errors": [
    "trades KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/trades -> HTTP 404: 404 page not found",
@@ -709,11 +723,12 @@
    "trades KXNBASPREAD-26DEC16SASTOR-SAS24: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS24/trades -> HTTP 404: 404 page not found",
    "trades KXNBASPREAD-26DEC16SASTOR-SAS22: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS22/trades -> HTTP 404: 404 page not found",
    "trades KXNBASPREAD-26DEC16SASTOR-SAS20: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC16SASTOR-SAS20/trades -> HTTP 404: 404 page not found",
-   "portfolio: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio -> HTTP 404: 404 page not found",
-   "positions: GET https://external-api.demo.kalshi.co/trade-api/v2/positions -> HTTP 404: 404 page not found",
-   "orders: GET https://external-api.demo.kalshi.co/trade-api/v2/orders -> HTTP 404: 404 page not found",
-   "trades: GET https://external-api.demo.kalshi.co/trade-api/v2/trades -> HTTP 404: 404 page not found"
+   "balance: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}",
+   "positions: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}",
+   "orders: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}",
+   "fills: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}",
+   "settlements: GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/settlements -> HTTP 401: {\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
   ],
-  "elapsed_s": 39.5
+  "elapsed_s": 44.0
  }
 }
