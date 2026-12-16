@@ -6,8 +6,8 @@
       "severity": "CRITICAL",
       "category": "Security / Credentials",
       "title": "Rotate Kalshi Demo Ed25519 API key shared in chat",
-      "detail": "User pasted Kalshi Demo API Key ID (6a77cab2-a10a-41ff-a364-14c9a32fee8d) and private key in chat. The private key is NOT written anywhere in this public repo (isPrivate: false), git history, PR text, or logs. All code loads credentials strictly from KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY / KALSHI_PRIVATE_KEY_PATH.",
-      "resolution_action": "Rotate/delete the exposed demo key in Kalshi Profile Settings and store the replacement in GitHub Actions Secrets (and optional Vercel Env Vars).",
+      "detail": "The demo private key pasted in chat was also committed in an earlier public Git commit; prior session records report a successful authenticated demo-balance request. The current working tree no longer contains the private-key value, but Git history remains exposed and rotation/revocation is unverified. This session removed the tracked credential fallback. The GitHub integration returned HTTP 403 when listing Actions secrets, so replacement-secret availability is unknown.",
+      "resolution_action": "Revoke/rotate the exposed demo key and configure replacement credentials only in GitHub Actions Secrets. Do not restore the old key or commit any credential file. The paper runner fails closed without the complete rotated credential pair.",
       "source_url": "https://docs.kalshi.com/getting_started/api_keys",
       "status": "OPEN_ACTION_REQUIRED"
     },
