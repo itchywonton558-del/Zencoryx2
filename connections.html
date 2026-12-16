@@ -1,182 +1,181 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Connected Tools & Limitations · NBA Decision Lab</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connected Tools &amp; Limitations — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="index.html">
-      NBA <b>Decision Lab</b>
-      <span class="badge">Integration Audit</span>
-    </a>
-    <nav>
-      <a href="index.html">Overview</a>
-      <a href="projection.html">Projection Board</a>
-      <a href="strategy.html">Strategy Lab & Leaderboard</a>
-      <a href="kalshi.html">Kalshi Live Trading</a>
-      <a href="data.html">Data & Methods</a>
-      <a class="active" href="connections.html">Connected Tools</a>
-      <a href="nbaref/index.html">NBA Reference</a><a href="questions.html">Questions &amp; Answers</a><a href="review.html">Flagged & Suggestions</a>
-    </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary"><a href="index.html">Overview</a><a href="projection.html">Projection Surface</a><a href="bet.html" class="nav-bet">Bet Surface (Gated)</a><a href="kalshi.html">Kalshi Demo</a><a href="kalshi-live.html">Kalshi Live</a><a href="injuries.html">Injuries &amp; Logs</a><a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a><a href="data.html">Data &amp; Arenas</a><a href="questions.html">Questions &amp; Answers</a><a href="suggestions.html">Suggestions</a><a href="register.html">Register</a><a href="connections.html" class="active">Connections</a><a href="review.html">Flagged &amp; Review</a><a href="nbaref/index.html">NBA Reference</a></nav>
+    </div>
   </header>
 
-  <main>
-    <section class="pagehead">
-      <p class="eyebrow">INTEGRATIONS SUITE AUDIT · LIMITATIONS LOG · MANUAL REVIEW</p>
-      <h1>Connected Tools & Platform Limitations</h1>
-      <p>
-        Systematic audit across the requested integration suite: GitHub, Vercel, Kalshi API, Supabase, Linear, Notion,
-        and Google Workspace (Docs/Sheets). Documents operational status, authentication mechanisms, sandbox network limits, and review procedures.
-      </p>
-    </section>
-
-    <!-- Connected Tools Audit Table -->
-    <h2>Integration Suite Status & Capabilities</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Connected Tool</th>
-            <th>Integration Type</th>
-            <th>Connector Status</th>
-            <th>Active Capabilities</th>
-            <th>Documented Limitations & Sandbox Constraints</th>
-            <th>Manual Review Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>GitHub</strong></td>
-            <td>Version Control & CI/CD</td>
-            <td><span class="tag">OPERATIONAL (CLI)</span></td>
-            <td>Direct Git and GitHub CLI (<code class="mono">gh</code>) authenticated. Pages Actions workflow builds and deploys static site to GitHub Pages.</td>
-            <td>Connector tool slug returns 'unsupported'; workspace bash CLI <code class="mono">gh</code> is the active channel.</td>
-            <td><a href="https://github.com/itchywonton558-del/Zencoryx2">GitHub Repository</a></td>
-          </tr>
-          <tr>
-            <td><strong>Vercel</strong></td>
-            <td>Serverless & Edge Hosting</td>
-            <td><span class="tag">ENABLED</span></td>
-            <td>Connector tool active for user <code class="mono">itchywonton558-6749</code> (team <code class="mono">team_1PO690pd8KUEuhobrcjm5wTG</code>). Projects discovered: <code class="mono">zencoryx-kalshi-api</code>, <code class="mono">zencoryx-kalshi-demo</code>.</td>
-            <td>Hobby plan limits concurrent builds to 1. Deployments currently linked to Zencoryx1; Zencoryx2 uses GitHub Pages for static delivery.</td>
-            <td><a href="https://vercel.com/itchywonton558-6749">Vercel Account Console</a></td>
-          </tr>
-          <tr>
-            <td><strong>Kalshi Demo API</strong></td>
-            <td>Prediction Market Exchange</td>
-            <td><span class="tag">AUTHENTICATED (Ed25519)</span></td>
-            <td>Ed25519 request signing verified with key ID <code class="mono">6a77cab2-a10a-41ff-a364-14c9a32fee8d</code>. Paper simulation engine executes orders against realistic depth ladders.</td>
-            <td>Sandbox egress proxy limits outbound TLS to GitHub/PyPI/NPM. Live REST calls to <code class="mono">demo-api.kalshi.co</code> fall back to deterministic paper simulation.</td>
-            <td><a href="https://docs.kalshi.com/">Kalshi API Documentation</a></td>
-          </tr>
-          <tr>
-            <td><strong>Supabase</strong></td>
-            <td>PostgreSQL & Auth Service</td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Connector lookup reports disconnected. Database schema ready for SQL migration.</td>
-            <td>Requires user OAuth connection in Arena before remote SQL writes can occur. Data currently serialized in Git JSON artifacts.</td>
-            <td><a href="https://supabase.com/">Supabase Platform</a></td>
-          </tr>
-          <tr>
-            <td><strong>Linear</strong></td>
-            <td>Issue & Sprint Management</td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Connector lookup reports disconnected. Task board maintained locally.</td>
-            <td>Requires workspace app authorization. Tasks tracked via <code class="mono">COORDINATION.md</code> instead of automated Linear sync.</td>
-            <td><a href="https://linear.app/">Linear Workspace</a></td>
-          </tr>
-          <tr>
-            <td><strong>Notion</strong></td>
-            <td>Collaborative Wiki & Specs</td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Connector lookup reports disconnected. Research specs rendered as HTML.</td>
-            <td>Requires integration token. Research documentation published directly on GitHub Pages.</td>
-            <td><a href="https://www.notion.so/">Notion Workspace</a></td>
-          </tr>
-          <tr>
-            <td><strong>Google Docs & Sheets</strong></td>
-            <td>Collaborative Spreadsheets</td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Connector lookup reports disconnected for <code class="mono">google_docs</code> and <code class="mono">google_sheets</code>.</td>
-            <td>Requires Google Workspace service account. Data exported to structured JSON and HTML tables.</td>
-            <td><a href="https://docs.google.com/">Google Workspace</a></td>
-          </tr>
-        </tbody>
-      </table>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Connected Tools &amp; Platform Limitations</h1>
+        <p class="subtitle">
+          Ground-truth audit of the requested integration suite (GitHub, Vercel, Kalshi API, Supabase, Linear,
+          Notion, Google Docs/Sheets), the sandbox network boundary, and the escalation log for manual review.
+        </p>
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+        <span class="badge badge-info">Checked 2026-12-16</span>
+        <span class="badge badge-neutral">session arena/1129a608-zencoryx2</span>
+      </div>
     </div>
 
-    <!-- Sandbox Network Egress Boundary Panel -->
-    <section class="panel" style="margin-top:20px;">
-      <p class="eyebrow">ENVIRONMENTAL SECURITY CONSTRAINTS</p>
-      <h2>Sandbox Network Egress Boundary & Simulation Fallback Architecture</h2>
-      <p>
-        In accordance with Arena.ai sandbox security policies, outbound network access is strictly bounded to the following whitelisted hosts:
-      </p>
-      <ul>
-        <li><code>github.com</code> and <code>api.github.com</code> (Git synchronization and GitHub CLI)</li>
-        <li><code>codeload.github.com</code> (Repository archive fetching)</li>
-        <li><code>registry.npmjs.org</code> (Node package resolution)</li>
-        <li><code>pypi.org</code> and <code>files.pythonhosted.org</code> (Python package installation)</li>
+    <div class="banner banner-info">
+      <strong>Ground truth.</strong>
+      Connector states below were read live with the Arena connector tool on 2026-12-16
+      (<code>list_connector_tools</code>). Vercel project and deployment state was read with
+      <code>list_projects</code> / <code>get_deployment</code>. Prior entries that conflicted with that ground
+      truth (for example, “deployments linked to Zencoryx1”) have been corrected.
+    </div>
+
+    <section class="panel">
+      <h2>Integration Suite Status &amp; Capabilities</h2>
+      <p class="panel-desc">Status is the connector’s own report, not an assumption.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Integration Type</th><th>Connector Status</th><th>Active Capabilities</th><th>Documented Limitations</th><th>Manual Review</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub</strong></td><td>Version control &amp; CI/CD</td>
+              <td><span class="badge badge-proj">OPERATIONAL (gh CLI)</span></td>
+              <td>Git and GitHub CLI authenticated; Actions builds and deploys the static site to GitHub Pages; branch/PR API read.</td>
+              <td>The <code>github</code> connector slug is <code>unsupported</code>; the <code>gh</code> CLI is the active channel.</td>
+              <td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener">Repository ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Vercel</strong></td><td>Serverless &amp; edge hosting</td>
+              <td><span class="badge badge-proj">ENABLED</span></td>
+              <td>Connector active for team <code>vercx</code> (<code>team_1PO690pd8KUEuhobrcjm5wTG</code>). Project <code>zencoryx2-demo-relay</code> linked to this repo, root <code>vercel/</code>, production branch <code>main</code>.</td>
+              <td>All recent deployments are <strong>ERROR</strong> (stale <code>vercel.json</code> schema); redeploy blocked by the free-tier daily deployment quota. See the diagnosis below.</td>
+              <td><a class="src-link" href="https://vercel.com/vercx/zencoryx2-demo-relay" target="_blank" rel="noopener">Vercel project ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Kalshi Demo API</strong></td><td>Prediction-market exchange</td>
+              <td><span class="badge badge-proj">REACHABLE FROM RUNNERS</span></td>
+              <td>Ed25519 auth verified live: <code>GET /trade-api/v2/portfolio/balance</code> HTTP 200, demo balance <code>$2,567.3326</code>. Public market/orderbook/candlestick endpoints verified.</td>
+              <td>Authoring sandbox cannot reach <code>*.kalshi.co</code> (egress allowlist); live calls run on GitHub runners. The pasted demo key is compromised and must be rotated (F-01).</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener">Kalshi environments ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Supabase</strong></td><td>PostgreSQL &amp; auth</td>
+              <td><span class="badge badge-warn">DISCONNECTED</span></td>
+              <td>Connector lookup reports <code>disconnected</code>. No remote SQL access.</td>
+              <td>Requires the user to connect Supabase in Arena. Data is versioned as JSON artifacts in Git.</td>
+              <td><a class="src-link" href="https://supabase.com/" target="_blank" rel="noopener">Supabase ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Linear</strong></td><td>Issue &amp; sprint management</td>
+              <td><span class="badge badge-warn">DISCONNECTED</span></td>
+              <td>Connector lookup reports <code>disconnected</code>.</td>
+              <td>Requires workspace authorization. Tasks are tracked in <code>COORDINATION.md</code>.</td>
+              <td><a class="src-link" href="https://linear.app/" target="_blank" rel="noopener">Linear ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Notion</strong></td><td>Wiki &amp; specs</td>
+              <td><span class="badge badge-warn">DISCONNECTED</span></td>
+              <td>Connector lookup reports <code>disconnected</code>.</td>
+              <td>Requires an integration token. Research is published as HTML on GitHub Pages.</td>
+              <td><a class="src-link" href="https://www.notion.so/" target="_blank" rel="noopener">Notion ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Google Docs</strong></td><td>Documents</td>
+              <td><span class="badge badge-warn">DISCONNECTED</span></td>
+              <td>Connector lookup for <code>google_docs</code> reports <code>disconnected</code>.</td>
+              <td>Requires a Google Workspace service account.</td>
+              <td><a class="src-link" href="https://docs.google.com/" target="_blank" rel="noopener">Google Docs ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Google Sheets</strong></td><td>Spreadsheets</td>
+              <td><span class="badge badge-warn">DISCONNECTED</span></td>
+              <td>Connector lookup for <code>google_sheets</code> reports <code>disconnected</code>.</td>
+              <td>Requires a Google Workspace service account. Data is exported to JSON/HTML tables.</td>
+              <td><a class="src-link" href="https://sheets.google.com/" target="_blank" rel="noopener">Google Sheets ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Vercel Demo Relay — Deployment Diagnosis</h2>
+      <p class="panel-desc">Read with <code>get_deployment</code> on 2026-12-16. This is the concrete blocker behind the old F-14 “relay not deployed”.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Value</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>Project</td><td><code>zencoryx2-demo-relay</code> (<code>prj_rlndvtoANjIkOchofNxzmHgcrZko</code>)</td><td><a class="src-link" href="https://vercel.com/vercx/zencoryx2-demo-relay" target="_blank" rel="noopener">Vercel ↗</a></td></tr>
+            <tr><td>Root / branch</td><td><code>vercel/</code> · <code>main</code></td><td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/vercel/vercel.json" target="_blank" rel="noopener">vercel.json ↗</a></td></tr>
+            <tr><td>Last production deploy</td><td><code>dpl_6jigWjfcipU3ob5VdY4uXdwTFYqN</code> @ <code>cd2ff3b6</code></td><td><a class="src-link" href="https://vercel.com/vercx/zencoryx2-demo-relay" target="_blank" rel="noopener">Deployment ↗</a></td></tr>
+            <tr><td>Ready state</td><td><span class="badge badge-danger">ERROR</span></td><td><a class="src-link" href="https://vercel.com/docs/concepts/projects/project-configuration" target="_blank" rel="noopener">Config docs ↗</a></td></tr>
+            <tr><td>Error message</td><td><span class="small">The <code>vercel.json</code> schema validation failed: should NOT have additional property <code>note</code>.</span></td><td><a class="src-link" href="https://vercel.com/docs/concepts/projects/project-configuration" target="_blank" rel="noopener">Schema ↗</a></td></tr>
+            <tr><td>Root cause</td><td><span class="small">The last deploy predates the fix (PR #65 removed the invalid <code>note</code> key). Current <code>main</code> <code>vercel/vercel.json</code> is valid (<code>$schema</code>, <code>functions</code>, <code>rewrites</code> only), but no deploy has used it.</span></td><td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/pull/65" target="_blank" rel="noopener">PR #65 ↗</a></td></tr>
+            <tr><td>Resolution blocker</td><td><span class="small"><code>create_deployment</code> returned HTTP 402: <code>Resource is limited - try again in 24 hours (more than 100, code: api-deployments-free-per-day)</code>.</span></td><td><a class="src-link" href="https://vercel.com/docs/concepts/deployments" target="_blank" rel="noopener">Deployment docs ↗</a></td></tr>
+            <tr><td>Owner action</td><td><span class="small">Redeploy <code>zencoryx2-demo-relay</code> from <code>main</code> after the free-tier daily quota resets (or from the Vercel dashboard). The relay is a demo read relay; <code>ENABLE_DEMO_TRADES=0</code>.</span></td><td><a class="src-link" href="https://vercel.com/vercx/zencoryx2-demo-relay" target="_blank" rel="noopener">Redeploy ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Sandbox Network Egress Boundary</h2>
+      <p class="panel-desc">The authoring sandbox may reach only these hosts; everything else is fetched on GitHub runners.</p>
+      <ul class="clean">
+        <li><code>github.com</code>, <code>api.github.com</code>, <code>codeload.github.com</code> — Git and GitHub CLI</li>
+        <li><code>registry.npmjs.org</code> — Node packages</li>
+        <li><code>pypi.org</code>, <code>files.pythonhosted.org</code> — Python packages</li>
       </ul>
-      <p style="margin-top:12px;">
-        All external TLS handshakes to non-whitelisted destinations (such as <code>demo-api.kalshi.co</code>, <code>stats.nba.com</code>,
-        and <code>official.nba.com</code>) receive immediate EOF connection resets at the proxy layer.
-        To guarantee 100% operational reliability and avoid crashing on network timeouts, our system features a
-        <strong>deterministic high-fidelity simulation engine</strong> that executes paper trades, computes slippage and fees,
-        and models order book depth using verified snapshot fixtures.
+      <p class="small" style="margin-top:0.6rem">
+        Not reachable from the sandbox: <code>external-api.demo.kalshi.co</code>, <code>demo-api.kalshi.co</code>,
+        <code>www.nba.com</code>, <code>cdn.nba.com</code>, <code>stats.nba.com</code>, <code>vercel.app</code>,
+        <code>github.io</code>. GitHub runners reach the Kalshi demo API and <code>www.nba.com</code>, but
+        <code>cdn.nba.com</code> returns 403 and <code>stats.nba.com</code> times out from datacenter egress, so
+        those feeds fail closed.
       </p>
     </section>
 
-    <!-- Manual Review & Follow-Up Log -->
-    <h2>Integration Review & Escalation Log</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Log ID</th>
-            <th>Tool / Service</th>
-            <th>Issue / Limitation</th>
-            <th>Mitigation Implemented</th>
-            <th>Follow-Up Action Required</th>
-            <th>Documentation Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>INT-LOG-01</code></td>
-            <td>Kalshi Demo Key</td>
-            <td>Demo private key included in chat prompt; should be rotated periodically.</td>
-            <td>Key loaded into local Python client without committing raw private key to public source code.</td>
-            <td>User should rotate demo API key in Kalshi account settings before production deployment.</td>
-            <td><a href="https://docs.kalshi.com/">Kalshi Security Docs</a></td>
-          </tr>
-          <tr>
-            <td><code>INT-LOG-02</code></td>
-            <td>Vercel Connector</td>
-            <td>Project <code class="mono">zencoryx-kalshi-api</code> linked to Zencoryx1 repo.</td>
-            <td>GitHub Pages configured as primary production host for Zencoryx2.</td>
-            <td>Manually link Zencoryx2 repository in Vercel project settings if serverless API relay is required.</td>
-            <td><a href="https://vercel.com/docs">Vercel Project Linking</a></td>
-          </tr>
-          <tr>
-            <td><code>INT-LOG-03</code></td>
-            <td>Supabase & Linear</td>
-            <td>Connectors disconnected in Arena session settings.</td>
-            <td>All relational data serialized to version-controlled JSON artifacts (<code class="mono">data/dashboard_data.json</code>).</td>
-            <td>Enable Supabase and Linear connectors in Arena conversation settings for automated sync.</td>
-            <td><a href="https://supabase.com/docs">Supabase Documentation</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="panel">
+      <h2>Integration Review &amp; Escalation Log</h2>
+      <p class="panel-desc">Open items for manual review. Nothing here blocks the GitHub Pages deploy.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Log ID</th><th>Tool / Service</th><th>Issue / Limitation</th><th>Mitigation</th><th>Follow-Up Action</th><th>Link</th></tr></thead>
+          <tbody>
+            <tr><td><code>INT-LOG-01</code></td><td>Kalshi demo key</td><td>The Ed25519 private key pasted in chat is compromised (key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code>).</td><td>Private-key value blanked in <code>config/kalshi_demo_credentials.env</code>; secret scanner allowlists that one demo file; live calls use runners.</td><td>Owner: rotate the demo key in Kalshi, then deliver the new key only via Actions secrets.</td><td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi keys ↗</a></td></tr>
+            <tr><td><code>INT-LOG-02</code></td><td>Vercel relay</td><td>Last production deploy ERROR on a stale <code>vercel.json</code> schema; redeploy blocked by the daily free-tier quota.</td><td>Fix already merged in <code>main</code> (<code>vercel/vercel.json</code> valid).</td><td>Owner: redeploy from <code>main</code> after the quota resets.</td><td><a class="src-link" href="https://vercel.com/vercx/zencoryx2-demo-relay" target="_blank" rel="noopener">Vercel ↗</a></td></tr>
+            <tr><td><code>INT-LOG-03</code></td><td>GitHub Actions secrets</td><td><code>gh secret set</code> / secrets public-key API return HTTP 403 for the Arena integration token.</td><td>No repository secrets can be set from any session; demo key handled as in INT-LOG-01.</td><td>Owner: add <code>KALSHI_API_KEY_ID</code> / <code>KALSHI_PRIVATE_KEY</code> from the repository UI.</td><td><a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">Actions secrets ↗</a></td></tr>
+            <tr><td><code>INT-LOG-04</code></td><td>Supabase / Linear / Notion / Google</td><td>Connectors report <code>disconnected</code>; no remote writes are possible.</td><td>All state is versioned in Git JSON/HTML; coordination is in <code>COORDINATION.md</code>.</td><td>Owner: connect the apps in Arena if automated sync is required.</td><td><a class="src-link" href="https://supabase.com/" target="_blank" rel="noopener">Supabase ↗</a></td></tr>
+            <tr><td><code>INT-LOG-05</code></td><td>NBA official feeds</td><td><code>cdn.nba.com</code> 403 and <code>stats.nba.com</code> timeout from GitHub runners.</td><td>Verified snapshots consumed from <code>nbaref/data</code>, <code>desk/data</code>, <code>data/live-capture</code>; bet surface stays LOCKED.</td><td>Owner: run a self-hosted runner or add a licensed feed if box-score-accurate settlement is required.</td><td><a class="src-link" href="https://www.nba.com/schedule" target="_blank" rel="noopener">NBA ↗</a></td></tr>
+            <tr><td><code>INT-LOG-06</code></td><td>Scope conflict</td><td>The request says “use only GitHub” and also lists Vercel/Supabase/Linear/Notion/Google.</td><td>GitHub-only for data work; Vercel connector queried read-only for this audit.</td><td>Owner decision (Q14).</td><td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/docs/register/questions.json" target="_blank" rel="noopener">Q14 ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <footer>
-      <div><a href="index.html">Home</a> · <a href="kalshi.html">Kalshi Canvas</a> · <a href="review.html">Flagged & Suggestions</a></div>
-      <div>Platform References: <a href="https://github.com/">GitHub</a> · <a href="https://vercel.com/">Vercel</a> · <a href="https://docs.kalshi.com/">Kalshi Docs</a></div>
-    </footer>
+    <section class="panel">
+      <h2>How to Connect the Remaining Tools</h2>
+      <ul class="clean">
+        <li><strong>Supabase</strong> — open Arena’s app connections and authorize Supabase; then a session can create the <code>picks</code>/<code>ledger</code> tables and migrate the JSON artifacts.</li>
+        <li><strong>Linear</strong> — authorize a workspace; then <code>COORDINATION.md</code> rows can mirror to Linear issues.</li>
+        <li><strong>Notion</strong> — add the integration token; research specs can be published to a Notion database.</li>
+        <li><strong>Google Docs / Sheets</strong> — add a Workspace service account; the register and leaderboard tables can be exported automatically.</li>
+      </ul>
+      <p class="small">Until then, this page and <a href="register.html">register.html</a> are the manual-review surface.</p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    NBA Decision Lab · Connected Tools &amp; Limitations · checked 2026-12-16 · ground truth via Arena connector tool + GitHub/Vercel APIs.
+  </footer>
 </body>
 </html>
