@@ -4,6 +4,7 @@
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
+| Fail-closed demo-trading hardening: environment-only rotated credentials, explicit trade opt-in, and fresh bet-gate enforcement | in progress | arena/90001f07-zencoryx2 | `.github/workflows/{data-refresh,paper-trade,kalshi-sync,refresh,desk-refresh,nba_refresh}.yml`, remove `config/kalshi_demo_credentials.env`, `scripts/validate_site.py`, `src/zencoryx/{config.py,cli.py,kalshi/client.py,trading/safety.py}`, `tools/paper_trade.py`, `tests/test_demo_order_safety.py`, `COORDINATION.md` |
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
 | Offline strategy pre-registration, data gates, paper simulation, and tamper-evident ledger toolkit | done | arena/29e9c16a-zencoryx2 | research/strategy_engine.py, research/README.md, tests/test_strategy_engine.py, .github/workflows/validate.yml, COORDINATION.md |
 | NBA model hypotheses and robustness protocol supplement | done | arena/d056c92a-zencoryx2 | `research/strategy-preregistration.md`, `COORDINATION.md` |
