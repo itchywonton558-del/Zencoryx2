@@ -7,91 +7,89 @@ game-winner markets reached data/kalshi/latest_snapshot.json and the
 pre-registered H1 favorite-longshot strategy in tools/paper_trade.py (whose
 universe filter is ticker.startswith("KXNBAGAME")) could never fire.
 
-The fix adds series-scoped /markets?series_ticker=...&status=open fetches for
-NBA_OPEN_SERIES before the event-embedded collection. This test stubs the
-KalshiClient (no network) and asserts the series-scoped open markets make it
-into the snapshot's markets list.
+A second bug in the same file stored Kalshi's `_fp` contract quantities divided
+by 100 (the value already IS the contract count per the fixed-point docs), so
+displayed depth was 100x too small and H1's frozen min_no_depth=50 gate could
+never pass.
+
+The test stubs the KalshiClient (no network) and asserts the series-scoped open
+markets make it into the snapshot with the correct contract scale. Module
+stubs for optional deps (requests / cryptography) are installed only for the
+duration of the test and removed afterwards so other test modules are not
+affected.
 """
 import json
 import os
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 os.environ.setdefault("KALSHI_SLEEP", "0")  # kalshi_sync reads it at import
 
-# The sandbox/minimal CI test env may lack requests/cryptography (they are
-# only needed for real network calls/signing, which this test stubs out).
-# Provide import stubs so the module-level imports in kalshi.client resolve.
-# Stubs are installed only under unique keys and removed after import so they
-# never leak into other test modules in the same pytest process.
-_STUB_KEYS = []
-try:
-    import requests  # noqa: F401
-except ModuleNotFoundError:  # pragma: no cover - minimal env
-    import types
 
-    _requests = types.ModuleType("requests")
-    class _Resp:  # noqa: D401 - stub
-        status_code = 200
-        text = "{}"
-        content = b"{}"
-        def json(self):
-            return {}
-        def raise_for_status(self):
-            return None
-    class _Session:  # minimal header-carrying session stub
-        def __init__(self):
-            self.headers = {}
-        def get(self, *a, **k):
-            return _Resp()
-        def post(self, *a, **k):
-            return _Resp()
-    _requests.get = lambda *a, **k: _Resp()
-    _requests.post = lambda *a, **k: _Resp()
-    _requests.Session = _Session
-    _requests.exceptions = types.SimpleNamespace(RequestException=Exception)
-    sys.modules["requests"] = _requests
-    _STUB_KEYS.append("requests")
+def _missing_stubs():
+    """Return stub modules for deps that are not installed in a minimal env."""
+    stubs = {}
+    try:
+        import requests  # noqa: F401
+    except ModuleNotFoundError:
+        m = types.ModuleType("requests")
 
-try:
-    import cryptography  # noqa: F401
-except ModuleNotFoundError:  # pragma: no cover - minimal env
-    import types
+        class _Resp:
+            status_code = 200
+            text = "{}"
+            content = b"{}"
 
-    _crypto = types.ModuleType("cryptography")
-    _hazmat = types.ModuleType("cryptography.hazmat")
-    _prims = types.ModuleType("cryptography.hazmat.primitives")
-    _serial = types.ModuleType("cryptography.hazmat.primitives.serialization")
-    _asym = types.ModuleType("cryptography.hazmat.primitives.asymmetric")
-    _ed = types.ModuleType("cryptography.hazmat.primitives.asymmetric.ed25519")
-    _pad = types.ModuleType("cryptography.hazmat.primitives.asymmetric.padding")
-    _hashes = types.ModuleType("cryptography.hazmat.primitives.hashes")
-    _serial.load_pem_private_key = lambda *a, **k: None
-    _ed.Ed25519PrivateKey = type("Ed25519PrivateKey", (), {})
-    _pad.PSS = type("PSS", (), {})
-    _pad.MGF1 = type("MGF1", (), {})
-    _hashes.SHA256 = type("SHA256", (), {})
-    for name, mod in {
-        "cryptography": _crypto, "cryptography.hazmat": _hazmat,
-        "cryptography.hazmat.primitives": _prims,
-        "cryptography.hazmat.primitives.serialization": _serial,
-        "cryptography.hazmat.primitives.asymmetric": _asym,
-        "cryptography.hazmat.primitives.asymmetric.ed25519": _ed,
-        "cryptography.hazmat.primitives.asymmetric.padding": _pad,
-        "cryptography.hazmat.primitives.hashes": _hashes,
-    }.items():
-        sys.modules[name] = mod
-        _STUB_KEYS.append(name)
+            def json(self):
+                return {}
 
+            def raise_for_status(self):
+                return None
 
-def tearDownModule():
-    # Drop only the stubs this module installed, so later test modules in the
-    # same pytest process see the real environment.
-    for k in _STUB_KEYS:
-        sys.modules.pop(k, None)
+        class _Session:
+            def __init__(self):
+                self.headers = {}
+
+            def get(self, *a, **k):
+                return _Resp()
+
+            def post(self, *a, **k):
+                return _Resp()
+
+        m.get = lambda *a, **k: _Resp()
+        m.post = lambda *a, **k: _Resp()
+        m.Session = _Session
+        m.exceptions = types.SimpleNamespace(RequestException=Exception)
+        stubs["requests"] = m
+    try:
+        import cryptography  # noqa: F401
+    except ModuleNotFoundError:
+        c = types.ModuleType("cryptography")
+        hz = types.ModuleType("cryptography.hazmat")
+        pr = types.ModuleType("cryptography.hazmat.primitives")
+        se = types.ModuleType("cryptography.hazmat.primitives.serialization")
+        asym = types.ModuleType("cryptography.hazmat.primitives.asymmetric")
+        ed = types.ModuleType("cryptography.hazmat.primitives.asymmetric.ed25519")
+        pad = types.ModuleType("cryptography.hazmat.primitives.asymmetric.padding")
+        hs = types.ModuleType("cryptography.hazmat.primitives.hashes")
+        se.load_pem_private_key = lambda *a, **k: None
+        ed.Ed25519PrivateKey = type("Ed25519PrivateKey", (), {})
+        pad.PSS = type("PSS", (), {})
+        pad.MGF1 = type("MGF1", (), {})
+        hs.SHA256 = type("SHA256", (), {})
+        stubs.update({
+            "cryptography": c, "cryptography.hazmat": hz,
+            "cryptography.hazmat.primitives": pr,
+            "cryptography.hazmat.primitives.serialization": se,
+            "cryptography.hazmat.primitives.asymmetric": asym,
+            "cryptography.hazmat.primitives.asymmetric.ed25519": ed,
+            "cryptography.hazmat.primitives.asymmetric.padding": pad,
+            "cryptography.hazmat.primitives.hashes": hs,
+        })
+    return stubs
 
 
 class FakeProv:
@@ -171,33 +169,43 @@ class FakeClient:
 
 class TestOpenSeriesFetch(unittest.TestCase):
     def test_snapshot_includes_open_kxnbagame_markets(self):
-        import os as _os
-        _os.environ.setdefault("KALSHI_SLEEP", "0")  # module reads it at import
-        import tools.kalshi_sync as ks
-        with tempfile.TemporaryDirectory() as tmp:
-            old_out = ks.OUT_DIR
-            old_client = ks.KalshiClient
-            ks.OUT_DIR = tmp
-            ks.KalshiClient = lambda: FakeClient()
-            try:
-                rc = ks.main()
-                self.assertEqual(rc, 0)
-                snap = json.load(open(os.path.join(tmp, "latest_snapshot.json")))["data"]
-                tickers = [m.get("ticker") for m in snap["markets"]]
-                self.assertIn("KXNBAGAME-26DEC16CLEORL-CLE", tickers)
-                row = next(m for m in snap["markets"] if m["ticker"] == "KXNBAGAME-26DEC16CLEORL-CLE")
-                # paper_trade.py H1 reads yes_ask / no_ask / no_ask_size
-                self.assertEqual(float(row["yes_ask"]), 0.39)
-                self.assertIsNotNone(row["no_ask"])
-                self.assertIsNotNone(row["no_ask_size"])
-                # Contract-count *_fp values are contract counts (2-decimal
-                # fixed point), NOT x100 integers: the snapshot must carry
-                # 376.46 contracts at the YES-bid touch, not 3.7646.
-                self.assertAlmostEqual(float(row["no_ask_size"]), 376.46, places=2)
-                self.assertAlmostEqual(float(row["volume"]), 26845.69, places=2)
-            finally:
-                ks.OUT_DIR = old_out
-                ks.KalshiClient = old_client
+        stubs = _missing_stubs()
+        pre_existing = set(sys.modules)
+        sys.modules.update(stubs)
+        try:
+            import tools.kalshi_sync as ks
+            with tempfile.TemporaryDirectory() as tmp:
+                old_out = ks.OUT_DIR
+                old_client = ks.KalshiClient
+                ks.OUT_DIR = tmp
+                ks.KalshiClient = lambda: FakeClient()
+                try:
+                    rc = ks.main()
+                    self.assertEqual(rc, 0)
+                    snap = json.load(open(os.path.join(tmp, "latest_snapshot.json")))["data"]
+                    tickers = [m.get("ticker") for m in snap["markets"]]
+                    self.assertIn("KXNBAGAME-26DEC16CLEORL-CLE", tickers)
+                    row = next(m for m in snap["markets"] if m["ticker"] == "KXNBAGAME-26DEC16CLEORL-CLE")
+                    # paper_trade.py H1 reads yes_ask / no_ask / no_ask_size
+                    self.assertEqual(float(row["yes_ask"]), 0.39)
+                    self.assertIsNotNone(row["no_ask"])
+                    # Contract-count *_fp values are contract counts (2-decimal
+                    # fixed point), NOT x100 integers: the snapshot must carry
+                    # 376.46 contracts at the YES-bid touch, not 3.7646.
+                    self.assertAlmostEqual(float(row["no_ask_size"]), 376.46, places=2)
+                    self.assertAlmostEqual(float(row["volume"]), 26845.69, places=2)
+                finally:
+                    ks.OUT_DIR = old_out
+                    ks.KalshiClient = old_client
+        finally:
+            # Remove only what this test added so other test modules in the
+            # same pytest process keep the real environment.
+            for name in ("kalshi", "kalshi.client", "tools.kalshi_sync"):
+                if name not in pre_existing:
+                    sys.modules.pop(name, None)
+            for name in stubs:
+                if name not in pre_existing:
+                    sys.modules.pop(name, None)
 
 
 if __name__ == "__main__":
