@@ -55,9 +55,9 @@
             <tr>
               <td><strong>A1.</strong> Is the rolling slate built from the official schedule? <em>(blocks: any slate-based projection or pick)</em></td>
               <td>Yes for the archived snapshot: <code>data/schedule_rolling_slate.json</code> holds 45 games with per-game official <code>nba.com/game/…</code> source URLs and <code>retrieved_at_utc</code> stamps. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/schedule_rolling_slate.json" target="_blank" rel="noopener">Snapshot ↗</a></td>
-              <td>Automatic re-refresh: the scheduled <code>refresh.yml</code> workflow has never committed refreshed data (zero <code>github-actions[bot]</code> commits on <code>main</code>), so freshness decays after 36 h.</td>
-              <td>Watch for bot commits after the next scheduled run, then re-read <code>data/status.json</code> freshness gate. <a class="src-link" href="https://www.nba.com/schedule" target="_blank" rel="noopener">NBA Schedule ↗</a></td>
-              <td><span class="badge badge-warn">OPEN — refresh not committing</span></td>
+              <td>Automatic re-refresh is split: <code>refresh.yml</code> still masks inner failures (<code>continue-on-error</code>) and has never itself committed data, but the <code>live-capture</code> workflow now auto-commits official injury PDFs, Kalshi demo snapshots and an ESPN scoreboard every ~10 minutes (bot commits verified on <code>main</code>, e.g. <code>c7cb180</code>). Schedule/standings snapshots are still refreshed only by session commits.</td>
+              <td>Point the scheduled NBA refresh at a reachable egress or fold schedule/standings into the live-capture commit loop; then re-read the freshness gate in <code>data/status.json</code>. <a class="src-link" href="https://www.nba.com/schedule" target="_blank" rel="noopener">NBA Schedule ↗</a></td>
+              <td><span class="badge badge-warn">PARTIAL — capture commits; schedule refresh manual</span></td>
             </tr>
             <tr>
               <td><strong>A2.</strong> Are standings and the three team-stat cuts verified with provenance? <em>(blocks: both estimators)</em></td>
@@ -169,10 +169,10 @@
           <tbody>
             <tr>
               <td><strong>C1.</strong> Which Kalshi demo tickers map to NBA games, with exact settlement text? <em>(blocks: every market-based number)</em></td>
-              <td>Nothing is claimed: <code>data/kalshi_series_map.json</code> is deliberately empty (<code>series_tickers: []</code>) so no ticker can appear unverified. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/kalshi_series_map.json" target="_blank" rel="noopener">Series map ↗</a></td>
-              <td>The verified catalog itself (series tickers + resolution rules) — must come from the demo API, not memory.</td>
-              <td>Enumerate <code>GET /series</code> + <code>GET /markets</code> from a host that can reach the demo API, then store ticker + rules here. <a class="src-link" href="https://external-api.demo.kalshi.co/trade-api/v2" target="_blank" rel="noopener">Demo API ↗</a></td>
-              <td><span class="badge badge-danger">OPEN — mapping empty</span></td>
+              <td>Answered for game-winner markets: <code>data/kalshi_series_map.json</code> now carries 30 open <code>KXNBAGAME</code> events / 60 market tickers joined to official NBA schedule rows (each with <code>nba_source_url</code>), retrieved 2026-12-16T07:32Z from the demo <code>/events</code> endpoint, with the ticker pattern <code>&lt;event_ticker&gt;-&lt;TEAM3&gt;</code> verified against <code>GET /markets</code> at runtime. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/kalshi_series_map.json" target="_blank" rel="noopener">Series map ↗</a></td>
+              <td>Exact settlement wording per market still must be stored before settlement is trusted (demo exchange settlement is simulated — F-15); spreads/totals/props mapping beyond game winners.</td>
+              <td>Read each market's rules text from <code>GET /markets/{ticker}</code> and archive it beside the map; keep per-ticker runtime <code>ok</code> checks. <a class="src-link" href="https://external-api.demo.kalshi.co/trade-api/v2" target="_blank" rel="noopener">Demo API ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED for KXNBAGAME</span></td>
             </tr>
             <tr>
               <td><strong>C2.</strong> Is the demo API reachable with working authentication? <em>(blocks: live tracking, balance reads, demo orders)</em></td>
@@ -183,10 +183,10 @@
             </tr>
             <tr>
               <td><strong>C3.</strong> Are live prices, liquidity and ≥ $0.10 jumps being captured? <em>(blocks: live dashboard utility)</em></td>
-              <td>Ready but idle: <code>data/ticks.json</code> is an empty array with an explicit note; the Live Markets page renders chart, depth ladder and jump flags the moment ticks exist. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/ticks.json" target="_blank" rel="noopener">Ticks file ↗</a></td>
-              <td>Actual ticks — require C1 (mapped tickers) and a reachable API (C2); poller key-name bug fixed in this integration.</td>
-              <td>After C1/C2, confirm ticks accumulate and jump markers appear on <a href="live.html">Live Markets</a>. <a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Pro Canvas ↗</a></td>
-              <td><span class="badge badge-warn">OPEN — waiting on C1/C2</span></td>
+              <td>Live: the <code>live-capture</code> workflow records real demo prices every ~10 minutes — latest capture (07:27Z) stored 1,180 open markets across 4 series, 77 price-history events, 300 settled + 64 active resolutions, and order-book ladders, all with retrieval times; the Live Markets page renders chart, liquidity and ≥ $0.10 jump flags from these files. (Legacy <code>data/ticks.json</code> from the older poller is superseded and still empty.) <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/live-capture/capture_status.json" target="_blank" rel="noopener">Capture status ↗</a></td>
+              <td>10-minute sampling makes detected jumps lower bounds (F-16); <code>refresh.yml</code>'s legacy poller path remains idle (key-name bug fixed here but the workflow masks failures — E3).</td>
+              <td>Watch jump rings on <a href="live.html">Live Markets</a>; compare against play-by-play for context (never assert causation). <a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Pro Canvas ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED — capture running</span></td>
             </tr>
             <tr>
               <td><strong>C4.</strong> Is the Ed25519 signing scheme verified against an independent source? <em>(blocks: trusting any authenticated call)</em></td>
@@ -230,10 +230,10 @@
             </tr>
             <tr>
               <td><strong>D2.</strong> What is the actual paper/demo performance? <em>(blocks: any performance claim)</em></td>
-              <td><strong>No trades have occurred.</strong> <code>data/paper.json</code> shows 0 settled and 0 open trades with a configured local seed balance; the bet surface is LOCKED. Any performance figure elsewhere (e.g. "+3.45%" in the coordination log) is unverified and flagged. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper.json" target="_blank" rel="noopener">Paper ledger ↗</a></td>
-              <td>Everything: first gated demo trades, their fills, fees, and settlement from official finals.</td>
-              <td>Unlock only after all 8 gates pass; then read the portfolio page and ledger together. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener">Kalshi environments ↗</a></td>
-              <td><span class="badge badge-danger">OPEN — zero trades</span></td>
+              <td>Zero trades everywhere, honestly reported: <code>data/paper.json</code> (0 open / 0 settled), the desk ledger (0 entries), and the shadow trader — which now runs every 15 minutes against <em>live</em> demo quotes but recorded <strong>0 open / 0 settled trades</strong>, <code>total_pnl 0</code>, with the flag "No settled trades yet — performance cannot be evaluated until mapped markets resolve." Any performance figure elsewhere (e.g. "+3.45%" in the coordination log) remains unverified and flagged. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/shadow_performance.json" target="_blank" rel="noopener">Shadow performance ↗</a></td>
+              <td>Everything: first settled shadow trades, then gated demo trades with fills, fees, and settlement cross-checked against official finals (demo settlement itself is simulated — F-15).</td>
+              <td>Read <a href="leaderboard.html">Leaderboard</a> + shadow performance after mapped markets resolve; unlock the bet surface only after all 8 gates pass. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener">Kalshi environments ↗</a></td>
+              <td><span class="badge badge-danger">OPEN — 0 trades, 0 settled</span></td>
             </tr>
             <tr>
               <td><strong>D3.</strong> Is the displayed balance an observed account balance? <em>(blocks: trusting the portfolio number — F-12)</em></td>
@@ -284,10 +284,10 @@
             </tr>
             <tr>
               <td><strong>E3.</strong> Does the scheduled pipeline actually refresh data unattended? <em>(blocks: freshness gate, auto-settlement)</em></td>
-              <td>No: <code>refresh.yml</code> runs green every 30 minutes, but there are <strong>zero</strong> <code>github-actions[bot]</code> commits on <code>main</code> — the commit step's <code>|| true</code> masks an inner pipeline that never produces changes (step uses <code>continue-on-error: true</code>). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/.github/workflows/refresh.yml" target="_blank" rel="noopener">refresh.yml ↗</a></td>
-              <td>Failure visibility (remove <code>continue-on-error</code> or surface step outcome), and a pipeline that can reach NBA/Kalshi from the runner.</td>
-              <td>Read the next run's pipeline step outcome via the Actions API; expect bot commits after a real fix. <a class="src-link" href="https://docs.github.com/en/actions" target="_blank" rel="noopener">Actions docs ↗</a></td>
-              <td><span class="badge badge-danger">OPEN — silent failure</span></td>
+              <td>Partly: <code>refresh.yml</code> still runs green while masking its inner pipeline (<code>continue-on-error: true</code> + <code>git commit … || true</code>) and has never itself produced a data commit; stats.nba.com resets datacenter IPs (F-02). However the separately owned <code>live-capture</code> (10 min), <code>desk</code> refresh and <code>shadow-trading</code> (15 min) workflows <strong>do</strong> auto-commit verified snapshots to <code>main</code> (bot commits verified: <code>c7cb180</code>, <code>8de4e01</code>, <code>834d407</code>). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/.github/workflows/refresh.yml" target="_blank" rel="noopener">refresh.yml ↗</a></td>
+              <td>Failure visibility for <code>refresh.yml</code> itself (remove <code>continue-on-error</code> or surface the step outcome) and a reachable egress for schedule/standings ingestion.</td>
+              <td>Read step outcomes via the Actions API; freshness is currently carried by the capture workflows, not <code>refresh.yml</code>. <a class="src-link" href="https://docs.github.com/en/actions" target="_blank" rel="noopener">Actions docs ↗</a></td>
+              <td><span class="badge badge-warn">PARTIAL — capture workflows commit; refresh.yml masked</span></td>
             </tr>
             <tr>
               <td><strong>E4.</strong> Which connected tools are in play, per the GitHub-only instruction? <em>(blocks: any external sync decision)</em></td>
@@ -298,7 +298,7 @@
             </tr>
             <tr>
               <td><strong>E5.</strong> Is the published site itself healthy after this integration? <em>(blocks: trusting anything on the site)</em></td>
-              <td>Verified locally at integration: all unit tests pass (51), site link checks pass, table source-link validation passes, secret scan passes, and the six legacy pages' lost styling + four dead page renderers were repaired (see audit report). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/tools/check_site.py" target="_blank" rel="noopener">Site checker ↗</a></td>
+              <td>Verified locally at integration: all unit tests pass (70), site link checks pass, table source-link validation passes, secret scan passes; the six legacy pages' lost styling was repaired with a scoped CSS block, and page rendering (dropped by an earlier refactor) was restored — the concurrently merged <code>dash.js</code> renderers own the live pages in the final state, with no double-render (see audit report). <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/tools/check_site.py" target="_blank" rel="noopener">Site checker ↗</a></td>
               <td>Post-merge confirmation that the GitHub Pages deploy of this integration succeeded.</td>
               <td>Actions → "Deploy static site to GitHub Pages" run after merge. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener">Actions runs ↗</a></td>
               <td><span class="badge badge-warn">PENDING post-merge check</span></td>
