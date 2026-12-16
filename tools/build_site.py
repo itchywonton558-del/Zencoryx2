@@ -157,7 +157,7 @@ pages["data.html"] = page("Data & Methods", f"""
 <tr><td>Player game logs (MIN PTS REB AST OPP)</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>injury-report players; coverage check</td><td><span class="tag warn">Implemented, capped per run</span></td></tr>
 <tr><td>Kalshi markets, book, fills, settlement</td><td><a href="https://docs.kalshi.com/">Kalshi API docs</a> · <a href="https://external-api.demo.kalshi.co/trade-api/v2">Demo API</a></td><td>ticker↔game mapping + exact resolution text stored per market</td><td><span class="tag warn">Poller implemented; mapping empty until verified</span></td></tr>
 <tr><td>Rest / B2B / 3-in-4; travel miles</td><td><a href="https://www.nba.com/schedule">NBA schedule</a>; arena table in <code>src/features.py</code></td><td>haversine miles; coordinates flagged approximate</td><td><span class="tag warn">Computed on demand</span></td></tr>
-<tr><td>Luck z-scores per team</td><td>derived from verified finals + pregame probs</td><td>|z|≥2 refuses strategies leaning on that team</td><td><span class="tag warn">Implemented</span></td></tr>
+<tr><td>Luck z-scores per team</td><td>derived from verified finals + pregame probs · <a href="https://www.nba.com/stats">NBA Stats</a></td><td>|z|≥2 refuses strategies leaning on that team</td><td><span class="tag warn">Implemented</span></td></tr>
 </tbody></table></div>
 <section class="panel" id="integrations" style="margin-top:18px"><h2>Connected-tools limitations — for manual review</h2>
 <div class="table-wrap"><table>{th("Tool","Status in this session","Limitation / risk","Manual action")}<tbody>
