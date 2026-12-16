@@ -1,16 +1,16 @@
 {
   "performance": {
-    "updated_at": "2026-12-16T07:20:26.661229+00:00",
+    "updated_at": "2026-12-16T08:42:13.486327+00:00",
     "start_cash": 10000.0,
-    "cash": 10017.28,
-    "realized_pnl": 17.28,
-    "n_trades": 7,
-    "n_settled": 7,
+    "cash": 10059.76,
+    "realized_pnl": 59.76,
+    "n_trades": 39,
+    "n_settled": 39,
     "n_open": 0,
-    "hit_rate": 0.571,
-    "roi": 0.7608,
-    "fees_paid": 0.9172,
-    "z_vs_price_implied": 1.59,
+    "hit_rate": 0.513,
+    "roi": 0.4261,
+    "fees_paid": 5.644,
+    "z_vs_price_implied": 2.3,
     "equity_curve": [
       9994.53,
       10002.94,
@@ -18,91 +18,183 @@
       10006.15,
       10014.57,
       10022.56,
-      10017.28
+      10017.28,
+      10023.11,
+      10018.24,
+      10023.27,
+      10018.69,
+      10013.22,
+      10021.63,
+      10018.17,
+      10013.4,
+      10018.43,
+      10026.42,
+      10023.17,
+      10030.64,
+      10039.05,
+      10047.04,
+      10043.79,
+      10038.52,
+      10044.35,
+      10039.48,
+      10044.5,
+      10039.93,
+      10034.46,
+      10042.87,
+      10039.41,
+      10034.64,
+      10039.66,
+      10047.65,
+      10044.41,
+      10051.88,
+      10060.29,
+      10068.28,
+      10065.03,
+      10059.76
     ],
     "note": "z_vs_price_implied: (observed wins - sum of entry prices)/sqrt(sum p(1-p)); |z|>2 = result outside price implied noise band"
   },
   "categories": {
     "by_strategy": {
       "value_side": {
-        "n": 4,
-        "pnl": 6.16,
-        "wins": 2,
+        "n": 28,
+        "pnl": 32.92,
+        "wins": 14,
         "hit_rate": 0.5
       },
       "fade_heavy_favorite": {
-        "n": 2,
-        "pnl": 16.4,
-        "wins": 2,
+        "n": 6,
+        "pnl": 49.2,
+        "wins": 6,
         "hit_rate": 1.0
       },
       "rho_aware_parlay": {
-        "n": 1,
-        "pnl": -5.27,
+        "n": 3,
+        "pnl": -15.81,
+        "wins": 0,
+        "hit_rate": 0.0
+      },
+      "disagreement_scout": {
+        "n": 2,
+        "pnl": -6.5,
         "wins": 0,
         "hit_rate": 0.0
       }
     },
     "by_kind": {
       "uncategorized": {
-        "n": 7,
-        "pnl": 17.29,
-        "wins": 4,
-        "hit_rate": 0.571
+        "n": 39,
+        "pnl": 59.81,
+        "wins": 20,
+        "hit_rate": 0.513
       }
     },
     "by_topic": {
       "NBA/GSW@BKN": {
-        "n": 3,
-        "pnl": 10.51,
-        "wins": 2,
+        "n": 9,
+        "pnl": 31.53,
+        "wins": 6,
         "hit_rate": 0.667
       },
       "NBA/CHI@POR": {
-        "n": 3,
-        "pnl": 12.05,
-        "wins": 2,
+        "n": 9,
+        "pnl": 36.15,
+        "wins": 6,
         "hit_rate": 0.667
       },
       "NBA/BOS@SAS": {
-        "n": 1,
-        "pnl": -5.27,
+        "n": 7,
+        "pnl": 5.91,
+        "wins": 4,
+        "hit_rate": 0.571
+      },
+      "NBA/CHA@IND": {
+        "n": 4,
+        "pnl": 5.2,
+        "wins": 2,
+        "hit_rate": 0.5
+      },
+      "NBA/MIA@MEM": {
+        "n": 4,
+        "pnl": 3.16,
+        "wins": 2,
+        "hit_rate": 0.5
+      },
+      "NBA/WAS@SAS": {
+        "n": 2,
+        "pnl": -9.14,
+        "wins": 0,
+        "hit_rate": 0.0
+      },
+      "NBA/OKC@CHA": {
+        "n": 4,
+        "pnl": -13.0,
         "wins": 0,
         "hit_rate": 0.0
       }
     },
     "by_team": {
       "BKN": {
-        "n": 3,
-        "pnl": 10.51,
+        "n": 9,
+        "pnl": 31.53,
         "hit_rate": null
       },
       "GSW": {
-        "n": 3,
-        "pnl": 10.51,
+        "n": 9,
+        "pnl": 31.53,
         "hit_rate": null
       },
       "POR": {
-        "n": 3,
-        "pnl": 12.05,
+        "n": 9,
+        "pnl": 36.15,
         "hit_rate": null
       },
       "CHI": {
-        "n": 3,
-        "pnl": 12.05,
+        "n": 9,
+        "pnl": 36.15,
         "hit_rate": null
       },
       "BOS": {
-        "n": 1,
-        "pnl": -5.27,
+        "n": 7,
+        "pnl": 5.91,
         "hit_rate": null
       },
       "SAS": {
-        "n": 1,
-        "pnl": -5.27,
+        "n": 9,
+        "pnl": -3.23,
+        "hit_rate": null
+      },
+      "IND": {
+        "n": 4,
+        "pnl": 5.2,
+        "hit_rate": null
+      },
+      "CHA": {
+        "n": 8,
+        "pnl": -7.8,
+        "hit_rate": null
+      },
+      "MEM": {
+        "n": 4,
+        "pnl": 3.16,
+        "hit_rate": null
+      },
+      "MIA": {
+        "n": 4,
+        "pnl": 3.16,
+        "hit_rate": null
+      },
+      "WAS": {
+        "n": 2,
+        "pnl": -9.14,
+        "hit_rate": null
+      },
+      "OKC": {
+        "n": 4,
+        "pnl": -13.0,
         "hit_rate": null
       }
     }
   },
-  "generated_at": "2026-12-16T07:20:26.661278+00:00"
+  "generated_at": "2026-12-16T08:42:13.486463+00:00"
 }
