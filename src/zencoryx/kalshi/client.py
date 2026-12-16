@@ -10,8 +10,6 @@ import json
 import urllib.parse
 from typing import Any
 
-import requests
-
 from ..config import kalshi_private_key_pem, load_kalshi_config
 from .auth import auth_headers, load_private_key
 
@@ -42,6 +40,13 @@ class KalshiClient:
         self.base_url = (base_url or cfg["demo_base_url"]).rstrip("/")
         self.timeout = timeout
         self.last_errors: list[dict] = []
+        try:
+            import requests  # lazy: tests/CI run without network deps
+        except ImportError as e:
+            raise KalshiOffline(
+                "requests not installed — offline mode requires "
+                "`pip install requests` (or run with the simulated feed)"
+            ) from e
         self._session = requests.Session()
         self._session.headers.update({
             "User-Agent": "zencoryx2-research/0.1",

@@ -45,6 +45,7 @@ def test_sharp_move_detector_threshold():
 
 # ---------------------------------------------------------- provenance
 def test_offline_collectors_fail_gates_honestly(tmp_path):
+    pytest.importorskip("requests")  # CI minimal step has no network deps
     from zencoryx.nba.collectors import NbaCollector
     from zencoryx.nba.provenance import evaluate_gates
     c = NbaCollector(store_dir=tmp_path)
