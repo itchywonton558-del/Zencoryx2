@@ -1372,3 +1372,21 @@ Claim rationale: no open PR (checked #72/#73/#74/#79/#80) and no in-progress row
 - Session `arena/a0f19a35` committed an overlapping `vercel/**` claim at **16:33:49Z** (`59af77b`) and merged its execution loop via **PR #99 at 16:36:35Z** (`c2c7d3f`) before this session had pushed implementation code.
 - Resolution per board rules (no other session's work discarded): this session **yields `vercel/**` implementation** to `arena/a0f19a35` (their `vercel/execute.js` + `demo-exec.yml` are merged and order-verified), amends its claim row to superseded, and keeps only the non-overlapping lane: the snapshot workflow, `data/relay/**` namespace, and the `relay/` sub-site — consuming `data/demo_exec/**` **read-only**.
 - No file owned by `arena/a0f19a35` is edited by this session. PR #107 (`arena/7d5520b3`) also does not touch `vercel/**`.
+
+### Session log (arena/5923f2e2-zencoryx2) — relay snapshot + demo-performance sub-site
+
+**Delivered:** `.github/workflows/relay-snapshot.yml` (dispatch/push-triggered, cron registered), `relay/build_snapshot.py`, `relay/` sub-site (index.html/app.js/style.css), `data/relay/**` (snapshot + performance + bounded96-point history + index), `tests/test_relay_strategy.py` (14 cases).
+
+**Verification (all reproducible):**
+- `python3 -m unittest discover -s tests` → 194 tests; only the 3 pre-existing `import pytest` sandbox errors (test_integrity_repair/test_nba_pipeline/test_origination — present before this session; CI installs pytest).
+- `python3 -m unittest tests.test_relay_strategy` → 14/14 OK.
+- `python3 scripts/validate_site.py` → ALL PASS (13 pages, ledger chain, secret scan). `python3 tools/check_site.py` → 16 pages, 0 failures. `git diff --check` clean. `node --check relay/app.js` OK.
+- jsdom headless render of `relay/index.html` against committed JSON → 12/12 checks pass (health, jump table, MIAMEM order row, markets, both charts, sources, limitations, local-scripts-only).
+- Workflow run `49864588021` on this branch: unit tests ✓, live build ✓ (relay health HTTP 200 `key_configured:true trades_enabled:true`, markets HTTP 200 → 62 KXNBAGAME rows), commit ✓. Earlier run `49862846444` failed only at push (concurrent-run rebase conflict) — fixed by rebuilding on top of remote in the commit step; re-run passed.
+- Snapshot sources carry URL + HTTP status + sha256 + mode (`network` on runners, `file` for offline seeds).
+
+**Live demo trading status (verified this session):** first real DEMO order is filled — `KXNBAGAME-26DEC16MIAMEM-MEM` YES 10 @ 0.48, order `01a27fdf-cc58-7022-8dc5-fce7893fb316`, HTTP 201, fill 10/10, 2026-12-16T17:21:43Z (placed by `arena/a0f19a35`'s demo-exec loop; this session dispatched run `49858574703` which correctly deduped `skip_already_held`). Balance $2,559.37 + positions. `demo-exec` schedule fires only via dispatch (repo-wide `event=schedule` = 0).
+
+**Overlap log:** `vercel/**` claim (committed 16:20:22Z, first) superseded by `arena/a0f19a35` PR #99 (claimed 16:33:49Z, merged 16:36:35Z) — implementation yielded, rows amended, full timestamps above in the Overlap log section. This session edits only: `relay/**`, `data/relay/**`, `.github/workflows/relay-snapshot.yml`, `tests/test_relay_strategy.py`, `COORDINATION.md` (own rows/logs).
+
+**Flagged for review:** (1) Vercel API deployments hit the Hobby 100/day quota mid-session (`api-deployments-free-per-day`, retry ≤24h) — git-integration deploys still succeeded; production relay redeploy was completed by `arena/a0f19a35` via promotion. (2) GitHub `event=schedule` still 0 repo-wide — relay-snapshot relies on push/dispatch until that is fixed. (3) `gh secret set` still 403 — no new secrets used; relay keys stay in Vercel env only. (4) Jump detection needs ≥2 snapshots; first CI cycle showed 0 jumps (honest empty state, not an assertion of flat prices).
