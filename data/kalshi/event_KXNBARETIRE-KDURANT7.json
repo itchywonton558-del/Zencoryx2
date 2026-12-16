@@ -1,0 +1,291 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBARETIRE-KDURANT7",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-16T07:03:32Z",
+  "elapsed_ms": 60,
+  "response_sha256": "113436b4e410229a124ba6e618b866d1d1770fa43daf73f521bc92be9c044dff",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "",
+   "event_ticker": "KXNBARETIRE-KDURANT7",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-07-25T19:38:44.969299Z",
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Retirement"
+   },
+   "series_ticker": "KXNBARETIRE",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "Sports Illustrated",
+     "url": "https://www.si.com"
+    },
+    {
+     "name": "Fox Sports",
+     "url": "https://foxsports.com"
+    },
+    {
+     "name": "The Wall Street Journal",
+     "url": "https://www.wsj.com/"
+    },
+    {
+     "name": "NBC Sports",
+     "url": "https://www.nbcsports.com"
+    },
+    {
+     "name": "CBS Sports",
+     "url": "https://www.cbssports.com"
+    },
+    {
+     "name": "The Athletic",
+     "url": "https://theathletic.com"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    },
+    {
+     "name": "The Washington Post",
+     "url": "https://www.washingtonpost.com/"
+    },
+    {
+     "name": "Bloomberg News",
+     "url": "https://www.bloomberg.com"
+    },
+    {
+     "name": "ABC",
+     "url": "https://abcnews.go.com/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com"
+    }
+   ],
+   "sub_title": "Kevin Durant",
+   "title": "Kevin Durant: Retirement"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-10-20T19:20:51Z",
+    "created_time": "2026-05-27T17:18:09.022392Z",
+    "custom_strike": {
+     "basketball_player": "8e0accf8-4bfd-4f77-b11f-066cb119acdc"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2026-27 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KDURANT7",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0200",
+    "latest_expiration_time": "2026-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2026-27 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-11-15T15:00:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-05-27T17:47:03Z",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "no",
+    "rules_primary": "If Kevin Durant announces his retirement from the NBA before the 2026-27 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "settlement_ts": "2026-10-20T19:53:38.85772Z",
+    "settlement_value_dollars": "0.0000",
+    "status": "finalized",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KDURANT7-2627",
+    "title": "Will Kevin Durant announce his retirement before the 2026-27 NBA season?",
+    "updated_time": "2026-10-20T19:53:38.96284Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.18",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2026-27 season"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-11-15T04:59:00Z",
+    "created_time": "2026-05-27T17:18:09.022392Z",
+    "custom_strike": {
+     "basketball_player": "8e0accf8-4bfd-4f77-b11f-066cb119acdc"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2027-28 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KDURANT7",
+    "exchange_index": 0,
+    "expected_expiration_time": "2027-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0200",
+    "latest_expiration_time": "2027-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2027-28 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2027-11-15T15:00:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-05-27T17:47:03Z",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Kevin Durant announces his retirement from the NBA before the 2027-28 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KDURANT7-2728",
+    "title": "Will Kevin Durant announce his retirement before the 2027-28 NBA season?",
+    "updated_time": "2026-05-27T17:47:03.897565Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.18",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2027-28 season"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2028-11-15T04:59:00Z",
+    "created_time": "2026-05-27T17:18:09.022392Z",
+    "custom_strike": {
+     "basketball_player": "8e0accf8-4bfd-4f77-b11f-066cb119acdc"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2028-29 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KDURANT7",
+    "exchange_index": 0,
+    "expected_expiration_time": "2028-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0200",
+    "latest_expiration_time": "2028-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2028-29 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2028-11-15T15:00:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-05-27T17:47:03Z",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Kevin Durant announces his retirement from the NBA before the 2028-29 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBARETIRE-KDURANT7-2829",
+    "title": "Will Kevin Durant announce his retirement before the 2028-29 NBA season?",
+    "updated_time": "2026-05-27T17:47:03.897565Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.18",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2028-29 season"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2029-11-15T04:59:00Z",
+    "created_time": "2026-05-27T17:18:09.022392Z",
+    "custom_strike": {
+     "basketball_player": "8e0accf8-4bfd-4f77-b11f-066cb119acdc"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs or if the 2029-30 NBA season begins.",
+    "event_ticker": "KXNBARETIRE-KDURANT7",
+    "exchange_index": 0,
+    "expected_expiration_time": "2029-11-15T04:59:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.9000",
+    "latest_expiration_time": "2029-11-15T04:59:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Before the 2029-30 season",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2029-11-15T15:00:00Z",
+    "open_interest_fp": "0.01",
+    "open_time": "2026-05-27T17:47:03Z",
+    "previous_price_dollars": "0.9000",
+    "previous_yes_ask_dollars": "1.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Kevin Durant announces his retirement from the NBA before the 2029-30 NBA season start date, then the market resolves to Yes.",
+    "rules_secondary": "Note: the retirement must be intended to be effective immediately or prior to the first new season after the announcement.\n\nFor the purposes of this market, the NBA season start date is defined as the date of the first regular season game for that season.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "structured",
+    "subtitle": "Before the 2029-30 season",
+    "ticker": "KXNBARETIRE-KDURANT7-2930",
+    "title": "Will Kevin Durant announce his retirement before the 2029-30 NBA season?",
+    "updated_time": "2026-05-27T17:47:03.897565Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.19",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before the 2029-30 season"
+   }
+  ]
+ }
+}
