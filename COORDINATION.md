@@ -48,6 +48,7 @@ Status values: `unclaimed`, `in progress`, `done`, `needs review`, `blocked`. Ea
 
 ## Pull request and merge
 
-- PR: _filled after creation_
-- Merge result: _filled after merge_
-- GitHub Pages: _filled after deploy verification_
+- PR: https://github.com/itchywonton558-del/Zencoryx2/pull/15 (base `main`, head `arena/99129bbc-zencoryx2`). Checks on the PR head: `validate` pass (run 49738687450) and `checks` pass (run 49738687547).
+- Merge: `gh pr merge 15 --merge` issued after these checks passed. The final merge state is on the PR page.
+- GitHub Pages: deploys from `main` through the upstream `pages.yml` workflow after the merge. Deploy status is checked on the Actions run page after the merge (see the final report).
+- Post-merge: an unverified item from the list remains open as F09 (Pages build type) until the deploy is confirmed.
