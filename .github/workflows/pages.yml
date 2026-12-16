@@ -1,38 +1,27 @@
-name: Deploy static site to GitHub Pages
+name: Validate site
+# Validation only. GitHub Pages is configured as a branch (legacy) source for the repository root,
+# so this workflow does NOT deploy; it fails the check if the site is broken.
 on:
   push:
-    branches: [main]
+    branches: [main, "arena/**"]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate required pages
-        run: |
-          test -s index.html
-          test -s projection.html
-          test -s strategy.html
-          test -s data.html
-          test -s review.html
-          test -s style.css
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/setup-python@v5
         with:
-          path: .
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Rebuild site and confirm no drift
+        run: |
+          python scripts/build_site.py
+          git diff --exit-code -- '*.html'
+      - name: Check site links and required files
+        run: python scripts/check_site.py

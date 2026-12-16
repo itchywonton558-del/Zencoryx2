@@ -1,0 +1,74 @@
+[
+  {
+    "id": "F01",
+    "type": "Security",
+    "detail": "Kalshi demo private key was pasted in the request. Treated as exposed.",
+    "action": "Rotate in Kalshi; do not reuse.",
+    "source_url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
+    "status": "Open"
+  },
+  {
+    "id": "F02",
+    "type": "Access",
+    "detail": "Kalshi demo host and nba.com unreachable from sandbox (HTTP 000). No live values were verified.",
+    "action": "Run the scheduled job in Actions and inspect status.json.",
+    "source_url": "https://docs.kalshi.com/getting_started/demo_env",
+    "status": "Open"
+  },
+  {
+    "id": "F03",
+    "type": "Source",
+    "detail": "Kalshi GET /markets listing response shape was not fetched.",
+    "action": "Verify on first run.",
+    "source_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "status": "Open"
+  },
+  {
+    "id": "F04",
+    "type": "Source",
+    "detail": "NBA schedule, scores, team stats and arena coordinates have no verified endpoint.",
+    "action": "Record exact URLs and samples.",
+    "source_url": "https://www.nba.com/stats",
+    "status": "Open"
+  },
+  {
+    "id": "F05",
+    "type": "Scope",
+    "detail": "Request says 'use only GitHub' and also lists other connectors.",
+    "action": "Owner decision.",
+    "source_url": "",
+    "status": "Open"
+  },
+  {
+    "id": "F06",
+    "type": "Coordination",
+    "detail": "Other remote session branches exist, but their claims are not visible.",
+    "action": "Review after the integration step.",
+    "source_url": "",
+    "status": "Open"
+  },
+  {
+    "id": "F07",
+    "type": "Model",
+    "detail": "Pythagorean exponent 13.91 is a modelling assumption, not sourced.",
+    "action": "Fit and document.",
+    "source_url": "",
+    "status": "Open"
+  },
+  {
+    "id": "F08",
+    "type": "Chart",
+    "detail": "Chart uses 15-minute snapshot cadence, not seconds.",
+    "action": "WebSocket upgrade.",
+    "source_url": "https://docs.kalshi.com/getting_started/demo_env",
+    "status": "Open"
+  },
+  {
+    "id": "F09",
+    "type": "Pages",
+    "detail": "Pages source is the branch root; a second Actions workflow also exists in pages.yml.",
+    "action": "Pick one deploy method.",
+    "source_url": "https://docs.github.com/en/pages",
+    "status": "Open"
+  }
+]

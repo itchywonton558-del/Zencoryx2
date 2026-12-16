@@ -1,15 +1,38 @@
-# NBA Decision Lab
+# NBA Decision Lab (Zencoryx2)
 
-Evidence-first static research dashboard for NBA projections and strategy validation. Start at `index.html`; pages cover projections, strategy hypotheses, data/method requirements, and items flagged for manual review.
+Evidence-first research workspace for NBA projections, Kalshi NBA market tracking, and strategy validation.
+**Paper trading only. Not financial advice.** No strategy is validated yet, so no bet is published.
 
-## Current scope and safety
+Live site (GitHub Pages, branch `main`, root): https://itchywonton558-del.github.io/Zencoryx2/
 
-This repository currently has no live data ingestion, model implementation, trading engine, or verified performance history. The dashboard deliberately shows no picks or invented statistics. It is a research scaffold only; simulated/demo trading is not enabled. The key disclosed in the request must be revoked and rotated before any integration.
+## Pages
 
-## Preview / GitHub Pages
+| Area | Page |
+|---|---|
+| Overview | `index.html`, `summary.html` |
+| Trade (Kalshi) | `kalshi.html` — live chart, liquidity ladder, ≥ $0.10 moves, resolutions |
+| Research | `projection.html` (publishable), `bet.html` (gated), `strategy.html`, `requirements.html`, `ledger.html` |
+| NBA data | `injuries.html`, `results.html`, `data.html` |
+| Governance | `sources.html`, `questions.html`, `suggestions.html`, `limitations.html`, `review.html` (Flagged for Review) |
 
-Open `index.html` locally or deploy the repository root via GitHub Pages. A Pages Actions workflow is included. Enable Pages using GitHub Actions in repository settings, then confirm the workflow deployment status on GitHub.
+## Layout
 
-## Source policy
+- `nba_lab/` — library: Kalshi client and paper fills, injury archive, model math, validation gates, pre-registration, ledger.
+- `scripts/run_job.py` — scheduled job (`.github/workflows/job.yml`, every 15 min in GitHub Actions).
+- `scripts/build_site.py` — generates the root `*.html` from `data/*.json`. `scripts/check_site.py` — link and file checks.
+- `data/` — source register, requirements, questions, flagged items, Kalshi snapshots, injury index, ledger.
+- `tests/` — `python -m unittest discover -s tests`.
 
-The data inventory links official NBA and Kalshi sources for review. A link is not evidence that the data was fetched or validated. Only publish a value after storing its source, retrieval/revision time, checks, and reproducible transformation. See [Flagged for review](review.html) and [Coordination](COORDINATION.md).
+## Running
+
+```
+python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+python -m unittest discover -s tests
+python scripts/build_site.py && python scripts/check_site.py
+```
+
+Kalshi credentials are read only from the environment (`KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`). They are never stored in the repository.
+
+## Read first
+
+[COORDINATION.md](COORDINATION.md) (task board, log, handoffs) · [review.html](review.html) (flagged items with sources).
