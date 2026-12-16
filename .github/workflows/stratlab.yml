@@ -1,0 +1,38 @@
+name: stratlab
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+permissions:
+  contents: write
+jobs:
+  stratlab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the stratlab loop (collect -> backtest -> report -> build)
+        env:
+          STRATLAB_EVENT_SAMPLE: ${{ vars.STRATLAB_EVENT_SAMPLE || '40' }}
+          STRATLAB_MIN_SAMPLE: ${{ vars.STRATLAB_MIN_SAMPLE || '20' }}
+        run: |
+          python3 -m stratlab_src.run
+      - name: Verify the ledger chain
+        run: python3 -m stratlab_src.run --verify
+      - name: Run the stratlab unit tests
+        run: python3 -m unittest tests.test_stratlab -v
+      - name: Commit refreshed artifacts
+        run: |
+          git config user.name "arena-agent[bot]"
+          git config user.email "298482267+arena-agent[bot]@users.noreply.github.com"
+          git add stratlab stratlab_src || true
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "data(stratlab): refresh market-efficiency lab $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            git pull --rebase origin HEAD || true
+            git push origin HEAD || true
+          fi
