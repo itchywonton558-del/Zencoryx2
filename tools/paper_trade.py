@@ -113,7 +113,14 @@ def append_ledger(entry: dict) -> str:
         if lines:
             prev = json.loads(lines[-1])["entry_hash"]
     entry["prev_hash"] = prev
-    entry["entry_hash"] = sha256_hex(prev.encode() + canonical(entry))
+    # Canonical body MUST be identical to verify_ledger() and to the inline
+    # verifier in .github/workflows/paper-trade.yml: everything except
+    # entry_hash and prev_hash (prev_hash is already the hash prefix).
+    # BUG FIXED 2026-12-16: this used to hash `entry` WITH prev_hash inside
+    # the canonical form, so no entry this function ever wrote could pass its
+    # own verifier — the first sealed pick made paper-trade exit 5.
+    body = {k: v for k, v in entry.items() if k not in ("entry_hash", "prev_hash")}
+    entry["entry_hash"] = sha256_hex(prev.encode() + canonical(body))
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(LEDGER, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, sort_keys=True) + "\n")

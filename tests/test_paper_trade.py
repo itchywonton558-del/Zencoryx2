@@ -23,8 +23,10 @@ a stub.
 
 from __future__ import annotations
 
+import json
 import os
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 
@@ -431,6 +433,77 @@ class StatusAccountingTest(unittest.TestCase):
         for status in ("order_failed", "recorded_not_placed (auto_place off)"):
             self.assertIn(status, pt.NON_POSITION_STATUSES)
             self.assertNotIn(status, pt.SETTLEABLE_STATUSES)
+
+
+class LedgerRoundTripTest(unittest.TestCase):
+    """append_ledger and the two independent verifiers must agree.
+
+    They did not: append hashed `entry` WITH prev_hash inside the canonical
+    body while verify_ledger() and the inline verifier in
+    .github/workflows/paper-trade.yml both EXCLUDE it — so no entry ever
+    written could pass verification, and the first sealed pick made the
+    workflow exit 5 (LEDGER INTEGRITY FAILURE).
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self._led = pt.LEDGER
+        pt.LEDGER = os.path.join(self.tmp.name, "ledger.jsonl")
+
+    def tearDown(self):
+        pt.LEDGER = self._led
+        self.tmp.cleanup()
+
+    def test_append_then_verify_round_trips(self):
+        for i in range(3):
+            pt.append_ledger({"seq": i + 1, "ts": "2026-12-16T00:00:00Z",
+                              "kind": "pick_pre_tip", "pick_id": f"P{i}",
+                              "data": {"ticker": "T", "side": "yes"}})
+        entries, problems = pt.verify_ledger()
+        self.assertEqual(problems, [])
+        self.assertEqual(len(entries), 3)
+        self.assertEqual(entries[0]["prev_hash"], "")
+        self.assertEqual(entries[1]["prev_hash"], entries[0]["entry_hash"])
+        self.assertEqual(entries[2]["prev_hash"], entries[1]["entry_hash"])
+
+    def test_workflow_inline_verifier_agrees(self):
+        """Byte-for-byte the verifier shipped in paper-trade.yml."""
+        import hashlib as _hashlib
+
+        pt.append_ledger({"seq": 1, "ts": "t", "kind": "k", "data": {"x": 1}})
+        prev, problems, n = "", [], 0
+        for line in open(pt.LEDGER, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            e = json.loads(line)
+            n += 1
+            body = {k: v for k, v in e.items() if k not in ("entry_hash", "prev_hash")}
+            expect = _hashlib.sha256(
+                e.get("prev_hash", "").encode()
+                + json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
+            ).hexdigest()
+            if e.get("prev_hash") != prev:
+                problems.append(f"link@{n}")
+            if e.get("entry_hash") != expect:
+                problems.append(f"hash@{n}")
+            prev = e.get("entry_hash", "")
+        self.assertEqual(n, 1)
+        self.assertEqual(problems, [])
+
+    def test_tampering_is_detected(self):
+        pt.append_ledger({"seq": 1, "ts": "t", "kind": "k", "data": {"x": 1}})
+        with open(pt.LEDGER, encoding="utf-8") as fh:
+            raw = fh.read()
+        with open(pt.LEDGER, "w", encoding="utf-8") as fh:
+            fh.write(raw.replace('"x": 1', '"x": 2'))
+        _, problems = pt.verify_ledger()
+        self.assertTrue(problems, "an edited ledger entry must fail verification")
+
+    def test_missing_file_is_not_an_error(self):
+        entries, problems = pt.verify_ledger()
+        self.assertEqual(entries, [])
+        self.assertEqual(problems, [])
 
 
 class SyncCaptureTest(unittest.TestCase):

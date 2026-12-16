@@ -1,0 +1,9 @@
+{
+  "archived_at": "2026-12-16T16:55:00Z",
+  "file": "data/paper/ledger_invalid_pre_fix_20261216.jsonl",
+  "why": "entries were written by append_ledger() hashing prev_hash INSIDE the canonical body, while verify_ledger() and the inline verifier in .github/workflows/paper-trade.yml both EXCLUDE it. No entry could ever verify; paper-trade exited 5 (LEDGER INTEGRITY FAILURE) on the first sealed pick.",
+  "entries": 3,
+  "all_verified": false,
+  "action": "canonical form fixed in tools/paper_trade.py::append_ledger; these entries were NEVER verifiable, never settled, and carry no PnL. They are archived here rather than deleted so the defect stays auditable. data/paper/ledger.jsonl restarts from genesis under the corrected form.",
+  "positions_note": "The 3 simulated fills recorded alongside them were also reset (unsigned, simulated, no settlement, no PnL) and are re-taken on the next run."
+}
