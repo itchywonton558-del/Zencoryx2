@@ -662,6 +662,13 @@ def cmd_self_test(force: bool = False) -> int:
         out.update({"order_ok": True, "route": route, "http_status": prov.status,
                     "response": resp, "client_order_id": cid})
         oid = extract_order_id(resp)
+        # Route is proven by order CREATION — record it before the cancel
+        # attempt (run 1 proved cancel can fail with 410 while create is 201).
+        save_route(route, {"self_test_at": utcnow(),
+                           "order_id": oid,
+                           "status": "order_created",
+                           "create_url": prov.url,
+                           "create_http_status": prov.status})
         if oid:
             try:
                 # client.cancel_order probes the legacy DELETE first and falls
@@ -1157,6 +1164,10 @@ def cmd_report() -> int:
     auth = load_json(AUTH_PATH, {}) or {}
     route = load_json(ROUTE_PATH, {}) or {}
     selftest = load_json(SELFTEST_PATH, {}) or {}
+    if not route.get("route") and selftest.get("route"):
+        # fallback: the self-test records which route the exchange accepted
+        route = {"route": selftest.get("route"),
+                 "source": "self_test fallback (route.json not yet written)"}
     lastrun = load_json(LASTRUN_PATH, {}) or {}
     chain_rows = read_jsonl(LEDGER_PATH)
     chain_ok, chain_problems = ledger_chain_ok(chain_rows)
@@ -1301,6 +1312,13 @@ def _flags(ctx: dict) -> list[dict]:
                       "text": "Orders are going through the LEGACY "
                               "/portfolio/orders route after the v2 route was "
                               "rejected; see data/demo/route.json evidence."})
+    flags.append({"id": "D-11", "severity": "low",
+                  "text": "Equity points recorded before 2026-12-16T17:34Z "
+                          "carry a pre-fix ×100 unit error (balance was read "
+                          "as dollars while the API returns integer cents). "
+                          "Later points are unit-correct; history is kept "
+                          "unrewritten for auditability and the chart's "
+                          "y-scale is distorted until those points age out."})
     return flags
 
 

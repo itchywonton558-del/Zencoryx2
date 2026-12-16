@@ -68,7 +68,7 @@
     const api = `${BASE}/markets/${encodeURIComponent(ticker)}`;
     let page = "";
     if (m) {
-      page = ` · <a href="https://kalshi.com/markets/${encodeURIComponent(m[1].slice(0, 8))}/x/${encodeURIComponent(m[1])}" target="_blank" rel="noopener">market page ↗</a>`;
+      page = ` · <a href="https://kalshi.com/markets/${encodeURIComponent(m[1].slice(0, 9))}/x/${encodeURIComponent(m[1])}" target="_blank" rel="noopener">market page ↗</a>`;
     }
     return `<span class="mono">${esc(ticker)}</span> · <a href="${api}" target="_blank" rel="noopener">API ↗</a>${page}`;
   }
