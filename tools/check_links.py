@@ -25,7 +25,7 @@ ALLOWED = {
     "pro.kalshi.com", "demo.kalshi.co", "external-api.demo.kalshi.co",
     "demo-api.kalshi.co", "external-api-ws.demo.kalshi.co",
     "api.elections.kalshi.com",
-    "trading-api.readme.io",
+    "trading-api.readme.io", "docs.kalshi.com", "docs.github.com",
     "github.com", "itchywonton558-del.github.io",
     "vercel.com", "supabase.com", "linear.app", "notion.so",
     "www.notion.so",
