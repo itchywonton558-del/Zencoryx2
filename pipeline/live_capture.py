@@ -31,6 +31,7 @@ import math
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 from datetime import date, datetime, timedelta, timezone
@@ -110,7 +111,7 @@ def fetch_kalshi_events(series: str, status: str, limit: int = 100, pages: int =
     for _ in range(pages):
         q = f"/events?series_ticker={series}&status={status}&with_nested_markets=true&limit={limit}"
         if cursor:
-            q += f"&cursor={urllib.request.quote(cursor)}"
+            q += f"&cursor={urllib.parse.quote(cursor, safe='')}"
         r = get_json(KALSHI_BASE + q)
         prov.append({"source_url": r["url"], "retrieved_at_utc": r["retrieved_at_utc"], "ok": r["ok"], "http_status": r["status"], "error": r.get("error")})
         if not r["ok"]:
