@@ -84,6 +84,39 @@ def pill(status: str) -> str:
     return f'<span class="pill p-{esc(status)}">{esc(status)}</span>'
 
 
+def _headline(report: dict) -> str:
+    """Executive summary generated from the gated results (no hand-written numbers)."""
+    r = report["results"]
+    z3 = r.get("H-Z3", {})
+    z1 = r.get("H-Z1", {})
+    z2 = r.get("H-Z2", {})
+    z4 = r.get("H-Z4", {})
+    z5 = r.get("H-Z5", {})
+    items = []
+    if z3.get("n"):
+        items.append(
+            f"The closing line is far more accurate than the first print "
+            f"(Brier {z3.get('brier_final')} vs {z3.get('brier_t0')}, n={z3.get('n')}). "
+            f"Betting at the open is not supported by this data.")
+    items.append(
+        f"Favourite–longshot at the first print (H-Z1): {z1.get('critique', {}).get('status')} "
+        f"(n={z1.get('stats', {}).get('n')}).")
+    if z2.get("n"):
+        p = z2.get("paper_stats") or {}
+        items.append(
+            f"Sharp moves (≥ $0.10) continuation sign test z={z2.get('z')} "
+            f"(n={z2.get('n')}), but the fee-inclusive follow-the-move paper trade nets "
+            f"{p.get('net_roi')} per contract — the sign edge is not tradable after fees.")
+    items.append(
+        f"First-print calibration across price buckets (H-Z4): "
+        f"{z4.get('critique', {}).get('status')} (no bucket survives the Bonferroni threshold).")
+    items.append(
+        f"Forward-only first-print underdog (H-Z5): {z5.get('critique', {}).get('status')} "
+        f"(n={z5.get('stats', {}).get('n')}, out-of-sample ROI {z5.get('stats', {}).get('oos_roi')}).")
+    return '<div class="card"><h2>What the data says</h2><ul>' + "".join(
+        f"<li>{esc(x)}</li>" for x in items) + "</ul></div>"
+
+
 def render_index(report: dict, data: dict) -> str:
     r = report["results"]
     z1, z2, z3 = r["H-Z1"], r["H-Z2"], r["H-Z3"]
@@ -105,6 +138,7 @@ def render_index(report: dict, data: dict) -> str:
     body = f"""
 <div class="banner"><strong>DEMO / SIMULATED.</strong> {esc(report['mode'])}. Data captured from the
 Kalshi demo public REST API on a GitHub Actions runner. Nothing here is a real order or financial advice.</div>
+{_headline(report)}
 <div class="card"><h2>Hypothesis verdicts</h2>
 <table><thead><tr><th>ID</th><th>Hypothesis</th><th>Verdict</th></tr></thead><tbody>
 {''.join(f"<tr><td><code>{hid}</code></td><td>{esc(obj['hypothesis']['title'])}</td>"

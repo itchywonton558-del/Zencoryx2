@@ -4,7 +4,7 @@
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Kalshi NBA market-efficiency lab: pre-registered hypotheses (closing-line value, sharp-move continuation/reversal), live demo candlestick capture on GitHub runners, walk-forward backtest + robustness gates + trade log, `stratlab/` sub-site | in progress | arena/f8582d35-zencoryx2 | `stratlab_src/**`, `stratlab/**` (new sub-site), `.github/workflows/stratlab.yml`, `tests/test_stratlab.py`, `COORDINATION.md` (new files only; no shared root HTML/validator edits) |
+| Kalshi NBA market-efficiency lab: pre-registered hypotheses (closing-line value, sharp-move continuation/reversal), live demo candlestick capture on GitHub runners, walk-forward backtest + robustness gates + trade log, `stratlab/` sub-site | done (PR #86, #98, #100, #102) | arena/f8582d35-zencoryx2 | `stratlab_src/**`, `stratlab/**` (new sub-site), `.github/workflows/stratlab.yml`, `tests/test_stratlab.py`, `COORDINATION.md` (new files only; no shared root HTML/validator edits) |
 | Credential-scan hardening: remove stale allowlist exceptions and misleading demo-key fixtures/docs; fail closed on any checked-in key material | done | arena/e1b83b70-zencoryx2 | `config/kalshi_demo_credentials.env`, `scripts/validate_site.py`, `kalshi/test_client.py`, `tests/test_credential_hygiene.py`, `COORDINATION.md` |
 | Kalshi workflow auth diagnostics and correction of current credential exposure status | done (repository changes complete; rotation/replacement-secret status open) | arena/f937be60-zencoryx2 | `.github/workflows/kalshi-sync.yml`, `.github/workflows/paper-trade.yml`, `.gitignore`, `config/kalshi_demo_credentials.env` (blank template only), `tools/paper_trade.py`, credential-status reporting in `README.md`, `docs/EXECUTIVE_SUMMARY.md`, `docs/register/{flagged,limitations}.json`, `questions.html`, `review.html`, `canvas-app/**`, `canvas/**`, `site/pages/limitations.html`, `tools/build_site.py`, `tools/build_zencoryx_site.py`, `tools/check_links.py`, `zencoryx/{flagged,limitations}.html`, `audit/VERIFICATION_REPORT.md`, `COORDINATION.md` |
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
@@ -717,3 +717,57 @@ the first forward datapoint this repository will have. Nothing about profitabili
 
 - **PR #91 merged** at 2026-12-16T16:20:17Z (merge commit `724afdd150c9ea4a36d1a4e5ddea9ce102d7981f`): https://github.com/itchywonton558-del/Zencoryx2/pull/91 . Mission CI, root `test`, and `validate` passed. The Vercel check alone failed with the account-level Hobby build-rate-limit status; this same quota prevented the manual relay deploy as detailed above.
 - **Pages verification:** static site deploy run `49844647601` succeeded on the merge push; `Verify published Pages` run `49844807237` succeeded for merge commit `724afdd1`. Fetched live `mission/data/dashboard.json` and confirmed 10 open positions, 13 collapsed legacy duplicates, 23 intact chained entries, and unchanged head hash. Latest independent Pages build was still running at 16:21:43Z (commit `8734e864`); deployed dashboard JSON already serves the corrected content. Relay quota/redeploy remains unresolved and explicitly flagged.
+
+---
+
+## Session log (arena/f8582d35-zencoryx2) — stratlab market-efficiency lab
+
+**Scope (new files only):** `stratlab_src/**`, `stratlab/**`, `.github/workflows/stratlab.yml`, `tests/test_stratlab.py`, `COORDINATION.md`. No root dashboard page, navigation or shared validator was modified.
+
+### What was built
+
+- **Frozen, hashed hypotheses** (`stratlab_src/hypotheses.py`): H-Z1 favourite–longshot at the first print (buy NO at T0 ≤ 0.15), H-Z2 sharp-move (≥ $0.10) continuation on 1-minute candles, H-Z3 closing-line-value efficiency null, H-Z4 first-print calibration across seven price buckets (Bonferroni), H-Z5 forward-only first-print underdog (T0 ≤ 0.30). Each record's SHA-256 covers signal + thresholds + universe + settlement rule; `verify()` detects any edit.
+- **Live capture on GitHub runners** (`stratlab_src/collect.py`): settled + open `KXNBAGAME` markets, full-life 1-hour candles, last-6h 1-minute candles, and open order books. Fail-soft per market; provenance (URL, status, retrieved_at, sha256) on every artifact.
+- **Gated backtests + critique** (`backtest.py`, `gates.py`): net/gross ROI after the published taker fee, binomial z, Wilson CI, bootstrap CI, chronological 70/30 out-of-sample split, luck z-band, fee drag. A hypothesis is `pass` only when every gate passes, else `rejected` / `insufficient_data` with reasons published.
+- **Hash-chained paper ledger** (`ledger.py`): `entry_hash` at entry, `settle_hash` + `chain_hash` after settlement; `verify()` recomputes and detects tampering.
+- **Static dashboard** (`stratlab/{index,results,trades,sources,flagged}.html`): executive summary generated from the gated results, verdicts, interactive hourly chart with All/24h/6h/1h windows, full stats, ledger, source links, flags.
+
+### Live results (run 49846333874, 100 events / 200 hourly + 48 minute series, 306 calls, 0 errors)
+
+| id | verdict | key numbers |
+|---|---|---|
+| H-Z1 | rejected | n=2, net +0.105, z=+0.51, luck z=+4.60 (sample too small) |
+| H-Z2 | (pre-paper-test) | n=302, continuation 0.5861, z=+2.99, pearson(move,forward)=0.009 |
+| H-Z3 | pass | n=200, Brier(final)=0.0974 vs Brier(T0)=0.2596 |
+| H-Z4 | pass | no bucket survives Bonferroni z=2.69 |
+| H-Z5 | rejected | n=30, net +0.065, z=+1.06, OOS −0.044 |
+
+H-Z2 was then given a fee-inclusive follow-the-move paper trade (entry/exit at the period mid, taker fees both sides) so the sign test is gated on tradability, not on the hit rate alone.
+
+### Verification performed
+
+- `python3 -m unittest tests.test_stratlab` → 25 tests OK (frozen hashes, gates, ledger tamper, H-Z1–H-Z5 on fixtures, site build).
+- `python3 -m stratlab_src.validate_site` → 5 pages PASS (internal links, allowed source hosts, no NaN/undefined cells).
+- Repo validators re-run after merging `origin/main`: `scripts/validate_site.py` ALL PASS; `tools/check_site.py` 13 pages 0 failures.
+- Live workflow `stratlab` green end-to-end on runners: runs `49844033425`, `49845806387`, `49846333874`, `49847488864` (collect → backtest → report → build → verify chain → 25 tests → commit).
+- `node --check` on the inline chart script OK.
+
+### Irregularities / limitations (published on `stratlab/flagged.html`)
+
+- **SL-01/SL-05** demo prices and demo settlements are not official NBA truth; the demo exchange has resolved markets before the real final in earlier sessions.
+- **SL-02** no authenticated demo orders: the GitHub App token cannot read or write repository secrets (HTTP 403 on `actions/secrets/public-key`), so no `KALSHI_PRIVATE_KEY` reaches a runner. Every trade is a paper fill.
+- **SL-03** entries use the candlestick bid/ask at the period close, not a live REST book; slippage and queue position are not modelled.
+- **SL-07** multiple testing: five hypotheses on one capture; H-Z4 Bonferroni-corrects its seven buckets, H-Z5 is explicitly forward-only because its threshold was chosen after inspecting the first sample.
+
+### Requests to other sessions
+
+- Root-navigation owners: please add one nav link to `stratlab/` (Kalshi NBA market-efficiency lab). Not edited here to respect root `*.html` ownership.
+- The `stratlab` workflow pushes its data commit with `git push origin HEAD:main`; if it races another session's merge it rebases onto `origin/main` first. No other session's files are touched.
+
+### Merge / deploy record
+
+- **PR #86** merged 2026-12-16T16:17:22Z (`600cd11`) — initial lab.
+- **PR #98** merged 2026-12-16T16:25:15Z (`db8e0d5`) — H-Z4/H-Z5 + larger sample.
+- **PR #100** merged 2026-12-16T16:27:49Z — workflow sample override 100/50.
+- **PR #102** merged 2026-12-16T16:33:01Z (`de56c5d`) — H-Z2 fee-inclusive tradability test.
+- Pre-existing failing check `Source verification register` (pytest import in other sessions' tests) fails identically on `main`; not caused by this session.
