@@ -6,50 +6,11 @@ Traceback (most recent call last):
     {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in <genexpr>
-    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
                        ~^^^^^^^^^^^^
 TypeError: string indices must be integers, not 'str'
-
 
 ===== 2026-12-16T06:58:28Z CRASH =====
-Traceback (most recent call last):
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 258, in <module>
-    code = main()
-           ^^^^^^
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in main
-    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in <genexpr>
-    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
-                       ~^^^^^^^^^^^^
-TypeError: string indices must be integers, not 'str'
-
-Traceback (most recent call last):
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 258, in <module>
-    code = main()
-           ^^^^^^
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in main
-    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in <genexpr>
-    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
-                       ~^^^^^^^^^^^^
-TypeError: string indices must be integers, not 'str'
-
-
 ===== 2026-12-16T06:58:54Z CRASH =====
-Traceback (most recent call last):
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 258, in <module>
-    code = main()
-           ^^^^^^
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in main
-    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Zencoryx2/Zencoryx2/tools/kalshi_sync.py", line 125, in <genexpr>
-    {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
-                       ~^^^^^^^^^^^^
-TypeError: string indices must be integers, not 'str'
-
 Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
 open events: 4000; NBA events: 11
 NBA markets collected: 207
@@ -64,98 +25,14 @@ artifacts: 54, errors: 44, elapsed: 39.9s
   WARN trades KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAREB-26DEC15DENPOR-PORJMORANT1-10: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 207
 artifacts: 54, errors: 44, elapsed: 39.5s
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORJMORANT1-10: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 207
 artifacts: 55, errors: 45, elapsed: 44.0s
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORJMORANT1-10: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 207
 artifacts: 55, errors: 45, elapsed: 44.4s
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORJMORANT1-10: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 207
 settled events: 20 NBA, +0 markets from event details
 settled NBA markets: 75 (75 with result)
 artifacts: 76, errors: 45, elapsed: 46.5s
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORJMORANT1-10: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 207
-settled events: 20 NBA, +0 markets from event details
-settled NBA markets: 75 (75 with result)
 artifacts: 76, errors: 45, elapsed: 59.7s
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORJMORANT1-10: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 207
-settled events: 20 NBA, +0 markets from event details
-settled NBA markets: 75 (75 with result)
 artifacts: 81, errors: 40, elapsed: 62.9s
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORTCAMARA33/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORSCISSOKO91/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-PORRWILLIAMS35/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBA2DPROT-26DEC15DENPOR-DENTBRAZILE7/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-6/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-4/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAASTPROT-26DEC15DENPOR-PORTCAMARA33-2/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORRWILLIAMS35-12/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-PORJMORANT1-10: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-PORJMORANT1-10/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAREB-26DEC15DENPOR-DENCBRAUN0-12/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
 NBA markets collected: 46
 settled events: 20 NBA, +209 markets from event details
 settled NBA markets: 284 (214 with result)
@@ -170,311 +47,41 @@ artifacts: 80, errors: 40, elapsed: 59.1s
   WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 46
 settled series KXNBAGAME: 2655
 settled series KXNBASPREAD: 5000
 settled series KXNBATOTAL: 5000
-settled events: 20 NBA, +209 markets from event details
 settled NBA markets: 12939 (12865 with result)
 artifacts: 83, errors: 40, elapsed: 69.8s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-28JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-29JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-29JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-30JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-30JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 46
-settled series KXNBAGAME: 2655
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 20 NBA, +209 markets from event details
-settled NBA markets: 12939 (12865 with result)
 artifacts: 83, errors: 40, elapsed: 87.4s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-28JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-29JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-29JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-30JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-30JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 46
-settled series KXNBAGAME: 2655
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 20 NBA, +209 markets from event details
-settled NBA markets: 12939 (12865 with result)
 artifacts: 83, errors: 40, elapsed: 79.3s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-28JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-28JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-29JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-29JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-29JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXSHEINBAUMOUT-26OCT-30JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSHEINBAUMOUT-26OCT-30JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
 NBA markets collected: 41
 settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
 settled events: 16 NBA, +196 markets from event details
 settled NBA markets: 13023 (12955 with result)
 artifacts: 79, errors: 40, elapsed: 79.3s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
   WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
   WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
   WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 13023 (12955 with result)
 artifacts: 79, errors: 40, elapsed: 61.7s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 13023 (12955 with result)
 artifacts: 79, errors: 40, elapsed: 66.6s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 13023 (12955 with result)
 artifacts: 79, errors: 40, elapsed: 86.2s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 13023 (12955 with result)
 artifacts: 79, errors: 40, elapsed: 66.2s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 13023 (12955 with result)
 artifacts: 79, errors: 40, elapsed: 83.4s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
 settled NBA markets: 13021 (12953 with result)
 artifacts: 74, errors: 45, elapsed: 86.0s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 13021 (12953 with result)
 artifacts: 74, errors: 45, elapsed: 87.1s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
 settled NBA markets: 12869 (12801 with result)
 artifacts: 79, errors: 40, elapsed: 61.5s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12869 (12801 with result)
 artifacts: 79, errors: 40, elapsed: 86.8s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
 open series KXNBAGAME: 62
 open series KXNBASPREAD: 429
 open series KXNBATOTAL: 377
 merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12869 (12801 with result)
 artifacts: 102, errors: 40, elapsed: 96.0s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12869 (12801 with result)
 artifacts: 102, errors: 40, elapsed: 87.2s
-  WARN trades KXNBASTADIUM-30MAY01PHI-Y: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASTADIUM-30MAY01PHI-Y/trades -> HTTP 404: 404 page not found
-  WARN trades KXSPORTSOWNERLBJ-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXSPORTSOWNERLBJ-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBATEAM-30: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBATEAM-30/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27APR01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27APR01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27JUL01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27JUL01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-27OCT01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-27OCT01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAEUROPEANNOUNCE-26-28JAN01: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAEUROPEANNOUNCE-26-28JAN01/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-15OCT26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-15OCT26/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBACITYEXPAND-01JAN30-01NOV26: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBACITYEXPAND-01JAN30-01NOV26/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12869 (12801 with result)
 artifacts: 164, errors: 102, elapsed: 117.1s
   WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
@@ -486,159 +93,17 @@ artifacts: 164, errors: 102, elapsed: 117.1s
   WARN trades KXNBAGAME-26DEC20INDLAC-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC21PHICHA-PHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC21PHICHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12869 (12801 with result)
 artifacts: 163, errors: 103, elapsed: 125.8s
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-CHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-CHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-PHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12869 (12801 with result)
 artifacts: 164, errors: 102, elapsed: 128.2s
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-CHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-CHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-PHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
 settled NBA markets: 12866 (12798 with result)
 artifacts: 163, errors: 103, elapsed: 100.8s
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-CHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-CHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-PHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12866 (12798 with result)
 artifacts: 164, errors: 102, elapsed: 100.8s
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-CHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-CHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-PHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12866 (12798 with result)
 artifacts: 164, errors: 102, elapsed: 124.7s
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-CHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-CHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-PHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open events: 4000; NBA events: 11
-NBA markets collected: 41
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 909, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
 settled NBA markets: 12864 (12796 with result)
 artifacts: 164, errors: 102, elapsed: 124.8s
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-CHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-CHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-PHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC21PHICHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 62
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
 open series KXNBAPTS: 577
-open events: 4000; NBA events: 11
 NBA markets collected: 1486
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
 merged open game markets: NBA markets now 1486, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
 settled NBA markets: 12854 (12786 with result)
 artifacts: 168, errors: 102, elapsed: 134.5s
   WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
@@ -651,435 +116,105 @@ artifacts: 168, errors: 102, elapsed: 134.5s
   WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 62
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
-open series KXNBAPTS: 577
-open events: 4000; NBA events: 11
-NBA markets collected: 1486
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 1486, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12854 (12786 with result)
 artifacts: 168, errors: 102, elapsed: 110.8s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-BOS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-WAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 62
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
-open series KXNBAPTS: 577
-open events: 4000; NBA events: 11
-NBA markets collected: 1486
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 1486, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12854 (12786 with result)
-artifacts: 168, errors: 102, elapsed: 110.8s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-BOS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-WAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 62
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
 open series KXNBAPTS: 581
-open events: 4000; NBA events: 11
 NBA markets collected: 1490
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
 merged open game markets: NBA markets now 1490, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12854 (12786 with result)
 artifacts: 168, errors: 102, elapsed: 142.3s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-BOS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-WAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 62
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
-open series KXNBAPTS: 581
-open events: 4000; NBA events: 11
-NBA markets collected: 1490
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
-merged open game markets: NBA markets now 1490, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12854 (12786 with result)
 artifacts: 168, errors: 102, elapsed: 129.6s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-BOS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-WAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 62
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
 open series KXNBAPTS: 595
-open events: 4000; NBA events: 11
 NBA markets collected: 1504
-open series KXNBAGAME: 62
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
 merged open game markets: NBA markets now 1504, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
-settled NBA markets: 12854 (12786 with result)
 artifacts: 168, errors: 102, elapsed: 134.8s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-BOS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-WAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
 open series KXNBAGAME: 68
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
 open series KXNBAPTS: 631
-open events: 4000; NBA events: 11
 NBA markets collected: 1546
-open series KXNBAGAME: 68
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
 merged open game markets: NBA markets now 1546, NBA events now 31
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +196 markets from event details
 settled NBA markets: 12853 (12785 with result)
 artifacts: 174, errors: 108, elapsed: 121.8s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-WAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-BOS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
 open series KXNBAGAME: 80
-open series KXNBATOTAL: 377
-open series KXNBASPREAD: 429
 open series KXNBAPTS: 654
 open events: 4000; NBA events: 12
 NBA markets collected: 1587
-open series KXNBAGAME: 80
-open series KXNBASPREAD: 429
-open series KXNBATOTAL: 377
 merged open game markets: NBA markets now 1587, NBA events now 32
-settled series KXNBAGAME: 2657
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
 settled events: 16 NBA, +199 markets from event details
 settled NBA markets: 12857 (12786 with result)
 artifacts: 187, errors: 120, elapsed: 140.3s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-WAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16GSWIND-IND: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16WASBOS-BOS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-ORL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16CLEORL-CLE: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
 open series KXNBAGAME: 74
 open series KXNBATOTAL: 290
 open series KXNBASPREAD: 330
 open series KXNBAPTS: 420
-open events: 4000; NBA events: 12
 NBA markets collected: 1161
-open series KXNBAGAME: 74
-open series KXNBASPREAD: 330
-open series KXNBATOTAL: 290
 merged open game markets: NBA markets now 1161, NBA events now 32
 settled series KXNBAGAME: 2667
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
 settled NBA markets: 13110 (13039 with result)
 artifacts: 181, errors: 114, elapsed: 124.0s
-  WARN trades KXNBAGAME-26DEC16SACOKC-SAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SACOKC-OKC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC16SASTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-MIN/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16MIAMEM-MEM: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MEM/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16MIAMEM-MIA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MIA/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16UTACHI-UTA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-UTA/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC16UTACHI-CHI: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-CHI/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
 open series KXNBAGAME: 58
 open series KXNBATOTAL: 87
 open series KXNBASPREAD: 99
 open series KXNBAPTS: 63
-open events: 4000; NBA events: 12
 NBA markets collected: 354
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 99
-open series KXNBATOTAL: 87
 merged open game markets: NBA markets now 354, NBA events now 32
 settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
 settled NBA markets: 13467 (13396 with result)
 artifacts: 165, errors: 98, elapsed: 109.7s
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC20PHXMEM-PHX: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC18GSWTOR-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-GSW/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC20SACMIA-MIA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20SACMIA-MIA/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC18CHISAS-SAS: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-SAS/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 58
-open series KXNBATOTAL: 87
-open series KXNBASPREAD: 99
 open series KXNBAPTS: 135
-open events: 4000; NBA events: 12
 NBA markets collected: 426
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 99
-open series KXNBATOTAL: 87
 merged open game markets: NBA markets now 426, NBA events now 32
-settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
 settled NBA markets: 13294 (13223 with result)
 artifacts: 165, errors: 98, elapsed: 124.8s
   WARN trades KXNBAGAME-26DEC18LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC18LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20PHXMEM-PHX: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18GSWTOR-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-GSW/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 58
-open series KXNBATOTAL: 87
-open series KXNBASPREAD: 99
 open series KXNBAPTS: 136
-open events: 4000; NBA events: 12
 NBA markets collected: 427
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 99
-open series KXNBATOTAL: 87
 merged open game markets: NBA markets now 427, NBA events now 32
-settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
 settled NBA markets: 13022 (12951 with result)
 artifacts: 165, errors: 98, elapsed: 136.2s
-  WARN trades KXNBAGAME-26DEC18LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20PHXMEM-PHX: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20SACMIA-MIA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20SACMIA-MIA/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 58
-open series KXNBATOTAL: 87
-open series KXNBASPREAD: 99
 open series KXNBAPTS: 139
-open events: 4000; NBA events: 12
 NBA markets collected: 430
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 99
-open series KXNBATOTAL: 87
 merged open game markets: NBA markets now 430, NBA events now 32
-settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
 settled NBA markets: 12882 (12811 with result)
 artifacts: 165, errors: 98, elapsed: 100.6s
-  WARN trades KXNBAGAME-26DEC18LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20PHXMEM-PHX: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 58
-open series KXNBATOTAL: 87
-open series KXNBASPREAD: 99
-open series KXNBAPTS: 139
-open events: 4000; NBA events: 12
-NBA markets collected: 430
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 99
-open series KXNBATOTAL: 87
-merged open game markets: NBA markets now 430, NBA events now 32
-settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
-settled NBA markets: 12882 (12811 with result)
 artifacts: 165, errors: 98, elapsed: 106.5s
-  WARN trades KXNBAGAME-26DEC18LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20PHXMEM-PHX: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20INDLAC-LAC: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 58
 open series KXNBATOTAL: 174
 open series KXNBASPREAD: 198
 open series KXNBAPTS: 142
-open events: 4000; NBA events: 12
 NBA markets collected: 619
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 198
-open series KXNBATOTAL: 174
 merged open game markets: NBA markets now 619, NBA events now 32
-settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
-settled NBA markets: 12882 (12811 with result)
 artifacts: 165, errors: 98, elapsed: 130.1s
-  WARN trades KXNBAGAME-26DEC18LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC20DETBOS-DET: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20DETBOS-DET/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20PHXMEM-PHX: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 58
 open series KXNBATOTAL: 232
 open series KXNBASPREAD: 264
 open series KXNBAPTS: 143
-open events: 4000; NBA events: 12
 NBA markets collected: 744
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 264
-open series KXNBATOTAL: 232
 merged open game markets: NBA markets now 744, NBA events now 32
-settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
-settled NBA markets: 12882 (12811 with result)
 artifacts: 165, errors: 98, elapsed: 133.7s
-  WARN trades KXNBAGAME-26DEC18LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20DETBOS-DET: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20DETBOS-DET/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19ORLATL-ATL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20PHXMEM-PHX: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20PHXMEM-PHX/trades -> HTTP 404: 404 page not found
-Using base: https://external-api.demo.kalshi.co/trade-api/v2 (probe status=200)
-open series KXNBAGAME: 58
-open series KXNBATOTAL: 232
-open series KXNBASPREAD: 264
 open series KXNBAPTS: 151
-open events: 4000; NBA events: 12
 NBA markets collected: 752
-open series KXNBAGAME: 58
-open series KXNBASPREAD: 264
-open series KXNBATOTAL: 232
 merged open game markets: NBA markets now 752, NBA events now 32
-settled series KXNBAGAME: 2683
-settled series KXNBASPREAD: 5000
-settled series KXNBATOTAL: 5000
-settled events: 16 NBA, +199 markets from event details
-settled NBA markets: 12882 (12811 with result)
 artifacts: 165, errors: 98, elapsed: 125.6s
-  WARN trades KXNBAGAME-26DEC18LALMIN-MIN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18LALMIN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/trades -> HTTP 404: 404 page not found
   WARN trades KXNBAGAME-26DEC18GSWTOR-TOR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-TOR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC18GSWTOR-GSW: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-GSW/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-LAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19LALDEN-DEN: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-POR: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC20DETBOS-DET: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20DETBOS-DET/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19PORCHA-CHA: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/trades -> HTTP 404: 404 page not found
-  WARN trades KXNBAGAME-26DEC19CHIDAL-DAL: GET https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL/trades -> HTTP 404: 404 page not found
+artifacts: 74, errors: 45, elapsed: 81.6s
+artifacts: 74, errors: 45, elapsed: 86.3s
+artifacts: 74, errors: 45, elapsed: 78.2s
+artifacts: 74, errors: 45, elapsed: 77.7s
+artifacts: 74, errors: 45, elapsed: 85.8s
+open series KXNBAPTS: 571
+NBA markets collected: 1480
+artifacts: 78, errors: 45, elapsed: 91.0s
+artifacts: 78, errors: 45, elapsed: 69.8s
+artifacts: 78, errors: 45, elapsed: 81.8s
+artifacts: 78, errors: 45, elapsed: 91.7s
+artifacts: 74, errors: 45, elapsed: 80.9s
