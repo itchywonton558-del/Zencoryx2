@@ -38,13 +38,25 @@ MAX_EVENT_DETAILS = int(os.environ.get("KALSHI_MAX_EVENT_DETAILS", "20"))
 MAX_MARKET_DEEP = int(os.environ.get("KALSHI_MAX_MARKET_DEEP", "40"))
 MAX_SNAPSHOT_MARKETS = int(os.environ.get("KALSHI_MAX_SNAPSHOT_MARKETS", "400"))
 SLEEP_BETWEEN_CALLS = float(os.environ.get("KALSHI_SLEEP", "0.25"))
-# Series that MUST be present in every snapshot: the frozen pre-registrations
-# (strategies/prereg/H1*, H2) trade the KXNBAGAME moneyline universe, and the
-# spread/total series back the dashboard's depth and totals surfaces.
+# Series that MUST be present in every snapshot. The frozen pre-registrations
+# (strategies/prereg/H1*, VS) trade the KXNBAGAME moneyline universe; the
+# spread/total/points series back the dashboard's depth and totals surfaces.
+# Merged 2026-12-16 from both sessions' constants: session 63359614 added
+# KXNBAPTS, this session made the set env-overridable — one source of truth.
 OPEN_SERIES = tuple(s for s in
                     os.environ.get("KALSHI_OPEN_SERIES",
-                                   "KXNBAGAME,KXNBASPREAD,KXNBATOTAL").split(",")
+                                   "KXNBAGAME,KXNBASPREAD,KXNBATOTAL,KXNBAPTS")
+                    .split(",")
                     if s.strip())
+
+# Why series-scoped capture exists at all: the global /events?status=open list
+# is capped at 4,000 events and dominated by non-game NBA series (KXSTATELEG*,
+# KXNBARETIRE, ...), so KXNBAGAME game-winner events were never reached and
+# latest_snapshot carried zero tradeable game markets (paper_trade could never
+# fire). Series-scoped /markets is the reliable route (verified:
+# mission/pipeline/kalshi_live.py and the settled-series fetch below use the
+# same parameter). Alias kept for readers of the earlier name.
+NBA_OPEN_SERIES = OPEN_SERIES
 
 
 def utcnow() -> str:
@@ -249,6 +261,30 @@ def main() -> int:
     series_open_counts: dict[str, int] = {}
     series_fetch_truncated: dict[str, bool] = {}
 
+    # --------------------------------------------------- open NBA series markets
+    # The 4,000-event global capture above is exhausted by non-game NBA series,
+    # so pull open game markets by series_ticker (same parameter the mission
+    # feed and the settled-series loop below rely on). paginate_ex records
+    # whether each series window came back truncated, and the rows are written
+    # out per series so the capture is auditable.
+    series_open: list[dict] = []
+    for series in NBA_OPEN_SERIES:
+        try:
+            sms, sp, strunc = paginate_ex(
+                client, "/markets",
+                {"limit": 200, "status": "open", "series_ticker": series},
+                "markets", max_pages=10)
+            series_open.extend(sms)
+            series_open_counts[f"markets_{series}"] = len(sms)
+            series_fetch_truncated[f"markets_{series}"] = strunc
+            manifest.append(write_artifact(
+                f"{OUT_DIR}/open_series_{series}.json",
+                {"count": len(sms), "markets": sms}, sp or {}))
+            print(f"open series {series}: {len(sms)}")
+        except KalshiHTTPError as exc:
+            run_errors.append(f"open series {series}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+
     # Series-scoped open capture — THE FIX for the 2026-12-16 "0 candidates"
     # incident. The generic window above is ordered by the exchange and capped
     # at 4000 rows; KXNBAGAME game events sit outside it, so building the
@@ -303,24 +339,18 @@ def main() -> int:
 
     # ---------------------------------------------------------------- markets
     # Collect markets three ways and UNION them so no series can vanish:
-    #   1. event-embedded payloads from the detail loop above,
-    #   2. series-scoped /markets?status=open (authoritative for the universe),
+    #   1. series-scoped /markets?status=open (authoritative for the universe),
+    #   2. event-embedded payloads from the detail loop above,
     #   3. generic /markets?status=open fallback when both above are empty.
     markets: list[dict] = []
+    seen_tickers: set[str] = set()
+    for m in series_open:
+        t = m.get("ticker")
+        if t and t not in seen_tickers:
+            seen_tickers.add(t)
+            markets.append(m)
     for det in details:
         merge_by_key(markets, det.get("markets") or [], "ticker")
-    for series in OPEN_SERIES:
-        try:
-            sms, sp, trunc = paginate_ex(
-                client, "/markets",
-                {"limit": 200, "status": "open", "series_ticker": series},
-                "markets", max_pages=15)
-            merge_by_key(markets, sms, "ticker")
-            series_open_counts[f"markets_{series}"] = len(sms)
-            series_fetch_truncated[f"markets_{series}"] = trunc
-        except KalshiHTTPError as exc:
-            run_errors.append(f"open markets series {series}: {exc}")
-        time.sleep(SLEEP_BETWEEN_CALLS)
     if not markets:
         mlist, mprov, mtrunc = paginate_ex(client, "/markets",
                                            {"limit": 200, "status": "open"},
@@ -334,12 +364,22 @@ def main() -> int:
     markets = [m for m in markets
                if is_nba({"event_ticker": m.get("event_ticker", ""),
                           "title": m.get("title", "")})]
+
+    def _num(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return 0.0
+
     # Game markets first, then liquidity — the snapshot must always contain the
     # strategy universe even when it is larger than the deep-fetch cap.
-    markets.sort(key=lambda m: (0 if (m.get("ticker") or "").upper()
-                                .startswith("KXNBAGAME") else 1,
-                                -(m.get("volume") or 0),
-                                -(m.get("open_interest") or 0)))
+    # Raw API rows carry volume_fp/open_interest_fp, which are fixed-point
+    # CONTRACT COUNTS (not x100 integers — see snapshot_market_row); fall back
+    # to the plain fields when a normalized row is mixed in.
+    markets.sort(key=lambda m: (
+        0 if (m.get("ticker") or "").upper().startswith("KXNBAGAME") else 1,
+        -_num(m.get("volume_fp") or m.get("volume")),
+        -_num(m.get("open_interest_fp") or m.get("open_interest"))))
     game_open = [m for m in markets
                  if (m.get("ticker") or "").upper().startswith("KXNBAGAME")]
     print(f"NBA markets collected: {len(markets)} "

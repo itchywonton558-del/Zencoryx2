@@ -16,11 +16,14 @@ PAGES = [
     "projection.html",
     "bet.html",
     "kalshi.html",
+    "kalshi-live.html",
     "injuries.html",
     "strategy.html",
     "data.html",
     "review.html",
     "questions.html",
+    "register.html",
+    "connections.html",
 ]
 
 SECRET_PATTERNS = [
@@ -30,21 +33,9 @@ SECRET_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{36}"),
 ]
 
-# FLAGGED EXCEPTION (see COORDINATION.md session log arena/0505cf24-zencoryx2 and
-# the Flagged for Review page): the operator's Kalshi DEMO (play-money) key is
-# committed in config/kalshi_demo_credentials.env because (a) the operator
-# required fully automated paper trading with no manual input, and (b) the
-# GitHub Actions secrets API returns HTTP 403 for this integration token, so
-# secrets cannot be stored server-side from any session. Remediation is
-# documented in that file's header: rotate the demo key, move it to Actions
-# secrets, delete the file, then remove these entries. These paths print a
-# loud warning but do not fail the build; every OTHER match still fails.
-SECRET_ALLOWLIST = {
-    "config/kalshi_demo_credentials.env",
-    "kalshi/test_client.py",   # Ed25519 sign/verify test fixture (demo key)
-    ".env",                    # local-only, gitignored, never committed
-}
-
+# Only the local .env file is allowlisted. It is gitignored and never published;
+# no tracked credential/config/test path is exempt from the secret scan.
+SECRET_ALLOWLIST = {".env"}
 
 class AuditParser(HTMLParser):
     def __init__(self) -> None:
@@ -94,8 +85,6 @@ def scan_secrets(root: Path) -> list[str]:
             continue
         rel = str(p.relative_to(root))
         if rel in SECRET_ALLOWLIST:
-            print(f"WARNING: secret-pattern match ALLOWED BY EXCEPTION "
-                  f"(demo-only key, flagged for review): {rel}")
             continue
         try:
             text = p.read_text(encoding="utf-8")

@@ -1,0 +1,149 @@
+name: Origination desk — build, verify, refresh
+
+# Two responsibilities:
+#   * verify  — on every PR/push: unit tests, deterministic build, link/source checks
+#   * refresh — on schedule/dispatch/push to main: fetch public Kalshi demo quotes,
+#               re-originate lines, seal/settle the ledger, rebuild the site, commit.
+#
+# The refresh job never places an order and never touches an authenticated endpoint:
+# it calls only GET /markets and GET /markets/{ticker}/orderbook (public).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "origination/**"
+      - "tools/origination_*.py"
+      - "src/verified_data.py"
+      - "src/line_originator.py"
+      - "src/tamper_ledger.py"
+      - "src/run_pipeline.py"
+      - "data/origination/**"
+      - ".github/workflows/origination.yml"
+  pull_request:
+    paths:
+      - "origination/**"
+      - "tools/origination_*.py"
+      - "src/verified_data.py"
+      - "src/line_originator.py"
+      - "src/tamper_ledger.py"
+      - "data/origination/**"
+  schedule:
+    - cron: "23,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: origination-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install pytest cryptography pypdf requests pyyaml
+      - name: Unit tests (origination + integrity repairs + full suite)
+        run: python -m pytest tests -q
+      - name: Deterministic build
+        run: |
+          python tools/origination_refresh.py --from-capture
+          python tools/origination_build.py
+      - name: "Site checks (links, sources, ledger, no third-party scripts)"
+        run: python tools/origination_check.py
+      - name: Ledger chain + pre-registration audit
+        run: |
+          python - <<'PY'
+          from src.tamper_ledger import TamperEvidentLedger, audit_pre_registrations
+          from pathlib import Path
+          audit = audit_pre_registrations()
+          assert audit["ok"], audit["problems"]
+          ledger = TamperEvidentLedger.load(Path("data/origination/ledger.json"))
+          chain = ledger.verify_chain()
+          assert chain["ok"], chain
+          print(f"prereg {audit['strategies']} specs ok; ledger {chain['count']} entries ok")
+          PY
+
+  refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pytest cryptography pypdf requests pyyaml
+      - name: "Fetch live public Kalshi quotes (fallback: committed capture)"
+        id: quotes
+        run: |
+          set +e
+          python tools/origination_refresh.py > /tmp/live.log 2>&1
+          rc=$?
+          cat /tmp/live.log
+          if [ $rc -ne 0 ]; then
+            echo "::warning title=origination live fetch::live fetch exited $rc; using the committed capture"
+            python tools/origination_refresh.py --from-capture
+          fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - name: "Originate, seal, settle, rebuild (live quotes)"
+        id: build_live
+        run: |
+          set +e
+          python tools/origination_build.py > /tmp/build.log 2>&1
+          rc=$?
+          cat /tmp/build.log
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ $rc -ne 0 ]; then python tools/ci_annotate.py; fi
+      - name: Fallback rebuild from the committed capture
+        if: steps.build_live.outputs.rc != '0'
+        run: |
+          python tools/origination_refresh.py --from-capture
+          python tools/origination_build.py
+      - name: Verify before publishing
+        run: |
+          python -m pytest tests -q
+          python tools/origination_check.py
+      - name: Commit refreshed data + pages
+        id: commit
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/origination origination
+          if git diff --cached --quiet; then
+            echo "no change this run"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -q -m "chore(origination): refresh $(date -u +%FT%H:%MZ) [skip ci]"
+          pushed=false
+          for i in 1 2 3 4 5 6; do
+            if git pull -q --rebase --autostash origin main > /tmp/pull.log 2>&1 && git push -q origin HEAD:main > /tmp/push.log 2>&1; then
+              pushed=true; break
+            fi
+            tail -5 /tmp/pull.log /tmp/push.log 2>/dev/null
+            git rebase --abort 2>/dev/null
+            sleep $((i * 8))
+          done
+          echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
+          if [ "$pushed" != "true" ]; then
+            # main is being written by several sessions; do not fail the desk for a rebase race
+            echo "::warning title=origination publish::could not push after 6 attempts (main busy); the site keeps the previous data and the next run retries"
+            exit 0
+          fi
+      - name: Redeploy Pages after a data commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main || echo "dispatch not permitted; the push trigger will deploy"

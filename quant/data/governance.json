@@ -1,0 +1,252 @@
+{
+  "generated_at_utc": "2026-12-16T16:00:00Z",
+  "connected_tools": [
+    {
+      "tool": "GitHub (git + gh CLI)",
+      "status": "ACTIVE (CLI)",
+      "connector_slug": "github (unsupported as Arena connector; CLI configured)",
+      "limitation": "Actions secrets API returns HTTP 403 for integration token; manual UI secret entry required.",
+      "mitigation": "Use env vars only; keep repo public-safe with CI secret scanning.",
+      "source_url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+    },
+    {
+      "tool": "Vercel",
+      "status": "ENABLED",
+      "connector_slug": "vercel",
+      "limitation": "Project zencoryx2-demo-relay (vercx) has production stuck on older pre-PR-#65 errored deploy ('note' key); PR #65 fixed vercel.json and built READY on preview. Sister repo Zencoryx1 has separate projects.",
+      "mitigation": "Do not modify Zencoryx1 projects. Trigger/verify zencoryx2-demo-relay production build after PR merge; keep ENABLE_DEMO_TRADES=0 until rotated key & gates pass.",
+      "source_url": "https://vercel.com/docs/projects/project-configuration"
+    },
+    {
+      "tool": "Supabase",
+      "status": "DISCONNECTED",
+      "connector_slug": "supabase",
+      "limitation": "Connector reports status=disconnected in Arena.",
+      "mitigation": "All datasets persisted cleanly in versioned Git JSON/JSONL snapshots with SHA-256 manifests.",
+      "source_url": "https://supabase.com/docs"
+    },
+    {
+      "tool": "Linear",
+      "status": "DISCONNECTED",
+      "connector_slug": "linear",
+      "limitation": "Connector reports status=disconnected in Arena.",
+      "mitigation": "Task claims and handoffs tracked in COORDINATION.md.",
+      "source_url": "https://linear.app/docs"
+    },
+    {
+      "tool": "Notion",
+      "status": "DISCONNECTED",
+      "connector_slug": "notion",
+      "limitation": "Connector reports status=disconnected in Arena.",
+      "mitigation": "Research docs and executive summaries versioned in Git + GitHub Pages.",
+      "source_url": "https://developers.notion.com"
+    },
+    {
+      "tool": "Google Docs",
+      "status": "DISCONNECTED",
+      "connector_slug": "google_docs",
+      "limitation": "Connector reports status=disconnected in Arena.",
+      "mitigation": "Executive summary and Q&A published on quant/index.html & quant/governance.html.",
+      "source_url": "https://developers.google.com/docs/api"
+    },
+    {
+      "tool": "Google Sheets",
+      "status": "DISCONNECTED",
+      "connector_slug": "google_sheets",
+      "limitation": "Connector reports status=disconnected in Arena.",
+      "mitigation": "Machine-readable JSON/CSV tables committed under quant/data/ and nbaref/data/.",
+      "source_url": "https://developers.google.com/sheets/api"
+    }
+  ],
+  "sandbox_and_api_limits": [
+    {
+      "id": "LIM-01",
+      "area": "Sandbox egress",
+      "detail": "Sandbox outbound HTTP is restricted to github.com, api.github.com, codeload.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org. Live calls to Kalshi demo & NBA.com must run in GitHub Actions or browser CORS.",
+      "source_url": "https://docs.github.com/en/actions"
+    },
+    {
+      "id": "LIM-02",
+      "area": "NBA CDN/Stats datacenter block",
+      "detail": "cdn.nba.com returns HTTP 403 and stats.nba.com times out from GitHub-hosted runner IPs; nbaref cached 383 verified box scores & 11 injury revisions via www.nba.com.",
+      "source_url": "https://www.nba.com/stats"
+    },
+    {
+      "id": "LIM-03",
+      "area": "Kalshi Pro Canvas login wall",
+      "detail": "https://pro.kalshi.com/canvas redirects to login and cannot be scraped publicly.",
+      "source_url": "https://pro.kalshi.com/canvas"
+    },
+    {
+      "id": "LIM-04",
+      "area": "GitHub Actions cron lag",
+      "detail": "Observed cron delay/non-firing on newly created repo; workflow_dispatch runs reliably.",
+      "source_url": "https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule"
+    }
+  ],
+  "flagged_for_review": [
+    {
+      "id": "QF-01",
+      "severity": "CRITICAL",
+      "category": "Security",
+      "title": "Rotate chat-exposed Kalshi demo Ed25519 key",
+      "detail": "A demo Ed25519 private key was pasted in the prompt and briefly committed in PR #51 (04f1195) on this public repo before PR #62 removed it from HEAD. Git history retains it; rotate immediately in Kalshi dashboard and store replacement only in Actions/Vercel secrets.",
+      "action": "Revoke old key -> create new demo key -> save as KALSHI_DEMO_KEY_ID & KALSHI_DEMO_PRIVATE_KEY_PEM -> re-enable demo runner.",
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys"
+    },
+    {
+      "id": "QF-02",
+      "severity": "HIGH",
+      "category": "Quant Audit",
+      "title": "H1_report.md 0.15 discovery cell (z=+2.71) falsified as regime-mixed garbage-time leakage",
+      "detail": "Direct cross-check found an exact 2026-12-02 regime switch (extreme share jumps from 12.5% to 100%, Brier collapses 0.211->0.0004). Historical last_price_dollars also has asynchronous overround from -0.90 to +0.98.",
+      "action": "Evaluate Q-H2 strictly on >=100 timestamped T-60m forward executable asks.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled"
+    },
+    {
+      "id": "QF-03",
+      "severity": "HIGH",
+      "category": "Settlement Integrity",
+      "title": "3 future Dec 17 demo games settled prematurely on Dec 15",
+      "detail": "KXNBAGAME-26DEC17PORIND, 26DEC17ATLDEN, and 26DEC17DALPHI carry status=finalized and close_time=2026-12-15T01:16Z days before scheduled tip.",
+      "action": "Never settle ledger from Kalshi demo status alone; require verified NBA game_status==3 quarter-sum final.",
+      "source_url": "https://www.nba.com/schedule"
+    },
+    {
+      "id": "QF-04",
+      "severity": "MEDIUM",
+      "category": "Infrastructure",
+      "title": "GitHub Pages dual build collision (legacy main / + pages.yml Actions)",
+      "detail": "GitHub Pages API reports build_type='legacy' while .github/workflows/pages.yml also deploys via Actions, causing intermittent legacy build errors (e.g. build 1471926989).",
+      "action": "Repo owner: Settings -> Pages -> Source -> select 'GitHub Actions'.",
+      "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"
+    },
+    {
+      "id": "QF-05",
+      "severity": "MEDIUM",
+      "category": "Deployment",
+      "title": "Vercel zencoryx2-demo-relay production stuck on pre-PR-#65 errored commit",
+      "detail": "Preview built READY after PR #65 removed the invalid 'note' key from vercel/vercel.json; production target remained on cd2ff3b (ERROR). ENABLE_DEMO_TRADES remains 0.",
+      "action": "Monitor next main push deployment on Vercel or promote the clean READY deployment.",
+      "source_url": "https://vercel.com/docs/deployments"
+    },
+    {
+      "id": "QF-06",
+      "severity": "LOW",
+      "category": "Secret Scanner",
+      "title": "Stale SECRET_ALLOWLIST removed from scripts/validate_site.py",
+      "detail": "config/kalshi_demo_credentials.env and kalshi/test_client.py no longer contain key material (verified 0 regex hits), yet remained exempt from scanning.",
+      "action": "Resolved in this branch by removing both files from SECRET_ALLOWLIST (fail-closed scan restored).",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "id": "QF-07",
+      "severity": "MEDIUM",
+      "category": "Model Hygiene",
+      "title": "PHI luck z-score (+2.07) exceeds \u00b12.0 noise band",
+      "detail": "Philadelphia holds an 18-9 record vs 12.6 Pythagorean expected wins (+5.4 luck wins, z=+2.07); strategies leaning on PHI are automatically refused.",
+      "action": "Enforce automatic luck-band gate on both projection notes and bet surface.",
+      "source_url": "https://www.nba.com/standings"
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "QS-01",
+      "priority": "High",
+      "status": "Open",
+      "suggestion": "Capture immutable T-60 min pre-tip executable yes_ask/no_ask + depth-5 snapshots daily in Actions",
+      "rationale": "Eliminates the last_price_dollars end-of-game & async overround flaw discovered in our forensic audit.",
+      "source_url": "https://docs.kalshi.com/api-reference/market/get-market-orderbook"
+    },
+    {
+      "id": "QS-02",
+      "priority": "High",
+      "status": "Open",
+      "suggestion": "Map Kalshi KXNBATOTAL & KXMVE combo tickers 1:1 to official NBA game_id and player_id",
+      "rationale": "Unlocks forward testing for Q-H4 (totals) and Q-H5 (measured-rho parlays).",
+      "source_url": "https://docs.kalshi.com/api-reference/market/get-markets"
+    },
+    {
+      "id": "QS-03",
+      "priority": "Medium",
+      "status": "Open",
+      "suggestion": "Consolidate the repo's multiple sub-sites into one canonical GitHub Pages navigation after parallel sessions close",
+      "rationale": "Root, lab/, evidence/, desk/, nbaref/, zencoryx/, canvas/, mission/, and quant/ reduce clutter when linked cleanly.",
+      "source_url": "https://docs.github.com/en/pages"
+    },
+    {
+      "id": "QS-04",
+      "priority": "Medium",
+      "status": "Open",
+      "suggestion": "Add closing-line value (CLV) tracking against an independent consensus sportsbook or Kalshi prod closing ask",
+      "rationale": "CLV converges much faster than binary win/loss ROI for diagnosing real forecasting skill.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+    },
+    {
+      "id": "QS-05",
+      "priority": "Low",
+      "status": "Open",
+      "suggestion": "Add automated WebSocket tick recorder on a persistent runner (outside GitHub Pages)",
+      "rationale": "10\u201315 min polling captures lower bounds on >=$0.10 jumps and can miss brief intra-minute spikes.",
+      "source_url": "https://docs.kalshi.com/getting_started/quick_start_websockets"
+    },
+    {
+      "id": "QS-06",
+      "priority": "Low",
+      "status": "Open",
+      "suggestion": "Switch GitHub Pages Source from legacy branch mode to GitHub Actions",
+      "rationale": "Stops concurrent build collisions between legacy Jekyll and pages.yml.",
+      "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"
+    }
+  ],
+  "decision_questions": [
+    {
+      "id": "Q1",
+      "question": "Is ANY current NBA strategy proven profitable after fees and robustness checks?",
+      "known": "NO. Walk-forward n=304 verified games show OOS model comparisons vs baseline/market, and close-price H1 is falsified. 0/5 strategies pass forward gates.",
+      "missing": ">=100 genuinely forward T-60m executable fills settled against verified NBA finals.",
+      "how_to_discover": "Run scheduled T-60m capture & settlement ledger across Dec 2026\u2013Feb 2027 slates.",
+      "source_url": "https://docs.kalshi.com/getting_started/api_environments"
+    },
+    {
+      "id": "Q2",
+      "question": "Should automated demo order placement be enabled right now?",
+      "known": "NO \u2014 bet surface is LOCKED, old key was exposed publicly, and ALLOW_DEMO_TRADES=0 on Vercel.",
+      "missing": "Rotated Ed25519 demo key stored only in protected secrets + explicit gate unlock.",
+      "how_to_discover": "Rotate key in Kalshi Demo UI -> add secrets -> verify /portfolio/balance returns 200.",
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys"
+    },
+    {
+      "id": "Q3",
+      "question": "Are Kalshi demo prices representative of real-money Kalshi production liquidity & efficiency?",
+      "known": "NO \u2014 demo books are thinner, exhibit up to \u00b1$0.98 async last-print overround, and settled 3 Dec 17 games prematurely on Dec 15.",
+      "missing": "Paired timestamped demo vs production quote spread & depth audit over 30+ slates.",
+      "how_to_discover": "Poll public unauthenticated production /markets in parallel with demo /markets for spread comparison.",
+      "source_url": "https://kalshi.com/markets"
+    },
+    {
+      "id": "Q4",
+      "question": "Why did the repo's prior H1 backtest find z=+2.71 on <=$0.15 longshots?",
+      "known": "Because it pooled Dec 2\u201315 end-of-game garbage-time prints (Brier 0.0004) with pre-Dec-2 async prints without checking close_time vs occurrence_datetime or overround.",
+      "missing": "Tick-level pre-tip trade timestamps before Dec 2.",
+      "how_to_discover": "Use historical candlestick endpoints where retained, and accumulate forward T-60m prints.",
+      "source_url": "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+    },
+    {
+      "id": "Q5",
+      "question": "Should Supabase, Linear, Notion, Google Docs, or Google Sheets be connected?",
+      "known": "All 5 currently report status=disconnected in Arena; prompt also states 'Use only github for these sessions'.",
+      "missing": "Explicit owner preference on keeping GitHub-only vs enabling external SaaS storage/issue trackers.",
+      "how_to_discover": "Confirm in Arena Integrations panel if external persistence beyond Git is desired.",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2"
+    },
+    {
+      "id": "Q6",
+      "question": "What bankroll & max drawdown stop-loss govern live-demo testing once a strategy unlocks?",
+      "known": "Demo balance snapshot was $2,567.33 (2026-12-16T08:18Z); quant guard caps at 10 contracts / $10 per order.",
+      "missing": "Owner-approved Kelly fraction, daily loss cap, and strategy retirement drawdown limit.",
+      "how_to_discover": "Document final risk limits in a new frozen config version before unlocking bet.html.",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance"
+    }
+  ]
+}

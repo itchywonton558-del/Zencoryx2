@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kalshi.client import KalshiClient, KalshiHTTPError  # noqa: E402
 from src.market import kalshi_taker_fee  # noqa: E402  (single fee source of truth)
 from tools.estimators import estimate_game, load_results  # noqa: E402
+from tools.demo_auth_gate import demo_ordering_enabled  # noqa: E402
 
 OUT_DIR = "data/paper"
 SNAPSHOT = "data/kalshi/latest_snapshot.json"
@@ -725,7 +726,8 @@ def generate_signals(prunes: dict, results: list[dict], snapshot: dict,
 def main() -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
     config = load_json(CONFIG_PATH) or {}
-    auto_place = bool(config.get("auto_place_demo_orders", False))
+    auto_place_requested = bool(config.get("auto_place_demo_orders", False))
+    auto_place = auto_place_requested
     max_per_trade = int(config.get("max_contracts_per_trade", 5))
     max_exposure = int(config.get("max_open_exposure_cents", 5000))
     max_trades = int(config.get("max_trades_per_run", 3))
@@ -740,6 +742,11 @@ def main() -> int:
         return 6
 
     client = KalshiClient()
+    # A config toggle alone must never enable unsigned order requests. Demo
+    # order placement requires both rotated credentials and an HTTPS demo URL.
+    if auto_place and not demo_ordering_enabled(auto_place, client):
+        print("DEMO ORDER BLOCKED: rotated credentials and approved HTTPS demo host are required")
+        auto_place = False
     results = load_results()
     snapshot = load_json(SNAPSHOT) or {}
 
@@ -798,8 +805,18 @@ def main() -> int:
                    "labelled fill_mode=simulated_at_quoted_ask.")})
     diag["execution"] = {"auth_available": auth_available,
                          "auto_place": auto_place,
-                         "mode": ("signed_demo_order" if auth_available
-                                  else "simulated_fill_unsigned")}
+                         "auto_place_requested": auto_place_requested,
+                         "mode": ("signed_demo_order"
+                                  if auto_place_requested and auto_place
+                                  and auth_available else
+                                  "simulated_fill_unsigned"
+                                  if auto_place_requested else
+                                  "disabled")}
+    # Main's security gate: a config toggle alone must never enable an
+    # UNSIGNED signed-order request. Simulated fills never touch the network,
+    # so they are still allowed below and clearly labelled.
+    if auto_place_requested and not auto_place:
+        diag["blocked_reasons"].append("demo_credentials_missing_or_non_demo_host")
     placed = []
     for sig in signals:
         if len(placed) >= max_trades:
@@ -822,7 +839,11 @@ def main() -> int:
         sig["ledger_hash"] = h
         rec = dict(sig)
         rec["fee_cents"] = fee_cents
-        if auto_place and auth_available:
+        # Real order only when requested AND the demo-host/credential gate
+        # passed AND a key is present. Otherwise, if requested, the strategy is
+        # still tested end to end with a SIMULATED fill — that path makes no
+        # network call at all, so it needs no credentials.
+        if auto_place_requested and auto_place and auth_available:
             try:
                 order, prov = client.create_order(
                     ticker=sig["ticker"], action="buy", side=sig["side"],
@@ -837,10 +858,11 @@ def main() -> int:
                 rec["fill_mode"] = None
                 rec["order_error"] = str(exc)[:300]
             time.sleep(0.4)
-        elif auto_place:
+        elif auto_place_requested:
             # Unsigned mode: the strategy must still be TESTED end to end, so a
             # fill is simulated against the live quoted ask. Clearly labelled —
-            # this is a paper fill, never an exchange order.
+            # this is a paper fill, never an exchange order, and it makes no
+            # network call (so it is not blocked by the credential gate).
             rec["status"] = "simulated_fill"
             rec["fill_mode"] = "simulated_at_quoted_ask"
             rec["auth_mode"] = "unsigned"
@@ -850,6 +872,7 @@ def main() -> int:
             diag["execution"]["simulated_fills"] = \
                 diag["execution"].get("simulated_fills", 0) + 1
         else:
+            # auto_place was never requested: record the pick, place nothing.
             rec["status"] = "recorded_not_placed (auto_place off)"
             rec["fill_mode"] = None
         placed.append(rec)
@@ -929,14 +952,12 @@ def self_test_order() -> int:
         return 0
     m = markets[0]
     client = KalshiClient()
-    if client.private_key is None:
-        print("self-test SKIPPED: no KALSHI_PRIVATE_KEY configured "
-              "(key removed from public repo — rotate and set the secret); "
-              "unsigned mode cannot exercise the order path")
+    if not demo_ordering_enabled(True, client):
+        reason = "missing rotated credentials or approved HTTPS demo base URL"
+        print(f"self-test SKIPPED: {reason}; no order submitted")
         os.makedirs(OUT_DIR, exist_ok=True)
         with open(f"{OUT_DIR}/self_test.json", "w", encoding="utf-8") as fh:
-            json.dump({"at": utcnow(), "skipped": True,
-                       "reason": "no private key configured (post-rotation state)"},
+            json.dump({"at": utcnow(), "skipped": True, "reason": reason},
                       fh, indent=1)
         return 0
     out = {"at": utcnow(), "ticker": m.get("ticker"), "purpose":

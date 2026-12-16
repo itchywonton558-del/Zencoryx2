@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA × Kalshi Mission Dashboard — Zencoryx2</title>
+<meta name="description" content="Live Kalshi demo NBA dashboard: price charts with time windows, liquidity depth, sharp-move flags, two-estimator projections, gated paper/demo strategy testing with tamper-evident ledger.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🏀 NBA × Kalshi — Mission Dashboard</h1>
+  <p>Live demo-market tracking · two-estimator projections · pre-registered strategy tests · hash-chained paper ledger</p>
+  <p>
+    <a href="../index.html" style="color:#9fd8c3">← Root dashboard</a> ·
+    <a href="../desk/" style="color:#9fd8c3">Decision Lab (desk/)</a> ·
+    <a href="../evidence/" style="color:#9fd8c3">Evidence</a> ·
+    <a href="../zencoryx/" style="color:#9fd8c3">Zencoryx loop</a> ·
+    <a href="../canvas/" style="color:#9fd8c3">Canvas terminal</a> ·
+    <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener" style="color:#9fd8c3">Kalshi Pro Canvas ↗</a>
+  </p>
+</header>
+<nav class="sections" aria-label="Sections">
+  <a href="#live">Live events &amp; chart</a><a href="#projection">Projection (safe)</a><a href="#bet">Bet (gated)</a>
+  <a href="#strategies">Strategies</a><a href="#portfolio">Portfolio</a><a href="#injuries">Injuries &amp; minutes</a>
+  <a href="#results">Results</a><a href="#data">Data &amp; sources</a><a href="#review">Flagged &amp; questions</a>
+  <a href="#suggestions">Suggestions</a><a href="#limitations">Limitations</a>
+</nav>
+<main>
+  <p id="load-error" class="warnbox" hidden>Could not load <span class="mono">data/dashboard.json</span>. Serve this folder over HTTP (GitHub Pages does this automatically) — opening via <span class="mono">file://</span> blocks the fetch. <span id="load-error-detail"></span></p>
+
+  <section id="summary">
+    <h2>Executive summary</h2>
+    <div id="exec-points"></div>
+    <div class="cards" id="stat-cards"></div>
+    <p class="small" id="data-asof"></p>
+    <div id="freshness-warn"></div>
+  </section>
+
+  <section id="live">
+    <h2>Live events — price chart, depth, sharp moves</h2>
+    <p class="sub">Events are grouped by topic (series). X axis is time — pick a window from seconds to all history. Y axis is contract price in dollars ($0–$1). Hover the chart for exact values. Markets track here until resolution; when a result arrives it shows as <b>Resolved YES/NO</b> with the settlement source. Sharp moves ≥ $0.10 are listed below with cause = <b>UNVERIFIED</b> (context links are candidates, never claimed causes).</p>
+    <div class="controls">
+      <label>Contract (grouped by topic)
+        <select id="ticker-select" aria-label="Contract ticker"></select>
+      </label>
+      <label>Time window
+        <span id="window-buttons" role="group" aria-label="Chart time window"></span>
+      </label>
+      <label>Auto-refresh
+        <button id="refresh-toggle" type="button">Pause polling</button>
+      </label>
+      <span class="small" id="refresh-note"></span>
+    </div>
+    <canvas id="chart" width="1100" height="340" aria-label="Contract price chart"></canvas>
+    <div class="legend" id="chart-legend"></div>
+    <div class="grid2">
+      <div><h3>Liquidity / depth at selected contract</h3><div id="depth-panel" class="scroll"></div></div>
+      <div><h3>How to use this live</h3>
+        <ul class="tight">
+          <li><b>60s–15m windows</b> use trade-print granularity where available; <b>1h–All</b> use 1-minute candlestick closes. The legend states which points are plotted.</li>
+          <li>Click a ≥$0.10 jump row to load that contract and window on the chart.</li>
+          <li>Compare the jump timestamp with the injury-report revision time (Injuries section) before forming any causal story — the dashboard deliberately does not.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Events by topic <span class="small">(click a row to chart it)</span></h3>
+    <div id="topic-groups"></div>
+    <h3>Sharp moves ≥ $0.10 <span id="jump-count"></span></h3>
+    <div class="scroll"><table id="jumps-table"><thead><tr><th>Time (UTC)</th><th>Contract</th><th>From → To</th><th>Δ</th><th>Cause</th><th>Context candidates (not causes)</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="projection">
+    <h2>Projection surface — safe to publish</h2>
+    <p class="sub">Strictly separated from the bet surface below: this section contains estimates only, no orders. The <b>headline is the disagreement between two independent estimators</b>; the blend is printed underneath, never as a single headline rating.</p>
+    <div class="grid2">
+      <div class="card"><div class="k">Pinned home-court advantage</div><div id="hca-card" class="small"></div></div>
+      <div class="card"><div class="k">League baselines (possessions × PPP total model)</div><div id="baselines-card" class="small"></div></div>
+    </div>
+    <h3>Upcoming slate projections</h3>
+    <div class="scroll"><table id="proj-table"><thead><tr>
+      <th>Matchup (tip)</th><th>HEADLINE: estimator disagreement</th><th>Blend (underneath)</th>
+      <th>Estimator A: Poss×PPP</th><th>Estimator B: EB-shrunk trad/opp</th><th>Market anchor</th>
+      <th>Rotation availability</th><th>Rest / B2B / 3-in-4 / travel (recomputed)</th><th>Luck z (away / home)</th><th>Source</th>
+    </tr></thead><tbody></tbody></table></div>
+    <h3>Parlay pricing — naive vs rho-adjusted</h3>
+    <div id="parlay-card"></div>
+    <h3>Luck z-scores by team <span class="small">(outside |z| ≥ 1.65 ⇒ strategy-ineligible for that team)</span></h3>
+    <div class="scroll"><table id="luck-table"><thead><tr><th>Team</th><th>GP</th><th>W–L</th><th>Pyth win%</th><th>Expected W</th><th>Luck W</th><th>z</th><th>Band</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="bet">
+    <h2>Bet surface — gated</h2>
+    <div id="bet-banner"></div>
+    <p class="sub">A strategy publishes here only when ALL gates pass on settled trades: n ≥ 10, net PnL after fees &gt; 0, |z| ≥ 2. Paper fills below are <b>SIMULATED</b> tests against live demo quotes — they are never pooled with signed Kalshi demo fills, and neither is pooled with real money. Signed demo orders run only in GitHub Actions when repository secrets exist and a dispatch explicitly enables them (see Limitations).</p>
+    <h3>Validation gates &amp; leaderboard</h3>
+    <div class="scroll"><table id="gates-table"><thead><tr><th>Strategy</th><th>Open</th><th>Settled</th><th>Net PnL after fees</th><th>Fees</th><th>z-score</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+    <h3>Kalshi demo account (signed)</h3>
+    <div id="demo-card"></div>
+    <h3>Paper / simulated trades <span class="small">(fee-inclusive, hash-chained ledger)</span></h3>
+    <div class="scroll"><table id="trades-table"><thead><tr><th>Signal time (UTC)</th><th>Strategy</th><th>Contract</th><th>Side</th><th>Price</th><th>Contracts</th><th>Fee</th><th>Status</th><th>PnL</th><th>Settlement (source · stamp)</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="strategies">
+    <h2>Strategies — pre-registered &amp; frozen before first bet</h2>
+    <p class="sub" id="prereg-note"></p>
+    <div id="strategy-cards"></div>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfolio performance</h2>
+    <div id="portfolio-cards" class="cards"></div>
+    <p class="sub">Bankroll moves only when a trade settles. Open stake is shown as open risk and is not counted as profit or loss yet. The ledger is append-only; legacy duplicate open snapshots are collapsed to the frozen one-position-per-strategy/ticker cap for this view and flagged below. Signed demo fills (if any) are reported separately in the Bet section and never pooled here.</p>
+    <div id="equity-note"></div>
+  </section>
+
+  <section id="injuries">
+    <h2>Injuries, rotation availability &amp; minutes redistribution</h2>
+    <div id="injury-banner"></div>
+    <h3>Minutes redistribution model <span class="small">(top-8 shares; vacated minutes reallocated with a per-player cap — totals must sum to 240)</span></h3>
+    <div id="minutes-cards"></div>
+    <h3>Latest injury report entries <span class="small">(first 40 rows of the committed official snapshot)</span></h3>
+    <div class="scroll"><table id="injury-table"><thead><tr><th>Date</th><th>Matchup</th><th>Team</th><th>Player</th><th>Status</th><th>Reason</th></tr></thead><tbody></tbody></table></div>
+    <h3>Per-player game-log coverage</h3>
+    <div id="playerlogs-note"></div>
+  </section>
+
+  <section id="results">
+    <h2>Official results — settlement feed</h2>
+    <p class="sub">One row per game. A final is trusted for settlement only when status = FINAL, verified_final is true, and quarter scores sum to the final score (recomputed here, not taken on faith). Games settle only after the final is verified; the settlement stamp on each trade stays visible in the Bet section.</p>
+    <div class="scroll"><table id="results-table"><thead><tr><th>Date</th><th>Game</th><th>Matchup</th><th>Final (A–H)</th><th>Quarters away</th><th>Quarters home</th><th>Verified?</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="data">
+    <h2>Data, freshness &amp; provenance</h2>
+    <p class="sub">Every table row above carries a source link to an official host (nba.com / kalshi.com / docs.kalshi.com). Values that cannot be confirmed are blank or UNVERIFIED — never inferred. Freshness is evaluated at build time; a stale source fails its gate visibly instead of being dressed up as live.</p>
+    <div class="scroll"><table id="fresh-table"><thead><tr><th>Source</th><th>Retrieved (UTC)</th><th>Age at build</th><th>Fresh ≤36h?</th><th>Source URL</th></tr></thead><tbody></tbody></table></div>
+    <h3>Official sources used</h3>
+    <ul class="tight" id="sources-list"></ul>
+    <p class="small" id="ledger-note"></p>
+  </section>
+
+  <section id="review">
+    <h2>Flagged for review &amp; open questions</h2>
+    <div id="flags-box"></div>
+    <h3>Questions that must be answered before any decision</h3>
+    <div id="questions-list"></div>
+  </section>
+
+  <section id="suggestions">
+    <h2>Suggestions for review</h2>
+    <div class="scroll"><table id="sug-table"><thead><tr><th>ID</th><th>Suggestion</th><th>Detail</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    <h3>Making the site more live &amp; interactive — next steps</h3>
+    <ul class="tight">
+      <li>Polling is live (30s in-tab + 30-min Actions refresh). A true WebSocket feed needs a relay host; the Vercel relay project <span class="mono">zencoryx2-demo-relay</span> exists but recent deployments are ERROR — health-check it before building a WebSocket client on it (see Limitations).</li>
+      <li>Next: join jump timestamps to injury-report revision times automatically; add a kill-switch control file the workflow reads; add calibration buckets once ≥30 M3 trades settle.</li>
+      <li>Keep topics separated (done above) and never merge projection estimates with gated bet actions on one surface.</li>
+    </ul>
+  </section>
+
+  <section id="limitations">
+    <h2>Connected-tool limitations (for manual review)</h2>
+    <div class="scroll"><table id="limit-table"><thead><tr><th>Tool</th><th>Limitation</th><th>Workaround / resolution</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer>
+  <span id="footer-meta"></span><br>
+  Static GitHub Pages site · data refresh via GitHub Actions · demo environment only · not financial advice.
+</footer>
+<div id="tooltip" role="tooltip"></div>
+<script src="app.js"></script>
+</body>
+</html>

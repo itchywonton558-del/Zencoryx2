@@ -1,0 +1,101 @@
+name: Mission refresh — Kalshi demo fetch, paper signals, optional capped demo order
+
+# End-to-end live loop for mission/:
+#  fetch public Kalshi demo markets/candlesticks -> build dashboard +
+#  evaluate frozen M1-M3 paper signals -> settle resolved markets ->
+#  verify hash-chained ledger -> commit data back.
+# Signed demo orders are attempted ONLY on manual dispatch with
+# enable_demo_trades=true, repo secrets present, and ALLOW_DEMO_TRADES=1:
+# at most one order, <=10 contracts, M3 YES-side, edge >= 7c after fees.
+# Credentials are read from secrets by kalshi_live.py; no key is committed.
+# Sources: https://external-api.demo.kalshi.co/trade-api/v2
+#          https://docs.kalshi.com/getting_started/api_keys
+#          https://docs.kalshi.com/api-reference/orders/create-order-v2
+
+on:
+  schedule:
+    - cron: "5,35 * * * *"   # every 30 min, offset from other refreshers
+  workflow_dispatch:
+    inputs:
+      enable_demo_trades:
+        description: "Attempt at most one capped signed Kalshi DEMO order (requires KALSHI_DEMO_KEY_ID/KALSHI_DEMO_PRIVATE_KEY repo secrets; rotate any chat-pasted key first)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mission-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KALSHI_DEMO_KEY_ID: ${{ secrets.KALSHI_DEMO_KEY_ID }}
+      KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      ALLOW_DEMO_TRADES: ${{ github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install signing dep
+        run: pip install cryptography
+      - name: Report credential state (names only, never values)
+        run: |
+          if [ -n "$KALSHI_DEMO_KEY_ID" ] && [ -n "$KALSHI_DEMO_PRIVATE_KEY" ]; then
+            echo "Kalshi demo secrets present."
+          else
+            echo "::warning::KALSHI_DEMO_KEY_ID/KALSHI_DEMO_PRIVATE_KEY secrets not set — public fetch + paper trading still run; signed balance/orders skipped."
+          fi
+          echo "ALLOW_DEMO_TRADES=$ALLOW_DEMO_TRADES"
+      - name: Fetch Kalshi demo public markets + candlesticks
+        run: python3 mission/pipeline/kalshi_live.py
+      - name: Build dashboard, evaluate paper signals, settle
+        run: python3 mission/pipeline/build.py
+      - name: Optionally attempt one capped signed demo order
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades }}
+        run: |
+          python3 mission/pipeline/kalshi_live.py --place-demo
+          python3 mission/pipeline/build.py
+      - name: Verify tamper-evident ledger chain
+        run: python3 mission/pipeline/build.py --verify-ledger
+      - name: Mission tests
+        run: python3 -m unittest discover -s mission/tests -v
+      - name: Step summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("mission/data/dashboard.json")
+          if p.exists():
+              d = json.loads(p.read_text())
+              print("### Mission refresh")
+              print(f"- markets: {d['counts']['markets']} · jumps >=$0.10: {d['counts']['jumps_ge_0_10']} · paper open/settled: {d['counts']['paper_open']}/{d['counts']['paper_settled']}")
+              print(f"- bet surface: {d['meta']['surface_bet']}")
+              print(f"- demo signed status: {(d.get('demo_account') or {}).get('status')}")
+              for s, g in sorted((d.get('strategy_gates') or {}).items()):
+                  print(f"- {s}: settled={g['n_settled']} net={g['net_pnl_usd']} z={g['z_score']} publishable={g['publishable']}")
+          PY
+      - name: Commit refreshed mission data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mission/data/dashboard.json mission/data/paper_ledger.jsonl mission/data/live_snapshot.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No mission data change this run."
+          else
+            git commit -m "chore(mission): scheduled Kalshi demo refresh $(date -u +%F-%H:%M) [skip ci]"
+            ok=""
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+              sleep 15
+            done
+            if [ -z "$ok" ]; then echo "::error::mission data commit could not be pushed after 5 attempts"; exit 1; fi
+          fi
+          git log --oneline -2

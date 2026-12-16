@@ -1,0 +1,50 @@
+{
+  "id": "SK5-ADD-01",
+  "name": "SK5 addendum 01 — one open position per event (written after the first two fills)",
+  "status": "addendum_disclosed",
+  "written_at": "2026-12-16T15:58:30Z",
+  "parent_prereg": "strategies/prereg/SK5_fav_longshot_demo_calibration.json",
+  "parent_sha256_at_registration": "01c4aa57cf90ff57e0ba3970efd14eeca2a621dcfb8b39ac064628929b097fe7",
+  "written_after_first_fill": true,
+  "why_this_is_an_addendum_and_not_an_edit": "The parent file is frozen and hash-registered. Editing it now would change its hash and, under its own kill criterion ('any edit after the first fill => all SK5 trades void'), void every SK5 trade. The defect is in the EXECUTION rule, not in the signal, so it is disclosed here and the parent file is left untouched.",
+
+  "what_happened": {
+    "run": "shadow-trading run 49839182548 (endpoint: public demo API, no orders sent)",
+    "first_fills_utc": ["2026-12-16T15:56:42.981030Z", "2026-12-16T15:56:42.981152Z"],
+    "trades": [
+      {"ticker": "KXNBAGAME-26DEC16MILHOU-MIL", "side": "no", "contracts": 1, "entry_price": 0.89, "entry_hash_prefix": "6220eaac9890"},
+      {"ticker": "KXNBAGAME-26DEC16MILHOU-HOU", "side": "yes", "contracts": 1, "entry_price": 0.89, "entry_hash_prefix": "89ee79f02a44"}
+    ],
+    "defect": "The two markets of a two-team KXNBAGAME event are complementary: NO on MIL is the same outcome as YES on HOU (HOU wins). execute() opened one position per market TICKER, so a single event produced two positions on one outcome — doubling the intended 1-contract size and concentrating risk the pre-registration did not authorise.",
+    "impact": "2 contracts, $1.79 of the $1,000 starting balance (0.18%), on one outcome. No profit or loss is claimed from these fills; they are a calibration/execution observation and stay in the hash-chained ledger (deleting them would break the chain and destroy the evidence)."
+  },
+
+  "rule_added": {
+    "name": "dedupe_by_event",
+    "applies_to": "SK5_FAV_LONGSHOT_CALIBRATION",
+    "rule": "At most ONE open position per Kalshi event_ticker. A signal for an event that already has an open position is rejected with reason 'event_already_open' and counted in data/shadow_trades.json attempts.",
+    "effective_from": "2026-12-16T15:58:30Z",
+    "trade_tag": "trades entered under this rule carry rule_version = 'SK5-ADD-01' in the ledger entry"
+  },
+
+  "timestamp_defect_disclosed": {
+    "field": "parent frozen_at",
+    "recorded_value": "2026-12-16T16:35:00Z",
+    "problem": "that timestamp is LATER than the first fill (15:56:42Z). It was typed by hand when the file was written and is wrong.",
+    "what_actually_holds": "The pre-registration ordering is still carried by git: commit bba9c858c9046a25e9d8c8546ac395fe88685ef2 (2026-12-16T15:55:56Z) contains the parent file and its REGISTER.json hash, and the first fill happened 46 seconds later at 15:56:42.981Z. So the file and its hash demonstrably existed before the first bet.",
+    "resolution": "the frozen file is NOT edited (that would void the trades); this addendum records the true ordering so a reviewer can check it in the git history."
+  },
+
+  "what_a_reviewer_should_check": [
+    "git show bba9c858c9046a25e9d8c8546ac395fe88685ef2 -- strategies/prereg/SK5_fav_longshot_demo_calibration.json strategies/prereg/REGISTER.json",
+    "sha256sum strategies/prereg/SK5_fav_longshot_demo_calibration.json  (must equal the REGISTER.json entry)",
+    "data/shadow_trades.json: the two entry_at values above, entry_hash chain intact",
+    "data/shadow_performance.json: SK5 sample counts exclude nothing; both fills count toward n"
+  ],
+
+  "kill_criteria_inherited": [
+    "forward net-of-fee PnL <= 0 at n >= 30 => kill",
+    "any edit to the parent file or to this addendum after registration => all SK5 trades void",
+    "exchange result disagreeing with a verified official NBA final => halt and flag"
+  ]
+}

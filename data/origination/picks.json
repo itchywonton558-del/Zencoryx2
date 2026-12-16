@@ -1,0 +1,2316 @@
+{
+ "generated_at": "2026-12-16T16:48:07+00:00",
+ "picks": [
+  {
+   "pick_id": "30d77e4f2c66d34e",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600368",
+   "date": "2026-12-16",
+   "matchup": "WAS @ BOS",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "home",
+   "selection": "BOS ML",
+   "model_prob": 0.8077,
+   "model_home_margin": 13.43,
+   "disagreement_pp": 13.77,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.1305,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Derrick White",
+      "status": "Doubtful",
+      "min_share": 0.1305
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1059,
+    "listed": [
+     {
+      "player": "Alex Sarr",
+      "status": "Questionable",
+      "min_share": 0.1059
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 13.77 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.99 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612738/celtics"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600368/box-score"
+  },
+  {
+   "pick_id": "50a5d77eb71c8271",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600368",
+   "date": "2026-12-16",
+   "matchup": "WAS @ BOS",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "away",
+   "selection": "WAS ML",
+   "model_prob": 0.1923,
+   "model_home_margin": 13.43,
+   "disagreement_pp": 13.77,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.1305,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Derrick White",
+      "status": "Doubtful",
+      "min_share": 0.1305
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1059,
+    "listed": [
+     {
+      "player": "Alex Sarr",
+      "status": "Questionable",
+      "min_share": 0.1059
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 13.77 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.99 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612738/celtics"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600368/box-score"
+  },
+  {
+   "pick_id": "55152f760f6ff695",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600369",
+   "date": "2026-12-16",
+   "matchup": "LAC @ CHA",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "home",
+   "selection": "CHA ML",
+   "model_prob": 0.5142,
+   "model_home_margin": 0.53,
+   "disagreement_pp": 2.01,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": true,
+     "detail": "disagreement 2.01 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.22 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612766/hornets"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600369/box-score"
+  },
+  {
+   "pick_id": "137300008c20db65",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600369",
+   "date": "2026-12-16",
+   "matchup": "LAC @ CHA",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "away",
+   "selection": "LAC ML",
+   "model_prob": 0.4858,
+   "model_home_margin": 0.53,
+   "disagreement_pp": 2.01,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": true,
+     "detail": "disagreement 2.01 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.22 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612766/hornets"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600369/box-score"
+  },
+  {
+   "pick_id": "823de9ee9535f41d",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600370",
+   "date": "2026-12-16",
+   "matchup": "PHX @ DET",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "home",
+   "selection": "DET ML",
+   "model_prob": 0.6591,
+   "model_home_margin": 6.16,
+   "disagreement_pp": 7.59,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.057,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Paul Reed",
+      "status": "Out",
+      "min_share": 0.057
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.1132,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Collin Gillespie",
+      "status": "Out",
+      "min_share": 0.1132
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 7.59 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.4 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612765/pistons"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600370/box-score"
+  },
+  {
+   "pick_id": "509812c5f365b57f",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600370",
+   "date": "2026-12-16",
+   "matchup": "PHX @ DET",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "away",
+   "selection": "PHX ML",
+   "model_prob": 0.3409,
+   "model_home_margin": 6.16,
+   "disagreement_pp": 7.59,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.057,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Paul Reed",
+      "status": "Out",
+      "min_share": 0.057
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.1132,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Collin Gillespie",
+      "status": "Out",
+      "min_share": 0.1132
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 7.59 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.4 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612765/pistons"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600370/box-score"
+  },
+  {
+   "pick_id": "71fd8d6d58d45780",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600371",
+   "date": "2026-12-16",
+   "matchup": "GSW @ IND",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "home",
+   "selection": "IND ML",
+   "model_prob": 0.5133,
+   "model_home_margin": 0.5,
+   "disagreement_pp": 1.39,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0782,
+    "listed": [
+     {
+      "player": "Draymond Green",
+      "status": "Questionable",
+      "min_share": 0.0782
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": true,
+     "detail": "disagreement 1.39 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.77 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612754/pacers"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600371/box-score"
+  },
+  {
+   "pick_id": "11be3ed2b7b03b4a",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600371",
+   "date": "2026-12-16",
+   "matchup": "GSW @ IND",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "away",
+   "selection": "GSW ML",
+   "model_prob": 0.4867,
+   "model_home_margin": 0.5,
+   "disagreement_pp": 1.39,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0782,
+    "listed": [
+     {
+      "player": "Draymond Green",
+      "status": "Questionable",
+      "min_share": 0.0782
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": true,
+     "detail": "disagreement 1.39 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.77 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612754/pacers"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600371/box-score"
+  },
+  {
+   "pick_id": "55c9c3d692de33ef",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600372",
+   "date": "2026-12-16",
+   "matchup": "CLE @ ORL",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "home",
+   "selection": "ORL ML",
+   "model_prob": 0.6074,
+   "model_home_margin": 4.08,
+   "disagreement_pp": 4.74,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.1265,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Franz Wagner",
+      "status": "Out",
+      "min_share": 0.1265
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 4.74 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.25 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612753/magic"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600372/box-score"
+  },
+  {
+   "pick_id": "ba0bf1d815172bf8",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600372",
+   "date": "2026-12-16",
+   "matchup": "CLE @ ORL",
+   "tip_time_utc": "2026-12-17T00:00:00Z",
+   "side": "away",
+   "selection": "CLE ML",
+   "model_prob": 0.3926,
+   "model_home_margin": 4.08,
+   "disagreement_pp": 4.74,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.1265,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Franz Wagner",
+      "status": "Out",
+      "min_share": 0.1265
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 4.74 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.25 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612753/magic"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600372/box-score"
+  },
+  {
+   "pick_id": "7af58478acb2b51a",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600373",
+   "date": "2026-12-16",
+   "matchup": "DAL @ BKN",
+   "tip_time_utc": "2026-12-17T00:30:00Z",
+   "side": "home",
+   "selection": "BKN ML",
+   "model_prob": 0.4014,
+   "model_home_margin": -3.75,
+   "disagreement_pp": 8.59,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0972,
+    "questionable_share": 0.1071,
+    "listed": [
+     {
+      "player": "Kyrie Irving",
+      "status": "Questionable",
+      "min_share": 0.1071
+     },
+     {
+      "player": "P.J. Washington",
+      "status": "Doubtful",
+      "min_share": 0.0972
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 8.59 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.41 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612751/nets"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600373/box-score"
+  },
+  {
+   "pick_id": "3de268cd40295fe0",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600373",
+   "date": "2026-12-16",
+   "matchup": "DAL @ BKN",
+   "tip_time_utc": "2026-12-17T00:30:00Z",
+   "side": "away",
+   "selection": "DAL ML",
+   "model_prob": 0.5986,
+   "model_home_margin": -3.75,
+   "disagreement_pp": 8.59,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0972,
+    "questionable_share": 0.1071,
+    "listed": [
+     {
+      "player": "Kyrie Irving",
+      "status": "Questionable",
+      "min_share": 0.1071
+     },
+     {
+      "player": "P.J. Washington",
+      "status": "Doubtful",
+      "min_share": 0.0972
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 8.59 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.41 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612751/nets"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600373/box-score"
+  },
+  {
+   "pick_id": "9313d8c9320b32d5",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600374",
+   "date": "2026-12-16",
+   "matchup": "SAS @ TOR",
+   "tip_time_utc": "2026-12-17T00:30:00Z",
+   "side": "home",
+   "selection": "TOR ML",
+   "model_prob": 0.3525,
+   "model_home_margin": -5.73,
+   "disagreement_pp": 11.8,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 11.8 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.24 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612761/raptors"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600374/box-score"
+  },
+  {
+   "pick_id": "4cb103e4bfb80ed3",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600374",
+   "date": "2026-12-16",
+   "matchup": "SAS @ TOR",
+   "tip_time_utc": "2026-12-17T00:30:00Z",
+   "side": "away",
+   "selection": "SAS ML",
+   "model_prob": 0.6475,
+   "model_home_margin": -5.73,
+   "disagreement_pp": 11.8,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 11.8 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.24 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612761/raptors"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600374/box-score"
+  },
+  {
+   "pick_id": "b14b3f279993c065",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600375",
+   "date": "2026-12-16",
+   "matchup": "UTA @ CHI",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "home",
+   "selection": "CHI ML",
+   "model_prob": 0.5373,
+   "model_home_margin": 1.4,
+   "disagreement_pp": 0.47,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.127,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Darryn Peterson",
+      "status": "Out",
+      "min_share": 0.127
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": true,
+     "detail": "disagreement 0.47 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.9 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612741/bulls"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600375/box-score"
+  },
+  {
+   "pick_id": "4e5518da5af007f5",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600375",
+   "date": "2026-12-16",
+   "matchup": "UTA @ CHI",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "away",
+   "selection": "UTA ML",
+   "model_prob": 0.4627,
+   "model_home_margin": 1.4,
+   "disagreement_pp": 0.47,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.127,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Darryn Peterson",
+      "status": "Out",
+      "min_share": 0.127
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": true,
+     "detail": "disagreement 0.47 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.9 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612741/bulls"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600375/box-score"
+  },
+  {
+   "pick_id": "28d67ccedde5ec63",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600376",
+   "date": "2026-12-16",
+   "matchup": "MIA @ MEM",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "home",
+   "selection": "MEM ML",
+   "model_prob": 0.6336,
+   "model_home_margin": 5.12,
+   "disagreement_pp": 6.86,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0796,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Ty Jerome",
+      "status": "Out",
+      "min_share": 0.0796
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 6.86 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.07 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612763/grizzlies"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600376/box-score"
+  },
+  {
+   "pick_id": "beefabb35c17f5c6",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600376",
+   "date": "2026-12-16",
+   "matchup": "MIA @ MEM",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "away",
+   "selection": "MIA ML",
+   "model_prob": 0.3664,
+   "model_home_margin": 5.12,
+   "disagreement_pp": 6.86,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0796,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Ty Jerome",
+      "status": "Out",
+      "min_share": 0.0796
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 6.86 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.07 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612763/grizzlies"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600376/box-score"
+  },
+  {
+   "pick_id": "8620bf2923e8822c",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600377",
+   "date": "2026-12-16",
+   "matchup": "NYK @ NOP",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "home",
+   "selection": "NOP ML",
+   "model_prob": 0.3678,
+   "model_home_margin": -5.09,
+   "disagreement_pp": 10.57,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0447,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Mohamed Diawara",
+      "status": "Out",
+      "min_share": 0.0447
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 10.57 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.62 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612740/pelicans"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600377/box-score"
+  },
+  {
+   "pick_id": "a65051c3011afdd3",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600377",
+   "date": "2026-12-16",
+   "matchup": "NYK @ NOP",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "away",
+   "selection": "NYK ML",
+   "model_prob": 0.6322,
+   "model_home_margin": -5.09,
+   "disagreement_pp": 10.57,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0447,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0,
+    "listed": [
+     {
+      "player": "Mohamed Diawara",
+      "status": "Out",
+      "min_share": 0.0447
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 10.57 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.62 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612740/pelicans"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600377/box-score"
+  },
+  {
+   "pick_id": "5bf531a6d218084d",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600378",
+   "date": "2026-12-16",
+   "matchup": "SAC @ OKC",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "home",
+   "selection": "OKC ML",
+   "model_prob": 0.7907,
+   "model_home_margin": 12.46,
+   "disagreement_pp": 13.91,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1091,
+    "listed": [
+     {
+      "player": "Isaiah Hartenstein",
+      "status": "Questionable",
+      "min_share": 0.1091
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1318,
+    "listed": [
+     {
+      "player": "Keegan Murray",
+      "status": "Questionable",
+      "min_share": 0.1318
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 13.91 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.69 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612760/thunder"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600378/box-score"
+  },
+  {
+   "pick_id": "f9ef782c6d7399c6",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600378",
+   "date": "2026-12-16",
+   "matchup": "SAC @ OKC",
+   "tip_time_utc": "2026-12-17T01:00:00Z",
+   "side": "away",
+   "selection": "SAC ML",
+   "model_prob": 0.2093,
+   "model_home_margin": 12.46,
+   "disagreement_pp": 13.91,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1091,
+    "listed": [
+     {
+      "player": "Isaiah Hartenstein",
+      "status": "Questionable",
+      "min_share": 0.1091
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1318,
+    "listed": [
+     {
+      "player": "Keegan Murray",
+      "status": "Questionable",
+      "min_share": 0.1318
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 13.91 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.69 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612760/thunder"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600378/box-score"
+  },
+  {
+   "pick_id": "ec33d613d352ae62",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600379",
+   "date": "2026-12-16",
+   "matchup": "MIL @ HOU",
+   "tip_time_utc": "2026-12-17T01:30:00Z",
+   "side": "home",
+   "selection": "HOU ML",
+   "model_prob": 0.8395,
+   "model_home_margin": 15.64,
+   "disagreement_pp": 15.25,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1283,
+    "listed": [
+     {
+      "player": "Alperen Sengun",
+      "status": "Questionable",
+      "min_share": 0.1283
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0845,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0832,
+    "listed": [
+     {
+      "player": "Jaime Jaquez Jr.",
+      "status": "Out",
+      "min_share": 0.0845
+     },
+     {
+      "player": "Nate Ament",
+      "status": "Questionable",
+      "min_share": 0.0832
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 15.25 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.4 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612745/rockets"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600379/box-score"
+  },
+  {
+   "pick_id": "c556b626073824a7",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600379",
+   "date": "2026-12-16",
+   "matchup": "MIL @ HOU",
+   "tip_time_utc": "2026-12-17T01:30:00Z",
+   "side": "away",
+   "selection": "MIL ML",
+   "model_prob": 0.1605,
+   "model_home_margin": 15.64,
+   "disagreement_pp": 15.25,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1283,
+    "listed": [
+     {
+      "player": "Alperen Sengun",
+      "status": "Questionable",
+      "min_share": 0.1283
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0845,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.0832,
+    "listed": [
+     {
+      "player": "Jaime Jaquez Jr.",
+      "status": "Out",
+      "min_share": 0.0845
+     },
+     {
+      "player": "Nate Ament",
+      "status": "Questionable",
+      "min_share": 0.0832
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 15.25 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 0.4 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612745/rockets"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600379/box-score"
+  },
+  {
+   "pick_id": "68984d09d18f89f1",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600380",
+   "date": "2026-12-16",
+   "matchup": "LAL @ MIN",
+   "tip_time_utc": "2026-12-17T02:30:00Z",
+   "side": "home",
+   "selection": "MIN ML",
+   "model_prob": 0.6034,
+   "model_home_margin": 3.92,
+   "disagreement_pp": 4.71,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1562,
+    "listed": [
+     {
+      "player": "Terrence Shannon Jr",
+      "status": "Questionable",
+      "min_share": 0.0932
+     },
+     {
+      "player": "Joan Beringer",
+      "status": "Questionable",
+      "min_share": 0.063
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.122,
+    "listed": [
+     {
+      "player": "Luka Doncic",
+      "status": "Questionable",
+      "min_share": 0.122
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no market quote supplied",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 4.71 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.05 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612750/timberwolves"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600380/box-score"
+  },
+  {
+   "pick_id": "72f90113fdbdcc48",
+   "strategy_id": "STRAT-L1-ML-EDGE",
+   "strategy_name": "Moneyline edge from estimator agreement",
+   "category": "single",
+   "game_id": "0022600380",
+   "date": "2026-12-16",
+   "matchup": "LAL @ MIN",
+   "tip_time_utc": "2026-12-17T02:30:00Z",
+   "side": "away",
+   "selection": "LAL ML",
+   "model_prob": 0.3966,
+   "model_home_margin": 3.92,
+   "disagreement_pp": 4.71,
+   "market_prob": null,
+   "market_ask": null,
+   "edge": null,
+   "depth_at_touch": null,
+   "quote_retrieved_at": null,
+   "quote_source": null,
+   "rotation_home": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.1562,
+    "listed": [
+     {
+      "player": "Terrence Shannon Jr",
+      "status": "Questionable",
+      "min_share": 0.0932
+     },
+     {
+      "player": "Joan Beringer",
+      "status": "Questionable",
+      "min_share": 0.063
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "rotation_away": {
+    "available": true,
+    "out_share": 0.0,
+    "doubtful_share": 0.0,
+    "questionable_share": 0.122,
+    "listed": [
+     {
+      "player": "Luka Doncic",
+      "status": "Questionable",
+      "min_share": 0.122
+     }
+    ],
+    "report_revision_et": "2026-12-16 02:30 ET"
+   },
+   "gates": [
+    {
+     "gate": "market_quote",
+     "pass": false,
+     "detail": "no quote",
+     "source": null
+    },
+    {
+     "gate": "quote_freshness",
+     "pass": false,
+     "detail": "quote has no usable timestamp",
+     "source": null
+    },
+    {
+     "gate": "edge_threshold",
+     "pass": false,
+     "detail": "edge n/ac (need >= 5.0c)",
+     "source": null
+    },
+    {
+     "gate": "estimator_agreement",
+     "pass": false,
+     "detail": "disagreement 4.71 pp (limit 3.0 pp)",
+     "source": null
+    },
+    {
+     "gate": "luck_noise_band",
+     "pass": true,
+     "detail": "max |z| 1.05 (limit 2.0)",
+     "source": "https://www.nba.com/team/1610612750/timberwolves"
+    },
+    {
+     "gate": "top_of_book_depth",
+     "pass": false,
+     "detail": "depth at touch None (need >= 50)",
+     "source": null
+    }
+   ],
+   "eligible": false,
+   "stake_contracts": 10,
+   "settlement_rule": "YES resolves for the team with the higher official final score in the NBA box score for that game_id (overtime included). A game not present as a verified final in nbaref/data/results.json cannot be settled.",
+   "preregistration_hash": "e37757ca205464cf45dfc70fb3776a27074b4d283c94219209f9f402ef559f5c",
+   "source": "https://www.nba.com/game/0022600380/box-score"
+  }
+ ],
+ "seal": {
+  "newly_sealed": 0,
+  "pick_ids": [],
+  "chain": {
+   "ok": true,
+   "count": 0,
+   "head_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ }
+}

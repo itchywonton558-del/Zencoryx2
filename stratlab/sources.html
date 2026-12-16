@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · stratlab</title><style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;
+--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--accent:#1d4ed8;}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:var(--ink);background:var(--bg)}
+header{background:#0f172a;color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:20px;font-weight:650}
+header p{margin:6px 0 0;color:#cbd5e1;font-size:13px}
+nav{background:#1e293b;padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#e2e8f0;font-size:13px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{max-width:1100px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+h2{font-size:16px;margin:0 0 12px}
+h3{font-size:14px;margin:16px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:22px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.p-pass{background:#dcfce7;color:var(--ok)}
+.p-rejected{background:#fee2e2;color:var(--bad)}
+.p-insufficient_data{background:#fef3c7;color:var(--warn)}
+.banner{background:#fef3c7;border:1px solid #fcd34d;color:#78350f;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.muted{color:var(--muted);font-size:12px}
+a{color:var(--accent)}
+.chartwrap{overflow-x:auto}
+footer{max-width:1100px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><h1>stratlab — Kalshi NBA market-efficiency lab</h1>
+<p>Pre-registered hypotheses · live demo data captured on GitHub runners · paper/simulated trades only</p></header>
+<nav><a href="index.html">Dashboard</a><a href="results.html">Results &amp; critique</a><a href="trades.html">Trade ledger</a><a href="sources.html" style="text-decoration:underline;font-weight:600">Sources</a><a href="flagged.html">Flagged for review</a></nav>
+<main>
+<div class="card"><h2>Official / primary sources</h2>
+<p class="muted">Every table row in this lab traces to one of these endpoints. Values that could not be
+retrieved are left blank and flagged; nothing is inferred.</p>
+<table><thead><tr><th>source</th><th>url</th><th>used for</th></tr></thead><tbody><tr><td>Kalshi DEMO Trade API v2 (public REST)</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2" rel="noopener">https://external-api.demo.kalshi.co/trade-api/v2</a></td><td>markets, candlesticks, order books, exchange status</td></tr><tr><td>Kalshi API environments (demo vs production)</td><td><a href="https://docs.kalshi.com/getting_started/api_environments" rel="noopener">https://docs.kalshi.com/getting_started/api_environments</a></td><td>base URLs</td></tr><tr><td>Kalshi candlesticks endpoint</td><td><a href="https://docs.kalshi.com/api-reference/market/get-market-candlesticks" rel="noopener">https://docs.kalshi.com/api-reference/market/get-market-candlesticks</a></td><td>1-hour / 1-minute price series</td></tr><tr><td>Kalshi fee schedule</td><td><a href="https://kalshi.com/fee-schedule" rel="noopener">https://kalshi.com/fee-schedule</a></td><td>taker fee 0.07*C*P*(1-P)</td></tr><tr><td>Kalshi order-book response format</td><td><a href="https://docs.kalshi.com/getting_started/orderbook_responses" rel="noopener">https://docs.kalshi.com/getting_started/orderbook_responses</a></td><td>YES bid/ask depth, implied NO ask</td></tr><tr><td>Kalshi Pro Canvas</td><td><a href="https://pro.kalshi.com/canvas" rel="noopener">https://pro.kalshi.com/canvas</a></td><td>trending-event reference</td></tr><tr><td>NBA official schedule</td><td><a href="https://www.nba.com/schedule" rel="noopener">https://www.nba.com/schedule</a></td><td>game dates / home-away join</td></tr></tbody></table></div>
+<div class="card"><h2>Capture provenance</h2>
+<table><thead><tr><th>artifact</th><th>retrieved_at</th><th>calls</th><th>ok</th><th>errors</th><th>sha256</th></tr></thead>
+<tbody><tr><td><code>markets.json</code></td><td>2026-12-16T16:43:58Z</td><td>16</td><td>16</td><td>0</td><td><code>23ee696abeff8f8f…</code></td></tr><tr><td><code>candles_hourly.json</code></td><td>2026-12-16T16:45:02Z</td><td>216</td><td>216</td><td>[]</td><td><code>c83ec7da0f490c57…</code></td></tr><tr><td><code>candles_minute.json</code></td><td>2026-12-16T16:45:18Z</td><td>266</td><td>266</td><td>[]</td><td><code>bb90ea87d148438e…</code></td></tr><tr><td><code>orderbooks.json</code></td><td>2026-12-16T16:45:29Z</td><td>306</td><td>306</td><td>[]</td><td><code>ad9dbef02db5a79a…</code></td></tr><tr><td><code>collect_summary.json</code></td><td>2026-12-16T16:45:29Z</td><td>306</td><td>306</td><td>0</td><td><code>ad9dbef02db5a79a…</code></td></tr></tbody></table></div>
+</main>
+<footer>Generated by <code>stratlab_src/build_site.py</code> from committed JSON artifacts. DEMO / SIMULATED — no real funds, no orders, not financial advice.</footer>
+</body></html>
