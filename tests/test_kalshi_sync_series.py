@@ -25,6 +25,9 @@ os.environ.setdefault("KALSHI_SLEEP", "0")  # kalshi_sync reads it at import
 # The sandbox/minimal CI test env may lack requests/cryptography (they are
 # only needed for real network calls/signing, which this test stubs out).
 # Provide import stubs so the module-level imports in kalshi.client resolve.
+# Stubs are installed only under unique keys and removed after import so they
+# never leak into other test modules in the same pytest process.
+_STUB_KEYS = []
 try:
     import requests  # noqa: F401
 except ModuleNotFoundError:  # pragma: no cover - minimal env
@@ -39,11 +42,19 @@ except ModuleNotFoundError:  # pragma: no cover - minimal env
             return {}
         def raise_for_status(self):
             return None
+    class _Session:  # minimal header-carrying session stub
+        def __init__(self):
+            self.headers = {}
+        def get(self, *a, **k):
+            return _Resp()
+        def post(self, *a, **k):
+            return _Resp()
     _requests.get = lambda *a, **k: _Resp()
     _requests.post = lambda *a, **k: _Resp()
-    _requests.Session = lambda: _Resp()
+    _requests.Session = _Session
     _requests.exceptions = types.SimpleNamespace(RequestException=Exception)
-    sys.modules.setdefault("requests", _requests)
+    sys.modules["requests"] = _requests
+    _STUB_KEYS.append("requests")
 
 try:
     import cryptography  # noqa: F401
@@ -72,7 +83,15 @@ except ModuleNotFoundError:  # pragma: no cover - minimal env
         "cryptography.hazmat.primitives.asymmetric.padding": _pad,
         "cryptography.hazmat.primitives.hashes": _hashes,
     }.items():
-        sys.modules.setdefault(name, mod)
+        sys.modules[name] = mod
+        _STUB_KEYS.append(name)
+
+
+def tearDownModule():
+    # Drop only the stubs this module installed, so later test modules in the
+    # same pytest process see the real environment.
+    for k in _STUB_KEYS:
+        sys.modules.pop(k, None)
 
 
 class FakeProv:
