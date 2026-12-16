@@ -280,3 +280,124 @@
   from this session, so repo secrets cannot be inspected or set here. This session does NOT use the chat-pasted key (standing instruction:
   compromised, never commit or use). Paper trading therefore runs **unsigned** against public endpoints and must fail closed on order
   placement while still tracking performance via clearly-labelled simulated fills.
+
+| Kalshi open-market capture repair (series-scoped) + H1b forward execution + signal-stage diagnostics + unsigned-mode simulated fills | done | arena/49f91986-zencoryx2 | `tools/kalshi_sync.py`, `tools/paper_trade.py`, `tests/test_paper_trade.py`, `strategies/prereg/VS_value_side.json` (new) + `strategies/prereg/REGISTER.json` (one entry appended), `data/kalshi/**`, `data/paper/**`, `COORDINATION.md` |
+| Extension: VS value-side pre-registration frozen + executed; home/away, spread-as-edge, duplicate-payoff and ledger-canonical defects fixed | done | arena/49f91986-zencoryx2 | same scope as the row above |
+
+## Session log (49f91986) — signal generation end-to-end
+
+### Defects found by line-by-line verification (each fixed + regression-tested)
+
+1. **Capped event window hid the whole strategy universe.** `data/kalshi/events.json`
+   held exactly **4000** rows = `max_pages=20 x limit=200`, and `KXNBAGAME` game events sit
+   outside that window, so `latest_snapshot.json` carried **0 game markets** and
+   `paper_trade` reported `applied <= 8pp to 0 candidate(s)` with no way to tell why.
+   Fixed in `tools/kalshi_sync.py`: `paginate_ex()` now returns a `truncated` flag, and
+   series-scoped `/events` + `/markets?series_ticker=KXNBAGAME,KXNBASPREAD,KXNBATOTAL`
+   fetches are unioned in (`merge_by_key`). After the fix: **62 open game markets**,
+   `capture.generic_window_truncated=true` recorded as evidence of the diagnosis.
+2. **`*_fp` unit error.** `kalshi_sync` divided size/volume/open-interest by 100. Kalshi's
+   `*_fp` fields are **fractional contract counts** — five other implementations in this
+   repo already read them raw (`desk/engine/kalshi.py::count`,
+   `evidence/pipeline/ingest.py`, `pipeline/live_capture.py`, `src/shadow_trader.py`,
+   `canvas-app/scripts/kalshi_client.py`) and `evidence/data.html` documents them as such.
+   The error reported a 254.80-contract touch as 2.548, making the frozen
+   `min_no_depth >= 50` gate in H1/H1b **unreachable**. Extracted as
+   `snapshot_market_row()` so the unit contract is testable.
+3. **Home/away inversion.** `KXNBAGAME-<date><AWAY><HOME>-<TEAM>` — verified **29/29**
+   against `data/kalshi_series_map.json` roles and the official `nba_source_url`
+   (`.../cle-vs-orl-...`). `estimate_game(th, ta)` was being called with the ticker order,
+   i.e. as *(home, away)*, so **home-court advantage was applied to the road team on every
+   signal**. Now `estimate_game(home, away)` and `p_fair_yes` follows the market's YES side.
+4. **Bid-ask spread counted as edge.** The frozen VS NO formula `market_yes - blend`
+   equals `(1 - p_fair) - no_ask` only when `yes_ask + no_ask == 1`; on a 0.61/0.41 book it
+   credited the 2c spread as edge. Gating now uses the **economic edge vs the executable
+   price** (strictly <= the literal figure); both are recorded on every pick
+   (`edge_cents` / `edge_spec_formula_cents`) and only the economic one gates.
+5. **Duplicate payoff.** Both sides of one game (buy YES on GSW **and** buy NO on IND) are
+   the same contract; both were being bought, paying fees twice. Occupancy is now keyed on
+   **(game, strategy)**, inside-run as well as across runs, and counted in diagnostics.
+6. **The ledger could never verify.** `append_ledger()` hashed `entry` **with** `prev_hash`
+   inside the canonical body, while `verify_ledger()` **and** the inline verifier in
+   `.github/workflows/paper-trade.yml` both exclude it — so no entry it ever wrote could
+   pass. The first sealed pick made `paper-trade` **exit 5** in CI (run `49849583396`).
+   Fixed to hash exactly what both verifiers recompute; 4 tests cover the round-trip,
+   byte-for-byte agreement with the workflow's inline verifier, tamper detection and the
+   empty-file case. The 3 unverifiable entries are **archived, not deleted**
+   (`data/paper/ledger_invalid_pre_fix_20261216.jsonl` + `data/paper/ledger_migration.json`);
+   they never settled and carried no PnL, so the position book was voided with them and the
+   ledger restarts from genesis — a pre-tip hash must be valid when published, not rewritten.
+7. **Settlement status gap.** `order_placed` / `simulated_fill` were missing from the
+   settleable status set, so a placed order counted as open equity but was **never settled**.
+   Equity also credited the payout without ever debiting the purchase. Both fixed.
+8. **H1b was preregistered but never executed** — only H1 ran. Both now run, each with the
+   `>= 2h to close` gate H1's own text requires (it was not being checked).
+
+### Frozen strategy added (before its first bet)
+
+- `strategies/prereg/VS_value_side.json`, registered in `REGISTER.json` (6 entries, all
+  hashes verified). It transcribes `data/prereg/value_side.json`, which was authored and
+  sha256-frozen at **07:09:13Z today — before this project had ever placed a bet**
+  (`data/paper/trades.json` was empty then and is empty of settled trades now).
+  One documented amendment at 16:33Z, also before any bet, tightening only the two
+  execution defects in (4) and (5); **no threshold value changed**.
+- **Disclosures carried in the file:** VS runs alongside H1 and H1b (3 strategies tested
+  simultaneously; H2/H3 registered but not evaluable), family-wise error is NOT yet
+  corrected, the market-anchored blend weight is unmeasured so `p_fair` is the flagged
+  0.5/0.5 placeholder, and spread/total legs are reported not-evaluable because no verified
+  spread/total estimator exists (never inferred).
+
+### State at completion (measured, not assumed)
+
+- `python3 -m unittest discover -s tests` → **112 tests OK**; `python3 -m pytest tests -q`
+  → **140 passed**; `tools/check_site.py` 12 pages 0 failures;
+  `scripts/validate_site.py` ALL PASS; `kalshi/test_client.py` 0 failures;
+  `git diff --check` clean.
+- `paper-trade` workflow **green end-to-end** on this branch: run `49851089724`
+  (snapshot refresh → paper trader → order-path self-test → **ledger chain verify** →
+  commit). Run `49849583396` is the one that exposed the ledger defect (exit 5).
+- **6 open simulated positions**, all distinct games, all sealed pre-tip:
+  GSW YES @41c, NYK NO @32c, SAC YES @16c, UTA NO @51c, MIL YES @13c, LAL YES @43c;
+  6 ledger entries verify under both the tool and the workflow's exact verifier.
+  Exposure 659.3c of the 5000c cap; cash 99762.85c of 100000c (fees deducted).
+- **Execution mode is `simulated_fill_unsigned`.** `KALSHI_PRIVATE_KEY` is empty (blanked
+  in PR #62), portfolio routes return HTTP 401, and this session does **not** use the
+  chat-pasted key per standing instruction (compromised; never commit or use key material
+  from chat). Orders are therefore not sent; fills are simulated at the live quoted ask and
+  labelled `fill_mode=simulated_at_quoted_ask`, so strategy testing still runs end to end.
+  The `auth_mode` gate prints this on every run. Operator action still required: **rotate
+  the demo key, store it as repo secret `KALSHI_PRIVATE_KEY`, delete the config file.**
+- Stage diagnostics now explain every zero: on the last run VS produced
+  `signal=13, already_open_same_game=14, disagreement_above_max=16, edge_below_min=16`
+  out of 400 snapshot markets / 62 game markets, and H1/H1b `above_longshot_max=61,
+  edge_below_min=1` — i.e. this slate simply has no <=12c longshot with a >=3c edge.
+
+### Cross-scope requests (logged, not edited)
+
+- **For the final integration session:** `data/paper/{trades,signals,equity}.json` and
+  `data/paper/ledger.jsonl` are now a live, verified paper-trading record but nothing on
+  the site renders them (root `dash.js` reads `data/paper.json`, a different file). Please
+  surface them — trades table with strategy/ticker/side/price/count/edge/fee/status/
+  `fill_mode`/ledger hash, plus the `gates` block from `signals.json` (it carries
+  `universe_present`, `auth_mode`, `prereg_frozen_*` and per-strategy stage counts).
+  Root `*.html` and `app.js`/`dash.js` are owned by other sessions, so nothing was edited.
+- **Overlap warning — PR #107 (`arena/7d5520b3-zencoryx2`) is still OPEN** and also fixes
+  the 4000-row `/events` cap with series-scoped fetch, and also edits
+  `tools/paper_trade.py`, `.github/workflows/paper-trade.yml` and
+  `config/kalshi_demo_credentials.env` (it restores the demo key — this session did not,
+  and did not adopt that change). Whoever merges second should rebase and keep **both**
+  fixes; the two are complementary (theirs adds H5/H6 + V2 order path, this session adds
+  VS + the canonical-form and orientation fixes). Logged rather than resolved here.
+- `gh secret list` still returns **403** from this integration, so repo secrets cannot be
+  inspected or set from a session; `kalshi-sync` and `paper-trade` both run unsigned and
+  fail closed on portfolio routes.
+
+### Sources
+
+- [Kalshi demo REST](https://external-api.demo.kalshi.co/trade-api/v2) (live-verified this
+  session: exchange status 200, series-scoped markets, orderbooks, 62 open KXNBAGAME markets)
+- [Kalshi signing docs](https://docs.kalshi.com/getting_started/api_keys) ·
+  [fees](https://docs.kalshi.com/trading/fees) ·
+  [get-markets (series_ticker)](https://docs.kalshi.com/api-reference/market/get-markets)
+- [NBA official schedule](https://www.nba.com/schedule) — away/home join for all 29 mapped
+  events (`data/kalshi_series_map.json` carries `nba_source_url` per event)
