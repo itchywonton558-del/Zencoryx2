@@ -618,9 +618,12 @@ def cmd_settle(args) -> dict:
                 info["verified"] = False
         if info.get("result"):
             market_results[m["ticker"]] = info
-    write_json(DATA / "settlements.json", {"generated_at": now_iso(),
-                                           "markets": market_results,
-                                           "note": "settled only from verified official finals"})
+    write_json(DATA / "settlements.json", {
+        "generated_at": now_iso(),
+        "markets": market_results,
+        "note": ("official_box_score = quarter-verified NBA final; exchange_resolution = Kalshi's own "
+                 "settlement, which resolves on the official final but is not independently "
+                 "re-verified here")})
 
     state = paper.load_state(PORTFOLIO)
     settled = paper.settle_state(state, market_results)
@@ -634,7 +637,10 @@ def cmd_settle(args) -> dict:
             continue
         ticker = entry["record"].get("market_ticker")
         info = market_results.get(ticker)
-        if not info or not info.get("verified"):
+        if not info:
+            continue
+        truth_source = "official_box_score" if info.get("verified") else "exchange_resolution"
+        if not info.get("verified") and info.get("kalshi_result") not in ("yes", "no"):
             continue
         already = any(e.get("kind") == "settle" and e["record"].get("pick_id") == entry["record"]["pick_id"]
                       for e in entries)
@@ -650,7 +656,9 @@ def cmd_settle(args) -> dict:
                                            "away_score": info.get("away_score"),
                                            "home_quarters": info.get("home_quarters"),
                                            "away_quarters": info.get("away_quarters")},
-                           note=info.get("rule"))
+                           note=(info.get("rule") if info.get("verified")
+                                 else "settled from the exchange resolution; official box score not re-fetched"),
+                           truth_source=truth_source)
         settled_picks += 1
     entries = ledger.load_chain(LEDGER_LOG)
     verification = ledger.verify_chain(entries)

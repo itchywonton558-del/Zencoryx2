@@ -89,12 +89,12 @@ def publish_pick(path: Path, record: dict, *, prerun: dict | None = None) -> dic
 
 
 def settle_pick(path: Path, *, pick_id: str, result: str, official_score: dict,
-                note: str | None = None) -> dict:
+                note: str | None = None, truth_source: str = "official_box_score") -> dict:
     if result not in ("yes", "no"):
         raise ValueError("result must be 'yes' or 'no'")
     return append_entry(path, kind="settle", record={
         "pick_id": pick_id, "result": result, "official_score": official_score,
-        "settled_at": now_iso(), "note": note,
+        "settled_at": now_iso(), "note": note, "truth_source": truth_source,
     })
 
 
