@@ -1,0 +1,15 @@
+name: stratlab-probe
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe Kalshi demo API shapes
+        run: python3 stratlab_src/probe_api.py
