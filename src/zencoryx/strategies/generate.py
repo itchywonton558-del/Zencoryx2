@@ -56,6 +56,10 @@ def _value_side(spec, preds, feed, injuries, notes) -> list[Signal]:
             continue
         side = "yes" if edge > 0 else "no"
         price = mkt if side == "yes" else 1 - mkt
+        if r.get("market_flip"):
+            # model line is home-perspective; convert to the ACTUAL side
+            # listed on the Kalshi market (YES = visitor wins when flipped)
+            side = "no" if side == "yes" else "yes"
         if not _valid_price(price, bounds):
             notes["skipped"] += 1
             continue
@@ -88,9 +92,10 @@ def _fade_favorite(spec, preds, feed, injuries, notes) -> list[Signal]:
         if blend > mkt - t["favorite_edge"]:
             notes["skipped"] += 1
             continue
+        actual = "yes" if r.get("market_flip") else "no"
         out.append(Signal(
             strategy_id=spec.id, ticker=r.get("market_ticker", ""),
-            side="no", price=round(1 - mkt, 4), size=_size(t),
+            side=actual, price=round(1 - mkt, 4), size=_size(t),
             edge=round(blend - mkt, 4), disagreement=round(dis, 4),
             topic=r.get("topic", ""), game_id=r.get("game_id", ""),
             teams=[r.get("home"), r.get("visitor")],
@@ -126,6 +131,12 @@ def _rho_parlay(spec, preds, feed, injuries, notes) -> list[Signal]:
             legs.append(r)
         if len(legs) != 2:
             notes["skipped"] += 1
+            continue
+        if any(l.get("market_flip") for l in legs):
+            notes["skipped"] += 1
+            notes["reasons"].append(
+                "parlay leg has flipped market semantics — not traded "
+                "until verified")
             continue
         rho, n_joint, rho_note = measured_rho(
             feed, legs[0].get("kind") or "", legs[1].get("kind") or "")

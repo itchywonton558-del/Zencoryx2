@@ -124,6 +124,39 @@ class PaperPortfolio:
         self._flush()
         return t
 
+    # --------------------------------------------------- live demo fill
+    def record_live_fill(self, signal: Signal, response: dict,
+                         kind: str = "") -> Trade:
+        """Record an order accepted by the Kalshi demo API (mode demo-live).
+        The response is stored verbatim in meta for audit."""
+        price = signal.price
+        try:
+            order = response.get("order") or response
+            ep = order.get("price") or order.get("executed_price")
+            if ep is not None:
+                price = float(ep) / 100.0 if float(ep) > 1 else float(ep)
+        except (TypeError, ValueError):
+            pass
+        cost = price * signal.size
+        fees = self.fees_for(price, signal.size)
+        self.cash -= cost + fees
+        t = Trade(
+            id=f"T{len(self.trades)+1:05d}",
+            ts=dt.datetime.now(dt.timezone.utc).isoformat(),
+            strategy_id=signal.strategy_id, ticker=signal.ticker,
+            side=signal.side, action="buy", size=signal.size,
+            price=round(price, 4), fees=fees, edge=signal.edge,
+            disagreement=signal.disagreement, topic=signal.topic,
+            kind=kind or (signal.meta or {}).get("kind", ""),
+            game_id=signal.game_id, teams=[x for x in signal.teams if x],
+            mode="demo-live", legs=signal.legs,
+            meta={**(signal.meta or {}),
+                  "kalshi_response": json.dumps(response, default=str)[:2000],
+                  "source": "https://trading-api.readme.io/reference/postorders"})
+        self.trades.append(t.to_dict())
+        self._flush()
+        return t
+
     # --------------------------------------------------------- settle
     def settle(self, ticker: str, result: str) -> list[dict]:
         """Settle all open trades on `ticker` ('yes'|'no'). Parlays settle

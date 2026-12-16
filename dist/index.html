@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zencoryx2 — NBA line origination & Kalshi paper trading</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">Zencoryx2</div>
+  <div class="sub">NBA lines · strategy research · Kalshi paper trading</div>
+  <div class="sec">Overview</div>
+  <a href="index.html" class="active">Home</a>
+  <a href="executive-summary.html">Executive summary</a>
+  <div class="sec">Trading</div>
+  <a href="dashboard.html">Live dashboard</a>
+  <a href="picks.html">Picks</a>
+  <a href="strategies.html">Strategies &amp; gates</a>
+  <a href="performance.html">Performance</a>
+  <div class="sec">Evidence</div>
+  <a href="data.html">Data &amp; sources</a>
+  <a href="flagged.html">Flagged for review</a>
+  <div class="sec">Review</div>
+  <a href="suggestions.html">Suggestions</a>
+  <a href="questions.html">Open questions</a>
+  <a href="limitations.html">Tool limitations</a>
+  <a href="coordination.html">Coordination log</a>
+</nav>
+<main>
+  <h1>Zencoryx2</h1>
+  <p class="lede">Collect · organize · analyze — NBA official data, two
+  independent estimators, pre-registered strategies, tamper-evident picks,
+  and an end-to-end Kalshi paper-trading loop. Every value links to an
+  official source; anything unverifiable is left blank and flagged.</p>
+
+  <div class="banner">
+    <b>Build integrity:</b> data pulled from official sources only
+    (nba.com, official.nba.com, Kalshi trade API). No value is inferred or
+    filled in — unverified cells stay blank and appear on the
+    <a href="flagged.html">Flagged for Review</a> page.
+  </div>
+
+  <div class="cards">
+    <a class="card" href="executive-summary.html"><h3>Executive summary</h3>
+      <p>Headline numbers: strategies through gates, refused strategies,
+      pipeline status.</p></a>
+    <a class="card" href="dashboard.html"><h3>Live dashboard</h3>
+      <p>Price charts (time-window selector), liquidity depth, ≥$0.10 sharp
+      moves with reference links, trending events.</p></a>
+    <a class="card" href="picks.html"><h3>Picks</h3>
+      <p>Every upcoming slate: model line, disagreement (headline signal),
+      market price, edge — with published ledger hashes.</p></a>
+    <a class="card" href="strategies.html"><h3>Strategies &amp; gates</h3>
+      <p>Pre-registrations (SHA-256, frozen pre-bet), validation gates,
+      robustness critiques.</p></a>
+    <a class="card" href="performance.html"><h3>Performance</h3>
+      <p>Portfolio KPIs, trade categorization by strategy / market kind /
+      topic / team, luck z-score.</p></a>
+    <a class="card" href="data.html"><h3>Data &amp; sources</h3>
+      <p>Schedule, standings, team stats, injuries (PDF + diff), results
+      with quarter scores — every row source-linked.</p></a>
+    <a class="card" href="flagged.html"><h3>Flagged for review</h3>
+      <p>Every irregularity and unverified item with its official source
+      link and recommended action.</p></a>
+    <a class="card" href="suggestions.html"><h3>Suggestions</h3>
+      <p>Concrete improvements to make the site more live, simple and
+      decision-friendly.</p></a>
+    <a class="card" href="questions.html"><h3>Open questions</h3>
+      <p>What must be answered — and from which official source — before
+      decisions can be made.</p></a>
+    <a class="card" href="limitations.html"><h3>Tool limitations</h3>
+      <p>Connected-apps status (GitHub, Vercel, Supabase, Linear, Notion,
+      Google Docs/Sheets) and what each blocks.</p></a>
+    <a class="card" href="coordination.html"><h3>Coordination log</h3>
+      <p>Shared task board, verification records, merge &amp; deploy
+      record.</p></a>
+  </div>
+
+  <footer>
+    Built from repo <code>itchywonton558-del/Zencoryx2</code> ·
+    Kalshi demo API (Ed25519) · official NBA sources ·
+    paper/simulated trading only — never live money.
+  </footer>
+</main>
+</div>
+</body>
+</html>

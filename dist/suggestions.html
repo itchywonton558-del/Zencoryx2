@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestions — Zencoryx2</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">Zencoryx2</div>
+  <div class="sub">NBA lines · strategy research · Kalshi paper trading</div>
+  <div class="sec">Overview</div>
+  <a href="index.html">Home</a>
+  <a href="executive-summary.html">Executive summary</a>
+  <div class="sec">Trading</div>
+  <a href="dashboard.html">Live dashboard</a>
+  <a href="picks.html">Picks</a>
+  <a href="strategies.html">Strategies &amp; gates</a>
+  <a href="performance.html">Performance</a>
+  <div class="sec">Evidence</div>
+  <a href="data.html">Data &amp; sources</a>
+  <a href="flagged.html">Flagged for review</a>
+  <div class="sec">Review</div>
+  <a href="suggestions.html" class="active">Suggestions</a>
+  <a href="questions.html">Open questions</a>
+  <a href="limitations.html">Tool limitations</a>
+  <a href="coordination.html">Coordination log</a>
+</nav>
+<main>
+  <h1>Suggestions</h1>
+  <p class="lede">Ideas to make the site more live, simpler and better at supporting trading decisions. Pick any of these up and log it in COORDINATION.md.</p>
+<div class="table-wrap"><table class="data"><caption>Suggestions for review — anyone can pick these up; log adoption in COORDINATION.md</caption><thead><tr><th>Area</th><th>Suggestion</th><th>Reference</th></tr></thead><tbody><tr><td>Live feel</td><td class='small'>Add a WebSocket connection to wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2 for tick-level updates instead of 30-second polling; keep polling as fallback.</td><td><a href="https://external-api-ws.demo.kalshi.co/trade-api/ws/v2" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Decision speed</td><td class='small'>One-tap &#x27;model vs market&#x27; gauge per market: a single bar showing disagreement, edge and liquidity at touch so a trader can decide in seconds.</td><td><a href="https://trading-api.readme.io/reference/getmarketorderbook" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Sharp moves</td><td class='small'>Wire a verified NBA news RSS feed and attach the closest headline to each &gt;=$0.10 move with a 10-minute window; show headline links only after the source is verified.</td><td><a href="https://www.nba.com/news" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Topic grouping</td><td class='small'>Group every market under its topic header (e.g. NBA/GSW@BKN) with moneyline, spread, total and props as tabs inside the topic — already implemented; extend to playoff series topics.</td><td><a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Chart simplicity</td><td class='small'>Default the price chart to a 1-hour/1-minute view with a single &#x27;sharp moves&#x27; marker; put advanced windows (seconds/hours) behind the selector to reduce clutter.</td><td><a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Confidence</td><td class='small'>Show the two estimator probabilities side by side under the disagreement number — traders should see WHY confidence is low.</td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Portfolio</td><td class='small'>Add an open-position mark-to-market row using the current orderbook mid so PnL moves live, not only at settlement.</td><td><a href="https://trading-api.readme.io/reference/getportfolio" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Validation</td><td class='small'>Require every strategy page to show its prereg hash and gate table in the same viewport as the PnL chart — no scroll between claim and evidence.</td><td><a href="https://kalshi.com/leaderboard" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Leaderboard</td><td class='small'>Mirror Kalshi&#x27;s official leaderboard for the demo account weekly and store the snapshot with provenance so strategy rewards can be tracked over time.</td><td><a href="https://kalshi.com/leaderboard" target="_blank" rel="noopener">official link</a></td></tr><tr><td>Settlement</td><td class='small'>Show the settlement stamp per pick (from the ledger) next to the official final score so review takes one glance.</td><td><a href="https://kalshi.com/markets/settlement" target="_blank" rel="noopener">official link</a></td></tr></tbody></table></div>
+  <footer>Built from repo <code>itchywonton558-del/Zencoryx2</code> ·
+  every table row links to an official source · unverified values stay
+  blank and flagged.</footer>
+</main>
+</div>
+</body>
+</html>

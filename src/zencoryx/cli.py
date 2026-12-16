@@ -70,10 +70,24 @@ def cmd_freeze(_args) -> int:
     return 0
 
 
+def _attach_official(pred: dict, feed) -> dict:
+    """Official game rows need Kalshi markets attached before trading."""
+    if str(pred.get("mode", "")).startswith("official") and pred.get("rows"):
+        from zencoryx.market_match import attach
+        pred["rows"] = attach(pred["rows"], feed)
+        log = pred["rows"][0].get("match_log") if pred["rows"] else {}
+        print(f"market match: attached={log.get('attached')} "
+              f"skipped={len(log.get('skipped', []))} "
+              f"flipped={log.get('flipped')}")
+        for s in (log or {}).get("skipped", [])[:5]:
+            print(f"  skip {s.get('ticker')}: {s.get('why')}")
+    return pred
+
+
 def cmd_predict(_args) -> int:
     from zencoryx.model.pipeline import build
     feed, mode = get_feed()
-    pred = build(feed)
+    pred = _attach_official(build(feed), feed)
     p = _save("predictions.json", pred)
     print(f"mode={pred['mode']} feed={mode} rows={len(pred['rows'])} "
           f"-> {p}")
@@ -87,7 +101,7 @@ def cmd_signals(_args) -> int:
     from zencoryx.strategies.registry import default_specs, freeze_all, verify
     freeze_all()
     feed, mode = get_feed()
-    pred = build(feed)
+    pred = _attach_official(build(feed), feed)
     ledger = Ledger()
     all_out = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                "feed": mode, "strategies": {}}
@@ -124,26 +138,33 @@ def cmd_trade(_args) -> int:
     if not sig_file.exists():
         print("run `signals` first"); return 1
     feed, mode = get_feed()
+    live = (mode == "live-demo" and getattr(feed, "authenticated", False))
     pf = PaperPortfolio()
-    n = 0
+    n = live_n = 0
     data = json.loads(sig_file.read_text())
     for sid, block in data["strategies"].items():
         for d in block["signals"]:
-            if "+" in d["ticker"]:
-                # parlay: fill at rho market price recorded on the signal
-                s = Signal(**{k: d[k] for k in
-                              ("strategy_id", "ticker", "side", "price",
-                               "size", "edge", "disagreement", "topic",
-                               "game_id", "teams", "legs", "meta")})
-            else:
-                s = Signal(**{k: d[k] for k in
-                              ("strategy_id", "ticker", "side", "price",
-                               "size", "edge", "disagreement", "topic",
-                               "game_id", "teams", "legs", "meta")})
+            s = Signal(**{k: d[k] for k in
+                          ("strategy_id", "ticker", "side", "price",
+                           "size", "edge", "disagreement", "topic",
+                           "game_id", "teams", "legs", "meta")})
+            if live:
+                try:
+                    resp = feed.place_order(
+                        ticker=s.ticker, side=s.side, action="buy",
+                        count=s.size, price=max(1, min(99, int(round(s.price * 100)))))
+                    pf.record_live_fill(s, resp)
+                    live_n += 1
+                    n += 1
+                    continue
+                except Exception as e:  # noqa: BLE001 — fall back to paper
+                    print(f"  demo order failed for {s.ticker}: {e} "
+                          "-> local paper fill")
             t = pf.buy(s, feed, mode=mode)
             if t:
                 n += 1
-    print(f"filled {n} paper trades (mode={mode}); cash={pf.cash:.2f}")
+    print(f"filled {n} trades (demo-live={live_n}, mode={mode}); "
+          f"cash={pf.cash:.2f}")
     return 0
 
 
@@ -201,6 +222,15 @@ def cmd_report(_args) -> int:
     cats = pf.by_category()
     out = {"performance": perf, "categories": cats,
            "generated_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+    # attach official demo-account state when the API is reachable
+    feed, mode = get_feed()
+    if mode == "live-demo":
+        try:
+            out["kalshi_demo_balance"] = feed.get_balances()
+            out["kalshi_demo_positions"] = feed.get_positions()
+            out["kalshi_source"] = "https://trading-api.readme.io/reference/getportfolio"
+        except KalshiOffline as e:
+            out["kalshi_demo_error"] = str(e)
     _save("report.json", out)
     print(json.dumps(perf, indent=2))
     print("categories -> data/runs/report.json")

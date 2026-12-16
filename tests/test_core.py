@@ -273,3 +273,32 @@ def test_backtest_report_written_and_json_serializable():
     p = ROOT / "data" / "runs" / "backtests" / "latest.json"
     assert p.exists()
     json.loads(p.read_text())  # must be valid JSON
+
+
+# ------------------------------------------------------- market matching
+def test_market_match_expands_and_never_guesses():
+    from zencoryx.kalshi.sim_feed import SimFeed
+    from zencoryx.market_match import NAME_TO_TRI, attach, classify_kind
+    f = SimFeed()
+    rows = []
+    for ev in f.get_events(limit=40)["events"]:
+        if " at " not in ev["title"]:
+            continue
+        away, home = ev["title"].split(" at ")
+        h, a = NAME_TO_TRI.get(home), NAME_TO_TRI.get(away)
+        if h and a:
+            rows.append({"home": h, "visitor": a, "p_blend": 0.55,
+                         "disagreement": 0.03, "game_id": ev["event_ticker"]})
+    out = attach(rows, f)
+    log = out[0]["match_log"]
+    assert log["attached"] >= 1, log
+    matched = [r for r in out if r.get("market_ticker")]
+    assert matched and all(r.get("kind") for r in matched)
+    # unmatched games keep a flagged row instead of being dropped or guessed
+    assert any("not tradeable" in " ".join(r.get("notes", []))
+               for r in out if not r.get("market_ticker"))
+    # kind classification
+    assert classify_kind("Warriors -3.5") == "spread"
+    assert classify_kind("Over 220.5") == "total"
+    assert classify_kind("Celtics Moneyline") == "moneyline"
+    assert classify_kind("Random Thing") is None
