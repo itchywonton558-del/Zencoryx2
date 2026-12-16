@@ -26,6 +26,12 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Authenticated requests only use repo Actions secrets. If unset, the
+    # client remains public-read-only; never source credentials from Git.
+    env:
+      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,15 +45,6 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
-
-      - name: Load demo credentials
-        run: |
-          set -a
-          . config/kalshi_demo_credentials.env
-          set +a
-          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-          # Keep the PEM on one line; the client normalizes it.
-          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
 
       - name: Run unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
