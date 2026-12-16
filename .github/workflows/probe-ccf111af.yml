@@ -1,0 +1,50 @@
+name: probe-ccf111af (temporary, branch-only)
+on:
+  push:
+    branches: [arena/ccf111af-zencoryx2]
+    paths: ['.github/workflows/probe-ccf111af.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/ccf111af-zencoryx2
+      - name: Probe official hosts used by nbaref
+        run: |
+          mkdir -p nbaref/probe
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          : > nbaref/probe/summary.jsonl
+          probe() {
+            name="$1"; url="$2"; shift 2
+            code=$(curl -sS -L -m 30 -A "$UA" -H "Accept: */*" -H "Accept-Language: en-US,en;q=0.9" "$@" -o "nbaref/probe/$name.body" -w "%{http_code}" "$url" 2>"nbaref/probe/$name.err" || echo "ERR")
+            bytes=$(stat -c%s "nbaref/probe/$name.body" 2>/dev/null || echo 0)
+            sha=$(sha256sum "nbaref/probe/$name.body" 2>/dev/null | cut -c1-16)
+            echo "{\"name\":\"$name\",\"url\":\"$url\",\"http\":\"$code\",\"bytes\":$bytes,\"sha256_16\":\"$sha\",\"at\":\"$(date -u +%FT%TZ)\"}" >> nbaref/probe/summary.jsonl
+            head -c 600 "nbaref/probe/$name.body" > "nbaref/probe/$name.head"; rm -f "nbaref/probe/$name.body"
+          }
+          NBAH=(-H "Referer: https://www.nba.com/" -H "Origin: https://www.nba.com" -H "x-nba-stats-origin: stats" -H "x-nba-stats-token: true")
+          probe www_standings "https://www.nba.com/standings"
+          probe www_team_trad "https://www.nba.com/stats/teams/traditional?Season=2026-27&SeasonType=Regular%20Season"
+          probe stats_dash "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&MeasureType=Base&PerMode=PerGame&Season=2026-27&SeasonType=Regular%20Season&LastNGames=0&Month=0&OpponentTeamID=0&PORound=0&PaceAdjust=N&Period=0&PlusMinus=N&Rank=N&TeamID=0" "${NBAH[@]}"
+          probe cdn_box "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600366.json" "${NBAH[@]}"
+          probe cdn_sched "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json" "${NBAH[@]}"
+          for t in 05_00PM 06_00PM 01_30PM 05_30PM 12_00PM; do probe "injpdf_$t" "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_$t.pdf"; done
+          probe census_geo "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=100%20Legends%20Way%2C%20Boston%2C%20MA%2002114&benchmark=Public_AR_Current&format=json"
+          probe nrcan_geo "https://geogratis.gc.ca/services/geolocation/en/locate?q=40%20Bay%20Street%2C%20Toronto"
+          probe arena_td "https://www.tdgarden.com/"
+          probe arena_chase "https://www.chasecenter.com/"
+          probe arena_msg "https://www.msg.com/madison-square-garden"
+          probe wikidata "https://www.wikidata.org/wiki/Special:EntityData/Q1063486.json"
+          probe espn_sb "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215"
+          probe kalshi_nba "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&limit=3"
+          cat nbaref/probe/summary.jsonl
+      - name: Commit probe results to this branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nbaref/probe
+          git commit -m "chore(probe-ccf111af): Actions egress results [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase origin arena/ccf111af-zencoryx2 && git push origin HEAD:arena/ccf111af-zencoryx2 && break; sleep 5; done
