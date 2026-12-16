@@ -1,0 +1,17 @@
+{
+  "strategy_id": "S5-parlay-measured-rho",
+  "name": "Correlated parlay pricing",
+  "hypothesis": "Pricing combos with a measured correlation beats pricing them as independent, and the measured rho is stable enough to quote.",
+  "signal": "tetrachoric rho from joint leg outcomes, applied to the bivariate joint probability",
+  "thresholds": {
+    "min_joint_table": 30,
+    "min_edge": 0.03
+  },
+  "universe": "two-leg combos of same-game moneyline and total markets",
+  "settlement_rule": "Resolves YES only if every leg resolves YES under its own official settlement rule; a void leg voids the parlay.",
+  "decision_time": "T-60 minutes to tip",
+  "model_version": "2026.12.16-1",
+  "frozen_at": "2026-12-16T07:09:45Z",
+  "notes": "Frozen before the first simulated bet. Any change requires a new strategy id.",
+  "hash": "f693be0f059a28df80e5dc1e13214e0353263a8b8e327cda8bca089f6a899fb6"
+}

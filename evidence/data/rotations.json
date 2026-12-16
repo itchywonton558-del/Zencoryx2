@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "season": "2026-27",
+    "season_type": "Regular Season",
+    "retrieved_utc": "2026-12-16T06:55:00Z",
+    "coverage": "Full verified top-12 rotation stats fetched for LAL (1610612747), MIN (1610612750), and ORL (1610612753). The remaining 27 teams are not yet fetched and are explicitly flagged on review.html; run pipeline/ingest.py in GitHub Actions to populate all 30 teams.",
+    "redistribution_weights": {
+      "Available": 0.0,
+      "Active": 0.0,
+      "Probable": 0.10,
+      "Questionable": 0.50,
+      "Doubtful": 0.75,
+      "Out": 1.0
+    },
+    "weights_note": "Out-share discount priors (Probable 10%, Questionable 50%, Doubtful 75%, Out 100%) are transparent priors pending empirical calibration from historical NBA injury-report outcomes."
+  },
+  "teams": {
+    "LAL": {
+      "team_id": 1610612747,
+      "name": "Los Angeles Lakers",
+      "source_url": "https://www.nba.com/stats/players/traditional?TeamID=1610612747",
+      "players": [
+        {"player_id": 1629029, "name": "Luka Doncic", "display": "Luka Dončić", "gp": 21, "min": 36.5, "pts": 35.9, "reb": 6.8, "ast": 7.9, "fg_pct": 45.4, "plus_minus": 9.6, "source_url": "https://www.nba.com/stats/player/1629029/"},
+        {"player_id": 1630559, "name": "Austin Reaves", "display": "Austin Reaves", "gp": 19, "min": 36.0, "pts": 24.8, "reb": 3.7, "ast": 4.9, "fg_pct": 48.6, "plus_minus": 7.5, "source_url": "https://www.nba.com/stats/player/1630559/"},
+        {"player_id": 1631117, "name": "Walker Kessler", "display": "Walker Kessler", "gp": 24, "min": 31.9, "pts": 12.8, "reb": 11.1, "ast": 2.0, "fg_pct": 66.5, "plus_minus": 6.5, "source_url": "https://www.nba.com/stats/player/1631117/"},
+        {"player_id": 1629656, "name": "Quentin Grimes", "display": "Quentin Grimes", "gp": 23, "min": 29.1, "pts": 12.7, "reb": 3.0, "ast": 3.0, "fg_pct": 46.0, "plus_minus": 5.7, "source_url": "https://www.nba.com/stats/player/1629656/"},
+        {"player_id": 1631222, "name": "Jake LaRavia", "display": "Jake LaRavia", "gp": 24, "min": 25.7, "pts": 6.6, "reb": 4.5, "ast": 2.0, "fg_pct": 45.4, "plus_minus": 3.0, "source_url": "https://www.nba.com/stats/player/1631222/"},
+        {"player_id": 1629680, "name": "Matisse Thybulle", "display": "Matisse Thybulle", "gp": 25, "min": 24.2, "pts": 7.3, "reb": 2.5, "ast": 1.0, "fg_pct": 45.1, "plus_minus": 2.3, "source_url": "https://www.nba.com/stats/player/1629680/"},
+        {"player_id": 1630533, "name": "Ziaire Williams", "display": "Ziaire Williams", "gp": 22, "min": 22.3, "pts": 8.9, "reb": 2.6, "ast": 1.5, "fg_pct": 51.1, "plus_minus": 1.3, "source_url": "https://www.nba.com/stats/player/1630533/"},
+        {"player_id": 1630572, "name": "Sandro Mamukelashvili", "display": "Sandro Mamukelashvili", "gp": 25, "min": 21.4, "pts": 8.7, "reb": 4.1, "ast": 1.4, "fg_pct": 43.7, "plus_minus": 3.2, "source_url": "https://www.nba.com/stats/player/1630572/"},
+        {"player_id": 1629012, "name": "Collin Sexton", "display": "Collin Sexton", "gp": 24, "min": 17.6, "pts": 10.2, "reb": 1.9, "ast": 2.3, "fg_pct": 44.6, "plus_minus": -1.2, "source_url": "https://www.nba.com/stats/player/1629012/"},
+        {"player_id": 1643721, "name": "Carson Cooper", "display": "Carson Cooper", "gp": 3, "min": 11.0, "pts": 3.0, "reb": 3.0, "ast": 2.0, "fg_pct": 50.0, "plus_minus": 1.7, "source_url": "https://www.nba.com/stats/player/1643721/"},
+        {"player_id": 1629020, "name": "Jarred Vanderbilt", "display": "Jarred Vanderbilt", "gp": 19, "min": 10.5, "pts": 1.5, "reb": 3.3, "ast": 0.8, "fg_pct": 73.7, "plus_minus": -0.4, "source_url": "https://www.nba.com/stats/player/1629020/"},
+        {"player_id": 1642876, "name": "Adou Thiero", "display": "Adou Thiero", "gp": 10, "min": 8.0, "pts": 1.5, "reb": 1.5, "ast": 0.7, "fg_pct": 33.3, "plus_minus": -1.1, "source_url": "https://www.nba.com/stats/player/1642876/"},
+        {"player_id": 1642355, "name": "Bronny James", "display": "Bronny James", "gp": 7, "min": 2.7, "pts": 1.1, "reb": null, "ast": null, "fg_pct": null, "plus_minus": null, "source_url": "https://www.nba.com/stats/player/1642355/"}
+      ]
+    },
+    "MIN": {
+      "team_id": 1610612750,
+      "name": "Minnesota Timberwolves",
+      "source_url": "https://www.nba.com/stats/players/traditional?TeamID=1610612750",
+      "players": [
+        {"player_id": 1630183, "name": "Jaden McDaniels", "display": "Jaden McDaniels", "gp": 26, "min": 33.9, "pts": 17.3, "reb": 6.7, "ast": 4.0, "fg_pct": 53.1, "plus_minus": 7.5, "source_url": "https://www.nba.com/stats/player/1630183/"},
+        {"player_id": 1630162, "name": "Anthony Edwards", "display": "Anthony Edwards", "gp": 4, "min": 33.7, "pts": 33.3, "reb": 4.8, "ast": 3.5, "fg_pct": 48.1, "plus_minus": 16.0, "source_url": "https://www.nba.com/stats/player/1630162/"},
+        {"player_id": 1630245, "name": "Ayo Dosunmu", "display": "Ayo Dosunmu", "gp": 27, "min": 32.8, "pts": 18.2, "reb": 4.1, "ast": 3.6, "fg_pct": 50.3, "plus_minus": 7.1, "source_url": "https://www.nba.com/stats/player/1630245/"},
+        {"player_id": 1630228, "name": "Jonathan Kuminga", "display": "Jonathan Kuminga", "gp": 26, "min": 31.9, "pts": 14.0, "reb": 5.5, "ast": 2.7, "fg_pct": 43.9, "plus_minus": 6.4, "source_url": "https://www.nba.com/stats/player/1630228/"},
+        {"player_id": 203497, "name": "Rudy Gobert", "display": "Rudy Gobert", "gp": 25, "min": 30.3, "pts": 8.8, "reb": 10.2, "ast": 2.0, "fg_pct": 51.6, "plus_minus": 4.4, "source_url": "https://www.nba.com/stats/player/203497/"},
+        {"player_id": 1630163, "name": "LaMelo Ball", "display": "LaMelo Ball", "gp": 20, "min": 28.5, "pts": 17.9, "reb": 4.4, "ast": 5.8, "fg_pct": 41.6, "plus_minus": 7.5, "source_url": "https://www.nba.com/stats/player/1630163/"},
+        {"player_id": 1630545, "name": "Terrence Shannon Jr", "display": "Terrence Shannon Jr", "gp": 22, "min": 24.8, "pts": 13.6, "reb": 3.0, "ast": 3.0, "fg_pct": 47.5, "plus_minus": 1.1, "source_url": "https://www.nba.com/stats/player/1630545/"},
+        {"player_id": 1626168, "name": "Trey Lyles", "display": "Trey Lyles", "gp": 27, "min": 20.6, "pts": 7.1, "reb": 4.7, "ast": 1.1, "fg_pct": 45.3, "plus_minus": 4.2, "source_url": "https://www.nba.com/stats/player/1626168/"},
+        {"player_id": 1630538, "name": "Bones Hyland", "display": "Bones Hyland", "gp": 27, "min": 17.8, "pts": 12.9, "reb": 2.3, "ast": 3.4, "fg_pct": 46.9, "plus_minus": 1.9, "source_url": "https://www.nba.com/stats/player/1630538/"},
+        {"player_id": 1642866, "name": "Joan Beringer", "display": "Joan Beringer", "gp": 25, "min": 17.5, "pts": 5.3, "reb": 6.2, "ast": 0.6, "fg_pct": 63.2, "plus_minus": 3.8, "source_url": "https://www.nba.com/stats/player/1642866/"},
+        {"player_id": 1641740, "name": "Jaylen Clark", "display": "Jaylen Clark", "gp": 12, "min": 13.6, "pts": 4.5, "reb": 2.1, "ast": 0.8, "fg_pct": 41.9, "plus_minus": 2.9, "source_url": "https://www.nba.com/stats/player/1641740/"},
+        {"player_id": 1642389, "name": "Zyon Pullin", "display": "Zyon Pullin", "gp": 12, "min": 10.9, "pts": 6.0, "reb": 1.4, "ast": 1.4, "fg_pct": 63.2, "plus_minus": 2.8, "source_url": "https://www.nba.com/stats/player/1642389/"},
+        {"player_id": 1641780, "name": "Johni Broome", "display": "Johni Broome", "gp": 4, "min": 7.8, "pts": 1.8, "reb": 2.3, "ast": 0.0, "fg_pct": 50.0, "plus_minus": 4.8, "source_url": "https://www.nba.com/stats/player/1641780/"}
+      ]
+    },
+    "ORL": {
+      "team_id": 1610612753,
+      "name": "Orlando Magic",
+      "source_url": "https://www.nba.com/stats/players/traditional?TeamID=1610612753",
+      "players": [
+        {"player_id": 1630532, "name": "Franz Wagner", "display": "Franz Wagner", "gp": 23, "min": 35.6, "pts": 24.7, "reb": 6.7, "ast": 7.7, "fg_pct": 47.6, "plus_minus": 2.3, "source_url": "https://www.nba.com/stats/player/1630532/"},
+        {"player_id": 1630217, "name": "Desmond Bane", "display": "Desmond Bane", "gp": 23, "min": 34.2, "pts": 18.8, "reb": 3.6, "ast": 3.0, "fg_pct": 43.3, "plus_minus": 1.7, "source_url": "https://www.nba.com/stats/player/1630217/"},
+        {"player_id": 1631094, "name": "Paolo Banchero", "display": "Paolo Banchero", "gp": 2, "min": 33.8, "pts": 24.5, "reb": 6.5, "ast": 7.5, "fg_pct": 69.6, "plus_minus": -10.0, "source_url": "https://www.nba.com/stats/player/1631094/"},
+        {"player_id": 1628976, "name": "Wendell Carter Jr.", "display": "Wendell Carter Jr.", "gp": 24, "min": 31.9, "pts": 12.2, "reb": 8.8, "ast": 1.5, "fg_pct": 55.6, "plus_minus": 1.1, "source_url": "https://www.nba.com/stats/player/1628976/"},
+        {"player_id": 1641710, "name": "Anthony Black", "display": "Anthony Black", "gp": 20, "min": 31.2, "pts": 14.1, "reb": 5.2, "ast": 5.4, "fg_pct": 44.4, "plus_minus": 0.1, "source_url": "https://www.nba.com/stats/player/1641710/"},
+        {"player_id": 1641783, "name": "Tristan da Silva", "display": "Tristan da Silva", "gp": 22, "min": 29.9, "pts": 14.5, "reb": 3.7, "ast": 1.6, "fg_pct": 48.5, "plus_minus": 1.4, "source_url": "https://www.nba.com/stats/player/1641783/"},
+        {"player_id": 1630591, "name": "Jalen Suggs", "display": "Jalen Suggs", "gp": 16, "min": 28.3, "pts": 10.5, "reb": 5.6, "ast": 4.6, "fg_pct": 38.6, "plus_minus": 1.3, "source_url": "https://www.nba.com/stats/player/1630591/"},
+        {"player_id": 1629048, "name": "Goga Bitadze", "display": "Goga Bitadze", "gp": 22, "min": 17.4, "pts": 5.4, "reb": 5.4, "ast": 1.0, "fg_pct": 63.6, "plus_minus": 3.0, "source_url": "https://www.nba.com/stats/player/1629048/"},
+        {"player_id": 1629645, "name": "Kevin Porter Jr.", "display": "Kevin Porter Jr.", "gp": 5, "min": 17.3, "pts": 10.6, "reb": 4.0, "ast": 2.0, "fg_pct": 47.1, "plus_minus": 6.0, "source_url": "https://www.nba.com/stats/player/1629645/"},
+        {"player_id": 1642859, "name": "Jase Richardson", "display": "Jase Richardson", "gp": 17, "min": 15.2, "pts": 4.4, "reb": 1.3, "ast": 1.6, "fg_pct": 34.9, "plus_minus": -1.8, "source_url": "https://www.nba.com/stats/player/1642859/"},
+        {"player_id": 1628975, "name": "Jevon Carter", "display": "Jevon Carter", "gp": 19, "min": 13.1, "pts": 4.6, "reb": 1.1, "ast": 1.5, "fg_pct": 40.0, "plus_minus": -0.5, "source_url": "https://www.nba.com/stats/player/1628975/"},
+        {"player_id": 1631288, "name": "Jamal Cain", "display": "Jamal Cain", "gp": 19, "min": 12.8, "pts": 4.1, "reb": 2.3, "ast": 0.3, "fg_pct": 39.4, "plus_minus": -3.9, "source_url": "https://www.nba.com/stats/player/1631288/"},
+        {"player_id": 202696, "name": "Nikola Vucevic", "display": "Nikola Vučević", "gp": 21, "min": 12.5, "pts": 3.8, "reb": 3.6, "ast": 1.1, "fg_pct": 37.0, "plus_minus": -2.8, "source_url": "https://www.nba.com/stats/player/202696/"}
+      ]
+    }
+  }
+}

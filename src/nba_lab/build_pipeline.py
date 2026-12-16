@@ -236,6 +236,34 @@ def build_all(root_dir: Path, *, max_age_hours: float | None = None, seal_timest
             "pro_canvas_url": "https://pro.kalshi.com/canvas",
         },
     }
+    # Preserve/merge the live-capture summary (written by scripts/merge_live_capture.py from
+    # pipeline/live_capture.py output) so a pipeline rebuild never drops it.
+    live_capture_path = data_dir / "live-capture" / "site_refresh.json"
+    if live_capture_path.is_file():
+        try:
+            refresh = load_json(live_capture_path)
+            topics = refresh.get("topics") or {}
+            site_bundle["live_capture"] = {
+                "generated_at_utc": refresh.get("generated_at_utc"),
+                "capture_status_url": "data/live-capture/capture_status.json",
+                "desk_snapshot_url": "data/live-capture/desk_snapshot.json",
+                "price_history_url": "data/live-capture/kalshi_price_history.json",
+                "orderbooks_url": "data/live-capture/kalshi_orderbooks.json",
+                "injury_url": "data/live-capture/nba_injury_latest.json",
+                "kpis": refresh.get("kpis") or {},
+                "gates": refresh.get("gates") or {},
+                "errors": refresh.get("errors") or [],
+                "topics": {k: {"label": v.get("label"), "count": v.get("count")} for k, v in topics.items()},
+                "markets": (refresh.get("markets") or [])[:30],
+                "settled": (refresh.get("settled") or [])[:20],
+                "price_history": (refresh.get("price_history") or [])[:12],
+                "flow_events": (refresh.get("flow_events") or [])[:40],
+                "scoreboard": (refresh.get("scoreboard") or [])[:16],
+                "injury": refresh.get("injury") or {},
+                "note": "Live capture from official endpoints (Kalshi DEMO public REST, ESPN scoreboard, NBA injury PDF).",
+            }
+        except Exception:
+            pass  # summary is optional; never block the provenance-gated build on it
     (data_dir / "site_bundle.json").write_text(json.dumps(site_bundle, indent=2) + "\n", encoding="utf-8")
 
     # 9. Checksum manifest of data/ directory

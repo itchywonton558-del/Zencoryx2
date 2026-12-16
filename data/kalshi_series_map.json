@@ -1,1 +1,727 @@
-{"series_tickers": [], "note": "Map Kalshi NBA series tickers here once verified from the demo API catalog (GET /series). Empty = no market mapping claimed."}
+{
+  "dataset": "kalshi_demo_nba_market_map",
+  "season": "2026-27",
+  "series_ticker": "KXNBAGAME",
+  "series_tickers": [
+    "KXNBAGAME"
+  ],
+  "retrieved_at": "2026-12-16T07:49:34.294478+00:00",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=50",
+  "schedule_join": {
+    "file": "data/schedule_rolling_slate.json",
+    "source_url": "https://www.nba.com/schedule",
+    "retrieved_at_utc": "2026-12-16T06:50:00Z",
+    "method": "join on (date, away, home); set equality asserted; every row carries the official NBA game URL"
+  },
+  "market_ticker_verification": {
+    "pattern": "<event_ticker>-<TEAM3>",
+    "verified_against": "GET https://external-api.demo.kalshi.co/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16SACOKC on 2026-12-16",
+    "per_ticker_runtime_check": "each poll records ok=true/false per ticker; trader only uses ok=true markets"
+  },
+  "window": "2026-12-15 to 2026-12-19 (open, joinable events)",
+  "events": [
+    {
+      "event_ticker": "KXNBAGAME-26DEC15DENPOR",
+      "date": "2026-12-15",
+      "away": "DEN",
+      "home": "POR",
+      "nba_source_url": "https://www.nba.com/game/den-vs-por-0022600367",
+      "nba_game_id": "0022600367",
+      "nba_status_at_mapping": "IN_PROGRESS",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC15DENPOR-DEN",
+          "team": "DEN",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC15DENPOR-POR",
+          "team": "POR",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16CLEORL",
+      "date": "2026-12-16",
+      "away": "CLE",
+      "home": "ORL",
+      "nba_source_url": "https://www.nba.com/game/cle-vs-orl-0022600372",
+      "nba_game_id": "0022600372",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
+          "team": "CLE",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16CLEORL-ORL",
+          "team": "ORL",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16GSWIND",
+      "date": "2026-12-16",
+      "away": "GSW",
+      "home": "IND",
+      "nba_source_url": "https://www.nba.com/game/gsw-vs-ind-0022600371",
+      "nba_game_id": "0022600371",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+          "team": "GSW",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16GSWIND-IND",
+          "team": "IND",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16LACCHA",
+      "date": "2026-12-16",
+      "away": "LAC",
+      "home": "CHA",
+      "nba_source_url": "https://www.nba.com/game/lac-vs-cha-0022600369",
+      "nba_game_id": "0022600369",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16LACCHA-LAC",
+          "team": "LAC",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16LACCHA-CHA",
+          "team": "CHA",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16PHXDET",
+      "date": "2026-12-16",
+      "away": "PHX",
+      "home": "DET",
+      "nba_source_url": "https://www.nba.com/game/phx-vs-det-0022600370",
+      "nba_game_id": "0022600370",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16PHXDET-PHX",
+          "team": "PHX",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16PHXDET-DET",
+          "team": "DET",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16WASBOS",
+      "date": "2026-12-16",
+      "away": "WAS",
+      "home": "BOS",
+      "nba_source_url": "https://www.nba.com/game/was-vs-bos-0022600368",
+      "nba_game_id": "0022600368",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16WASBOS-WAS",
+          "team": "WAS",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16WASBOS-BOS",
+          "team": "BOS",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16DALBKN",
+      "date": "2026-12-16",
+      "away": "DAL",
+      "home": "BKN",
+      "nba_source_url": "https://www.nba.com/game/dal-vs-bkn-0022600373",
+      "nba_game_id": "0022600373",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16DALBKN-DAL",
+          "team": "DAL",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16DALBKN-BKN",
+          "team": "BKN",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+      "date": "2026-12-16",
+      "away": "SAS",
+      "home": "TOR",
+      "nba_source_url": "https://www.nba.com/game/sas-vs-tor-0022600374",
+      "nba_game_id": "0022600374",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16SASTOR-SAS",
+          "team": "SAS",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
+          "team": "TOR",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16MIAMEM",
+      "date": "2026-12-16",
+      "away": "MIA",
+      "home": "MEM",
+      "nba_source_url": "https://www.nba.com/game/mia-vs-mem-0022600376",
+      "nba_game_id": "0022600376",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16MIAMEM-MIA",
+          "team": "MIA",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM",
+          "team": "MEM",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16NYKNOP",
+      "date": "2026-12-16",
+      "away": "NYK",
+      "home": "NOP",
+      "nba_source_url": "https://www.nba.com/game/nyk-vs-nop-0022600377",
+      "nba_game_id": "0022600377",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16NYKNOP-NYK",
+          "team": "NYK",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16NYKNOP-NOP",
+          "team": "NOP",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16SACOKC",
+      "date": "2026-12-16",
+      "away": "SAC",
+      "home": "OKC",
+      "nba_source_url": "https://www.nba.com/game/sac-vs-okc-0022600378",
+      "nba_game_id": "0022600378",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16SACOKC-SAC",
+          "team": "SAC",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
+          "team": "OKC",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16UTACHI",
+      "date": "2026-12-16",
+      "away": "UTA",
+      "home": "CHI",
+      "nba_source_url": "https://www.nba.com/game/uta-vs-chi-0022600375",
+      "nba_game_id": "0022600375",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16UTACHI-UTA",
+          "team": "UTA",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16UTACHI-CHI",
+          "team": "CHI",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16MILHOU",
+      "date": "2026-12-16",
+      "away": "MIL",
+      "home": "HOU",
+      "nba_source_url": "https://www.nba.com/game/mil-vs-hou-0022600379",
+      "nba_game_id": "0022600379",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16MILHOU-MIL",
+          "team": "MIL",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16MILHOU-HOU",
+          "team": "HOU",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16LALMIN",
+      "date": "2026-12-16",
+      "away": "LAL",
+      "home": "MIN",
+      "nba_source_url": "https://www.nba.com/game/lal-vs-min-0022600380",
+      "nba_game_id": "0022600380",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC16LALMIN-LAL",
+          "team": "LAL",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16LALMIN-MIN",
+          "team": "MIN",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18GSWTOR",
+      "date": "2026-12-18",
+      "away": "GSW",
+      "home": "TOR",
+      "nba_source_url": "https://www.nba.com/game/gsw-vs-tor-0022600390",
+      "nba_game_id": "0022600390",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18GSWTOR-GSW",
+          "team": "GSW",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18GSWTOR-TOR",
+          "team": "TOR",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18NYKWAS",
+      "date": "2026-12-18",
+      "away": "NYK",
+      "home": "WAS",
+      "nba_source_url": "https://www.nba.com/game/nyk-vs-was-0022600386",
+      "nba_game_id": "0022600386",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18NYKWAS-NYK",
+          "team": "NYK",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18NYKWAS-WAS",
+          "team": "WAS",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18OKCCHA",
+      "date": "2026-12-18",
+      "away": "OKC",
+      "home": "CHA",
+      "nba_source_url": "https://www.nba.com/game/okc-vs-cha-0022600384",
+      "nba_game_id": "0022600384",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18OKCCHA-OKC",
+          "team": "OKC",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18OKCCHA-CHA",
+          "team": "CHA",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18CLEDET",
+      "date": "2026-12-18",
+      "away": "CLE",
+      "home": "DET",
+      "nba_source_url": "https://www.nba.com/game/cle-vs-det-0022600389",
+      "nba_game_id": "0022600389",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18CLEDET-CLE",
+          "team": "CLE",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18CLEDET-DET",
+          "team": "DET",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18ORLBKN",
+      "date": "2026-12-18",
+      "away": "ORL",
+      "home": "BKN",
+      "nba_source_url": "https://www.nba.com/game/orl-vs-bkn-0022600388",
+      "nba_game_id": "0022600388",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18ORLBKN-ORL",
+          "team": "ORL",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18ORLBKN-BKN",
+          "team": "BKN",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18UTABOS",
+      "date": "2026-12-18",
+      "away": "UTA",
+      "home": "BOS",
+      "nba_source_url": "https://www.nba.com/game/uta-vs-bos-0022600387",
+      "nba_game_id": "0022600387",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18UTABOS-UTA",
+          "team": "UTA",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18UTABOS-BOS",
+          "team": "BOS",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18CHISAS",
+      "date": "2026-12-18",
+      "away": "CHI",
+      "home": "SAS",
+      "nba_source_url": "https://www.nba.com/game/chi-vs-sas-0022600395",
+      "nba_game_id": "0022600395",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18CHISAS-CHI",
+          "team": "CHI",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18CHISAS-SAS",
+          "team": "SAS",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18HOUMEM",
+      "date": "2026-12-18",
+      "away": "HOU",
+      "home": "MEM",
+      "nba_source_url": "https://www.nba.com/game/hou-vs-mem-0022600391",
+      "nba_game_id": "0022600391",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18HOUMEM-HOU",
+          "team": "HOU",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18HOUMEM-MEM",
+          "team": "MEM",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18LACMIA",
+      "date": "2026-12-18",
+      "away": "LAC",
+      "home": "MIA",
+      "nba_source_url": "https://www.nba.com/game/lac-vs-mia-0022600385",
+      "nba_game_id": "0022600385",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18LACMIA-LAC",
+          "team": "LAC",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18LACMIA-MIA",
+          "team": "MIA",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18LALMIN",
+      "date": "2026-12-18",
+      "away": "LAL",
+      "home": "MIN",
+      "nba_source_url": "https://www.nba.com/game/lal-vs-min-0022600393",
+      "nba_game_id": "0022600393",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
+          "team": "LAL",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18LALMIN-MIN",
+          "team": "MIN",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18PHXMIL",
+      "date": "2026-12-18",
+      "away": "PHX",
+      "home": "MIL",
+      "nba_source_url": "https://www.nba.com/game/phx-vs-mil-0022600392",
+      "nba_game_id": "0022600392",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18PHXMIL-PHX",
+          "team": "PHX",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18PHXMIL-MIL",
+          "team": "MIL",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC18SACNOP",
+      "date": "2026-12-18",
+      "away": "SAC",
+      "home": "NOP",
+      "nba_source_url": "https://www.nba.com/game/sac-vs-nop-0022600394",
+      "nba_game_id": "0022600394",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC18SACNOP-SAC",
+          "team": "SAC",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC18SACNOP-NOP",
+          "team": "NOP",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC19PORCHA",
+      "date": "2026-12-19",
+      "away": "POR",
+      "home": "CHA",
+      "nba_source_url": "https://www.nba.com/game/por-vs-cha-0022600396",
+      "nba_game_id": "0022600396",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "team": "POR",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
+          "team": "CHA",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC19ORLATL",
+      "date": "2026-12-19",
+      "away": "ORL",
+      "home": "ATL",
+      "nba_source_url": "https://www.nba.com/game/orl-vs-atl-0022600397",
+      "nba_game_id": "0022600397",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC19ORLATL-ORL",
+          "team": "ORL",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19ORLATL-ATL",
+          "team": "ATL",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC19CHIDAL",
+      "date": "2026-12-19",
+      "away": "CHI",
+      "home": "DAL",
+      "nba_source_url": "https://www.nba.com/game/chi-vs-dal-0022600398",
+      "nba_game_id": "0022600398",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC19CHIDAL-CHI",
+          "team": "CHI",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19CHIDAL-DAL",
+          "team": "DAL",
+          "role": "home"
+        }
+      ]
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC19LALDEN",
+      "date": "2026-12-19",
+      "away": "LAL",
+      "home": "DEN",
+      "nba_source_url": "https://www.nba.com/game/lal-vs-den-0022600399",
+      "nba_game_id": "0022600399",
+      "nba_status_at_mapping": "SCHEDULED",
+      "markets": [
+        {
+          "ticker": "KXNBAGAME-26DEC19LALDEN-LAL",
+          "team": "LAL",
+          "role": "away"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19LALDEN-DEN",
+          "team": "DEN",
+          "role": "home"
+        }
+      ]
+    }
+  ],
+  "tickers": [
+    "KXNBAGAME-26DEC15DENPOR-DEN",
+    "KXNBAGAME-26DEC15DENPOR-POR",
+    "KXNBAGAME-26DEC16CLEORL-CLE",
+    "KXNBAGAME-26DEC16CLEORL-ORL",
+    "KXNBAGAME-26DEC16GSWIND-GSW",
+    "KXNBAGAME-26DEC16GSWIND-IND",
+    "KXNBAGAME-26DEC16LACCHA-LAC",
+    "KXNBAGAME-26DEC16LACCHA-CHA",
+    "KXNBAGAME-26DEC16PHXDET-PHX",
+    "KXNBAGAME-26DEC16PHXDET-DET",
+    "KXNBAGAME-26DEC16WASBOS-WAS",
+    "KXNBAGAME-26DEC16WASBOS-BOS",
+    "KXNBAGAME-26DEC16DALBKN-DAL",
+    "KXNBAGAME-26DEC16DALBKN-BKN",
+    "KXNBAGAME-26DEC16SASTOR-SAS",
+    "KXNBAGAME-26DEC16SASTOR-TOR",
+    "KXNBAGAME-26DEC16MIAMEM-MIA",
+    "KXNBAGAME-26DEC16MIAMEM-MEM",
+    "KXNBAGAME-26DEC16NYKNOP-NYK",
+    "KXNBAGAME-26DEC16NYKNOP-NOP",
+    "KXNBAGAME-26DEC16SACOKC-SAC",
+    "KXNBAGAME-26DEC16SACOKC-OKC",
+    "KXNBAGAME-26DEC16UTACHI-UTA",
+    "KXNBAGAME-26DEC16UTACHI-CHI",
+    "KXNBAGAME-26DEC16MILHOU-MIL",
+    "KXNBAGAME-26DEC16MILHOU-HOU",
+    "KXNBAGAME-26DEC16LALMIN-LAL",
+    "KXNBAGAME-26DEC16LALMIN-MIN",
+    "KXNBAGAME-26DEC18GSWTOR-GSW",
+    "KXNBAGAME-26DEC18GSWTOR-TOR",
+    "KXNBAGAME-26DEC18NYKWAS-NYK",
+    "KXNBAGAME-26DEC18NYKWAS-WAS",
+    "KXNBAGAME-26DEC18OKCCHA-OKC",
+    "KXNBAGAME-26DEC18OKCCHA-CHA",
+    "KXNBAGAME-26DEC18CLEDET-CLE",
+    "KXNBAGAME-26DEC18CLEDET-DET",
+    "KXNBAGAME-26DEC18ORLBKN-ORL",
+    "KXNBAGAME-26DEC18ORLBKN-BKN",
+    "KXNBAGAME-26DEC18UTABOS-UTA",
+    "KXNBAGAME-26DEC18UTABOS-BOS",
+    "KXNBAGAME-26DEC18CHISAS-CHI",
+    "KXNBAGAME-26DEC18CHISAS-SAS",
+    "KXNBAGAME-26DEC18HOUMEM-HOU",
+    "KXNBAGAME-26DEC18HOUMEM-MEM",
+    "KXNBAGAME-26DEC18LACMIA-LAC",
+    "KXNBAGAME-26DEC18LACMIA-MIA",
+    "KXNBAGAME-26DEC18LALMIN-LAL",
+    "KXNBAGAME-26DEC18LALMIN-MIN",
+    "KXNBAGAME-26DEC18PHXMIL-PHX",
+    "KXNBAGAME-26DEC18PHXMIL-MIL",
+    "KXNBAGAME-26DEC18SACNOP-SAC",
+    "KXNBAGAME-26DEC18SACNOP-NOP",
+    "KXNBAGAME-26DEC19PORCHA-POR",
+    "KXNBAGAME-26DEC19PORCHA-CHA",
+    "KXNBAGAME-26DEC19ORLATL-ORL",
+    "KXNBAGAME-26DEC19ORLATL-ATL",
+    "KXNBAGAME-26DEC19CHIDAL-CHI",
+    "KXNBAGAME-26DEC19CHIDAL-DAL",
+    "KXNBAGAME-26DEC19LALDEN-LAL",
+    "KXNBAGAME-26DEC19LALDEN-DEN"
+  ],
+  "skipped_events": [
+    {
+      "event_ticker": "KXNBAGAME-26DEC20INDLAC",
+      "reason": "no official schedule join"
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC21PHICHA",
+      "reason": "no official schedule join"
+    }
+  ],
+  "note": "Rebuilt by src/shadow_trader.py --build-map on the scheduled job; join failures are listed, never guessed."
+}

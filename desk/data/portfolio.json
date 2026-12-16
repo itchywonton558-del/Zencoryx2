@@ -1,21 +1,64 @@
 {
   "environment": "demo",
-  "mode": "paper",
-  "status": "ok",
-  "reason": null,
+  "mode": "simulation",
+  "status": "simulation",
+  "reason": "no demo credentials: KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY must be set (repository secrets in Actions); simulated fills are labelled and never pooled with demo fills",
   "starting_cash_cents": 100000,
   "cash_cents": 100000,
   "positions": {},
   "trades": [],
-  "equity_curve": [],
+  "equity_curve": [
+    {
+      "ts": "2026-12-16T07:09:45Z",
+      "cash_cents": 100000,
+      "positions_value_cents": 0.0,
+      "equity_cents": 100000.0,
+      "open_positions": 0
+    },
+    {
+      "ts": "2026-12-16T07:21:18Z",
+      "cash_cents": 100000,
+      "positions_value_cents": 0.0,
+      "equity_cents": 100000.0,
+      "open_positions": 0
+    },
+    {
+      "ts": "2026-12-16T07:28:35Z",
+      "cash_cents": 100000,
+      "positions_value_cents": 0.0,
+      "equity_cents": 100000.0,
+      "open_positions": 0
+    },
+    {
+      "ts": "2026-12-16T07:36:15Z",
+      "cash_cents": 100000,
+      "positions_value_cents": 0.0,
+      "equity_cents": 100000.0,
+      "open_positions": 0
+    },
+    {
+      "ts": "2026-12-16T07:42:31Z",
+      "cash_cents": 100000,
+      "positions_value_cents": 0.0,
+      "equity_cents": 100000.0,
+      "open_positions": 0
+    },
+    {
+      "ts": "2026-12-16T07:48:48Z",
+      "cash_cents": 100000,
+      "positions_value_cents": 0.0,
+      "equity_cents": 100000.0,
+      "open_positions": 0
+    }
+  ],
   "realized_pnl_cents": 0.0,
   "fees_paid_cents": 0.0,
   "created_at": "2026-12-16T06:52:50Z",
-  "updated_at": "2026-12-16T06:52:50Z",
+  "updated_at": "2026-12-16T07:48:48Z",
   "performance": {
-    "mode": "paper",
-    "status": "ok",
-    "reason": null,
+    "mode": "simulation",
+    "status": "simulation",
+    "reason": "no demo credentials: KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY must be set (repository secrets in Actions); simulated fills are labelled and never pooled with demo fills",
     "cash_cents": 100000,
     "starting_cash_cents": 100000,
     "realized_pnl_cents": 0,
@@ -26,7 +69,14 @@
     "hit_rate": null,
     "by_strategy": {},
     "by_execution": {},
-    "equity_curve": [],
+    "equity_curve": [
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0
+    ],
     "note": "Headline results count demo-account fills and simulated fills separately; they are never pooled. A simulated fill is priced at a recorded quote, not at an imagined one."
   },
   "generated_at": "2026-12-16T06:52:50Z"

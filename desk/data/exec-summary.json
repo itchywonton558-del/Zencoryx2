@@ -49,7 +49,7 @@
     },
     {
       "label": "Feeds with a stored hash",
-      "value": 2
+      "value": 4
     },
     {
       "label": "Verified official finals stored",
@@ -61,11 +61,11 @@
     },
     {
       "label": "Live NBA markets tracked",
-      "value": 2
+      "value": 261
     },
     {
       "label": "Pre-registered strategies",
-      "value": 0
+      "value": 6
     },
     {
       "label": "Sealed ledger entries",
@@ -80,24 +80,16 @@
     "projection": {
       "enabled": false,
       "blocked_by": [
-        "freshness:kalshi markets",
-        "freshness:nba scoreboard",
-        "provenance:nba schedule",
-        "freshness:nba schedule",
-        "provenance:nba injury report",
-        "freshness:nba injury report"
+        "provenance:nba scoreboard",
+        "provenance:nba schedule"
       ],
       "rule": "estimates with provenance; no orders, no picks"
     },
     "bet": {
       "enabled": false,
       "blocked_by": [
-        "freshness:kalshi markets",
-        "freshness:nba scoreboard",
+        "provenance:nba scoreboard",
         "provenance:nba schedule",
-        "freshness:nba schedule",
-        "provenance:nba injury report",
-        "freshness:nba injury report",
         "source:team-stats",
         "credentials:kalshi",
         "reconciliation",
@@ -108,5 +100,5 @@
     },
     "trading_mode": "disabled"
   },
-  "generated_at": "2026-12-16T06:56:14Z"
+  "generated_at": "2026-12-16T07:48:48Z"
 }

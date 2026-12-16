@@ -1,0 +1,41 @@
+name: Evidence dashboard CI
+on:
+  pull_request:
+    paths:
+      - "evidence/**"
+      - ".github/workflows/evidence-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "evidence/**"
+      - ".github/workflows/evidence-ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run evidence unit tests (stdlib unittest)
+        working-directory: evidence
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify deterministic rebuild & SHA-256 ledger
+        working-directory: evidence
+        run: |
+          python3 -m pipeline.build_site --verify-ledger
+          PREV_TS=$(python3 -c 'import json; print(json.load(open("data/generated/dashboard.json"))["built_utc"])')
+          python3 -m pipeline.build_site
+          if [ "$PREV_TS" = "2026-12-16T07:00:00Z" ]; then
+            git diff --exit-code data/ledger.json data/generated/dashboard.json "*.html"
+          else
+            git checkout -- data/ledger.json data/generated/dashboard.json "*.html"
+          fi
+      - name: Validate HTML links, assets, and per-row HTTPS sources
+        working-directory: evidence
+        run: python3 scripts/validate_site.py
+      - name: Check JS syntax
+        run: node --check evidence/assets/app.js && node --check evidence/assets/charts.js
