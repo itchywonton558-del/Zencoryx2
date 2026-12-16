@@ -684,6 +684,12 @@ def self_test_order() -> int:
                and m.get("result") not in ("yes", "no")]
     if not markets:
         print("self-test: no open KXNBAGAME market in snapshot; skipping")
+        os.makedirs(OUT_DIR, exist_ok=True)
+        with open(st_path, "w", encoding="utf-8") as fh:
+            json.dump({"at": utcnow(), "skipped": True,
+                       "reason": "no open KXNBAGAME market in snapshot "
+                                 "(checked latest_snapshot.json)"},
+                      fh, indent=1)
         return 0
     m = markets[0]
     client = KalshiClient()

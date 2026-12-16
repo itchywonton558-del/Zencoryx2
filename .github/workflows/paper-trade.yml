@@ -8,11 +8,15 @@ name: paper-trade
 on:
   workflow_dispatch:
   schedule:
-    - cron: '37 */2 * * *'    # every 2 hours
+    # Twice per hour (offset from kalshi-sync :00/:20/:40 so snapshots are
+    # fresh): in-game KXNBAGAME prices move fast, H5/H6 need observation-level
+    # sampling to catch >= $0.10 jumps and depth shifts while games are live.
+    - cron: '13,43 * * * *'
   push:
     branches: ['main', 'arena/**', 'session-**']
     paths:
       - 'tools/paper_trade.py'
+      - 'tools/execute_trades.py'
       - '.github/workflows/paper-trade.yml'
 
 concurrency:
@@ -66,6 +70,11 @@ jobs:
         run: |
           set -o pipefail
           python tools/paper_trade.py --self-test-order 2>&1 | tee -a data/paper/last_run.log
+
+      - name: Sync live demo account + performance report
+        run: |
+          set -o pipefail
+          python tools/execute_trades.py --sync --report 2>&1 | tee -a data/paper/last_run.log
 
       - name: Verify ledger chain
         run: |
