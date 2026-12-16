@@ -1,5 +1,4 @@
 """Comprehensive Unit and Integration Test Suite for NBA Decision Lab and Kalshi System."""
-import pytest
 from src.arena_coordinates import ARENA_COORDINATES, calculate_travel_distance, haversine_miles
 from src.nba_pipeline import (
     OFFICIAL_TEAM_STATS,
