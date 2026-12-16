@@ -3,8 +3,11 @@
 | Task | Status | Owner | Scope |
 |---|---|---|---|
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
+| Comprehensive NBA line origination engine, Kalshi demo paper/simulated trading system, live interactive dashboard, tamper-evident ledger, rotation models, and connected apps audit | in progress | arena/d42f622d-zencoryx2 | all repository files |
 
 ## Session log
+
+- 2026-12-16 — Session `arena/d42f622d-zencoryx2` claimed comprehensive end-to-end implementation task. Scope covers NBA statistical pipelines, two independent line originators, rotation redistribution models, tamper-evident SHA-256 pre-tip ledger and settlement stamp, Kalshi Ed25519 demo trading integration and robust offline/sandbox trading simulation engine, interactive chart dashboard with timescale toggle (sec/min/hr) and depth liquidity visualization, price jump context alerts (>= $0.10 moves), parlay rho dependence engine, split projection vs gated bet surfaces, and connected tools audit log.
 
 - 2026-12-16 — Initial inspection: repository contained only a minimal README and no app, data, tests, or existing coordination board. No other task claims were present.
 - Security irregularity: a Kalshi demo private key was pasted into the request. It is not reproduced or used here. Revoke/rotate it in Kalshi before any use; treat it as compromised. Never commit private keys; configure secrets outside the repository.
