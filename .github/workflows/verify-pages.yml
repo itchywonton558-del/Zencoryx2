@@ -1,0 +1,54 @@
+name: Verify published Pages
+
+# The authoring sandbox cannot reach *.github.io, so the live site is verified from
+# a runner: fetch the real URLs and assert required markers. Any miss is emitted as
+# an API-readable ::error:: annotation and fails the job.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy static site to GitHub Pages"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the published pages
+        run: |
+          set -e
+          BASE="https://itchywonton558-del.github.io/Zencoryx2"
+          fail=0
+          check() {
+            url="$1"; marker="$2"
+            code=$(curl -sS -o /tmp/page.html -w '%{http_code}' --max-time 30 "$url" || echo 000)
+            if [ "$code" != "200" ]; then
+              echo "::error title=pages verify::$url returned HTTP $code"; fail=1; return
+            fi
+            if ! grep -q "$marker" /tmp/page.html; then
+              echo "::error title=pages verify::$url is 200 but missing marker '$marker'"; fail=1; return
+            fi
+            echo "OK  $url  ($(wc -c < /tmp/page.html) bytes)"
+          }
+          check "$BASE/" "NBA Decision Lab"
+          check "$BASE/origination/index.html" "NBA origination desk"
+          check "$BASE/origination/live.html" "Live board"
+          check "$BASE/origination/lines.html" "Lines"
+          check "$BASE/origination/picks.html" "Picks"
+          check "$BASE/origination/leaderboard.html" "Strategy competition"
+          check "$BASE/origination/portfolio.html" "Portfolio"
+          check "$BASE/origination/results.html" "Official results"
+          check "$BASE/origination/data.html" "Data"
+          check "$BASE/origination/questions.html" "Open questions"
+          check "$BASE/origination/suggestions.html" "Suggestions"
+          check "$BASE/origination/limitations.html" "Limitations"
+          check "$BASE/origination/review.html" "Flagged for review"
+          check "$BASE/origination/methods.html" "Methods"
+          check "$BASE/origination/data/history.json" "points"
+          check "$BASE/origination/style.css" "--accent"
+          test "$fail" = "0" || exit 1
+          echo "all published pages verified"
