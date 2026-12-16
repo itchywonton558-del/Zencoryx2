@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategy Lab · Zencoryx2 NBA Decision Lab</title>
+  <meta name="description" content="Strategy pre-registrations, 6-gate leaderboard, critique, and parlay rho calculator.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Zencoryx2 <span class="brand-sub">NBA Decision Lab</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a><a href="projection.html">Projection</a><a href="bet.html" class="nav-bet">Bet (0)</a><a href="markets.html">Markets</a><a href="injuries.html">Injuries</a><a href="strategy.html" class="active" aria-current="page">Strategy</a><a href="standings.html">Standings</a><a href="ledger.html">Ledger</a><a href="data.html">Data</a><a href="suggestions.html">Suggestions</a><a href="review.html" class="nav-review">Review</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <section class="hero">
+      <span class="badge badge-neutral">4 Frozen Pre-Registrations</span>
+      <span class="badge badge-amber">0 Qualified for Bet Surface</span>
+      <h1>Strategy Validation Lab &amp; Leaderboard</h1>
+      <p class="lead">Candidate hypotheses compete under identical, pre-registered, chronological walk-forward rules. Skill is separated from luck via bootstrap ROI confidence intervals, sign-flip permutation tests, Benjamini-Hochberg FDR multiple-testing adjustment, and a per-team luck z-score gate.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Strategy Competition Leaderboard</h2>
+        <span class="badge badge-red">All 4 Gated (N=0 OOS)</span>
+      </div>
+      <p class="card-sub">Blank metric cells (<code>—</code>) are intentional: no out-of-sample pre-tip bets have settled yet. We never publish backfilled or synthetic PnL on the leaderboard.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="num">#</th><th>Strategy (Pre-Reg Hash)</th><th>Type</th><th class="num">OOS N / Req</th><th class="num">Log-Loss</th><th class="num">Mkt LL</th><th class="num">Net ROI</th><th class="num">FDR q</th><th>6 Gates</th><th>Eligibility</th><th>Source</th></tr></thead>
+          <tbody><tr><td class="num">1</td><td><div class="cell-main">STRAT-001 · Dual-Estimator Possessions × PPP Market-Anchored Winner &amp; Totals</div><div class="cell-sub mono">sha256: 48cc8b7197b1427496…</div></td><td>single</td><td class="num">0 / 150</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="tag tag-green" title="G1_preregistered">G1</span> <span class="tag tag-red" title="G2_oos_sample_and_folds">G2</span> <span class="tag tag-red" title="G3_beats_market_logloss">G3</span> <span class="tag tag-red" title="G4_positive_roi_net_costs">G4</span> <span class="tag tag-red" title="G5_fdr_skill_vs_luck">G5</span> <span class="tag tag-red" title="G6_no_luck_band_leakage">G6</span><div class="cell-sub">1/6 passed</div></td><td><span class="tag tag-red">BLOCKED</span> <div class="cell-sub">GATED — INSUFFICIENT OOS (N=0)</div></td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Spec / Ref</a></td></tr><tr><td class="num">2</td><td><div class="cell-main">STRAT-002 · Schedule Fatigue &amp; Travel Asymmetry (B2B / 3-in-4 / Haversine)</div><div class="cell-sub mono">sha256: b0a1d3fbb16bf6acce…</div></td><td>single</td><td class="num">0 / 100</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="tag tag-green" title="G1_preregistered">G1</span> <span class="tag tag-red" title="G2_oos_sample_and_folds">G2</span> <span class="tag tag-red" title="G3_beats_market_logloss">G3</span> <span class="tag tag-red" title="G4_positive_roi_net_costs">G4</span> <span class="tag tag-red" title="G5_fdr_skill_vs_luck">G5</span> <span class="tag tag-red" title="G6_no_luck_band_leakage">G6</span><div class="cell-sub">1/6 passed</div></td><td><span class="tag tag-red">BLOCKED</span> <div class="cell-sub">GATED — INSUFFICIENT OOS (N=0)</div></td><td><a href="https://www.nba.com/schedule" target="_blank" rel="noopener noreferrer">Spec / Ref</a></td></tr><tr><td class="num">3</td><td><div class="cell-main">STRAT-003 · Injury-Report Diff &amp; Top-8 Minutes Redistribution</div><div class="cell-sub mono">sha256: 28fbfba5a8390319e5…</div></td><td>single</td><td class="num">0 / 100</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="tag tag-green" title="G1_preregistered">G1</span> <span class="tag tag-red" title="G2_oos_sample_and_folds">G2</span> <span class="tag tag-red" title="G3_beats_market_logloss">G3</span> <span class="tag tag-red" title="G4_positive_roi_net_costs">G4</span> <span class="tag tag-red" title="G5_fdr_skill_vs_luck">G5</span> <span class="tag tag-red" title="G6_no_luck_band_leakage">G6</span><div class="cell-sub">1/6 passed</div></td><td><span class="tag tag-red">BLOCKED</span> <div class="cell-sub">GATED — INSUFFICIENT OOS (N=0)</div></td><td><a href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener noreferrer">Spec / Ref</a></td></tr><tr><td class="num">4</td><td><div class="cell-main">STRAT-004 · Correlated Parlay &amp; Player-Prop Combo (Measured Rho Copula)</div><div class="cell-sub mono">sha256: dc9dcb2e9fd28d084e…</div></td><td>parlay</td><td class="num">0 / 150</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="tag tag-green" title="G1_preregistered">G1</span> <span class="tag tag-red" title="G2_oos_sample_and_folds">G2</span> <span class="tag tag-red" title="G3_beats_market_logloss">G3</span> <span class="tag tag-red" title="G4_positive_roi_net_costs">G4</span> <span class="tag tag-red" title="G5_fdr_skill_vs_luck">G5</span> <span class="tag tag-red" title="G6_no_luck_band_leakage">G6</span><div class="cell-sub">1/6 passed</div></td><td><span class="tag tag-red">BLOCKED</span> <div class="cell-sub">GATED — INSUFFICIENT OOS (N=0)</div></td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Spec / Ref</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Parlay Pricing: Measured &rho; (Gaussian Copula) vs Naive Product</h2>
+        <span class="badge badge-amber">Measured &rho;: Unverified (Blank)</span>
+      </div>
+      <p class="card-sub">Every parlay prints the Gaussian-copula joint probability <code>P(A &cap; B; &rho;)</code> (computed via Plackett's identity) directly next to the naive independence product <code>P(A) &times; P(B)</code>. Because <code>N=0</code> paired outcomes are archived yet, <strong>&rho; starts intentionally blank</strong> — enter an observed &rho; to test sensitivity.</p>
+      <div class="calc-grid">
+        <div class="field"><label for="calc-pa">Leg A Prob (0–1)</label><input id="calc-pa" class="input" type="number" step="0.01" min="0.01" max="0.99" value="0.58"></div>
+        <div class="field"><label for="calc-pb">Leg B Prob (0–1)</label><input id="calc-pb" class="input" type="number" step="0.01" min="0.01" max="0.99" value="0.52"></div>
+        <div class="field"><label for="calc-rho">Measured &rho; (-0.99 to 0.99)</label><input id="calc-rho" class="input" type="number" step="0.01" min="-0.99" max="0.99" placeholder="Blank — enter measured rho"></div>
+      </div>
+      <div class="calc-out">
+        <div><div class="kpi-label">Naive Product P(A)&times;P(B)</div><div id="calc-naive" class="kpi-value" style="font-size:20px;">30.16%</div></div>
+        <div><div class="kpi-label">Copula P(A &cap; B; &rho;)</div><div id="calc-copula" class="kpi-value" style="font-size:20px;">Enter measured rho</div></div>
+        <div><div class="kpi-label">Correlation Shift vs Naive</div><div id="calc-diff" class="kpi-value" style="font-size:20px;">Unmeasured</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Adversarial Critique &amp; Failure Modes</h2><span class="badge badge-neutral">Steelman Before Trading</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Strategy</th><th>Primary Failure Mode / Critique</th><th>Required Safeguard</th><th>Source</th></tr></thead>
+          <tbody><tr><td class="mono">STRAT-001</td><td class="cell-main">Dual-Estimator Poss×PPP + Anchor</td><td>Most robust baseline once calibrated, but currently has zero player-injury adjustment and uncalibrated sigma=12.0. Could be dominated by market mid (w_model → 0) on liquid sides.</td><td>Collect closing lines &amp; fit w_model by OOS log-loss; integrate top-8 minutes delta from STRAT-003.</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">STRAT-002</td><td class="cell-main">Schedule Fatigue &amp; Travel</td><td>Publicly visible B2B/3-in-4 spots are heavily priced in by Kalshi makers; apparent edge may vanish once late-scratched starters are conditioned on.</td><td>Require both injury reports submitted before entry; test incremental log-loss over closing line, not over 50/50.</td><td><a href="https://www.nba.com/schedule" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">STRAT-003</td><td class="cell-main">Injury-Diff Minutes Redistribution</td><td>Latency &amp; spread-widening risk: market makers widen and re-price within seconds of NBA/beat-writer news, before the 15-min official PDF publishes.</td><td>Evaluate strictly against post-announcement ask prices and real orderbook depth; never backtest against stale mids.</td><td><a href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">STRAT-004</td><td class="cell-main">Correlated Parlay / Prop Combo</td><td>Extreme overfitting hazard if rho is guessed or fit on small samples; combo fees/spreads compound across legs.</td><td>Require N &gt;= 200 paired historical outcomes, lower-CI positive EV, and always show naive P(A)*P(B) beside copula price.</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Source</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Zencoryx2</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
+      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

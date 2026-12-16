@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bet Surface (Gated) · Zencoryx2 NBA Decision Lab</title>
+  <meta name="description" content="Gated NBA bet release surface and Kalshi demo portfolio tracker.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Zencoryx2 <span class="brand-sub">NBA Decision Lab</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a><a href="projection.html">Projection</a><a href="bet.html" class="nav-bet active" aria-current="page">Bet (0)</a><a href="markets.html">Markets</a><a href="injuries.html">Injuries</a><a href="strategy.html">Strategy</a><a href="standings.html">Standings</a><a href="ledger.html">Ledger</a><a href="data.html">Data</a><a href="suggestions.html">Suggestions</a><a href="review.html" class="nav-review">Review</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <section class="hero">
+      <span class="badge badge-amber">Bet Surface · Gated</span>
+      <span class="badge badge-red">0 Eligible Picks Published</span>
+      <h1>Gated Bet Surface &amp; Demo Execution</h1>
+      <p class="lead">This page is strictly isolated from <a href="projection.html">Projection</a> (<code>surfaces.bet.picks</code> in JSON). A pick appears here <strong>only</strong> after its strategy clears every validation gate, its pre-registration hash is frozen, both teams' injury reports are submitted, and neither leaned-on team lies outside the 95% luck noise band.</p>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Active Bet Picks</div><div class="kpi-value">0</div><div class="kpi-sub">Blocked by validation gates</div></div>
+      <div class="kpi"><div class="kpi-label">Demo Account Cash</div><div class="kpi-value">—</div><div class="kpi-sub">Blank until rotated key is set in env</div></div>
+      <div class="kpi"><div class="kpi-label">Executed Demo Trades</div><div class="kpi-value">0</div><div class="kpi-sub">No fabricated fills or PnL</div></div>
+      <div class="kpi"><div class="kpi-label">Realized Net PnL</div><div class="kpi-value">—</div><div class="kpi-sub">Requires official NBA finals</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Published Picks — Dec 16, 2026</h2>
+        <span class="badge badge-neutral">surface: "bet"</span>
+      </div>
+      <div class="empty-state">
+        <strong>No gated bets emitted for 2026-12-16</strong>
+        <p style="margin:0; max-width:68ch; margin-inline:auto;">0 of 4 strategies pass all 6 validation gates (N=0 archived out-of-sample pre-tip closing-line observations; rotated Kalshi demo key not connected; B2B injury reports for CLE/SAS pending). Inspect un-bet research outputs on <a href="projection.html">projection.html</a> and gate details on <a href="strategy.html">strategy.html</a>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Release Gate Checklist</h2>
+        <span class="badge badge-red">1 / 7 Passing</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Gate</th><th>Requirement</th><th>Status</th><th>Current Evidence</th><th>Reference</th></tr></thead>
+          <tbody><tr><td class="mono">G1</td><td class="cell-main">Frozen Pre-Registration</td><td><span class="tag tag-green">PASS</span> <span class="cell-sub">PASS (4/4)</span></td><td>All 4 strategies frozen with canonical SHA-256 digests prior to first bet.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">G2</td><td class="cell-main">Chronological Walk-Forward OOS Sample</td><td><span class="tag tag-red">FAIL</span> <span class="cell-sub">FAIL (0/4)</span></td><td>Requires &gt;= 100–150 settled bets across &gt;= 5 chronological folds. Current archived OOS sample: N = 0.</td><td><a href="https://www.nba.com/schedule" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">G3</td><td class="cell-main">Beats Closing-Line Market Log-Loss</td><td><span class="tag tag-red">FAIL</span> <span class="cell-sub">FAIL (0/4)</span></td><td>Requires model OOS log-loss &lt; devigged Kalshi closing-line log-loss. Unmeasured until OOS archive builds.</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">G4</td><td class="cell-main">Positive Net ROI (Bootstrap 95% CI &gt; 0)</td><td><span class="tag tag-red">FAIL</span> <span class="cell-sub">FAIL (0/4)</span></td><td>Evaluated net of Kalshi fees, bid/ask spread, and orderbook slippage.</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">G5</td><td class="cell-main">Multiple-Testing FDR (q &lt;= 0.05)</td><td><span class="tag tag-red">FAIL</span> <span class="cell-sub">FAIL (0/4)</span></td><td>Benjamini-Hochberg adjustment across all tested strategies plus sign-flip permutation test.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">G6</td><td class="cell-main">No Luck-Band Leakage &amp; Clean Settlement</td><td><span class="tag tag-red">FAIL</span> <span class="cell-sub">FAIL (0/4)</span></td><td>Refuses strategies leaning on any team with |z| &gt; 1.96; settles solely on NBA.com game_status == 3.</td><td><a href="https://www.nba.com/standings" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td class="mono">G7</td><td class="cell-main">Rotated Demo Key &amp; Execution Opt-In</td><td><span class="tag tag-red">BLOCKED</span> <span class="cell-sub">BLOCKED</span></td><td>Exposed prompt key must be rotated; KALSHI_ALLOW_DEMO_ORDERS defaults to false.</td><td><a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener noreferrer">Source</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Paper / Demo Portfolio by Trade Category</h2>
+        <span class="badge badge-neutral">Kalshi Demo API v2</span>
+      </div>
+      <p class="card-sub">Execution is handled by <code>pipeline/kalshi_client.py</code> (<code>KalshiDemoClient</code> + local <code>PaperPortfolio</code>). Endpoints configured: <span class="mono">https://external-api.demo.kalshi.co/trade-api/v2</span> and <span class="mono">https://demo-api.kalshi.co/trade-api/v2</span>. Production order placement is hard-blocked.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th class="num">Open</th><th class="num">Settled</th><th class="num">Fees Paid</th><th class="num">Net PnL</th><th>Linked Strategies</th><th>Source</th></tr></thead>
+          <tbody><tr><td class="cell-main">Single Game (KXNBAGAME)</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td>STRAT-001, STRAT-002, STRAT-003 (all gated)</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Totals (KXNBATOTAL)</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td>STRAT-001 totals ladder (gated)</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Parlay (Multi-Leg)</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td>STRAT-004 — requires measured rho (N &gt;= 200 pairs)</td><td><a href="https://docs.kalshi.com/" target="_blank" rel="noopener noreferrer">Docs</a></td></tr><tr><td class="cell-main">Player Prop Combo</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td>STRAT-004 — requires full player logs + measured rho</td><td><a href="https://www.nba.com/stats/players/boxscores" target="_blank" rel="noopener noreferrer">Docs</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Zencoryx2</strong> · Evidence-first NBA research &amp; Kalshi demo tracking · Zero live wagering advice · Every table row links to its official source.</div>
+      <div>Snapshot reference: <span class="mono">2026-12-16T07:00:00Z</span> · <a href="review.html">Flagged for review</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2" target="_blank" rel="noopener noreferrer">GitHub repo</a></div>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
