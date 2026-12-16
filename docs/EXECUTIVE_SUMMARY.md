@@ -1,24 +1,101 @@
-# Executive summary — NBA Decision Lab (2026-12-16)
+# Executive summary — NBA Decision Lab (updated 2026-12-16, session arena/7d5520b3)
 
-## What was built
-An end-to-end, evidence-first system in this repository (GitHub Pages site + GitHub Actions pipeline):
+## What this is
+An end-to-end, evidence-first NBA prediction-and-trading research system: official-data
+pipelines with freshness/provenance gates, two independent estimators whose **disagreement
+is the headline confidence signal**, pre-registered strategies with kill criteria, a
+tamper-evident pick ledger, and automated paper + real **demo-account** trading on Kalshi
+(pay money only — never real funds). Published at
+https://itchywonton558-del.github.io/Zencoryx2/ (GitHub Pages, from `main`).
 
-- **Ingestion** (`src/nba_data.py`, `src/injuries.py`): official NBA Stats endpoints (schedule/games, standings, team stats in traditional + opponent + advanced cuts), every official injury-report PDF archived with revision + retrieval timestamps and SHA256, consecutive-report diffs, player game logs for injury-report players, verified finals with quarter scores (one row per game).
-- **Features** (`src/features.py`): rest / back-to-back / 3-in-4 from the official schedule; travel miles from a sourced arena-coordinate table (flagged approximate).
-- **Two independent estimators** (`src/models.py`): Estimator A (net rating) and Estimator B (point-differential/Pythagorean family). **Disagreement is the headline**; the blend is shown underneath. Home-court edge is pinned to the measured home-win rate. Totals = possessions × points-per-possession. Luck reported as per-team z-scores; strategies leaning on |z|≥2 teams are refused. Minutes redistribution is modelled explicitly (top-8 shares, pro-rata replacement).
-- **Market layer** (`src/market.py`): market-anchored blend weight fitted by out-of-sample log-loss (prior folds only); parlay pricing with measured Gaussian-copula rho, naive product always printed beside the adjusted price; verified Kalshi taker-fee formula.
-- **Integrity** (`src/ledger.py`): each strategy pre-registration frozen (SHA256) before its first bet; picks hash-chained and published pre-tip; settled only from official verified finals, settlement stamp visible in the chain.
-- **Trading** (`src/paper.py`, `src/kalshi_client.py`, `src/poll_kalshi.py`): paper simulator categorised by strategy/type; Kalshi demo client with verified Ed25519/RSA-PSS signing, double-gated (env flag + explicit opt-in); live poller tracking markets until YES/NO resolution, flagging ≥$0.10 jumps.
-- **Validation** (`src/backtest.py`, `src/validate.py`): walk-forward folds, market baselines, calibration, bootstrap CIs, Holm correction, drawdown; 8-gate bet-surface lock. Projection and bet surfaces are separate pages.
-- **Site** (11 pages): Overview/executive summary, Live Markets (interactive chart with seconds/minutes/hours windows, liquidity book, jump flags), Projection, Picks (gated), Slate & Results, Injuries & Minutes, Strategy Lab (leaderboard competition), Portfolio, Data & Methods (incl. connected-tools limitations log for manual review), Suggestions board, Flagged for Review (open questions register).
+## Hypothesis → test → robustness (the core loop)
+1. **Hypothesis.** Each strategy is stated as a falsifiable claim (e.g. H1: favourite–longshot
+   bias makes buying NO on ≤ $0.12 longshots profitable after fees; H5: top-of-book depth
+   imbalance ≥ 35 % with a ≥ 3 c value filter predicts short-horizon direction; H6: ≥ $0.10
+   jumps within 60 minutes overreact and can be faded at ≥ 2 c after fees).
+2. **Test.** Every strategy is frozen in `strategies/prereg/*.json` (SHA-256 in
+   `REGISTER.json`) **before its first bet**; signals are gated by freshness, disagreement,
+   depth and edge thresholds; picks are hash-chained pre-tip in
+   `data/paper/ledger.jsonl`; settlement happens only against verified finals with a
+   Kalshi-result cross-check; performance is reported with per-strategy ROI, z-scores and
+   publish gates (n ≥ 10 to evaluate, n ≥ 100 and |z| ≥ 1.96 to claim).
+3. **Robustness critique.** Kill criteria are written in the prereg file before the data
+   (no goalpost-moving — H1 at 0.12 was reported as *no edge*, z = 1.56, and the 0.15 cell
+   was re-registered as H1b forward-only); luck is removed via per-team z-scores (|z| ≥ 2.5
+   refuses publication); multiple testing is disclosed (H1/H1b/H5/H6 + SK1–SK4 family,
+   Bonferroni-adjusted claims only); two estimators (E1 Elo over verified finals, E2
+   possessions × PPP over official box scores) stay independent and their disagreement is
+   published as the headline; home court is pinned to the measured home-win rate (50.91 %),
+   not fitted; parlay legs are priced with measured rho and the naive product is always
+   printed beside it.
 
-## Honest current state
-- **No profitability evidence exists yet.** The synthetic engine test (seeded fixture, `data/backtest_report.json`) does not beat the market log-loss — it verifies machinery only.
-- **Sandbox limitation:** this development environment cannot reach stats.nba.com or Kalshi (egress allowlist), so the pipeline correctly fails closed here (bet surface LOCKED, blanks, blockers listed). The scheduled GitHub Actions workflow performs the real fetches on GitHub runners; its first post-merge run is the first official-data test (Flagged F-02).
-- **Security (critical, open):** the demo private key pasted in the request was also committed to public Git history in an earlier commit; prior session records report it was used for a successful authenticated demo balance request. The current working tree no longer contains the private key, but Git history is not scrubbed and rotation/revocation remains unverified. This session removed the tracked credential fallback and made order submission require rotated GitHub Actions secrets plus a demo-only host. The current GitHub integration cannot read/write Actions secrets (HTTP 403), so live authenticated orders are blocked pending owner-side rotation/configuration (F-01). Signing tests use throwaway keys only.
-- **Integrations:** GitHub only, per instruction. Vercel projects found belong to sister repo Zencoryx1; Supabase/Linear/Notion/Google are not connected in this session — limitations and manual actions are logged on the Data & Methods page.
+## Live execution status (Kalshi DEMO account — actual, not claimed)
+- Ed25519 signing verified end-to-end against the demo API (`/portfolio/balance` → HTTP 200,
+  balance **$2,567.33** observed 2026-12-16).
+- Order path: legacy `POST /portfolio/orders` is **410 Gone** on the demo exchange (verified);
+  orders now use the V2 `POST /portfolio/events/orders` single-book shape (bid = buy YES,
+  ask = sell YES; buy NO @ p ≡ sell YES @ 1−p), documented in `kalshi/client.py`.
+- `tools/paper_trade.py` runs every 30 min from GitHub Actions: verify prereg hashes →
+  verify ledger → freshness gates → settle open picks → generate H1/H5/H6 signals →
+  hash the pick pre-tip → place the demo order (risk caps: 10 contracts/trade, $200 open
+  exposure, 6 trades/run — operator directed risk-taking toward profit) → order-path
+  self-test (place + cancel 1 contract) → `tools/execute_trades.py` syncs the live account
+  (balance/orders/positions/fills) and writes `data/paper/performance.json` with
+  categorisation (single / parlay / prop-combo), per-team luck z, and pairwise rho
+  (published at n ≥ 10 per pair; naive parlay product printed next to rho-adjusted price).
+- **No profitability claim is made or permitted yet**: settled n is far below the 100-market
+  gate on every strategy. Current published H1 backtest: +2.03 c/contract, z = 1.56 at the
+  preregistered 0.12 threshold → reported as no edge.
+
+## Data pipelines (all on GitHub Actions — the sandbox cannot reach nba.com/kalshi.co)
+- `tools/kalshi_sync.py` every 20 min: events/markets/orderbooks/trades/portfolio snapshots
+  with per-artifact provenance (URL, HTTP status, retrieved_at, sha256). Game-series
+  (KXNBAGAME/SPREAD/TOTAL) open markets are fetched series-scoped (fix: /events pagination
+  cap hid them).
+- `tools/nba_sync.py` + `tools/check_gates.py`: schedule, standings, three team-stat cuts,
+  injury PDFs (archived per revision, consecutive diffs), player game logs for injured
+  players, quarter-verified final scores (one row per game) — rebuild only after freshness
+  and provenance gates pass. Runners' egress matrix is published (`data/nba/reachability.json`):
+  www.nba.com reachable; cdn.nba.com/stats.nba.com 403 — NBA content is consumed read-only
+  from the verified `nbaref/` feed.
+- Shadow trading (`src/shadow_trader.py`, 15 min): four frozen simulated strategies
+  (SK1–SK4) against live quotes with fee-inclusive fills and its own hash chain.
+
+## Site surfaces (GitHub Pages)
+Overview · Live Markets (tables + chart + jump flags) · **Live Charts (new)** — one-screen
+per contract: time windows 5m/30m/1h/6h/24h/3d (short windows render 10-second in-page
+ticks), depth ladder (contracts available at each price), ≥ $0.10 jump rings with source
+links for manual cause review, resolution tracking until YES/NO · Projection (safe to
+publish) vs Bet (gated — never mixed) · Picks · Slate & Results · Injuries & Minutes
+(revision + retrieval timestamps in the banner) · Strategy Lab · Leaderboard (competition
+with reward points by category) · Portfolio (paper equity + live demo mirror) ·
+Data & Methods · Questions & Answers · Suggestions · Flagged for Review · sub-sites:
+`desk/` (14-page provenance desk), `zencoryx/` (trading loop), `nbaref/` (official feed),
+`canvas/` (Kalshi Pro-Canvas-style terminal), `lab/`, `evidence/`.
+
+## Honest current state / open risks (full log: `docs/LIMITATIONS.md`, site: Flagged for Review)
+- **No strategy is publishable as profitable.** Sample sizes are below every gate.
+- **Demo key exposure (F-01, CRITICAL):** the operator-supplied demo Ed25519 key is in the
+  public git history of this repo and (re-instated for automation at the operator's explicit
+  direction) in `config/kalshi_demo_credentials.env`. `gh secret set` is 403 for this
+  session's token. **Rotate the key in the Kalshi demo UI, store the replacement as repo
+  secret `KALSHI_PRIVATE_KEY`, delete the file and the `validate_site.py` allowlist.**
+  Demo funds only; the account is take-over-able while unrotated. A fail-closed
+  `tools/demo_auth_gate.py` (merged from main) additionally requires the strategy toggle,
+  signing credentials, and an HTTPS demo-host URL before any order can be submitted.
+- **GitHub scheduled cron has not fired repo-wide** (Actions API `event=schedule` →
+  `total_count 0`); manual dispatch is the verified path and the schedules remain registered.
+- Fee schedule (0.07 · p · (1−p)) is **unverified** (flagged) and applied as an estimate.
+- Arena travel coordinates are approximate; player-prop and parlay execution stays blocked
+  until measured rho and mapped combo markets exist (S3/S4 gates).
+- Connected tools: GitHub + Vercel on; Supabase, Linear, Notion, Google Docs/Sheets
+  disconnected in Arena — see `docs/LIMITATIONS.md` for the manual-review checklist.
 
 ## Immediately next (automated)
-1. First scheduled Actions refresh → official snapshots + manifest hashes.
-2. Verify Kalshi demo series catalog → populate `data/kalshi_series_map.json`.
-3. Walk-forward S1–S4 on official data → gate report decides whether the bet surface ever unlocks.
+1. Forward evidence accrual: H1b + H5 + H6 paper/demo trades every 30 min; gates decide
+   whether any claim may ever publish.
+2. In-game slate nights are the volume test for H6 jump-fade and H5 depth signals.
+3. After n ≥ 10 per pair: publish measured rho; enable S3 parlay pricing (rho-adjusted
+   with naive product printed beside it).
+4. Operator manual items (review page): rotate demo key → secrets; reconnect wanted
+   connectors; verify fee schedule PDF.

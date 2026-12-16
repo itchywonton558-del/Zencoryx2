@@ -1,0 +1,142 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18HOUMEM",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-16T16:41:38Z",
+  "elapsed_ms": 56,
+  "response_sha256": "a98429ef21fd603e8c41b6417a907eed38096c1b8094a066a03890ebdfc58bfd",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXNBAGAME-26DEC18HOUMEM",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-15T01:08:14.442849Z",
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXNBAGAME",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "sub_title": "HOU vs MEM (Dec 18)",
+   "title": "Houston vs Memphis"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-21T01:00:00Z",
+    "created_time": "2026-12-15T01:08:14.425967Z",
+    "custom_strike": {
+     "basketball_team": "a8625e4b-4ae6-4062-a7c1-0b6e1f4ae211"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC18HOUMEM",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-19T07:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.6300",
+    "latest_expiration_time": "2026-12-21T01:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.3900",
+    "no_bid_dollars": "0.3800",
+    "no_sub_title": "Houston",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-19T04:00:00Z",
+    "open_interest_fp": "35.00",
+    "open_time": "2026-12-15T01:36:18Z",
+    "previous_price_dollars": "0.6600",
+    "previous_yes_ask_dollars": "0.6500",
+    "previous_yes_bid_dollars": "0.6200",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Houston wins the Houston vs Memphis Pro Basketball game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Houston vs Memphis game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC18HOUMEM-HOU",
+    "title": "Houston wins",
+    "updated_time": "2026-12-15T01:36:18.98064Z",
+    "volume_24h_fp": "29.00",
+    "volume_fp": "97.00",
+    "yes_ask_dollars": "0.6200",
+    "yes_ask_size_fp": "318.32",
+    "yes_bid_dollars": "0.6100",
+    "yes_bid_size_fp": "318.32",
+    "yes_sub_title": "Houston"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-21T01:00:00Z",
+    "created_time": "2026-12-15T01:08:14.425967Z",
+    "custom_strike": {
+     "basketball_team": "1cfe70b8-4dfc-47dc-acca-b68d4a725972"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC18HOUMEM",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-19T07:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.3800",
+    "latest_expiration_time": "2026-12-21T01:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.6300",
+    "no_bid_dollars": "0.6100",
+    "no_sub_title": "Memphis",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-19T04:00:00Z",
+    "open_interest_fp": "32.00",
+    "open_time": "2026-12-15T01:36:18Z",
+    "previous_price_dollars": "0.3200",
+    "previous_yes_ask_dollars": "0.3800",
+    "previous_yes_bid_dollars": "0.3300",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Memphis wins the Houston vs Memphis Pro Basketball game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Houston vs Memphis game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC18HOUMEM-MEM",
+    "title": "Memphis wins",
+    "updated_time": "2026-12-15T01:36:18.98064Z",
+    "volume_24h_fp": "67.00",
+    "volume_fp": "118.00",
+    "yes_ask_dollars": "0.3900",
+    "yes_ask_size_fp": "571.36",
+    "yes_bid_dollars": "0.3700",
+    "yes_bid_size_fp": "571.36",
+    "yes_sub_title": "Memphis"
+   }
+  ]
+ }
+}
