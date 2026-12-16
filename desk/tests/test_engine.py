@@ -19,6 +19,7 @@ from engine.util import normal_ppf, sha256_obj
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS = ROOT / "data" / "snapshots"
+FIXTURES = SNAPSHOTS / "fixtures"   # immutable: the ingestion snapshot cache rotates
 
 
 class TestFees(unittest.TestCase):
@@ -48,8 +49,8 @@ class TestFees(unittest.TestCase):
 
 class TestKalshiParsing(unittest.TestCase):
     def setUp(self):
-        self.book = json.loads((SNAPSHOTS / "kalshi-orderbook-20261216T014900Z.json").read_text())
-        self.markets = json.loads((SNAPSHOTS / "kalshi-markets-20261216T014900Z.json").read_text())
+        self.book = json.loads((FIXTURES / "orderbook.json").read_text())
+        self.markets = json.loads((FIXTURES / "markets.json").read_text())
 
     def test_orderbook_best_prices(self):
         parsed = kalshi.parse_orderbook(self.book)
@@ -117,7 +118,7 @@ class TestSigning(unittest.TestCase):
 
 class TestNBAFeed(unittest.TestCase):
     def setUp(self):
-        self.raw = json.loads((SNAPSHOTS / "nba-scoreboard-20261216T014456Z.json").read_text())
+        self.raw = json.loads((FIXTURES / "scoreboard.json").read_text())
         self.board = nba.parse_scoreboard(self.raw)
 
     def test_parse_scoreboard(self):
@@ -610,6 +611,31 @@ class TestFailurePublishing(unittest.TestCase):
             self.assertFalse(log["runs"][0]["ok"])
             status = json.loads((data / "status.json").read_text())
             self.assertEqual(status["last_error"]["stage"], "ingest")
+
+    def test_injury_table_parser_reads_the_verified_layout(self):
+        from engine.nba import parse_injury_text
+        fixture = (
+            "12/16/2026 07:00 (ET) CLE@ORL Cleveland Cavaliers  NOT YET SUBMITTED\n"
+            "12/16/2026 07:00 (ET) CLE@ORL Orlando Magic Banchero, Paolo Out Injury/Illness - Right High Ankle Sprain\n"
+            "GSW@IND Golden State Warriors Porzingis, Kristaps Out Not With Team\n"
+            "GSW@IND Indiana Pacers Haliburton, Tyrese Questionable Injury/Illness - Right Calf Tightness\n"
+            "Jackson, Quenton Out Injury/Illness - Left 5th Metatarsal Fracture\n"
+            "BKN@TOR Toronto Raptors Jackson-Davis, Trayce Out G League - On Assignment\n"
+            "WAS@BOS Boston Celtics White, Derrick Doubtful Rest\n"
+        )
+        rows = parse_injury_text(fixture)
+        self.assertEqual(len(rows), 7)
+        by_player = {r["player"]: r for r in rows if r["player"]}
+        self.assertEqual(by_player["Banchero, Paolo"]["team"], "ORL")
+        self.assertEqual(by_player["Banchero, Paolo"]["status"], "Out")
+        self.assertIn("Ankle Sprain", by_player["Banchero, Paolo"]["reason"])
+        self.assertEqual(by_player["Porzingis, Kristaps"]["reason"], "Not With Team")
+        self.assertEqual(by_player["Jackson-Davis, Trayce"]["team"], "TOR")
+        self.assertEqual(by_player["White, Derrick"]["reason"], "Rest")
+        carried = by_player["Jackson, Quenton"]
+        self.assertTrue(carried["team_inferred"], "a row with no team cell must be marked carried")
+        self.assertEqual(rows[0]["status"], "Not Submitted")
+        self.assertFalse(any(r["verified"] for r in rows), "machine rows are never verified")
 
     def test_candle_window_is_clamped_not_rejected(self):
         from engine import kalshi
