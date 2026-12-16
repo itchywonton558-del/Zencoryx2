@@ -136,6 +136,13 @@ class PaperTests(unittest.TestCase):
         rows,settled=paper.settle_open_picks(Client(),[],[official])
         self.assertEqual(rows[0]['status'],'settled'); self.assertEqual(rows[0]['pnl_cents'],-442); self.assertEqual(len(settled),1)
 
+    def test_snapshot_selection_uses_game_row_retrieval(self):
+        now=datetime.now(timezone.utc)
+        docs={'data/market-terminal/live.json':{'latest_market_retrieved_at':(now-timedelta(minutes=2)).isoformat(),'markets':[{'ticker':'KXNBAGAME-X','retrieved_at':(now-timedelta(minutes=2)).isoformat()}]},
+              'data/kalshi/latest_snapshot.json':{'generated_at':now.isoformat(),'markets':[{'ticker':'KXNBAGAME-Y','retrieved_at':(now-timedelta(minutes=10)).isoformat()}]}}
+        with patch.object(paper,'load_json',side_effect=lambda p: docs.get(p)):
+            self.assertIs(paper.snapshot_for_signals(),docs['data/market-terminal/live.json'])
+
     def test_h1_uses_yes_suffix_and_requires_tip_luck_and_freshness(self):
         prereg=json.loads((ROOT/'strategies/prereg/H1_fav_longshot.json').read_text())
         now=datetime.now(timezone.utc)

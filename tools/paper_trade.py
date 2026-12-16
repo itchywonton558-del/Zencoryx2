@@ -89,7 +89,10 @@ def snapshot_for_signals():
     def game_count(doc):
         return sum(1 for m in (doc.get("markets") or []) if (m.get("ticker") or "").startswith("KXNBAGAME"))
     def freshness(doc):
-        stamp = doc.get("latest_market_retrieved_at") or doc.get("generated_at")
+        game_stamps = [m.get("retrieved_at") for m in (doc.get("markets") or [])
+                       if (m.get("ticker") or "").startswith("KXNBAGAME") and m.get("retrieved_at")]
+        stamp = max(game_stamps, key=lambda s: parse_time(s) or datetime.min.replace(tzinfo=timezone.utc), default=None)
+        stamp = stamp or doc.get("latest_market_retrieved_at") or doc.get("generated_at")
         age = age_minutes(stamp)
         return age if age is not None and age >= 0 else float("inf")
     return min(candidates, key=lambda d: (0 if game_count(d) else 1, freshness(d))) if any(candidates) else {}
