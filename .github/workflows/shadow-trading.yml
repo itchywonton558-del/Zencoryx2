@@ -29,8 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install signing dependency (Kalshi auth only; engine is stdlib)
-        run: pip install cryptography
+      - name: Install deps (signing + pytest-style test modules from other sessions)
+        run: pip install cryptography pytest
       - name: Map + quote + simulated trade + settle + report
         run: python -m src.shadow_trader --build-map
         continue-on-error: true

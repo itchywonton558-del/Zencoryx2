@@ -5,7 +5,7 @@
   "series_tickers": [
     "KXNBAGAME"
   ],
-  "retrieved_at": "2026-12-16T07:53:52.845102+00:00",
+  "retrieved_at": "2026-12-16T08:37:20.064921+00:00",
   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=50",
   "schedule_join": {
     "file": "data/schedule_rolling_slate.json",
@@ -18,29 +18,8 @@
     "verified_against": "GET https://external-api.demo.kalshi.co/trade-api/v2/markets?event_ticker=KXNBAGAME-26DEC16SACOKC on 2026-12-16",
     "per_ticker_runtime_check": "each poll records ok=true/false per ticker; trader only uses ok=true markets"
   },
-  "window": "2026-12-15 to 2026-12-19 (open, joinable events)",
+  "window": "2026-12-16 to 2026-12-19 (open, joinable events)",
   "events": [
-    {
-      "event_ticker": "KXNBAGAME-26DEC15DENPOR",
-      "date": "2026-12-15",
-      "away": "DEN",
-      "home": "POR",
-      "nba_source_url": "https://www.nba.com/game/den-vs-por-0022600367",
-      "nba_game_id": "0022600367",
-      "nba_status_at_mapping": "IN_PROGRESS",
-      "markets": [
-        {
-          "ticker": "KXNBAGAME-26DEC15DENPOR-DEN",
-          "team": "DEN",
-          "role": "away"
-        },
-        {
-          "ticker": "KXNBAGAME-26DEC15DENPOR-POR",
-          "team": "POR",
-          "role": "home"
-        }
-      ]
-    },
     {
       "event_ticker": "KXNBAGAME-26DEC16CLEORL",
       "date": "2026-12-16",
@@ -652,8 +631,6 @@
     }
   ],
   "tickers": [
-    "KXNBAGAME-26DEC15DENPOR-DEN",
-    "KXNBAGAME-26DEC15DENPOR-POR",
     "KXNBAGAME-26DEC16CLEORL-CLE",
     "KXNBAGAME-26DEC16CLEORL-ORL",
     "KXNBAGAME-26DEC16GSWIND-GSW",
