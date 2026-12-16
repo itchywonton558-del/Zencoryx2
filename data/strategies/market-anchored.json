@@ -1,0 +1,15 @@
+{
+  "id": "market-anchored-v1",
+  "name": "Market-anchored game line",
+  "version": 1,
+  "frozen": true,
+  "status": "preregistered_not_tested",
+  "signal": "Independent efficiency and recent-game estimators produce possessions times points per possession; compare their disagreement and anchor to verified closing market probability/line weighted by inverse out-of-sample log-loss.",
+  "thresholds": {"minimum_edge": 0.05, "maximum_disagreement_points": 5, "minimum_validation_bets": 200, "luck_z_band": 1.96, "minimum_luck_games": 15},
+  "universe": "NBA regular-season game-winner contracts explicitly mapped to an official NBA game and a verified Kalshi rule; demo only.",
+  "decision_time": "No earlier than 15 minutes before tip; all inputs must be known then and publication must precede tip.",
+  "settlement_rule": "A game-winner contract settles only after two official NBA final sources agree on final score and quarters; the exact Kalshi rule must map the selected team and game. Cancellation/postponement is not inferred as a win.",
+  "controls": ["chronological walk-forward", "untouched final period", "market-only and model-only baselines", "fees/spread/slippage/fill modeling", "multiple-testing correction", "per-team luck noise band"],
+  "sources": ["https://www.nba.com/stats/teams/advanced", "https://www.nba.com/stats/teams/opponent", "https://docs.kalshi.com/getting_started/quick_start_market_data"],
+  "evidence": {}
+}

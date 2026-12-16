@@ -1,0 +1,15 @@
+{
+  "id": "player-prop-combos-v1",
+  "name": "Player-prop combinations",
+  "version": 1,
+  "frozen": true,
+  "status": "preregistered_not_tested",
+  "signal": "Compare marginal and joint player-outcome probabilities from official game logs and injury-aware minutes against executable demo prices; only test combinations with verified settlement mappings.",
+  "thresholds": {"minimum_edge": 0.05, "minimum_validation_bets": 200, "minimum_player_games": 10, "minimum_pairs": 30, "luck_z_band": 1.96},
+  "universe": "NBA player prop contracts whose series and exact rules are verified; only players with an unambiguous official ID and game logs.",
+  "decision_time": "Before tip, after the latest known official injury revision and before any result is available.",
+  "settlement_rule": "Use the official NBA boxscore for minutes/points/rebounds/assists and the exact Kalshi prop rule, including void and minimum-play conditions; no inferred player mapping.",
+  "controls": ["opponent and game date", "minutes and role changes", "same-game dependence", "stale quotes", "selection bias", "fees and fill probability"],
+  "sources": ["https://www.nba.com/stats/players/traditional", "https://official.nba.com/nba-injury-report/", "https://docs.kalshi.com/getting_started/quick_start_market_data"],
+  "evidence": {}
+}
