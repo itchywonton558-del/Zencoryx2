@@ -318,12 +318,22 @@ def fetch_scoreboard(days_back: int = 3):
 
 
 # ----------------------------------------------------------------------------- NBA injury PDF
-INJURY_HEADER = ["game date", "game time", "matchup", "team", "player name", "current status", "reason"]
-KNOWN_STATUSES = {"Out", "Questionable", "Probable", "Available", "Doubtful", "Day-To-Day", "Inactive", "NOT YET SUBMITTED"}
+STATUS_WORDS = ["Out", "Questionable", "Probable", "Available", "Doubtful", "Day-To-Day", "Inactive"]
+STATUS_ALT = "|".join(STATUS_WORDS)
+PLAYER_RE = re.compile(
+    r"(?P<name>[A-Z][A-Za-z'\u2019.\-]+(?:\s(?:Jr\.?|II|III|IV))?,\s"
+    r"(?!(?:" + STATUS_ALT + r")\b)[A-Z][A-Za-z'\u2019.\-]+)"
+    r"\s+(?P<status>" + STATUS_ALT + r")\b"
+    r"|(?P<nyts>NOT\s+YET\s+SUBMITTED)"
+)
+BLOCK_RE = re.compile(r"(?=\b\d{1,2}/\d{1,2}/\d{4}\s+\d{1,2}:\d{2}\s+\(ET\))")
+BLOCK_HEAD_RE = re.compile(r"^(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2})\s+\(ET\)\s+([A-Z]{2,3}@[A-Z]{2,3})\s+(.*)$", re.S)
+PAGE_HEAD_RE = re.compile(r"Injury\s+Report:\s*\d{1,2}/\d{1,2}/\d{2,4}\s+\d{1,2}:\d{2}\s+[AP]M\s+Page\s+\d+\s+of\s+\d+")
+COL_HEAD_RE = re.compile(r"Game\s+Date\s+Game\s+Time\s+Matchup\s+Team\s+Player\s+Name\s+Current\s+Status\s+Reason")
 
 
-def pdf_lines(data: bytes) -> list[str]:
-    """Best-effort text tokens from FlateDecode streams, preserving EMPTY strings so table columns keep alignment."""
+def pdf_tokens(data: bytes) -> list[str]:
+    """Best-effort text tokens from FlateDecode streams, in stream order."""
     out = []
     for m in re.finditer(rb"stream\r?\n(.*?)endstream", data, re.S):
         try:
@@ -331,98 +341,167 @@ def pdf_lines(data: bytes) -> list[str]:
         except Exception:
             continue
         for txt in re.findall(rb"\((?:[^()\\]|\\.)*\)", raw):
-            s = txt[1:-1].decode("latin-1")
-            s = s.replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\")
-            out.append(s.strip())
+            t = txt[1:-1].decode("latin-1")
+            t = t.replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\")
+            t = t.strip()
+            if t:
+                out.append(t)
     return out
 
 
-def _is_date(tok: str) -> bool:
-    return bool(re.match(r"^\d{1,2}/\d{1,2}/\d{2,4}$", tok or ""))
+def official_team_names() -> list[str]:
+    """Official full team names from the verified 2026-27 standings snapshot (data/standings_2026-12-16.json)."""
+    for p in sorted((ROOT / "data").glob("standings_*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            names = [t.get("name") for t in d.get("teams", []) if t.get("name")]
+            if names:
+                return sorted(names, key=len, reverse=True)
+        except Exception:
+            continue
+    return []
 
 
-def _is_status(tok: str) -> bool:
-    tok = (tok or "").strip()
-    if tok in KNOWN_STATUSES:
-        return True
-    return any(tok.startswith(k + " ") or tok == k for k in KNOWN_STATUSES)
-
-
-def parse_injury_pdf(data: bytes) -> tuple[list[dict], dict]:
-    """Parse the official NBA injury report table (7 columns).
-    Returns (rows, diagnostics). Rows are ONLY returned when a validation check passes;
-    otherwise rows=[] and diagnostics.explain why (fail closed, never guess)."""
-    tokens = pdf_lines(data)
-    diag = {"tokens": len(tokens), "token_sample": tokens[:160]}
+def parse_injury_pdf(data: bytes, team_names: list[str] | None = None) -> tuple[list[dict], dict]:
+    """Parse the official 7-column NBA injury report PDF (word-stream layout).
+    Returns (rows, diagnostics). Rows are only returned when validation passes (fail closed)."""
+    tokens = pdf_tokens(data)
+    diag: dict = {"tokens": len(tokens)}
     if not tokens:
         diag["parse_warning"] = "no FlateDecode text tokens found"
         return [], diag
-    # strip page banners + repeated column headers (each page repeats both)
-    cleaned = []
-    skip_next = 0
-    i = 0
-    while i < len(tokens):
-        t = tokens[i].strip()
-        low = t.lower()
-        if low.startswith("injury report:"):
-            i += 1
+    text = " ".join(tokens)
+    text = PAGE_HEAD_RE.sub(" ", text)
+    text = COL_HEAD_RE.sub(" ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    team_names = team_names if team_names is not None else official_team_names()
+    blocks = [b.strip() for b in BLOCK_RE.split(text) if b.strip()]
+    rows, unmatched_blocks = [], 0
+    for b in blocks:
+        m = BLOCK_HEAD_RE.match(b)
+        if not m:
+            unmatched_blocks += 1
             continue
-        if low == INJURY_HEADER[0]:
-            # verify this is the header row (next 6 tokens are the other labels)
-            nxt = [x.strip().lower() for x in tokens[i + 1:i + 7]]
-            if nxt[:6] == INJURY_HEADER[1:]:
-                i += 7
-                continue
-        cleaned.append(tokens[i])
-        i += 1
-    diag["tokens_after_header_strip"] = len(cleaned)
-    if len(cleaned) % 7 != 0:
-        diag["parse_warning"] = f"token count {len(cleaned)} not divisible by 7 (page-break split?)"
-        return [], diag
-    rows = []
-    for j in range(0, len(cleaned), 7):
-        gd, gt, mu, tm, pl, st, rs = cleaned[j:j + 7]
-        rows.append({"game_date": gd, "game_time": gt, "matchup": mu, "team": tm, "player": pl, "status": st, "reason": rs})
-    ok = sum(1 for r in rows if _is_status(r["status"]))
-    diag["rows"] = len(rows)
-    diag["rows_with_known_status"] = ok
-    if rows and ok / len(rows) < 0.9:
-        diag["parse_warning"] = f"only {ok}/{len(rows)} rows have a known status value — refusing to publish parse"
+        gdate, gtime, matchup, rest = m.group(1), m.group(2), m.group(3), m.group(4)
+        # split rest by known team names (official full names)
+        marks = []
+        for name in team_names:
+            for mm in re.finditer(re.escape(name), rest):
+                marks.append((mm.start(), mm.end(), name))
+        # drop overlapping matches (a nested name inside a longer one)
+        marks.sort()
+        clean = []
+        last_end = -1
+        for st, en, name in marks:
+            if st >= last_end:
+                clean.append((st, en, name))
+                last_end = en
+        if not clean:
+            unmatched_blocks += 1
+            continue
+        for idx, (st, en, name) in enumerate(clean):
+            seg_end = clean[idx + 1][0] if idx + 1 < len(clean) else len(rest)
+            seg = rest[en:seg_end].strip()
+            matches = list(PLAYER_RE.finditer(seg))
+            for k, pm in enumerate(matches):
+                r_end = matches[k + 1].start() if k + 1 < len(matches) else len(seg)
+                reason = seg[pm.end():r_end].strip()
+                if pm.group("nyts"):
+                    rows.append({"game_date": gdate, "game_time_et": gtime, "matchup": matchup, "team": name,
+                                 "player": "", "status": "NOT YET SUBMITTED", "reason": ""})
+                else:
+                    rows.append({"game_date": gdate, "game_time_et": gtime, "matchup": matchup, "team": name,
+                                 "player": re.sub(r"\s+", " ", pm.group("name")).strip(),
+                                 "status": pm.group("status"), "reason": reason})
+    diag.update({"blocks": len(blocks), "unmatched_blocks": unmatched_blocks, "rows": len(rows),
+                 "teams_list": len(team_names)})
+    real_rows = [r for r in rows if r["player"]]
+    diag["player_rows"] = len(real_rows)
+    if not rows or diag["unmatched_blocks"] > max(1, len(blocks) // 5):
+        diag["parse_warning"] = f"unmatched blocks {unmatched_blocks}/{len(blocks)} — refusing to publish parse"
         return [], diag
     diag["parse_ok"] = True
     return rows, diag
 
 
-def normalize_injury_rows(raw_rows: list[dict]) -> list[dict]:
-    """Forward-fill continuation rows so every row has date/time/matchup/team/player."""
-    out, ctx = [], {}
-    for r in raw_rows:
-        for k in ("game_date", "game_time", "matchup", "team"):
-            if r.get(k):
-                ctx[k] = r[k]
-        player = (r.get("player") or "").strip()
-        status = (r.get("status") or "").strip()
-        if not player and not status:
+def injury_row_key(r: dict) -> tuple:
+    return (r.get("matchup"), r.get("team"), r.get("player"))
+
+
+def diff_injury_rows(prev: list[dict], curr: list[dict]) -> dict:
+    """Status changes between two consecutive reports (added players with a status, removed, status changed, reason changed)."""
+    p = {injury_row_key(r): r for r in prev}
+    c = {injury_row_key(r): r for r in curr}
+    added, removed, changed, reason_changed = [], [], [], []
+    for k, r in c.items():
+        if k not in p:
+            if r.get("player"):
+                added.append({"matchup": k[0], "team": k[1], "player": k[2], "status": r.get("status"), "reason": r.get("reason")})
+        else:
+            if p[k].get("status") != r.get("status"):
+                changed.append({"matchup": k[0], "team": k[1], "player": k[2], "from": p[k].get("status"), "to": r.get("status"), "reason": r.get("reason")})
+            elif p[k].get("reason") != r.get("reason"):
+                reason_changed.append({"matchup": k[0], "team": k[1], "player": k[2], "status": r.get("status"), "from": p[k].get("reason"), "to": r.get("reason")})
+    for k, r in p.items():
+        if k not in c and r.get("player"):
+            removed.append({"matchup": k[0], "team": k[1], "player": k[2], "last_status": r.get("status")})
+    return {"status_changes": changed, "reason_changes": reason_changed, "added": added, "removed": removed,
+            "counts": {"prev": len(prev), "curr": len(curr), "status_changes": len(changed), "reason_changes": len(reason_changed), "added": len(added), "removed": len(removed)}}
+
+
+INJURY_INDEX_RE = re.compile(r"https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2}_\d{2}[AP]M)\.pdf")
+
+
+def revision_label(date_str: str, tok: str) -> str:
+    """'2026-12-16' + '01_30AM' -> '2026-12-16T01:30:00 ET (filename timestamp)'"""
+    hh, rest = tok.split("_", 1)
+    mm, ampm = rest[:2], rest[2:]
+    h = int(hh) % 12 + (12 if ampm == "PM" else 0)
+    return f"{date_str}T{h:02d}:{mm}:00 ET"
+
+
+def fetch_injury_reports():
+    """Scrape the official index page, download the two most recent PDFs for the day,
+    archive them (bytes + sha256 + timestamps), parse, and diff consecutive reports."""
+    out_dir = OUT / "injury_pdfs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    page = http_get(NBA_INJURY_PAGE)
+    manifest, revisions, pdf_prov = [], [], []
+    meta: dict = {"index_page_url": NBA_INJURY_PAGE, "retrieved_at_utc": page["retrieved_at_utc"], "ok": False}
+    if page["ok"]:
+        found = INJURY_INDEX_RE.findall(page["body"].decode("utf-8", "replace"))
+        # keep latest date, two most recent times
+        latest_date = max((d for d, _ in found), default="2026-12-16")
+        times = sorted({t for d, t in found if d == latest_date})
+        picks = [(latest_date, t) for t in times[-2:]] or [("2026-12-16", "01_30AM")]
+    else:
+        picks = [("2026-12-16", "01_30AM")]
+    team_names = official_team_names()
+    for d, t in picks:
+        url = f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{d}_{t}.pdf"
+        r = http_get(url)
+        pdf_prov.append({"source_url": url, "retrieved_at_utc": r["retrieved_at_utc"], "ok": r["ok"], "http_status": r["status"], "error": r.get("error")})
+        if not r["ok"]:
             continue
-        out.append({
-            "game_date": ctx.get("game_date"), "game_time_et": ctx.get("game_time"), "matchup": ctx.get("matchup"),
-            "team": ctx.get("team"), "player": player, "status": status, "reason": (r.get("reason") or "").strip(),
-        })
-    return out
-
-
-def fetch_injury_report():
-    meta = {"report_revision_et": "2026-12-16T01:30:00-05:00", "index_page_url": NBA_INJURY_PAGE, "pdf_url": NBA_INJURY_PDF}
-    r = http_get(NBA_INJURY_PDF)
-    meta.update({"retrieved_at_utc": r["retrieved_at_utc"], "ok": r["ok"], "http_status": r["status"], "error": r.get("error")})
-    if not r["ok"]:
-        return {"meta": meta, "rows": [], "diagnostics": {"parse_warning": "fetch failed"}}
-    raw, diag = parse_injury_pdf(r["body"])
-    rows = normalize_injury_rows(raw)
-    meta["pdf_bytes"] = len(r["body"])
-    meta["parsed_rows"] = len(rows)
-    meta["sha256"] = __import__("hashlib").sha256(r["body"]).hexdigest()
-    return {"meta": meta, "rows": rows, "diagnostics": diag}
+        name = f"Injury-Report_{d}_{t}.pdf"
+        (out_dir / name).write_bytes(r["body"])
+        rows, diag = parse_injury_pdf(r["body"], team_names)
+        manifest.append({"file": name, "url": url, "report_revision_time_et": revision_label(d, t),
+                         "retrieved_at_utc": r["retrieved_at_utc"], "sha256": __import__("hashlib").sha256(r["body"]).hexdigest(),
+                         "bytes": len(r["body"]), "parsed_rows": len(rows),
+                         "diagnostics": {k: v for k, v in diag.items() if k != "token_sample"},
+                         "source_url": url})
+        revisions.append({"file": name, "url": url, "revision": revision_label(d, t), "retrieved_at_utc": r["retrieved_at_utc"], "rows": rows, "diagnostics": diag})
+    if revisions:
+        latest = revisions[-1]
+        diff = diff_injury_rows(revisions[-2]["rows"], latest["rows"]) if len(revisions) > 1 else diff_injury_rows([], latest["rows"])
+        meta.update({"ok": bool(latest["rows"]), "report_revision_et": latest["revision"], "pdf_url": latest["url"],
+                     "pdf_sha256": next((m["sha256"] for m in manifest if m["file"] == latest["file"]), None),
+                     "retrieved_at_utc": latest["retrieved_at_utc"], "comparison_revision": revisions[-2]["revision"] if len(revisions) > 1 else None})
+        return {"meta": meta, "rows": latest["rows"], "manifest": manifest, "revisions": [{k: v for k, v in rv.items() if k != "rows"} for rv in revisions],
+                "diff": diff, "pdf_prov": pdf_prov, "diagnostics": {k: v for k, v in latest["diagnostics"].items() if k != "token_sample"}}
+    meta["error"] = "no injury PDF downloaded"
+    return {"meta": meta, "rows": [], "manifest": manifest, "revisions": [], "diff": None, "pdf_prov": pdf_prov, "diagnostics": {"parse_warning": "no pdf"}}
 
 
 # ----------------------------------------------------------------------------- main
@@ -474,16 +553,21 @@ def main() -> int:
         except Exception:
             prior = {}
     history = build_price_history(open_rows, settled_rows, prior)
-    # keep history bounded: events whose latest point is within 14 days (or has no settlement yet)
-    cut_ts = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat(timespec="seconds")
-    def _recent(h):
-        pts = h.get("points") or []
-        latest = max((p.get("t") or "" for p in pts), default="")
-        ev_date = (h.get("event_ticker") or "")
-        if h.get("official_result"):
-            return latest >= cut_ts
-        return True
-    history = [h for h in history if _recent(h)]
+    # keep history bounded to the current slate window: event date parsed from the ticker (KXNBAGAME-26DEC16CLEORL)
+    MONTHS = {m: i for i, m in enumerate(["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"], 1)}
+    def event_date(ticker: str):
+        mm = re.search(r"-(\d{2})([A-Z]{3})(\d{2})", ticker or "")
+        if not mm:
+            return None
+        yy, mon, dd = int(mm.group(1)), MONTHS.get(mm.group(2)), int(mm.group(3))
+        if not mon:
+            return None
+        try:
+            return date(2000 + yy, mon, dd)
+        except ValueError:
+            return None
+    window_start = today - timedelta(days=8)
+    history = [h for h in history if (event_date(h.get("event_ticker")) or date(2000, 1, 1)) >= window_start]
     flow = build_flow_events(history)
     resolutions = build_resolutions(all_rows)
 
@@ -511,16 +595,21 @@ def main() -> int:
         errors.append("espn scoreboard unreachable")
     write("nba_live_scoreboard.json", {"captured_at_utc": now_iso(), "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", "games": games})
 
-    # Official injury report (single consistent revision)
-    injury = fetch_injury_report()
+    # Official injury reports: archive latest two PDFs, parse, diff consecutive revisions
+    injury = fetch_injury_reports()
+    prov.extend(injury.get("pdf_prov", []))
     if not injury["meta"]["ok"]:
-        errors.append(f"nba injury pdf: {injury['meta'].get('error')}")
-    write("nba_injury_latest.json", injury)
+        errors.append(f"nba injury pdf: {injury['meta'].get('error') or injury.get('diagnostics', {}).get('parse_warning')}")
+    write("nba_injury_latest.json", {
+        "meta": injury["meta"], "diagnostics": injury.get("diagnostics"), "rows": injury["rows"],
+        "diff": injury.get("diff"), "manifest": injury.get("manifest"), "revisions": injury.get("revisions"),
+    })
 
     # KPI + gate summary
     status_by_teams = {}
     for r in injury["rows"]:
-        status_by_teams[r["status"] or "UNKNOWN"] = status_by_teams.get(r["status"] or "UNKNOWN", 0) + 1
+        if r.get("status"):
+            status_by_teams[r["status"]] = status_by_teams.get(r["status"], 0) + 1
     live_games = [g for g in games if g.get("status_state") == "in"]
     final_games = [g for g in games if g.get("completed")]
     upcoming_games = [g for g in games if g.get("status_state") == "pre"]
@@ -544,7 +633,7 @@ def main() -> int:
     gates = {
         "kalshi_public_read": {"pass": any(p["ok"] and "external-api.demo.kalshi.co" in p["source_url"] for p in prov), "detail": "Kalshi DEMO public market endpoints reachable"},
         "espn_scoreboard": {"pass": any(p["ok"] and "espn" in p["source_url"] for p in prov), "detail": "ESPN public scoreboard reachable"},
-        "official_injury_pdf": {"pass": bool(injury["meta"].get("ok") and injury["rows"]), "detail": f"{len(injury['rows'])} rows parsed from 2026-12-16 01:30 ET official PDF"},
+        "official_injury_pdf": {"pass": bool(injury["meta"].get("ok") and injury["rows"]), "detail": f"{len(injury['rows'])} rows parsed from official PDF revisions {injury['meta'].get('comparison_revision')} vs {injury['meta'].get('report_revision_et')}; diff status_changes={(injury.get('diff') or {}).get('counts', {}).get('status_changes')}"},
         "real_price_history": {"pass": any(len(h.get("points") or []) >= 1 for h in history), "detail": f"{kpis['price_observations']} real observations across {len(history)} game events"},
         "authenticated_demo_account": {"pass": False, "detail": "Not wired here: key lives only in the Vercel relay env; demo account balance/orders read via /api/demo?action=..."},
         "bet_surface_unlock": {"pass": False, "detail": "LOCKED — gates from src/validate.py (freshness, finals_verified, sample_size, beats_market_oos, net_profitable_after_fees) are not met"},
@@ -582,7 +671,7 @@ def main() -> int:
         "price_history": history_today[:30],
         "flow_events": flow[:120],
         "scoreboard": [g for g in games if g.get("date") in (today_s, (today - timedelta(days=1)).isoformat())],
-        "injury": {"meta": injury["meta"], "diagnostics": {k: v for k, v in injury.get("diagnostics", {}).items() if k != "token_sample"}, "rows": injury["rows"][:300]},
+        "injury": {"meta": injury["meta"], "diagnostics": injury.get("diagnostics"), "rows": injury["rows"][:300], "diff": injury.get("diff"), "revisions": injury.get("revisions")},
     }
     write("desk_snapshot.json", snapshot)
     print(json.dumps({"ok": True, "kpis": kpis, "gates": {k: v["pass"] for k, v in gates.items()}, "errors": errors}, indent=1))
