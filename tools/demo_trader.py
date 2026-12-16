@@ -91,7 +91,9 @@ START_EQUITY_CENTS = 100_000  # paper-equity anchor for the risk budget
 QUOTE_MAX_AGE_MIN = ST.QUOTE_MAX_AGE_MIN  # 45, frozen with the SK strategies
 MIN_BOOK_DEPTH = ST.MIN_BOOK_DEPTH
 RISK_FRAC = ST.RISK_FRAC
-MAX_TICKS = 30_000
+# Bounded tick history: jump detection only needs the recent session, and this
+# file is committed every hop — 10k rows (~1.5 MB) keeps chain git growth sane.
+MAX_TICKS = 10_000
 SELFTEST_COOLDOWN_MIN = 360
 DEFAULT_CADENCE_NOTE = "seeded by session arena/db025dd8-zencoryx2"
 

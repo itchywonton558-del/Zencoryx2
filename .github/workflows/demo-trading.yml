@@ -202,12 +202,12 @@ jobs:
           fi
           HOP="${{ inputs.hop }}"
           if ! HOP="$HOP" [ "$HOP" -ge 0 ] 2>/dev/null; then HOP=0; fi
-          if [ "$HOP" -ge 96 ]; then
-            echo "Hop cap 96 reached — chain stops; re-seed to continue."
+          if [ "$HOP" -ge 144 ]; then
+            echo "Hop cap 144 reached — chain stops; re-seed to continue."
             exit 0
           fi
           NEXT=$(( HOP + 1 ))
-          echo "Chaining hop=$NEXT after 300s cadence (cap 96)."
+          echo "Chaining hop=$NEXT after 300s cadence (cap 144 ~ 15h: covers the full slate + settlements)."
           sleep 300
           gh workflow run demo-trading.yml \
             --ref "${GITHUB_REF_NAME}" \
