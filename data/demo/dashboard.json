@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-16T17:40:42Z",
+ "generated_at": "2026-12-16T17:46:15Z",
  "performance": {
-  "generated_at": "2026-12-16T17:40:42Z",
+  "generated_at": "2026-12-16T17:46:15Z",
   "mode": "kalshi-demo-live (real demo-account orders, play money)",
   "tested_family": [
    "SK1_JUMP_FADE",
@@ -26,14 +26,17 @@
   "by_category": {},
   "open_picks": 0,
   "settled_picks": 0,
-  "equity_series_points": 5,
+  "equity_series_points": 6,
   "account": {
    "balance": 2559.376,
    "portfolio_value": 10.2,
    "auth_ok": true,
-   "retrieved_at": "2026-12-16T17:40:42Z"
+   "retrieved_at": "2026-12-16T17:46:15Z"
   },
-  "route": {},
+  "route": {
+   "route": "v2",
+   "source": "self_test fallback (route.json not yet written)"
+  },
   "self_test": {
    "at": "2026-12-16T17:15:48Z",
    "order_ok": true,
@@ -49,9 +52,9 @@
    "problems": []
   },
   "last_run": {
-   "at": "2026-12-16T17:40:41Z",
+   "at": "2026-12-16T17:46:15Z",
    "tickers": 62,
-   "markets_ok": 62,
+   "markets_ok": 61,
    "signals": {},
    "route": "v2"
   },
@@ -80,6 +83,11 @@
     "id": "D-08",
     "severity": "low",
     "text": "SK3_MODEL_VALUE stays idle until data/projections.json exists (NBA feed gates) — fail closed, nothing invented."
+   },
+   {
+    "id": "D-11",
+    "severity": "low",
+    "text": "Equity points recorded before 2026-12-16T17:34Z carry a pre-fix ×100 unit error (balance was read as dollars while the API returns integer cents). Later points are unit-correct; history is kept unrewritten for auditability and the chart's y-scale is distorted until those points age out."
    }
   ]
  },
@@ -159,9 +167,25 @@
     "portfolio_value_source": "portfolio_value_dollars",
     "retrieved_at": "2026-12-16T17:40:42Z",
     "response_sha256": "56968d527e1e996a7fa1dabf566721bab57a9796c660e84bee8bc7c815917602"
+   },
+   {
+    "ts": "2026-12-16T17:46:15Z",
+    "balance": 2559.376,
+    "portfolio_value": 10.2,
+    "equity_total": 2569.576,
+    "realized_pnl_cents": 0,
+    "settled_stake_cents": 0,
+    "open_exposure_cents": 0,
+    "open_picks": 0,
+    "settled_picks": 0,
+    "source": "GET /portfolio/balance (authenticated)",
+    "balance_source": "balance_dollars",
+    "portfolio_value_source": "portfolio_value_dollars",
+    "retrieved_at": "2026-12-16T17:46:15Z",
+    "response_sha256": "4563dfbf65cc6dac8ab9daa4404aaa43414bdefaed4f7efb4647792927a8fe50"
    }
   ],
-  "updated_at": "2026-12-16T17:40:42Z",
+  "updated_at": "2026-12-16T17:46:15Z",
   "mode": "kalshi-demo-live",
   "units": "dollars"
  },
@@ -169,7 +193,7 @@
   "kalshi_demo_api": {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2",
    "used_for": "Authenticated portfolio, orders, fills, settlements; public markets, order books, trade prints, events.",
-   "retrieved_at": "2026-12-16T17:40:42Z"
+   "retrieved_at": "2026-12-16T17:46:15Z"
   },
   "kalshi_create_order_v2": {
    "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
@@ -193,18 +217,18 @@
   }
  },
  "last_run": {
-  "at": "2026-12-16T17:40:41Z",
+  "at": "2026-12-16T17:46:15Z",
   "stage": "cycle",
   "tickers": 62,
-  "markets_ok": 62,
-  "books_ok": 62,
+  "markets_ok": 61,
+  "books_ok": 61,
   "signals": {},
   "rejected": {},
   "placed": 0,
   "placed_new": 0,
-  "trade_prints_new": 605,
-  "trade_prints_duplicate": 1778,
-  "history_entries": 5218,
+  "trade_prints_new": 0,
+  "trade_prints_duplicate": 5,
+  "history_entries": 5279,
   "prereg_ok": true,
   "prereg_problems": [],
   "skipped_events": [],
@@ -216,15 +240,15 @@
    "max_trades_per_run": 6,
    "mode": "demo"
   },
-  "equity_cents": 256972.6,
+  "equity_cents": 256967.6,
   "dry_run": false
  },
  "auth": {
-  "at": "2026-12-16T17:40:42Z",
+  "at": "2026-12-16T17:46:15Z",
   "auth_ok": true,
   "balance": 2559.376,
   "portfolio_value": 10.2,
-  "retrieved_at": "2026-12-16T17:40:42Z",
-  "response_sha256": "56968d527e1e996a7fa1dabf566721bab57a9796c660e84bee8bc7c815917602"
+  "retrieved_at": "2026-12-16T17:46:15Z",
+  "response_sha256": "4563dfbf65cc6dac8ab9daa4404aaa43414bdefaed4f7efb4647792927a8fe50"
  }
 }
