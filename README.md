@@ -25,3 +25,14 @@ python3 -m http.server 8000                  # serve the site
 
 ## Docs
 Executive summary: `docs/EXECUTIVE_SUMMARY.md` · Sources: `docs/RESEARCH_SOURCES.md` · Tests: `docs/TEST_REPORT.md` · Open questions/flags: `review.html` · Coordination & audit log: `COORDINATION.md`.
+
+## Source policy
+
+The data inventory links official NBA and Kalshi sources for review. A link is not evidence that the data was fetched or validated. Only publish a value after storing its source, retrieval/revision time, checks, and reproducible transformation. See [Flagged for review](review.html) and [Coordination](COORDINATION.md).
+
+## Offline site checks
+
+Run `python3 scripts/validate_site.py` to check required pages, local links, and HTTPS source links on multi-cell table rows. This check does not fetch or authenticate against linked services, so it cannot verify live facts or source availability. GitHub Actions runs it on pull requests and non-main branch pushes.
+
+## Parallel offline toolkit (PR #11, preserved)
+`research/strategy_engine.py` is an independent offline, CSV-driven validation/paper-simulation engine with its own tests (`tests/test_strategy_engine.py`) and site validator (`scripts/validate_site.py`). Both toolkits are retained; they share the same fail-closed, provenance-first rules.

@@ -6,14 +6,14 @@
 <main>
 <section class="pagehead"><p class="eyebrow">DECISION LOG — SUGGESTIONS & CHANGES</p><h1>Suggestions board.</h1><p>Every suggestion for making the site more live, interactive and decision-useful is logged here with a status. Implemented items link the code/docs that landed them.</p></section>
 <div class="table-wrap"><table><thead><tr><th>ID</th><th>Suggestion</th><th>Why it helps decisions</th><th>Status</th></tr></thead><tbody>
-<tr><td>SUG-01</td><td>Live price chart with seconds/minutes/hours windows + axes, auto-refresh</td><td>See momentum and time-of-day effects without leaving the page</td><td><span class="badge">Implemented — Live Markets</span></td></tr>
-<tr><td>SUG-02</td><td>Order-book depth table (contracts at each price) beside the chart</td><td>Liquidity at the touch decides whether a signal is tradable</td><td><span class="badge">Implemented — Live Markets</span></td></tr>
-<tr><td>SUG-03</td><td>Auto-flag |Δ| ≥ $0.10 jumps with Pro Canvas context links</td><td>Directs manual review to the exact moment; causation never asserted</td><td><span class="badge">Implemented — src/poll_kalshi.py</span></td></tr>
-<tr><td>SUG-04</td><td>Headline = estimator disagreement; blend underneath</td><td>Prevents false precision from a single rating</td><td><span class="badge">Implemented — Projection</span></td></tr>
-<tr><td>SUG-05</td><td>WebSocket streaming (wss demo) in addition to REST polling</td><td>Sub-second book updates during games</td><td><span class="badge warn">Pending — needs mapped tickers + keys</span></td></tr>
-<tr><td>SUG-06</td><td>News-context panel auto-attached to jumps</td><td>Annotate what happened at jump time</td><td><span class="badge warn">Pending — only source-linked context allowed; browser polling not implemented</span></td></tr>
-<tr><td>SUG-07</td><td>Sound/alert on new ≥$0.10 jump while page open</td><td>Trader need not stare at the chart</td><td><span class="badge warn">Pending — request in review</span></td></tr>
-<tr><td>SUG-08</td><td>One-click gate report export (JSON) per slate</td><td>Auditability for every published pick</td><td><span class="badge">Implemented — data/status.json</span></td></tr>
+<tr><td>SUG-01</td><td>Live price chart with seconds/minutes/hours windows + axes, auto-refresh</td><td>See momentum and time-of-day effects without leaving the page</td><td><span class="badge">Implemented — Live Markets</span> <a href="https://external-api.demo.kalshi.co/trade-api/v2">Demo API</a></td></tr>
+<tr><td>SUG-02</td><td>Order-book depth table (contracts at each price) beside the chart</td><td>Liquidity at the touch decides whether a signal is tradable</td><td><span class="badge">Implemented — Live Markets</span> <a href="https://external-api.demo.kalshi.co/trade-api/v2">Demo API</a></td></tr>
+<tr><td>SUG-03</td><td>Auto-flag |Δ| ≥ $0.10 jumps with Pro Canvas context links</td><td>Directs manual review to the exact moment; causation never asserted</td><td><span class="badge">Implemented — src/poll_kalshi.py</span> <a href="https://pro.kalshi.com/canvas">Pro Canvas</a></td></tr>
+<tr><td>SUG-04</td><td>Headline = estimator disagreement; blend underneath</td><td>Prevents false precision from a single rating</td><td><span class="badge">Implemented — Projection</span> <a href="https://www.nba.com/stats">NBA Stats</a></td></tr>
+<tr><td>SUG-05</td><td>WebSocket streaming (wss demo) in addition to REST polling</td><td>Sub-second book updates during games</td><td><span class="badge warn">Pending — needs mapped tickers + keys</span> <a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi docs</a></td></tr>
+<tr><td>SUG-06</td><td>News-context panel auto-attached to jumps</td><td>Annotate what happened at jump time</td><td><span class="badge warn">Pending — only source-linked context allowed; browser polling not implemented</span> <a href="https://pro.kalshi.com/canvas">Pro Canvas</a></td></tr>
+<tr><td>SUG-07</td><td>Sound/alert on new ≥$0.10 jump while page open</td><td>Trader need not stare at the chart</td><td><span class="badge warn">Pending — request in review</span> <a href="https://www.nba.com/stats">NBA Stats</a></td></tr>
+<tr><td>SUG-08</td><td>One-click gate report export (JSON) per slate</td><td>Auditability for every published pick</td><td><span class="badge">Implemented — data/status.json</span> <a href="https://docs.github.com/en/pages">Pages docs</a></td></tr>
 </tbody></table></div>
 <p class="small">Add rows by editing this list in <code>tools/build_site.py</code> (single source for page generation).</p>
 
