@@ -1,0 +1,50 @@
+{
+  "games": [
+    {
+      "game_id": "0022600366",
+      "date": "2026-12-15",
+      "season": "2026-27",
+      "away_team": "SAS",
+      "home_team": "CLE",
+      "away_name": "San Antonio Spurs",
+      "home_name": "Cleveland Cavaliers",
+      "away_score": 117,
+      "home_score": 113,
+      "home_win": false,
+      "margin_home": -4,
+      "away_quarters": [
+        34,
+        31,
+        24,
+        28
+      ],
+      "home_quarters": [
+        34,
+        25,
+        28,
+        26
+      ],
+      "tip_utc": "2026-12-16T01:00:00Z",
+      "arena": null,
+      "verified": true,
+      "verification": "quarter scores sum to final; gameStatus==3",
+      "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+      "stored_at": "2026-12-16T06:52:59Z"
+    }
+  ],
+  "meta": {
+    "updated_at": "2026-12-16T06:52:59Z",
+    "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+    "rule": "gameStatus==3 and quarter scores sum to final score",
+    "verified_games": 1,
+    "rejected_this_run": [
+      {
+        "game_id": "0022600367",
+        "problems": [
+          "status is not Final (gameStatus != 3)"
+        ]
+      }
+    ]
+  },
+  "generated_at": "2026-12-16T06:53:00Z"
+}
