@@ -101,11 +101,12 @@ def normalise_from_capture() -> Dict[str, Any]:
                 "yes_bid": _dollars(m.get("yes_bid")),
                 "yes_ask": _dollars(m.get("yes_ask")),
                 "last_price": _dollars(m.get("last_price")),
-                "volume": m.get("volume"),
-                "open_interest": m.get("open_interest"),
+                "volume": _dollars(m.get("volume")),
+                "open_interest": _dollars(m.get("open_interest")),
                 "close_time": m.get("close_time"),
                 "floor_strike": m.get("floor_strike"),
-                "contracts_at_yes_touch": book.get("contracts_at_yes_touch") or m.get("yes_bid_size"),
+                "contracts_at_yes_touch": _dollars(book.get("contracts_at_yes_touch"))
+                or _dollars(m.get("yes_bid_size")),
                 "yes_depth_within_5c": book.get("yes_depth_within_5c"),
                 "no_depth_within_5c": book.get("no_depth_within_5c"),
                 "retrieved_at": book.get("retrieved_at_utc") or captured_at,
@@ -176,7 +177,7 @@ def fetch_live(max_books: int = 60) -> Dict[str, Any]:
                 break
 
     game_quotes = [q for q in quotes if q["series"] == "KXNBAGAME"]
-    game_quotes.sort(key=lambda q: -(float(q.get("volume") or 0)))
+    game_quotes.sort(key=lambda q: -(_dollars(q.get("volume")) or 0.0))
     for q in game_quotes[:max_books]:
         try:
             r = session.get(
