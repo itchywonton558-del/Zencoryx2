@@ -1,0 +1,61 @@
+name: nbaref refresh (official NBA reference data)
+# Reads official www.nba.com pages + official injury-report PDFs, verifies finals, rebuilds
+# nbaref/data and nbaref/*.html, and commits them back to the branch it ran on.
+# Fails closed: if any of the 30 official team pages cannot be read, no table is rebuilt.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [arena/ccf111af-zencoryx2]
+    paths: ["nbaref/**.py", ".github/workflows/nbaref-refresh.yml"]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: nbaref-refresh-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PDF text extractor (only third-party dependency)
+        run: pip install "pypdf==7.4.0"
+      - name: Unit tests (offline, official payload fixtures)
+        run: python -m unittest discover -s nbaref/tests -t . -v
+      - name: Build from official sources (fail-closed gates inside)
+        id: build
+        run: |
+          set +e
+          python -m nbaref.build
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Site check (links, official source on every row, no external scripts)
+        run: python -m nbaref.check_site
+      - name: Commit refreshed data to ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nbaref/data nbaref/*.html
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -q -m "chore(nbaref): refresh official NBA reference data $(date -u +%FT%H:%MZ) [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "push failed after retries"; exit 1
+      - name: Redeploy Pages after a data commit on main
+        if: github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main || echo "pages dispatch not available"
+      - name: Fail the run if the build failed closed
+        if: steps.build.outputs.rc != '0'
+        run: |
+          echo "nbaref build exited ${{ steps.build.outputs.rc }} (gates failed; previous tables kept)"; exit 1
