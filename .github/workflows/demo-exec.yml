@@ -1,0 +1,117 @@
+name: demo-exec
+
+# Capped Kalshi DEMO order execution + performance harvest.
+# Calls the Vercel relay (server-side key; GitHub secrets are 403 for every
+# session), which runs vercel/execute.js: frozen M3 YES-side signal from the
+# committed mission dashboard, live edge re-check >= 7c after fees, <= 10
+# contracts, <= $10, one order per call, idempotent client_order_id.
+# Every response — placed, refused, or dry-run — is committed under
+# data/demo_exec/ so the site can track demo-account performance.
+# Sources: https://docs.kalshi.com/api-reference/orders/create-order-v2
+#          https://docs.kalshi.com/getting_started/api_keys
+
+on:
+  schedule:
+    - cron: '23,53 * * * *'   # every 30 min, offset from mission/live refreshers
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Evaluate signals only — do not place an order'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-exec
+  cancel-in-progress: false
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Engine unit tests (mocked, no network)
+        run: node --test vercel/tests/execute.test.js
+
+      - name: Relay health probe
+        run: |
+          set -uo pipefail
+          code=$(curl -sS -m 30 -o /tmp/health.json -w "%{http_code}" \
+            "https://zencoryx2-demo-relay.vercel.app/api/demo?action=health") || code=000
+          echo "health_http=$code"
+          cat /tmp/health.json || true
+          echo
+          if [ "$code" != "200" ]; then
+            echo "::error::relay health check failed (HTTP $code)"
+            exit 1
+          fi
+
+      - name: Call relay execute (capped demo order)
+        id: exec
+        run: |
+          set -uo pipefail
+          DRY=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY="&dry_run=1"
+          fi
+          TS=$(date -u +%Y%m%dT%H%M%SZ)
+          code=$(curl -sS -m 90 -o /tmp/exec.json -w "%{http_code}" \
+            "https://zencoryx2-demo-relay.vercel.app/api/demo?action=execute${DRY}") || code=000
+          echo "execute_http=$code"
+          python3 - "$code" "$TS" <<'PY'
+          import json, os, sys
+          code, ts = sys.argv[1], sys.argv[2]
+          raw = b""
+          try:
+              raw = open("/tmp/exec.json", "rb").read()
+              body = json.loads(raw.decode("utf-8"))
+          except Exception as exc:
+              body = {"parse_error": str(exc), "raw": raw[:500].decode("utf-8", "ignore")}
+          rec = {
+              "retrieved_at": ts + "Z" if not ts.endswith("Z") else ts,
+              "http_status": int(code) if code.isdigit() else code,
+              "relay_url": "https://zencoryx2-demo-relay.vercel.app/api/demo?action=execute",
+              "source": {
+                  "signal_source": body.get("source", {}).get("dashboard_url"),
+                  "strategy": (body.get("strategy") or {}).get("id"),
+                  "preregistration": (body.get("strategy") or {}).get("preregistration"),
+              },
+              "response": body,
+          }
+          os.makedirs("data/demo_exec/history", exist_ok=True)
+          with open(f"data/demo_exec/history/{ts}.json", "w") as fh:
+              json.dump(rec, fh, indent=1)
+          with open("data/demo_exec/latest.json", "w") as fh:
+              json.dump(rec, fh, indent=1)
+          order = body.get("order") or {}
+          print(f"status={body.get('ok')} detail={body.get('detail')}")
+          print(f"order={order.get('status')} ticker={order.get('ticker')} "
+                f"fill={order.get('fill_count')} id={order.get('order_id')}")
+          print(f"candidates={len(body.get('candidates') or [])} "
+                f"balance_cents={(body.get('portfolio') or {}).get('balance_cents')}")
+          PY
+          if [ "$code" = "000" ] || [ "$code" = "502" ] || [ "$code" = "503" ]; then
+            echo "::error::relay execute transport failure (HTTP $code)"
+            exit 1
+          fi
+
+      - name: Commit harvest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/demo_exec
+          if git diff --cached --quiet; then
+            echo "No harvest change this run."
+          else
+            git commit -m "chore(demo-exec): demo relay harvest $(date -u +%F-%H:%M) [skip ci]"
+            ok=""
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+              sleep 15
+            done
+            if [ -z "$ok" ]; then echo "::error::demo-exec harvest could not be pushed after 5 attempts"; exit 1; fi
+          fi
