@@ -1,6 +1,6 @@
-# NBA strategy pre-registration and validation protocol
+# NBA strategy hypotheses and robustness protocol
 
-**Status: design only — no strategy is registered, tested, profitable, or approved.** This document defines how a future test could be run without pretending that the repository has a usable historical dataset, a current market universe, verified fills, or an authenticated demo account. All parameters marked `UNSET` are hard blockers, not invitations to pick convenient values after seeing results.
+**Status: design only — no strategy is registered, tested, profitable, or approved.** This document supplements the repository's offline pre-registration and fixed-fee paper-simulation utility with NBA-specific falsifiable model hypotheses and the additional walk-forward, uncertainty, multiple-testing, model-disagreement, minutes-redistribution, market-prior, correlation, and luck gates that the utility does not implement. It does not claim that the code is live or production-ready. No usable historical dataset, current market universe, verified fills, or authenticated demo account is present. All parameters marked `UNSET` are hard blockers, not invitations to pick convenient values after seeing results.
 
 Reviewed official reference pages on 2026-12-16 UTC:
 
