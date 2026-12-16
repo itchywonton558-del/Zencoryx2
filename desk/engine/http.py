@@ -119,8 +119,10 @@ def request(method: str, url: str, *, headers: dict[str, str] | None = None,
                             retrieved_at=_now())
             if exc.code in accept_status:
                 return last
-            if exc.code < 500 and exc.code != 429:
-                return last  # client errors are not retryable
+            # 401/403/405 are frequently user-agent or bot-policy rejections, not real client
+            # errors, so they are worth one retry under a different header profile.
+            if exc.code < 500 and exc.code not in (401, 403, 405, 429):
+                return last
         except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError) as exc:
             reason = getattr(exc, "reason", exc)
             last = Response(url=url, status=0, error=f"network: {reason}",

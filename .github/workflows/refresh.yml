@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install signing dependency (Kalshi auth only; pipeline is stdlib)
-        run: pip install cryptography
+        run: pip install cryptography pytest
       - name: Run pipeline (fail-closed gates inside)
         env:
           KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
