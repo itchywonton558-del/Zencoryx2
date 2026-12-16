@@ -329,26 +329,64 @@ class KalshiClient:
         price: Optional[int] = None,
         order_type: str = "limit",
         client_order_id: Optional[str] = None,
+        time_in_force: str = "good_till_canceled",
     ) -> tuple[Any, Provenance]:
-        """Place an order on the demo account (paper/simulated trading).
+        """Place an order on the demo account via the V2 event-order endpoint.
 
         action: "buy" | "sell"; side: "yes" | "no"; price in cents (1..99).
+
+        V2 shape (verified on the demo exchange 2026-12-16 — legacy
+        POST /portfolio/orders now returns 410 Gone; see desk/engine/kalshi.py
+        notes and https://docs.kalshi.com/api-reference/orders/create-order-v2):
+        single-book sides where "bid" = buy YES and "ask" = sell YES, with
+        fixed-point strings for count/price. Mapping used here:
+
+            buy  YES @ p  -> side=bid, price = p/100
+            buy  NO  @ p  -> side=ask, price = (100-p)/100   (sell YES at 1-p)
+            sell YES @ p  -> side=ask, price = p/100
+            sell NO  @ p  -> side=bid, price = (100-p)/100
+
+        Buying NO at p is exactly selling YES at 1-p: if YES settles you lose
+        p (pay 1, kept 1-p); if NO settles you keep 1-p (= +1-p profit on a p
+        cost). Same economics as the legacy side="no" order.
         """
+        import uuid as _uuid
+
+        if price is None:
+            raise ValueError("limit orders require a price in cents")
+        if action not in ("buy", "sell") or side not in ("yes", "no"):
+            raise ValueError("action must be buy|sell and side must be yes|no")
+        p_dollars = float(price) / 100.0
+        if not (0.0 < p_dollars < 1.0):
+            raise ValueError("price must be in cents between 1 and 99")
+        buy_yes = (action == "buy" and side == "yes") or (action == "sell" and side == "no")
+        v2_side = "bid" if buy_yes else "ask"
+        v2_price = p_dollars if side == "yes" else round(1.0 - p_dollars, 4)
         payload: dict[str, Any] = {
             "ticker": ticker,
-            "action": action,
-            "side": side,
-            "count": count,
-            "type": order_type,
+            "client_order_id": client_order_id or str(_uuid.uuid4()),
+            "side": v2_side,
+            "count": f"{float(count):.2f}",
+            "price": f"{v2_price:.4f}",
+            "time_in_force": time_in_force,
+            "self_trade_prevention_type": "taker_at_cross",
+            "post_only": False,
+            "cancel_order_on_pause": False,
+            "reduce_only": False,
+            "subaccount": 0,
         }
-        if price is not None:
-            payload["price"] = price
-        if client_order_id:
-            payload["client_order_id"] = client_order_id
-        return self.post("/portfolio/orders", payload)
+        return self.post("/portfolio/events/orders", payload)
 
     def cancel_order(self, order_id: str) -> tuple[Any, Provenance]:
-        return self.request("DELETE", f"/portfolio/orders/{order_id}")
+        """Cancel an order. The V2 cancel path is not documented in our notes
+        (desk/engine/kalshi.py has no cancel); probe the legacy DELETE first
+        and fall back to the V2 family path, recording which one worked."""
+        try:
+            return self.request("DELETE", f"/portfolio/orders/{order_id}")
+        except KalshiHTTPError as exc:
+            if exc.status not in (404, 405, 410):
+                raise
+            return self.request("DELETE", f"/portfolio/events/orders/{order_id}")
 
     def get_order(self, order_id: str) -> tuple[Any, Provenance]:
         return self.get(f"/portfolio/orders/{order_id}")

@@ -202,6 +202,35 @@ def test_open_tickers_statuses():
     assert _open_tickers(tr) == {"A", "C", "D"}
 
 
+@_needs_deps
+def test_create_order_v2_mapping():
+    """Legacy /portfolio/orders writes are 410 Gone; orders must use the V2
+    single-book shape (side bid=buy YES / ask=sell YES, fixed-point strings)."""
+    from kalshi.client import KalshiClient
+
+    c = KalshiClient(api_key_id="test", base_url="https://example.invalid/trade-api/v2")
+    captured = {}
+
+    def fake_post(path, payload, **kw):
+        captured["path"] = path
+        captured["payload"] = payload
+        return {"order": {}}, None
+
+    c.post = fake_post
+    c.create_order(ticker="T", action="buy", side="yes", count=5, price=51,
+                   client_order_id="CID1")
+    assert captured["path"] == "/portfolio/events/orders"
+    p = captured["payload"]
+    assert p["side"] == "bid" and p["price"] == "0.5100" and p["count"] == "5.00"
+    assert p["client_order_id"] == "CID1" and p["time_in_force"] == "good_till_canceled"
+    # buy NO @ 0.40 == sell YES @ 0.60
+    c.create_order(ticker="T", action="buy", side="no", count=3, price=40)
+    assert captured["payload"]["side"] == "ask" and captured["payload"]["price"] == "0.6000"
+    # sell NO @ 0.30 == buy YES @ 0.70
+    c.create_order(ticker="T", action="sell", side="no", count=3, price=30)
+    assert captured["payload"]["side"] == "bid" and captured["payload"]["price"] == "0.7000"
+
+
 # ------------------------------------------------------- execute_trades report
 def _trade(pick, strat, ticker, side, price, count, result=None, pnl=None, cat="single"):
     t = {"pick_id": pick, "strategy": strat, "category": cat, "ticker": ticker,
