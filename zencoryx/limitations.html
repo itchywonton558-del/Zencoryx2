@@ -134,18 +134,14 @@
         GitHub Actions run the collectors with full network; every failure
         is logged with its official source link.</td>
         <td><a href="flagged.html">flagged items</a> · <a href="https://trading-api.readme.io/reference" target="_blank" rel="noopener">Kalshi API docs</a></td></tr>
-    <tr><td>Only the demo (paper) Kalshi key exists in this project</td>
-        <td>Everything is paper/simulated by design; no live money path
-        exists in the code.</td>
-        <td><span class="badge badge-ok">BY DESIGN</span></td>
-        <td><a href="https://trading-api.readme.io/reference/authentication" target="_blank" rel="noopener">auth docs</a></td></tr>
-    <tr><td>Secrets hygiene: the Ed25519 private key is gitignored
-        (secrets/kalshi_demo_key.pem or env var)</td>
-        <td>CI runs that need the key must inject it as a secret; local
-        runs read the file.</td>
-        <td><span class="badge badge-ok">ENFORCED</span> — see
-        .gitignore</td>
-        <td><a href="https://github.com" target="_blank" rel="noopener">github.com</a></td></tr>
+    <tr><td>Demo order authentication is not currently verified</td>
+        <td>The prior demo private key was exposed in public Git history and must not be reused. No replacement secret availability can be confirmed because GitHub Actions secret listing returned HTTP 403. Public market reads can still run; authenticated account and order routes require secrets.</td>
+        <td><span class="badge badge-warn">BLOCKED / UNKNOWN</span> — runner fails closed without both replacement secrets and the approved demo host.</td>
+        <td><a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys</a> · <a href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions Secrets</a></td></tr>
+    <tr><td>Credential-file policy</td>
+        <td>The tracked credential file was removed and the path is ignored. Current-tree secret scanning does not remove or certify public Git history; rotation remains unverified.</td>
+        <td><span class="badge badge-warn">ROTATE / REVIEW</span></td>
+        <td><a href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions Secrets</a></td></tr>
     <tr><td>News/causal attribution for sharp moves</td>
         <td>No verified news feed wired; cause links stay UNVERIFIED.</td>
         <td><span class="badge badge-warn">OPEN</span> — see suggestions
