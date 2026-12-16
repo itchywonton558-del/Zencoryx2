@@ -3,6 +3,7 @@
 | Task | Status | Owner | Scope |
 |---|---|---|---|
 | Initial NBA research dashboard, evidence register, and GitHub Pages scaffold | done | arena/3ab89166-zencoryx2 | all repository files (repository was otherwise empty) |
+| Offline strategy pre-registration, data gates, paper simulation, and tamper-evident ledger toolkit | in progress | arena/29e9c16a-zencoryx2 | research/strategy_engine.py, research/README.md, tests/test_strategy_engine.py, COORDINATION.md |
 
 ## Session log
 
