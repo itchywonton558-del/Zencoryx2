@@ -667,3 +667,19 @@ which is a real HTTP fetch of the live URLs from a runner — including this ses
 The two SK5 positions resolve with tonight's MIL@HOU final; the next scheduled `shadow-trading` run settles
 them from the exchange result and the leaderboard picks up PnL, hit rate and z-score automatically — that is
 the first forward datapoint this repository will have. Nothing about profitability is claimed before then.
+
+### Merge record — session `arena/73f23653-zencoryx2` (PR #89)
+
+- **PR #89 merged** 2026-12-16T16:21:42Z → merge commit `8734e864de49129bf5b0bbdc025a5e9a34b7b74e` on `main`
+  ([PR #89](https://github.com/itchywonton558-del/Zencoryx2/pull/89)).
+- Checks at merge: `validate` ✓ · `test` ✓ · `register` ✓ (the repo-wide Vercel check still resolves to
+  `upgradeToPro=build-rate-limit` on the Hobby plan — not caused by this PR).
+- `main` `Tests and site checks` succeeded on the merge commit; `Deploy static site to GitHub Pages`
+  completed successfully on `3025d7f` (the merge commit's Pages run was superseded by a newer push).
+- Post-merge state verified on `origin/main`: `data/status.json` = **LOCKED 2/8**, `luck_band` FAIL
+  (`unavailable: no finite per-team luck z-scores`); `src/validate.py` provenance fails closed on an
+  empty manifest.
+- Merge friction: `main` receives automated data commits every few minutes; the PR was `CONFLICTING`
+  twice and each time only `COORDINATION.md` conflicted (resolved as a union — both blocks kept).
+  Also note: scheduled `kalshi-sync` bot commits land on open PR branches; the branch was rebased onto
+  the latest `main` and force-pushed over them (their data refresh is re-produced on `main`).
