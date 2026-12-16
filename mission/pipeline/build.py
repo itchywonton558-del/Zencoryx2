@@ -312,8 +312,12 @@ def make_trade(strategy, ticker, side, price, quote_ts, extra=None):
     if contracts <= 0:
         return None
     fee = fee_dollars(price, contracts)
+    # The frozen strategy cap is one OPEN position per strategy+ticker.
+    # Snapshot timestamps are metadata, not a new signal identity: otherwise
+    # every refresh could stack another copy of the same position.
+    signal_id = f"{strategy}|{ticker}|{side}"
     trade = {
-        "signal_id": f"{strategy}|{ticker}|{side}|{quote_ts}",
+        "signal_id": signal_id,
         "strategy": strategy, "ticker": ticker, "topic": topic_of(ticker),
         "side": side, "price": round(float(price), 4), "contracts": contracts,
         "fee_usd": round(fee, 6), "stake_usd": round(contracts * price, 4),
@@ -570,7 +574,15 @@ def append_entries(path: Path, new_entries):
 
 
 def fold_trades(entries):
-    """Apply settlements onto paper trades; demo attempts are never pooled."""
+    """Apply settlements; migrate legacy duplicate open snapshots for views.
+
+    Ledger entries remain immutable and every historical fill is retained in
+    the chain. For the portfolio/gates projection, positions are keyed by
+    strategy+ticker (the frozen cap), preserving settled observations but
+    exposing at most one open position for each capped key. If legacy snapshots
+    duplicated an open key, keep the earliest record and annotate the collapsed
+    rows so the dashboard does not present them as independent bets.
+    """
     trades = {}
     demo_attempts = []
     for e in entries:
@@ -584,7 +596,26 @@ def fold_trades(entries):
                                             "truth_source", "settlement_source_url") if k in p})
         elif e.get("kind") == "demo_order_attempt":
             demo_attempts.append(p)
-    return list(trades.values()), demo_attempts
+
+    # Old signal IDs included quote_ts, allowing the same position to be
+    # appended on every refresh. Project one representative per preregistered
+    # strategy+ticker cap key, even after it settles; otherwise a duplicate
+    # legacy open row could reappear when the representative settles and later
+    # inflate the sample. The immutable chain still contains every original row.
+    unique = {}
+    collapsed_by_key = {}
+    for t in trades.values():
+        cap_key = (t.get("strategy"), t.get("ticker"))
+        if cap_key not in unique:
+            unique[cap_key] = t
+            collapsed_by_key[cap_key] = 0
+        else:
+            collapsed_by_key[cap_key] += 1
+    for cap_key, t in unique.items():
+        t["position_cap_key"] = "|".join(cap_key)
+        t["legacy_duplicate_count_collapsed"] = collapsed_by_key[cap_key]
+    result = list(unique.values())
+    return result, demo_attempts
 
 
 # --------------------------------------------------------------------------
@@ -685,7 +716,12 @@ def build_dashboard(root: Path = ROOT, now=None, persist=True):
     # Fold existing ledger, append new signals + settlements + demo attempts.
     entries = read_ledger(LEDGER)
     folded, _demo_prev = fold_trades(entries)
-    folded_by_id = {t["signal_id"]: t for t in folded}
+    # Enforce the preregistered one-position cap across refreshes. The stable
+    # signal ID is the primary idempotency guard; this key also suppresses a
+    # re-entry when legacy timestamp-based IDs already exist in the chain.
+    existing_position_keys = {(t.get("strategy"), t.get("ticker")) for t in folded}
+    new_trades = [t for t in new_trades
+                  if (t.get("strategy"), t.get("ticker")) not in existing_position_keys]
     to_append = [("paper_trade", t) for t in new_trades]
     for t in list(folded) + new_trades:
         if t.get("status") != "OPEN":
@@ -758,6 +794,8 @@ def build_dashboard(root: Path = ROOT, now=None, persist=True):
     settled_pnls = [t["pnl_usd"] for t in all_trades if str(t.get("status", "")).startswith("SETTLED")]
     bankroll = 1000.0 + sum(settled_pnls or [])
     open_risk = round(sum(t["stake_usd"] for t in all_trades if t.get("status") == "OPEN"), 4)
+    legacy_duplicates_collapsed = sum(t.get("legacy_duplicate_count_collapsed", 0)
+                                      for t in all_trades if t.get("status") == "OPEN")
 
     # Parlay illustration: naive product next to rho (UNVERIFIED until measured).
     parlay = {"legs": [], "naive_product": None, "rho": None, "rho_status": "UNVERIFIED — <30 settled correlated pairs",
@@ -799,6 +837,7 @@ def build_dashboard(root: Path = ROOT, now=None, persist=True):
                    "price_points": sum(len(v) for v in points.values()), "jumps_ge_0_10": len(jumps),
                    "projections": len(projections), "verified_finals": sum(1 for g in results if g["mission_verified"]),
                    "paper_open": sum(1 for t in all_trades if t.get("status") == "OPEN"),
+                   "paper_legacy_open_duplicates_collapsed": legacy_duplicates_collapsed,
                    "paper_settled": len(settled_pnls)},
         "topics": sorted({m["topic"] for m in markets}),
         "markets": markets,
@@ -830,7 +869,7 @@ def build_dashboard(root: Path = ROOT, now=None, persist=True):
             "open_risk_usd": open_risk,
             "open_trades": [t for t in all_trades if t.get("status") == "OPEN"],
             "settled_trades": [t for t in all_trades if str(t.get("status", "")).startswith(("SETTLED", "VOID"))],
-            "note": "Bankroll moves only on settlement; open stake excluded from settled PnL until resolution (yes/no shown per trade).",
+            "note": "Bankroll moves only on settlement; open stake excluded from settled PnL until resolution (yes/no shown per trade). Legacy duplicate open snapshots are collapsed to the frozen one-position-per-strategy/ticker cap for this view; the append-only ledger itself is unchanged.",
         },
         "demo_account": demo_status,
         "demo_order_attempts": demo_attempts,
