@@ -1,2 +1,197 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Evidence-first NBA projection and strategy research dashboard"><title>NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="hero"><p class="eyebrow">EVIDENCE-FIRST · PAPER-TRADING ONLY</p><h1>Turn NBA questions<br>into testable decisions.</h1><p class="lead">A transparent research workspace for projections, strategy validation, and eventual simulated-market tracking. No picks or account performance are shown until the inputs and provenance gates can support them.</p><div class="actions"><a class="button" href="projection.html">Open projections</a><a class="button secondary" href="strategy.html">Review test plan</a></div></section><section class="metrics"><article><span>Live NBA data</span><strong>Not connected</strong><small>No official feed retrieved</small></article><article><span>Validated strategies</span><strong>0 published</strong><small>No backtest evidence available</small></article><article><span>Demo trades</span><strong>None recorded</strong><small>Credentials intentionally not used</small></article></section><section class="grid"><article class="panel"><p class="eyebrow">EXECUTIVE SUMMARY</p><h2>What can be concluded today?</h2><p>Nothing about profitability or current NBA markets can be responsibly concluded from the repository: it contains no data pipeline, historical dataset, model, tests, or trade records. The safe first deliverable is a gated research framework, not a claim of edge.</p><p>Strategy hypotheses below are falsifiable research proposals. They must beat market-based baselines out of sample, survive uncertainty and transaction costs, and pass a pre-registered risk review before any paper order is enabled.</p></article><article class="panel"><p class="eyebrow">OPERATING RULE</p><h2>Projection is not a bet.</h2><p>The projection surface is for estimates and uncertainty. The bet surface remains disabled until source freshness, market mapping, settlement rules, independent validation, and risk limits all pass. No model output here is financial advice.</p><a href="review.html">See missing information and blockers →</a></article></section><footer>Research dashboard · Values without primary-source verification are intentionally left blank. <a href="COORDINATION.md">Coordination and audit log</a></footer></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NBA Decision Lab — Executive Summary</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="data.html">Data &amp; Arenas</a>
+        <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Executive Summary &amp; Research Command</h1>
+        <p class="subtitle">
+          Evidence-first 2026-27 NBA projection engine, tamper-evident pre-tip ledger, injury revision archive, and Kalshi demo tracking hub.
+          Every table row links an official verified source. Unverified values remain blank and flagged.
+        </p>
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+        <span class="badge badge-proj">Projection Surface: Active</span>
+        <span class="badge badge-bet">Bet Surface: Gated (0 Picks)</span>
+      </div>
+    </div>
+
+    <div class="banner banner-danger">
+      <strong>Security Action Required:</strong> A Kalshi demo Ed25519 private key (key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code>) was pasted in chat and must be treated as compromised.
+      It is <strong>not</strong> stored in this repository or frontend. Revoke/rotate it in Kalshi and supply the rotated key only via environment variables before enabling live demo polling.
+      <a href="review.html#security">See security action &amp; limitations →</a>
+    </div>
+
+    <div class="grid grid-4" id="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Provenance Gate</div>
+        <div class="kpi-value" id="kpi-prov">Loading…</div>
+        <div class="kpi-note">30 teams × 4 official NBA tables cross-checked</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Pinned Home-Court Adv</div>
+        <div class="kpi-value" id="kpi-hca">—</div>
+        <div class="kpi-note">Measured home win rate (not freely fitted)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Dec 16–19 Projections</div>
+        <div class="kpi-value" id="kpi-proj">—</div>
+        <div class="kpi-note">13 Dec 16 pre-tip SHA-256 sealed projections</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Validated Bet Strategies</div>
+        <div class="kpi-value">0 / 4</div>
+        <div class="kpi-note">0 live or demo trades executed; bet surface gated</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="panel" style="border-top:4px solid var(--proj)">
+        <h2><span class="badge badge-proj">Safe to Publish</span> Projection Surface</h2>
+        <p class="panel-desc">Descriptive team modeling and slate analysis computed from verified 2026-27 NBA official data. Completely separated from wager recommendations.</p>
+        <ul class="clean">
+          <li><strong>Two independent estimators:</strong> Possessions × PPP (Estimator A) vs. EB-shrunk Traditional/Opponent (Estimator B). Headline confidence signal is their <strong>disagreement</strong>, with the blend underneath.</li>
+          <li><strong>Measured HCA:</strong> Pinned directly to 2026-27 home win rate (<span id="home-rate-inline">—</span>), avoiding arbitrary +3.0 pt assumptions.</li>
+          <li><strong>Fatigue &amp; Travel:</strong> Rest days, B2B, 3-in-4, and Haversine miles computed from official schedule and 30-arena coordinates.</li>
+          <li><strong>Luck noise-band flag:</strong> <span id="phi-luck-inline">PHI flagged outside ±1.65 z-score band</span>.</li>
+        </ul>
+        <p style="margin:0.8rem 0 0"><a class="btn primary" href="projection.html">Open Projection Surface →</a></p>
+      </section>
+
+      <section class="panel" style="border-top:4px solid var(--bet)">
+        <h2><span class="badge badge-bet">Gated</span> Bet Surface &amp; Kalshi Demo</h2>
+        <p class="panel-desc">Wager selection and automated demo trading stay disabled until out-of-sample calibration, closing lines, injury-report completeness, and rotated credentials are verified.</p>
+        <ul class="clean">
+          <li><strong>Pre-tip SHA-256 ledger:</strong> 13 Dec 16 projection seals chained from genesis hash with browser-side WebCrypto verification.</li>
+          <li><strong>Official-final settlement:</strong> 5 Dec 14–15 games verified FINAL (Q1–Q4 summed); <code>DEN@POR</code> (<code>0022600367</code>) explicitly left <strong>UNSETTLED</strong>.</li>
+          <li><strong>Kalshi July 7, 2026 fee schedule:</strong> Exact 21-row fee model verified including <code>KXMVE</code> correlated combo <code>M=2</code> taker / <code>M=1</code> maker multipliers.</li>
+          <li><strong>Pre-registered hypotheses:</strong> 4 strategies frozen prior to first bet; none promoted yet.</li>
+        </ul>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem">
+          <a class="btn" href="bet.html">Bet Surface &amp; Ledger →</a>
+          <a class="btn" href="kalshi.html">Kalshi Monitor →</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Topic Navigation &amp; Readiness Matrix</h2>
+      <p class="panel-desc">Grouped by analytical topic so research decisions remain clearly separated from gated execution.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Topic / Surface</th>
+              <th>Status</th>
+              <th>Key Deliverable</th>
+              <th>Primary Official Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="projection.html"><strong>NBA Rolling Slate Projections</strong></a></td>
+              <td><span class="badge badge-proj">Projection</span></td>
+              <td>Dec 16 (13 games) + Dec 17–19 (19 games) disagreement-first model outputs, rotation column &amp; fatigue</td>
+              <td><a class="src-link" href="https://www.nba.com/schedule" target="_blank" rel="noopener">nba.com/schedule ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="bet.html"><strong>Gated Bets &amp; Tamper-Evident Ledger</strong></a></td>
+              <td><span class="badge badge-bet">Gated</span></td>
+              <td>6+ fail-closed promotion gates, SHA-256 chain verifier, 5 verified finals &amp; unsettled <code>DEN@POR</code></td>
+              <td><a class="src-link" href="https://www.nba.com/game/sas-vs-cle-0022600366" target="_blank" rel="noopener">SAS@CLE Final ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="kalshi.html"><strong>Kalshi Pro Canvas &amp; Demo Monitor</strong></a></td>
+              <td><span class="badge badge-warn">Key Rotation Pending</span></td>
+              <td>Interactive price/depth/jump chart (Sec/Min/Hr preview), July 7, 2026 21-row fee table &amp; calculator</td>
+              <td><a class="src-link" href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener">Fee Schedule PDF ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="injuries.html"><strong>Injury Archive &amp; Minutes Redistribution</strong></a></td>
+              <td><span class="badge badge-proj">Verified</span></td>
+              <td>3 archived Dec 16 PDFs, revision diff log (<code>Bogojlub→Bogoljub</code>), 122 verbatim rows, <code>SAS@CLE</code> box</td>
+              <td><a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf" target="_blank" rel="noopener">01:30 AM ET PDF ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="strategy.html"><strong>Strategy Lab &amp; Parlay Pricer</strong></a></td>
+              <td><span class="badge badge-info">Pre-Registered</span></td>
+              <td>4 frozen pre-registrations (<code>STRAT-001–004</code>) &amp; interactive correlated <code>ρ</code> vs naive pricer</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Docs ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="data.html"><strong>30-Team Verified Stats, Luck &amp; Arenas</strong></a></td>
+              <td><span class="badge badge-proj">Verified</span></td>
+              <td>Standings, Trad, Opp, Adv, Pythagorean luck z-scores, 30 arena coords &amp; Haversine calculator</td>
+              <td><a class="src-link" href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">NBA Team Advanced ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="review.html"><strong>Flagged for Review, Gaps &amp; Suggestions</strong></a></td>
+              <td><span class="badge badge-warn">8 Review Items</span></td>
+              <td>Irregularities, tool limitations, open questions, and improvement roadmap</td>
+              <td><a class="src-link" href="https://www.nba.com/news/all-30-nba-arenas-by-team" target="_blank" rel="noopener">NBA Arenas List ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Snapshot Freshness &amp; Manifest</h2>
+      <p class="panel-desc" id="manifest-summary">Loading data manifest metadata…</p>
+      <p class="small">
+        Repository workflow: <a href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener">GitHub Actions runs ↗</a> ·
+        Pro Canvas: <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">pro.kalshi.com/canvas ↗</a> ·
+        Coordination log: <code>COORDINATION.md</code>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    NBA Decision Lab · GitHub Pages static build (zero external runtime scripts) · Snapshot retrieved 2026-12-16 UTC · Projection &amp; Bet surfaces strictly separated.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    NBALab.loadBundle().then((b) => {
+      document.getElementById("kpi-prov").innerHTML = `<span class="pos">${NBALab.esc(b.provenance.status)}</span>`;
+      const wr = (b.pinned_hca.measured_home_win_rate * 100).toFixed(2);
+      document.getElementById("kpi-hca").textContent = `${wr}% (${NBALab.numFmt(b.pinned_hca.pinned_hca_pts, 2, true)})`;
+      document.getElementById("home-rate-inline").textContent = `${b.pinned_hca.home_wins}-${b.pinned_hca.home_losses} = ${wr}%`;
+      const totalProj = b.projections_dec16.length + b.projections_dec17_19.length;
+      document.getElementById("kpi-proj").textContent = `${totalProj} games`;
+      const phi = b.luck_table.find((r) => r.abbr === "PHI");
+      if (phi) {
+        document.getElementById("phi-luck-inline").innerHTML =
+          `<strong>PHI</strong> ${phi.w}-${phi.l} vs ${phi.expected_w} expected (<strong>z=${NBALab.numFmt(phi.luck_z, 2, true)}</strong>, ${NBALab.esc(phi.direction)}) — strategy gate blocked`;
+      }
+      document.getElementById("manifest-summary").textContent =
+        `Bundle generated ${b.generated_at_utc} · Provenance verified ${b.provenance.teams_verified} teams / ${b.provenance.total_team_games} team-pair games (${b.baselines.total_team_possessions.toLocaleString()} team possessions) · SHA-256 ledger head: ${b.ledger.chain.head_hash.slice(0, 16)}… (${b.ledger.chain.count} seals, chain valid=${b.ledger.chain.valid}).`;
+    }).catch((err) => {
+      document.getElementById("kpi-prov").textContent = "Bundle Error";
+      document.getElementById("manifest-summary").textContent = String(err);
+    });
+  </script>
+</body>
+</html>

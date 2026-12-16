@@ -10,8 +10,21 @@ from typing import Any
 GENESIS_HASH = "0" * 64
 
 
+def _normalize_jcs(val: Any) -> Any:
+    """Normalize finite whole-number floats to int so Python matches JS JSON.stringify (RFC 8785-style)."""
+    if isinstance(val, bool) or val is None:
+        return val
+    if isinstance(val, float) and val.is_integer() and abs(val) < 1e15:
+        return int(val)
+    if isinstance(val, dict):
+        return {k: _normalize_jcs(v) for k, v in val.items()}
+    if isinstance(val, list):
+        return [_normalize_jcs(v) for v in val]
+    return val
+
+
 def canonical_json(obj: dict[str, Any]) -> str:
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return json.dumps(_normalize_jcs(obj), sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
 def sha256_record(body: dict[str, Any]) -> str:

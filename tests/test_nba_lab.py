@@ -190,8 +190,10 @@ class TestLedgerAndKalshi(unittest.TestCase):
             self.assertEqual(s["skipped_unfinal"], 1)
 
             # Tamper 1 byte -> verify_chain MUST fail!
-            raw = sealed.read_text(encoding="utf-8").replace("231.0", "232.0")
-            sealed.write_text(raw, encoding="utf-8")
+            raw = sealed.read_text(encoding="utf-8")
+            tampered = raw.replace("231", "232", 1)
+            self.assertNotEqual(raw, tampered)
+            sealed.write_text(tampered, encoding="utf-8")
             self.assertFalse(verify_chain(sealed)["valid"])
             with self.assertRaises(ValueError):
                 settle_from_official_finals(sealed, settled, results)
