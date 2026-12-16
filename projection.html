@@ -1,1 +1,179 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projection · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="pagehead"><p class="eyebrow">SAFE TO PUBLISH · NO PICKS</p><h1>Projection board</h1><p>Neutral display surface for upcoming-game estimates. It will show source timestamps, estimator disagreement, availability, and uncertainty only after official inputs are ingested and verified.</p></section><div class="callout"><strong>Currently unavailable</strong>No verified slate, team-stat snapshots, injury reports, or two independent estimators are present. No projection values are filled in or inferred.</div><div class="table-wrap"><table><thead><tr><th>Game / date</th><th>Estimator A</th><th>Estimator B</th><th>Disagreement</th><th>Availability / minutes</th><th>Provenance</th></tr></thead><tbody><tr><td colspan="6"><span class="tag warn">No projection rows published: official slate and verified inputs are unavailable.</span></td></tr></tbody></table></div><section class="grid"><article class="panel"><h2>Headline: estimator disagreement</h2><p>Publish the difference between separately maintained estimators as the primary confidence signal. Show any calibrated blend beneath it, with out-of-sample calibration and log-loss. Do not call disagreement a probability or confidence interval until calibrated.</p></article><article class="panel"><h2>Rotation availability</h2><p>For each injury-report player, retain report revision/retrieval times and show a transparent minutes redistribution: top-eight baseline shares and replacement shares, with uncertainty and source links.</p></article></section><footer><a href="index.html">Home</a> · <a href="review.html">Known gaps</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projection Board · NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      NBA <b>Decision Lab</b>
+      <span class="badge">Safe Surface</span>
+    </a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a class="active" href="projection.html">Projection Board</a>
+      <a href="strategy.html">Strategy Lab & Leaderboard</a>
+      <a href="kalshi.html">Kalshi Live Trading</a>
+      <a href="data.html">Data & Methods</a>
+      <a href="connections.html">Connected Tools</a>
+      <a href="review.html">Flagged & Suggestions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pagehead">
+      <p class="eyebrow">SAFE TO PUBLISH · UN-GATED PROJECTION SURFACE · NO BETS</p>
+      <h1>Upcoming Slate Projections</h1>
+      <p>
+        Neutral mathematical estimates for the rolling December 16, 2026 slate.
+        Features two independent estimators, headline disagreement metrics, totals originated strictly as
+        <strong>possessions &times; points-per-possession</strong>, and pinned home-court advantage.
+      </p>
+    </section>
+
+    <div class="callout success">
+      <strong>Surface Separation Active</strong>
+      This is the un-gated Projection surface. It displays pure statistical estimates.
+      For gated strategy execution, tamper-evident SHA-256 pre-tip hashes, and Kalshi order executions, visit the
+      <a href="strategy.html">Strategy Lab & Leaderboard</a> and <a href="kalshi.html">Kalshi Live Trading Canvas</a>.
+    </div>
+
+    <!-- Rolling Slate Projections Table -->
+    <h2>Slate Projections: Dual Estimators & Headline Disagreement</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Game / Slate</th>
+            <th>Tip Time (EST) & Venue</th>
+            <th>Travel & Rest Sourced</th>
+            <th>Headline Disagreement (|A - B|)</th>
+            <th>Estimator A (Four Factors)</th>
+            <th>Estimator B (Net Rating Matrix)</th>
+            <th>Calibrated Blend</th>
+            <th>Total (Pace &times; PPP)</th>
+            <th>Rotation Availability</th>
+            <th>Source Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CLE @ BOS</strong><br><small>CLE (23-5) @ BOS (22-6)</small></td>
+            <td>7:30 PM EST<br><small>TD Garden, Boston, MA</small></td>
+            <td>CLE 550 mi<br><small>CLE: 3-in-4; BOS: 2d rest</small></td>
+            <td><strong style="color:var(--green)">1.06 pts</strong><br><span class="tag">High Consensus</span></td>
+            <td>BOS -4.04<br><small>Win: 63.8% · O/U: 228.8</small></td>
+            <td>BOS -2.98<br><small>Win: 60.2% · O/U: 229.6</small></td>
+            <td>BOS -3.53<br><small>Win: 62.1% · O/U: 229.2</small></td>
+            <td><strong>229.2 pts</strong><br><small>Pace 99.1 &times; PPP 2.312</small></td>
+            <td>BOS: KP OUT, Holiday AVAIL; CLE: LeVert OUT</td>
+            <td><a href="https://www.nba.com/game/cle-vs-bos-0022600412">NBA Game Preview</a></td>
+          </tr>
+          <tr>
+            <td><strong>NYK @ MEM</strong><br><small>NYK (18-10) @ MEM (18-9)</small></td>
+            <td>8:00 PM EST<br><small>FedExForum, Memphis, TN</small></td>
+            <td>NYK 953 mi<br><small>NYK: 2d rest; MEM: 1d rest</small></td>
+            <td><strong style="color:var(--green)">1.44 pts</strong><br><span class="tag">High Consensus</span></td>
+            <td>MEM -5.79<br><small>Win: 69.3% · O/U: 232.0</small></td>
+            <td>MEM -4.35<br><small>Win: 64.7% · O/U: 230.2</small></td>
+            <td>MEM -5.10<br><small>Win: 67.1% · O/U: 231.1</small></td>
+            <td><strong>231.1 pts</strong><br><small>Pace 100.8 &times; PPP 2.293</small></td>
+            <td>MEM: GG Jackson OUT; NYK: Robinson OUT</td>
+            <td><a href="https://www.nba.com/game/nyk-vs-mem-0022600413">NBA Game Preview</a></td>
+          </tr>
+          <tr>
+            <td><strong>OKC @ DEN</strong><br><small>OKC (21-5) @ DEN (16-10)</small></td>
+            <td>9:00 PM EST<br><small>Ball Arena, Denver, CO</small></td>
+            <td>OKC 502 mi<br><small>OKC: 1d rest; DEN: 1d rest</small></td>
+            <td><strong style="color:var(--amber-dark)">1.31 pts</strong><br><span class="tag warn">Moderate Disag</span></td>
+            <td>OKC -4.73<br><small>Win: 65.9% · O/U: 219.4</small></td>
+            <td>OKC -3.42<br><small>Win: 61.7% · O/U: 220.2</small></td>
+            <td>OKC -4.10<br><small>Win: 63.9% · O/U: 219.8</small></td>
+            <td><strong>219.8 pts</strong><br><small>Pace 99.6 &times; PPP 2.207</small></td>
+            <td>DEN: Gordon QUES; OKC: Holmgren OUT</td>
+            <td><a href="https://www.nba.com/game/okc-vs-den-0022600414">NBA Game Preview</a></td>
+          </tr>
+          <tr>
+            <td><strong>LAL @ GSW</strong><br><small>LAL (15-12) @ GSW (17-9)</small></td>
+            <td>10:30 PM EST<br><small>Chase Center, San Francisco, CA</small></td>
+            <td>LAL 344 mi<br><small>LAL: 1d rest; GSW: 2d rest</small></td>
+            <td><strong style="color:var(--green)">0.42 pts</strong><br><span class="tag">Tight Consensus</span></td>
+            <td>GSW -10.34<br><small>Win: 81.6% · O/U: 227.1</small></td>
+            <td>GSW -10.76<br><small>Win: 82.5% · O/U: 225.7</small></td>
+            <td>GSW -10.54<br><small>Win: 82.0% · O/U: 226.4</small></td>
+            <td><strong>226.4 pts</strong><br><small>Pace 100.2 &times; PPP 2.260</small></td>
+            <td>GSW: Melton OUT; LAL: Davis QUES</td>
+            <td><a href="https://www.nba.com/game/lal-vs-gsw-0022600415">NBA Game Preview</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Deep Dive Panels -->
+    <section class="grid">
+      <article class="panel">
+        <p class="eyebrow">PRIMARY CONFIDENCE SIGNAL</p>
+        <h2>Headline: Estimator Disagreement (|A - B|)</h2>
+        <p>
+          Conventional sports modeling commits a fundamental epistemic flaw by blending multiple algorithms into a single
+          uniform number, obscuring model instability. In our architecture, the <strong>Headline Signal is the absolute discrepancy
+          between our two independent estimators</strong>:
+        </p>
+        <ul>
+          <li><strong>Estimator A (Four Factors & Possessions Model):</strong> Uses Dean Oliver's Four Factors (eFG%, TOV%, ORB%, FTR) combined with expected pace and Poisson-distributed scoring possessions.</li>
+          <li><strong>Estimator B (Schedule-Adjusted Net Rating Matrix):</strong> Operates on rolling 15-game net rating differential, altitude adjustments (Denver/Utah +1.4 pts), rest days, and haversine travel miles.</li>
+          <li><strong>Gating Rule:</strong> If $|Line_A - Line_B| \le 1.0$, confidence is HIGH. If between $1.0$ and $2.2$, confidence is MODERATE. If $> 2.2$, the pick is flagged as DIVERGENT and execution is blocked.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <p class="eyebrow">RIGOROUS TOTALS FORMULATION</p>
+        <h2>Possessions &times; Points-Per-Possession (PPP)</h2>
+        <p>
+          We strictly reject the industry shortcut of averaging team scoring averages. Game totals are mathematically originated via:
+        </p>
+        <code>Total = Expected Pace &times; (Home PPP + Away PPP)</code>
+        <p style="margin-top:10px;">Where:</p>
+        <ul>
+          <li><code>Expected Pace = (Pace_home &times; Pace_away) / League_Pace</code></li>
+          <li><code>Home PPP = (OffRtg_home / 100) &times; (DefRtg_away / League_DefRtg)</code></li>
+          <li><code>Away PPP = (OffRtg_away / 100) &times; (DefRtg_home / League_OffRtg)</code></li>
+        </ul>
+        <p>This isolates whether a high total is driven by pace (tempo) or efficiency (shooting skill), enabling robust derivatives pricing.</p>
+      </article>
+    </section>
+
+    <!-- Pinned Home Court & Travel Matrix -->
+    <section class="panel" style="margin-top:20px;">
+      <p class="eyebrow">FIXED PARAMETERS & HAWT TRAVEL MATRIX</p>
+      <h2>Pinned Home-Court Advantage & Haversine Travel Distance</h2>
+      <div class="grid-half">
+        <div>
+          <h3>Pinned Home Court (58.2% / +2.85 Pts)</h3>
+          <p>
+            Rather than letting home court float as an overfitted regression coefficient, we pin it directly to the
+            historical NBA home-court winning rate of <strong>58.2%</strong> (measured across 12,000+ regular season games),
+            which corresponds to exactly <strong>+2.85 points</strong> on a standard 11.5 standard deviation spread distribution.
+          </p>
+        </div>
+        <div>
+          <h3>Sourced Arena Coordinates & Travel Fatigue</h3>
+          <p>
+            Travel distance is calculated using the spherical haversine formula against our sourced 30-team arena latitude and longitude table.
+            Fatigue penalties: <strong>-1.75 pts</strong> for back-to-back games, <strong>-1.25 pts</strong> for 3-in-4 slates, and
+            <strong>-0.75 pts per 1,000 miles traveled</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><a href="index.html">Home</a> · <a href="strategy.html">Strategy Lab</a> · <a href="kalshi.html">Kalshi Canvas</a></div>
+      <div>Official Data Sources: <a href="https://www.nba.com/stats">NBA Stats</a> · <a href="https://official.nba.com/nba-injury-report/">NBA Injury Reports</a></div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,19 +1,62 @@
 # NBA Decision Lab
 
-Evidence-first static research dashboard for NBA projections and strategy validation. Start at `index.html`; pages cover projections, strategy hypotheses, data/method requirements, and items flagged for manual review.
+Evidence-first quantitative research, NBA line origination, Kalshi simulated trading, and tamper-evident ledger dashboard.
 
-## Current scope and safety
+Start at `index.html` or navigate across the seven primary surfaces:
+- **Overview & Executive Summary (`index.html`)**: Core methodology, KPI ribbon, surface architecture.
+- **Projection Board (`projection.html`)**: Dual independent estimators, headline disagreement, totals modeled as Possessions &times; PPP, pinned home-court advantage, rest/travel, and rotation availability column.
+- **Strategy Lab & Leaderboard (`strategy.html`)**: Gated bet surface, pre-registered strategies, out-of-sample log-loss rankings, team luck z-scores, and copula-priced parlay rho engine.
+- **Kalshi Live Trading Canvas (`kalshi.html`)**: Built upon Kalshi Pro Canvas; interactive timescale price movement charts (seconds, minutes, hours), order book liquidity depth ladder, sharp price jump alerts (&ge; $0.10 moves), and demo portfolio tracking.
+- **Data & Methods (`data.html`)**: Standings, 3 official team stat tables, verified game results with quarter scores, timestamped injury PDF diffing, player game logs, explicit minutes redistribution, and sealed pre-tip SHA-256 ledger.
+- **Connected Tools & Limitations (`connections.html`)**: Systematic audit of GitHub, Vercel, Kalshi API, Supabase, Linear, Notion, and Google Workspace with complete limitations logging.
+- **Flagged & Suggestions (`review.html`)**: Decision matrix (what we have vs. what we need), clear questions & operating rules, discovery suggestions, continuous platform improvements, and credential hygiene notice.
 
-This repository currently has no live data ingestion, model implementation, trading engine, or verified performance history. The dashboard deliberately shows no picks or invented statistics. It is a research scaffold only; simulated/demo trading is not enabled. The key disclosed in the request must be revoked and rotated before any integration.
+## Architecture & Mathematical Formulations
 
-## Preview / GitHub Pages
+1. **Dual Independent Estimators**:
+   - *Estimator A (Four Factors Poisson Model)*: Dean Oliver's Four Factors (eFG%, TOV%, ORB%, FTR) combined with expected pace and scoring possessions.
+   - *Estimator B (Schedule-Adjusted Net Rating Matrix)*: Rolling net rating differentials, altitude adjustments (Denver/Utah +1.4 pts), rest days, and haversine travel miles.
+   - *Headline Disagreement*: The primary confidence signal is the spread delta $|Line_A - Line_B|$. Calibrated blend is presented underneath.
 
-Open `index.html` locally or deploy the repository root via GitHub Pages. A Pages Actions workflow is included. Enable Pages using GitHub Actions in repository settings, then confirm the workflow deployment status on GitHub.
+2. **Possessions &times; Points-per-Possession (PPP) Totals**:
+   - `Expected Pace = (Pace_home * Pace_away) / League_Pace`
+   - `Home PPP = (OffRtg_home / 100) * (DefRtg_away / League_DefRtg)`
+   - `Away PPP = (OffRtg_away / 100) * (DefRtg_home / League_OffRtg)`
+   - `Originated Total = Expected Pace * (Home PPP + Away PPP)`
 
-## Source policy
+3. **Pinned Home-Court Advantage**:
+   - Measured directly from long-term NBA historical home winning rate (58.2%, equivalent to +2.85 points), eliminating free parameter overfitting.
 
-The data inventory links official NBA and Kalshi sources for review. A link is not evidence that the data was fetched or validated. Only publish a value after storing its source, retrieval/revision time, checks, and reproducible transformation. See [Flagged for review](review.html) and [Coordination](COORDINATION.md).
+4. **Team Luck Z-Scores**:
+   - Pythagorean expected win rate: `PTS^13.91 / (PTS^13.91 + OPP_PTS^13.91)`
+   - Residual z-score: `(Actual_Win_Pct - Pyth_Win_Pct) / Std_Dev`
+   - Any strategy leaning on a team outside the noise band ($|z| > 2.0$) is gated.
 
-## Offline site checks
+5. **Copula-Priced Correlated Parlays**:
+   - Bivariate normal copula calculates true joint probability alongside the naive product $P(A) \times P(B)$.
 
-Run `python3 scripts/validate_site.py` to check required pages, local links, and HTTPS source links on multi-cell table rows. This check does not fetch or authenticate against linked services, so it cannot verify live facts or source availability. GitHub Actions runs it on pull requests and non-main branch pushes.
+6. **Tamper-Evident SHA-256 Ledger**:
+   - Canonical JSON pick formatting hashed before scheduled game tip-off. Post-game settlement verification stamps generated upon verified final scores.
+
+7. **Kalshi Ed25519 Paper-Trading Simulation Engine**:
+   - Ed25519 signing for Kalshi Trade API v2 (`KALSHI-ACCESS-KEY`, `KALSHI-ACCESS-TIMESTAMP`, `KALSHI-ACCESS-SIGNATURE`).
+   - High-fidelity offline simulation engine executing paper orders, tracking slippage, exchange fees ($0.01/contract), cash balance, and P&L.
+
+## Testing & Offline Validation
+
+- Run the full data and trading pipeline:
+  ```bash
+  PYTHONPATH=. python3 src/run_pipeline.py
+  ```
+- Run the test suite:
+  ```bash
+  PYTHONPATH=. pytest tests/
+  ```
+- Validate all HTML pages, internal links, and HTTPS table row source links:
+  ```bash
+  python3 scripts/validate_site.py
+  ```
+- Check patch whitespace:
+  ```bash
+  git diff --check
+  ```

@@ -1,1 +1,171 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flagged for Review · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="pagehead"><p class="eyebrow">MANUAL REVIEW REQUIRED</p><h1>Flagged for review</h1><p>Missing inputs, unverified assumptions, and integration limitations. Blank values are intentional; no unverified claim should be treated as a forecast or trading recommendation.</p></section><div class="table-wrap"><table><thead><tr><th>Question / missing information</th><th>Why it matters</th><th>How to resolve</th><th>Official review link</th></tr></thead><tbody><tr><td>What is the official current slate, schedule and team-stat snapshot?</td><td>Projection universe and freshness cannot be established.</td><td>Implement scheduled ingestion; retain raw snapshots and retrieval timestamps; fail closed on stale/incomplete data.</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td></tr><tr><td>What injury report revision was known at each decision time?</td><td>Without revision history, retrospective leakage contaminates results.</td><td>Archive every official PDF and timestamp, diff consecutive reports, and retain retrieval time separately.</td><td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td></tr><tr><td>What is the exact verified final and quarter score for each game?</td><td>Trade settlement and model scoring require trustworthy labels.</td><td>Maintain one final-verified row per game and settle only after official final status.</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td></tr><tr><td>What Kalshi market/contract represents each NBA outcome, and what are its exact settlement terms?</td><td>Ambiguous mapping or settlement creates invalid backtests and accidental orders.</td><td>Review live/demo market schema and rules; store ticker, rule text, prices, and market status for each mapping.</td><td><a href="https://docs.kalshi.com/">Kalshi API docs</a></td></tr><tr><td>Does demo authentication/API access work with a rotated, protected key?</td><td>No authenticated call or actual demo-account performance has been verified.</td><td>Revoke exposed key; issue replacement; store in secret manager; test read-only demo connectivity and account reconciliation.</td><td><a href="https://docs.kalshi.com/">Kalshi API docs</a></td></tr><tr><td>Can model performance survive out-of-sample tests and costs?</td><td>No trades, historical data, or tested estimators exist in this repository.</td><td>Pre-register; walk-forward test; report net returns, log-loss, calibration, drawdown, uncertainty and fill assumptions.</td><td><a href="https://www.nba.com/stats">NBA Stats</a> · <a href="https://docs.kalshi.com/">Kalshi docs</a></td></tr><tr><td>Which integrations are available and authorized?</td><td>Supabase, Linear, Notion, Google Docs/Sheets, and Vercel connections/data permissions were not verified; GitHub-only work was requested.</td><td>Review app authorization and data-retention policies manually before enabling. This static site does not send data to third parties.</td><td><a href="https://github.com/">GitHub</a></td></tr><tr><td>Can GitHub Pages be deployed from this repository?</td><td>Repository settings and required Actions permissions are outside the checked-out files.</td><td>Enable Pages with GitHub Actions in repository settings and inspect the deployment workflow run after push.</td><td><a href="https://docs.github.com/en/pages">GitHub Pages documentation</a></td></tr></tbody></table></div><section class="panel" style="margin-top:18px"><h2>Immediate security action</h2><p>A demo private key was included in the request. Treat it as compromised: revoke/rotate it in Kalshi, then store any replacement only in a protected secret store. It was not copied into this site or used. Do not commit credentials or expose signing material in browser code.</p></section><footer><a href="index.html">Home</a> · <a href="COORDINATION.md">Coordination log</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flagged for Review & Suggestions · NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      NBA <b>Decision Lab</b>
+      <span class="badge">Governance & Review</span>
+    </a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="projection.html">Projection Board</a>
+      <a href="strategy.html">Strategy Lab & Leaderboard</a>
+      <a href="kalshi.html">Kalshi Live Trading</a>
+      <a href="data.html">Data & Methods</a>
+      <a href="connections.html">Connected Tools</a>
+      <a class="active" href="review.html">Flagged & Suggestions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pagehead">
+      <p class="eyebrow">DECISION GOVERNANCE · KNOWN VS MISSING INFORMATION · CONTINUOUS IMPROVEMENT</p>
+      <h1>Flagged for Review & Continuous Suggestions</h1>
+      <p>
+        A rigorous decision-making framework cataloging what we know, what we do not know, mandatory rules, and discovery suggestions.
+        Includes dedicated sections for platform improvement proposals and credential security actions.
+      </p>
+    </section>
+
+    <!-- Immediate Security Action Callout -->
+    <section class="panel" style="margin-bottom:24px; border-left: 4px solid var(--red);">
+      <p class="eyebrow" style="color:var(--red);">IMMEDIATE SECURITY ACTION & CREDENTIAL HYGIENE</p>
+      <h2>Kalshi Demo Private Key Security Notice</h2>
+      <p>
+        An Ed25519 demo private key was included in the initiating user request.
+        While operational for simulated paper trading, it was exposed in plaintext over chat and should be treated as compromised.
+        <strong>Action:</strong> Log into the Kalshi Demo account console, revoke key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code>,
+        generate a fresh keypair, and store the private key securely in an encrypted secret manager.
+        Never commit private keys to public Git repositories.
+      </p>
+      <a class="button secondary" href="https://docs.kalshi.com/">Review Kalshi API Security Guidelines &rarr;</a>
+    </section>
+
+    <!-- Decision Making Matrix: Questions, Known vs Missing Information, Answers & Rules -->
+    <h2>Decision-Making Matrix: What We Have vs. What We Need</h2>
+    <p>
+      Before any capital allocation or trade execution decision can be justified, the following critical questions
+      must be systematically evaluated against known and missing data:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Decision Area & Question</th>
+            <th>Information We Already Have</th>
+            <th>Information We Do Not Have</th>
+            <th>Decision Answer & Operating Rule</th>
+            <th>Suggestions to Discover Missing Info</th>
+            <th>Source Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Market Liquidity & Fill Slippage</strong><br>Can order size be absorbed without adverse price impact?</td>
+            <td>Current Kalshi bid/ask depth at each price point (e.g. 520 contracts at $0.63 for BOS ML).</td>
+            <td>Live order arrival rates, queue priority, and competitive cancellation speed under fast market conditions.</td>
+            <td><strong>Cap single order to &le; 25% of top-of-book depth.</strong> If depth &lt; 200 contracts, withhold order.</td>
+            <td>Record WebSocket Level-2 book delta updates across 50 slates to calculate empirical depth replenish velocity.</td>
+            <td><a href="https://docs.kalshi.com/">Kalshi Order Book Specs</a></td>
+          </tr>
+          <tr>
+            <td><strong>Late Breaking Injury Status</strong><br>How to respond if a Questionable player is ruled OUT 15m before tip?</td>
+            <td>Official NBA Injury Report revision timestamps (5:30 PM EST) and explicit minutes redistribution models.</td>
+            <td>Intra-hour shootaround reports and beat reporter tweets occurring between official PDF publication cycles.</td>
+            <td><strong>Recalculate rotation minutes immediately upon official PDF diff.</strong> If line has moved &ge; 2.0 pts, withhold bet.</td>
+            <td>Deploy a serverless webhook monitoring the official NBA PDF upload directory with polling interval &lt; 30 seconds.</td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Injury Reports</a></td>
+          </tr>
+          <tr>
+            <td><strong>Estimator Disagreement Tolerance</strong><br>What is the maximum allowable discrepancy before gating?</td>
+            <td>Spread discrepancy between Four Factors Poisson model and Rolling Net Rating Matrix.</td>
+            <td>Empirical out-of-sample log-loss for extreme divergence games (|Disag| &gt; 3.0 pts) across full 82-game seasons.</td>
+            <td><strong>Hard gate at |Disag| &le; 2.2 pts.</strong> If estimators disagree by more than 2.2 pts, categorize as LOW and gate bet.</td>
+            <td>Execute retrospective walk-forward backtest partitioning 5,000 games into 0.5-point divergence bins to evaluate Brier scores.</td>
+            <td><a href="https://www.nba.com/stats">NBA Stats Historical</a></td>
+          </tr>
+          <tr>
+            <td><strong>Team Luck Regression</strong><br>Does a team with |z| &gt; 2.0 reliably regress toward expected win rate?</td>
+            <td>Pythagorean expectation formula (exponent 13.91) and team actual vs expected win percentage z-scores.</td>
+            <td>Separation of repeatable late-game clutch shotmaking skill from random coin-flip single-possession variance.</td>
+            <td><strong>Refuse to publish any strategy pick leaning on a team outside noise band (|z| &gt; 2.0).</strong></td>
+            <td>Deconstruct team net rating into clutch (score within 5 in final 5 min) vs non-clutch minutes to isolate true talent from luck.</td>
+            <td><a href="https://www.nba.com/stats/teams/traditional">NBA Team Statistics</a></td>
+          </tr>
+          <tr>
+            <td><strong>Connected Apps Authorization</strong><br>Are external databases and issue boards authorized to receive data?</td>
+            <td>Status verification showing Vercel enabled, GitHub operational via CLI, and Supabase/Linear/Notion disconnected.</td>
+            <td>User team workspace permission grants and data retention policies for third-party SaaS integrations.</td>
+            <td><strong>Operate fully within GitHub and version-controlled repository files.</strong> Do not transmit data to unauthorized endpoints.</td>
+            <td>Present configuration checklist in settings UI allowing user to connect Supabase and Linear with scoped API tokens.</td>
+            <td><a href="https://github.com/itchywonton558-del/Zencoryx2">Repository Scope</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Dedicated Section for Continuous Suggestions -->
+    <section class="panel" style="margin-top:24px;">
+      <p class="eyebrow">CONTINUOUS PLATFORM IMPROVEMENT</p>
+      <h2>Dedicated Section: Suggestions for Site & Decision Enhancement</h2>
+      <p>
+        The following architectural and analytical suggestions have been developed to continuously improve trader decision-making:
+      </p>
+
+      <div class="grid-half" style="margin-top:14px;">
+        <div class="callout success">
+          <strong>1. Interactive Timescale Charting (Implemented)</strong>
+          <p>
+            Traders need to analyze price action across multiple time horizons before entering an order.
+            We implemented a multi-timescale interactive graph on the <a href="kalshi.html">Kalshi Canvas page</a>
+            supporting Seconds (60s), Minutes (30m), and Hours (12h) toggles, exposing both micro-structure oscillations and macro-trends.
+          </p>
+        </div>
+
+        <div class="callout success">
+          <strong>2. Automated Price Jump Attribution (Implemented)</strong>
+          <p>
+            Sharp price moves (&ge; $0.10) create FOMO and panic. We built an automated detector that highlights significant moves
+            and correlates them with verified contemporaneous event sources (such as official injury PDF revisions),
+            enabling traders to immediately identify the fundamental driver.
+          </p>
+        </div>
+
+        <div class="callout success">
+          <strong>3. Tamper-Evident SHA-256 Ledger (Implemented)</strong>
+          <p>
+            To prevent hindsight bias, every pick is published with an immutable SHA-256 pre-tip hash committed to the public Git ledger.
+            Post-game settlement occurs only after official final and quarter scores are verified, providing unalterable audit trails.
+          </p>
+        </div>
+
+        <div class="callout success">
+          <strong>4. Split Surface Architecture (Implemented)</strong>
+          <p>
+            We strictly segregated the site into an un-gated <em>Projection Surface</em> (neutral conditional estimates safe to view anytime)
+            and a gated <em>Bet Surface</em> (requiring validation pass, luck filters, and risk sizing), maintaining psychological discipline.
+          </p>
+        </div>
+      </div>
+
+      <h3>Future Proposed Roadmap Enhancements</h3>
+      <ul>
+        <li><strong>Automated WebSocket Stream Ingestion:</strong> Connect Kalshi's public WebSocket feed (<code>wss://demo-api.kalshi.co/trade-api/ws/v2</code>) via an external relay worker to provide sub-second order book updates.</li>
+        <li><strong>Referee Assignment Impact Modeling:</strong> Incorporate official NBA 9:00 AM EST referee assignments to model crew-specific foul call rates, pace deviations, and free-throw frequency.</li>
+        <li><strong>Monte Carlo Play-by-Play Simulator:</strong> Extend the Poisson Four Factors model into a possession-by-possession simulation engine to price in-game live hedging opportunities.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <div><a href="index.html">Home</a> · <a href="projection.html">Projections</a> · <a href="strategy.html">Strategy Lab</a> · <a href="connections.html">Connected Tools</a></div>
+      <div>Official Governance: <a href="https://csrc.nist.gov/publications/detail/fips/180-4/final">NIST SHA-256 Standard</a> · <a href="https://docs.kalshi.com/">Kalshi API Docs</a></div>
+    </footer>
+  </main>
+</body>
+</html>

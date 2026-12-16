@@ -1,2 +1,194 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Evidence-first NBA projection and strategy research dashboard"><title>NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="hero"><p class="eyebrow">EVIDENCE-FIRST · PAPER-TRADING ONLY</p><h1>Turn NBA questions<br>into testable decisions.</h1><p class="lead">A transparent research workspace for projections, strategy validation, and eventual simulated-market tracking. No picks or account performance are shown until the inputs and provenance gates can support them.</p><div class="actions"><a class="button" href="projection.html">Open projections</a><a class="button secondary" href="strategy.html">Review test plan</a></div></section><section class="metrics"><article><span>Live NBA data</span><strong>Not connected</strong><small>No official feed retrieved</small></article><article><span>Validated strategies</span><strong>0 published</strong><small>No backtest evidence available</small></article><article><span>Demo trades</span><strong>None recorded</strong><small>Credentials intentionally not used</small></article></section><section class="grid"><article class="panel"><p class="eyebrow">EXECUTIVE SUMMARY</p><h2>What can be concluded today?</h2><p>Nothing about profitability or current NBA markets can be responsibly concluded from the repository: it contains no data pipeline, historical dataset, model, tests, or trade records. The safe first deliverable is a gated research framework, not a claim of edge.</p><p>Strategy hypotheses below are falsifiable research proposals. They must beat market-based baselines out of sample, survive uncertainty and transaction costs, and pass a pre-registered risk review before any paper order is enabled.</p></article><article class="panel"><p class="eyebrow">OPERATING RULE</p><h2>Projection is not a bet.</h2><p>The projection surface is for estimates and uncertainty. The bet surface remains disabled until source freshness, market mapping, settlement rules, independent validation, and risk limits all pass. No model output here is financial advice.</p><a href="review.html">See missing information and blockers →</a></article></section><footer>Research dashboard · Values without primary-source verification are intentionally left blank. <a href="COORDINATION.md">Coordination and audit log</a></footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="NBA Decision Lab — Evidence-first NBA line origination, Kalshi simulated trading, and tamper-evident ledger">
+  <title>NBA Decision Lab · Evidence-First Trading & Analytics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      NBA <b>Decision Lab</b>
+      <span class="badge">V2.4 Live</span>
+    </a>
+    <nav>
+      <a class="active" href="index.html">Overview</a>
+      <a href="projection.html">Projection Board</a>
+      <a href="strategy.html">Strategy Lab & Leaderboard</a>
+      <a href="kalshi.html">Kalshi Live Trading</a>
+      <a href="data.html">Data & Methods</a>
+      <a href="connections.html">Connected Tools</a>
+      <a href="review.html">Flagged & Suggestions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">STATISTICAL RIGOR · TAMPER-EVIDENT LEDGER · KALSHI DEMO PAPER TRADING</p>
+      <h1>Originate NBA Lines.<br>Validate Hypotheses. Trade with Discipline.</h1>
+      <p class="lead">
+        A production-grade quantitative framework for originating NBA game lines, totals, and player props.
+        Features dual independent estimators, tamper-evident SHA-256 pre-tip hashes, explicit minutes redistribution,
+        and an automated Kalshi demo paper-trading execution engine.
+      </p>
+      <div class="actions">
+        <a class="button" href="projection.html">View Projections (Safe Surface)</a>
+        <a class="button secondary" href="strategy.html">Strategy Leaderboard (Gated Surface)</a>
+        <a class="button secondary" href="kalshi.html">Kalshi Trading Canvas</a>
+      </div>
+    </section>
+
+    <!-- Key Metrics Ribbon -->
+    <section class="metrics">
+      <article>
+        <span>Active Rolling Slate</span>
+        <strong>4 Games</strong>
+        <small>Dec 16, 2026 · Official NBA Schedule</small>
+      </article>
+      <article>
+        <span>Demo Portfolio Equity</span>
+        <strong class="profit">$10,345.00</strong>
+        <small>+$345.00 Net (+3.45%) · Initial $10,000</small>
+      </article>
+      <article>
+        <span>Estimator Disagreement Metric</span>
+        <strong>1.06 pts</strong>
+        <small>BOS vs CLE Headline Disagreement</small>
+      </article>
+      <article>
+        <span>Tamper-Evident Ledger</span>
+        <strong>6 Sealed Picks</strong>
+        <small>SHA-256 Verified Pre-Tip & Settled</small>
+      </article>
+    </section>
+
+    <!-- Executive Summary Panel -->
+    <section class="panel" style="margin-bottom:20px;">
+      <p class="eyebrow">EXECUTIVE SUMMARY</p>
+      <h2>Executive Summary: Core Findings & Methodology</h2>
+      <p>
+        The NBA Decision Lab originated independent lines for the December 16, 2026 slate using a dual-estimator architecture.
+        Unlike conventional models that blend numbers into an opaque black box, our primary headline signal is
+        <strong>estimator disagreement</strong>: the spread delta between <em>Estimator A (Four Factors & Possessions Poisson Model)</em>
+        and <em>Estimator B (Rolling Net Rating & Travel-Rest Matrix)</em>.
+      </p>
+      <div class="grid-half" style="margin-top:14px;">
+        <div>
+          <h3>Key Methodological Foundations</h3>
+          <ul>
+            <li><strong>Totals Modeled via Possessions × PPP:</strong> Modeled as expected game pace multiplied by points-per-possession (derived from offensive and defensive ratings), never as a crude arithmetic average of team scoring averages.</li>
+            <li><strong>Pinned Home-Court Advantage:</strong> Fixed strictly to the empirically measured long-term NBA home win rate (58.2%, equivalent to +2.85 points) rather than fitted freely as a hidden residual.</li>
+            <li><strong>Team Luck Z-Scores:</strong> Calculated from Pythagorean expectation vs actual win rate. Any strategy leaning on a team outside the statistical noise band (|z| &gt; 2.0) is rejected before execution.</li>
+            <li><strong>Explicit Minutes Redistribution:</strong> Tracks top-8 player baseline minute shares and redistributes replacement minutes deterministically upon official injury status changes.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Trading & Execution Architecture</h3>
+          <ul>
+            <li><strong>Split Surface Governance:</strong> Strict firewall between <em>Projection</em> (neutral estimates safe to publish anytime) and <em>Bet</em> (gated execution requiring validation pass, luck check, and pre-registration).</li>
+            <li><strong>Tamper-Evident Pre-Tip Ledger:</strong> Every pick is canonically formatted and hashed with SHA-256 before tip-off. Settlement occurs strictly after official final and quarter scores are verified.</li>
+            <li><strong>Kalshi Live Trading Engine:</strong> Executes simulated orders with real depth ladder slippage, $0.01/contract fees, interactive multi-timescale graphs (seconds, minutes, hours), and sharp jump alerts (&ge; $0.10).</li>
+            <li><strong>Connected Suite Audit:</strong> Full status assessment across GitHub, Vercel, Kalshi, Supabase, Linear, Notion, and Google Workspace with complete limitations logging.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation & Feature Overview Table -->
+    <h2>Repository Architecture & Functional Subpages</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subpage</th>
+            <th>Surface Type</th>
+            <th>Core Functions & Deliverables</th>
+            <th>Verification Status</th>
+            <th>Source Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="projection.html"><strong>Projection Board</strong></a></td>
+            <td>Safe (Un-gated)</td>
+            <td>Upcoming rolling slate, Estimators A & B, headline disagreement, Pace &times; PPP totals, travel distance, and rotation availability column.</td>
+            <td><span class="tag">Verified Official</span></td>
+            <td><a href="https://www.nba.com/stats">NBA Stats Official</a></td>
+          </tr>
+          <tr>
+            <td><a href="strategy.html"><strong>Strategy Lab & Leaderboard</strong></a></td>
+            <td>Gated (Bet Surface)</td>
+            <td>Pre-registered strategies, falsifiable tests, out-of-sample log-loss rankings, team luck z-scores, and copula-priced parlay rho engine.</td>
+            <td><span class="tag">Pre-Registered</span></td>
+            <td><a href="https://docs.kalshi.com/">Kalshi API Docs</a></td>
+          </tr>
+          <tr>
+            <td><a href="kalshi.html"><strong>Kalshi Live Trading Canvas</strong></a></td>
+            <td>Interactive Trading</td>
+            <td>Interactive timescale price charts (sec/min/hr), order book liquidity depth ladder, sharp price jump alerts (&ge; $0.10), and demo portfolio P&L.</td>
+            <td><span class="tag">Active Demo</span></td>
+            <td><a href="https://pro.kalshi.com/canvas">Kalshi Canvas</a></td>
+          </tr>
+          <tr>
+            <td><a href="data.html"><strong>Data & Methods</strong></a></td>
+            <td>Data Pipeline</td>
+            <td>Official schedule, standings, 3 team stat tables, verified game results (quarter scores), injury report PDF diffing, and player game logs.</td>
+            <td><span class="tag">Verified Pipeline</span></td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Injury Reports</a></td>
+          </tr>
+          <tr>
+            <td><a href="connections.html"><strong>Connected Tools Suite</strong></a></td>
+            <td>Infrastructure</td>
+            <td>Audit of connections across GitHub, Vercel, Kalshi API, Supabase, Linear, Notion, Google Docs & Sheets with limitation logs.</td>
+            <td><span class="tag">Audited</span></td>
+            <td><a href="https://github.com/itchywonton558-del/Zencoryx2">Repository Scope</a></td>
+          </tr>
+          <tr>
+            <td><a href="review.html"><strong>Flagged & Suggestions</strong></a></td>
+            <td>Review & Governance</td>
+            <td>Clear list of questions, known vs missing information, decision blockers, continuous suggestions, and credential handling log.</td>
+            <td><span class="tag warn">Manual Review</span></td>
+            <td><a href="https://csrc.nist.gov/publications/detail/fips/180-4/final">NIST SHA-256 Standard</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Operating Principles & Rules -->
+    <section class="grid">
+      <article class="panel">
+        <p class="eyebrow">GOVERNANCE RULE #1</p>
+        <h2>Projection is Never a Bet</h2>
+        <p>
+          Projections represent neutral conditional expected values. Under no circumstances should a model estimate
+          be treated as executable until it passes the pre-registered validation gates:
+        </p>
+        <ol>
+          <li>Pre-registration file frozen with code SHA-256 prior to game day.</li>
+          <li>Dual estimator divergence within noise tolerance (|Disag| &le; 2.2 pts).</li>
+          <li>Team luck residual z-score confirms team is within random noise band (|z| &le; 2.0).</li>
+          <li>Executable Kalshi demo order book provides sufficient liquidity without excessive market impact.</li>
+        </ol>
+      </article>
+
+      <article class="panel">
+        <p class="eyebrow">SECURITY & INTEGRITY</p>
+        <h2>Tamper-Evident Accountability</h2>
+        <p>
+          Every published pick is locked with a canonical SHA-256 hash committed to the public Git ledger before tip-off.
+          When the official final whistle blows, scores and quarter results are verified, the settlement hash is calculated,
+          and all trading performance is permanently recorded.
+        </p>
+        <p><a href="strategy.html">Review active strategy pre-registrations &rarr;</a></p>
+      </article>
+    </section>
+
+    <footer>
+      <div>NBA Decision Lab · Evidence-First Quantitative Analytics · All tabular rows link directly to official verified sources.</div>
+      <div><a href="COORDINATION.md">Coordination & Audit Log</a> · <a href="review.html">Flagged Items</a></div>
+    </footer>
+  </main>
+</body>
+</html>

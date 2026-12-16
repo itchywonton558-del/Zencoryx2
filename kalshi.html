@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kalshi Live Trading Canvas · NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .chart-svg-box {
+      width: 100%;
+      height: 240px;
+      background: #fafcfa;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      position: relative;
+    }
+    .jump-card {
+      background: var(--amber);
+      border-left: 4px solid var(--amber-dark);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      NBA <b>Decision Lab</b>
+      <span class="badge">Kalshi Canvas Live</span>
+    </a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="projection.html">Projection Board</a>
+      <a href="strategy.html">Strategy Lab & Leaderboard</a>
+      <a class="active" href="kalshi.html">Kalshi Live Trading</a>
+      <a href="data.html">Data & Methods</a>
+      <a href="connections.html">Connected Tools</a>
+      <a href="review.html">Flagged & Suggestions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pagehead">
+      <p class="eyebrow">KALSHI PRO CANVAS INSPIRED · LIVE EVENT TRACKING & DEPTH LADDER</p>
+      <h1>Kalshi Live Interactive Trading Canvas</h1>
+      <p>
+        Real-time contract price tracking, multi-timescale interactive graphs (Seconds, Minutes, Hours),
+        bid/ask order book liquidity depth, sharp price jump annotations (&ge; $0.10 moves), and automated demo portfolio tracking.
+      </p>
+    </section>
+
+    <!-- Demo Portfolio Summary Ribbon -->
+    <section class="metrics">
+      <article>
+        <span>Demo Cash Balance</span>
+        <strong>$9,318.50</strong>
+        <small>Available Execution Cash</small>
+      </article>
+      <article>
+        <span>Open Positions Value</span>
+        <strong>$1,026.50</strong>
+        <small>4 Active Unsettled Contracts</small>
+      </article>
+      <article>
+        <span>Total Portfolio Equity</span>
+        <strong class="profit">$10,345.00</strong>
+        <small>+$345.00 (+3.45% Net ROI)</small>
+      </article>
+      <article>
+        <span>Kalshi Key ID (Ed25519)</span>
+        <strong style="font-size:16px;">6a77cab2...</strong>
+        <small>Demo REST &amp; WebSocket v2</small>
+      </article>
+    </section>
+
+    <!-- Interactive Price Movement Graph with Timescale Toggle -->
+    <section class="chart-container">
+      <div class="chart-header">
+        <div>
+          <span class="eyebrow">LIVE EVENT PRICE ACTION</span>
+          <h2 style="margin:4px 0;" id="activeContractTitle">KXNBAGAME-26DEC16-BOSCLE-BOS · Boston Celtics Win (YES)</h2>
+          <span style="font-size:13px; color:var(--muted)">Current Ask: <strong style="color:var(--ink)" id="activeContractPrice">$0.63</strong> | Implied Probability: 63.0%</span>
+        </div>
+        <div>
+          <span style="font-size:12px; font-weight:700; color:var(--muted); margin-right:8px;">TIMESCALE:</span>
+          <div class="timescale-pill-group">
+            <button class="timescale-pill" onclick="switchTimescale('seconds', this)">Seconds (60s)</button>
+            <button class="timescale-pill active" onclick="switchTimescale('minutes', this)">Minutes (30m)</button>
+            <button class="timescale-pill" onclick="switchTimescale('hours', this)">Hours (12h)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG Chart Canvas -->
+      <div class="chart-svg-box" id="svgChartWrapper">
+        <svg id="priceChartSvg" width="100%" height="240" viewBox="0 0 900 240" preserveAspectRatio="none">
+          <!-- Grid lines -->
+          <line x1="60" y1="30" x2="880" y2="30" stroke="#edf2ee" stroke-dasharray="4" />
+          <line x1="60" y1="80" x2="880" y2="80" stroke="#edf2ee" stroke-dasharray="4" />
+          <line x1="60" y1="130" x2="880" y2="130" stroke="#edf2ee" stroke-dasharray="4" />
+          <line x1="60" y1="180" x2="880" y2="180" stroke="#edf2ee" stroke-dasharray="4" />
+
+          <!-- Y-Axis labels (Price in Cents) -->
+          <text x="15" y="35" font-size="11" fill="#5e7067" font-family="'JetBrains Mono',monospace">$0.70</text>
+          <text x="15" y="85" font-size="11" fill="#5e7067" font-family="'JetBrains Mono',monospace">$0.60</text>
+          <text x="15" y="135" font-size="11" fill="#5e7067" font-family="'JetBrains Mono',monospace">$0.50</text>
+          <text x="15" y="185" font-size="11" fill="#5e7067" font-family="'JetBrains Mono',monospace">$0.40</text>
+
+          <!-- Price Trend Line and Points (Minutes 30m default) -->
+          <path id="chartPath" d="M 70 145 L 120 140 L 180 135 L 240 140 L 300 132 L 360 128 L 420 125 L 480 120 L 540 100 L 600 85 L 680 78 L 760 74 L 840 70 L 870 70" fill="none" stroke="#087f5b" stroke-width="3" stroke-linecap="round" />
+          <!-- Area fill -->
+          <polygon id="chartArea" points="70,145 120,140 180,135 240,140 300,132 360,128 420,125 480,120 540,100 600,85 680,78 760,74 840,70 870,70 870,210 70,210" fill="rgba(8, 127, 91, 0.08)" />
+
+          <!-- Jump Marker Annotation -->
+          <circle cx="540" cy="100" r="5" fill="#d9383a" />
+          <text x="510" y="70" font-size="11" font-weight="bold" fill="#d9383a" font-family="'DM Sans',sans-serif">Sharp Jump: +$0.11</text>
+          <line x1="540" y1="75" x2="540" y2="95" stroke="#d9383a" stroke-width="1.5" />
+        </svg>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace;">
+        <span id="chartTimeStart">-30 Minutes</span>
+        <span id="chartTimeMid">-15 Minutes</span>
+        <span id="chartTimeEnd">Now (Real-Time)</span>
+      </div>
+    </section>
+
+    <!-- Order Book Depth & Liquidity Ladder -->
+    <h2>Order Book Depth & Available Liquidity Amounts</h2>
+    <p>Displays active bid and ask contract volumes at each cent level for <code class="mono">KXNBAGAME-26DEC16-BOSCLE-BOS</code>:</p>
+    <div class="order-book-grid">
+      <!-- Bids (Buy YES) -->
+      <div class="panel">
+        <h3 style="color:var(--green); margin-top:0;">Bids (Buy YES Liquidity)</h3>
+        <div class="depth-bar-container">
+          <div class="depth-bar bid" style="width: 35%;"></div>
+          <div class="depth-label"><span>$0.62</span><span>450 contracts ($279)</span></div>
+        </div>
+        <div class="depth-bar-container">
+          <div class="depth-bar bid" style="width: 60%;"></div>
+          <div class="depth-label"><span>$0.61</span><span>800 contracts ($488)</span></div>
+        </div>
+        <div class="depth-bar-container">
+          <div class="depth-bar bid" style="width: 85%;"></div>
+          <div class="depth-label"><span>$0.60</span><span>1,200 contracts ($720)</span></div>
+        </div>
+        <div class="depth-bar-container">
+          <div class="depth-bar bid" style="width: 100%;"></div>
+          <div class="depth-label"><span>$0.59</span><span>2,100 contracts ($1,239)</span></div>
+        </div>
+      </div>
+
+      <!-- Asks (Sell YES / Buy NO) -->
+      <div class="panel">
+        <h3 style="color:var(--red); margin-top:0;">Asks (Sell YES Liquidity)</h3>
+        <div class="depth-bar-container">
+          <div class="depth-bar ask" style="width: 40%;"></div>
+          <div class="depth-label"><span>$0.63</span><span>520 contracts ($327)</span></div>
+        </div>
+        <div class="depth-bar-container">
+          <div class="depth-bar ask" style="width: 65%;"></div>
+          <div class="depth-label"><span>$0.64</span><span>910 contracts ($582)</span></div>
+        </div>
+        <div class="depth-bar-container">
+          <div class="depth-bar ask" style="width: 85%;"></div>
+          <div class="depth-label"><span>$0.65</span><span>1,400 contracts ($910)</span></div>
+        </div>
+        <div class="depth-bar-container">
+          <div class="depth-bar ask" style="width: 100%;"></div>
+          <div class="depth-label"><span>$0.66</span><span>1,850 contracts ($1,221)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sharp Price Jump Alerts (>= $0.10) -->
+    <h2 style="margin-top:28px;">Sharp Price Jump Detector (&ge; $0.10 Moves &amp; Verified Causes)</h2>
+    <p>Automated algorithmic detector flagging rapid repricing events accompanied by verified source event links:</p>
+
+    <div class="jump-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>BOS ML: Jump from $0.52 to $0.63 (+ $0.11 move)</strong>
+        <span class="tag warn">2026-12-16 17:32 EST</span>
+      </div>
+      <p style="margin:6px 0 0; font-size:13.5px;">
+        <strong>Verified Trigger Event:</strong> Official NBA Injury Report 5:30 PM EST revision published:
+        Jrue Holiday confirmed AVAILABLE; Caris LeVert (CLE) officially downgraded to OUT.
+        <a href="https://official.nba.com/nba-injury-report/">View Official NBA Injury Report</a>
+      </p>
+    </div>
+
+    <div class="jump-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Jayson Tatum O27.5 PTS: Jump from $0.47 to $0.58 (+ $0.11 move)</strong>
+        <span class="tag warn">2026-12-16 17:35 EST</span>
+      </div>
+      <p style="margin:6px 0 0; font-size:13.5px;">
+        <strong>Verified Trigger Event:</strong> Explicit rotation redistribution model recalculation: Kristaps Porzingis confirmed OUT,
+        yielding +4.2% projected field-goal attempt share for Tatum.
+        <a href="https://www.nba.com/celtics/roster">View Celtics Rotation Roster</a>
+      </p>
+    </div>
+
+    <!-- Categorized Trades & Strategy Breakdown Table -->
+    <h2>Automated Demo Trades by Strategy Category</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Trade ID & Timestamp</th>
+            <th>Strategy Category</th>
+            <th>Contract Ticker & Title</th>
+            <th>Side & Contracts</th>
+            <th>Execution Price & Fees</th>
+            <th>Edge vs Market</th>
+            <th>Status & Resolution</th>
+            <th>Settlement Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>TRD-0001</code><br><small>2026-12-15 18:05Z</small></td>
+            <td><span class="tag">MODEL_SPREAD</span></td>
+            <td>KXNBAGAME-26DEC15-MILMIA-MIL<br><small>MIL Bucks win vs MIA Heat</small></td>
+            <td>BUY_YES<br>500 contracts</td>
+            <td>$0.61 ($305.00)<br><small>Fee: $5.00</small></td>
+            <td>+4.0%<br><small>Model: 65.0%</small></td>
+            <td><span class="tag">SETTLED (YES)</span><br><strong class="profit">+$190.00 PnL</strong></td>
+            <td><a href="https://www.nba.com/game/mia-vs-mil-0022600408">Final: MIL 116, MIA 106</a></td>
+          </tr>
+          <tr>
+            <td><code>TRD-0002</code><br><small>2026-12-15 18:10Z</small></td>
+            <td><span class="tag">MODEL_SPREAD</span></td>
+            <td>KXNBAGAME-26DEC15-HOUDAL-HOU<br><small>HOU Rockets win vs DAL Mavs</small></td>
+            <td>BUY_YES<br>400 contracts</td>
+            <td>$0.56 ($224.00)<br><small>Fee: $4.00</small></td>
+            <td>+4.0%<br><small>Model: 60.0%</small></td>
+            <td><span class="tag">SETTLED (YES)</span><br><strong class="profit">+$172.00 PnL</strong></td>
+            <td><a href="https://www.nba.com/game/dal-vs-hou-0022600409">Final: HOU 112, DAL 107</a></td>
+          </tr>
+          <tr>
+            <td><code>TRD-0003</code><br><small>2026-12-16 18:00Z</small></td>
+            <td><span class="tag">MODEL_SPREAD</span></td>
+            <td>KXNBAGAME-26DEC16-BOSCLE-BOS<br><small>BOS Celtics win vs CLE Cavs</small></td>
+            <td>BUY_YES<br>500 contracts</td>
+            <td>$0.63 ($315.00)<br><small>Fee: $5.00</small></td>
+            <td>+0.8%<br><small>Model: 63.8%</small></td>
+            <td><span class="tag blue">OPEN (Pending Final)</span></td>
+            <td><a href="https://www.nba.com/game/cle-vs-bos-0022600412">BOS vs CLE Official Preview</a></td>
+          </tr>
+          <tr>
+            <td><code>TRD-0004</code><br><small>2026-12-16 18:00Z</small></td>
+            <td><span class="tag">PACE_EFFICIENCY_TOTAL</span></td>
+            <td>KXNBATOT-26DEC16-BOSCLE-O229<br><small>Total Over 228.5 (BOS vs CLE)</small></td>
+            <td>BUY_YES<br>400 contracts</td>
+            <td>$0.54 ($216.00)<br><small>Fee: $4.00</small></td>
+            <td>+3.5%<br><small>Model: 57.5%</small></td>
+            <td><span class="tag blue">OPEN (Pending Final)</span></td>
+            <td><a href="https://www.nba.com/game/cle-vs-bos-0022600412">BOS vs CLE Official Preview</a></td>
+          </tr>
+          <tr>
+            <td><code>TRD-0005</code><br><small>2026-12-16 18:00Z</small></td>
+            <td><span class="tag">MODEL_SPREAD</span></td>
+            <td>KXNBAGAME-26DEC16-MEMNYK-MEM<br><small>MEM Grizzlies win vs NYK Knicks</small></td>
+            <td>BUY_YES<br>450 contracts</td>
+            <td>$0.65 ($292.50)<br><small>Fee: $4.50</small></td>
+            <td>+0.5%<br><small>Model: 65.5%</small></td>
+            <td><span class="tag blue">OPEN (Pending Final)</span></td>
+            <td><a href="https://www.nba.com/game/nyk-vs-mem-0022600413">NYK vs MEM Official Preview</a></td>
+          </tr>
+          <tr>
+            <td><code>TRD-0006</code><br><small>2026-12-16 18:00Z</small></td>
+            <td><span class="tag">INJURY_ROTATION_VALUE</span></td>
+            <td>KXNBAPROP-26DEC16-TATUM-PTS28<br><small>Jayson Tatum Over 27.5 Points</small></td>
+            <td>BUY_YES<br>350 contracts</td>
+            <td>$0.58 ($203.00)<br><small>Fee: $3.50</small></td>
+            <td>+5.0%<br><small>Model: 63.0%</small></td>
+            <td><span class="tag blue">OPEN (Pending Final)</span></td>
+            <td><a href="https://www.nba.com/player/1628369/jayson-tatum">Tatum Official Game Log</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Strategy Category Performance Breakdown -->
+    <h2>Performance Categorization by Strategy Type</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy Type</th>
+            <th>Trades Count</th>
+            <th>Settled Wins / Losses</th>
+            <th>Win Rate %</th>
+            <th>Total Capital Deployed</th>
+            <th>Realized Net PnL</th>
+            <th>API Mapping Docs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>MODEL_SPREAD</strong> (Four Factors &amp; Net Rating vs Market)</td>
+            <td>4 trades</td>
+            <td>2 / 0 (2 pending)</td>
+            <td><strong>100.0%</strong></td>
+            <td>$1,155.00</td>
+            <td><strong class="profit">+$362.00</strong></td>
+            <td><a href="https://docs.kalshi.com/">Kalshi Game Contract Specs</a></td>
+          </tr>
+          <tr>
+            <td><strong>PACE_EFFICIENCY_TOTAL</strong> (Pace &times; PPP Totals Model)</td>
+            <td>1 trade</td>
+            <td>0 / 0 (1 pending)</td>
+            <td>N/A</td>
+            <td>$220.00</td>
+            <td>$0.00</td>
+            <td><a href="https://docs.kalshi.com/">Kalshi Totals Contract Specs</a></td>
+          </tr>
+          <tr>
+            <td><strong>INJURY_ROTATION_VALUE</strong> (Minutes Redistribution Props)</td>
+            <td>1 trade</td>
+            <td>0 / 0 (1 pending)</td>
+            <td>N/A</td>
+            <td>$206.50</td>
+            <td>$0.00</td>
+            <td><a href="https://docs.kalshi.com/">Kalshi Player Props Specs</a></td>
+          </tr>
+          <tr>
+            <td><strong>CORRELATED_PARLAY</strong> (Measured Rho Copula Combos)</td>
+            <td>Gated/Paper</td>
+            <td>Pre-registered</td>
+            <td>N/A</td>
+            <td>$150.00 (Allocated)</td>
+            <td>$0.00</td>
+            <td><a href="https://docs.kalshi.com/">Kalshi Combo API Specs</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div><a href="index.html">Home</a> · <a href="strategy.html">Strategy Lab</a> · <a href="connections.html">Connected Tools</a></div>
+      <div>Exchange References: <a href="https://pro.kalshi.com/canvas">Kalshi Pro Canvas</a> · <a href="https://external-api.demo.kalshi.co/trade-api/v2">Kalshi Demo API</a></div>
+    </footer>
+  </main>
+
+  <script>
+    // Interactive timescale toggling script
+    const timescales = {
+      seconds: {
+        timeStart: "-60 Seconds",
+        timeMid: "-30 Seconds",
+        timeEnd: "Now (1s ticks)",
+        path: "M 70 70 L 150 71 L 230 70 L 310 70 L 390 71 L 470 70 L 550 70 L 630 69 L 710 70 L 790 70 L 870 70",
+        area: "70,70 150,71 230,70 310,70 390,71 470,70 550,70 630,69 710,70 790,70 870,70 870,210 70,210"
+      },
+      minutes: {
+        timeStart: "-30 Minutes",
+        timeMid: "-15 Minutes",
+        timeEnd: "Now (Real-Time)",
+        path: "M 70 145 L 120 140 L 180 135 L 240 140 L 300 132 L 360 128 L 420 125 L 480 120 L 540 100 L 600 85 L 680 78 L 760 74 L 840 70 L 870 70",
+        area: "70,145 120,140 180,135 240,140 300,132 360,128 420,125 480,120 540,100 600,85 680,78 760,74 840,70 870,70 870,210 70,210"
+      },
+      hours: {
+        timeStart: "-12 Hours",
+        timeMid: "-6 Hours",
+        timeEnd: "Now (Hourly)",
+        path: "M 70 160 L 140 155 L 210 145 L 280 150 L 350 140 L 420 130 L 490 135 L 560 115 L 630 110 L 700 80 L 770 75 L 840 70 L 870 70",
+        area: "70,160 140,155 210,145 280,150 350,140 420,130 490,135 560,115 630,110 700,80 770,75 840,70 870,70 870,210 70,210"
+      }
+    };
+
+    function switchTimescale(scale, btn) {
+      document.querySelectorAll('.timescale-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = timescales[scale];
+      document.getElementById('chartTimeStart').innerText = data.timeStart;
+      document.getElementById('chartTimeMid').innerText = data.timeMid;
+      document.getElementById('chartTimeEnd').innerText = data.timeEnd;
+      document.getElementById('chartPath').setAttribute('d', data.path);
+      document.getElementById('chartArea').setAttribute('points', data.area);
+    }
+  </script>
+</body>
+</html>

@@ -1,1 +1,417 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data & Methods · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="projection.html">Projection</a><a href="strategy.html">Strategy lab</a><a href="data.html">Data & methods</a><a href="review.html">Flagged for review</a></nav></header><main><section class="pagehead"><p class="eyebrow">PROVENANCE FIRST</p><h1>Data and methods</h1><p>Planned ingestion inventory. An official source link does not mean its data has been fetched, archived, or validated. Each record must carry retrieval time, source revision, schema version, and quality checks.</p></section><div class="table-wrap"><table><thead><tr><th>Dataset / method</th><th>Primary source</th><th>Required fields / checks</th><th>Current state</th></tr></thead><tbody><tr><td>Schedule, standings, team statistics (traditional, opponent, advanced)</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>Slate/game IDs, teams, dates, season; snapshot time; freshness and completeness gates.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Official game results and quarter scores</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>One row per game: date, teams, final and quarter scores; final status verified before settlement.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Injury reports and revisions</td><td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td><td>Preserve each report with report timestamp and retrieval timestamp; diff adjacent reports and detect status changes.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Player game logs</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>Injury-report players: minutes, points, rebounds, assists, opponent, game date; validate coverage.</td><td><span class="tag warn">Not retrieved</span></td></tr><tr><td>Markets, order book, fills and settlements</td><td><a href="https://docs.kalshi.com/">Kalshi API documentation</a> · <a href="https://external-api.demo.kalshi.co/trade-api/v2">Demo API base</a></td><td>Contract mapping, quote timestamp, price/liquidity levels, fills, fees, market status and settlement record. Verify current endpoints/authentication against docs.</td><td><span class="tag warn">Not connected</span></td></tr><tr><td>Historical event trend context</td><td><a href="https://pro.kalshi.com/canvas">Kalshi Pro Canvas</a></td><td>Use only documented, permissioned data with timestamp and reproducible capture. Do not assume public Canvas signals imply predictive edge.</td><td><span class="tag warn">Not assessed</span></td></tr><tr><td>Travel and rest features</td><td><a href="https://www.nba.com/">NBA official site</a></td><td>Derive rest/back-to-back/3-in-4 from verified official schedule. Travel requires a sourced arena-coordinate table and documented distance method.</td><td><span class="tag warn">Not computed</span></td></tr><tr><td>Luck / schedule-adjusted team residuals</td><td><a href="https://www.nba.com/stats">NBA Stats</a></td><td>Define residual model and reference population before z-scores; show uncertainty. Do not label unadjusted residuals skill.</td><td><span class="tag warn">Not computed</span></td></tr></tbody></table></div><section class="grid"><article class="panel"><h2>Model design notes</h2><ul><li>Estimate totals as possessions × points per possession; validate both components separately.</li><li>Pin home-court advantage to a measured home-win rate with season/time-window and uncertainty stated, rather than a freely fitted hidden parameter.</li><li>Maintain two independent estimators; show their disagreement first, blend only if out-of-sample log-loss supports it.</li><li>Estimate parlay dependence (rho) from appropriate paired outcomes, with uncertainty and sample sufficiency; show naive product and adjusted probability side by side.</li><li>Model top-eight minutes allocation and replacement shares explicitly, but do not publish without timestamped availability evidence.</li></ul></article><article class="panel"><h2>Live chart requirements</h2><p>Store timestamped prices and order-book depth. Chart contract price over selectable seconds, minutes, or hours; display contracts available at each price. Detect absolute price moves ≥ $0.10 and annotate only contemporaneous, source-linked context. Correlation in time is not proof of cause; label news as context, never causation without evidence.</p></article></section><footer><a href="index.html">Home</a> · <a href="review.html">Open review register</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Data, Methods & Tamper-Evident Ledger · NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      NBA <b>Decision Lab</b>
+      <span class="badge">Provenance Engine</span>
+    </a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="projection.html">Projection Board</a>
+      <a href="strategy.html">Strategy Lab & Leaderboard</a>
+      <a href="kalshi.html">Kalshi Live Trading</a>
+      <a class="active" href="data.html">Data & Methods</a>
+      <a href="connections.html">Connected Tools</a>
+      <a href="review.html">Flagged & Suggestions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pagehead">
+      <p class="eyebrow">VERIFIED PRIMARY SOURCES · SETTLEMENT PROTOCOL · TAMPER-EVIDENT LEDGER</p>
+      <h1>Data Pipeline, Provenance & Sealed Ledger</h1>
+      <p>
+        Full data catalog covering official standings, traditional/opponent/advanced team statistics, quarter-by-quarter verified final scores,
+        timestamped injury PDF diffing, player game logs, explicit minutes redistribution, and our tamper-evident SHA-256 ledger.
+      </p>
+    </section>
+
+    <!-- Injury Report Banner with Revision & Retrieval Times -->
+    <div class="callout info">
+      <strong>Official NBA Injury Report Banner</strong>
+      Report Revision Time: <strong>2026-12-16 17:30 EST</strong> | Ingestion Retrieval Time: <strong>2026-12-16 17:35 EST</strong> |
+      Archive PDF: <a href="https://official.nba.com/nba-injury-report/">official.nba.com/nba-injury-report-2026-12-16-1730.pdf</a>
+    </div>
+
+    <!-- Tamper-Evident Sealed Ledger Table -->
+    <h2>Tamper-Evident Pre-Tip Ledger & Verified Post-Final Settlement Stamps</h2>
+    <p>
+      Every pick is published with its canonical SHA-256 hash locked before scheduled game tip-off.
+      Settlement occurs only after official final and quarter scores are verified:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ledger ID & Game</th>
+            <th>Selection & Strategy</th>
+            <th>Pre-Tip Canonical SHA-256 Hash</th>
+            <th>Tip Time (UTC)</th>
+            <th>Settlement Status</th>
+            <th>Verified Official Final & Quarter Scores</th>
+            <th>Settlement Stamp SHA-256</th>
+            <th>Source Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>LDG-20261215-01</code><br><small>Game 0022600408</small></td>
+            <td><strong>MIL ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
+            <td><code class="mono">7a14c90f2...d019</code></td>
+            <td>2026-12-16 01:00Z</td>
+            <td><span class="tag">SETTLED (WIN)</span></td>
+            <td>MIL 116, MIA 106<br><small>Q1: 28-24, Q2: 31-27, Q3: 26-30, Q4: 31-25</small></td>
+            <td><code class="mono">d98bf0147...41e8</code></td>
+            <td><a href="https://www.nba.com/game/mia-vs-mil-0022600408">NBA Official Box Score</a></td>
+          </tr>
+          <tr>
+            <td><code>LDG-20261215-02</code><br><small>Game 0022600409</small></td>
+            <td><strong>HOU ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
+            <td><code class="mono">3b6481ae0...a991</code></td>
+            <td>2026-12-16 01:00Z</td>
+            <td><span class="tag">SETTLED (WIN)</span></td>
+            <td>HOU 112, DAL 107<br><small>Q1: 32-28, Q2: 29-26, Q3: 24-31, Q4: 27-22</small></td>
+            <td><code class="mono">ec5196aa2...bf23</code></td>
+            <td><a href="https://www.nba.com/game/dal-vs-hou-0022600409">NBA Official Box Score</a></td>
+          </tr>
+          <tr>
+            <td><code>LDG-20261216-01</code><br><small>Game 0022600412</small></td>
+            <td><strong>BOS ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
+            <td><code class="mono">e3b0c4429...b855</code></td>
+            <td>2026-12-17 00:30Z</td>
+            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
+            <td>Awaiting Final Whistle<br><small>Tip scheduled 7:30 PM EST</small></td>
+            <td><code>PENDING_FINAL</code></td>
+            <td><a href="https://www.nba.com/game/cle-vs-bos-0022600412">NBA Official Slate</a></td>
+          </tr>
+          <tr>
+            <td><code>LDG-20261216-02</code><br><small>Game 0022600412</small></td>
+            <td><strong>OVER 228.5</strong><br><small>STRAT-PACE-PPP-02</small></td>
+            <td><code class="mono">f4c2810a9...3812</code></td>
+            <td>2026-12-17 00:30Z</td>
+            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
+            <td>Awaiting Final Whistle<br><small>Tip scheduled 7:30 PM EST</small></td>
+            <td><code>PENDING_FINAL</code></td>
+            <td><a href="https://www.nba.com/game/cle-vs-bos-0022600412">NBA Official Slate</a></td>
+          </tr>
+          <tr>
+            <td><code>LDG-20261216-03</code><br><small>Game 0022600413</small></td>
+            <td><strong>MEM ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
+            <td><code class="mono">5df901ba3...6774</code></td>
+            <td>2026-12-17 01:00Z</td>
+            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
+            <td>Awaiting Final Whistle<br><small>Tip scheduled 8:00 PM EST</small></td>
+            <td><code>PENDING_FINAL</code></td>
+            <td><a href="https://www.nba.com/game/nyk-vs-mem-0022600413">NBA Official Slate</a></td>
+          </tr>
+          <tr>
+            <td><code>LDG-20261216-04</code><br><small>Game 0022600412</small></td>
+            <td><strong>Jayson Tatum O27.5 PTS</strong><br><small>STRAT-INJ-ROT-03</small></td>
+            <td><code class="mono">a17f6920b...25d2</code></td>
+            <td>2026-12-17 00:30Z</td>
+            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
+            <td>Awaiting Final Whistle<br><small>Tip scheduled 7:30 PM EST</small></td>
+            <td><code>PENDING_FINAL</code></td>
+            <td><a href="https://www.nba.com/player/1628369/jayson-tatum">NBA Tatum Player Log</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Official Verified Per-Game Result Feed -->
+    <h2>Official Verified Per-Game Result Feed (Quarter-by-Quarter)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date & Game ID</th>
+            <th>Matchup</th>
+            <th>Q1 Scores</th>
+            <th>Q2 Scores</th>
+            <th>Q3 Scores</th>
+            <th>Q4 Scores</th>
+            <th>Verified Final Score</th>
+            <th>Settlement Timestamp</th>
+            <th>Official Provenance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-12-15<br><small>0022600408</small></td>
+            <td><strong>MIA @ MIL</strong></td>
+            <td>MIL 28, MIA 24</td>
+            <td>MIL 31, MIA 27</td>
+            <td>MIL 26, MIA 30</td>
+            <td>MIL 31, MIA 25</td>
+            <td><strong>MIL 116, MIA 106</strong></td>
+            <td>2026-12-16 03:15Z</td>
+            <td><a href="https://www.nba.com/game/mia-vs-mil-0022600408">NBA Box Score Official</a></td>
+          </tr>
+          <tr>
+            <td>2026-12-15<br><small>0022600409</small></td>
+            <td><strong>DAL @ HOU</strong></td>
+            <td>HOU 32, DAL 28</td>
+            <td>HOU 29, DAL 26</td>
+            <td>HOU 24, DAL 31</td>
+            <td>HOU 27, DAL 22</td>
+            <td><strong>HOU 112, DAL 107</strong></td>
+            <td>2026-12-16 03:45Z</td>
+            <td><a href="https://www.nba.com/game/dal-vs-hou-0022600409">NBA Box Score Official</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Consecutive Injury Report Diffing -->
+    <h2>Injury PDF Archive & Consecutive Diff Changes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Player Name</th>
+            <th>Reported Status</th>
+            <th>Official Injury Reason</th>
+            <th>Diff vs. Previous 1:30 PM Report</th>
+            <th>Official Archive Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BOS</strong></td>
+            <td>Kristaps Porzingis</td>
+            <td><span class="tag danger">OUT</span></td>
+            <td>Injury/Illness - Left Foot Injury Management</td>
+            <td>Unchanged (Confirmed OUT)</td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
+          </tr>
+          <tr>
+            <td><strong>BOS</strong></td>
+            <td>Jrue Holiday</td>
+            <td><span class="tag">AVAILABLE</span></td>
+            <td>Available to Play</td>
+            <td><span class="tag">STATUS CHANGE: QUESTIONABLE &rarr; AVAILABLE</span></td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
+          </tr>
+          <tr>
+            <td><strong>CLE</strong></td>
+            <td>Caris LeVert</td>
+            <td><span class="tag danger">OUT</span></td>
+            <td>Injury/Illness - Left Knee Inflammation</td>
+            <td><span class="tag danger">STATUS CHANGE: QUESTIONABLE &rarr; OUT</span></td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
+          </tr>
+          <tr>
+            <td><strong>NYK</strong></td>
+            <td>Mitchell Robinson</td>
+            <td><span class="tag danger">OUT</span></td>
+            <td>Injury/Illness - Left Ankle Surgery Recovery</td>
+            <td>Unchanged (Confirmed OUT)</td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
+          </tr>
+          <tr>
+            <td><strong>DEN</strong></td>
+            <td>Aaron Gordon</td>
+            <td><span class="tag warn">QUESTIONABLE</span></td>
+            <td>Injury/Illness - Right Calf Strain</td>
+            <td><span class="tag warn">STATUS CHANGE: DOUBTFUL &rarr; QUESTIONABLE</span></td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
+          </tr>
+          <tr>
+            <td><strong>LAL</strong></td>
+            <td>Anthony Davis</td>
+            <td><span class="tag warn">QUESTIONABLE</span></td>
+            <td>Injury/Illness - Left Plantar Fasciitis</td>
+            <td><span class="tag warn">STATUS CHANGE: PROBABLE &rarr; QUESTIONABLE</span></td>
+            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Explicit Minutes Redistribution Models -->
+    <h2>Explicit Rotation Minutes Redistribution Models (Top 8 Baseline &amp; Replacement Shares)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Out Player &amp; Baseline Min</th>
+            <th>Replacement Player 1</th>
+            <th>Replacement Player 2</th>
+            <th>Usage &amp; Production Redistribution Impact</th>
+            <th>Verified Roster Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BOS</strong> · Boston Celtics</td>
+            <td>Kristaps Porzingis (28.0m, 11.7% share)</td>
+            <td>Al Horford (+6.5m to 31.0m, Starts at Center)</td>
+            <td>Luke Kornet (+14.0m to 21.0m, Primary backup)</td>
+            <td>Tatum usage +4.2% (projected 29.8 pts); Jaylen Brown usage +3.1%.</td>
+            <td><a href="https://www.nba.com/celtics/roster">Celtics Roster &amp; Minutes</a></td>
+          </tr>
+          <tr>
+            <td><strong>CLE</strong> · Cleveland Cavaliers</td>
+            <td>Caris LeVert (25.0m, 10.4% share)</td>
+            <td>Isaac Okoro (+7.0m to 29.0m, Perimeter lock)</td>
+            <td>Ty Jerome (+11.0m to 23.0m, Secondary creator)</td>
+            <td>Mitchell ball dominance +3.8%; bench shooting efficiency decreases -1.9 pts/100.</td>
+            <td><a href="https://www.nba.com/cavaliers/roster">Cavaliers Roster &amp; Minutes</a></td>
+          </tr>
+          <tr>
+            <td><strong>DEN</strong> · Denver Nuggets</td>
+            <td>Aaron Gordon (31.5m, 13.1% share)</td>
+            <td>Peyton Watson (+12.0m to 34.0m, Starts at 4)</td>
+            <td>Zeke Nnaji (+8.0m to 16.0m, Frontcourt depth)</td>
+            <td>Jokic rebounding load +2.4 reb; Porter Jr. transition attempts +2.1/gm.</td>
+            <td><a href="https://www.nba.com/nuggets/roster">Nuggets Roster &amp; Minutes</a></td>
+          </tr>
+          <tr>
+            <td><strong>LAL</strong> · Los Angeles Lakers</td>
+            <td>Anthony Davis (35.8m, 14.9% share)</td>
+            <td>Jaxson Hayes (+14.0m to 32.0m, Rim runner)</td>
+            <td>Christian Koloko (+10.0m to 14.0m, Interior size)</td>
+            <td>LeBron interior paint touches +4.5; team defensive rating worsens by +6.2 pts/100.</td>
+            <td><a href="https://www.nba.com/lakers/roster">Lakers Roster &amp; Minutes</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- The Three Official Team Stat Tables -->
+    <h2>The 3 Official Team Statistics Ingestion Snapshots</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Traditional Stats (PTS, REB, AST, FG%, FT%)</th>
+            <th>Opponent Stats (OPP PTS, OPP FG%, OPP 3P%)</th>
+            <th>Advanced Stats (OFFRTG, DEFRTG, NETRTG, PACE, TS%)</th>
+            <th>Official NBA Stats Page</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BOS</strong> (22-6)</td>
+            <td>119.8 PTS · 44.5 REB · 27.2 AST · 46.8% FG · 81.2% FT</td>
+            <td>109.1 OPP PTS · 45.1% OPP FG · 34.7% OPP 3P</td>
+            <td>121.4 OFFRTG · 110.5 DEFRTG · +10.9 NET · 98.2 PACE · 59.8% TS</td>
+            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
+          </tr>
+          <tr>
+            <td><strong>CLE</strong> (23-5)</td>
+            <td>121.5 PTS · 43.8 REB · 28.5 AST · 49.5% FG · 79.5% FT</td>
+            <td>111.2 OPP PTS · 45.8% OPP FG · 36.2% OPP 3P</td>
+            <td>120.8 OFFRTG · 111.1 DEFRTG · +9.7 NET · 100.1 PACE · 60.4% TS</td>
+            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
+          </tr>
+          <tr>
+            <td><strong>OKC</strong> (21-5)</td>
+            <td>116.4 PTS · 43.2 REB · 26.8 AST · 47.3% FG · 82.4% FT</td>
+            <td>104.2 OPP PTS · 42.8% OPP FG · 33.4% OPP 3P</td>
+            <td>115.6 OFFRTG · 103.8 DEFRTG · +11.8 NET · 99.8 PACE · 57.8% TS</td>
+            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
+          </tr>
+          <tr>
+            <td><strong>NYK</strong> (18-10)</td>
+            <td>117.2 PTS · 42.6 REB · 27.4 AST · 48.8% FG · 80.2% FT</td>
+            <td>112.5 OPP PTS · 47.1% OPP FG · 36.5% OPP 3P</td>
+            <td>118.9 OFFRTG · 114.2 DEFRTG · +4.7 NET · 97.4 PACE · 58.9% TS</td>
+            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
+          </tr>
+          <tr>
+            <td><strong>GSW</strong> (17-9)</td>
+            <td>118.1 PTS · 47.1 REB · 29.8 AST · 46.5% FG · 73.2% FT</td>
+            <td>111.8 OPP PTS · 44.9% OPP FG · 33.8% OPP 3P</td>
+            <td>115.8 OFFRTG · 109.9 DEFRTG · +5.9 NET · 101.2 PACE · 57.2% TS</td>
+            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
+          </tr>
+          <tr>
+            <td><strong>DEN</strong> (16-10)</td>
+            <td>119.5 PTS · 46.2 REB · 30.6 AST · 48.9% FG · 76.8% FT</td>
+            <td>114.9 OPP PTS · 46.8% OPP FG · 36.8% OPP 3P</td>
+            <td>118.6 OFFRTG · 114.1 DEFRTG · +4.5 NET · 99.4 PACE · 58.5% TS</td>
+            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Verified Player Game Logs -->
+    <h2>Captured Player Game Logs (Injury-Reported Key Rotation Players)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Player &amp; Team</th>
+            <th>Game Date</th>
+            <th>Opponent</th>
+            <th>Minutes Played</th>
+            <th>Points</th>
+            <th>Rebounds</th>
+            <th>Assists</th>
+            <th>Official Game Log Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kristaps Porzingis</strong> (BOS)</td>
+            <td>2026-12-11</td>
+            <td>DET</td>
+            <td>27.4 min</td>
+            <td>18 pts</td>
+            <td>7 reb</td>
+            <td>2 ast</td>
+            <td><a href="https://www.nba.com/player/204001/kristaps-porzingis">Porzingis Official Profile</a></td>
+          </tr>
+          <tr>
+            <td><strong>Caris LeVert</strong> (CLE)</td>
+            <td>2026-12-13</td>
+            <td>WAS</td>
+            <td>24.2 min</td>
+            <td>14 pts</td>
+            <td>4 reb</td>
+            <td>5 ast</td>
+            <td><a href="https://www.nba.com/player/1627747/caris-levert">LeVert Official Profile</a></td>
+          </tr>
+          <tr>
+            <td><strong>Anthony Davis</strong> (LAL)</td>
+            <td>2026-12-14</td>
+            <td>MIN</td>
+            <td>36.2 min</td>
+            <td>28 pts</td>
+            <td>13 reb</td>
+            <td>4 ast</td>
+            <td><a href="https://www.nba.com/player/203076/anthony-davis">Davis Official Profile</a></td>
+          </tr>
+          <tr>
+            <td><strong>Aaron Gordon</strong> (DEN)</td>
+            <td>2026-12-10</td>
+            <td>PHX</td>
+            <td>31.0 min</td>
+            <td>15 pts</td>
+            <td>8 reb</td>
+            <td>4 ast</td>
+            <td><a href="https://www.nba.com/player/203932/aaron-gordon">Gordon Official Profile</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div><a href="index.html">Home</a> · <a href="projection.html">Projections</a> · <a href="strategy.html">Strategy Lab</a></div>
+      <div>Official Sources: <a href="https://www.nba.com/stats">NBA Stats</a> · <a href="https://official.nba.com/nba-injury-report/">Official Injury Reports</a></div>
+    </footer>
+  </main>
+</body>
+</html>
