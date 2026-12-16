@@ -1,0 +1,95 @@
+{
+  "retrieved_at_utc": "2026-12-16T06:55:00Z",
+  "items": [
+    {
+      "id": "REV-001",
+      "severity": "CRITICAL",
+      "category": "Security / Credentials",
+      "title": "Rotate Kalshi Demo Ed25519 API key shared in chat",
+      "detail": "User pasted Kalshi Demo API Key ID (6a77cab2-a10a-41ff-a364-14c9a32fee8d) and private key in chat. The private key is NOT written anywhere in this public repo (isPrivate: false), git history, PR text, or logs. All code loads credentials strictly from KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY / KALSHI_PRIVATE_KEY_PATH.",
+      "resolution_action": "Rotate/delete the exposed demo key in Kalshi Profile Settings and store the replacement in GitHub Actions Secrets (and optional Vercel Env Vars).",
+      "source_url": "https://docs.kalshi.com/getting_started/api_keys",
+      "status": "OPEN_ACTION_REQUIRED"
+    },
+    {
+      "id": "REV-002",
+      "severity": "HIGH",
+      "category": "Data Freshness Delta",
+      "title": "Basketball-Reference lags NBA.com & ESPN by 1 game (SAS@CLE Dec 15)",
+      "detail": "NBA.com and ESPN standings include Dec 15 SAS 117 @ CLE 113 final (SAS 22-5, CLE 10-16). Basketball-Reference 2026-27 summary snapshot still showed SAS 21-5 and CLE 10-15. W/L records use NBA.com; BRef ORtg/DRtg/Pace/SRS carry an explicit 1-game-lag flag.",
+      "resolution_action": "Scheduled GitHub Action nba-refresh.yml aligns team stats with completed game count before lifting freshness gate.",
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027.html",
+      "status": "FLAGGED_FOR_REVIEW"
+    },
+    {
+      "id": "REV-003",
+      "severity": "HIGH",
+      "category": "Pending Official Final",
+      "title": "DEN@POR (Dec 15, 2026 — 0022600367) conflicting game clock vs final",
+      "detail": "NBA.com box score showed live Q4 3:20 (DEN 115, POR 101) while a CBS Sports search snapshot displayed a FINAL 112-99 header alongside a 4th 3:39 clock. Held blank as PENDING_OFFICIAL_FINAL and excluded from ledger settlement.",
+      "resolution_action": "Settle automatically in settle_ledger.py once official NBA.com marks status Final.",
+      "source_url": "https://www.nba.com/game/den-vs-por-0022600367/box-score",
+      "status": "PENDING_OFFICIAL_FINAL"
+    },
+    {
+      "id": "REV-004",
+      "severity": "MEDIUM",
+      "category": "Connector / Suite Scope",
+      "title": "Prompt conflict ('Use only github' vs full app suite) & disconnected connectors",
+      "detail": "Supabase, Linear, Notion, Google Docs, and Google Sheets are disconnected in this session. Vercel is enabled (team vercx, existing Zencoryx1 projects untouched). Primary hosting, CI, automation, and persistence run on GitHub Pages + GitHub Actions per 'Use only github for these sessions'.",
+      "resolution_action": "Connect external apps in Arena only if cross-tool syncing is later desired; keep optional Vercel relay dormant until explicitly configured.",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "REV-005",
+      "severity": "MEDIUM",
+      "category": "Sandbox Environment",
+      "title": "Sandbox egress restriction prevents live Kalshi/NBA API calls at build time",
+      "detail": "Outbound access in the build container is limited to github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, and files.pythonhosted.org. Live HTTP/WS calls to demo-api.kalshi.co, external-api.demo.kalshi.co, cdn.nba.com, and ak-static.cms.nba.com execute in GitHub Actions or optional Vercel serverless relay.",
+      "resolution_action": "Enable workflows in Actions tab and add KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY secrets for autonomous live execution.",
+      "source_url": "https://docs.kalshi.com/getting_started/api_environments",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "REV-006",
+      "severity": "MEDIUM",
+      "category": "Market Data Integrity",
+      "title": "Conflicting crawl timestamps on Kalshi Dec 16 search snippets",
+      "detail": "Search snippets for KXNBAGAME-26DEC16LACCHA, -26DEC16GSWIND, -26DEC16MILHOU, and a second -26DEC16SASTOR snippet displayed 'Updated today at 5:08–8:08 PM ET' despite current UTC being 2026-12-16 06:43 (1:43 AM ET). Only the 1:17 AM ET SAS@TOR quote (52% / 48%, $184,574 vol) and Dec 14 4:03 PM ET BKN@DET quote (DET 75%) are stored as verified; the others are left blank & flagged.",
+      "resolution_action": "Replace with direct authenticated/public Kalshi REST responses via kalshi-demo-bot.yml.",
+      "source_url": "https://kalshi.com/markets/kxnbagame/spurs-vs-raptors/kxnbagame-26dec16sastor",
+      "status": "FLAGGED_FOR_REVIEW"
+    },
+    {
+      "id": "REV-007",
+      "severity": "HIGH",
+      "category": "Unverified Model Inputs",
+      "title": "Calibration inputs pending scheduled history backfill (Bet surface stays GATED)",
+      "detail": "Missing verified live inputs: (1) historical closing-line archive for OOS log-loss anchoring weight, (2) full-season NBA player game logs beyond Dec 15 SAS@CLE for top-8 minutes redistribution on all 30 teams, (3) empirical same-game parlay correlation rho from settled joint outcomes, (4) NBA.com live teams/traditional, teams/opponent, and teams/advanced API pulls, and (5) 2026-12-16 morning official NBA injury PDF (not yet published/indexed at 06:46Z).",
+      "resolution_action": "All strategies remain on Projection surface / Gated Bet checklist until N>=30 verified settled samples exist.",
+      "source_url": "https://www.nba.com/stats/teams/advanced?Season=2026-27",
+      "status": "GATED_UNVERIFIED"
+    },
+    {
+      "id": "REV-008",
+      "severity": "LOW",
+      "category": "Branch Policy Variance",
+      "title": "Single working branch used instead of session-<id>/<task> branches",
+      "detail": "Platform session tracking locks this checkout to arena/f7c87d64-zencoryx2. Rather than creating/pushing disallowed extra branches, all atomic task scopes are recorded in COORDINATION.md and merged through one PR into main.",
+      "resolution_action": "None required; recorded for audit trail.",
+      "source_url": "https://github.com/itchywonton558-del/Zencoryx2/blob/arena/f7c87d64-zencoryx2/COORDINATION.md",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "REV-009",
+      "severity": "LOW",
+      "category": "Source Recap Typo",
+      "title": "Minor NBA.com vs ESPN recap discrepancy on Wembanyama Q4 scoring",
+      "detail": "Official Dec 15 SAS@CLE box score shows 39 total points for Victor Wembanyama; recap headlines differed ('29 of 39' vs '19 of 39' in 4th quarter). Box-score totals (39 PTS / 12 REB) are verified and used.",
+      "resolution_action": "Ignore prose quarter attribution; rely solely on official box-score/play-by-play rows.",
+      "source_url": "https://www.nba.com/game/sas-vs-cle-0022600366/box-score",
+      "status": "DOCUMENTED"
+    }
+  ]
+}

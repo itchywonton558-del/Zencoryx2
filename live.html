@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Live Markets — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
+<title>Live Markets · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav><a href="index.html">Overview</a><a href="live.html" class="active">Live Markets</a><a href="projection.html">Projection</a><a href="picks.html">Picks · Gated</a><a href="slate.html">Slate & Results</a><a href="injuries.html">Injuries & Minutes</a><a href="strategy.html">Strategy Lab</a><a href="portfolio.html">Portfolio</a><a href="data.html">Data & Methods</a><a href="suggestions.html">Suggestions</a><a href="review.html">Flagged for Review</a></nav></header>
+<main>
+<section class="pagehead"><p class="eyebrow">KALSHI DEMO · LIVE TRACKING</p><h1>Live events until resolution.</h1><p>Tracks mapped Kalshi demo markets from listing to settlement. Price chart X = time (choose seconds / minutes / hours windows), Y = contract price ($0–$1). Jumps ≥ $0.10 are flagged as context to verify on <a href='https://pro.kalshi.com/canvas'>Kalshi Pro Canvas</a> — never asserted as caused by any headline.</p></section>
+<div id="live-wrap">
+<div class="controls"><label>Ticker <select id="ticker-select"><option value="">All tickers</option></select></label>
+<span><div id="window-controls" style="display:inline-flex;gap:6px">
+<button>60s (seconds)</button><button>15m (minutes)</button><button class="active">1h (minutes)</button><button>6h (hours)</button><button>24h (hours)</button></div></span>
+<span class="small">Auto-refreshes every 5s from <code>data/ticks.json</code> (written by the Actions poller).</span></div>
+<div class="chart-wrap"><canvas id="price-chart" class="chart"></canvas>
+<p class="small">Red markers = |Δprice| ≥ $0.10 between consecutive ticks.</p></div>
+<div class="grid">
+<article class="panel"><h3 tracked>Markets & resolution</h3><div class="table-wrap"><table><thead><tr><th>Market</th><th>Status / resolution</th><th>Yes bid/ask</th><th>Volume</th><th>Source</th></tr></thead><tbody id="market-rows"></tbody></table></div></article>
+<article class="panel"><h3>Order-book liquidity (contracts available at each price)</h3><div class="table-wrap"><table><thead><tr><th>Yes bids (price · contracts)</th><th>No bids (price · contracts)</th><th>Implied best yes ask</th></tr></thead><tbody id="book-rows"></tbody></table></div></article>
+</div>
+<article class="panel"><h3>Sharp moves (≥ $0.10)</h3><ul id="jump-list" class="tick-list"></ul>
+<p class="small">Each jump links to Pro Canvas for manual context review. Temporal proximity is not causation.</p></article>
+</div>
+<div class="callout"><strong>Demo endpoints</strong>REST <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · WebSocket <code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code> · Docs <a href="https://docs.kalshi.com/getting_started/api_keys">docs.kalshi.com</a>. Market mapping must be verified in <code>data/kalshi_series_map.json</code> before any ticker appears.</div>
+
+<footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
+never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
+<script src="app.js"></script></body></html>

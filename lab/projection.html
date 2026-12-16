@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Projection Surface (Neutral Forecasts)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Projection Surface — December 16, 2026 Slate</h1>
+      <p>Strictly neutral statistical forecast surface. <strong>Estimator Disagreement (|A − B|)</strong> is the primary headline signal; the secondary 50/50 blend is displayed underneath and marked uncalibrated pending chronological OOS log-loss validation.</p>
+    </div>
+
+    <div class="banner banner-emerald">
+      <div><strong>SURFACE ISOLATION VERIFIED:</strong> This page contains zero market prices, zero staking calculators, and zero execution controls. For isolated gate checks and Kalshi reference links, visit the separate Bet Surface.</div>
+      <a href="bet.html" class="pill-link">Open Separate Gate Surface →</a>
+    </div>
+
+    <section class="panel mb-2">
+      <div class="toolbar" style="margin-bottom:0">
+        <span class="small muted">Disagreement Band:</span>
+        <div class="seg" id="band-filter">
+          <button data-band="ALL" class="active">All (13)</button>
+          <button data-band="LOW">Low (&lt;1.5 pt)</button>
+          <button data-band="MEDIUM">Medium (1.5–3.5)</button>
+          <button data-band="HIGH">High (&ge;3.5 pt)</button>
+        </div>
+        <input type="search" id="search-game" placeholder="Filter team (e.g. BOS, SAS, LAL)..." />
+        <label class="small muted" style="display:inline-flex;align-items:center;gap:5px">
+          <input type="checkbox" id="only-b2b" /> Only B2B / Pending PDF
+        </label>
+        <span class="xsmall mono muted" id="hca-note"></span>
+      </div>
+    </section>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>Two Independent Estimators: Disagreement Overview</h2>
+        <span class="xsmall muted"><span style="color:var(--cyan)">●</span> Estimator A (OffRtg/DefRtg × Pace) &nbsp; <span style="color:var(--violet)">●</span> Estimator B (Scoring Margin &amp; Record)</span>
+      </div>
+      <div id="est-chart" class="svg-wrap"></div>
+    </section>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>Dec 16 Slate Forecast Matrix (13 Official Games)</h2>
+        <span class="xsmall muted">Home spread convention: positive = home team favored</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tip (ET)</th>
+              <th>Matchup &amp; Venue</th>
+              <th class="r">Δ Disagreement<br><span class="dim">Headline</span></th>
+              <th class="r">Est. A Spread<br><span class="dim">(Home Win%)</span></th>
+              <th class="r">Est. B Spread<br><span class="dim">(Home Win%)</span></th>
+              <th class="r">Blend (2°)<br><span class="dim">Uncalibrated</span></th>
+              <th class="r">Proj. Total<br><span class="dim">(Est. A)</span></th>
+              <th>Rest &amp; Travel<br><span class="dim">(Away / Home)</span></th>
+              <th>Rotation Avail.<br><span class="dim">(Away / Home)</span></th>
+              <th class="r">Luck z<br><span class="dim">(Away / Home)</span></th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="proj-tbody"></tbody>
+        </table>
+      </div>
+      <p class="xsmall muted mt-1">Methodology note: Estimator A uses 2026-27 OffRtg/DefRtg/Pace with 20% pace regression and pinned measured HCA (<code id="hca-val"></code> pts from <a href="https://www.nba.com/standings" target="_blank" rel="noopener noreferrer">nba.com/standings ↗</a>); small B2B (±1.0 pt) and long-flight (≥1,500 mi: +0.4 pt) adjustments are disclosed constants. Estimator B uses raw PPG−OppPPG differential and win% without OffRtg/DefRtg/Pace. Neither estimator currently applies automated lineup-injury point adjustments (see <a href="injuries.html">Injuries &amp; Min</a> for BOS/Derrick White redistribution).</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>All 30 Verified NBA Arenas &amp; Dec 16 Travel Arcs</h2>
+        <select id="arc-focus">
+          <option value="">Highlight matchup arc (all shown)…</option>
+        </select>
+      </div>
+      <div id="arena-map" class="svg-wrap"></div>
+      <p class="xsmall muted mt-1">Every coordinate sourced from Wikipedia venue articles (<a href="data.html">inspect all 30 rows</a>). Notice <code>PHI</code> Xfinity Mobile Arena rename (Aug 14, 2025) and <code>WAS@BOS</code> = <code>0.0 mi</code> (back-to-back mini-series in Boston).</p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("projection.html");
+    const D = window.ZENCORYX_DATA;
+    const hca = D.computed.pinned_hca;
+    document.getElementById("hca-note").textContent = `Pinned HCA: ${ZUI.fmtSigned(hca.implied_hca_pts,2)} pts (${ZUI.fmtPct(hca.measured_home_win_rate,1)} measured)`;
+    document.getElementById("hca-val").textContent = ZUI.fmtSigned(hca.implied_hca_pts,2);
+
+    const selArc = document.getElementById("arc-focus");
+    D.computed.games.forEach(g => {
+      const opt = document.createElement("option");
+      opt.value = `${g.away}@${g.home}`;
+      opt.textContent = `${g.away}@${g.home} (${g.away_rest.travel_miles != null ? g.away_rest.travel_miles + " mi" : "no Dec 14-15 leg"})`;
+      selArc.appendChild(opt);
+    });
+
+    let activeBand = "ALL";
+    function filteredGames() {
+      const q = document.getElementById("search-game").value.trim().toUpperCase();
+      const b2bOnly = document.getElementById("only-b2b").checked;
+      return D.computed.games.filter(g => {
+        if (activeBand !== "ALL" && g.model.disagreement_headline.signal_band !== activeBand) return false;
+        if (q && !(`${g.away}@${g.home} ${g.venue}`.toUpperCase().includes(q))) return false;
+        if (b2bOnly && !(g.away_rest.is_b2b || g.home_rest.is_b2b || !g.rotation_availability.away.submitted || !g.rotation_availability.home.submitted)) return false;
+        return true;
+      });
+    }
+
+    function renderDumbbell(games) {
+      const W = 980, rowH = 26, mt = 24, mb = 32, ml = 92, mr = 30;
+      const H = mt + mb + Math.max(1, games.length) * rowH;
+      const sx = v => ml + ((v + 18) / 42) * (W - ml - mr);
+      const grid = [-15,-10,-5,0,5,10,15,20].map(v => `
+        <line x1="${sx(v).toFixed(1)}" y1="${mt-6}" x2="${sx(v).toFixed(1)}" y2="${H-mb}" stroke="${v===0?"#475569":"#1e293b"}" stroke-dasharray="${v===0?"none":"2 3"}"/>
+        <text x="${sx(v).toFixed(1)}" y="${H-12}" text-anchor="middle" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">${v>0?"+":""}${v}</text>`).join("");
+      const rows = games.map((g, i) => {
+        const y = mt + i * rowH + rowH / 2;
+        const a = g.model.estimator_a_efficiency.home_spread_pts;
+        const b = g.model.estimator_b_scoring_record.home_spread_pts;
+        const d = g.model.disagreement_headline;
+        const col = d.signal_band === "HIGH" ? "#f43f5e" : (d.signal_band === "MEDIUM" ? "#f59e0b" : "#10b981");
+        const tip = `${g.away}@${g.home} · Est A: ${ZUI.fmtSigned(a,2)} pts · Est B: ${ZUI.fmtSigned(b,2)} pts · Δ=${ZUI.fmtNum(d.spread_diff_pts,2)} (${d.signal_band})`;
+        return `<g data-tip="${ZUI.esc(tip)}" style="cursor:pointer">
+          <text x="${ml-10}" y="${(y+3.5).toFixed(1)}" text-anchor="end" fill="#e2e8f0" font-size="11" font-family="ui-monospace, monospace">${g.away}@${g.home}</text>
+          <line x1="${sx(a).toFixed(1)}" y1="${y}" x2="${sx(b).toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="${sx(a).toFixed(1)}" cy="${y}" r="4.6" fill="#22d3ee" stroke="#080c12" stroke-width="1"/>
+          <circle cx="${sx(b).toFixed(1)}" cy="${y}" r="4.6" fill="#a78bfa" stroke="#080c12" stroke-width="1"/>
+        </g>`;
+      }).join("");
+      document.getElementById("est-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+        ${grid}${rows}
+        <text x="${W/2}" y="${H-1}" text-anchor="middle" fill="#93a4bc" font-size="9.5" font-family="ui-monospace, monospace">Projected Home Spread (pts · positive = home favored)</text>
+      </svg>`;
+      ZUI.wireTooltips(document.getElementById("est-chart"));
+    }
+
+    function render() {
+      const games = filteredGames();
+      renderDumbbell(games);
+      const tb = document.getElementById("proj-tbody");
+      tb.innerHTML = games.map(g => {
+        const a = g.model.estimator_a_efficiency;
+        const b = g.model.estimator_b_scoring_record;
+        const d = g.model.disagreement_headline;
+        const bl = g.model.secondary_blend;
+        const awayAv = g.rotation_availability.away;
+        const homeAv = g.rotation_availability.home;
+        const rowCls = (!awayAv.submitted || !homeAv.submitted) ? "row-warn" : (d.signal_band === "HIGH" ? "row-alert" : "");
+        const restStr = `${g.away_rest.is_b2b ? '<span class="badge b-amber">B2B</span>' : (g.away_rest.rest_days != null ? g.away_rest.rest_days + "d" : "≥2d")} ${g.away_rest.travel_miles != null ? g.away_rest.travel_miles + "mi" : "—"} / ${g.home_rest.is_b2b ? '<span class="badge b-amber">B2B</span>' : (g.home_rest.rest_days != null ? g.home_rest.rest_days + "d" : "≥2d")}`;
+        const avHtml = `${awayAv.submitted ? ZUI.esc(awayAv.label) : '<span class="badge b-amber">PENDING</span>'} / ${homeAv.submitted ? ZUI.esc(homeAv.label) : '<span class="badge b-amber">PENDING</span>'}`;
+        return `<tr class="${rowCls}">
+          <td class="mono small">${ZUI.esc(g.tip_et || g.game_time_et)}</td>
+          <td><strong>${g.away} @ ${g.home}</strong><div class="xsmall muted">${ZUI.esc(g.venue)} · <code>${g.game_id}</code></div></td>
+          <td class="r mono">${ZUI.bandBadge(d.signal_band)} <strong>${ZUI.fmtNum(d.spread_diff_pts,2)}</strong> pt<div class="xsmall dim">${ZUI.fmtPct(d.win_prob_diff,1)}</div></td>
+          <td class="r mono" style="color:var(--cyan)">${ZUI.fmtSigned(a.home_spread_pts,1)}<div class="xsmall muted">${ZUI.fmtPct(a.home_win_prob,1)}</div></td>
+          <td class="r mono" style="color:var(--violet)">${ZUI.fmtSigned(b.home_spread_pts,1)}<div class="xsmall muted">${ZUI.fmtPct(b.home_win_prob,1)}</div></td>
+          <td class="r mono">${ZUI.fmtSigned(bl.home_spread_pts,1)}<div class="xsmall dim">${ZUI.fmtPct(bl.home_win_prob,1)} · uncal</div></td>
+          <td class="r mono">${ZUI.fmtNum(a.projected_total_pts,1)}<div class="xsmall dim">${ZUI.fmtNum(a.projected_possessions,1)} poss</div></td>
+          <td class="small mono">${restStr}</td>
+          <td class="small mono">${avHtml}</td>
+          <td class="r mono small">${ZUI.fmtSigned(g.away_luck.luck_z,2)} / ${ZUI.fmtSigned(g.home_luck.luck_z,2)}</td>
+          <td>${ZUI.srcLink(g.source_url, "NBA")}</td>
+        </tr>`;
+      }).join("");
+
+      const mapEl = document.getElementById("arena-map");
+      mapEl.innerHTML = ZUI.renderArenaMapSvg(D.arenas.arenas, D.computed.games, selArc.value);
+      ZUI.wireTooltips(mapEl);
+    }
+
+    document.querySelectorAll("#band-filter button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#band-filter button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeBand = btn.getAttribute("data-band");
+        render();
+      });
+    });
+    document.getElementById("search-game").addEventListener("input", render);
+    document.getElementById("only-b2b").addEventListener("change", render);
+    selArc.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

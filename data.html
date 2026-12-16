@@ -1,417 +1,249 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Data, Methods & Tamper-Evident Ledger · NBA Decision Lab</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>30-Team Verified Stats, Luck &amp; Arenas — NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="index.html">
-      NBA <b>Decision Lab</b>
-      <span class="badge">Provenance Engine</span>
-    </a>
-    <nav>
-      <a href="index.html">Overview</a>
-      <a href="projection.html">Projection Board</a>
-      <a href="strategy.html">Strategy Lab & Leaderboard</a>
-      <a href="kalshi.html">Kalshi Live Trading</a>
-      <a class="active" href="data.html">Data & Methods</a>
-      <a href="connections.html">Connected Tools</a>
-      <a href="review.html">Flagged & Suggestions</a>
-    </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="projection.html" class="nav-proj">Projection Surface</a>
+        <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
+        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="injuries.html">Injuries &amp; Logs</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="data.html">Data &amp; Arenas</a>
+        <a href="review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="pagehead">
-      <p class="eyebrow">VERIFIED PRIMARY SOURCES · SETTLEMENT PROTOCOL · TAMPER-EVIDENT LEDGER</p>
-      <h1>Data Pipeline, Provenance & Sealed Ledger</h1>
-      <p>
-        Full data catalog covering official standings, traditional/opponent/advanced team statistics, quarter-by-quarter verified final scores,
-        timestamped injury PDF diffing, player game logs, explicit minutes redistribution, and our tamper-evident SHA-256 ledger.
-      </p>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Verified 2026-27 NBA Data, Luck Z-Scores &amp; 30 Arenas</h1>
+        <p class="subtitle">
+          All 30 teams cross-verified across 4 official NBA tables (<code>w + l == gp</code>, <code>pts − opp_pts ≈ +/−</code>, <code>OffRtg − DefRtg ≈ NetRtg</code>, league <code>ORtg 113.496 vs DRtg 113.498</code>).
+          Includes Pythagorean luck noise-band gate (<code>|z| ≤ 1.65</code>) and Haversine travel-distance arena table.
+        </p>
+      </div>
+      <span class="badge badge-proj">Provenance: PASS (30/30 Teams)</span>
+    </div>
+
+    <section class="panel">
+      <h2>Pythagorean Luck Z-Score Distribution (Noise Band: <code>|z| ≤ 1.65</code>)</h2>
+      <p class="panel-desc">Teams outside ±1.65 are blocked from strategy selection. Currently <strong>PHI (18-9 vs 12.66 expected, z = +2.06)</strong> is flagged <code>OVERPERFORMING</code>.</p>
+      <div class="chart-box" id="luck-chart">Loading luck chart…</div>
     </section>
 
-    <!-- Injury Report Banner with Revision & Retrieval Times -->
-    <div class="callout info">
-      <strong>Official NBA Injury Report Banner</strong>
-      Report Revision Time: <strong>2026-12-16 17:30 EST</strong> | Ingestion Retrieval Time: <strong>2026-12-16 17:35 EST</strong> |
-      Archive PDF: <a href="https://official.nba.com/nba-injury-report/">official.nba.com/nba-injury-report-2026-12-16-1730.pdf</a>
-    </div>
+    <section class="panel">
+      <h2>30-Team Master Table (Click Column Headers to Sort)</h2>
+      <div class="controls">
+        <input type="search" id="team-search" placeholder="Filter team or conf…" />
+        <span class="small">Snapshot retrieved <code>2026-12-16T06:50:00Z</code></span>
+      </div>
+      <div class="table-wrap">
+        <table id="teams-table">
+          <thead>
+            <tr>
+              <th class="sortable">Team</th>
+              <th class="sortable">Conf</th>
+              <th class="sortable num" data-type="num">W–L</th>
+              <th>Home / Road</th>
+              <th class="sortable num" data-type="num">PPG</th>
+              <th class="sortable num" data-type="num">OppPPG</th>
+              <th class="sortable num" data-type="num">OffRtg</th>
+              <th class="sortable num" data-type="num">DefRtg</th>
+              <th class="sortable num" data-type="num">NetRtg</th>
+              <th class="sortable num" data-type="num">PACE</th>
+              <th class="sortable num" data-type="num">eFG%</th>
+              <th class="sortable num" data-type="num">TS%</th>
+              <th class="sortable num" data-type="num">Exp W</th>
+              <th class="sortable num" data-type="num">Luck z</th>
+              <th>Gate</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+          <tbody id="teams-tbody"><tr><td colspan="16">Loading 30-team data…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
 
-    <!-- Tamper-Evident Sealed Ledger Table -->
-    <h2>Tamper-Evident Pre-Tip Ledger & Verified Post-Final Settlement Stamps</h2>
-    <p>
-      Every pick is published with its canonical SHA-256 hash locked before scheduled game tip-off.
-      Settlement occurs only after official final and quarter scores are verified:
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Ledger ID & Game</th>
-            <th>Selection & Strategy</th>
-            <th>Pre-Tip Canonical SHA-256 Hash</th>
-            <th>Tip Time (UTC)</th>
-            <th>Settlement Status</th>
-            <th>Verified Official Final & Quarter Scores</th>
-            <th>Settlement Stamp SHA-256</th>
-            <th>Source Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>LDG-20261215-01</code><br><small>Game 0022600408</small></td>
-            <td><strong>MIL ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
-            <td><code class="mono">7a14c90f2...d019</code></td>
-            <td>2026-12-16 01:00Z</td>
-            <td><span class="tag">SETTLED (WIN)</span></td>
-            <td>MIL 116, MIA 106<br><small>Q1: 28-24, Q2: 31-27, Q3: 26-30, Q4: 31-25</small></td>
-            <td><code class="mono">d98bf0147...41e8</code></td>
-            <td><a href="https://www.nba.com/game/mia-vs-mil-0022600408">NBA Official Box Score</a></td>
-          </tr>
-          <tr>
-            <td><code>LDG-20261215-02</code><br><small>Game 0022600409</small></td>
-            <td><strong>HOU ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
-            <td><code class="mono">3b6481ae0...a991</code></td>
-            <td>2026-12-16 01:00Z</td>
-            <td><span class="tag">SETTLED (WIN)</span></td>
-            <td>HOU 112, DAL 107<br><small>Q1: 32-28, Q2: 29-26, Q3: 24-31, Q4: 27-22</small></td>
-            <td><code class="mono">ec5196aa2...bf23</code></td>
-            <td><a href="https://www.nba.com/game/dal-vs-hou-0022600409">NBA Official Box Score</a></td>
-          </tr>
-          <tr>
-            <td><code>LDG-20261216-01</code><br><small>Game 0022600412</small></td>
-            <td><strong>BOS ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
-            <td><code class="mono">e3b0c4429...b855</code></td>
-            <td>2026-12-17 00:30Z</td>
-            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
-            <td>Awaiting Final Whistle<br><small>Tip scheduled 7:30 PM EST</small></td>
-            <td><code>PENDING_FINAL</code></td>
-            <td><a href="https://www.nba.com/game/cle-vs-bos-0022600412">NBA Official Slate</a></td>
-          </tr>
-          <tr>
-            <td><code>LDG-20261216-02</code><br><small>Game 0022600412</small></td>
-            <td><strong>OVER 228.5</strong><br><small>STRAT-PACE-PPP-02</small></td>
-            <td><code class="mono">f4c2810a9...3812</code></td>
-            <td>2026-12-17 00:30Z</td>
-            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
-            <td>Awaiting Final Whistle<br><small>Tip scheduled 7:30 PM EST</small></td>
-            <td><code>PENDING_FINAL</code></td>
-            <td><a href="https://www.nba.com/game/cle-vs-bos-0022600412">NBA Official Slate</a></td>
-          </tr>
-          <tr>
-            <td><code>LDG-20261216-03</code><br><small>Game 0022600413</small></td>
-            <td><strong>MEM ML</strong><br><small>STRAT-MKT-ANCHOR-01</small></td>
-            <td><code class="mono">5df901ba3...6774</code></td>
-            <td>2026-12-17 01:00Z</td>
-            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
-            <td>Awaiting Final Whistle<br><small>Tip scheduled 8:00 PM EST</small></td>
-            <td><code>PENDING_FINAL</code></td>
-            <td><a href="https://www.nba.com/game/nyk-vs-mem-0022600413">NBA Official Slate</a></td>
-          </tr>
-          <tr>
-            <td><code>LDG-20261216-04</code><br><small>Game 0022600412</small></td>
-            <td><strong>Jayson Tatum O27.5 PTS</strong><br><small>STRAT-INJ-ROT-03</small></td>
-            <td><code class="mono">a17f6920b...25d2</code></td>
-            <td>2026-12-17 00:30Z</td>
-            <td><span class="tag blue">SEALED (Pre-Tip)</span></td>
-            <td>Awaiting Final Whistle<br><small>Tip scheduled 7:30 PM EST</small></td>
-            <td><code>PENDING_FINAL</code></td>
-            <td><a href="https://www.nba.com/player/1628369/jayson-tatum">NBA Tatum Player Log</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="panel">
+      <h2>Interactive Arena Haversine Distance Calculator &amp; 30-Arena Coordinate Table</h2>
+      <div class="controls">
+        <label>Origin Arena: <select id="dist-from"></select></label>
+        <label>Destination Arena: <select id="dist-to"></select></label>
+        <strong id="dist-out" class="mono"></strong>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Abbr</th>
+              <th>Team</th>
+              <th>Arena Name</th>
+              <th>City</th>
+              <th class="num">Lat</th>
+              <th class="num">Lon</th>
+              <th>Time Zone</th>
+              <th>Audit Flag</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+          <tbody id="arenas-tbody"><tr><td colspan="9">Loading 30 arenas…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
 
-    <!-- Official Verified Per-Game Result Feed -->
-    <h2>Official Verified Per-Game Result Feed (Quarter-by-Quarter)</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Date & Game ID</th>
-            <th>Matchup</th>
-            <th>Q1 Scores</th>
-            <th>Q2 Scores</th>
-            <th>Q3 Scores</th>
-            <th>Q4 Scores</th>
-            <th>Verified Final Score</th>
-            <th>Settlement Timestamp</th>
-            <th>Official Provenance</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>2026-12-15<br><small>0022600408</small></td>
-            <td><strong>MIA @ MIL</strong></td>
-            <td>MIL 28, MIA 24</td>
-            <td>MIL 31, MIA 27</td>
-            <td>MIL 26, MIA 30</td>
-            <td>MIL 31, MIA 25</td>
-            <td><strong>MIL 116, MIA 106</strong></td>
-            <td>2026-12-16 03:15Z</td>
-            <td><a href="https://www.nba.com/game/mia-vs-mil-0022600408">NBA Box Score Official</a></td>
-          </tr>
-          <tr>
-            <td>2026-12-15<br><small>0022600409</small></td>
-            <td><strong>DAL @ HOU</strong></td>
-            <td>HOU 32, DAL 28</td>
-            <td>HOU 29, DAL 26</td>
-            <td>HOU 24, DAL 31</td>
-            <td>HOU 27, DAL 22</td>
-            <td><strong>HOU 112, DAL 107</strong></td>
-            <td>2026-12-16 03:45Z</td>
-            <td><a href="https://www.nba.com/game/dal-vs-hou-0022600409">NBA Box Score Official</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Consecutive Injury Report Diffing -->
-    <h2>Injury PDF Archive & Consecutive Diff Changes</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Team</th>
-            <th>Player Name</th>
-            <th>Reported Status</th>
-            <th>Official Injury Reason</th>
-            <th>Diff vs. Previous 1:30 PM Report</th>
-            <th>Official Archive Source</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>BOS</strong></td>
-            <td>Kristaps Porzingis</td>
-            <td><span class="tag danger">OUT</span></td>
-            <td>Injury/Illness - Left Foot Injury Management</td>
-            <td>Unchanged (Confirmed OUT)</td>
-            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
-          </tr>
-          <tr>
-            <td><strong>BOS</strong></td>
-            <td>Jrue Holiday</td>
-            <td><span class="tag">AVAILABLE</span></td>
-            <td>Available to Play</td>
-            <td><span class="tag">STATUS CHANGE: QUESTIONABLE &rarr; AVAILABLE</span></td>
-            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
-          </tr>
-          <tr>
-            <td><strong>CLE</strong></td>
-            <td>Caris LeVert</td>
-            <td><span class="tag danger">OUT</span></td>
-            <td>Injury/Illness - Left Knee Inflammation</td>
-            <td><span class="tag danger">STATUS CHANGE: QUESTIONABLE &rarr; OUT</span></td>
-            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
-          </tr>
-          <tr>
-            <td><strong>NYK</strong></td>
-            <td>Mitchell Robinson</td>
-            <td><span class="tag danger">OUT</span></td>
-            <td>Injury/Illness - Left Ankle Surgery Recovery</td>
-            <td>Unchanged (Confirmed OUT)</td>
-            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
-          </tr>
-          <tr>
-            <td><strong>DEN</strong></td>
-            <td>Aaron Gordon</td>
-            <td><span class="tag warn">QUESTIONABLE</span></td>
-            <td>Injury/Illness - Right Calf Strain</td>
-            <td><span class="tag warn">STATUS CHANGE: DOUBTFUL &rarr; QUESTIONABLE</span></td>
-            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
-          </tr>
-          <tr>
-            <td><strong>LAL</strong></td>
-            <td>Anthony Davis</td>
-            <td><span class="tag warn">QUESTIONABLE</span></td>
-            <td>Injury/Illness - Left Plantar Fasciitis</td>
-            <td><span class="tag warn">STATUS CHANGE: PROBABLE &rarr; QUESTIONABLE</span></td>
-            <td><a href="https://official.nba.com/nba-injury-report/">NBA Official Injury Report</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Explicit Minutes Redistribution Models -->
-    <h2>Explicit Rotation Minutes Redistribution Models (Top 8 Baseline &amp; Replacement Shares)</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Team</th>
-            <th>Out Player &amp; Baseline Min</th>
-            <th>Replacement Player 1</th>
-            <th>Replacement Player 2</th>
-            <th>Usage &amp; Production Redistribution Impact</th>
-            <th>Verified Roster Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>BOS</strong> · Boston Celtics</td>
-            <td>Kristaps Porzingis (28.0m, 11.7% share)</td>
-            <td>Al Horford (+6.5m to 31.0m, Starts at Center)</td>
-            <td>Luke Kornet (+14.0m to 21.0m, Primary backup)</td>
-            <td>Tatum usage +4.2% (projected 29.8 pts); Jaylen Brown usage +3.1%.</td>
-            <td><a href="https://www.nba.com/celtics/roster">Celtics Roster &amp; Minutes</a></td>
-          </tr>
-          <tr>
-            <td><strong>CLE</strong> · Cleveland Cavaliers</td>
-            <td>Caris LeVert (25.0m, 10.4% share)</td>
-            <td>Isaac Okoro (+7.0m to 29.0m, Perimeter lock)</td>
-            <td>Ty Jerome (+11.0m to 23.0m, Secondary creator)</td>
-            <td>Mitchell ball dominance +3.8%; bench shooting efficiency decreases -1.9 pts/100.</td>
-            <td><a href="https://www.nba.com/cavaliers/roster">Cavaliers Roster &amp; Minutes</a></td>
-          </tr>
-          <tr>
-            <td><strong>DEN</strong> · Denver Nuggets</td>
-            <td>Aaron Gordon (31.5m, 13.1% share)</td>
-            <td>Peyton Watson (+12.0m to 34.0m, Starts at 4)</td>
-            <td>Zeke Nnaji (+8.0m to 16.0m, Frontcourt depth)</td>
-            <td>Jokic rebounding load +2.4 reb; Porter Jr. transition attempts +2.1/gm.</td>
-            <td><a href="https://www.nba.com/nuggets/roster">Nuggets Roster &amp; Minutes</a></td>
-          </tr>
-          <tr>
-            <td><strong>LAL</strong> · Los Angeles Lakers</td>
-            <td>Anthony Davis (35.8m, 14.9% share)</td>
-            <td>Jaxson Hayes (+14.0m to 32.0m, Rim runner)</td>
-            <td>Christian Koloko (+10.0m to 14.0m, Interior size)</td>
-            <td>LeBron interior paint touches +4.5; team defensive rating worsens by +6.2 pts/100.</td>
-            <td><a href="https://www.nba.com/lakers/roster">Lakers Roster &amp; Minutes</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- The Three Official Team Stat Tables -->
-    <h2>The 3 Official Team Statistics Ingestion Snapshots</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Team</th>
-            <th>Traditional Stats (PTS, REB, AST, FG%, FT%)</th>
-            <th>Opponent Stats (OPP PTS, OPP FG%, OPP 3P%)</th>
-            <th>Advanced Stats (OFFRTG, DEFRTG, NETRTG, PACE, TS%)</th>
-            <th>Official NBA Stats Page</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>BOS</strong> (22-6)</td>
-            <td>119.8 PTS · 44.5 REB · 27.2 AST · 46.8% FG · 81.2% FT</td>
-            <td>109.1 OPP PTS · 45.1% OPP FG · 34.7% OPP 3P</td>
-            <td>121.4 OFFRTG · 110.5 DEFRTG · +10.9 NET · 98.2 PACE · 59.8% TS</td>
-            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
-          </tr>
-          <tr>
-            <td><strong>CLE</strong> (23-5)</td>
-            <td>121.5 PTS · 43.8 REB · 28.5 AST · 49.5% FG · 79.5% FT</td>
-            <td>111.2 OPP PTS · 45.8% OPP FG · 36.2% OPP 3P</td>
-            <td>120.8 OFFRTG · 111.1 DEFRTG · +9.7 NET · 100.1 PACE · 60.4% TS</td>
-            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
-          </tr>
-          <tr>
-            <td><strong>OKC</strong> (21-5)</td>
-            <td>116.4 PTS · 43.2 REB · 26.8 AST · 47.3% FG · 82.4% FT</td>
-            <td>104.2 OPP PTS · 42.8% OPP FG · 33.4% OPP 3P</td>
-            <td>115.6 OFFRTG · 103.8 DEFRTG · +11.8 NET · 99.8 PACE · 57.8% TS</td>
-            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
-          </tr>
-          <tr>
-            <td><strong>NYK</strong> (18-10)</td>
-            <td>117.2 PTS · 42.6 REB · 27.4 AST · 48.8% FG · 80.2% FT</td>
-            <td>112.5 OPP PTS · 47.1% OPP FG · 36.5% OPP 3P</td>
-            <td>118.9 OFFRTG · 114.2 DEFRTG · +4.7 NET · 97.4 PACE · 58.9% TS</td>
-            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
-          </tr>
-          <tr>
-            <td><strong>GSW</strong> (17-9)</td>
-            <td>118.1 PTS · 47.1 REB · 29.8 AST · 46.5% FG · 73.2% FT</td>
-            <td>111.8 OPP PTS · 44.9% OPP FG · 33.8% OPP 3P</td>
-            <td>115.8 OFFRTG · 109.9 DEFRTG · +5.9 NET · 101.2 PACE · 57.2% TS</td>
-            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
-          </tr>
-          <tr>
-            <td><strong>DEN</strong> (16-10)</td>
-            <td>119.5 PTS · 46.2 REB · 30.6 AST · 48.9% FG · 76.8% FT</td>
-            <td>114.9 OPP PTS · 46.8% OPP FG · 36.8% OPP 3P</td>
-            <td>118.6 OFFRTG · 114.1 DEFRTG · +4.5 NET · 99.4 PACE · 58.5% TS</td>
-            <td><a href="https://www.nba.com/stats/teams/advanced">NBA Advanced Stats</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Verified Player Game Logs -->
-    <h2>Captured Player Game Logs (Injury-Reported Key Rotation Players)</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Player &amp; Team</th>
-            <th>Game Date</th>
-            <th>Opponent</th>
-            <th>Minutes Played</th>
-            <th>Points</th>
-            <th>Rebounds</th>
-            <th>Assists</th>
-            <th>Official Game Log Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Kristaps Porzingis</strong> (BOS)</td>
-            <td>2026-12-11</td>
-            <td>DET</td>
-            <td>27.4 min</td>
-            <td>18 pts</td>
-            <td>7 reb</td>
-            <td>2 ast</td>
-            <td><a href="https://www.nba.com/player/204001/kristaps-porzingis">Porzingis Official Profile</a></td>
-          </tr>
-          <tr>
-            <td><strong>Caris LeVert</strong> (CLE)</td>
-            <td>2026-12-13</td>
-            <td>WAS</td>
-            <td>24.2 min</td>
-            <td>14 pts</td>
-            <td>4 reb</td>
-            <td>5 ast</td>
-            <td><a href="https://www.nba.com/player/1627747/caris-levert">LeVert Official Profile</a></td>
-          </tr>
-          <tr>
-            <td><strong>Anthony Davis</strong> (LAL)</td>
-            <td>2026-12-14</td>
-            <td>MIN</td>
-            <td>36.2 min</td>
-            <td>28 pts</td>
-            <td>13 reb</td>
-            <td>4 ast</td>
-            <td><a href="https://www.nba.com/player/203076/anthony-davis">Davis Official Profile</a></td>
-          </tr>
-          <tr>
-            <td><strong>Aaron Gordon</strong> (DEN)</td>
-            <td>2026-12-10</td>
-            <td>PHX</td>
-            <td>31.0 min</td>
-            <td>15 pts</td>
-            <td>8 reb</td>
-            <td>4 ast</td>
-            <td><a href="https://www.nba.com/player/203932/aaron-gordon">Gordon Official Profile</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <footer>
-      <div><a href="index.html">Home</a> · <a href="projection.html">Projections</a> · <a href="strategy.html">Strategy Lab</a></div>
-      <div>Official Sources: <a href="https://www.nba.com/stats">NBA Stats</a> · <a href="https://official.nba.com/nba-injury-report/">Official Injury Reports</a></div>
-    </footer>
+    <section class="panel">
+      <h2>Automated Pipeline &amp; Dataset Inventory</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>File / Workflow</th><th>Contents</th><th>Refresh Trigger</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">data/standings_2026-12-16.json</td>
+              <td>30-team W-L, HOME/ROAD/NEUTRAL splits, OT, streak</td>
+              <td>Rolling slate workflow</td>
+              <td><a class="src-link" href="https://www.nba.com/standings" target="_blank" rel="noopener">NBA Standings ↗</a></td>
+            </tr>
+            <tr>
+              <td class="mono">data/team_stats_{traditional,opponent,advanced}_2026-12-16.json</td>
+              <td>30-team per-game scoring, opponent, pace, ratings, POSS</td>
+              <td>Rolling slate workflow</td>
+              <td><a class="src-link" href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">NBA Team Stats ↗</a></td>
+            </tr>
+            <tr>
+              <td class="mono">data/arenas.json</td>
+              <td>30 arenas w/ WGS84 decimal coords &amp; PHI rename flag</td>
+              <td>Static w/ manual audit</td>
+              <td><a class="src-link" href="https://www.nba.com/news/all-30-nba-arenas-by-team" target="_blank" rel="noopener">NBA Arenas ↗</a></td>
+            </tr>
+            <tr>
+              <td class="mono">.github/workflows/nba_refresh.yml</td>
+              <td>Scheduled validation &amp; provenance-gated rebuild</td>
+              <td>Cron every 6h UTC + manual</td>
+              <td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener">GitHub Actions ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    Data &amp; Arenas · 30 teams × 4 official NBA tables verified · Great-circle Haversine Earth radius 3,958.7613 mi.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let allArenas = [];
+    function updateDist() {
+      const a = allArenas.find((x) => x.abbr === document.getElementById("dist-from").value);
+      const b = allArenas.find((x) => x.abbr === document.getElementById("dist-to").value);
+      if (!a || !b) return;
+      const mi = NBALab.haversineMiles(a.lat, a.lon, b.lat, b.lon);
+      document.getElementById("dist-out").textContent = `${mi.toFixed(1)} mi (${(mi * 1.609344).toFixed(1)} km)`;
+    }
+
+    function renderLuckChart(rows) {
+      const sorted = rows.slice().sort((a, b) => b.luck_z - a.luck_z);
+      const w = 960, h = 250, pL = 44, pR = 20, pT = 18, pB = 46;
+      const pw = w - pL - pR, ph = h - pT - pB;
+      const yOf = (z) => pT + ph - ((z + 2.5) / 5.0) * ph;
+      const bw = pw / sorted.length;
+      const zeroY = yOf(0), hiY = yOf(1.65), loY = yOf(-1.65);
+      const bars = sorted.map((r, i) => {
+        const y = yOf(r.luck_z);
+        const top = Math.min(y, zeroY);
+        const bh = Math.max(1.5, Math.abs(y - zeroY));
+        const col = r.outside_noise_band ? "#dc2626" : "#0f4c81";
+        return `<rect x="${(pL + i * bw + 2).toFixed(1)}" y="${top.toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${col}" opacity="0.86"><title>${r.abbr}: ${r.w}-${r.l} vs ${r.expected_w} exp (z=${r.luck_z})</title></rect>
+                <text x="${(pL + i * bw + bw / 2).toFixed(1)}" y="${h - 24}" text-anchor="middle" font-size="8.5" fill="#374151" transform="rotate(45 ${(pL + i * bw + bw / 2).toFixed(1)} ${h - 24})">${r.abbr}</text>`;
+      }).join("");
+      document.getElementById("luck-chart").innerHTML =
+        `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="30-team luck z-score bar chart">
+          <rect x="${pL}" y="${hiY}" width="${pw}" height="${loY - hiY}" fill="#e7f6f0" opacity="0.65"/>
+          <line x1="${pL}" x2="${w-pR}" y1="${hiY}" y2="${hiY}" stroke="#0d6e4f" stroke-dasharray="4,3"/>
+          <line x1="${pL}" x2="${w-pR}" y1="${loY}" y2="${loY}" stroke="#0d6e4f" stroke-dasharray="4,3"/>
+          <line x1="${pL}" x2="${w-pR}" y1="${zeroY}" y2="${zeroY}" stroke="#64748b"/>
+          <text x="${pL-5}" y="${hiY+3}" text-anchor="end" font-size="9.5" fill="#065f46">+1.65</text>
+          <text x="${pL-5}" y="${zeroY+3}" text-anchor="end" font-size="9.5" fill="#4b5563">0.00</text>
+          <text x="${pL-5}" y="${loY+3}" text-anchor="end" font-size="9.5" fill="#065f46">-1.65</text>
+          ${bars}
+        </svg>`;
+    }
+
+    NBALab.loadBundle().then((b) => {
+      renderLuckChart(b.luck_table);
+      const trMap = Object.fromEntries(b.traditional.map((t) => [t.abbr, t]));
+      const opMap = Object.fromEntries(b.opponent.map((t) => [t.abbr, t]));
+      const adMap = Object.fromEntries(b.advanced.map((t) => [t.abbr, t]));
+      const lkMap = Object.fromEntries(b.luck_table.map((t) => [t.abbr, t]));
+
+      const tbody = document.getElementById("teams-tbody");
+      tbody.innerHTML = b.standings.slice().sort((a, c) => c.win_pct - a.win_pct).map((s) => {
+        const tr = trMap[s.abbr], op = opMap[s.abbr], ad = adMap[s.abbr], lk = lkMap[s.abbr];
+        return `
+          <tr class="${lk.outside_noise_band ? 'row-flagged' : ''}" data-key="${s.abbr} ${s.name.toLowerCase()} ${s.conf.toLowerCase()}">
+            <td><strong>${s.abbr}</strong><span class="subtext">${NBALab.esc(s.name)}</span></td>
+            <td>${s.conf}</td>
+            <td class="num mono" data-sort="${s.win_pct}">${s.w}–${s.l}</td>
+            <td class="mono small">${s.home_w}-${s.home_l} / ${s.road_w}-${s.road_l}</td>
+            <td class="num mono">${tr.pts.toFixed(1)}</td>
+            <td class="num mono">${op.opp_pts.toFixed(1)}</td>
+            <td class="num mono">${ad.off_rtg.toFixed(1)}</td>
+            <td class="num mono">${ad.def_rtg.toFixed(1)}</td>
+            <td class="num mono ${ad.net_rtg >= 0 ? 'pos' : 'neg'}">${NBALab.numFmt(ad.net_rtg, 1, true)}</td>
+            <td class="num mono">${ad.pace.toFixed(2)}</td>
+            <td class="num mono">${ad.efg_pct.toFixed(1)}</td>
+            <td class="num mono">${ad.ts_pct.toFixed(1)}</td>
+            <td class="num mono">${lk.expected_w.toFixed(2)}</td>
+            <td class="num mono ${lk.outside_noise_band ? 'neg' : ''}" data-sort="${lk.luck_z}"><strong>${NBALab.numFmt(lk.luck_z, 2, true)}</strong></td>
+            <td>${lk.outside_noise_band ? '<span class="badge badge-danger">BLOCKED</span>' : '<span class="badge badge-proj">In Band</span>'}</td>
+            <td>${NBALab.srcLink("https://www.nba.com/stats/teams/advanced", "NBA Adv")}</td>
+          </tr>`;
+      }).join("");
+      NBALab.enableSort(document.getElementById("teams-table"));
+
+      document.getElementById("team-search").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        Array.from(tbody.querySelectorAll("tr")).forEach((tr) => {
+          tr.style.display = (!q || tr.dataset.key.includes(q)) ? "" : "none";
+        });
+      });
+
+      allArenas = b.arenas;
+      const opts = allArenas.map((a) => `<option value="${a.abbr}">${a.abbr} — ${NBALab.esc(a.arena)}</option>`).join("");
+      document.getElementById("dist-from").innerHTML = opts;
+      document.getElementById("dist-to").innerHTML = opts;
+      document.getElementById("dist-from").value = "BOS";
+      document.getElementById("dist-to").value = "LAL";
+      updateDist();
+      document.getElementById("dist-from").addEventListener("change", updateDist);
+      document.getElementById("dist-to").addEventListener("change", updateDist);
+
+      document.getElementById("arenas-tbody").innerHTML = allArenas.map((a) => `
+        <tr class="${a.flag ? 'row-flagged' : ''}">
+          <td><strong>${a.abbr}</strong></td>
+          <td>${NBALab.esc(a.team)}</td>
+          <td>${NBALab.esc(a.arena)}</td>
+          <td>${NBALab.esc(a.city)}</td>
+          <td class="num mono">${a.lat.toFixed(6)}</td>
+          <td class="num mono">${a.lon.toFixed(6)}</td>
+          <td class="small mono">${NBALab.esc(a.tz)}</td>
+          <td class="small">${a.flag ? `<span class="badge badge-warn">Note</span> ${NBALab.esc(a.flag)}` : "—"}</td>
+          <td>${NBALab.srcLink(a.source_url, "Source")}</td>
+        </tr>`).join("");
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "strategy": {
+    "strategy_id": "S1-market-anchored-blend",
+    "category": "single",
+    "hypothesis": "Blending independent model moneyline prob with the market prob (weight fitted on validation log-loss only) beats both model-only and market-only out of sample.",
+    "signal": "blend_prob - market_prob >= 0.05 AND estimator disagreement_prob <= 0.15",
+    "thresholds": {
+      "min_edge_after_fees": 0.03,
+      "max_disagreement_prob": 0.15,
+      "kelly_cap_frac": 0.02
+    },
+    "universe": "NBA regular-season games with verified team stats (3 cuts), official schedule, and a mapped Kalshi market",
+    "settlement_rule": "Official NBA final: home team wins iff home_pts > away_pts in the verified final row (stats.nba.com leaguegamefinder / box score). Kalshi resolution text for the mapped ticker overrides if it differs; conflict = no bet.",
+    "decision_time": ">=60 minutes before tip, using only snapshots retrieved before decision_time",
+    "controls": [
+      "chronological walk-forward",
+      "closing-line (market) baseline",
+      "Kalshi taker fee 0.07*M*C*P*(1-P)",
+      "Holm correction across strategies",
+      "luck-band refusal |z|>=2"
+    ]
+  },
+  "frozen_at": "2026-12-16T06:48:10.594966+00:00",
+  "schema": "prereg-v1",
+  "prereg_hash": "4dc4c52e3e0af6b4f6b3c4d87fc3a93b569c627cd0d2125550964db4180e3398"
+}

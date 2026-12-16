@@ -16,7 +16,7 @@ from src.line_originator import (
     price_parlay_with_rho,
     bivariate_normal_cdf
 )
-from src.kalshi_client import KalshiSimulationEngine
+from src.kalshi_sim_engine import KalshiSimulationEngine
 from src.tamper_ledger import TamperEvidentLedger, canonical_hash
 
 def test_arena_coordinates_coverage():
