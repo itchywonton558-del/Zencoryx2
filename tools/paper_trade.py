@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from kalshi.client import KalshiClient, KalshiHTTPError  # noqa: E402
 from tools.estimators import estimate_game, load_results  # noqa: E402
+from tools.demo_auth_gate import demo_ordering_enabled  # noqa: E402
 
 OUT_DIR = "data/paper"
 SNAPSHOT = "data/kalshi/latest_snapshot.json"
@@ -370,6 +371,11 @@ def main() -> int:
         return 6
 
     client = KalshiClient()
+    # A config toggle alone must never enable unsigned order requests. Demo
+    # order placement requires both rotated GitHub Actions credentials.
+    if auto_place and not demo_ordering_enabled(auto_place, client):
+        print("demo order placement disabled: rotated Kalshi credentials are not configured")
+        auto_place = False
     results = load_results()
     snapshot = load_json(SNAPSHOT) or {}
 
@@ -494,10 +500,9 @@ def self_test_order() -> int:
         return 0
     m = markets[0]
     client = KalshiClient()
-    if client.private_key is None:
-        print("self-test SKIPPED: no KALSHI_PRIVATE_KEY configured "
-              "(key removed from public repo — rotate and set the secret); "
-              "unsigned mode cannot exercise the order path")
+    if not demo_ordering_enabled(True, client):
+        print("self-test SKIPPED: authenticated HTTPS demo credentials are not configured; "
+              "unsigned or non-demo mode cannot exercise the order path")
         os.makedirs(OUT_DIR, exist_ok=True)
         with open(f"{OUT_DIR}/self_test.json", "w", encoding="utf-8") as fh:
             json.dump({"at": utcnow(), "skipped": True,

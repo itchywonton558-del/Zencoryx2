@@ -45,9 +45,10 @@
     <section class="panel" id="security" style="border-left:5px solid var(--danger)">
       <h2>Immediate Security Action — Compromised Demo Credential</h2>
       <p>
-        Kalshi demo API key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> and its Ed25519 private key were pasted in the user prompt.
-        Treat that key pair as <strong>permanently compromised</strong>. It is NOT committed to Git, embedded in HTML/JS, or reproduced in logs.
-        Revoke and rotate it in Kalshi Demo Account Settings, then provide the new key strictly via environment variables (<code>KALSHI_DEMO_KEY_ID</code>, <code>KALSHI_DEMO_PRIVATE_KEY_PATH</code> / <code>_PEM</code>) on a server-side relay.
+        The Kalshi demo key pair was pasted in the request and private-key material was committed to the public repository in historical Git content (commit <code>04f1195</code>). The working tree now contains only a blank credential template, and workflows no longer source it; removing a secret from the latest tree does not erase Git history. Treat the original pair as <strong>compromised</strong>. The key ID and related status text may still appear in older snapshots or generated artifacts.
+        This session cannot revoke the key at Kalshi. Rotate/revoke it in Kalshi Demo Account Settings. Until a replacement key is configured as GitHub Actions secrets (<code>KALSHI_API_KEY_ID</code> and <code>KALSHI_PRIVATE_KEY</code>), authenticated portfolio reads and demo orders remain unavailable. Current sync/trade workflows read secrets only and fail closed when they are absent.
+        <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API key guidance ↗</a> ·
+        <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a>
       </p>
     </section>
 
@@ -90,8 +91,8 @@
             <tr class="row-flagged">
               <td>Exposed Kalshi Demo Key</td>
               <td><span class="badge badge-danger">Critical</span></td>
-              <td>Key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> private key pasted in prompt</td>
-              <td>Excluded from repo; automated trade runner disabled; secret scan added to CI</td>
+              <td>Demo API key pair was pasted in the request; private-key material is present in historical Git content and must be treated as compromised.</td>
+              <td>Tracked credential template is blank and no workflow sources it; workflows use GitHub Actions secrets only and do not authenticate or place orders until replacement credentials are configured. Historical copies cannot be removed by this change.</td>
               <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Keys ↗</a></td>
             </tr>
             <tr class="row-flagged">
