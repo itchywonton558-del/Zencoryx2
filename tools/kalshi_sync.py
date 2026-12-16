@@ -122,7 +122,7 @@ def main() -> int:
     write_artifact(
         f"{OUT_DIR}/api_probe.json",
         probe,
-        {"url": " | ".join(b["base_url"] + "/exchange/status" for b in DEFAULT_BASES),
+        {"url": " | ".join(b + "/exchange/status" for b in DEFAULT_BASES),
          "method": "GET", "status": 200 if ok_bases else 0, "retrieved_at": utcnow(),
          "response_sha256": "", "base_url": ""},
     )
