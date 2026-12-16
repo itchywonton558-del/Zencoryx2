@@ -1,5 +1,42 @@
 {
- "generated_at": "2026-12-16T16:43:25Z",
+ "generated_at": "2026-12-16T16:58:20Z",
  "mode": "demo/simulated",
- "trades": []
+ "trades": [
+  {
+   "pick_id": "P-3eb8ec218c86",
+   "strategy": "H5",
+   "category": "single",
+   "prereg_file": "strategies/prereg/H5_depth_imbalance.json",
+   "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 41,
+   "count": 5,
+   "p_fair_yes": 0.4889,
+   "edge_cents": 7.89,
+   "est_fee_cents_per_contract": 1.693,
+   "detail": {
+    "imbalance": 0.4517,
+    "yes_bid_depth": 346.04,
+    "no_bid_depth": 130.71,
+    "total_depth": 476.75,
+    "model_raw": 0.5677,
+    "anchored": 0.4889,
+    "minutes_to_close": 3301.7
+   },
+   "created_at": "2026-12-16T16:58:20Z",
+   "ledger_hash": "7a25f09dd5fec812c429abcab25c52b64ee2f5636d42004c13c7af2977a93c58",
+   "status": "order_placed",
+   "order_response": {
+    "average_fee_paid": "0.0169",
+    "average_fill_price": "0.4100",
+    "client_order_id": "P-3eb8ec218c86",
+    "fill_count": "5.00",
+    "order_id": "01a27fca-63e0-71cd-b6c5-8aeed4c8057d",
+    "remaining_count": "0.00",
+    "ts_ms": 1797440300145
+   },
+   "order_http_status": 201
+  }
+ ]
 }

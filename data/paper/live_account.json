@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:43:26Z",
+ "generated_at": "2026-12-16T16:58:20Z",
  "mode": "kalshi-demo-live",
  "sources": {
   "balance": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
@@ -10,6 +10,41 @@
   "docs_orders": "https://docs.kalshi.com/api-reference/portfolio/create-order"
  },
  "sections": {
+  "balance": {
+   "data": {
+    "balance": 256435,
+    "balance_breakdown": [
+     {
+      "balance": "2554.3508",
+      "exchange_index": 0
+     },
+     {
+      "balance": "0.0000",
+      "exchange_index": 1
+     },
+     {
+      "balance": "10.0000",
+      "exchange_index": 2
+     },
+     {
+      "balance": "0.0000",
+      "exchange_index": 3
+     },
+     {
+      "balance": "0.0000",
+      "exchange_index": 4
+     }
+    ],
+    "balance_dollars": "2564.3508",
+    "portfolio_value": 530,
+    "portfolio_value_dollars": "5.3000",
+    "updated_ts": 1797440301
+   },
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
+   "http_status": 200,
+   "retrieved_at": "2026-12-16T16:58:21Z",
+   "response_sha256": "d7078f33e2d7cdbb34bc7efbd77e788a925165af00c9e65fd73965acc9ff7ce3"
+  },
   "orders": {
    "data": {
     "cursor": "",
@@ -17,13 +52,65 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:43:26Z",
+   "retrieved_at": "2026-12-16T16:58:21Z",
    "response_sha256": "a436668af284f6203787200abcdb5f9b96e58b761e65a86c49e456452a23bb67"
   },
   "orders_recent": {
    "data": {
     "cursor": "",
     "orders": [
+     {
+      "action": "buy",
+      "book_side": "bid",
+      "client_order_id": "P-3eb8ec218c86",
+      "created_time": "2026-12-16T16:58:20.145799Z",
+      "exchange_index": 0,
+      "fill_count_fp": "5.00",
+      "initial_count_fp": "5.00",
+      "last_update_time": "2026-12-16T16:58:20.145799Z",
+      "maker_fees_dollars": "0.000000",
+      "maker_fill_cost_dollars": "0.000000",
+      "no_price_dollars": "0.5900",
+      "order_id": "01a27fca-63e0-71cd-b6c5-8aeed4c8057d",
+      "outcome_side": "yes",
+      "remaining_count_fp": "0.00",
+      "self_trade_prevention_type": "taker_at_cross",
+      "side": "yes",
+      "status": "executed",
+      "subaccount_number": 0,
+      "taker_fees_dollars": "0.084700",
+      "taker_fill_cost_dollars": "2.050000",
+      "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+      "type": "limit",
+      "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+      "yes_price_dollars": "0.4100"
+     },
+     {
+      "action": "sell",
+      "book_side": "ask",
+      "client_order_id": "P-b16a6b0bb242",
+      "created_time": "2026-12-16T16:55:59.777837Z",
+      "exchange_index": 0,
+      "fill_count_fp": "5.00",
+      "initial_count_fp": "5.00",
+      "last_update_time": "2026-12-16T16:55:59.777837Z",
+      "maker_fees_dollars": "0.000000",
+      "maker_fill_cost_dollars": "0.000000",
+      "no_price_dollars": "0.1600",
+      "order_id": "01a27fc8-3d18-7a5f-8556-4d2e40c03494",
+      "outcome_side": "no",
+      "remaining_count_fp": "0.00",
+      "self_trade_prevention_type": "taker_at_cross",
+      "side": "yes",
+      "status": "executed",
+      "subaccount_number": 0,
+      "taker_fees_dollars": "0.047100",
+      "taker_fill_cost_dollars": "0.800000",
+      "ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
+      "type": "limit",
+      "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+      "yes_price_dollars": "0.8400"
+     },
      {
       "action": "buy",
       "book_side": "bid",
@@ -160,13 +247,29 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:43:26Z",
-   "response_sha256": "1755b26d9ae739ede4684dd1887d1a7885123b8c613f94b9d216fca0f1cbdbb0"
+   "retrieved_at": "2026-12-16T16:58:21Z",
+   "response_sha256": "93ace913c5f260334434fb9776a2279192ff5297ddfa205fec23e8e20923ef4c"
   },
   "positions": {
    "data": {
     "cursor": "",
     "event_positions": [
+     {
+      "event_exposure_dollars": "2.050000",
+      "event_ticker": "KXNBAGAME-26DEC16GSWIND",
+      "fees_paid_dollars": "0.084700",
+      "realized_pnl_dollars": "0.000000",
+      "total_cost_dollars": "2.050000",
+      "total_cost_shares_fp": "5.00"
+     },
+     {
+      "event_exposure_dollars": "0.800000",
+      "event_ticker": "KXNBAGAME-26DEC16SACOKC",
+      "fees_paid_dollars": "0.047100",
+      "realized_pnl_dollars": "0.000000",
+      "total_cost_dollars": "0.800000",
+      "total_cost_shares_fp": "5.00"
+     },
      {
       "event_exposure_dollars": "2.600000",
       "event_ticker": "KXBTCY-27JAN0100",
@@ -177,6 +280,28 @@
      }
     ],
     "market_positions": [
+     {
+      "exchange_index": 0,
+      "fees_paid_dollars": "0.084700",
+      "last_updated_ts": "2026-12-16T16:58:20.145799Z",
+      "market_exposure_dollars": "2.050000",
+      "netting_enabled": false,
+      "position_fp": "5.00",
+      "realized_pnl_dollars": "0.000000",
+      "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+      "total_traded_dollars": "2.050000"
+     },
+     {
+      "exchange_index": 0,
+      "fees_paid_dollars": "0.047100",
+      "last_updated_ts": "2026-12-16T16:55:59.777837Z",
+      "market_exposure_dollars": "0.800000",
+      "netting_enabled": false,
+      "position_fp": "-5.00",
+      "realized_pnl_dollars": "0.000000",
+      "ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
+      "total_traded_dollars": "0.800000"
+     },
      {
       "exchange_index": 0,
       "fees_paid_dollars": "0.000000",
@@ -214,13 +339,53 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:43:26Z",
-   "response_sha256": "3ba43af7e1a25d050cad84f7a579426fc26f16b20eca0e724607f518eedd2ca5"
+   "retrieved_at": "2026-12-16T16:58:21Z",
+   "response_sha256": "aec85fb3ae53d94307fb17d184d31de86596d258af2b3cb2deccf90740dd0690"
   },
   "fills": {
    "data": {
     "cursor": "",
     "fills": [
+     {
+      "action": "buy",
+      "book_side": "bid",
+      "count_fp": "5.00",
+      "created_time": "2026-12-16T16:58:20.145799Z",
+      "exchange_index": 0,
+      "fee_cost": "0.084700",
+      "fill_id": "072b80e3-aef9-b2b0-6846-625796ec706e",
+      "is_taker": true,
+      "market_ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+      "no_price_dollars": "0.5900",
+      "order_id": "01a27fca-63e0-71cd-b6c5-8aeed4c8057d",
+      "outcome_side": "yes",
+      "side": "yes",
+      "subaccount_number": 0,
+      "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+      "trade_id": "072b80e3-aef9-b2b0-6846-625796ec706e",
+      "ts": 1797440300,
+      "yes_price_dollars": "0.4100"
+     },
+     {
+      "action": "sell",
+      "book_side": "ask",
+      "count_fp": "5.00",
+      "created_time": "2026-12-16T16:55:59.777837Z",
+      "exchange_index": 0,
+      "fee_cost": "0.047100",
+      "fill_id": "072b80e6-1d21-9b05-9679-4fb9ef33256d",
+      "is_taker": true,
+      "market_ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
+      "no_price_dollars": "0.1600",
+      "order_id": "01a27fc8-3d18-7a5f-8556-4d2e40c03494",
+      "outcome_side": "no",
+      "side": "no",
+      "subaccount_number": 0,
+      "ticker": "KXNBAGAME-26DEC16SACOKC-OKC",
+      "trade_id": "072b80e6-1d21-9b05-9679-4fb9ef33256d",
+      "ts": 1797440159,
+      "yes_price_dollars": "0.8400"
+     },
      {
       "action": "buy",
       "book_side": "bid",
@@ -325,16 +490,10 @@
    },
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/fills",
    "http_status": 200,
-   "retrieved_at": "2026-12-16T16:43:26Z",
-   "response_sha256": "8d742168465639feff32a3aa8b8aa0d5157993856c6633fb7134ba9ebd96ac48"
+   "retrieved_at": "2026-12-16T16:58:21Z",
+   "response_sha256": "371c45d3f4a33e07c5afee0b4121c8d2dcb77a48127378bfd61e24cdc3d72ee0"
   }
  },
- "errors": [
-  {
-   "section": "balance",
-   "error": "GET https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance"
-  }
- ],
+ "errors": [],
  "authenticated": true
 }
