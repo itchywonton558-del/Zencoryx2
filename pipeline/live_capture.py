@@ -203,8 +203,9 @@ def build_price_history(open_rows: list, settled_rows: list, prior: dict | None 
         # history points: (ts, {team: mid})
         points_by_ts: dict[str, dict] = {}
         prev_points = (prior.get("history", {}) or {}).get(event_ticker, [])
-        for p in prev_points:
-            points_by_ts[p["t"]] = dict(p.get("p") or {})
+        for p in prev_points if isinstance(prev_points, list) else []:
+            if isinstance(p, dict) and p.get("t"):
+                points_by_ts[p["t"]] = dict(p.get("p") or {})
         for r in rows:
             t = r.get("retrieved_at_utc")
             key = r.get("yes_sub_title") or r.get("title")
@@ -448,6 +449,12 @@ def main() -> int:
                             occ = max(occ or "", t)
                     if occ and occ[:10] < recent_cut:
                         continue
+                if status == "open":
+                    times = [m.get("occurrence_datetime") or m.get("close_time") or "" for m in (e.get("markets") or [])]
+                    latest = max([t for t in times if t], default="")
+                    floor_day = (today - timedelta(days=1)).isoformat()
+                    if latest and latest[:10] < floor_day:
+                        continue
                 for m in e.get("markets") or []:
                     row = market_row(m, e, p[-1]["retrieved_at_utc"] if p else now_iso())
                     row["source_url"] = f"{KALSHI_BASE}/events?series_ticker={series}&status={status}"
@@ -462,7 +469,8 @@ def main() -> int:
     prior = {}
     if prior_path.exists():
         try:
-            prior = {"history": {h["event_ticker"]: h for h in json.loads(prior_path.read_text()).get("events", [])}}
+            hist_prev = json.loads(prior_path.read_text()).get("events", [])
+            prior = {"history": {h["event_ticker"]: (h.get("points") or []) for h in hist_prev if isinstance(h, dict) and h.get("event_ticker")}}
         except Exception:
             prior = {}
     history = build_price_history(open_rows, settled_rows, prior)
@@ -479,12 +487,12 @@ def main() -> int:
     flow = build_flow_events(history)
     resolutions = build_resolutions(all_rows)
 
-    all_rows_capped = all_rows[:4000]
+    all_rows_capped = all_rows[:1500]
     write("kalshi_nba_markets.json", {
         "captured_at_utc": now_iso(),
         "environment": "demo", "rest_base": KALSHI_BASE,
         "series": NBA_SERIES, "count_total": len(all_rows), "count_written": len(all_rows_capped),
-        "note": "Capped at 4000 rows to keep the repository small; settled events older than 10 days are excluded from the capture.",
+        "note": "Capped at 1500 rows to keep the repository small; events outside the recent window are excluded from this capture (full data remains at the Kalshi demo API).",
         "markets": all_rows_capped,
     })
     write("kalshi_price_history.json", {"captured_at_utc": now_iso(), "series": ["KXNBAGAME"], "events": history})
