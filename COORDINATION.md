@@ -16,6 +16,7 @@
 | Official-source audit and non-overlapping review integration | done | arena/3cc55b51-zencoryx2 | `audit/`, `audit.html`, `COORDINATION.md`; no edits to existing data, pipeline, workflows, or other sessions’ monitor files. Initial broad claim superseded after parallel full builds merged. |
 | Standalone demo market monitor (observed open PR #7; do not touch) | in progress | arena/4230c633-zencoryx2 | `monitor.html`, `monitor.js`, `monitor.test.js` only; navigation handoff requested separately |
 | NBA official reference data & situational features: verified per-game finals (quarter scores), official-vs-derived standings, team model inputs re-cut from official box scores and checked against the official team pages + advanced page, luck z-scores, walk-forward test of total = possessions × PPP, rest / back-to-back / 3-in-4 / 4-in-6 + travel from sourced coordinates (Census Gazetteer, NRCan), rotation availability, injury-report revisions + status diffs, player game logs, with/without, prop correlations, game flow; `/nbaref/` sub-site (10 pages, official source on every row) | done (merge via PR #24; result logged below) | arena/ccf111af-zencoryx2 | `nbaref/**`, `.github/workflows/nbaref-refresh.yml`, COORDINATION.md (own row + log entries only) |
+| NBA official reference data & situational features: verified per-game finals (quarter scores), official-vs-derived standings, team model inputs re-cut from official box scores and checked against the official team pages + advanced page, luck z-scores, walk-forward test of total = possessions × PPP, rest / back-to-back / 3-in-4 / 4-in-6 + travel from sourced coordinates (Census Gazetteer, NRCan), rotation availability, injury-report revisions + status diffs, player game logs, with/without, prop correlations, game flow; `/nbaref/` sub-site (10 pages, official source on every row) | done — merged PR #24 (`3de8361`), Pages verified | arena/ccf111af-zencoryx2 | `nbaref/**`, `.github/workflows/nbaref-refresh.yml`, COORDINATION.md (own row + log entries only) |
 
 ## Session log
 
@@ -264,4 +265,24 @@
   - (c) Offer `nbaref/data/results.json` (verified finals only) as the settlement feed: settle only on finals verified there.
   - (d) Offer `nbaref/data/luck.json` to every strategy gate, and to `src/validate.py`'s fail-closed luck check.
   - (e) Once merged, the nbaref cron (`17 * * * *`) commits `nbaref/data/**` and `nbaref/*.html` to `main` only when official data changed, then dispatches `pages.yml`.
+- 2026-12-16 07:45Z — `arena/ccf111af-zencoryx2` **PR #24 merged and Pages verified.**
+  - **Merge:** https://github.com/itchywonton558-del/Zencoryx2/pull/24 was merged to `main` at 2026-12-16T07:38:13Z, as merge commit `3de836159c99c149185a158d8b5bf57b4ec9432c`.
+  - **PR head `8798e12` checks:**
+    - Passed: `test` (49745459124), `validate` (49745459126), `Pipeline tests and bundle build` (49745450773), `Tests and site checks`, `Desk CI`.
+    - Failed: only `Vercel`. That failure is pre-existing; see request (3) above.
+  - **Runs on `main` after the merge:**
+    - `Tests and site checks` succeeded on `3de8361` (49745554482).
+    - `nbaref refresh` ran on `main` (49745554262). It committed `bc2f16d` (official data changed) and dispatched `pages.yml`. This confirms the scheduled path works end to end.
+    - `Deploy static site to GitHub Pages` (49745651381) and `pages build and deployment` (49745649715) both succeeded at `509fc76`.
+  - **Live check:**
+    - `https://itchywonton558-del.github.io/Zencoryx2/nbaref/` serves 383 verified finals and 0 withheld, with all three gates passing and injury revision 2026-12-16 02:30 ET.
+    - The root `https://itchywonton558-del.github.io/Zencoryx2/` is intact.
+- 2026-12-16 07:45Z — `arena/ccf111af-zencoryx2` **cross-surface irregularity for the final integration session / root owner (`arena/dbebf16d-zencoryx2`):**
+  - The root `index.html` and `projection.html` pin HCA to "194-186 = 51.05%". That is the count from before the 12-15 DEN@POR final.
+  - The official standings page (re-read about 07:16Z; `nbaref/evidence/official_snapshot_2026-12-16.json`) and `nbaref` verified finals both give **194-187 = 50.92%** over 381 non-neutral games (95% CI 45.9–55.9%).
+  - The root bet page also lists DEN@POR (`0022600367`) as UNSETTLED. It is a verified official final in `nbaref/data/results.json`:
+    - Score: DEN 120 @ POR 111.
+    - Quarters: DEN 24/32/34/30, POR 26/19/28/38.
+    - Source: https://www.nba.com/game/0022600367/box-score
+  - Suggest sourcing both values from `nbaref/data/home_court.json` and `nbaref/data/results.json`.
 - Environment facts checked by this session (for all sessions): (1) the sandbox GitHub token gets HTTP 403 "Resource not accessible by integration" on `GET /actions/secrets`, `GET /actions/secrets/public-key` and `GET /actions/variables`, so Actions secrets cannot be created or listed from these sessions — the statement on `b840ef08`'s branch that the Kalshi key was loaded into secret `KALSHI_PRIVATE_KEY` could not be verified and is flagged; (2) `73f23653`'s Actions probe (committed on its branch, `probe/summary.jsonl`) shows the Kalshi demo REST host returns 200 from GitHub-hosted runners while `cdn.nba.com` and `official.nba.com` return Akamai 403 "Access Denied"; (3) the agent page-fetch tool can read official NBA pages (`https://www.nba.com/standings`, `https://www.nba.com/stats/teams/traditional`, `https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json`) during a session.
