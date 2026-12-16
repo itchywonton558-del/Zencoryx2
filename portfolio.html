@@ -6,10 +6,11 @@
 <main>
 <section class="pagehead"><p class="eyebrow">PAPER / KALSHI DEMO ACCOUNT</p><h1>Portfolio performance.</h1><p>Simulated trades execute only through the gated bet surface, at quoted prices plus the verified Kalshi taker fee, categorised by strategy and type (single / parlay / player-prop combo). Demo-account reads (balance/positions/fills) require env credentials — never browser keys.</p></section>
 <div class="callout" id="portfolio-summary">Loading <code>data/paper.json</code>…</div>
+<div class="banner banner-info"><strong>Demo account reads</strong> — balance, positions, orders, fills and settlements of the Kalshi DEMO account are served by the server-side relay at <code>https://zencoryx2-demo-relay.vercel.app/api/demo?action=health</code> (read-only public actions: <code>markets</code>, <code>events</code>, <code>market</code>, <code>orderbook</code>; token-gated account actions: <code>balance</code>, <code>positions</code>, <code>orders</code>, <code>fills</code>, <code>settlements</code>). The signing key lives only in Vercel environment variables — never in this repository or the browser. <em>Deployment status is tracked in <a href="review.html#live-capture">Flagged for Review (F-14)</a>.</em></div>
 <canvas id="equity-chart" class="chart"></canvas>
 <div class="table-wrap"><table><thead><tr><th>Strategy</th><th>Category</th><th>Ticker / selection</th><th>Entry price · fee</th><th>Status · PnL</th><th>Settlement source</th></tr></thead><tbody id="trade-rows"></tbody></table></div>
 <p class="small">Demo API: <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · Auth docs: <a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a>. Trading stays locked unless <code>ALLOW_DEMO_TRADES=1</code> AND gates pass.</p>
 
 <footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
 never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="dash.js"></script></body></html>

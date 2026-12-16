@@ -10,18 +10,22 @@ NAV = [("index.html","Overview"),("live.html","Live Markets"),("projection.html"
        ("strategy.html","Strategy Lab"),("portfolio.html","Portfolio"),("data.html","Data & Methods"),
        ("suggestions.html","Suggestions"),("review.html","Flagged for Review")]
 
-def page(title, body, active):
+DEFAULT_DESC = "{title} — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading"
+
+def page(title, body, active, desc=None, scripts=("app.js",)):
     cls = ' class="active"'
     nav = "".join('<a href="%s"%s>%s</a>' % (h, cls if h == active else "", t) for h, t in NAV)
+    meta_desc = desc or DEFAULT_DESC.format(title=title)
+    script_tags = "".join('<script src="%s"></script>' % s for s in scripts)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{title} — NBA Decision Lab: evidence-first NBA projections, strategy validation and Kalshi demo paper trading">
+<meta name="description" content="{meta_desc}">
 <title>{title} · NBA Decision Lab</title><link rel="stylesheet" href="style.css"></head>
 <body><header class="top"><a class="brand" href="index.html">NBA <b>Decision Lab</b></a><nav>{nav}</nav></header>
 <main>{body}
 <footer>Research dashboard · Paper/demo only · Values without official-source verification are left blank —
 never inferred. <a href="COORDINATION.md">Coordination log</a> · <a href="data.html">Provenance</a></footer></main>
-<script src="app.js"></script></body></html>
+{script_tags}</body></html>
 """
 
 def head(eyebrow, h1, lead):
@@ -62,23 +66,32 @@ pages["index.html"] = page("NBA Decision Lab — Executive Summary", f"""
 
 pages["live.html"] = page("Live Markets", f"""
 {head("KALSHI DEMO · LIVE TRACKING","Live events until resolution.",
- "Tracks mapped Kalshi demo markets from listing to settlement. Price chart X = time (choose seconds / minutes / hours windows), Y = contract price ($0–$1). Jumps ≥ $0.10 are flagged as context to verify on <a href='https://pro.kalshi.com/canvas'>Kalshi Pro Canvas</a> — never asserted as caused by any headline.")}
+ 'Official capture of Kalshi <strong>DEMO</strong> markets for NBA games, kept separate by topic: game winner, game total, spread and player points. Price chart X = retrieval time (choose seconds / minutes / hours windows), Y = contract price ($0–$1). Jumps ≥ $0.10 between real captures are flagged as context to verify on <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Kalshi Pro Canvas</a> — never asserted as caused by any headline. Values come from <code>data/live-capture/site_refresh.json</code> (written by GitHub Actions from the official endpoints); unobserved prices are never interpolated.')}
+<div class="callout" id="live-freshness">Loading the latest official capture…</div>
 <div id="live-wrap">
-<div class="controls"><label>Ticker <select id="ticker-select"><option value="">All tickers</option></select></label>
-<span><div id="window-controls" style="display:inline-flex;gap:6px">
-<button>60s (seconds)</button><button>15m (minutes)</button><button class="active">1h (minutes)</button><button>6h (hours)</button><button>24h (hours)</button></div></span>
-<span class="small">Auto-refreshes every 5s from <code>data/ticks.json</code> (written by the Actions poller).</span></div>
-<div class="chart-wrap"><canvas id="price-chart" class="chart"></canvas>
-<p class="small">Red markers = |Δprice| ≥ $0.10 between consecutive ticks.</p></div>
-<div class="grid">
-<article class="panel"><h3 tracked>Markets & resolution</h3><div class="table-wrap"><table>{th("Market","Status / resolution","Yes bid/ask","Volume","Source")}<tbody id="market-rows"></tbody></table></div></article>
-<article class="panel"><h3>Order-book liquidity (contracts available at each price)</h3><div class="table-wrap"><table>{th("Yes bids (price · contracts)","No bids (price · contracts)","Implied best yes ask")}<tbody id="book-rows"></tbody></table></div></article>
+<div class="controls"><label>Game market <select id="ticker-select"><option value="">Loading…</option></select></label>
+<span><div id="window-controls" style="display:inline-flex;flex-wrap:wrap;gap:6px"></div></span>
+<span class="small">Auto-refreshes every 60 s from the committed capture (<code>pipeline/live_capture.py</code> runs every 10 min in Actions).</span></div>
+<div class="chart-wrap"><canvas id="price-chart" class="chart" style="width:100%;height:320px"></canvas>
+<p class="small" id="chart-note">Price chart — loading.</p>
+<p class="small">Red rings = |Δprice| ≥ $0.10 between two consecutive captured observations of the same contract.</p></div>
+<div class="grid grid-2">
+<article class="panel"><h3>Open game-winner contracts &amp; resolution</h3><div class="table-wrap"><table><thead><tr><th>Contract</th><th>Status</th><th>Yes bid / ask</th><th>Book ask</th><th>Volume</th><th>Open interest</th><th>Source</th></tr></thead><tbody id="market-rows"></tbody></table></div>
+<p class="small">Status "open" = the Kalshi DEMO exchange still accepts orders; resolution is recorded on the settled table below once the exchange finalizes the market.</p></article>
+<article class="panel"><h3>Order-book liquidity (contracts available at each price)</h3><div class="table-wrap"><table><thead><tr><th>Market</th><th>Yes bids (price · contracts)</th><th>No bids (price · contracts)</th><th>Implied yes ask</th><th>Contracts at touch</th><th>Source</th></tr></thead><tbody id="book-rows"></tbody></table></div>
+<p class="small">Ladders are <code>orderbook_fp</code> levels from the demo API, stored per ticker with retrieval time. Implied yes ask = 1 − best no bid.</p></article>
+</div>
+<div class="grid grid-2">
+<article class="panel"><h3>Settled contracts (YES / NO outcome)</h3><div class="table-wrap"><table><thead><tr><th>Market</th><th>Result</th><th>Settlement value</th><th>Settled at (UTC)</th><th>Source</th></tr></thead><tbody id="settled-rows"></tbody></table></div>
+<p class="small">Outcome = official Kalshi <code>result</code> field ("yes"/"no"). DEMO settlement is simulated by the exchange; it is not a real-world game result — verify against the official NBA box score on <a href="slate.html">Slate &amp; Results</a>.</p></article>
+<article class="panel"><h3>Topics (kept separate — events grouped inside each topic)</h3><div class="table-wrap"><table><thead><tr><th>Topic / series</th><th>Open contracts</th><th>Sample fixtures</th><th>Market page</th><th>Source</th></tr></thead><tbody id="topic-rows"></tbody></table></div>
+<p class="small">Series observed live on the demo exchange: <code>KXNBAGAME</code>, <code>KXNBATOTAL</code>, <code>KXNBASPREAD</code>, <code>KXNBAPTS</code>.</p></article>
 </div>
 <article class="panel"><h3>Sharp moves (≥ $0.10)</h3><ul id="jump-list" class="tick-list"></ul>
-<p class="small">Each jump links to Pro Canvas for manual context review. Temporal proximity is not causation.</p></article>
+<p class="small">Each jump links to the Kalshi market page and Pro Canvas for manual context review. Temporal proximity is not causation; a jump is a flag to investigate, not an explanation.</p></article>
 </div>
-<div class="callout"><strong>Demo endpoints</strong>REST <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · WebSocket <code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code> · Docs <a href="https://docs.kalshi.com/getting_started/api_keys">docs.kalshi.com</a>. Market mapping must be verified in <code>data/kalshi_series_map.json</code> before any ticker appears.</div>
-""", "live.html")
+<div class="callout"><strong>Demo endpoints</strong> REST <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · WebSocket <code>wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2</code> · Docs <a href="https://docs.kalshi.com/getting_started/api_environments">docs.kalshi.com</a> · <a href="https://docs.kalshi.com/getting_started/api_keys">API keys</a>. Raw capture files: <a href="data/live-capture/capture_status.json">capture_status.json</a> · <a href="data/live-capture/desk_snapshot.json">desk_snapshot.json</a> · <a href="data/live-capture/kalshi_orderbooks.json">kalshi_orderbooks.json</a> · <a href="data/live-capture/kalshi_nba_markets.json">kalshi_nba_markets.json</a> · <a href="data/live-capture/nba_injury_latest.json">nba_injury_latest.json</a>. Richer 14-page provenance desk: <a href="desk/index.html">desk/</a>.</div>
+""", "live.html", desc="Live Markets — NBA Decision Lab: Kalshi DEMO market tracking (game winner / total / spread / player points), price-move chart, order-book liquidity, ≥$0.10 jump flags, open vs settled contracts", scripts=("app.js", "dash.js"))
 
 pages["projection.html"] = page("Projection", f"""
 {head("SAFE TO PUBLISH · NO PICKS","Projection board.",
@@ -94,17 +107,18 @@ pages["projection.html"] = page("Projection", f"""
 pages["picks.html"] = page("Picks (Gated)", f"""
 {head("BET SURFACE · GATED","Picks — locked until proven.",
  "This page publishes bets ONLY when every validation gate passes on official data. Parlay prices always show the naive product next to the rho-adjusted price. Each pick is hash-chained in the ledger before tip and settled from verified finals.")}
-<div class="locked-panel" id="locked"><h2>🔒 Bet surface locked</h2><p>Gate status (live from <code>data/status.json</code>):</p><ul id="gate-list"></ul>
+<div class="locked-panel" id="locked"><h2>🔒 Bet surface locked</h2><p>Gate status (live from <code>data/status.json</code>, evaluated by <code>src/validate.py</code>):</p><ul id="gate-list"><li>Loading gate status…</li></ul>
 <p>Projection estimates remain available on the <a href="projection.html">Projection page</a> — that surface never implies a bet.</p></div>
+<div class="callout"><strong>What would unlock this page</strong> All gates green simultaneously on official data: freshness (≤36 h), provenance, ≥20 verified finals, frozen pre-registration, luck band (no team outside |z| ≤ 2), sample size, out-of-sample log-loss beats the market anchor, and positive net PnL after the Kalshi taker fee. The gate logic lives in <code>src/validate.py</code>; paper trades (when they exist) are recorded in <code>data/paper.json</code> and shown on <a href="portfolio.html">Portfolio</a>.</div>
 <div class="table-wrap"><table>{th("Pick","Model prob","Market prob / price","Edge after fees","Parlay: naive vs rho-adjusted","Ledger hash (pre-tip)")}<tbody id="pick-rows"></tbody></table></div>
-""", "picks.html")
+""", "picks.html", scripts=("app.js", "dash.js"))
 
 pages["slate.html"] = page("Slate & Results", f"""
 {head("OFFICIAL SCHEDULE · VERIFIED FINALS","Slate & results.",
  "One row per game: date, teams, final score, quarter scores when the official box score is retrieved. Settlement uses ONLY final-verified rows.")}
 <div class="table-wrap"><table>{th("Date","Matchup","Final score","Quarter scores (official box score)","Source")}<tbody id="slate-rows"></tbody></table></div>
-<p class="small">Source: <a href="https://www.nba.com/stats">NBA Stats</a> (leaguegamefinder + boxscoresummary). Blank quarter cell = not retrieved, never inferred.</p>
-""", "slate.html")
+<p class="small">Sources: verified finals from <a href="https://www.nba.com/stats">NBA Stats</a> snapshots (<code>data/game_results.json</code>); live/upcoming games and period scores from the ESPN public scoreboard captured by <code>pipeline/live_capture.py</code> (<a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard">site.api.espn.com</a>). Blank quarter cell = not retrieved, never inferred. Only rows marked "Verified final (NBA official)" are used for ledger settlement.</p>
+""", "slate.html", scripts=("app.js", "dash.js"))
 
 pages["injuries.html"] = page("Injuries & Minutes", f"""
 {head("OFFICIAL INJURY REPORT · MINUTES REDISTRIBUTION","Injuries & rotation minutes.",
@@ -142,10 +156,11 @@ pages["portfolio.html"] = page("Portfolio", f"""
 {head("PAPER / KALSHI DEMO ACCOUNT","Portfolio performance.",
  "Simulated trades execute only through the gated bet surface, at quoted prices plus the verified Kalshi taker fee, categorised by strategy and type (single / parlay / player-prop combo). Demo-account reads (balance/positions/fills) require env credentials — never browser keys.")}
 <div class="callout" id="portfolio-summary">Loading <code>data/paper.json</code>…</div>
+<div class="banner banner-info"><strong>Demo account reads</strong> — balance, positions, orders, fills and settlements of the Kalshi DEMO account are served by the server-side relay at <code>https://zencoryx2-demo-relay.vercel.app/api/demo?action=health</code> (read-only public actions: <code>markets</code>, <code>events</code>, <code>market</code>, <code>orderbook</code>; token-gated account actions: <code>balance</code>, <code>positions</code>, <code>orders</code>, <code>fills</code>, <code>settlements</code>). The signing key lives only in Vercel environment variables — never in this repository or the browser. <em>Deployment status is tracked in <a href="review.html#live-capture">Flagged for Review (F-14)</a>.</em></div>
 <canvas id="equity-chart" class="chart"></canvas>
 <div class="table-wrap"><table>{th("Strategy","Category","Ticker / selection","Entry price · fee","Status · PnL","Settlement source")}<tbody id="trade-rows"></tbody></table></div>
 <p class="small">Demo API: <a href="https://external-api.demo.kalshi.co/trade-api/v2">external-api.demo.kalshi.co/trade-api/v2</a> · Auth docs: <a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a>. Trading stays locked unless <code>ALLOW_DEMO_TRADES=1</code> AND gates pass.</p>
-""", "portfolio.html")
+""", "portfolio.html", scripts=("app.js", "dash.js"))
 
 pages["data.html"] = page("Data & Methods", f"""
 {head("PROVENANCE FIRST","Data, methods & integration limitations.",
