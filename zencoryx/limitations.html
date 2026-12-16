@@ -139,7 +139,7 @@
         <td><span class="badge badge-warn">BLOCKED / UNKNOWN</span> — runner fails closed without both replacement secrets and the approved demo host.</td>
         <td><a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys</a> · <a href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions Secrets</a></td></tr>
     <tr><td>Credential-file policy</td>
-        <td>The tracked credential file was removed and the path is ignored. Current-tree secret scanning does not remove or certify public Git history; rotation remains unverified.</td>
+        <td>The tracked template contains blank credential fields and is no longer loaded by workflows; the path is ignored for future local files. Current-tree secret scanning does not remove or certify public Git history; rotation remains unverified.</td>
         <td><span class="badge badge-warn">ROTATE / REVIEW</span></td>
         <td><a href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions Secrets</a></td></tr>
     <tr><td>News/causal attribution for sharp moves</td>
