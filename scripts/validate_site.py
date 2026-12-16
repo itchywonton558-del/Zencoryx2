@@ -31,14 +31,9 @@ SECRET_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{36}"),
 ]
 
-# Only allow the local .env file, which is gitignored and never included in
-# published artifacts. No tracked file is exempt: a secret-pattern match in
-# any repository file must fail validation. Historical public-key exposure is
-# documented for manual review, but is not a reason to suppress future matches.
-SECRET_ALLOWLIST = {
-    ".env",
-}
-
+# Only the local .env file is allowlisted. It is gitignored and never published;
+# no tracked credential/config/test path is exempt from the secret scan.
+SECRET_ALLOWLIST = {".env"}
 
 class AuditParser(HTMLParser):
     def __init__(self) -> None:
@@ -88,7 +83,6 @@ def scan_secrets(root: Path) -> list[str]:
             continue
         rel = str(p.relative_to(root))
         if rel in SECRET_ALLOWLIST:
-            # Local-only .env is gitignored and never published; skip quietly.
             continue
         try:
             text = p.read_text(encoding="utf-8")
