@@ -69,16 +69,16 @@
             </tr>
             <tr class="row-flagged" id="f13">
               <td>F-13 — Missing per-team luck z-scores</td>
-              <td><span class="badge badge-warn">Flagged for Review</span></td>
+              <td><span class="badge badge-warn">Fail-closed verified</span></td>
               <td><span id="luck-audit">Flagged for Review — at audit time, raw status reported pass but published 0/30 finite per-team z-scores; this is not proof that the gate passed.</span> <span class="subtext">Status artifact timestamp: <span id="luck-audit-built"></span></span></td>
-              <td>The validator was fixed to fail closed on missing scores; the published pipeline still passes an empty map. The site does not infer a passing gate from absence.</td>
+              <td>The validator was fixed to fail closed on missing scores (PR #18) and, after re-run with the fixed code, <code>data/status.json</code> now reports <code>luck_band: unavailable: no finite per-team luck z-scores</code> (FAIL; surface LOCKED, 2/8). The site never infers a passing gate from absence.</td>
               <td><a class="src-link" href="https://www.nba.com/standings" target="_blank" rel="noopener">NBA standings ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/validate.py" target="_blank" rel="noopener">Gate code ↗</a></td>
             </tr>
             <tr class="row-flagged" id="f20">
               <td>F-20 — Dashboard fixture has wrong Dec 16 game IDs</td>
               <td><span class="badge badge-danger">Flagged for Review</span></td>
-              <td><code>data/dashboard_data.json</code> labels <code>0022600412–0022600415</code> as Dec 16 games. The IDs resolve to Dec 21: SAC@ORL, POR@BKN, CHI@MIA, PHX@MIN. Do not use those fixture projections as Dec 16 picks.</td>
-              <td>Reported to the data owner; upstream table data was not edited. <a href="audit.html#game-ids">See the four official ID cross-checks →</a></td>
+              <td>PR #25's <code>data/dashboard_data.json</code> labelled <code>0022600412–0022600415</code> as Dec 16 games. The IDs resolve to Dec 21: SAC@ORL, POR@BKN, CHI@MIA, PHX@MIN. They were never valid Dec 16 fixtures.</td>
+              <td>Repaired in place: the origination desk rebuilt the fabricated modules (<code>src/nba_pipeline.py</code> etc.) to read verified <code>nbaref/data/*</code> snapshots and fail closed, and regenerated <code>data/dashboard_data.json</code> from them (F-31–F-39 in <a href="origination/review.html">origination/review.html</a>). Official Dec 16 slate lives in <code>data/site_bundle.json</code> + <code>data/schedule_rolling_slate.json</code>. <a href="audit.html#game-ids">See the four official ID cross-checks →</a></td>
               <td><a class="src-link" href="https://www.nba.com/schedule?date=2026-12-16" target="_blank" rel="noopener">NBA Dec 16 schedule ↗</a> · <a class="src-link" href="https://www.nba.com/game/sac-vs-orl-0022600412" target="_blank" rel="noopener">NBA ID 0412 ↗</a></td>
             </tr>
             <tr class="row-flagged" id="f21">
@@ -329,7 +329,7 @@
             </tr>
             <tr>
               <td><b>F-19</b></td>
-              <td>Bet surface remains LOCKED (gates: freshness, finals_verified 0/20, sample_size, beats_market_oos, net_profitable_after_fees fail; provenance, preregistration_frozen pass; raw luck_band pass flagged in F-13 for missing scores)</td>
+              <td>Bet surface remains LOCKED (gates: freshness, finals_verified 0/20, luck_band (missing z-scores after fail-closed fix), sample_size, beats_market_oos, net_profitable_after_fees fail; provenance, preregistration_frozen pass)</td>
               <td>No strategy has beaten the market anchor out of sample net of fees on official data; publishing picks now would be a false claim.</td>
               <td>Accumulate ≥20 verified finals and a walk-forward fold before any pick can publish (see Picks and <code>data/status.json</code>). <a class="src-link" href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></td>
               <td><span class="badge badge-warn">Locked by design</span></td>

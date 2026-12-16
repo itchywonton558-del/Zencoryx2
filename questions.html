@@ -138,9 +138,9 @@
             <tr>
               <td><strong>B5.</strong> Does the luck gate fail closed when z-scores are missing? <em>(blocks: gate credibility — see F-13)</em></td>
               <td>Fixed in code: <code>src/validate.py</code> now requires finite per-team z-scores (<code>luck_band</code> = false when <code>valid_luck</code> is empty), merged via PR #18. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/validate.py" target="_blank" rel="noopener">validate.py ↗</a></td>
-              <td>The published <code>data/status.json</code> (built 06:48 UTC) still shows the pre-fix PASS wording; it must be regenerated to prove the fix end-to-end.</td>
-              <td>Next successful pipeline run must show <code>luck_band: unavailable…</code> FAIL until z-scores exist. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">status.json ↗</a></td>
-              <td><span class="badge badge-warn">OPEN — fix unverified in output</span></td>
+              <td>Verified in output: after re-running the pipeline with the fixed validator, <code>data/status.json</code> reports <code>luck_band: unavailable: no finite per-team luck z-scores</code> (FAIL, surface LOCKED, 2/8 gates).</td>
+              <td>Populate finite per-team luck z-scores (30 teams) once official team stats refresh succeeds, then confirm the gate from the regenerated status. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">status.json ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED — fail-closed verified</span></td>
             </tr>
             <tr>
               <td><strong>B6.</strong> Are parlay correlations measured (ρ), with the naive product printed beside? <em>(blocks: parlay pricing)</em></td>
