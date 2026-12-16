@@ -344,7 +344,8 @@ def pdf_tokens(data: bytes) -> list[str]:
             t = txt[1:-1].decode("latin-1")
             t = t.replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\")
             t = t.strip()
-            if t:
+            # drop binary/embedded-stream junk (font tables etc.): keep printable ASCII tokens only
+            if t and len(t) <= 80 and all(32 <= ord(c) < 127 for c in t):
                 out.append(t)
     return out
 
@@ -390,8 +391,18 @@ def parse_injury_pdf(data: bytes, team_names: list[str] | None = None) -> tuple[
         if not dedup or st >= dedup[-1][1]:
             dedup.append((st, en, name))
     team_hits = dedup
-    # matchup block starts (anywhere in the text, not only at the start)
-    blocks = [(m.start(), m.group(1), m.group(2), m.group(3)) for m in re.finditer(r"(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2})\s+\(ET\)\s+([A-Z]{2,3}@[A-Z]{2,3})", text)]
+    # matchup block starts (anywhere in the text). New-game headers show date+time or time only
+    # (e.g. '07:30 (ET) DAL@BKN', 'SAS@TOR'), and the date/time carry forward from the header above.
+    raw_blocks = [(m.start(), m.group(1), m.group(2), m.group(3))
+                  for m in re.finditer(r"(?:(\d{1,2}/\d{1,2}/\d{4})\s+)?(?:(\d{1,2}:\d{2})\s+\(ET\)\s+)?\b([A-Z]{2,3}@[A-Z]{2,3})\b", text)]
+    blocks = []
+    cur_date, cur_time = "", ""
+    for st, d, t, mu in raw_blocks:
+        if d:
+            cur_date = d
+        if t:
+            cur_time = t
+        blocks.append((st, cur_date, cur_time, mu))
     def block_for(pos):
         cur = None
         for st, d, t, mu in blocks:
