@@ -26,6 +26,8 @@ jobs:
   trade:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,29 +42,39 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Load demo credentials
+      - name: Report authentication mode
         run: |
-          set -a
-          . config/kalshi_demo_credentials.env
-          set +a
-          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+          if [ "$KALSHI_AUTH_ENABLED" = "true" ]; then
+            echo "Kalshi demo credentials are present in Actions Secrets."
+          else
+            echo "::warning::Kalshi Actions Secrets are not configured; demo account reads/orders are disabled."
+          fi
 
       - name: Unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
 
       - name: Refresh Kalshi snapshot
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
           mkdir -p data/kalshi data/paper
           python tools/kalshi_sync.py 2>&1 | tee -a data/kalshi/last_run.log
 
       - name: Run paper trader (gated demo orders)
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
           python tools/paper_trade.py 2>&1 | tee -a data/paper/last_run.log
 
       - name: Order-path self-test (auth health check, cancel immediately)
+        if: env.KALSHI_AUTH_ENABLED == 'true'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
           python tools/paper_trade.py --self-test-order 2>&1 | tee -a data/paper/last_run.log

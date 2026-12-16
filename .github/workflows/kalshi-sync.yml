@@ -26,6 +26,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,19 +42,21 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Load demo credentials
+      - name: Report authentication mode
         run: |
-          set -a
-          . config/kalshi_demo_credentials.env
-          set +a
-          echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-          # Keep the PEM on one line; the client normalizes it.
-          echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+          if [ "$KALSHI_AUTH_ENABLED" = "true" ]; then
+            echo "Kalshi demo credentials are present in Actions Secrets."
+          else
+            echo "::warning::Kalshi Actions Secrets are not configured; this run is public-data-only."
+          fi
 
       - name: Run unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
 
       - name: Fetch Kalshi demo data
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -o pipefail
           mkdir -p data/kalshi
