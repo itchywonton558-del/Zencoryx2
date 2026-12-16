@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suggestions · Zencoryx NBA origination</title>
+<meta name="description" content="How to make this desk more useful, ranked by decision impact.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html"><span></span>Zencoryx · NBA origination</a>
+  <span class="note" style="color:#9fc4b7">Kalshi demo · paper only · not financial advice</span>
+</div>
+<nav class="main"><a href="index.html" class="">Overview</a><a href="live.html" class="">Live board</a><a href="lines.html" class="">Lines &amp; slate</a><a href="picks.html" class="">Picks</a><a href="leaderboard.html" class="">Strategies</a><a href="portfolio.html" class="">Portfolio</a><a href="results.html" class="">Official results</a><a href="data.html" class="">Data &amp; sources</a><a href="questions.html" class="">Open questions</a><a href="suggestions.html" class="on">Suggestions</a><a href="limitations.html" class="">Limitations</a><a href="review.html" class="">Flagged for review</a><a href="methods.html" class="">Methods</a><a href="../index.html">← repo dashboard</a></nav>
+</header>
+<main>
+<h1>Suggestions</h1>
+<p class="sub">How to make this desk more useful, ranked by decision impact.</p>
+
+<p class="sub">Ordered by whether it changes a decision. “Done” items are live on this site; the rest are proposals a
+reviewer can accept or reject.</p>
+<table><thead><tr><th class="">Suggestion</th><th class="">Why it matters</th><th class="">Expected impact</th><th class="">Effort</th><th class="">Status</th><th class="">Source</th></tr></thead><tbody><tr><td class="">One canonical desk (this one), linked from the root</td><td class="">The repo previously had a simulated root dashboard and several unlinked sub-sites; a trader could not tell which numbers were real.</td><td class="">Removes the largest source of confusion.</td><td class="">small</td><td class=""><span class="chip ok">Done — root nav links here</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Publish the estimator disagreement as the headline</td><td class="">A single blended rating hides exactly the cases where the desk should not bet.</td><td class="">Makes &#x27;no bet&#x27; decisions explainable.</td><td class="">done</td><td class=""><span class="chip ok">Done</span></td><td class=""><a class="src" href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Show the gate that blocked each candidate</td><td class="">A zero-pick day looks like a bug unless the blocking gate is named.</td><td class="">Trust in the automation.</td><td class="">done</td><td class=""><span class="chip ok">Done</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Keep rotation availability as its own column</td><td class="">Minutes, not ratings, are what move props and late lines.</td><td class="">Faster pre-tip reads.</td><td class="">done</td><td class=""><span class="chip ok">Done</span></td><td class=""><a class="src" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Print naive product next to the ρ-priced parlay</td><td class="">The gap between them is the whole reason to price with ρ.</td><td class="">Makes parlay pricing auditable.</td><td class="">done</td><td class=""><span class="chip ok">Done</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Accumulate pre-tip closings and fit the anchor weight</td><td class="">The market-anchored prior cannot exist without a measured closing log-loss.</td><td class="">Unlocks the anchor and a real model-vs-market comparison.</td><td class="">medium</td><td class=""><span class="chip warn">Proposed</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Add a settlement audit that diffs box scores twice</td><td class="">Late official corrections would silently change settled PnL.</td><td class="">Settlement integrity.</td><td class="">small</td><td class=""><span class="chip warn">Proposed</span></td><td class=""><a class="src" href="https://www.nba.com/game/0022600367/box-score" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Prop picks joined to the rotation table</td><td class="">KXNBAPTS markets are captured but unused; the minutes model already exists.</td><td class="">Adds the prop-combo category the brief asks for.</td><td class="">medium</td><td class=""><span class="chip warn">Proposed</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Measure rho for cross-market pairs (game × total)</td><td class="">Parlay legs are currently limited to same-player prop pairs.</td><td class="">Wider parlay universe with honest pricing.</td><td class="">medium</td><td class=""><span class="chip warn">Proposed</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Self-hosted runner (or licensed feed) for NBA JSON endpoints</td><td class="">cdn.nba.com is 403 from GitHub-hosted runners; the HTML path works but is slower and coarser.</td><td class="">Better latency and richer box scores.</td><td class="">medium</td><td class=""><span class="chip warn">Proposed</span></td><td class=""><a class="src" href="https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Fix the workflow trigger question with the owner</td><td class="">No scheduled run has ever fired, so &#x27;automated&#x27; is currently &#x27;manual&#x27;.</td><td class="">True unattended freshness.</td><td class="">owner action</td><td class=""><span class="chip warn">Blocked on owner</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Retire the duplicated legacy surfaces</td><td class="">desk/, zencoryx/, lab/, evidence/, nbaref/ and the root pages overlap; each one is another place a number can drift.</td><td class="">One source of truth.</td><td class="">large</td><td class=""><span class="chip warn">Proposed</span></td><td class=""><span class="chip tag-unv">no source</span></td></tr></tbody></table>
+
+</main>
+<footer><div class="in">
+  Every published row links an official source. Values that could not be confirmed are rendered
+  <span class="chip tag-unv">UNVERIFIED</span> and listed on <a href="review.html">Flagged for review</a>.
+  Generated 2026-12-16 15:56 UTC · engine: <a href="methods.html">methods</a>
+  · repo: <a href="https://github.com/itchywonton558-del/Zencoryx2">GitHub</a>
+</div></footer>
+
+</body>
+</html>
