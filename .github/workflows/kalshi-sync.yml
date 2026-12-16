@@ -53,9 +53,13 @@ jobs:
         run: python kalshi/test_client.py
 
       - name: Fetch Kalshi demo data
-        run: python tools/kalshi_sync.py
+        run: |
+          set -o pipefail
+          mkdir -p data/kalshi
+          python tools/kalshi_sync.py 2>&1 | tee -a data/kalshi/last_run.log
 
-      - name: Commit refreshed snapshots
+      - name: Commit refreshed snapshots (including run log)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

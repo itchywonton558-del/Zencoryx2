@@ -110,8 +110,15 @@ def main() -> int:
     run_errors: list[str] = []
 
     # ------------------------------------------------------------------ probe
+    # Probe = GET /exchange/status on each known base. Distinguish three cases:
+    #   ok         -> HTTP 200 (endpoint exists and authenticated/anonymous OK)
+    #   reachable  -> any HTTP status > 0 (DNS/TLS/HTTP worked; endpoint may differ)
+    #   unreachable-> status 0 (network blocked / DNS failure)
     probe = client.probe_bases()
+    for r in probe:
+        r["reachable"] = r.get("status", 0) > 0
     ok_bases = [r for r in probe if r.get("ok")]
+    reachable = [r for r in probe if r.get("reachable")]
     write_artifact(
         f"{OUT_DIR}/api_probe.json",
         probe,
@@ -119,13 +126,18 @@ def main() -> int:
          "method": "GET", "status": 200 if ok_bases else 0, "retrieved_at": utcnow(),
          "response_sha256": "", "base_url": ""},
     )
-    if not ok_bases:
-        print("FATAL: no Kalshi base URL reachable", file=sys.stderr)
+    candidates = ok_bases or reachable
+    if not candidates:
+        print("FATAL: no Kalshi base URL reachable (all status=0)", file=sys.stderr)
         return 2
     # Prefer the operator's primary base when it works.
-    working = next((r for r in probe if r["base_url"] == client.base_url and r["ok"]), ok_bases[0])
+    working = next((r for r in candidates if r["base_url"] == client.base_url), candidates[0])
     client.base_url = working["base_url"].rstrip("/")
-    print(f"Using base: {client.base_url}")
+    print(f"Using base: {client.base_url} (probe status={working.get('status')})")
+    if not ok_bases:
+        print("WARN: /exchange/status not HTTP 200 on any base; continuing with "
+              f"{client.base_url} — endpoint paths will be validated by the "
+              "subsequent requests.")
 
     # ----------------------------------------------------------------- events
     events, prov = paginate(client, "/events",
@@ -240,4 +252,15 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import traceback
+
+    try:
+        code = main()
+    except Exception:  # noqa: BLE001 - any crash must leave a readable log
+        tb = traceback.format_exc()
+        print(tb, file=sys.stderr)
+        os.makedirs(OUT_DIR, exist_ok=True)
+        with open(os.path.join(OUT_DIR, "last_run.log"), "a", encoding="utf-8") as fh:
+            fh.write(f"\n===== {utcnow()} CRASH =====\n{tb}\n")
+        code = 1
+    sys.exit(code)
