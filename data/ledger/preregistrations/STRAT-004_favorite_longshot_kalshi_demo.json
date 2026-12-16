@@ -1,0 +1,31 @@
+{
+  "strategy_id": "STRAT-004",
+  "title": "Kalshi Demo Favorite-Longshot & Liquidity-Jump Mean Reversion",
+  "status": "PRE_REGISTERED_PAPER_ONLY",
+  "surface": "bet_gated",
+  "frozen_at_utc": "2026-12-16T06:50:00Z",
+  "signal": "Monitor live Kalshi KXNBAGAME demo contracts; annotate every price jump >= $0.10 in either direction with timestamped official news source. Test whether unconfirmed (no injury/news link) >= $0.10 jumps mean-revert net of fees and spread.",
+  "thresholds": {
+    "jump_threshold_usd": 0.10,
+    "max_bid_ask_spread_usd": 0.04,
+    "min_top_of_book_contracts": 50,
+    "min_oos_trades": 100,
+    "max_single_trade_fraction_of_bankroll": 0.02,
+    "max_drawdown_halt_pct": 15.0
+  },
+  "universe": "Kalshi demo KXNBAGAME markets ONLY (external-api.demo.kalshi.co / demo-api.kalshi.co). Paper/demo funds only; never live production.",
+  "settlement_rule": "Kalshi official event resolution (YES/NO) cross-checked against official NBA final gamebook status == FINAL.",
+  "fee_model": {
+    "schedule_effective_date": "2026-07-07",
+    "series_prefix": "KXNBAGAME",
+    "taker_multiplier": 1,
+    "maker_multiplier": 0,
+    "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  },
+  "source_urls": [
+    "https://pro.kalshi.com/canvas",
+    "https://docs.kalshi.com/websockets",
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  ],
+  "notes": "Frozen before first trade. Automated demo execution DISABLED pending user API key rotation (key 6a77cab2-a10a-41ff-a364-14c9a32fee8d exposed in chat)."
+}

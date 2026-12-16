@@ -1,0 +1,21 @@
+{
+  "strategy_id": "H3_parlay_measured_rho",
+  "title": "Correlation-Adjusted Parlay Pricing (Measured Rho vs Naive Product)",
+  "frozen_at_utc": "2026-12-16T07:00:00Z",
+  "universe": "2-leg and 3-leg correlated same-game and cross-game NBA event combinations on Kalshi multivariate endpoints.",
+  "signal": "Price every combination using measured paired-outcome correlation rho (Gaussian copula) displayed directly alongside the naive independence product p1 * p2.",
+  "thresholds": {
+    "min_paired_sample_for_rho": 200,
+    "require_measured_rho_non_null": true,
+    "min_edge_after_fees": 0.05,
+    "multiple_testing_correction": "Benjamini-Hochberg FDR q <= 0.05"
+  },
+  "decision_time": "T-15 minutes prior to earliest leg tip-off ET.",
+  "exact_settlement_rule": "All legs must satisfy official NBA Final verification and Kalshi multivariate contract rules verbatim; no partial settlement allowed.",
+  "source_urls": [
+    "https://docs.kalshi.com/llms.txt",
+    "https://www.nba.com/stats"
+  ],
+  "gate_status": "UNTESTED_NO_HISTORICAL_BACKTEST",
+  "sha256_hash": "e44f7aa9ae6fe3872b93ee023e6323dd58f5fdc749e3f091885396b9814d402d"
+}

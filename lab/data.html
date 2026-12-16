@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Team Stats, Verified Scores, 30 Arenas &amp; Sources</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Data Quality, 2026-27 Team Stats, Verified Scores &amp; 30 Arenas</h1>
+      <p>Complete primary-source backing behind every Zencoryx2 computation: all 30 teams verbatim, Dec 14–15 quarter-score reconciliation, all 30 Wikipedia-verified arena coordinates, and the 17-entry source registry with freshness SLAs.</p>
+    </div>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>All 30 NBA Teams — 2026-27 Verbatim Stats &amp; Luck z-Score</h2>
+        <span class="xsmall muted">Click column headers to sort · Source: <a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">nba.com/stats/teams/advanced ↗</a></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-k="team">Team</th>
+              <th class="sortable r" data-k="w">W-L</th>
+              <th class="r">Home / Road</th>
+              <th class="sortable r" data-k="off_rtg">OffRtg</th>
+              <th class="sortable r" data-k="def_rtg">DefRtg</th>
+              <th class="sortable r" data-k="net_rtg">NetRtg</th>
+              <th class="sortable r" data-k="pace">Pace</th>
+              <th class="sortable r" data-k="pts">PTS</th>
+              <th class="sortable r" data-k="opp_pts">OppPTS</th>
+              <th class="sortable r" data-k="luck_z">Luck z</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="team-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>Dec 14–15 Games &amp; Cross-Source Quarter Reconciliation</h2>
+        <span class="badge b-amber">REV-02: SAS@CLE Wembanyama Q4 29 vs 19</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Game ID</th><th>Matchup</th><th>Score</th><th>Status</th><th>Q1–Q4 Splits (Away / Home)</th><th>Cross-Check Notes</th><th>Source</th></tr>
+          </thead>
+          <tbody id="games-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>All 30 NBA Arenas (Wikipedia-Verified WGS84 Coordinates)</h2>
+        <span class="xsmall muted">Amber rows flag recent renames (PHI Xfinity Mobile Arena, PHX Mortgage Matchup Center, LAC Intuit Dome)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Team</th><th>Official Arena Name</th><th>City</th><th class="r">Lat</th><th class="r">Lon</th><th class="r">Cap.</th><th>Rename / Flag</th><th>Sources</th></tr>
+          </thead>
+          <tbody id="arenas-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Canonical Source Registry (<span id="src-count"></span> Sources)</h2>
+        <span class="xsmall muted">Freshness SLA audit computed at build time</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Label</th><th>Status</th><th>Retrieved (UTC)</th><th class="r">SLA (min)</th><th>Link</th></tr>
+          </thead>
+          <tbody id="src-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("data.html");
+    const D = window.ZENCORYX_DATA;
+    const luck = D.computed.luck_by_team;
+
+    let sortKey = "net_rtg", sortDir = -1;
+    function renderTeams() {
+      const rows = D.team_stats.teams.map(t => ({ ...t, luck_z: luck[t.team].luck_z, out: luck[t.team].outside_noise_band }));
+      rows.sort((a, b) => {
+        const av = a[sortKey], bv = b[sortKey];
+        if (typeof av === "string") return av.localeCompare(bv) * sortDir;
+        return (Number(av) - Number(bv)) * sortDir;
+      });
+      document.getElementById("team-tbody").innerHTML = rows.map(t => `<tr class="${t.out?"row-alert":""}">
+        <td><strong>${ZUI.esc(t.team)}</strong> <span class="xsmall muted">${ZUI.esc(t.name || t.conf || "")}</span></td>
+        <td class="r mono">${t.w}-${t.l}</td>
+        <td class="r mono xsmall muted">${t.home_w}-${t.home_l} / ${t.road_w}-${t.road_l}</td>
+        <td class="r mono">${ZUI.fmtNum(t.off_rtg,1)}</td>
+        <td class="r mono">${ZUI.fmtNum(t.def_rtg,1)}</td>
+        <td class="r mono" style="color:${t.net_rtg>=0?"var(--emerald)":"var(--rose)"}"><strong>${ZUI.fmtSigned(t.net_rtg,1)}</strong></td>
+        <td class="r mono">${ZUI.fmtNum(t.pace,2)}</td>
+        <td class="r mono">${ZUI.fmtNum(t.pts,1)}</td>
+        <td class="r mono">${ZUI.fmtNum(t.opp_pts,1)}</td>
+        <td class="r mono">${t.out ? '<span class="badge b-rose">' + ZUI.fmtSigned(t.luck_z,2) + '</span>' : ZUI.fmtSigned(t.luck_z,2)}</td>
+        <td>${ZUI.srcLink(t.source_url || "https://www.nba.com/stats/teams/advanced", "NBA")}</td>
+      </tr>`).join("");
+    }
+    document.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
+      const k = th.getAttribute("data-k");
+      if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = k === "team" ? 1 : -1; }
+      renderTeams();
+    }));
+    renderTeams();
+
+    document.getElementById("games-tbody").innerHTML = D.games.games.map(g => {
+      const qStr = g.quarter_scores ? `<code>${g.quarter_scores.away.join("-")}</code> / <code>${g.quarter_scores.home.join("-")}</code>` : '<span class="dim">not retrieved</span>';
+      return `<tr class="${g.status!=="Final"?"row-warn":(g.flag?"row-alert":"")}">
+        <td class="mono xsmall">${ZUI.esc(g.date)}</td>
+        <td class="mono xsmall">${ZUI.esc(g.game_id)}</td>
+        <td><strong>${g.away} @ ${g.home}</strong></td>
+        <td class="mono">${g.away_score}-${g.home_score}</td>
+        <td>${ZUI.statusBadge(g.status)}</td>
+        <td class="xsmall">${qStr}</td>
+        <td class="xsmall muted">${ZUI.esc(g.flag || (g.status==="Final"?"Verified Final":"Held — refused for settlement"))}</td>
+        <td>${ZUI.srcLink(g.source_url, "Box")} ${g.quarter_scores && g.quarter_scores.source_url ? ZUI.srcLink(g.quarter_scores.source_url, "Q-Src") : ""}</td>
+      </tr>`;
+    }).join("");
+
+    document.getElementById("arenas-tbody").innerHTML = D.arenas.arenas.map(a => `<tr class="${a.rename_note?"row-warn":""}">
+      <td><strong>${ZUI.esc(a.team)}</strong></td>
+      <td>${ZUI.esc(a.arena)}</td>
+      <td class="small muted">${ZUI.esc(a.city)}</td>
+      <td class="r mono xsmall">${a.lat.toFixed(4)}</td>
+      <td class="r mono xsmall">${a.lon.toFixed(4)}</td>
+      <td class="r mono xsmall">${a.capacity ? a.capacity.toLocaleString() : "—"}</td>
+      <td class="xsmall">${a.rename_note ? '<span class="badge b-amber">RENAME</span> ' + ZUI.esc(a.rename_note) : '<span class="dim">—</span>'}</td>
+      <td>${ZUI.srcLink(a.coord_source_url, "Wiki")} ${a.source_url ? ZUI.srcLink(a.source_url, "NBA") : ""}</td>
+    </tr>`).join("");
+
+    const srcs = D.sources.sources;
+    document.getElementById("src-count").textContent = srcs.length;
+    document.getElementById("src-tbody").innerHTML = srcs.map(s => `<tr>
+      <td class="mono xsmall">${ZUI.esc(s.id)}</td>
+      <td class="small"><strong>${ZUI.esc(s.label || s.name || s.id)}</strong><div class="xsmall muted">${ZUI.esc(s.notes || s.scope || "")}</div></td>
+      <td>${ZUI.statusBadge(s.status || "active")}</td>
+      <td class="mono xsmall">${ZUI.esc(s.retrieved_at_utc || "—")}</td>
+      <td class="r mono xsmall">${s.freshness_sla_minutes != null ? s.freshness_sla_minutes : "—"}</td>
+      <td>${ZUI.srcLink(s.url, "open")}</td>
+    </tr>`).join("");
+  </script>
+</body>
+</html>

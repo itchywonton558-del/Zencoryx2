@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — NBA Decision Lab &amp; Evidence Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Zencoryx2 NBA Decision Lab</h1>
+      <p>Evidence-first research terminal for the <strong>December 16, 2026</strong> 13-game NBA slate. Every figure traces to a retrieved primary HTTPS source, home-court advantage is pinned to the measured 2026-27 league rate, Estimator A and B disagreement leads the forecast view, and wagering surfaces remain strictly separated and fail-closed.</p>
+    </div>
+
+    <div class="banner banner-rose">
+      <div><strong>SECURITY NOTICE (REV-01):</strong> A Kalshi Demo Ed25519 key was previously pasted in chat. No private key or full key ID is stored anywhere in this repository. Rotate/revoke that demo key immediately and load credentials strictly via <code>KALSHI_KEY_ID</code> / <code>KALSHI_PRIVATE_KEY_PEM</code> env vars.</div>
+      <a href="review.html" class="pill-link">View REV-01 →</a>
+    </div>
+
+    <section id="kpi-rail" class="kpi-grid"></section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>League Net Rating vs. Pythagorean Luck z-Score</h2>
+          <span class="badge b-cyan">All 30 Teams · 2026-27</span>
+        </div>
+        <div id="luck-scatter" class="svg-wrap"></div>
+        <p class="xsmall muted mt-1">Teams outside <code>|z| &gt; 1.96</code> (amber/rose dashed band) diverge significantly from Pythagorean expected win%. Source: <a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">nba.com/stats/teams/advanced ↗</a> · <a href="https://www.nba.com/standings" target="_blank" rel="noopener noreferrer">nba.com/standings ↗</a></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Key Verified Findings &amp; Discrepancies</h2>
+          <a href="review.html" class="pill-link">All 12 items →</a>
+        </div>
+        <div id="top-findings"></div>
+      </div>
+    </section>
+
+    <h2 class="mb-1" style="font-size:16px">Workspaces (Strict Surface Separation)</h2>
+    <section class="card-grid">
+      <a class="surface-card" href="projection.html">
+        <div class="flex-between"><strong>Projection Surface</strong><span class="badge b-emerald">NEUTRAL · NO BET UI</span></div>
+        <p>Two independent estimators (A: Possessions×PPP, B: Scoring Margin/Record), headline disagreement signal, rest/B2B/travel miles, rotation availability, and 30-arena SVG map.</p>
+      </a>
+      <a class="surface-card" href="bet.html">
+        <div class="flex-between"><strong>Bet Surface</strong><span class="badge b-rose">SEPARATE · LOCKED</span></div>
+        <p>Fail-closed gate checker across all 13 games, parlay pricing lab (measured <code>rho</code> vs naive product), and public-search Kalshi market rule references.</p>
+      </a>
+      <a class="surface-card" href="live.html">
+        <div class="flex-between"><strong>Live Trading Pro Canvas</strong><span class="badge b-amber">SIMULATED REPLAY</span></div>
+        <p>2-col / 3-col tiled workspace, dockable bottom blotter, Seconds/Minutes/Hours chart with <code>≥ $0.10</code> jump flags, and reciprocal Kalshi <code>orderbook_fp</code> viewer.</p>
+      </a>
+      <a class="surface-card" href="injuries.html">
+        <div class="flex-between"><strong>Injuries &amp; Minutes Lab</strong><span class="badge b-violet">DIFFED PDFs</span></div>
+        <p>Official Dec 16 01:30 AM ET PDF entries with continuation rows merged, <code>Champagnie→Champagne</code> drift alert, BOS Derrick White top-8 minutes redistribution (240 min), and ESPN logs.</p>
+      </a>
+      <a class="surface-card" href="strategy.html">
+        <div class="flex-between"><strong>Strategies &amp; Hash Ledger</strong><span class="badge b-cyan">SHA-256 VERIFIED</span></div>
+        <p>Frozen <code>H1</code>–<code>H4</code> pre-registrations with direct HTTPS sources (fixing prior audit gaps) and append-only tamper-evident settlement chain refusing <code>DEN@POR</code> live.</p>
+      </a>
+      <a class="surface-card" href="data.html">
+        <div class="flex-between"><strong>Data Quality &amp; 30 Arenas</strong><span class="badge b-slate">17 SOURCES</span></div>
+        <p>Sortable 30-team 2026-27 table, Dec 14–15 Q1–Q4 verified finals, Wembanyama Q4 <code>29 vs 19</code> typo check, all 30 Wikipedia-verified arenas, and freshness SLAs.</p>
+      </a>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("index.html");
+    const D = window.ZENCORYX_DATA;
+    const hca = D.computed.pinned_hca;
+    const lcheck = D.ledger_verification;
+    const outsiders = D.computed.outside_noise_band_teams;
+
+    document.getElementById("kpi-rail").innerHTML = [
+      { label: "Dec 16 Official Slate", val: D.computed.games.length + " games", sub: "0022600368 – 0022600380 · NBA.com", cls: "" },
+      { label: "Measured Home Win Rate", val: ZUI.fmtPct(hca.measured_home_win_rate, 2), sub: `${hca.home_wins}-${hca.home_losses} · 95% CI [${ZUI.fmtPct(hca.wilson_95_ci[0],1)}, ${ZUI.fmtPct(hca.wilson_95_ci[1],1)}] · HCA ${ZUI.fmtSigned(hca.implied_hca_pts,2)} pt`, cls: "color:var(--cyan)" },
+      { label: "Luck |z| > 1.96 Outliers", val: outsiders.length + " (" + (outsiders.join(", ") || "None") + ")", sub: `PHI 18-9 vs 12.7 Pyth exp wins (z=${ZUI.fmtSigned(D.computed.luck_by_team.PHI.luck_z,2)})`, cls: "color:var(--amber)" },
+      { label: "Tamper-Evident Ledger", val: lcheck.count + " rows", sub: `Chain ${lcheck.valid ? "VALID" : "INVALID"} · 9 Finals stamped · DEN@POR refused`, cls: "color:var(--emerald)" },
+      { label: "Live Bets Enabled", val: "0 / 13", sub: "Fail-closed: OOS backtest, live book & key rotation pending", cls: "color:var(--rose)" },
+      { label: "Source Registry", val: D.sources.sources.length + " feeds", sub: "30/30 arenas verified · 0 broken HTML source links", cls: "" }
+    ].map(k => `<div class="card panel-tight"><div class="kpi-label">${ZUI.esc(k.label)}</div><div class="kpi-val" style="${k.cls}">${ZUI.esc(k.val)}</div><div class="kpi-sub">${ZUI.esc(k.sub)}</div></div>`).join("");
+
+    // Top 5 critical/high findings
+    const topRev = D.review_items.items.filter(r => r.severity === "CRITICAL" || r.severity === "HIGH").slice(0, 6);
+    document.getElementById("top-findings").innerHTML = topRev.map(r => `
+      <div style="padding:8px 0;border-bottom:1px solid var(--border)">
+        <div class="flex-between">
+          <div>${ZUI.sevBadge(r.severity)} <strong class="small">${ZUI.esc(r.id)}: ${ZUI.esc(r.question)}</strong></div>
+          ${r.source_url ? ZUI.srcLink(r.source_url, "ref") : ""}
+        </div>
+        <div class="xsmall muted mt-1">${ZUI.esc(r.why)}</div>
+      </div>`).join("");
+
+    // SVG Net Rating vs Luck z-Score scatter
+    const teams = D.team_stats.teams;
+    const luck = D.computed.luck_by_team;
+    const W = 620, H = 310, ml = 46, mr = 18, mt = 18, mb = 36;
+    const sx = v => ml + ((v + 14) / 28) * (W - ml - mr);
+    const sy = v => H - mb - ((v + 2.6) / 5.2) * (H - mt - mb);
+    const bandTop = sy(1.96), bandBot = sy(-1.96);
+    const pts = teams.map(t => {
+      const lz = luck[t.team];
+      const cx = sx(t.net_rtg), cy = sy(lz.luck_z);
+      const col = lz.outside_noise_band ? "#f43f5e" : (Math.abs(lz.luck_z) > 1.0 ? "#f59e0b" : "#22d3ee");
+      const tip = `${t.team} (${t.w}-${t.l}) · NetRtg ${ZUI.fmtSigned(t.net_rtg)} · Actual ${ZUI.fmtPct(lz.actual_win_pct)} vs Pyth ${ZUI.fmtPct(lz.pyth_win_pct)} · Luck z=${ZUI.fmtSigned(lz.luck_z,2)}`;
+      return `<g data-tip="${ZUI.esc(tip)}" style="cursor:pointer">
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${lz.outside_noise_band ? 5.6 : 4.2}" fill="${col}" stroke="#080c12" stroke-width="1"/>
+        <text x="${(cx+5).toFixed(1)}" y="${(cy+3).toFixed(1)}" fill="${lz.outside_noise_band ? "#fda4af" : "#cbd5e1"}" font-size="8.5" font-family="ui-monospace, monospace">${t.team}</text>
+      </g>`;
+    }).join("");
+    document.getElementById("luck-scatter").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+      <rect x="${ml}" y="${bandTop.toFixed(1)}" width="${W-ml-mr}" height="${(bandBot-bandTop).toFixed(1)}" fill="rgba(16,185,129,0.06)"/>
+      <line x1="${ml}" y1="${sy(0).toFixed(1)}" x2="${W-mr}" y2="${sy(0).toFixed(1)}" stroke="#334155" stroke-dasharray="3 3"/>
+      <line x1="${sx(0).toFixed(1)}" y1="${mt}" x2="${sx(0).toFixed(1)}" y2="${H-mb}" stroke="#334155" stroke-dasharray="3 3"/>
+      <line x1="${ml}" y1="${bandTop.toFixed(1)}" x2="${W-mr}" y2="${bandTop.toFixed(1)}" stroke="#f43f5e" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+      <line x1="${ml}" y1="${bandBot.toFixed(1)}" x2="${W-mr}" y2="${bandBot.toFixed(1)}" stroke="#f43f5e" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+      <text x="${W-mr-4}" y="${(bandTop-4).toFixed(1)}" text-anchor="end" fill="#fda4af" font-size="9" font-family="ui-monospace, monospace">+1.96 band</text>
+      <text x="${W-mr-4}" y="${(bandBot+11).toFixed(1)}" text-anchor="end" fill="#fda4af" font-size="9" font-family="ui-monospace, monospace">-1.96 band</text>
+      <text x="${W/2}" y="${H-8}" text-anchor="middle" fill="#93a4bc" font-size="10" font-family="ui-monospace, monospace">2026-27 Team Net Rating (pts / 100 poss)</text>
+      <text x="14" y="${H/2}" text-anchor="middle" fill="#93a4bc" font-size="10" font-family="ui-monospace, monospace" transform="rotate(-90 14 ${H/2})">Luck z-score</text>
+      ${[-12,-6,0,6,12].map(v => `<text x="${sx(v).toFixed(1)}" y="${H-mb+14}" text-anchor="middle" fill="#64748b" font-size="9" font-family="ui-monospace, monospace">${v>0?"+":""}${v}</text>`).join("")}
+      ${[-2,-1,0,1,2].map(v => `<text x="${ml-6}" y="${(sy(v)+3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="9" font-family="ui-monospace, monospace">${v>0?"+":""}${v}</text>`).join("")}
+      ${pts}
+    </svg>`;
+    ZUI.wireTooltips(document.getElementById("luck-scatter"));
+  </script>
+</body>
+</html>

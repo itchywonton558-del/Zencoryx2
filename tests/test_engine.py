@@ -87,6 +87,20 @@ class TestPaperAndGates(unittest.TestCase):
     def test_gates_locked_without_data(self):
         g = gates([], 0, {}, False, None)
         self.assertEqual(g["surface"], "LOCKED")
+        luck = next(row for row in g["gates"] if row["gate"] == "luck_band")
+        self.assertFalse(luck["pass"])
+        self.assertIn("unavailable", luck["detail"])
+
+    def test_luck_gate_requires_finite_per_team_z_scores(self):
+        empty = next(row for row in gates([], 0, {}, False, None)["gates"] if row["gate"] == "luck_band")
+        nonfinite = next(row for row in gates([], 0, {"BOS": {"z": None}}, False, None)["gates"] if row["gate"] == "luck_band")
+        outside = next(row for row in gates([], 0, {"BOS": {"z": 2.1, "outside_noise_band": False}}, False, None)["gates"] if row["gate"] == "luck_band")
+        inside = next(row for row in gates([], 0, {"BOS": {"z": 0.4, "outside_noise_band": True}}, False, None)["gates"] if row["gate"] == "luck_band")
+        self.assertFalse(empty["pass"])
+        self.assertFalse(nonfinite["pass"])
+        self.assertFalse(outside["pass"])
+        self.assertTrue(inside["pass"])
+        self.assertIn("outside", outside["detail"])
 
 class TestBacktestAndParsing(unittest.TestCase):
     def test_evaluate_synthetic(self):

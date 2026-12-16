@@ -1,0 +1,22 @@
+{
+  "strategy_id": "H1_market_anchored_line",
+  "title": "Market-Anchored Game Line (Possessions x PPP + OOS Blend)",
+  "frozen_at_utc": "2026-12-16T07:00:00Z",
+  "universe": "All NBA Regular Season games with open Kalshi KXNBAGAME binary winner markets and verified injury reports submitted.",
+  "signal": "Blend independent Estimator A (OffRtg/DefRtg possessions x PPP with pinned HCA + rest/travel) and Estimator B (traditional PTS/OppPTS/record margin) with closing market implied probability weighted strictly by chronological out-of-sample log-loss.",
+  "thresholds": {
+    "min_edge_after_fees": 0.03,
+    "max_team_luck_z_abs": 1.96,
+    "require_both_injury_reports_submitted": true,
+    "min_oos_sample_games": 300,
+    "max_estimator_disagreement_pts": 6.0
+  },
+  "decision_time": "T-15 minutes prior to scheduled NBA tip-off ET, after latest injury report PDF retrieval.",
+  "exact_settlement_rule": "Resolves YES/NO strictly per Kalshi KXNBAGAME rulebook (official NBA Final result; postponed >48h resolves fair price per exchange rules) AND only after data/games.json verifies status=='Final' and sum(quarters)==final_score.",
+  "source_urls": [
+    "https://www.nba.com/stats/teams/advanced",
+    "https://docs.kalshi.com/getting_started/quick_start_market_data"
+  ],
+  "gate_status": "UNTESTED_NO_HISTORICAL_BACKTEST",
+  "sha256_hash": "fa32cb79b6bb16d5e0fa1df979e2cc143bec9c4c9deaf02a1c6dc26d08bb1276"
+}
