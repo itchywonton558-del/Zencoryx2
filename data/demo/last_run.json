@@ -1,15 +1,19 @@
 {
- "at": "2026-12-16T20:55:18Z",
+ "at": "2026-12-16T21:01:05Z",
  "stage": "cycle",
  "tickers": 64,
  "markets_ok": 64,
  "books_ok": 64,
- "signals": {},
- "rejected": {},
+ "signals": {
+  "SK2_DEPTH_IMBALANCE": 1
+ },
+ "rejected": {
+  "non_positive_ev_after_fees": 1
+ },
  "placed": 0,
  "placed_new": 0,
- "trade_prints_new": 2236,
- "trade_prints_duplicate": 512,
+ "trade_prints_new": 1940,
+ "trade_prints_duplicate": 524,
  "history_entries": 10000,
  "prereg_ok": true,
  "prereg_problems": [],
@@ -22,6 +26,6 @@
   "max_trades_per_run": 6,
   "mode": "demo"
  },
- "equity_cents": 256967.6,
+ "equity_cents": 256957.6,
  "dry_run": false
 }
