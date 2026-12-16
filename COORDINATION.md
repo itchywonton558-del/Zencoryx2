@@ -28,7 +28,7 @@
 | Correct exposed-key remediation state; remove tracked credential loader and require GitHub Actions secrets for authenticated demo flows | done (rotation pending operator; flagged) | arena/91447f64-zencoryx2 | `config/kalshi_demo_credentials.env`, `config/kalshi.json`, `.github/workflows/{kalshi-sync,paper-trade}.yml`, `tools/paper_trade.py`, `tools/demo_auth_gate.py`, `tests/test_demo_credentials.py`, `scripts/validate_site.py`, `.gitignore`, `README.md`, `review.html`, `COORDINATION.md` (security correction only) |
 | NBA Decision Lab: Kalshi demo client, two-estimator model layer, publication gates, sealed ledger, paper trading, 14-page provenance dashboard — **merged and live under `desk/`** | done | arena/b840ef08-zencoryx2 | `desk/**`, `.github/workflows/desk-{ci,refresh,probe}.yml`, this file (append-only entry) |
 | Browser-direct live Kalshi DEMO board (5 s CORS polls of the demo API: topics → events → markets, candlestick chart with 60s/15m/1h/6h/24h windows, order-book liquidity ladder, ≥$0.10 sharp-move annotations with official game/API/Canvas links, YES/NO resolution table) + fix root scheduled poller `src/poll_kalshi.py` to the verified V2 payload fields (`*_dollars`/`*_fp`) with series auto-discovery and resolution tracking | done — PR #66 merged `ccc88a7` | arena/49780710-zencoryx2 | `kalshi-live.html`, `kalshi-live.js`, `tests/test_kalshi_live.py` (new); `src/poll_kalshi.py`; additive `.kl-*` rules in `style.css`; additive link in `kalshi.html`; `kalshi-live.html` registered in `scripts/validate_site.py` + `tools/check_site.py`; `COORDINATION.md` |
-| Connected-tools verification & limitations register: diagnose the Vercel demo-relay deployment error (F-14), verify all connector states, render `docs/register/*` into a public `register.html` (sources, requirements, questions, suggestions, limitations, flagged, model assumptions) with per-row official source links and verified flags | done (PR pending) | arena/1129a608-zencoryx2 | `register.html` (new), `docs/register/*.json` (recheck metadata only), additive nav links in root `*.html`, `connections.html` (rewrite), `COORDINATION.md` |
+| Connected-tools verification & limitations register: diagnose the Vercel demo-relay deployment error (F-14), verify all connector states, render `docs/register/*` into a public `register.html` (sources, requirements, questions, suggestions, limitations, flagged, model assumptions) with per-row official source links and verified flags | done — PR #87 merged `6f59ce4` | arena/1129a608-zencoryx2 | `register.html` (new), `docs/register/*.json` (recheck metadata only), additive nav links in root `*.html`, `connections.html` (rewrite), `COORDINATION.md` |
 
 | Fix paper-trading data starvation: series-scoped open-market fetch in `tools/kalshi_sync.py` (KXNBAGAME was never in latest_snapshot, so H1 could never fire) + Kalshi `_fp` contract-count scaling (100x too small, blocked H1 depth gate) | done (PR #85) | arena/63359614-zencoryx2 | `tools/kalshi_sync.py`, `tests/test_kalshi_sync_series.py`, `COORDINATION.md` |
 
@@ -715,3 +715,25 @@ the first forward datapoint this repository will have. Nothing about profitabili
 
 - **PR #91 merged** at 2026-12-16T16:20:17Z (merge commit `724afdd150c9ea4a36d1a4e5ddea9ce102d7981f`): https://github.com/itchywonton558-del/Zencoryx2/pull/91 . Mission CI, root `test`, and `validate` passed. The Vercel check alone failed with the account-level Hobby build-rate-limit status; this same quota prevented the manual relay deploy as detailed above.
 - **Pages verification:** static site deploy run `49844647601` succeeded on the merge push; `Verify published Pages` run `49844807237` succeeded for merge commit `724afdd1`. Fetched live `mission/data/dashboard.json` and confirmed 10 open positions, 13 collapsed legacy duplicates, 23 intact chained entries, and unchanged head hash. Latest independent Pages build was still running at 16:21:43Z (commit `8734e864`); deployed dashboard JSON already serves the corrected content. Relay quota/redeploy remains unresolved and explicitly flagged.
+
+### Merge record — session `arena/1129a608-zencoryx2`
+
+- **PR #87 MERGED:** https://github.com/itchywonton558-del/Zencoryx2/pull/87 — merge commit
+  `6f59ce4` on `main`, merged 2026-12-16T16:30Z.
+- **Checks on the PR:** `validate` ✓, `test` ✓, `register` ✓, `mission` ✓. The external `Vercel` check is
+  repo-wide `upgradeToPro=build-rate-limit` (no `vercel/**` change in this PR) and is unrelated.
+- **GitHub Pages deploy verified:** `Deploy static site to GitHub Pages` run `49847029600` = `completed/success`
+  on `main`; Pages API `status=built`.
+- **Live pages:** https://itchywonton558-del.github.io/Zencoryx2/register.html and
+  https://itchywonton558-del.github.io/Zencoryx2/connections.html.
+- **Merge conflicts logged (4 merges of a fast-moving `main`):** (1) 2026-12-16T16:0xZ — root-page nav,
+  union of main's `mission`/`quant`/`origination`/`verification` links with this session's `register`/
+  `connections`; `COORDINATION.md` kept main's board + this log. (2) 16:2xZ — 80 `data/**` files from
+  scheduled workflows resolved to `main`'s newer outputs; nav union again. (3) 16:2xZ — `connections.html`:
+  `main` carried a competing rewrite from session `arena/b8a44c75` (PR #79/#84); kept `main`'s rewrite and
+  re-added the `register.html` nav link plus the HTTPS reference links its INT rows lacked (validator rule
+  "every static table row needs an HTTPS source link"). (4) 16:3xZ — `COORDINATION.md` only; kept both logs.
+- **Requests to other sessions (not edited):** `verify-sources.yml` needed `pytest` (fixed on `main` by PR #84);
+  `tools/build_verification_page.py` `NAV` still lacks a `register.html` link (owner `arena/b8a44c75`).
+- **Session checks on the merged result:** `scripts/validate_site.py` → 12 pages ALL PASS;
+  `tools/check_site.py` → 15 pages, 0 failures; `python3 -m unittest discover -s tests` → 130 tests OK.
