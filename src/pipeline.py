@@ -81,7 +81,21 @@ def upcoming_schedule():
                           "away": ag.get("GAME_AWAY_TEAM") or ag.get("AWAY_TEAM_NAME", "") if isinstance(ag, dict) else "",
                           "status": str(row.get("GAME_STATUS_TEXT", ""))})
         if games: return games, r.provenance()
-    # fallback: official schedule page (links only; values parsed greedily, flagged)
+    # fallback 1: official NBA CDN live scoreboard JSON
+    cdn = nba_data.cdn_todays_scoreboard()
+    if cdn.ok and cdn.body:
+        try:
+            payload = json.loads(cdn.body.decode("utf-8", "replace"))
+            games = []
+            for g in ((payload.get("scoreboard") or {}).get("games") or []):
+                games.append({"game_id": str(g.get("gameId", "")), "date": str(g.get("gameTimeUTC", ""))[:10],
+                              "home": (g.get("homeTeam") or {}).get("teamTricode", ""),
+                              "away": (g.get("awayTeam") or {}).get("teamTricode", ""),
+                              "status": str(g.get("gameStatusText", ""))})
+            if games: return games, cdn.provenance()
+        except Exception:
+            pass
+    # fallback 2: official schedule page (links only; flagged)
     page = http_get("https://www.nba.com/schedule")
     return [], page.provenance()
 

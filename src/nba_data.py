@@ -16,7 +16,19 @@ HEADERS = {
     "Host": "stats.nba.com", "Origin": "https://www.nba.com",
     "Referer": "https://www.nba.com/", "x-nba-stats-origin": "stats",
     "x-nba-stats-token": "true",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Connection": "keep-alive",
+    "Sec-Fetch-Dest": "empty", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Site": "same-site",
 }
+
+# Official NBA CDN fallbacks (nba.com-hosted JSON). Used ONLY when the primary
+# stats.nba.com endpoint fails; provenance records the URL actually fetched.
+CDN_SCOREBOARD = "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+
+def cdn_todays_scoreboard():
+    """Today's games from the official NBA CDN live-data JSON."""
+    return http_get(CDN_SCOREBOARD, timeout=30)
 
 def _get(endpoint: str, params: dict):
     qs = "&".join(f"{k}={_enc(v)}" for k, v in params.items())
