@@ -1,0 +1,20 @@
+{
+  "id": "H4",
+  "name": "Two-estimator disagreement as confidence signal",
+  "status": "preregistered",
+  "frozen_at": "2026-12-16T07:45:00Z",
+  "hypothesis_ref": "strategies/hypotheses.md#h4--two-estimator-disagreement-as-the-confidence-signal",
+  "signal": {
+    "condition": "agreement |E1 - E2| <= 4pp => full size; moderate 4-8pp => half size; > 8pp => no trade",
+    "action": "size gate applied on top of H1/H2/H3 signals; never a standalone entry",
+    "size_contracts": "5 / 2 (floor) / 0"
+  },
+  "thresholds": {"agree_pp": 4, "half_size_pp": 8, "min_sample_for_claim": 100},
+  "universe": "All H1-H3 trades",
+  "settlement_rule": "Inherits the parent strategy's settlement rule.",
+  "kill_criteria": [
+    "rolling OOS log-loss of agreed subset must beat market-implied baseline; else demote to projection-only",
+    "E1 and E2 must remain independently implemented (no shared feature leakage) or gate fails"
+  ],
+  "gates_required": ["prereg_frozen", "min_sample", "estimators_independent", "beats_market_oos"]
+}

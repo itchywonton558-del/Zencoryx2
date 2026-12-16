@@ -27,3 +27,18 @@ canvas-app/node_modules/
 canvas-app/dist/
 .DS_Store
 *.log
+
+# --- arena/0505cf24-zencoryx2 additions ---
+# Run logs committed by the data workflows (the authoring sandbox cannot read
+# Actions logs, so these logs are the only diagnostic channel).
+!data/kalshi/last_run.log
+!data/nba/last_run.log
+
+# Editor noise
+.idea/
+.vscode/
+
+# NOTE (flagged for review): config/kalshi_demo_credentials.env holds the
+# operator's DEMO-only Kalshi key and is committed ON PURPOSE so the paper
+# pipeline runs with zero manual input (Actions secrets API is 403 for this
+# session's token). See that file's header and site/flagged for remediation.

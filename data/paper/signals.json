@@ -1,0 +1,29 @@
+{
+ "generated_at": "2026-12-16T08:09:48Z",
+ "signals": [],
+ "gates": {
+  "gates": [
+   {
+    "gate": "freshness_kalshi",
+    "pass": true,
+    "detail": "snapshot age 0.0 min (limit 60)"
+   },
+   {
+    "gate": "freshness_nba_results",
+    "pass": true,
+    "detail": "source=nbaref/data/status.json age 0.5 h (limit 48)"
+   },
+   {
+    "gate": "prereg_frozen",
+    "pass": true,
+    "detail": "H1 hash verified against REGISTER.json"
+   },
+   {
+    "gate": "disagreement_gate",
+    "pass": true,
+    "detail": "applied <= 8pp to 0 candidate(s)"
+   }
+  ],
+  "blocked_reasons": []
+ }
+}

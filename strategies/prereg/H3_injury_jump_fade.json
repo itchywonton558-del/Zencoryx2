@@ -1,0 +1,21 @@
+{
+  "id": "H3",
+  "name": "Fade >= $0.10 injury-driven jumps",
+  "status": "preregistered",
+  "frozen_at": "2026-12-16T07:45:00Z",
+  "hypothesis_ref": "strategies/hypotheses.md#h3--overreaction-to-injury-driven-price-jumps--010",
+  "signal": {
+    "condition": "abs(delta price) >= 0.10 within one snapshot interval or in trade tape AND official injury-report diff shows a status change for a player on one team within the window AND fair value (E1,E2) moved < 0.04",
+    "action": "BUY the side opposite the jump",
+    "size_contracts": 5
+  },
+  "thresholds": {"jump_min_abs": 0.10, "max_fair_value_move": 0.04, "min_minutes_to_close": 30, "min_depth": 30, "max_news_link_false_positive_rate": 0.40},
+  "universe": "NBA markets >= 30 min from close, regular season, demo account",
+  "settlement_rule": "Same as H1; jump attribution uses injury diff timestamps (revision + retrieval) as the news anchor; Kalshi result cross-check.",
+  "kill_criteria": [
+    "n < 100 => no claim",
+    "z within +/-1.96 => reject",
+    "news-attribution false-positive rate >= 40% => gate fails, no publication"
+  ],
+  "gates_required": ["prereg_frozen", "min_sample", "luck_band", "injury_diff_fresh", "jump_detector_active"]
+}
