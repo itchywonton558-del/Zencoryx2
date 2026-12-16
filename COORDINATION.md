@@ -737,7 +737,7 @@ the first forward datapoint this repository will have. Nothing about profitabili
 | id | verdict | key numbers |
 |---|---|---|
 | H-Z1 | rejected | n=2, net +0.105, z=+0.51, luck z=+4.60 (sample too small) |
-| H-Z2 | (pre-paper-test) | n=302, continuation 0.5861, z=+2.99, pearson(move,forward)=0.009 |
+| H-Z2 | rejected | n=302, continuation 0.5861, z=+2.99, but the fee-inclusive follow-the-move paper trade nets −0.0051/contract (bootstrap CI [−0.036, +0.028]) → not tradable |
 | H-Z3 | pass | n=200, Brier(final)=0.0974 vs Brier(T0)=0.2596 |
 | H-Z4 | pass | no bucket survives Bonferroni z=2.69 |
 | H-Z5 | rejected | n=30, net +0.065, z=+1.06, OOS −0.044 |
@@ -770,4 +770,6 @@ H-Z2 was then given a fee-inclusive follow-the-move paper trade (entry/exit at t
 - **PR #98** merged 2026-12-16T16:25:15Z (`db8e0d5`) — H-Z4/H-Z5 + larger sample.
 - **PR #100** merged 2026-12-16T16:27:49Z — workflow sample override 100/50.
 - **PR #102** merged 2026-12-16T16:33:01Z (`de56c5d`) — H-Z2 fee-inclusive tradability test.
+- **PR #105** merged 2026-12-16T16:38:18Z — executive summary + robust workflow push.
+- **Final live run `49848655773`** (commit `3dab2a6`, 2026-12-16T16:40:24Z): H-Z1 rejected (n=2), H-Z2 rejected (sign z=+2.99 but paper net −0.0051), H-Z3 pass (Brier 0.0974 vs 0.2596), H-Z4 pass (max |z|=1.67 < 2.69), H-Z5 rejected (OOS −0.0444). Ledger chain ok. GitHub Pages status `built`; the live dashboard at https://itchywonton558-del.github.io/Zencoryx2/stratlab/ was fetched and renders the executive summary, verdicts, KPIs and chart.
 - Pre-existing failing check `Source verification register` (pytest import in other sessions' tests) fails identically on `main`; not caused by this session.

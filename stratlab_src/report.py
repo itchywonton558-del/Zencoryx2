@@ -67,14 +67,20 @@ def build(data_dir: Path | None = None) -> dict:
     entries = ledger.build(trades, truth_source="kalshi_demo_market_result")
     chain = ledger.verify(entries)
     prov = {}
+    capture_summary = None
     for name in ("markets.json", "candles_hourly.json", "candles_minute.json",
                  "orderbooks.json", "collect_summary.json"):
         p = d / name
         if p.exists():
             try:
-                prov[name] = json.loads(p.read_text()).get("provenance")
+                raw = json.loads(p.read_text())
             except Exception:
-                prov[name] = None
+                raw = None
+            if name == "collect_summary.json":
+                capture_summary = (raw or {}).get("summary")
+                prov[name] = (raw or {}).get("provenance")
+            else:
+                prov[name] = (raw or {}).get("provenance") if isinstance(raw, dict) else None
     report = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "mode": "DEMO / SIMULATED paper trading — no orders, no real funds",
@@ -83,6 +89,7 @@ def build(data_dir: Path | None = None) -> dict:
         "ledger": {"entries": entries, "verify": chain,
                    "note": "entry_hash published at entry; settle_hash after settlement"},
         "provenance": prov,
+        "capture_summary": capture_summary,
         "sources": SOURCES,
         "flags": FLAGS,
     }
