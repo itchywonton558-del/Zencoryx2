@@ -15,6 +15,7 @@
         <a href="projection.html" class="nav-proj">Projection Surface</a>
         <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
         <a href="kalshi.html">Kalshi Demo</a><a href="charts.html">Live Charts</a>
+        <a href="market-terminal.html">Live Market Terminal</a>
         <a href="injuries.html">Injuries &amp; Logs</a>
         <a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a>
         <a href="data.html">Data &amp; Arenas</a>
@@ -39,7 +40,7 @@
 
     <div class="banner banner-danger">
       <strong>Security Action Required:</strong> A Kalshi demo Ed25519 private key (key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code>) was pasted in chat and must be treated as compromised.
-      It is <strong>not</strong> stored in this repository or frontend. Revoke/rotate it in Kalshi and supply the rotated key only via environment variables before enabling live demo polling.
+      The private key is blank in the current working tree, but public Git history retains the exposure. Revoke/rotate it in Kalshi; only a rotated key supplied through GitHub Actions secrets can enable signed demo execution.
       <a href="review.html#security">See security action &amp; limitations →</a>
     </div>
 
@@ -62,7 +63,7 @@
       <div class="card">
         <div class="kpi-label">Validated Bet Strategies</div>
         <div class="kpi-value">0 / 5</div>
-        <div class="kpi-note">5 pre-registered arms; 2 intended-size simulated fills open, 0 settled</div>
+        <div class="kpi-note">5 pre-registered arms; 2 intended-size simulated fills open, 0 settled; no verified demo-account fills</div>
       </div>
     </div>
 
@@ -167,6 +168,7 @@
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem">
           <a class="btn" href="bet.html">Bet Surface &amp; Ledger →</a>
           <a class="btn" href="kalshi.html">Kalshi Monitor →</a>
+          <a class="btn primary" href="market-terminal.html">Open Live Market Terminal →</a>
         </div>
       </section>
     </div>

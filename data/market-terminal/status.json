@@ -1,0 +1,59 @@
+{
+ "generated_at": "2026-12-16T16:33:10Z",
+ "mode": "historical_snapshot",
+ "latest_market_retrieved_at": "2026-12-16T08:49:21Z",
+ "market_count": 369,
+ "event_count": 69,
+ "book_count": 96,
+ "history_tickers": 60,
+ "jump_count": 70,
+ "sources": [
+  {
+   "file": "desk/data/markets.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+   "retrieved_at": "2026-12-16T08:06:47Z"
+  },
+  {
+   "file": "data/kalshi/markets_open.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIw9WI2QYQqN-atwESI0tYTkFTREFRMTAwVS0yNkRFQzE3SDExMDAtVDI1MTg5Ljk5&limit=200&status=open",
+   "retrieved_at": "2026-12-16T07:24:37Z"
+  },
+  {
+   "file": "data/kalshi/latest_snapshot.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+   "retrieved_at": "2026-12-16T08:49:21Z"
+  },
+  {
+   "file": "data/kalshi_series_map.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=50",
+   "retrieved_at": "2026-12-16T08:37:20Z"
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBAGAME.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsItoa_ygYQ6IPWRRIbS1hOQkFHQU1FLTI1REVDMjlOWUtOT1AtTllL&limit=200&series_ticker=KXNBAGAME&status=settled",
+   "retrieved_at": "2026-12-16T08:48:48Z"
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBASPREAD.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIv-uD2AYQgPXvwgMSHktYTkJBU1BSRUFELTI2Tk9WMjFQT1JOWUstTllLNw&limit=200&series_ticker=KXNBASPREAD&status=settled",
+   "retrieved_at": "2026-12-16T08:48:59Z"
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBATOTAL.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIxs_51wYQgLKzmAMSHEtYTkJBVE9UQUwtMjZOT1YxOUxBQ1NBUy0yMzg&limit=200&series_ticker=KXNBATOTAL&status=settled",
+   "retrieved_at": "2026-12-16T08:49:11Z"
+  },
+  {
+   "file": "data/shadow_quotes.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "retrieved_at": "2026-12-16T08:37:21Z"
+  },
+  {
+   "file": "desk/data/series.json",
+   "url": "https://docs.kalshi.com/api-reference/market/get-market-candlesticks",
+   "retrieved_at": "2026-12-16T08:11:44Z"
+  }
+ ],
+ "calls": [],
+ "order_route_probe": []
+}
