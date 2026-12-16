@@ -141,6 +141,25 @@ class TestSignals(ShadowTestCase):
         self.assertEqual(st.signal_sk3({q["ticker"]: q}), [])
 
 
+
+    def test_sk4_longshot_extreme_yes(self):
+        q = self._quote(yes_ask=0.09, yes_bid=0.08)
+        sigs = st.signal_sk4({"T1": q})
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["side"], "yes")
+        self.assertAlmostEqual(sigs[0]["model_prob"], 0.12, places=4)
+
+    def test_sk4_longshot_extreme_no(self):
+        q = self._quote(yes_bid=0.93, yes_ask=0.95)   # no_ask = 0.07
+        sigs = st.signal_sk4({"T1": q})
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["side"], "no")
+        self.assertAlmostEqual(sigs[0]["model_prob"], 0.10, places=4)
+
+    def test_sk4_ignores_mid_prices(self):
+        self.assertEqual(st.signal_sk4({"T1": self._quote(yes_ask=0.55, yes_bid=0.53)}), [])
+
+
 class TestExecution(ShadowTestCase):
     def _quote(self, **kw):
         base = {"ticker": "T1", "quoted_at": now_iso(), "market_ok": True,

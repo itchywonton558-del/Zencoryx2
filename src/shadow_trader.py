@@ -73,6 +73,17 @@ STRATEGIES = {
                  "top 3 book levels; >= +0.35 -> BUY YES; <= -0.35 -> BUY NO",
         "model_prob": "0.5 + prob_scale * imbalance, capped [0.05, 0.95]",
     },
+    "SK4_LONGSHOT_EXTREME": {
+        "category": "single",
+        "hypothesis": "Deep-longshot game-winner contracts (executable price <= $0.10) are mispriced relative to a fixed +3c longshot prior; tests whether the favourite-longshot bias appears on Kalshi NBA binaries after fees.",
+        "universe": "mapped KXNBAGAME game-winner markets, active, book present, executable side price <= 0.10",
+        "thresholds": {"max_entry_price": 0.10, "longshot_prior": 0.03},
+        "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+        "entry": "buy the side whose executable price (yes_ask, or 1-yes_bid for NO) is <= 0.10; "
+                 "EV gate after taker fee with model_prob = price + longshot_prior must stay positive",
+        "model_prob": "executable price + longshot_prior (frozen +0.03)",
+        "multiple_testing_note": "tested simultaneously with SK1-SK3; per-strategy gates plus the disclosed strategy count apply",
+    },
     "SK3_MODEL_VALUE": {
         "category": "single",
         "hypothesis": "The two-estimator NBA model beats the market when its probability differs from the executable price by >= 5c after fees.",
@@ -400,6 +411,32 @@ def signal_sk2(quotes_by_ticker) -> list[dict]:
     return out
 
 
+def signal_sk4(quotes_by_ticker) -> list[dict]:
+    """Deep-longshot extreme: buy a side executable at <= $0.10 under the
+    frozen longshot prior (tests favourite-longshot bias after fees)."""
+    th = STRATEGIES["SK4_LONGSHOT_EXTREME"]["thresholds"]
+    out = []
+    for t, q in quotes_by_ticker.items():
+        if not q.get("market_ok") or q.get("status") not in ("active", "open"):
+            continue
+        if q.get("yes_ask") is None or q.get("yes_bid") is None:
+            continue
+        if q["yes_ask"] <= th["max_entry_price"]:
+            out.append({"strategy_id": "SK4_LONGSHOT_EXTREME", "ticker": t,
+                        "side": "yes",
+                        "model_prob": round(q["yes_ask"] + th["longshot_prior"], 4),
+                        "detail": {"exec_price": q["yes_ask"],
+                                   "prior": th["longshot_prior"]}})
+        no_ask = round(1 - q["yes_bid"], 4)
+        if no_ask <= th["max_entry_price"]:
+            out.append({"strategy_id": "SK4_LONGSHOT_EXTREME", "ticker": t,
+                        "side": "no",
+                        "model_prob": round(no_ask + th["longshot_prior"], 4),
+                        "detail": {"exec_price": no_ask,
+                                   "prior": th["longshot_prior"]}})
+    return out
+
+
 def signal_sk3(quotes_by_ticker) -> list[dict]:
     """Model vs market value; idle until projections exist and join."""
     proj_file = DATA / "projections.json"
@@ -689,6 +726,7 @@ def build_report(book) -> dict:
     for s in STRATEGIES:
         if s not in by_strategy and s == "SK3_MODEL_VALUE":
             flags.append("SK3_MODEL_VALUE idle until data/projections.json exists (NBA feed gates currently failing) — fail closed, nothing invented.")
+    flags.append("Four single-game strategies (SK1-SK4) are tested simultaneously — multiple-testing is disclosed; per-strategy n>=10 and |z|>=2 gates apply before any publishable claim.")
     flags.append("Parlay (S3) and player-prop combo (S4) execution remains blocked: needs measured rho from settled samples and mapped combo/prop markets — see strategy.html.")
     flags.append("Shadow mode: simulated fills against live demo quotes; no orders are sent to the exchange and no demo-account credentials are used.")
 
@@ -810,7 +848,8 @@ def run(build=False, verify_only=False):
     # signals
     signals = (signal_sk1(quotes_by_ticker, hist)
                + signal_sk2(quotes_by_ticker)
-               + signal_sk3(quotes_by_ticker))
+               + signal_sk3(quotes_by_ticker)
+               + signal_sk4(quotes_by_ticker))
     sig_counts = {}
     for s in signals:
         sig_counts[s["strategy_id"]] = sig_counts.get(s["strategy_id"], 0) + 1
