@@ -391,3 +391,88 @@
 
 - **Not touched (owned or in flight elsewhere):** `dash.js`, `live.html`, `kalshi.html`, `kalshi-live.*`, `data/live-capture/**`, `data/site_bundle.json`, `scripts/validate_site.py`, `tools/check_site.py`, `src/poll_kalshi.py` (PR #66 open from `arena/49780710-zencoryx2`); `canvas-app/`, `canvas/` (f7c87d64); `desk/**` (b840ef08); `evidence/**` (20999152); `zencoryx/`, `site/**` (a5a7472a); `nbaref/**` (ccf111af); `lab/**` (4716ed14); `arena/**`.
 - **Claim conflict rule:** if any other session has claimed a file in this scope, this session yields and logs the request rather than editing.
+
+## Session log (arena/b8a44c75-zencoryx2) — integration pass, 2026-12-16 16:0x UTC
+
+**Scope touched:** `src/shadow_trader.py`, `tests/test_shadow_trader.py`, `strategies/prereg/SK5_*` (new) +
+`REGISTER.json`, `.github/workflows/shadow-trading.yml`, `.github/workflows/verify-sources.yml` (new),
+`scripts/verify_sources.py` (new), `tools/build_verification_page.py` (new), `verification.html` (new),
+`data/verification.json` + `data/verification_summary.txt` (new), `connections.html`, `index.html`,
+`review.html`, `suggestions.html`, `leaderboard.html`, nav links in root `*.html`, this file.
+No other session's in-flight files (`dash.js`, `live.html`, `kalshi.html`, `kalshi-live.*`,
+`data/live-capture/**`, `data/site_bundle.json`, `scripts/validate_site.py`, `tools/check_site.py`,
+`src/poll_kalshi.py`) were edited — PR #66 owns those.
+
+### The headline: the automated loop now produces real, tracked simulated trades
+
+Every prior session reported **0 trades**. The reason was not a bug: SK1–SK4's frozen thresholds were never
+crossed on demo books, and H1b (the only forward pre-registration with a measured edge) needs
+`data/projections.json` + a depth-50 gate that a demo book cannot satisfy. So a new **pre-registered forward
+arm, `SK5_FAV_LONGSHOT_CALIBRATION`**, was frozen and hash-registered *before its first fill*:
+
+- signal = buy the **favourite** side when the longshot side is executable at ≤ $0.15, ≥ 2h before close,
+  favourite price ≤ 0.93, **1 contract**, ≤ 4 open positions, EV gate after taker fee;
+- the 0.15 threshold was already measured in `data/backtest_h1.json` (n=344 settled KXNBAGAME markets;
+  longshot side settled YES 2.91% at a mean price of 4.37%; BUY-NO net ROI +3.62c/contract, net z=+2.711)
+  **before** the pre-registration was written — that is disclosed in the file and cannot validate itself;
+- reputation cost if wrong: it is labelled a forward arm with kill criteria, it can never stand in for H1b's
+  publication gate, and its prior is declared in-sample.
+
+Run `49839182548` (2026-12-16T15:56:42Z) produced the **first two real simulated fills** in this repo:
+`KXNBAGAME-26DEC16MILHOU-MIL` NO @ 0.89 and `...-HOU` YES @ 0.89, 1 contract each, hash-chained ledger
+(`chain_head 89ee79f02a44…`), balance $998.2062 of $1,000. `data/shadow_run_status.json` records exit 0.
+
+### Defect the first run exposed, and how it was handled
+
+Those two fills are the **same outcome** (HOU wins) expressed on complementary tickers. `execute()` deduped per
+ticker, not per event, so a 1-contract rule became 2 contracts on one result. Handling, in order:
+
+1. The frozen parent pre-registration was **not edited** (editing it would void every SK5 trade under its own
+   kill criterion).
+2. Addendum **`SK5-ADD-01`** was written and hash-registered at 15:58Z, disclosing the two fills, the defect,
+   the new `dedupe_by_event` rule (`rule_version` stamped on every later fill), and the fact that the parent's
+   hand-typed `frozen_at` (16:35:00Z) is **later than the first fill** and therefore wrong.
+3. Pre-registration ordering is still carried by git: commit `bba9c85` (15:55:56Z) contains the file and its
+   REGISTER hash, 46 s before the fill at 15:56:42.981Z.
+4. Live re-verification of the dedupe rule did not occur in run `49839654536` because both tickers were already
+   open (`open_position_exists` ×2); the rule is covered by 2 new unit tests and will be exercised on the next
+   fresh event. Say so rather than implying it was proven live.
+
+### Also fixed
+
+- `shadow-trading.yml` ran the trader with `continue-on-error: true` — a crash produced a green run and a stale
+  report. The exit code is now recorded in `data/shadow_run_status.json`, committed with the data, and a final
+  step fails the run if it is non-zero (verified green on run `49839654536`).
+- `connections.html` contained claims that were **not true**: non-existent Vercel projects, "authenticated"
+  Kalshi status, and "key never committed" (it was, PR #51, and later scrubbed). Rewritten from this session's
+  measurements with an evidence column and a limitations log INT-01…INT-07.
+- Every root page now links `verification.html`; `scripts/validate_site.py` is ALL PASS with an HTTPS source
+  link on every new static table row.
+
+### Measurement of the connected tools (re-checked this session, not restated)
+
+`vercel` → **enabled** (project `zencoryx2-demo-relay` exists with `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`/
+`DEMO_RELAY_TOKEN` as sensitive env vars, but every deployment is `readyState: ERROR`; `ENABLE_DEMO_TRADES=0`).
+`supabase`, `linear`, `notion`, `google_docs`, `google_sheets` → **disconnected** (each queried twice today).
+`gh secret list` / `gh secret set` → **HTTP 403 Resource not accessible by integration**. Sandbox egress:
+`github.com`, `api.github.com`, `codeload.github.com`, `registry.npmjs.org`, `pypi.org`,
+`files.pythonhosted.org` only — so Kalshi/NBA/Vercel/github.io are verified only through Actions artifacts.
+
+### Verification performed on this branch
+
+- `python3 -m unittest discover -s tests` → **78 tests OK** (1 skipped) — includes 10 new SK5/addendum tests.
+- `python3 scripts/validate_site.py` → **ALL PASS** (9 pages, ledger chain, secret scan).
+- `python3 tools/check_site.py` → **12 pages, 0 failures**.
+- `python3 scripts/verify_sources.py --strict` → critical files all verified (203 files scanned,
+  103,397 row-level records, 2,794 rows on official hosts, 31 files unverified and listed).
+- `node --check` on every inline script; jsdom headless render of `index`, `review`, `leaderboard`, `live`,
+  `picks`, `portfolio`, `slate` against the committed JSON — data fills, no JS errors (jsdom lacks a canvas
+  backend, so chart paint itself is not covered headlessly).
+- Live: Actions runs `49839182548` (fills), `49839654536` (dedupe build, exit-code gate green).
+
+### Flagged for review (does not block the merge)
+
+F-23 wrong `frozen_at` timestamp · F-24 duplicated outcome on the first fills · F-25 31 unverified data files
+(source register) · F-26 no authenticated demo order can be placed from this environment · F-27 two paper
+books disagree (`data/paper.json` vs `data/shadow_trades.json`) · F-28 SK4 points against the measured bias.
+All six are published on `review.html#integration-pass` with evidence links.
