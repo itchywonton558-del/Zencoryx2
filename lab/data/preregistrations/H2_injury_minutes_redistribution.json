@@ -1,0 +1,22 @@
+{
+  "strategy_id": "H2_injury_minutes_redistribution",
+  "title": "Injury-Driven Top-8 Minutes Redistribution",
+  "frozen_at_utc": "2026-12-16T07:00:00Z",
+  "universe": "NBA games where at least one team has a top-8 rotation player transitioning to Out/Doubtful between consecutive official injury PDF revisions.",
+  "signal": "Explicitly redistribute absent player baseline minutes across active top-8 teammates and replacement bench shares; measure delta vs baseline model lacking availability features.",
+  "thresholds": {
+    "min_absent_baseline_minutes": 20.0,
+    "min_edge_after_fees": 0.035,
+    "max_team_luck_z_abs": 1.96,
+    "require_diffed_pdf_pair": true,
+    "min_oos_sample_games": 150
+  },
+  "decision_time": "Within 10 minutes of official NBA injury PDF revision prior to tip-off.",
+  "exact_settlement_rule": "Official NBA Final score via data/games.json matched to KXNBAGAME winner contract; refuse settlement while game status != 'Final'.",
+  "source_urls": [
+    "https://www.nba.com/players/injury-report",
+    "https://www.nba.com/stats/team/1610612738/players-traditional"
+  ],
+  "gate_status": "UNTESTED_NO_HISTORICAL_BACKTEST",
+  "sha256_hash": "e896a826fce6a8b8bee15198c4016ac2c1739af62b807499d9d046f5fca9d1ef"
+}

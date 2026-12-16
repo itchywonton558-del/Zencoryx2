@@ -1,10 +1,26 @@
-.venv/
-__pycache__/
-*.pyc
-# Injury PDFs are archived as GitHub Actions artifacts (30-day retention);
-# data/manifest.json retains SHA256 + official URL for each revision.
-data/injury_pdfs/*.pdf
-data/raw/*.bin
+# Secrets & local environment — NEVER commit API keys or private keys
 .env
+.env.*
+*.pem
+*.key
+*.p8
+kalshi*.txt
 kalshi*.key
 kalshi*.pem
+secrets/
+
+# Injury PDFs & raw binary downloads (hashes retained in manifests)
+data/injury_pdfs/*.pdf
+data/raw/*.bin
+
+# Python / Node / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+canvas-app/node_modules/
+canvas-app/dist/
+.DS_Store
+*.log

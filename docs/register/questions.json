@@ -1,0 +1,107 @@
+[
+  {
+    "id": "Q01",
+    "question": "Does the Kalshi demo account key work from GitHub Actions (auth + market listing)?",
+    "current_state": "Unknown: sandbox cannot reach external-api.demo.kalshi.co",
+    "how_to_close": "Run the job once in Actions; read status.json kalshi.state",
+    "source_or_ref": "Actions run log"
+  },
+  {
+    "id": "Q02",
+    "question": "What is the exact response shape of GET /markets (status filter, cursor)?",
+    "current_state": "Unverified",
+    "how_to_close": "First live run; compare to docs",
+    "source_or_ref": "S10"
+  },
+  {
+    "id": "Q03",
+    "question": "Which Kalshi markets are NBA markets (series/event tickers)?",
+    "current_state": "Keyword match only",
+    "how_to_close": "Inspect market titles on first run; write data/config/kalshi_filter.json",
+    "source_or_ref": "S08"
+  },
+  {
+    "id": "Q04",
+    "question": "What is the fee schedule for demo trades and for real trades?",
+    "current_state": "Unverified; paper fills need a fee input",
+    "how_to_close": "Read the official fee schedule and set fee_per_contract",
+    "source_or_ref": "S11"
+  },
+  {
+    "id": "Q05",
+    "question": "Which official NBA endpoint gives the schedule, final scores and quarter scores?",
+    "current_state": "Not selected or verified",
+    "how_to_close": "Fetch nba.com schedule/scoreboard pages and record the exact URL + sample",
+    "source_or_ref": "S16"
+  },
+  {
+    "id": "Q06",
+    "question": "Do official team stats (traditional, opponent, advanced) match what the model needs?",
+    "current_state": "Not re-read",
+    "how_to_close": "Fetch the three official pages; record column definitions",
+    "source_or_ref": "S17"
+  },
+  {
+    "id": "Q07",
+    "question": "What are verified arena coordinates for each team?",
+    "current_state": "Blank",
+    "how_to_close": "Source a table from an official or primary reference; record URL per row",
+    "source_or_ref": "S18"
+  },
+  {
+    "id": "Q08",
+    "question": "What are the injury PDF contents and can they be parsed reliably?",
+    "current_state": "Only text extraction tested on the synthetic test; sample not downloaded",
+    "how_to_close": "Archive first live PDFs; check parsed lines against the PDF visually",
+    "source_or_ref": "S14,S15"
+  },
+  {
+    "id": "Q09",
+    "question": "What is the true out-of-sample edge of any signal vs the closing market?",
+    "current_state": "No data",
+    "how_to_close": "Accumulate paper bets under a frozen pre-registration",
+    "source_or_ref": "R10"
+  },
+  {
+    "id": "Q10",
+    "question": "How strongly are NBA outcomes correlated across leg pairs (rho)?",
+    "current_state": "Not measured",
+    "how_to_close": "Measure from settled official results",
+    "source_or_ref": "R20"
+  },
+  {
+    "id": "Q11",
+    "question": "Is the Pythagorean exponent (13.91) appropriate for this data?",
+    "current_state": "Modelling assumption",
+    "how_to_close": "Fit on held-out seasons; document the fit",
+    "source_or_ref": "data/config/model_assumptions.json"
+  },
+  {
+    "id": "Q12",
+    "question": "Which events caused each >= $0.10 Kalshi price jump?",
+    "current_state": "Unattributed",
+    "how_to_close": "Manual or automated news/source linking with timestamps",
+    "source_or_ref": "S08"
+  },
+  {
+    "id": "Q13",
+    "question": "Is the pasted demo private key still active, and should it be rotated?",
+    "current_state": "Key was posted in chat",
+    "how_to_close": "Owner to revoke/rotate in Kalshi account settings",
+    "source_or_ref": "COORDINATION.md"
+  },
+  {
+    "id": "Q14",
+    "question": "Should the Vercel, Supabase, Linear, Notion and Google connectors be used?",
+    "current_state": "Request conflicts (both 'use only GitHub' and connector list)",
+    "how_to_close": "Owner decision",
+    "source_or_ref": "Request text"
+  },
+  {
+    "id": "Q15",
+    "question": "Which other agent sessions claimed tasks on the other remote branches?",
+    "current_state": "Branches exist on origin; contents not readable from this session",
+    "how_to_close": "Check COORDINATION.md on those branches after they are rebased onto main",
+    "source_or_ref": "git ls-remote"
+  }
+]

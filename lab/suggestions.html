@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zencoryx2 — Suggestions &amp; Connected Tools Matrix</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="hero">
+      <h1>Prioritized Engineering Suggestions &amp; Connected Tools</h1>
+      <p>8 actionable improvements (<code>SUG-01</code>–<code>SUG-08</code>) covering statistical rigor, Kalshi Pro Canvas UX, automated provenance gates, and live connector readiness. No <code>Zencoryx1</code> Vercel projects were modified.</p>
+    </div>
+
+    <section class="panel mb-2">
+      <div class="panel-head">
+        <h2>Prioritized Suggestions (8 Items)</h2>
+        <div class="seg" id="sug-filter">
+          <button data-p="ALL" class="active">All</button>
+          <button data-p="High">High Impact</button>
+          <button data-p="Medium">Medium Impact</button>
+          <button data-p="Low">Low Impact</button>
+        </div>
+      </div>
+      <div id="sug-grid" class="card-grid" style="margin-bottom:0"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Connected App &amp; Integration Status Matrix</h2>
+        <span class="badge b-cyan">Verified This Session</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool / Connector</th><th>Status</th><th>Observed Scope &amp; Limitations</th><th>Manual / Next Step</th><th>Ref</th></tr>
+          </thead>
+          <tbody id="tools-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/data_bundle.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    ZUI.initShell("suggestions.html");
+    const D = window.ZENCORYX_DATA;
+    const sugs = D.suggestions.items || [];
+    let pFilter = "ALL";
+
+    function renderSugs() {
+      const list = sugs.filter(s => pFilter === "ALL" || String(s.impact || "").toLowerCase().startsWith(pFilter.toLowerCase()));
+      document.getElementById("sug-grid").innerHTML = list.map(s => `<div class="card">
+        <div class="flex-between">
+          <span class="badge ${/high/i.test(s.impact)?"b-rose":(/med/i.test(s.impact)?"b-amber":"b-cyan")}">${ZUI.esc(s.id)} · Impact: ${ZUI.esc(s.impact)}</span>
+          <span class="xsmall mono muted">${ZUI.esc(s.category || "")} · Effort: ${ZUI.esc(s.effort || "M")}</span>
+        </div>
+        <h3 class="mt-1">${ZUI.esc(s.title)}</h3>
+        <p class="small muted" style="margin:6px 0">${ZUI.esc(s.description || "")}</p>
+        <div class="flex-between mt-1">${ZUI.statusBadge(s.status || "proposed")}${s.source_url ? ZUI.srcLink(s.source_url, "ref") : ""}</div>
+      </div>`).join("");
+    }
+    document.querySelectorAll("#sug-filter button").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#sug-filter button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); pFilter = b.getAttribute("data-p"); renderSugs();
+    }));
+    renderSugs();
+
+    const tools = D.connected_tools.tools || [];
+    document.getElementById("tools-tbody").innerHTML = tools.map(t => `<tr>
+      <td><strong class="mono">${ZUI.esc(t.name)}</strong><div class="xsmall dim">${ZUI.esc(t.slug)}</div></td>
+      <td>${ZUI.statusBadge(t.connector_state || t.status)}</td>
+      <td class="xsmall muted">${ZUI.esc(t.limitation || "")}</td>
+      <td class="xsmall">${ZUI.esc(t.manual_action || "Optional")}</td>
+      <td>${t.source_url ? ZUI.srcLink(t.source_url, "docs") : '<span class="dim">—</span>'}</td>
+    </tr>`).join("");
+  </script>
+</body>
+</html>

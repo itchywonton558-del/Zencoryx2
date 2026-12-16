@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "retrieved_at_utc": "2026-12-16T06:53:00Z",
+  "api_endpoints": {
+    "demo_rest": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "demo_rest_alt": "https://demo-api.kalshi.co/trade-api/v2",
+    "demo_ws": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+    "demo_user_ws": "wss://user-ws.demo.kalshi.co/trade-api/ws/v2",
+    "prod_rest": "https://external-api.kalshi.com/trade-api/v2",
+    "docs_url": "https://docs.kalshi.com/getting_started/api_environments",
+    "pro_canvas_url": "https://pro.kalshi.com/canvas"
+  },
+  "public_search_discovered_markets": [
+    {
+      "event_ticker": "KXNBAGAME-26DEC16LACCHA",
+      "market_ticker": "KXNBAGAME-26DEC16LACCHA-CHA",
+      "series": "KXNBAGAME",
+      "matchup": "LAC @ CHA",
+      "topic": "NBA Moneyline",
+      "settlement_rule": "Resolves Yes if Charlotte wins the Los Angeles C vs Charlotte Pro Basketball game originally scheduled for Dec 16, 2026. Outcome verified from the Governing League and ESPN.",
+      "postponement_rule": "If postponed and begins within 48 hours, remains open; otherwise resolves to a fair price.",
+      "snapshot_note": "Public web snippet only — live executable orderbook NOT fetched (API unauthenticated/offline in sandbox). Do NOT treat snippet probability as live fill price.",
+      "public_snippet_yes_implied": 0.76,
+      "source_url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec16laccha"
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+      "market_ticker": "KXNBAGAME-26DEC16SASTOR-SAS",
+      "series": "KXNBAGAME",
+      "matchup": "SAS @ TOR",
+      "topic": "NBA Moneyline",
+      "settlement_rule": "Mutually exclusive binary winner contract verified from the Governing League and ESPN.",
+      "postponement_rule": "48-hour start window per KXNBAGAME rulebook.",
+      "snapshot_note": "Pre-game snapshot updated 1:17 AM ET showed SAS 52–53% / TOR 48%, spread ~1.5, total ~217.5, $184,574 vol (second snippet showed later cached text; flagged as stale/unverified for execution).",
+      "public_snippet_yes_implied": 0.52,
+      "source_url": "https://kalshi.com/markets/kxnbagame/spurs-vs-raptors/kxnbagame-26dec16sastor"
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16DALBKN",
+      "market_ticker": "KXNBAGAME-26DEC16DALBKN-BKN",
+      "series": "KXNBAGAME",
+      "matchup": "DAL @ BKN",
+      "topic": "NBA Moneyline",
+      "settlement_rule": "Mutually exclusive binary winner contract verified from the Governing League and ESPN.",
+      "postponement_rule": "48-hour start window per KXNBAGAME rulebook.",
+      "snapshot_note": "Search snippet timestamp/status inconsistent; live orderbook required before pricing.",
+      "public_snippet_yes_implied": null,
+      "source_url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec16dalbkn"
+    },
+    {
+      "event_ticker": "KXNBAGAME-26DEC16LALMIN",
+      "market_ticker": "KXNBAGAME-26DEC16LALMIN-LAL",
+      "series": "KXNBAGAME",
+      "matchup": "LAL @ MIN",
+      "topic": "NBA Moneyline",
+      "settlement_rule": "Mutually exclusive binary winner contract verified from the Governing League and ESPN.",
+      "postponement_rule": "48-hour start window per KXNBAGAME rulebook.",
+      "snapshot_note": "Search snippet timestamp/status inconsistent; live orderbook required before pricing.",
+      "public_snippet_yes_implied": null,
+      "source_url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec16lalmin"
+    }
+  ],
+  "demo_replay_notice": "The live.html interactive chart uses clearly badged SIMULATED REPLAY ticks derived for UI demonstration of seconds/minutes/hours axes, orderbook_fp reciprocal bids, and >= $0.10 jump markers. It is NOT live Kalshi pricing or historical fill data."
+}

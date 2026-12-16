@@ -1,0 +1,49 @@
+name: Kalshi Canvas App CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "canvas-app/**"
+      - "canvas/**"
+      - ".github/workflows/canvas-ci.yml"
+  push:
+    branches: [main, "arena/**"]
+    paths:
+      - "canvas-app/**"
+      - "canvas/**"
+      - ".github/workflows/canvas-ci.yml"
+
+jobs:
+  verify-canvas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: canvas-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: canvas-app/package-lock.json
+
+      - name: Run canvas-app Python unit tests (stdlib + Ed25519)
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Run canvas-app provenance, surface split, ledger & zero-secret gates
+        run: python3 scripts/validate_gates.py
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck & Vite build to ../canvas
+        run: npm run build
+
+      - name: Verify built ../canvas GitHub Pages bundle
+        run: python3 scripts/verify_site.py
