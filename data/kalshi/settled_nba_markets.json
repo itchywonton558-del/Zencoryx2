@@ -1,17 +1,106 @@
 {
  "provenance": {
-  "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwI5tKK2QYQiNOrywESJUtYRVNPQ0NFUkdBTUUtMjZERUMxNjEyMzBNQU5UU1RSVS1USUU&limit=200&status=settled",
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwI--iK2QYQsMTvogESHUtYVVNEQ05IQUgtMjZERUMxNjE3MDAtNi43MTMw&limit=200&status=settled",
   "method": "GET",
   "status": 200,
-  "retrieved_at": "2026-12-16T23:26:36Z",
-  "elapsed_ms": 71,
-  "response_sha256": "12c03ee84e9c7ae8daf38b647c404e44c82ab578f43040a3677fe1ac5c740ffc",
+  "retrieved_at": "2026-12-17T00:54:04Z",
+  "elapsed_ms": 114,
+  "response_sha256": "b9ba61cd2358509e4094d34f0dfeaf9c01687a568b0367cc4b05d3e03c1cc8d2",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
-  "count": 12853,
+  "count": 12857,
   "fetched_total": 4000,
   "markets": [
+   {
+    "allowed_leg_misses": 2,
+    "can_close_early": true,
+    "close_time": "2026-12-16T23:49:45Z",
+    "created_time": "2026-12-16T15:14:56.283534Z",
+    "custom_strike": {
+     "Associated Events": "KXCOPADELREYGAME-26DEC16MAJOSA,KXNFLGAME-26DEC25LARSEA,KXNHLGAME-26DEC20LABUF,KXUCLWGAME-26DEC16SERPAR",
+     "Associated Market Sides": "yes,yes,yes,yes",
+     "Associated Markets": "KXCOPADELREYGAME-26DEC16MAJOSA-MAJ,KXNFLGAME-26DEC25LARSEA-SEA,KXNHLGAME-26DEC20LABUF-LA,KXUCLWGAME-26DEC16SERPAR-PAR",
+     "Multivariate Event Ticker": "KXMVEONEMISS-S2026RDWSNBAN5EWO4LRW"
+    },
+    "event_ticker": "KXMVEONEMISS-S2026RDWSNBAN5EWO4LRW",
+    "exchange_index": 1,
+    "expected_expiration_time": "2026-12-26T07:15:00Z",
+    "expiration_value": "",
+    "is_provisional": true,
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2027-01-03T15:00:00Z",
+    "market_type": "binary",
+    "mve_collection_ticker": "KXMVECROSSCATEGORY-2MISS-R",
+    "mve_selected_legs": [
+     {
+      "event_ticker": "KXCOPADELREYGAME-26DEC16MAJOSA",
+      "market_ticker": "KXCOPADELREYGAME-26DEC16MAJOSA-MAJ",
+      "side": "yes"
+     },
+     {
+      "event_ticker": "KXNFLGAME-26DEC25LARSEA",
+      "market_ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+      "side": "yes"
+     },
+     {
+      "event_ticker": "KXNHLGAME-26DEC20LABUF",
+      "market_ticker": "KXNHLGAME-26DEC20LABUF-LA",
+      "side": "yes"
+     },
+     {
+      "event_ticker": "KXUCLWGAME-26DEC16SERPAR",
+      "market_ticker": "KXUCLWGAME-26DEC16SERPAR-PAR",
+      "side": "yes"
+     }
+    ],
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "1.0000",
+    "no_sub_title": "yes Reg Time: Majadahonda,yes Seattle,yes Los Angeles,yes Paris FC",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-16T15:14:56Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "center_deci_edge_centi_cent",
+    "price_ranges": [
+     {
+      "end": "0.0100",
+      "start": "0.0000",
+      "step": "0.0001"
+     },
+     {
+      "end": "0.9900",
+      "start": "0.0100",
+      "step": "0.0010"
+     },
+     {
+      "end": "1.0000",
+      "start": "0.9900",
+      "step": "0.0001"
+     }
+    ],
+    "result": "yes",
+    "rules_primary": "This combo resolves Yes as soon as at least 2 of the 4 selected legs win. It resolves No as soon as 3 selected legs lose. Otherwise, after all 4 legs settle, the 2 highest selected-side payouts are multiplied without intermediate rounding, then rounded down to the nearest $0.0001.",
+    "rules_secondary": "Kalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 5,
+    "settlement_ts": "2026-12-16T23:49:45.203877Z",
+    "settlement_value_dollars": "1.0000",
+    "status": "finalized",
+    "strike_type": "custom",
+    "ticker": "KXMVEONEMISS-S2026RDWSNBAN5EWO4LRW-DNQ32B4ZL",
+    "title": "yes Reg Time: Majadahonda,yes Seattle,yes Los Angeles,yes Paris FC",
+    "updated_time": "2026-12-16T23:49:45.436619Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "yes Reg Time: Majadahonda,yes Seattle,yes Los Angeles,yes Paris FC"
+   },
    {
     "can_close_early": true,
     "close_time": "2026-12-15T01:16:40Z",
@@ -352,7 +441,7 @@
     "occurrence_datetime": "2026-12-16T07:00:00Z",
     "open_interest_fp": "20071.97",
     "open_time": "2026-12-11T04:06:18Z",
-    "previous_price_dollars": "0.4400",
+    "previous_price_dollars": "0.4600",
     "previous_yes_ask_dollars": "0.4600",
     "previous_yes_bid_dollars": "0.4500",
     "price_level_structure": "linear_cent",
@@ -375,7 +464,7 @@
     "ticker": "KXNBAGAME-26DEC15DENPOR-POR",
     "title": "Portland wins",
     "updated_time": "2026-12-16T07:54:57.789302Z",
-    "volume_24h_fp": "211886.15",
+    "volume_24h_fp": "168275.11",
     "volume_fp": "379933.16",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -405,7 +494,7 @@
     "occurrence_datetime": "2026-12-16T07:00:00Z",
     "open_interest_fp": "18014.80",
     "open_time": "2026-12-11T04:06:18Z",
-    "previous_price_dollars": "0.5400",
+    "previous_price_dollars": "0.5500",
     "previous_yes_ask_dollars": "0.5500",
     "previous_yes_bid_dollars": "0.5400",
     "price_level_structure": "linear_cent",
@@ -428,7 +517,7 @@
     "ticker": "KXNBAGAME-26DEC15DENPOR-DEN",
     "title": "Denver wins",
     "updated_time": "2026-12-16T07:54:57.789302Z",
-    "volume_24h_fp": "208307.63",
+    "volume_24h_fp": "165206.26",
     "volume_fp": "370603.25",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -1306,9 +1395,9 @@
     "occurrence_datetime": "2026-12-16T04:00:00Z",
     "open_interest_fp": "21212.97",
     "open_time": "2026-12-11T01:36:06Z",
-    "previous_price_dollars": "0.6900",
-    "previous_yes_ask_dollars": "0.6900",
-    "previous_yes_bid_dollars": "0.6700",
+    "previous_price_dollars": "0.6000",
+    "previous_yes_ask_dollars": "0.6100",
+    "previous_yes_bid_dollars": "0.6000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -1329,7 +1418,7 @@
     "ticker": "KXNBAGAME-26DEC15SASCLE-SAS",
     "title": "San Antonio wins",
     "updated_time": "2026-12-16T04:31:25.125085Z",
-    "volume_24h_fp": "114631.41",
+    "volume_24h_fp": "68691.34",
     "volume_fp": "435172.48",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -1359,9 +1448,9 @@
     "occurrence_datetime": "2026-12-16T04:00:00Z",
     "open_interest_fp": "26197.40",
     "open_time": "2026-12-11T01:36:06Z",
-    "previous_price_dollars": "0.3200",
-    "previous_yes_ask_dollars": "0.3300",
-    "previous_yes_bid_dollars": "0.3200",
+    "previous_price_dollars": "0.3900",
+    "previous_yes_ask_dollars": "0.4000",
+    "previous_yes_bid_dollars": "0.3900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -1382,7 +1471,7 @@
     "ticker": "KXNBAGAME-26DEC15SASCLE-CLE",
     "title": "Cleveland wins",
     "updated_time": "2026-12-16T04:31:25.125085Z",
-    "volume_24h_fp": "123163.82",
+    "volume_24h_fp": "72439.96",
     "volume_fp": "461399.66",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -139349,7 +139438,7 @@
     "open_interest_fp": "12172.61",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.3900",
-    "previous_yes_ask_dollars": "0.3900",
+    "previous_yes_ask_dollars": "0.3800",
     "previous_yes_bid_dollars": "0.3700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -139402,8 +139491,8 @@
     "open_interest_fp": "11041.25",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.4100",
-    "previous_yes_ask_dollars": "0.4000",
-    "previous_yes_bid_dollars": "0.3900",
+    "previous_yes_ask_dollars": "0.4300",
+    "previous_yes_bid_dollars": "0.4100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -139932,7 +140021,7 @@
     "open_interest_fp": "12274.79",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.2000",
+    "previous_yes_ask_dollars": "0.1900",
     "previous_yes_bid_dollars": "0.1800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -139986,7 +140075,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.3300",
     "previous_yes_ask_dollars": "0.3400",
-    "previous_yes_bid_dollars": "0.3200",
+    "previous_yes_bid_dollars": "0.3300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140038,8 +140127,8 @@
     "open_interest_fp": "11811.65",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.3600",
-    "previous_yes_ask_dollars": "0.3700",
-    "previous_yes_bid_dollars": "0.3500",
+    "previous_yes_ask_dollars": "0.3800",
+    "previous_yes_bid_dollars": "0.3600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140091,8 +140180,8 @@
     "open_interest_fp": "11280.09",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.3900",
-    "previous_yes_ask_dollars": "0.4000",
-    "previous_yes_bid_dollars": "0.3800",
+    "previous_yes_ask_dollars": "0.4100",
+    "previous_yes_bid_dollars": "0.3900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140144,8 +140233,8 @@
     "open_interest_fp": "11115.08",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.4200",
-    "previous_yes_ask_dollars": "0.4300",
-    "previous_yes_bid_dollars": "0.4100",
+    "previous_yes_ask_dollars": "0.4400",
+    "previous_yes_bid_dollars": "0.4200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140197,7 +140286,7 @@
     "open_interest_fp": "11424.58",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.4600",
+    "previous_yes_ask_dollars": "0.4700",
     "previous_yes_bid_dollars": "0.4500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -140251,7 +140340,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.4600",
     "previous_yes_ask_dollars": "0.5000",
-    "previous_yes_bid_dollars": "0.4800",
+    "previous_yes_bid_dollars": "0.4900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140409,8 +140498,8 @@
     "open_interest_fp": "9914.81",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.0600",
-    "previous_yes_bid_dollars": "0.0500",
+    "previous_yes_ask_dollars": "0.0700",
+    "previous_yes_bid_dollars": "0.0600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140781,7 +140870,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.2200",
     "previous_yes_ask_dollars": "0.2300",
-    "previous_yes_bid_dollars": "0.2200",
+    "previous_yes_bid_dollars": "0.2100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140834,7 +140923,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.2700",
     "previous_yes_ask_dollars": "0.2800",
-    "previous_yes_bid_dollars": "0.2700",
+    "previous_yes_bid_dollars": "0.2600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140885,9 +140974,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11014.19",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.3900",
-    "previous_yes_ask_dollars": "0.4300",
-    "previous_yes_bid_dollars": "0.4100",
+    "previous_price_dollars": "0.3500",
+    "previous_yes_ask_dollars": "0.3600",
+    "previous_yes_bid_dollars": "0.3500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140908,7 +140997,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS9",
     "title": "San Antonio wins by over 8.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "70819.64",
+    "volume_24h_fp": "40611.37",
     "volume_fp": "70835.64",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -140938,9 +141027,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "10977.06",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.4200",
-    "previous_yes_ask_dollars": "0.4500",
-    "previous_yes_bid_dollars": "0.4400",
+    "previous_price_dollars": "0.3700",
+    "previous_yes_ask_dollars": "0.4000",
+    "previous_yes_bid_dollars": "0.3700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140961,7 +141050,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS8",
     "title": "San Antonio wins by over 7.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68854.80",
+    "volume_24h_fp": "39506.49",
     "volume_fp": "68858.80",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -140991,9 +141080,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "10498.62",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.4800",
-    "previous_yes_bid_dollars": "0.4700",
+    "previous_price_dollars": "0.4100",
+    "previous_yes_ask_dollars": "0.4100",
+    "previous_yes_bid_dollars": "0.4000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141014,7 +141103,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS7",
     "title": "San Antonio wins by over 6.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68929.72",
+    "volume_24h_fp": "39756.87",
     "volume_fp": "68929.72",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141044,9 +141133,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11320.48",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.5100",
-    "previous_yes_ask_dollars": "0.5200",
-    "previous_yes_bid_dollars": "0.5100",
+    "previous_price_dollars": "0.4400",
+    "previous_yes_ask_dollars": "0.4500",
+    "previous_yes_bid_dollars": "0.4400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141067,7 +141156,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS6",
     "title": "San Antonio wins by over 5.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68823.21",
+    "volume_24h_fp": "40608.54",
     "volume_fp": "69099.13",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141097,9 +141186,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "10681.09",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.5100",
-    "previous_yes_ask_dollars": "0.5600",
-    "previous_yes_bid_dollars": "0.5500",
+    "previous_price_dollars": "0.4600",
+    "previous_yes_ask_dollars": "0.4800",
+    "previous_yes_bid_dollars": "0.4600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141120,7 +141209,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS5",
     "title": "San Antonio wins by over 4.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "71357.24",
+    "volume_24h_fp": "42408.94",
     "volume_fp": "71482.24",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141150,9 +141239,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "8773.70",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.5900",
-    "previous_yes_ask_dollars": "0.6000",
-    "previous_yes_bid_dollars": "0.5900",
+    "previous_price_dollars": "0.5200",
+    "previous_yes_ask_dollars": "0.5200",
+    "previous_yes_bid_dollars": "0.5100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141173,7 +141262,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS4",
     "title": "San Antonio wins by over 3.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68109.08",
+    "volume_24h_fp": "39133.92",
     "volume_fp": "68126.08",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141204,8 +141293,8 @@
     "open_interest_fp": "12584.65",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0200",
-    "previous_yes_ask_dollars": "0.0400",
-    "previous_yes_bid_dollars": "0.0300",
+    "previous_yes_ask_dollars": "0.0300",
+    "previous_yes_bid_dollars": "0.0200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141226,7 +141315,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS31",
     "title": "San Antonio wins by over 30.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "58691.26",
+    "volume_24h_fp": "27626.83",
     "volume_fp": "58714.26",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141256,9 +141345,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9301.61",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.5800",
-    "previous_yes_ask_dollars": "0.6300",
-    "previous_yes_bid_dollars": "0.6200",
+    "previous_price_dollars": "0.5600",
+    "previous_yes_ask_dollars": "0.5600",
+    "previous_yes_bid_dollars": "0.5500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141279,7 +141368,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS3",
     "title": "San Antonio wins by over 2.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "67055.03",
+    "volume_24h_fp": "41051.62",
     "volume_fp": "67098.03",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141309,9 +141398,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "8517.08",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0600",
-    "previous_yes_ask_dollars": "0.0600",
-    "previous_yes_bid_dollars": "0.0400",
+    "previous_price_dollars": "0.0200",
+    "previous_yes_ask_dollars": "0.0500",
+    "previous_yes_bid_dollars": "0.0200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141332,7 +141421,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS29",
     "title": "San Antonio wins by over 28.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "61407.96",
+    "volume_24h_fp": "28398.80",
     "volume_fp": "61411.96",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141362,9 +141451,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "8503.46",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0500",
-    "previous_yes_ask_dollars": "0.0700",
-    "previous_yes_bid_dollars": "0.0600",
+    "previous_price_dollars": "0.0300",
+    "previous_yes_ask_dollars": "0.0600",
+    "previous_yes_bid_dollars": "0.0300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141385,7 +141474,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS27",
     "title": "San Antonio wins by over 26.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "66346.32",
+    "volume_24h_fp": "34310.15",
     "volume_fp": "66371.32",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141415,9 +141504,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "13009.35",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0800",
-    "previous_yes_ask_dollars": "0.0900",
-    "previous_yes_bid_dollars": "0.0700",
+    "previous_price_dollars": "0.0600",
+    "previous_yes_ask_dollars": "0.0600",
+    "previous_yes_bid_dollars": "0.0400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141438,7 +141527,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS25",
     "title": "San Antonio wins by over 24.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "74109.97",
+    "volume_24h_fp": "45830.20",
     "volume_fp": "74122.97",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141468,9 +141557,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11121.76",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0900",
-    "previous_yes_ask_dollars": "0.1100",
-    "previous_yes_bid_dollars": "0.1000",
+    "previous_price_dollars": "0.0700",
+    "previous_yes_ask_dollars": "0.0900",
+    "previous_yes_bid_dollars": "0.0700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141491,7 +141580,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS23",
     "title": "San Antonio wins by over 22.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "64646.01",
+    "volume_24h_fp": "33725.67",
     "volume_fp": "64673.01",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141521,9 +141610,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9866.33",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.1400",
-    "previous_yes_bid_dollars": "0.1200",
+    "previous_price_dollars": "0.1100",
+    "previous_yes_ask_dollars": "0.1100",
+    "previous_yes_bid_dollars": "0.0900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141544,7 +141633,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS21",
     "title": "San Antonio wins by over 20.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "59060.56",
+    "volume_24h_fp": "29153.85",
     "volume_fp": "59060.56",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141574,9 +141663,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11679.01",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.6500",
-    "previous_yes_ask_dollars": "0.6600",
-    "previous_yes_bid_dollars": "0.6400",
+    "previous_price_dollars": "0.5700",
+    "previous_yes_ask_dollars": "0.5900",
+    "previous_yes_bid_dollars": "0.5700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141597,7 +141686,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS2",
     "title": "San Antonio wins by over 1.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68924.82",
+    "volume_24h_fp": "39451.84",
     "volume_fp": "68954.82",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141627,9 +141716,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11134.84",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.1600",
-    "previous_yes_ask_dollars": "0.1600",
-    "previous_yes_bid_dollars": "0.1500",
+    "previous_price_dollars": "0.1400",
+    "previous_yes_ask_dollars": "0.1400",
+    "previous_yes_bid_dollars": "0.1300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141650,7 +141739,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS19",
     "title": "San Antonio wins by over 18.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "75082.52",
+    "volume_24h_fp": "45765.83",
     "volume_fp": "75096.52",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141680,9 +141769,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9036.62",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.1800",
-    "previous_yes_ask_dollars": "0.2000",
-    "previous_yes_bid_dollars": "0.1900",
+    "previous_price_dollars": "0.1700",
+    "previous_yes_ask_dollars": "0.1700",
+    "previous_yes_bid_dollars": "0.1600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141703,7 +141792,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS17",
     "title": "San Antonio wins by over 16.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "72826.02",
+    "volume_24h_fp": "43493.33",
     "volume_fp": "72835.02",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141733,9 +141822,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "12530.55",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.2400",
-    "previous_yes_ask_dollars": "0.2500",
-    "previous_yes_bid_dollars": "0.2300",
+    "previous_price_dollars": "0.2100",
+    "previous_yes_ask_dollars": "0.2200",
+    "previous_yes_bid_dollars": "0.2100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141756,7 +141845,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS15",
     "title": "San Antonio wins by over 14.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "69514.97",
+    "volume_24h_fp": "41731.87",
     "volume_fp": "69516.97",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141786,9 +141875,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11905.46",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.2900",
-    "previous_yes_ask_dollars": "0.3000",
-    "previous_yes_bid_dollars": "0.2800",
+    "previous_price_dollars": "0.2500",
+    "previous_yes_ask_dollars": "0.2600",
+    "previous_yes_bid_dollars": "0.2500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141809,7 +141898,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS13",
     "title": "San Antonio wins by over 12.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "69576.04",
+    "volume_24h_fp": "43597.85",
     "volume_fp": "69592.04",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141839,9 +141928,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11901.07",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.3600",
-    "previous_yes_bid_dollars": "0.3400",
+    "previous_price_dollars": "0.3100",
+    "previous_yes_ask_dollars": "0.3100",
+    "previous_yes_bid_dollars": "0.3000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141862,7 +141951,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS11",
     "title": "San Antonio wins by over 10.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "66861.17",
+    "volume_24h_fp": "37514.79",
     "volume_fp": "66861.17",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141892,9 +141981,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9872.81",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.3900",
-    "previous_yes_bid_dollars": "0.3800",
+    "previous_price_dollars": "0.3300",
+    "previous_yes_ask_dollars": "0.3400",
+    "previous_yes_bid_dollars": "0.3300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141915,7 +142004,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-SAS10",
     "title": "San Antonio wins by over 9.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68006.58",
+    "volume_24h_fp": "38809.10",
     "volume_fp": "68006.58",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141945,9 +142034,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11462.24",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.1800",
-    "previous_yes_bid_dollars": "0.1600",
+    "previous_price_dollars": "0.1900",
+    "previous_yes_ask_dollars": "0.2100",
+    "previous_yes_bid_dollars": "0.1900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141968,7 +142057,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE8",
     "title": "Cleveland wins by over 7.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "70461.72",
+    "volume_24h_fp": "42049.43",
     "volume_fp": "70461.72",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141998,9 +142087,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9382.73",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.2100",
-    "previous_yes_ask_dollars": "0.2200",
-    "previous_yes_bid_dollars": "0.2000",
+    "previous_price_dollars": "0.2500",
+    "previous_yes_ask_dollars": "0.2600",
+    "previous_yes_bid_dollars": "0.2500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142021,7 +142110,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE6",
     "title": "Cleveland wins by over 5.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "66447.63",
+    "volume_24h_fp": "37367.02",
     "volume_fp": "66462.63",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142051,9 +142140,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "7178.42",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.2700",
-    "previous_yes_ask_dollars": "0.2800",
-    "previous_yes_bid_dollars": "0.2500",
+    "previous_price_dollars": "0.3000",
+    "previous_yes_ask_dollars": "0.3200",
+    "previous_yes_bid_dollars": "0.3000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142074,7 +142163,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE4",
     "title": "Cleveland wins by over 3.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68599.79",
+    "volume_24h_fp": "38976.21",
     "volume_fp": "68605.79",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142104,9 +142193,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "8875.14",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.3200",
-    "previous_yes_ask_dollars": "0.2900",
-    "previous_yes_bid_dollars": "0.2700",
+    "previous_price_dollars": "0.3300",
+    "previous_yes_ask_dollars": "0.3300",
+    "previous_yes_bid_dollars": "0.3200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142127,7 +142216,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE3",
     "title": "Cleveland wins by over 2.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "68597.25",
+    "volume_24h_fp": "40781.64",
     "volume_fp": "68603.25",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142157,8 +142246,8 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "14477.09",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0200",
-    "previous_yes_ask_dollars": "0.0300",
+    "previous_price_dollars": "0.0500",
+    "previous_yes_ask_dollars": "0.0500",
     "previous_yes_bid_dollars": "0.0100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -142180,7 +142269,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE24",
     "title": "Cleveland wins by over 23.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "72293.29",
+    "volume_24h_fp": "40122.43",
     "volume_fp": "72304.29",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142210,8 +142299,8 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "12114.33",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.0300",
+    "previous_price_dollars": "0.0400",
+    "previous_yes_ask_dollars": "0.0400",
     "previous_yes_bid_dollars": "0.0200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -142233,7 +142322,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE22",
     "title": "Cleveland wins by over 21.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "73310.93",
+    "volume_24h_fp": "40578.08",
     "volume_fp": "73310.93",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142264,8 +142353,8 @@
     "open_interest_fp": "11539.77",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0300",
-    "previous_yes_ask_dollars": "0.0400",
-    "previous_yes_bid_dollars": "0.0200",
+    "previous_yes_ask_dollars": "0.0500",
+    "previous_yes_bid_dollars": "0.0300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142286,7 +142375,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE20",
     "title": "Cleveland wins by over 19.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "71072.50",
+    "volume_24h_fp": "44524.84",
     "volume_fp": "71087.50",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142316,9 +142405,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9723.79",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.3400",
-    "previous_yes_ask_dollars": "0.3200",
-    "previous_yes_bid_dollars": "0.3000",
+    "previous_price_dollars": "0.3500",
+    "previous_yes_ask_dollars": "0.3600",
+    "previous_yes_bid_dollars": "0.3500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142339,7 +142428,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE2",
     "title": "Cleveland wins by over 1.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "69190.92",
+    "volume_24h_fp": "40405.73",
     "volume_fp": "69265.54",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142369,9 +142458,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "10363.42",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0400",
-    "previous_yes_ask_dollars": "0.0500",
-    "previous_yes_bid_dollars": "0.0300",
+    "previous_price_dollars": "0.0700",
+    "previous_yes_ask_dollars": "0.0700",
+    "previous_yes_bid_dollars": "0.0500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142392,7 +142481,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE18",
     "title": "Cleveland wins by over 17.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "79320.56",
+    "volume_24h_fp": "48118.68",
     "volume_fp": "79342.56",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142422,7 +142511,7 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "14601.66",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.0600",
+    "previous_price_dollars": "0.0500",
     "previous_yes_ask_dollars": "0.0700",
     "previous_yes_bid_dollars": "0.0500",
     "price_level_structure": "linear_cent",
@@ -142445,7 +142534,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE16",
     "title": "Cleveland wins by over 15.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "74133.30",
+    "volume_24h_fp": "43040.46",
     "volume_fp": "74134.30",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142476,8 +142565,8 @@
     "open_interest_fp": "12796.54",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0900",
-    "previous_yes_ask_dollars": "0.0900",
-    "previous_yes_bid_dollars": "0.0700",
+    "previous_yes_ask_dollars": "0.1100",
+    "previous_yes_bid_dollars": "0.0900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142498,7 +142587,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE14",
     "title": "Cleveland wins by over 13.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "72969.97",
+    "volume_24h_fp": "42329.86",
     "volume_fp": "72985.97",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142528,9 +142617,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11464.36",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.1000",
-    "previous_yes_ask_dollars": "0.1100",
-    "previous_yes_bid_dollars": "0.0900",
+    "previous_price_dollars": "0.1400",
+    "previous_yes_ask_dollars": "0.1400",
+    "previous_yes_bid_dollars": "0.1200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142551,7 +142640,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE12",
     "title": "Cleveland wins by over 11.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "72420.45",
+    "volume_24h_fp": "42661.42",
     "volume_fp": "72422.45",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142581,9 +142670,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "8440.26",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.1300",
-    "previous_yes_ask_dollars": "0.1400",
-    "previous_yes_bid_dollars": "0.1200",
+    "previous_price_dollars": "0.1700",
+    "previous_yes_ask_dollars": "0.1700",
+    "previous_yes_bid_dollars": "0.1500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142604,7 +142693,7 @@
     "ticker": "KXNBASPREAD-26DEC15SASCLE-CLE10",
     "title": "Cleveland wins by over 9.5 points",
     "updated_time": "2026-12-16T04:31:25.125063Z",
-    "volume_24h_fp": "71268.68",
+    "volume_24h_fp": "41566.19",
     "volume_fp": "71274.68",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -404634,7 +404723,7 @@
     "open_interest_fp": "11338.18",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.1700",
-    "previous_yes_ask_dollars": "0.1700",
+    "previous_yes_ask_dollars": "0.1800",
     "previous_yes_bid_dollars": "0.1600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -404734,7 +404823,7 @@
     "open_interest_fp": "11447.49",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.2300",
-    "previous_yes_ask_dollars": "0.2300",
+    "previous_yes_ask_dollars": "0.2400",
     "previous_yes_bid_dollars": "0.2200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -404784,8 +404873,8 @@
     "open_interest_fp": "11389.36",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.2100",
-    "previous_yes_ask_dollars": "0.2600",
-    "previous_yes_bid_dollars": "0.2500",
+    "previous_yes_ask_dollars": "0.2700",
+    "previous_yes_bid_dollars": "0.2600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -404934,8 +405023,8 @@
     "open_interest_fp": "10716.51",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.3800",
-    "previous_yes_bid_dollars": "0.3600",
+    "previous_yes_ask_dollars": "0.3900",
+    "previous_yes_bid_dollars": "0.3700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405083,9 +405172,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9469.07",
     "open_time": "2026-12-15T04:06:03Z",
-    "previous_price_dollars": "0.5200",
-    "previous_yes_ask_dollars": "0.5100",
-    "previous_yes_bid_dollars": "0.5000",
+    "previous_price_dollars": "0.5000",
+    "previous_yes_ask_dollars": "0.5200",
+    "previous_yes_bid_dollars": "0.5100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405106,7 +405195,7 @@
     "ticker": "KXNBATOTAL-26DEC15DENPOR-235",
     "title": "Full Game: Over 234.5 points scored",
     "updated_time": "2026-12-16T07:54:57.789302Z",
-    "volume_24h_fp": "72894.90",
+    "volume_24h_fp": "72846.90",
     "volume_fp": "72995.23",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -405135,7 +405224,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.5600",
     "previous_yes_ask_dollars": "0.5700",
-    "previous_yes_bid_dollars": "0.5500",
+    "previous_yes_bid_dollars": "0.5600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405183,7 +405272,7 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "11120.14",
     "open_time": "2026-12-15T04:06:03Z",
-    "previous_price_dollars": "0.6000",
+    "previous_price_dollars": "0.6200",
     "previous_yes_ask_dollars": "0.6200",
     "previous_yes_bid_dollars": "0.6000",
     "price_level_structure": "linear_cent",
@@ -405206,7 +405295,7 @@
     "ticker": "KXNBATOTAL-26DEC15DENPOR-231",
     "title": "Full Game: Over 230.5 points scored",
     "updated_time": "2026-12-16T07:54:57.789302Z",
-    "volume_24h_fp": "71121.72",
+    "volume_24h_fp": "71114.72",
     "volume_fp": "71213.62",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -405285,7 +405374,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.6900",
     "previous_yes_ask_dollars": "0.7000",
-    "previous_yes_bid_dollars": "0.6800",
+    "previous_yes_bid_dollars": "0.6900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405335,7 +405424,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.7300",
     "previous_yes_ask_dollars": "0.7400",
-    "previous_yes_bid_dollars": "0.7200",
+    "previous_yes_bid_dollars": "0.7300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405384,7 +405473,7 @@
     "open_interest_fp": "9765.05",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.7600",
-    "previous_yes_ask_dollars": "0.7700",
+    "previous_yes_ask_dollars": "0.7800",
     "previous_yes_bid_dollars": "0.7600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -405534,8 +405623,8 @@
     "open_interest_fp": "8401.39",
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.8100",
-    "previous_yes_ask_dollars": "0.8800",
-    "previous_yes_bid_dollars": "0.8700",
+    "previous_yes_ask_dollars": "0.8900",
+    "previous_yes_bid_dollars": "0.8800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405585,7 +405674,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.8800",
     "previous_yes_ask_dollars": "0.9000",
-    "previous_yes_bid_dollars": "0.8800",
+    "previous_yes_bid_dollars": "0.8900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405735,7 +405824,7 @@
     "open_time": "2026-12-15T04:06:03Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.9500",
-    "previous_yes_bid_dollars": "0.9300",
+    "previous_yes_bid_dollars": "0.9400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406134,8 +406223,8 @@
     "open_interest_fp": "7432.09",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0500",
-    "previous_yes_ask_dollars": "0.0400",
-    "previous_yes_bid_dollars": "0.0300",
+    "previous_yes_ask_dollars": "0.0500",
+    "previous_yes_bid_dollars": "0.0400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406234,8 +406323,8 @@
     "open_interest_fp": "8217.06",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0800",
-    "previous_yes_ask_dollars": "0.0600",
-    "previous_yes_bid_dollars": "0.0500",
+    "previous_yes_ask_dollars": "0.0700",
+    "previous_yes_bid_dollars": "0.0400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406285,7 +406374,7 @@
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0700",
     "previous_yes_ask_dollars": "0.0800",
-    "previous_yes_bid_dollars": "0.0700",
+    "previous_yes_bid_dollars": "0.0600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406334,7 +406423,7 @@
     "open_interest_fp": "8215.45",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.1100",
-    "previous_yes_ask_dollars": "0.0900",
+    "previous_yes_ask_dollars": "0.1000",
     "previous_yes_bid_dollars": "0.0800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -406534,8 +406623,8 @@
     "open_interest_fp": "6639.21",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.2100",
-    "previous_yes_ask_dollars": "0.1900",
-    "previous_yes_bid_dollars": "0.1800",
+    "previous_yes_ask_dollars": "0.1800",
+    "previous_yes_bid_dollars": "0.1700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406584,8 +406673,8 @@
     "open_interest_fp": "5833.42",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.2400",
-    "previous_yes_ask_dollars": "0.2200",
-    "previous_yes_bid_dollars": "0.2100",
+    "previous_yes_ask_dollars": "0.2100",
+    "previous_yes_bid_dollars": "0.1900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406634,8 +406723,8 @@
     "open_interest_fp": "7448.41",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.2800",
-    "previous_yes_ask_dollars": "0.2500",
-    "previous_yes_bid_dollars": "0.2400",
+    "previous_yes_ask_dollars": "0.2400",
+    "previous_yes_bid_dollars": "0.2200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406684,8 +406773,8 @@
     "open_interest_fp": "6932.09",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.2800",
-    "previous_yes_ask_dollars": "0.2900",
-    "previous_yes_bid_dollars": "0.2800",
+    "previous_yes_ask_dollars": "0.2800",
+    "previous_yes_bid_dollars": "0.2600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406734,7 +406823,7 @@
     "open_interest_fp": "6072.76",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.3600",
-    "previous_yes_ask_dollars": "0.3200",
+    "previous_yes_ask_dollars": "0.3100",
     "previous_yes_bid_dollars": "0.3000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -406784,8 +406873,8 @@
     "open_interest_fp": "7481.92",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.3600",
-    "previous_yes_bid_dollars": "0.3400",
+    "previous_yes_ask_dollars": "0.3500",
+    "previous_yes_bid_dollars": "0.3300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406834,8 +406923,8 @@
     "open_interest_fp": "6863.42",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.4000",
-    "previous_yes_bid_dollars": "0.3900",
+    "previous_yes_ask_dollars": "0.3900",
+    "previous_yes_bid_dollars": "0.3700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406883,7 +406972,7 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "9199.82",
     "open_time": "2026-12-15T03:06:12Z",
-    "previous_price_dollars": "0.4900",
+    "previous_price_dollars": "0.4500",
     "previous_yes_ask_dollars": "0.4600",
     "previous_yes_bid_dollars": "0.4500",
     "price_level_structure": "linear_cent",
@@ -406906,7 +406995,7 @@
     "ticker": "KXNBATOTAL-26DEC15SASCLE-226",
     "title": "Full Game: Over 225.5 points scored",
     "updated_time": "2026-12-16T04:31:25.125085Z",
-    "volume_24h_fp": "34613.57",
+    "volume_24h_fp": "34519.29",
     "volume_fp": "35230.04",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -406934,7 +407023,7 @@
     "open_interest_fp": "6761.16",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.4800",
-    "previous_yes_ask_dollars": "0.5000",
+    "previous_yes_ask_dollars": "0.4900",
     "previous_yes_bid_dollars": "0.4800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -407034,8 +407123,8 @@
     "open_interest_fp": "7810.13",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.6100",
-    "previous_yes_ask_dollars": "0.6000",
-    "previous_yes_bid_dollars": "0.5900",
+    "previous_yes_ask_dollars": "0.5800",
+    "previous_yes_bid_dollars": "0.5600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407084,7 +407173,7 @@
     "open_interest_fp": "7606.96",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.6300",
-    "previous_yes_ask_dollars": "0.6400",
+    "previous_yes_ask_dollars": "0.6300",
     "previous_yes_bid_dollars": "0.6200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -407134,8 +407223,8 @@
     "open_interest_fp": "8626.60",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.6900",
-    "previous_yes_bid_dollars": "0.6700",
+    "previous_yes_ask_dollars": "0.6700",
+    "previous_yes_bid_dollars": "0.6600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407185,7 +407274,7 @@
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.7600",
     "previous_yes_ask_dollars": "0.7200",
-    "previous_yes_bid_dollars": "0.7100",
+    "previous_yes_bid_dollars": "0.7000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407234,8 +407323,8 @@
     "open_interest_fp": "8553.56",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.7900",
-    "previous_yes_ask_dollars": "0.7600",
-    "previous_yes_bid_dollars": "0.7500",
+    "previous_yes_ask_dollars": "0.7500",
+    "previous_yes_bid_dollars": "0.7400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407284,8 +407373,8 @@
     "open_interest_fp": "6558.55",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.8300",
-    "previous_yes_ask_dollars": "0.8000",
-    "previous_yes_bid_dollars": "0.7900",
+    "previous_yes_ask_dollars": "0.7900",
+    "previous_yes_bid_dollars": "0.7800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407334,8 +407423,8 @@
     "open_interest_fp": "4557.99",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.8300",
-    "previous_yes_bid_dollars": "0.8200",
+    "previous_yes_ask_dollars": "0.8200",
+    "previous_yes_bid_dollars": "0.8000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407384,8 +407473,8 @@
     "open_interest_fp": "5023.27",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.8600",
-    "previous_yes_ask_dollars": "0.8700",
-    "previous_yes_bid_dollars": "0.8600",
+    "previous_yes_ask_dollars": "0.8500",
+    "previous_yes_bid_dollars": "0.8400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407434,8 +407523,8 @@
     "open_interest_fp": "5802.26",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.8800",
-    "previous_yes_ask_dollars": "0.8900",
-    "previous_yes_bid_dollars": "0.8800",
+    "previous_yes_ask_dollars": "0.8800",
+    "previous_yes_bid_dollars": "0.8600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407484,8 +407573,8 @@
     "open_interest_fp": "5123.81",
     "open_time": "2026-12-15T03:06:12Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.9100",
-    "previous_yes_bid_dollars": "0.9000",
+    "previous_yes_ask_dollars": "0.9000",
+    "previous_yes_bid_dollars": "0.8800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -654495,6 +654584,156 @@
     "yes_bid_dollars": "0.0000",
     "yes_bid_size_fp": "0.00",
     "yes_sub_title": "Before Jan 1, 2030"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-03-01T04:59:00Z",
+    "created_time": "2026-12-17T00:08:14.52873Z",
+    "custom_strike": {
+     "demo strike": "demo strike"
+    },
+    "early_close_condition": "This market may close and expire early upon a qualifying official NBA franchise award to Las Vegas.",
+    "event_ticker": "KXNBACITYEXPAND-01JAN30",
+    "exchange_index": 3,
+    "expected_expiration_time": "2027-03-08T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2027-03-08T15:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "1.0000",
+    "no_sub_title": "Before Mar 1, 2027",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-17T00:36:30Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the National Basketball Association (NBA) officially announces the award of an expansion team franchise to Las Vegas after issuance and before March 1, 2027, the market resolves to Yes.",
+    "rules_secondary": "An official NBA expansion franchise award specifically naming Las Vegas or its metropolitan area is required, with formal approval by the NBA Board of Governors. The award must occur after market issuance and before the specified date, interpreted as 12:00 AM ET. Future play may begin after that date. Unofficial reporting, preliminary negotiations, selection as a prospective expansion market, stadium approval alone, and conditional awards with unresolved conditions at the deadline do not qualify. Merely choosing a preferred bidder does not qualify without the required franchise award and approval. An award announced before issuance does not count.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the National Basketball Association. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "status": "active",
+    "strike_type": "custom",
+    "ticker": "KXNBACITYEXPAND-01JAN30-01MAR27",
+    "title": "Pro Basketball expansion awarded before Mar 1, 2027?",
+    "updated_time": "2026-12-17T00:36:30.979589Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before Mar 1, 2027"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-07-01T03:59:00Z",
+    "created_time": "2026-12-17T00:08:14.52873Z",
+    "custom_strike": {
+     "demo strike": "demo strike"
+    },
+    "early_close_condition": "This market may close and expire early upon a qualifying official NBA franchise award to Las Vegas.",
+    "event_ticker": "KXNBACITYEXPAND-01JAN30",
+    "exchange_index": 3,
+    "expected_expiration_time": "2027-07-08T14:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2027-07-08T14:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "1.0000",
+    "no_sub_title": "Before Jul 1, 2027",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-17T00:36:30Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the National Basketball Association (NBA) officially announces the award of an expansion team franchise to Las Vegas after issuance and before July 1, 2027, the market resolves to Yes.",
+    "rules_secondary": "An official NBA expansion franchise award specifically naming Las Vegas or its metropolitan area is required, with formal approval by the NBA Board of Governors. The award must occur after market issuance and before the specified date, interpreted as 12:00 AM ET. Future play may begin after that date. Unofficial reporting, preliminary negotiations, selection as a prospective expansion market, stadium approval alone, and conditional awards with unresolved conditions at the deadline do not qualify. Merely choosing a preferred bidder does not qualify without the required franchise award and approval. An award announced before issuance does not count.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the National Basketball Association. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "status": "active",
+    "strike_type": "custom",
+    "ticker": "KXNBACITYEXPAND-01JAN30-01JUL27",
+    "title": "Pro Basketball expansion awarded before Jul 1, 2027?",
+    "updated_time": "2026-12-17T00:36:30.979589Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before Jul 1, 2027"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-09-01T03:59:00Z",
+    "created_time": "2026-12-17T00:08:14.52873Z",
+    "custom_strike": {
+     "demo strike": "demo strike"
+    },
+    "early_close_condition": "This market may close and expire early upon a qualifying official NBA franchise award to Las Vegas.",
+    "event_ticker": "KXNBACITYEXPAND-01JAN30",
+    "exchange_index": 3,
+    "expected_expiration_time": "2027-09-08T14:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2027-09-08T14:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "1.0000",
+    "no_sub_title": "Before Sep 1, 2027",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-17T00:36:30Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the National Basketball Association (NBA) officially announces the award of an expansion team franchise to Las Vegas after issuance and before September 1, 2027, the market resolves to Yes.",
+    "rules_secondary": "An official NBA expansion franchise award specifically naming Las Vegas or its metropolitan area is required, with formal approval by the NBA Board of Governors. The award must occur after market issuance and before the specified date, interpreted as 12:00 AM ET. Future play may begin after that date. Unofficial reporting, preliminary negotiations, selection as a prospective expansion market, stadium approval alone, and conditional awards with unresolved conditions at the deadline do not qualify. Merely choosing a preferred bidder does not qualify without the required franchise award and approval. An award announced before issuance does not count.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the National Basketball Association. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "status": "active",
+    "strike_type": "custom",
+    "ticker": "KXNBACITYEXPAND-01JAN30-01SEP27",
+    "title": "Pro Basketball expansion awarded before Sep 1, 2027?",
+    "updated_time": "2026-12-17T00:36:30.979589Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Before Sep 1, 2027"
    },
    {
     "can_close_early": true,

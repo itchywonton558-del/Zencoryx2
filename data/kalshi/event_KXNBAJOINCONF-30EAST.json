@@ -1,0 +1,202 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAJOINCONF-30EAST",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-17T00:52:30Z",
+  "elapsed_ms": 55,
+  "response_sha256": "1eafa5900aaeb087e2a4888019e9cbe2ba4526a53328cdbd65ddbcec564bc703",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "",
+   "event_ticker": "KXNBAJOINCONF-30EAST",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-16T23:07:59.193909Z",
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Franchise Expansion"
+   },
+   "series_ticker": "KXNBAJOINCONF",
+   "settlement_sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    },
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "Sports Illustrated",
+     "url": "https://www.si.com"
+    },
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com"
+    },
+    {
+     "name": "The Athletic",
+     "url": "https://theathletic.com"
+    }
+   ],
+   "sub_title": "Eastern Conference (2029-30)",
+   "title": "Which teams will join the Eastern Conference before the 2029-30 season?"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2030-01-08T15:00:00Z",
+    "created_time": "2026-12-16T23:07:59.183833Z",
+    "custom_strike": {
+     "basketball_team": "1cfe70b8-4dfc-47dc-acca-b68d4a725972"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXNBAJOINCONF-30EAST",
+    "exchange_index": 0,
+    "expected_expiration_time": "2030-01-01T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2030-01-08T15:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "1.0000",
+    "no_sub_title": "MEM Grizzlies",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-16T23:36:18Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Memphis Pro Basketball team joins the Eastern Conference before the 2029-30 regular season, then the market resolves to Yes.",
+    "rules_secondary": "If the Memphis Pro Basketball team publicly announces or formally agrees to join the Eastern Conference before the 2029-30 regular season, the market will resolve to Yes regardless of whether the effective date of the change occurs outside the specified time period. The deadline for joining the Eastern Conference is based on the time of the first game of the 2029-30 regular season.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAJOINCONF-30EAST-MEM",
+    "title": "Memphis to join the Eastern Conference",
+    "updated_time": "2026-12-16T23:36:18.564919Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "MEM Grizzlies"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2030-01-08T15:00:00Z",
+    "created_time": "2026-12-16T23:07:59.183833Z",
+    "custom_strike": {
+     "basketball_team": "d3c8c2ac-c4a0-4d67-8b16-53cb91118dfc"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXNBAJOINCONF-30EAST",
+    "exchange_index": 0,
+    "expected_expiration_time": "2030-01-01T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2030-01-08T15:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.9900",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "NOLA Pelicans",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-16T23:36:18Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the New Orleans Pro Basketball team joins the Eastern Conference before the 2029-30 regular season, then the market resolves to Yes.",
+    "rules_secondary": "If the New Orleans Pro Basketball team publicly announces or formally agrees to join the Eastern Conference before the 2029-30 regular season, the market will resolve to Yes regardless of whether the effective date of the change occurs outside the specified time period. The deadline for joining the Eastern Conference is based on the time of the first game of the 2029-30 regular season.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAJOINCONF-30EAST-NOP",
+    "title": "New Orleans to join the Eastern Conference",
+    "updated_time": "2026-12-16T23:36:18.564919Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0100",
+    "yes_bid_size_fp": "5.00",
+    "yes_sub_title": "NOLA Pelicans"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2030-01-08T15:00:00Z",
+    "created_time": "2026-12-16T23:07:59.183833Z",
+    "custom_strike": {
+     "basketball_team": "29e3c04e-fadb-4006-be20-cbb8c159ce0e"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXNBAJOINCONF-30EAST",
+    "exchange_index": 0,
+    "expected_expiration_time": "2030-01-01T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2030-01-08T15:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "1.0000",
+    "no_sub_title": "MIN Timberwolves",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-16T23:36:18Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Minnesota Pro Basketball team joins the Eastern Conference before the 2029-30 regular season, then the market resolves to Yes.",
+    "rules_secondary": "If the Minnesota Pro Basketball team publicly announces or formally agrees to join the Eastern Conference before the 2029-30 regular season, the market will resolve to Yes regardless of whether the effective date of the change occurs outside the specified time period. The deadline for joining the Eastern Conference is based on the time of the first game of the 2029-30 regular season.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAJOINCONF-30EAST-MIN",
+    "title": "Minnesota to join the Eastern Conference",
+    "updated_time": "2026-12-16T23:36:18.564919Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "MIN Timberwolves"
+   }
+  ]
+ }
+}
