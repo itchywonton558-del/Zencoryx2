@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T01:18:31Z",
+ "updated_at": "2026-12-17T01:24:46Z",
  "mode": "kalshi-demo-live",
  "trades": [
   {
@@ -72,7 +72,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:05:40Z",
-   "status": "order_placed",
+   "status": "pending_settlement",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-702a07eca229",
    "event_ticker": "KXNBAGAME-26DEC16GSWIND",
@@ -95,7 +95,10 @@
    },
    "order_placed_at": "2026-12-17T01:05:40Z",
    "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
-   "order_sha256": "c0c094fe008f108ff11dd64cd0dbb319ed55b11f4e7694d6fe217967abe1e303"
+   "order_sha256": "c0c094fe008f108ff11dd64cd0dbb319ed55b11f4e7694d6fe217967abe1e303",
+   "fill_count": 10.0,
+   "fill_yes_cost": 0.9,
+   "actual_fees": 0.0
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
