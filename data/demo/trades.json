@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T05:25:48Z",
+ "updated_at": "2026-12-17T05:31:43Z",
  "mode": "kalshi-demo-live",
  "trades": [
   {
@@ -1785,7 +1785,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T05:14:22Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-6efc05722c4c",
    "event_ticker": "KXNBAGAME-26DEC16LALMIN",
@@ -1813,7 +1813,13 @@
    "order_sha256": "3a0c165b92e3325aa21a98c7176e4f7d395f8e9179e6404be9deea2e4c89e787",
    "fill_count": 10.0,
    "fill_yes_cost": 9.4,
-   "actual_fees": 0.0395
+   "actual_fees": 0.0395,
+   "won": false,
+   "settlement_result": "yes",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.6395,
+   "pnl_cents": -64,
+   "settled_at": "2026-12-17T05:31:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -1834,7 +1840,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-MIN",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T05:14:22Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-a38cbe17cfa9",
    "event_ticker": "KXNBAGAME-26DEC16LALMIN",
@@ -1862,7 +1868,13 @@
    "order_sha256": "ae01822aadfe42e65274ac95bf475729ad367e45ce4b2cc8f22a72b94026887f",
    "fill_count": 10.0,
    "fill_yes_cost": 0.5,
-   "actual_fees": 0.0333
+   "actual_fees": 0.0333,
+   "won": false,
+   "settlement_result": "no",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.5333,
+   "pnl_cents": -53,
+   "settled_at": "2026-12-17T05:31:43Z"
   }
  ]
 }

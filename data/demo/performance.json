@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T05:25:48Z",
+ "generated_at": "2026-12-17T05:31:43Z",
  "mode": "kalshi-demo-live (real demo-account orders, play money)",
  "tested_family": [
   "SK1_JUMP_FADE",
@@ -11,14 +11,14 @@
  "multiple_testing_note": "5 strategies are tested simultaneously (SK1-SK4 frozen in src/shadow_trader.py, H1b frozen in strategies/prereg/). Any publishable claim must survive the per-strategy gates AND this disclosed family size.",
  "z_definition": "z = sum(pnl + fees) / sqrt(sum(stake^2 * p * (1-p))) against the break-even null that the executable price is the true probability; formula published on demo/index.html.",
  "overall": {
-  "n": 26,
+  "n": 28,
   "wins": 0,
-  "losses": 26,
-  "stake_cents": 2425,
-  "fees": 0.9693,
-  "net_cents": -2398,
-  "roi": -0.9889,
-  "z": -7.079
+  "losses": 28,
+  "stake_cents": 2542,
+  "fees": 1.0421,
+  "net_cents": -2515,
+  "roi": -0.9894,
+  "z": -7.403
  },
  "by_strategy": {
   "SK1_JUMP_FADE": {
@@ -46,38 +46,38 @@
    "in_testing_family": true
   },
   "SK4_LONGSHOT_EXTREME": {
-   "n": 23,
+   "n": 25,
    "wins": 0,
-   "losses": 23,
-   "stake_cents": 1650,
-   "fees": 0.7571,
-   "net_cents": -1626,
-   "roi": -0.9855,
-   "z": -15.174,
+   "losses": 25,
+   "stake_cents": 1767,
+   "fees": 0.8299,
+   "net_cents": -1743,
+   "roi": -0.9864,
+   "z": -15.971,
    "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
    "in_testing_family": true
   }
  },
  "by_category": {
   "single": {
-   "n": 26,
+   "n": 28,
    "wins": 0,
-   "losses": 26,
-   "stake_cents": 2425,
-   "fees": 0.9693,
-   "net_cents": -2398,
-   "roi": -0.9889,
-   "z": -7.079
+   "losses": 28,
+   "stake_cents": 2542,
+   "fees": 1.0421,
+   "net_cents": -2515,
+   "roi": -0.9894,
+   "z": -7.403
   }
  },
- "open_picks": 12,
- "settled_picks": 26,
- "equity_series_points": 121,
+ "open_picks": 10,
+ "settled_picks": 28,
+ "equity_series_points": 122,
  "account": {
-  "balance": 4988.6225,
-  "portfolio_value": 8.5,
+  "balance": 4992.6225,
+  "portfolio_value": 3.43,
   "auth_ok": true,
-  "retrieved_at": "2026-12-17T05:25:47Z"
+  "retrieved_at": "2026-12-17T05:31:42Z"
  },
  "route": {
   "route": "v2",
@@ -100,17 +100,15 @@
   "error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
  },
  "ledger": {
-  "entries": 103,
+  "entries": 105,
   "chain_ok": true,
   "problems": []
  },
  "last_run": {
-  "at": "2026-12-17T05:25:47Z",
-  "tickers": 60,
-  "markets_ok": 60,
-  "signals": {
-   "SK4_LONGSHOT_EXTREME": 2
-  },
+  "at": "2026-12-17T05:31:41Z",
+  "tickers": 58,
+  "markets_ok": 58,
+  "signals": {},
   "route": "v2"
  },
  "flags": [
