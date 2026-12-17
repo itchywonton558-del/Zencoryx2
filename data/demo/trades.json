@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T02:18:46Z",
+ "updated_at": "2026-12-17T02:24:20Z",
  "mode": "kalshi-demo-live",
  "trades": [
   {
@@ -1091,7 +1091,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T02:18:38Z",
-   "status": "order_placed",
+   "status": "pending_settlement",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-32ca8732c813",
    "event_ticker": "KXNBAGAME-26DEC16SASTOR",
@@ -1114,7 +1114,10 @@
    },
    "order_placed_at": "2026-12-17T02:18:38Z",
    "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
-   "order_sha256": "6849f0efced5b4bdd19fe8af7f055289000e94ce3ef940dce55dbf22471b91bb"
+   "order_sha256": "6849f0efced5b4bdd19fe8af7f055289000e94ce3ef940dce55dbf22471b91bb",
+   "fill_count": 10.0,
+   "fill_yes_cost": 0.8,
+   "actual_fees": 0.0
   }
  ]
 }
