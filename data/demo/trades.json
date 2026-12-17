@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T01:24:46Z",
+ "updated_at": "2026-12-17T01:30:49Z",
  "mode": "kalshi-demo-live",
  "trades": [
   {
@@ -119,7 +119,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:05:41Z",
-   "status": "order_placed",
+   "status": "pending_settlement",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-76819b02d413",
    "event_ticker": "KXNBAGAME-26DEC16GSWIND",
@@ -142,7 +142,10 @@
    },
    "order_placed_at": "2026-12-17T01:05:41Z",
    "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
-   "order_sha256": "66facbcf0a17943db744e4439d806ffaba7502057ac5e748c15c7c28f433bd2d"
+   "order_sha256": "66facbcf0a17943db744e4439d806ffaba7502057ac5e748c15c7c28f433bd2d",
+   "fill_count": 10.0,
+   "fill_yes_cost": 9.1,
+   "actual_fees": 0.0
   }
  ]
 }
