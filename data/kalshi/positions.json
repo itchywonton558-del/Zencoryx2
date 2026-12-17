@@ -3,21 +3,29 @@
   "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions?limit=200",
   "method": "GET",
   "status": 200,
-  "retrieved_at": "2026-12-17T06:56:19Z",
-  "elapsed_ms": 26,
-  "response_sha256": "ef0193eacd4941ec792442ab793725b654f9698d48ef16efd13011c8b835f4eb",
+  "retrieved_at": "2026-12-17T10:30:46Z",
+  "elapsed_ms": 58,
+  "response_sha256": "087170fbcda96329d53ab2fde3aff815efa3566bc03bd62565b632667d0a2fe5",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
   "cursor": "",
   "event_positions": [
    {
-    "event_exposure_dollars": "1.020000",
+    "event_exposure_dollars": "5.100000",
     "event_ticker": "KXNBAGAME-26DEC18LALMIN",
     "fees_paid_dollars": "0.035000",
     "realized_pnl_dollars": "0.000000",
-    "total_cost_dollars": "1.020000",
-    "total_cost_shares_fp": "2.00"
+    "total_cost_dollars": "5.100000",
+    "total_cost_shares_fp": "10.00"
+   },
+   {
+    "event_exposure_dollars": "0.360000",
+    "event_ticker": "KXAAAGASW-26DEC21",
+    "fees_paid_dollars": "0.016200",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "0.360000",
+    "total_cost_shares_fp": "1.00"
    },
    {
     "event_exposure_dollars": "2.600000",
@@ -32,13 +40,24 @@
    {
     "exchange_index": 0,
     "fees_paid_dollars": "0.035000",
-    "last_updated_ts": "2026-12-17T02:44:00.250286Z",
-    "market_exposure_dollars": "1.020000",
+    "last_updated_ts": "2026-12-17T08:10:21.124916Z",
+    "market_exposure_dollars": "5.100000",
     "netting_enabled": false,
-    "position_fp": "2.00",
+    "position_fp": "10.00",
     "realized_pnl_dollars": "0.000000",
     "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
-    "total_traded_dollars": "1.020000"
+    "total_traded_dollars": "5.100000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.016200",
+    "last_updated_ts": "2026-12-17T07:14:08.970749Z",
+    "market_exposure_dollars": "0.360000",
+    "netting_enabled": false,
+    "position_fp": "-1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXAAAGASW-26DEC21-3.3400",
+    "total_traded_dollars": "0.360000"
    },
    {
     "exchange_index": 0,
