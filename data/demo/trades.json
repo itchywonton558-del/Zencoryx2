@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T02:12:19Z",
+ "updated_at": "2026-12-17T02:18:46Z",
  "mode": "kalshi-demo-live",
  "trades": [
   {
@@ -1022,6 +1022,99 @@
    "fill_count": 10.0,
    "fill_yes_cost": 1.0,
    "actual_fees": 0.063
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16SASTOR-SAS",
+   "side": "no",
+   "contracts": 10,
+   "entry_price": 0.08,
+   "fee_estimate": 0.0516,
+   "cost_cents": 85,
+   "model_prob": 0.11,
+   "ev_at_entry": 0.2484,
+   "signal_detail": {
+    "exec_price": 0.08,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.9,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T02:18:37Z",
+   "status": "pending_settlement",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-9f8dcdf4cdeb",
+   "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+   "market_title": "San Antonio wins",
+   "nba_game_id": "0022600374",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 501926.39,
+   "ledger_hash": "b087498263f5736b2251446cbe8ba7864cbeab9abf6590a5f4ac92147d039c0a",
+   "client_order_id": "DB8-9f8dcdf4cdeb",
+   "order_route": "v2",
+   "order_http_status": 201,
+   "order_id": "01a281cb-5848-7c20-86b4-e5b8d090b9d1",
+   "order_response": {
+    "average_fee_paid": "0.0051",
+    "average_fill_price": "0.9200",
+    "client_order_id": "DB8-9f8dcdf4cdeb",
+    "fill_count": "10.00",
+    "order_id": "01a281cb-5848-7c20-86b4-e5b8d090b9d1",
+    "remaining_count": "0.00",
+    "ts_ms": 1797473917863
+   },
+   "order_placed_at": "2026-12-17T02:18:37Z",
+   "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+   "order_sha256": "e2989d3b9c610b48e99b3bb7fddf276766ad8f779b43898448d3f83cb703261c",
+   "fill_count": 10.0,
+   "fill_yes_cost": 9.2,
+   "actual_fees": 0.0516
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16SASTOR-TOR",
+   "side": "yes",
+   "contracts": 10,
+   "entry_price": 0.08,
+   "fee_estimate": 0.0516,
+   "cost_cents": 85,
+   "model_prob": 0.11,
+   "ev_at_entry": 0.2484,
+   "signal_detail": {
+    "exec_price": 0.08,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.9,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T02:18:38Z",
+   "status": "order_placed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-32ca8732c813",
+   "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+   "market_title": "Toronto wins",
+   "nba_game_id": "0022600374",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 501926.39,
+   "ledger_hash": "dd41015ac5004090315279d2b6013ff831bb7c2c90eadf088d95fa74d0b2b1a4",
+   "client_order_id": "DB8-32ca8732c813",
+   "order_route": "v2",
+   "order_http_status": 201,
+   "order_id": "01a281cb-5c30-72b3-b26c-768c5094b709",
+   "order_response": {
+    "client_order_id": "DB8-32ca8732c813",
+    "fill_count": "0.00",
+    "order_id": "01a281cb-5c30-72b3-b26c-768c5094b709",
+    "remaining_count": "10.00",
+    "ts_ms": 1797473918333
+   },
+   "order_placed_at": "2026-12-17T02:18:38Z",
+   "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+   "order_sha256": "6849f0efced5b4bdd19fe8af7f055289000e94ce3ef940dce55dbf22471b91bb"
   }
  ]
 }
