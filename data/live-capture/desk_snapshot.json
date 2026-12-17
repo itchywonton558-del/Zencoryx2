@@ -1,11 +1,11 @@
 {
- "captured_at_utc": "2026-12-17T18:38:59+00:00",
+ "captured_at_utc": "2026-12-17T22:30:01+00:00",
  "note": "Produced by pipeline/live_capture.py in GitHub Actions from official endpoints. All values carry source_url + retrieved_at_utc.",
  "kpis": {
-  "kalshi_markets_open": 381,
+  "kalshi_markets_open": 695,
   "kalshi_markets_settled_in_capture": 7958,
   "kalshi_games_tracked": 86,
-  "price_observations": 1463,
+  "price_observations": 1549,
   "jumps_ge_10c": 20,
   "nba_games_today": 3,
   "nba_games_live_now": 0,
@@ -21,7 +21,7 @@
    "Available": 3
   },
   "injury_report_revision_et": "2026-12-16T01:30:00 ET",
-  "injury_report_retrieved_at_utc": "2026-12-17T18:38:59+00:00",
+  "injury_report_retrieved_at_utc": "2026-12-17T22:30:01+00:00",
   "kalshi_api_authenticated": false,
   "demo_orders_placed": 0
  },
@@ -40,7 +40,7 @@
   },
   "real_price_history": {
    "pass": true,
-   "detail": "1463 real observations across 86 game events"
+   "detail": "1549 real observations across 86 game events"
   },
   "authenticated_demo_account": {
    "pass": false,
@@ -58,45 +58,45 @@
    "event_ticker": "KXNBAGAME-26DEC18GSWTOR",
    "event_title": "Golden State vs Toronto",
    "contract": "Golden State",
-   "yes_bid": 0.5,
-   "yes_ask": 0.52,
-   "last_price": 0.51,
-   "volume": 230.66,
-   "open_interest": 165.66,
+   "yes_bid": 0.56,
+   "yes_ask": 0.58,
+   "last_price": 0.57,
+   "volume": 235.66,
+   "open_interest": 167.66,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.5,
-    "implied_yes_ask": 0.52,
+    "best_yes_bid": 0.56,
+    "implied_yes_ask": 0.58,
     "contracts_at_yes_touch": 429.26,
     "contracts_at_no_touch": 429.26,
     "yes_depth_within_5c": 1287.78,
-    "no_depth_within_5c": 1287.78,
+    "no_depth_within_5c": 1288.78,
     "yes_bids": [
      [
-      0.5,
+      0.56,
       429.26
      ],
      [
-      0.49,
+      0.55,
       429.26
      ],
      [
-      0.48,
+      0.54,
       429.26
      ]
     ],
     "no_bids": [
      [
-      0.48,
+      0.42,
       429.26
      ],
      [
-      0.47,
-      429.26
+      0.41,
+      430.26
      ],
      [
-      0.46,
+      0.4,
       429.26
      ]
     ]
@@ -108,45 +108,45 @@
    "event_ticker": "KXNBAGAME-26DEC18GSWTOR",
    "event_title": "Golden State vs Toronto",
    "contract": "Toronto",
-   "yes_bid": 0.48,
-   "yes_ask": 0.5,
-   "last_price": 0.51,
-   "volume": 16.0,
-   "open_interest": 14.0,
+   "yes_bid": 0.44,
+   "yes_ask": 0.45,
+   "last_price": 0.42,
+   "volume": 45.0,
+   "open_interest": 27.0,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.48,
-    "implied_yes_ask": 0.5,
+    "best_yes_bid": 0.44,
+    "implied_yes_ask": 0.45,
     "contracts_at_yes_touch": 701.55,
     "contracts_at_no_touch": 701.55,
     "yes_depth_within_5c": 2104.65,
     "no_depth_within_5c": 2104.65,
     "yes_bids": [
      [
-      0.48,
+      0.44,
       701.55
      ],
      [
-      0.47,
+      0.43,
       701.55
      ],
      [
-      0.46,
+      0.42,
       701.55
      ]
     ],
     "no_bids": [
      [
-      0.5,
+      0.55,
       701.55
      ],
      [
-      0.49,
+      0.54,
       701.55
      ],
      [
-      0.48,
+      0.53,
       701.55
      ]
     ]
@@ -158,25 +158,21 @@
    "event_ticker": "KXNBAGAME-26DEC18NYKWAS",
    "event_title": "New York vs Washington",
    "contract": "New York",
-   "yes_bid": 0.7,
-   "yes_ask": 0.72,
-   "last_price": 0.71,
-   "volume": 83.0,
-   "open_interest": 28.0,
+   "yes_bid": 0.69,
+   "yes_ask": 0.71,
+   "last_price": 0.7,
+   "volume": 85.0,
+   "open_interest": 29.0,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.7,
-    "implied_yes_ask": 0.72,
+    "best_yes_bid": 0.69,
+    "implied_yes_ask": 0.71,
     "contracts_at_yes_touch": 759.75,
-    "contracts_at_no_touch": 759.75,
+    "contracts_at_no_touch": 760.75,
     "yes_depth_within_5c": 2279.25,
-    "no_depth_within_5c": 2279.25,
+    "no_depth_within_5c": 2469.25,
     "yes_bids": [
-     [
-      0.7,
-      759.75
-     ],
      [
       0.69,
       759.75
@@ -184,9 +180,17 @@
      [
       0.68,
       759.75
+     ],
+     [
+      0.67,
+      759.75
      ]
     ],
     "no_bids": [
+     [
+      0.29,
+      760.75
+     ],
      [
       0.28,
       759.75
@@ -197,7 +201,7 @@
      ],
      [
       0.26,
-      759.75
+      189.0
      ]
     ]
    },
@@ -209,23 +213,23 @@
    "event_title": "New York vs Washington",
    "contract": "Washington",
    "yes_bid": 0.28,
-   "yes_ask": 0.29,
+   "yes_ask": 0.3,
    "last_price": 0.29,
-   "volume": 35.0,
-   "open_interest": 29.0,
+   "volume": 36.0,
+   "open_interest": 28.0,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
     "best_yes_bid": 0.28,
-    "implied_yes_ask": 0.29,
-    "contracts_at_yes_touch": 473.55,
-    "contracts_at_no_touch": 472.55,
-    "yes_depth_within_5c": 1420.65,
-    "no_depth_within_5c": 1419.65,
+    "implied_yes_ask": 0.3,
+    "contracts_at_yes_touch": 474.55,
+    "contracts_at_no_touch": 473.55,
+    "yes_depth_within_5c": 1421.65,
+    "no_depth_within_5c": 1420.65,
     "yes_bids": [
      [
       0.28,
-      473.55
+      474.55
      ],
      [
       0.27,
@@ -238,15 +242,15 @@
     ],
     "no_bids": [
      [
-      0.71,
-      472.55
-     ],
-     [
       0.7,
       473.55
      ],
      [
       0.69,
+      473.55
+     ],
+     [
+      0.68,
       473.55
      ]
     ]
@@ -258,25 +262,21 @@
    "event_ticker": "KXNBAGAME-26DEC18OKCCHA",
    "event_title": "Oklahoma City vs Charlotte",
    "contract": "Oklahoma City",
-   "yes_bid": 0.6,
-   "yes_ask": 0.61,
-   "last_price": 0.63,
-   "volume": 198.22,
-   "open_interest": 160.22,
+   "yes_bid": 0.59,
+   "yes_ask": 0.62,
+   "last_price": 0.6,
+   "volume": 199.22,
+   "open_interest": 161.22,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.6,
-    "implied_yes_ask": 0.61,
-    "contracts_at_yes_touch": 514.51,
-    "contracts_at_no_touch": 514.51,
+    "best_yes_bid": 0.59,
+    "implied_yes_ask": 0.62,
+    "contracts_at_yes_touch": 515.51,
+    "contracts_at_no_touch": 515.51,
     "yes_depth_within_5c": 1544.53,
     "no_depth_within_5c": 1544.53,
     "yes_bids": [
-     [
-      0.6,
-      514.51
-     ],
      [
       0.59,
       515.51
@@ -284,19 +284,23 @@
      [
       0.58,
       514.51
+     ],
+     [
+      0.57,
+      514.51
      ]
     ],
     "no_bids": [
-     [
-      0.39,
-      514.51
-     ],
      [
       0.38,
       515.51
      ],
      [
       0.37,
+      514.51
+     ],
+     [
+      0.36,
       514.51
      ],
      [
@@ -312,46 +316,46 @@
    "event_ticker": "KXNBAGAME-26DEC18OKCCHA",
    "event_title": "Oklahoma City vs Charlotte",
    "contract": "Charlotte",
-   "yes_bid": 0.38,
-   "yes_ask": 0.39,
-   "last_price": 0.36,
-   "volume": 4.0,
-   "open_interest": 2.0,
+   "yes_bid": 0.39,
+   "yes_ask": 0.41,
+   "last_price": 0.39,
+   "volume": 132.0,
+   "open_interest": 128.0,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.38,
-    "implied_yes_ask": 0.39,
-    "contracts_at_yes_touch": 418.08,
-    "contracts_at_no_touch": 418.08,
-    "yes_depth_within_5c": 1255.24,
+    "best_yes_bid": 0.39,
+    "implied_yes_ask": 0.41,
+    "contracts_at_yes_touch": 419.08,
+    "contracts_at_no_touch": 419.08,
+    "yes_depth_within_5c": 1256.24,
     "no_depth_within_5c": 1255.24,
     "yes_bids": [
      [
-      0.38,
-      418.08
-     ],
-     [
-      0.37,
+      0.39,
       419.08
      ],
      [
-      0.36,
+      0.38,
+      419.08
+     ],
+     [
+      0.37,
       418.08
      ]
     ],
     "no_bids": [
      [
-      0.61,
-      418.08
-     ],
-     [
-      0.6,
-      418.08
-     ],
-     [
       0.59,
       419.08
+     ],
+     [
+      0.58,
+      418.08
+     ],
+     [
+      0.57,
+      418.08
      ]
     ]
    },
@@ -364,22 +368,22 @@
    "contract": "Cleveland",
    "yes_bid": 0.46,
    "yes_ask": 0.47,
-   "last_price": 0.42,
-   "volume": 43.0,
-   "open_interest": 5.0,
+   "last_price": 0.47,
+   "volume": 44.0,
+   "open_interest": 6.0,
    "close_time": "2026-12-21T00:30:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
     "best_yes_bid": 0.46,
     "implied_yes_ask": 0.47,
-    "contracts_at_yes_touch": 405.19,
-    "contracts_at_no_touch": 405.19,
-    "yes_depth_within_5c": 1216.57,
-    "no_depth_within_5c": 1216.57,
+    "contracts_at_yes_touch": 406.19,
+    "contracts_at_no_touch": 1.0,
+    "yes_depth_within_5c": 1217.57,
+    "no_depth_within_5c": 1217.57,
     "yes_bids": [
      [
       0.46,
-      405.19
+      406.19
      ],
      [
       0.45,
@@ -393,7 +397,7 @@
     "no_bids": [
      [
       0.53,
-      405.19
+      1.0
      ],
      [
       0.52,
@@ -401,6 +405,10 @@
      ],
      [
       0.51,
+      405.19
+     ],
+     [
+      0.5,
       405.19
      ]
     ]
@@ -423,9 +431,9 @@
     "best_yes_bid": 0.53,
     "implied_yes_ask": 0.54,
     "contracts_at_yes_touch": 694.59,
-    "contracts_at_no_touch": 694.59,
+    "contracts_at_no_touch": 695.59,
     "yes_depth_within_5c": 2084.77,
-    "no_depth_within_5c": 2084.77,
+    "no_depth_within_5c": 2085.77,
     "yes_bids": [
      [
       0.53,
@@ -443,7 +451,7 @@
     "no_bids": [
      [
       0.46,
-      694.59
+      695.59
      ],
      [
       0.45,
@@ -472,14 +480,14 @@
    "book": {
     "best_yes_bid": 0.59,
     "implied_yes_ask": 0.6,
-    "contracts_at_yes_touch": 660.6,
+    "contracts_at_yes_touch": 661.6,
     "contracts_at_no_touch": 660.6,
-    "yes_depth_within_5c": 1982.8,
+    "yes_depth_within_5c": 1983.8,
     "no_depth_within_5c": 1982.8,
     "yes_bids": [
      [
       0.59,
-      660.6
+      661.6
      ],
      [
       0.58,
@@ -512,45 +520,45 @@
    "event_ticker": "KXNBAGAME-26DEC18ORLBKN",
    "event_title": "Orlando vs Brooklyn",
    "contract": "Brooklyn",
-   "yes_bid": 0.42,
-   "yes_ask": 0.44,
-   "last_price": 0.43,
-   "volume": 64.0,
-   "open_interest": 42.0,
+   "yes_bid": 0.4,
+   "yes_ask": 0.41,
+   "last_price": 0.42,
+   "volume": 65.0,
+   "open_interest": 43.0,
    "close_time": "2026-12-21T00:30:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.42,
-    "implied_yes_ask": 0.44,
-    "contracts_at_yes_touch": 527.23,
-    "contracts_at_no_touch": 528.23,
-    "yes_depth_within_5c": 1582.69,
+    "best_yes_bid": 0.4,
+    "implied_yes_ask": 0.41,
+    "contracts_at_yes_touch": 528.23,
+    "contracts_at_no_touch": 527.23,
+    "yes_depth_within_5c": 1583.69,
     "no_depth_within_5c": 1582.69,
     "yes_bids": [
      [
-      0.42,
-      527.23
-     ],
-     [
-      0.41,
-      527.23
-     ],
-     [
       0.4,
       528.23
+     ],
+     [
+      0.39,
+      528.23
+     ],
+     [
+      0.38,
+      527.23
      ]
     ],
     "no_bids": [
      [
-      0.56,
-      528.23
-     ],
-     [
-      0.55,
+      0.59,
       527.23
      ],
      [
-      0.54,
+      0.58,
+      528.23
+     ],
+     [
+      0.57,
       527.23
      ]
     ]
@@ -562,45 +570,45 @@
    "event_ticker": "KXNBAGAME-26DEC18UTABOS",
    "event_title": "Utah vs Boston",
    "contract": "Utah",
-   "yes_bid": 0.17,
-   "yes_ask": 0.18,
+   "yes_bid": 0.14,
+   "yes_ask": 0.15,
    "last_price": 0.18,
    "volume": 93.0,
    "open_interest": 70.0,
    "close_time": "2026-12-21T00:30:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.17,
-    "implied_yes_ask": 0.18,
-    "contracts_at_yes_touch": 205.86,
-    "contracts_at_no_touch": 251.86,
-    "yes_depth_within_5c": 713.58,
-    "no_depth_within_5c": 760.58,
+    "best_yes_bid": 0.14,
+    "implied_yes_ask": 0.15,
+    "contracts_at_yes_touch": 253.86,
+    "contracts_at_no_touch": 253.86,
+    "yes_depth_within_5c": 762.58,
+    "no_depth_within_5c": 762.58,
     "yes_bids": [
      [
-      0.17,
-      205.86
-     ],
-     [
-      0.16,
+      0.14,
       253.86
      ],
      [
-      0.15,
+      0.13,
+      254.86
+     ],
+     [
+      0.12,
       253.86
      ]
     ],
     "no_bids": [
      [
-      0.82,
-      251.86
-     ],
-     [
-      0.81,
+      0.85,
       253.86
      ],
      [
-      0.8,
+      0.84,
+      253.86
+     ],
+     [
+      0.83,
       254.86
      ]
     ]
@@ -612,45 +620,45 @@
    "event_ticker": "KXNBAGAME-26DEC18UTABOS",
    "event_title": "Utah vs Boston",
    "contract": "Boston",
-   "yes_bid": 0.82,
-   "yes_ask": 0.83,
+   "yes_bid": 0.84,
+   "yes_ask": 0.86,
    "last_price": 0.84,
    "volume": 140.1,
    "open_interest": 120.1,
    "close_time": "2026-12-21T00:30:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.82,
-    "implied_yes_ask": 0.83,
+    "best_yes_bid": 0.84,
+    "implied_yes_ask": 0.86,
     "contracts_at_yes_touch": 362.1,
     "contracts_at_no_touch": 362.1,
     "yes_depth_within_5c": 1087.3,
-    "no_depth_within_5c": 1086.3,
+    "no_depth_within_5c": 1087.3,
     "yes_bids": [
+     [
+      0.84,
+      362.1
+     ],
+     [
+      0.83,
+      363.1
+     ],
      [
       0.82,
       362.1
-     ],
-     [
-      0.81,
-      362.1
-     ],
-     [
-      0.8,
-      363.1
      ]
     ],
     "no_bids": [
      [
-      0.17,
+      0.14,
       362.1
      ],
      [
-      0.16,
-      362.1
+      0.13,
+      363.1
      ],
      [
-      0.15,
+      0.12,
       362.1
      ]
     ]
@@ -664,30 +672,30 @@
    "contract": "Chicago",
    "yes_bid": 0.17,
    "yes_ask": 0.18,
-   "last_price": 0.17,
-   "volume": 170.0,
-   "open_interest": 130.0,
+   "last_price": 0.19,
+   "volume": 175.0,
+   "open_interest": 131.0,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
     "best_yes_bid": 0.17,
     "implied_yes_ask": 0.18,
-    "contracts_at_yes_touch": 513.04,
+    "contracts_at_yes_touch": 558.04,
     "contracts_at_no_touch": 558.04,
-    "yes_depth_within_5c": 1630.12,
+    "yes_depth_within_5c": 1675.12,
     "no_depth_within_5c": 1675.12,
     "yes_bids": [
      [
       0.17,
-      513.04
-     ],
-     [
-      0.16,
       558.04
      ],
      [
-      0.15,
+      0.16,
       559.04
+     ],
+     [
+      0.15,
+      558.04
      ]
     ],
     "no_bids": [
@@ -712,45 +720,45 @@
    "event_ticker": "KXNBAGAME-26DEC18CHISAS",
    "event_title": "Chicago vs San Antonio",
    "contract": "San Antonio",
-   "yes_bid": 0.83,
-   "yes_ask": 0.84,
-   "last_price": 0.78,
-   "volume": 205.37,
-   "open_interest": 177.37,
+   "yes_bid": 0.82,
+   "yes_ask": 0.83,
+   "last_price": 0.82,
+   "volume": 212.37,
+   "open_interest": 180.37,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.83,
-    "implied_yes_ask": 0.84,
+    "best_yes_bid": 0.82,
+    "implied_yes_ask": 0.83,
     "contracts_at_yes_touch": 507.92,
     "contracts_at_no_touch": 507.92,
     "yes_depth_within_5c": 1524.76,
     "no_depth_within_5c": 1524.76,
     "yes_bids": [
      [
-      0.83,
+      0.82,
       507.92
      ],
      [
-      0.82,
+      0.81,
       508.92
      ],
      [
-      0.81,
+      0.8,
       507.92
      ]
     ],
     "no_bids": [
      [
-      0.16,
+      0.17,
       507.92
      ],
      [
-      0.15,
+      0.16,
       508.92
      ],
      [
-      0.14,
+      0.15,
       507.92
      ]
     ]
@@ -762,45 +770,45 @@
    "event_ticker": "KXNBAGAME-26DEC18HOUMEM",
    "event_title": "Houston vs Memphis",
    "contract": "Houston",
-   "yes_bid": 0.59,
-   "yes_ask": 0.6,
-   "last_price": 0.63,
-   "volume": 97.0,
-   "open_interest": 35.0,
+   "yes_bid": 0.61,
+   "yes_ask": 0.62,
+   "last_price": 0.6,
+   "volume": 98.0,
+   "open_interest": 36.0,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.59,
-    "implied_yes_ask": 0.6,
-    "contracts_at_yes_touch": 318.32,
-    "contracts_at_no_touch": 318.32,
-    "yes_depth_within_5c": 955.96,
-    "no_depth_within_5c": 955.96,
+    "best_yes_bid": 0.61,
+    "implied_yes_ask": 0.62,
+    "contracts_at_yes_touch": 319.32,
+    "contracts_at_no_touch": 319.32,
+    "yes_depth_within_5c": 956.96,
+    "no_depth_within_5c": 956.96,
     "yes_bids": [
      [
-      0.59,
-      318.32
-     ],
-     [
-      0.58,
+      0.61,
       319.32
      ],
      [
-      0.57,
+      0.6,
+      319.32
+     ],
+     [
+      0.59,
       318.32
      ]
     ],
     "no_bids": [
      [
-      0.4,
-      318.32
-     ],
-     [
-      0.39,
+      0.38,
       319.32
      ],
      [
-      0.38,
+      0.37,
+      319.32
+     ],
+     [
+      0.36,
       318.32
      ]
     ]
@@ -812,45 +820,45 @@
    "event_ticker": "KXNBAGAME-26DEC18HOUMEM",
    "event_title": "Houston vs Memphis",
    "contract": "Memphis",
-   "yes_bid": 0.41,
-   "yes_ask": 0.43,
-   "last_price": 0.38,
-   "volume": 118.0,
-   "open_interest": 32.0,
+   "yes_bid": 0.38,
+   "yes_ask": 0.4,
+   "last_price": 0.39,
+   "volume": 121.0,
+   "open_interest": 33.0,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.41,
-    "implied_yes_ask": 0.43,
-    "contracts_at_yes_touch": 571.36,
-    "contracts_at_no_touch": 572.36,
+    "best_yes_bid": 0.38,
+    "implied_yes_ask": 0.4,
+    "contracts_at_yes_touch": 572.36,
+    "contracts_at_no_touch": 571.36,
     "yes_depth_within_5c": 1715.08,
     "no_depth_within_5c": 1715.08,
     "yes_bids": [
      [
-      0.41,
-      571.36
-     ],
-     [
-      0.4,
-      571.36
-     ],
-     [
-      0.39,
+      0.38,
       572.36
+     ],
+     [
+      0.37,
+      571.36
+     ],
+     [
+      0.36,
+      571.36
      ]
     ],
     "no_bids": [
      [
-      0.57,
-      572.36
-     ],
-     [
-      0.56,
+      0.6,
       571.36
      ],
      [
-      0.55,
+      0.59,
+      572.36
+     ],
+     [
+      0.58,
       571.36
      ]
     ]
@@ -862,46 +870,46 @@
    "event_ticker": "KXNBAGAME-26DEC18LACMIA",
    "event_title": "Los Angeles C vs Miami",
    "contract": "Los Angeles C",
-   "yes_bid": 0.22,
-   "yes_ask": 0.23,
-   "last_price": 0.28,
-   "volume": 68.0,
-   "open_interest": 62.0,
+   "yes_bid": 0.19,
+   "yes_ask": 0.2,
+   "last_price": 0.19,
+   "volume": 174.0,
+   "open_interest": 167.0,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.22,
-    "implied_yes_ask": 0.23,
+    "best_yes_bid": 0.19,
+    "implied_yes_ask": 0.2,
     "contracts_at_yes_touch": 510.83,
     "contracts_at_no_touch": 510.83,
     "yes_depth_within_5c": 1533.49,
     "no_depth_within_5c": 1533.49,
     "yes_bids": [
      [
-      0.22,
+      0.19,
       510.83
      ],
      [
-      0.21,
+      0.18,
       511.83
      ],
      [
-      0.2,
+      0.17,
       510.83
      ]
     ],
     "no_bids": [
      [
-      0.77,
+      0.8,
       510.83
      ],
      [
-      0.76,
-      510.83
-     ],
-     [
-      0.75,
+      0.79,
       511.83
+     ],
+     [
+      0.78,
+      510.83
      ]
     ]
    },
@@ -912,45 +920,45 @@
    "event_ticker": "KXNBAGAME-26DEC18LACMIA",
    "event_title": "Los Angeles C vs Miami",
    "contract": "Miami",
-   "yes_bid": 0.77,
-   "yes_ask": 0.79,
-   "last_price": 0.77,
-   "volume": 85.66,
-   "open_interest": 79.66,
+   "yes_bid": 0.8,
+   "yes_ask": 0.81,
+   "last_price": 0.8,
+   "volume": 127.66,
+   "open_interest": 121.66,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.77,
-    "implied_yes_ask": 0.79,
-    "contracts_at_yes_touch": 540.31,
-    "contracts_at_no_touch": 541.31,
-    "yes_depth_within_5c": 1621.93,
+    "best_yes_bid": 0.8,
+    "implied_yes_ask": 0.81,
+    "contracts_at_yes_touch": 499.31,
+    "contracts_at_no_touch": 540.31,
+    "yes_depth_within_5c": 1580.93,
     "no_depth_within_5c": 1621.93,
     "yes_bids": [
      [
-      0.77,
-      540.31
+      0.8,
+      499.31
      ],
      [
-      0.76,
-      540.31
-     ],
-     [
-      0.75,
+      0.79,
       541.31
+     ],
+     [
+      0.78,
+      540.31
      ]
     ],
     "no_bids": [
      [
-      0.21,
-      541.31
-     ],
-     [
-      0.2,
+      0.19,
       540.31
      ],
      [
-      0.19,
+      0.18,
+      541.31
+     ],
+     [
+      0.17,
       540.31
      ]
     ]
@@ -962,46 +970,46 @@
    "event_ticker": "KXNBAGAME-26DEC18LALMIN",
    "event_title": "Los Angeles L vs Minnesota",
    "contract": "Los Angeles L",
-   "yes_bid": 0.51,
-   "yes_ask": 0.53,
-   "last_price": 0.51,
-   "volume": 93089.58,
-   "open_interest": 1345.0,
+   "yes_bid": 0.5,
+   "yes_ask": 0.51,
+   "last_price": 0.5,
+   "volume": 132958.78,
+   "open_interest": 1501.33,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.51,
-    "implied_yes_ask": 0.53,
-    "contracts_at_yes_touch": 412.68,
-    "contracts_at_no_touch": 303.06,
-    "yes_depth_within_5c": 1169.12,
-    "no_depth_within_5c": 1048.5,
+    "best_yes_bid": 0.5,
+    "implied_yes_ask": 0.51,
+    "contracts_at_yes_touch": 291.03,
+    "contracts_at_no_touch": 187.48,
+    "yes_depth_within_5c": 1037.47,
+    "no_depth_within_5c": 933.92,
     "yes_bids": [
      [
-      0.51,
-      412.68
-     ],
-     [
       0.5,
-      383.72
+      291.03
      ],
      [
       0.49,
+      373.72
+     ],
+     [
+      0.48,
       372.72
      ]
     ],
     "no_bids": [
      [
+      0.49,
+      187.48
+     ],
+     [
+      0.48,
+      372.72
+     ],
+     [
       0.47,
-      303.06
-     ],
-     [
-      0.46,
-      372.72
-     ],
-     [
-      0.45,
-      372.72
+      373.72
      ]
     ]
    },
@@ -1012,45 +1020,45 @@
    "event_ticker": "KXNBAGAME-26DEC18LALMIN",
    "event_title": "Los Angeles L vs Minnesota",
    "contract": "Minnesota",
-   "yes_bid": 0.48,
-   "yes_ask": 0.5,
-   "last_price": 0.48,
-   "volume": 98387.85,
-   "open_interest": 1379.1,
+   "yes_bid": 0.49,
+   "yes_ask": 0.51,
+   "last_price": 0.51,
+   "volume": 138136.74,
+   "open_interest": 1140.91,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.48,
-    "implied_yes_ask": 0.5,
-    "contracts_at_yes_touch": 364.48,
-    "contracts_at_no_touch": 371.51,
-    "yes_depth_within_5c": 1232.76,
-    "no_depth_within_5c": 1228.79,
+    "best_yes_bid": 0.49,
+    "implied_yes_ask": 0.51,
+    "contracts_at_yes_touch": 343.78,
+    "contracts_at_no_touch": 215.03,
+    "yes_depth_within_5c": 1202.06,
+    "no_depth_within_5c": 1073.31,
     "yes_bids": [
      [
-      0.48,
-      364.48
+      0.49,
+      343.78
      ],
      [
-      0.47,
+      0.48,
       429.64
      ],
      [
-      0.46,
-      438.64
+      0.47,
+      428.64
      ]
     ],
     "no_bids": [
      [
-      0.5,
-      371.51
-     ],
-     [
       0.49,
-      428.64
+      215.03
      ],
      [
       0.48,
+      429.64
+     ],
+     [
+      0.47,
       428.64
      ]
     ]
@@ -1062,21 +1070,25 @@
    "event_ticker": "KXNBAGAME-26DEC18PHXMIL",
    "event_title": "Phoenix vs Milwaukee",
    "contract": "Phoenix",
-   "yes_bid": 0.68,
-   "yes_ask": 0.69,
-   "last_price": 0.69,
-   "volume": 69.0,
-   "open_interest": 21.0,
+   "yes_bid": 0.69,
+   "yes_ask": 0.7,
+   "last_price": 0.68,
+   "volume": 98.0,
+   "open_interest": 49.0,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.68,
-    "implied_yes_ask": 0.69,
-    "contracts_at_yes_touch": 509.75,
-    "contracts_at_no_touch": 509.75,
-    "yes_depth_within_5c": 1530.25,
-    "no_depth_within_5c": 1530.25,
+    "best_yes_bid": 0.69,
+    "implied_yes_ask": 0.7,
+    "contracts_at_yes_touch": 510.75,
+    "contracts_at_no_touch": 510.75,
+    "yes_depth_within_5c": 1531.25,
+    "no_depth_within_5c": 1531.25,
     "yes_bids": [
+     [
+      0.69,
+      510.75
+     ],
      [
       0.68,
       509.75
@@ -1084,23 +1096,19 @@
      [
       0.67,
       510.75
-     ],
-     [
-      0.66,
-      509.75
      ]
     ],
     "no_bids": [
-     [
-      0.31,
-      509.75
-     ],
      [
       0.3,
       510.75
      ],
      [
       0.29,
+      510.75
+     ],
+     [
+      0.28,
       509.75
      ]
     ]
@@ -1122,14 +1130,14 @@
    "book": {
     "best_yes_bid": 0.31,
     "implied_yes_ask": 0.32,
-    "contracts_at_yes_touch": 526.61,
-    "contracts_at_no_touch": 526.61,
-    "yes_depth_within_5c": 1580.83,
-    "no_depth_within_5c": 1580.83,
+    "contracts_at_yes_touch": 527.61,
+    "contracts_at_no_touch": 527.61,
+    "yes_depth_within_5c": 1581.83,
+    "no_depth_within_5c": 1581.83,
     "yes_bids": [
      [
       0.31,
-      526.61
+      527.61
      ],
      [
       0.3,
@@ -1143,7 +1151,7 @@
     "no_bids": [
      [
       0.68,
-      526.61
+      527.61
      ],
      [
       0.67,
@@ -1162,45 +1170,45 @@
    "event_ticker": "KXNBAGAME-26DEC18SACNOP",
    "event_title": "Sacramento vs New Orleans",
    "contract": "Sacramento",
-   "yes_bid": 0.27,
-   "yes_ask": 0.28,
+   "yes_bid": 0.26,
+   "yes_ask": 0.27,
    "last_price": 0.31,
    "volume": 107.0,
    "open_interest": 5.0,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.27,
-    "implied_yes_ask": 0.28,
-    "contracts_at_yes_touch": 757.28,
-    "contracts_at_no_touch": 757.28,
-    "yes_depth_within_5c": 2272.84,
-    "no_depth_within_5c": 2271.84,
+    "best_yes_bid": 0.26,
+    "implied_yes_ask": 0.27,
+    "contracts_at_yes_touch": 758.28,
+    "contracts_at_no_touch": 758.28,
+    "yes_depth_within_5c": 2273.84,
+    "no_depth_within_5c": 2273.84,
     "yes_bids": [
-     [
-      0.27,
-      757.28
-     ],
      [
       0.26,
       758.28
      ],
      [
       0.25,
+      758.28
+     ],
+     [
+      0.24,
       757.28
      ]
     ],
     "no_bids": [
      [
+      0.73,
+      758.28
+     ],
+     [
       0.72,
-      757.28
+      758.28
      ],
      [
       0.71,
-      757.28
-     ],
-     [
-      0.7,
       757.28
      ]
     ]
@@ -1212,7 +1220,7 @@
    "event_ticker": "KXNBAGAME-26DEC18SACNOP",
    "event_title": "Sacramento vs New Orleans",
    "contract": "New Orleans",
-   "yes_bid": 0.72,
+   "yes_bid": 0.73,
    "yes_ask": 0.74,
    "last_price": 0.73,
    "volume": 86.0,
@@ -1220,23 +1228,23 @@
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.72,
+    "best_yes_bid": 0.73,
     "implied_yes_ask": 0.74,
     "contracts_at_yes_touch": 763.0,
     "contracts_at_no_touch": 764.0,
     "yes_depth_within_5c": 2290.0,
-    "no_depth_within_5c": 2290.0,
+    "no_depth_within_5c": 2291.0,
     "yes_bids": [
      [
-      0.72,
+      0.73,
       763.0
      ],
      [
-      0.71,
+      0.72,
       764.0
      ],
      [
-      0.7,
+      0.71,
       763.0
      ]
     ],
@@ -1247,7 +1255,7 @@
      ],
      [
       0.25,
-      763.0
+      764.0
      ],
      [
       0.24,
@@ -1263,7 +1271,7 @@
    "event_title": "Portland vs Charlotte",
    "contract": "Portland",
    "yes_bid": 0.56,
-   "yes_ask": 0.57,
+   "yes_ask": 0.59,
    "last_price": 0.57,
    "volume": 783.0,
    "open_interest": 92.0,
@@ -1271,7 +1279,7 @@
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
     "best_yes_bid": 0.56,
-    "implied_yes_ask": 0.57,
+    "implied_yes_ask": 0.59,
     "contracts_at_yes_touch": 470.35,
     "contracts_at_no_touch": 470.35,
     "yes_depth_within_5c": 1411.05,
@@ -1292,15 +1300,15 @@
     ],
     "no_bids": [
      [
-      0.43,
-      470.35
-     ],
-     [
-      0.42,
-      470.35
-     ],
-     [
       0.41,
+      470.35
+     ],
+     [
+      0.4,
+      470.35
+     ],
+     [
+      0.39,
       470.35
      ]
     ]
@@ -1362,45 +1370,45 @@
    "event_ticker": "KXNBAGAME-26DEC19ORLATL",
    "event_title": "Orlando vs Atlanta",
    "contract": "Orlando",
-   "yes_bid": 0.38,
-   "yes_ask": 0.39,
+   "yes_bid": 0.42,
+   "yes_ask": 0.44,
    "last_price": 0.4,
    "volume": 120.0,
    "open_interest": 26.0,
    "close_time": "2026-12-22T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.38,
-    "implied_yes_ask": 0.39,
+    "best_yes_bid": 0.42,
+    "implied_yes_ask": 0.44,
     "contracts_at_yes_touch": 522.46,
     "contracts_at_no_touch": 522.46,
     "yes_depth_within_5c": 1567.38,
     "no_depth_within_5c": 1567.38,
     "yes_bids": [
      [
-      0.38,
+      0.42,
       522.46
      ],
      [
-      0.37,
+      0.41,
       522.46
      ],
      [
-      0.36,
+      0.4,
       522.46
      ]
     ],
     "no_bids": [
      [
-      0.61,
+      0.56,
       522.46
      ],
      [
-      0.6,
+      0.55,
       522.46
      ],
      [
-      0.59,
+      0.54,
       522.46
      ]
     ]
@@ -1412,45 +1420,45 @@
    "event_ticker": "KXNBAGAME-26DEC19ORLATL",
    "event_title": "Orlando vs Atlanta",
    "contract": "Atlanta",
-   "yes_bid": 0.59,
-   "yes_ask": 0.63,
+   "yes_bid": 0.57,
+   "yes_ask": 0.61,
    "last_price": 0.61,
    "volume": 428.0,
    "open_interest": 66.0,
    "close_time": "2026-12-22T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.59,
-    "implied_yes_ask": 0.63,
+    "best_yes_bid": 0.57,
+    "implied_yes_ask": 0.61,
     "contracts_at_yes_touch": 568.73,
     "contracts_at_no_touch": 568.73,
     "yes_depth_within_5c": 1706.19,
     "no_depth_within_5c": 1706.19,
     "yes_bids": [
      [
-      0.59,
-      568.73
-     ],
-     [
-      0.58,
-      568.73
-     ],
-     [
       0.57,
+      568.73
+     ],
+     [
+      0.56,
+      568.73
+     ],
+     [
+      0.55,
       568.73
      ]
     ],
     "no_bids": [
      [
+      0.39,
+      568.73
+     ],
+     [
+      0.38,
+      568.73
+     ],
+     [
       0.37,
-      568.73
-     ],
-     [
-      0.36,
-      568.73
-     ],
-     [
-      0.35,
       568.73
      ]
     ]
@@ -1462,7 +1470,7 @@
    "event_ticker": "KXNBAGAME-26DEC19CHIDAL",
    "event_title": "Chicago vs Dallas",
    "contract": "Chicago",
-   "yes_bid": 0.32,
+   "yes_bid": 0.33,
    "yes_ask": 0.35,
    "last_price": 0.33,
    "volume": 105.0,
@@ -1470,13 +1478,17 @@
    "close_time": "2026-12-22T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.32,
+    "best_yes_bid": 0.33,
     "implied_yes_ask": 0.35,
-    "contracts_at_yes_touch": 353.11,
-    "contracts_at_no_touch": 353.11,
+    "contracts_at_yes_touch": 352.11,
+    "contracts_at_no_touch": 352.11,
     "yes_depth_within_5c": 1057.33,
-    "no_depth_within_5c": 1057.33,
+    "no_depth_within_5c": 1056.33,
     "yes_bids": [
+     [
+      0.33,
+      352.11
+     ],
      [
       0.32,
       353.11
@@ -1484,16 +1496,12 @@
      [
       0.31,
       352.11
-     ],
-     [
-      0.3,
-      352.11
      ]
     ],
     "no_bids": [
      [
       0.65,
-      353.11
+      352.11
      ],
      [
       0.64,
@@ -1513,19 +1521,19 @@
    "event_title": "Chicago vs Dallas",
    "contract": "Dallas",
    "yes_bid": 0.66,
-   "yes_ask": 0.67,
-   "last_price": 0.67,
-   "volume": 468.0,
-   "open_interest": 11.0,
+   "yes_ask": 0.68,
+   "last_price": 0.66,
+   "volume": 473.0,
+   "open_interest": 14.0,
    "close_time": "2026-12-22T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
     "best_yes_bid": 0.66,
-    "implied_yes_ask": 0.67,
+    "implied_yes_ask": 0.68,
     "contracts_at_yes_touch": 528.92,
     "contracts_at_no_touch": 528.92,
-    "yes_depth_within_5c": 1587.76,
-    "no_depth_within_5c": 1587.76,
+    "yes_depth_within_5c": 1586.76,
+    "no_depth_within_5c": 1586.76,
     "yes_bids": [
      [
       0.66,
@@ -1533,7 +1541,7 @@
      ],
      [
       0.65,
-      529.92
+      528.92
      ],
      [
       0.64,
@@ -1542,15 +1550,15 @@
     ],
     "no_bids": [
      [
-      0.33,
+      0.32,
       528.92
      ],
      [
-      0.32,
-      529.92
+      0.31,
+      528.92
      ],
      [
-      0.31,
+      0.3,
       528.92
      ]
     ]
@@ -1562,7 +1570,7 @@
    "event_ticker": "KXNBAGAME-26DEC19LALDEN",
    "event_title": "Los Angeles L vs Denver",
    "contract": "Los Angeles L",
-   "yes_bid": 0.42,
+   "yes_bid": 0.43,
    "yes_ask": 0.45,
    "last_price": 0.46,
    "volume": 1170.86,
@@ -1570,24 +1578,24 @@
    "close_time": "2026-12-22T02:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.42,
+    "best_yes_bid": 0.43,
     "implied_yes_ask": 0.45,
     "contracts_at_yes_touch": 435.93,
     "contracts_at_no_touch": 435.93,
-    "yes_depth_within_5c": 1307.79,
+    "yes_depth_within_5c": 1308.79,
     "no_depth_within_5c": 1307.79,
     "yes_bids": [
+     [
+      0.43,
+      435.93
+     ],
      [
       0.42,
       435.93
      ],
      [
       0.41,
-      435.93
-     ],
-     [
-      0.4,
-      435.93
+      436.93
      ]
     ],
     "no_bids": [
@@ -1612,39 +1620,39 @@
    "event_ticker": "KXNBAGAME-26DEC19LALDEN",
    "event_title": "Los Angeles L vs Denver",
    "contract": "Denver",
-   "yes_bid": 0.56,
-   "yes_ask": 0.58,
-   "last_price": 0.53,
-   "volume": 1019.0,
+   "yes_bid": 0.54,
+   "yes_ask": 0.57,
+   "last_price": 0.55,
+   "volume": 1020.0,
    "open_interest": 162.0,
    "close_time": "2026-12-22T02:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.56,
-    "implied_yes_ask": 0.58,
-    "contracts_at_yes_touch": 1.0,
+    "best_yes_bid": 0.54,
+    "implied_yes_ask": 0.57,
+    "contracts_at_yes_touch": 664.47,
     "contracts_at_no_touch": 664.47,
     "yes_depth_within_5c": 1994.41,
     "no_depth_within_5c": 1994.41,
     "yes_bids": [
-     [
-      0.56,
-      1.0
-     ],
-     [
-      0.55,
-      664.47
-     ],
      [
       0.54,
       664.47
      ],
      [
       0.53,
+      665.47
+     ],
+     [
+      0.52,
       664.47
      ]
     ],
     "no_bids": [
+     [
+      0.43,
+      664.47
+     ],
      [
       0.42,
       664.47
@@ -1652,10 +1660,6 @@
      [
       0.41,
       665.47
-     ],
-     [
-      0.4,
-      664.47
      ]
     ]
    },
@@ -1666,7 +1670,7 @@
    "event_ticker": "KXNBAGAME-26DEC20WASBKN",
    "event_title": "Washington vs Brooklyn",
    "contract": "Washington",
-   "yes_bid": 0.39,
+   "yes_bid": 0.41,
    "yes_ask": 0.46,
    "last_price": 0.37,
    "volume": 40.0,
@@ -1674,7 +1678,7 @@
    "close_time": "2026-12-22T20:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.39,
+    "best_yes_bid": 0.41,
     "implied_yes_ask": 0.46,
     "contracts_at_yes_touch": 625.86,
     "contracts_at_no_touch": 625.86,
@@ -1682,20 +1686,16 @@
     "no_depth_within_5c": 1877.58,
     "yes_bids": [
      [
+      0.41,
+      625.86
+     ],
+     [
+      0.4,
+      625.86
+     ],
+     [
       0.39,
       625.86
-     ],
-     [
-      0.38,
-      625.86
-     ],
-     [
-      0.37,
-      625.86
-     ],
-     [
-      0.01,
-      20.0
      ]
     ],
     "no_bids": [
@@ -1720,45 +1720,45 @@
    "event_ticker": "KXNBAGAME-26DEC20WASBKN",
    "event_title": "Washington vs Brooklyn",
    "contract": "Brooklyn",
-   "yes_bid": 0.55,
-   "yes_ask": 0.58,
+   "yes_bid": 0.57,
+   "yes_ask": 0.59,
    "last_price": 0.62,
    "volume": 61.0,
    "open_interest": 19.0,
    "close_time": "2026-12-22T20:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.55,
-    "implied_yes_ask": 0.58,
+    "best_yes_bid": 0.57,
+    "implied_yes_ask": 0.59,
     "contracts_at_yes_touch": 400.42,
     "contracts_at_no_touch": 400.42,
     "yes_depth_within_5c": 1201.26,
     "no_depth_within_5c": 1201.26,
     "yes_bids": [
      [
+      0.57,
+      400.42
+     ],
+     [
+      0.56,
+      400.42
+     ],
+     [
       0.55,
-      400.42
-     ],
-     [
-      0.54,
-      400.42
-     ],
-     [
-      0.53,
       400.42
      ]
     ],
     "no_bids": [
-     [
-      0.42,
-      400.42
-     ],
      [
       0.41,
       400.42
      ],
      [
       0.4,
+      400.42
+     ],
+     [
+      0.39,
       400.42
      ]
     ]
@@ -1771,7 +1771,7 @@
    "event_title": "Houston vs Toronto",
    "contract": "Houston",
    "yes_bid": 0.61,
-   "yes_ask": 0.64,
+   "yes_ask": 0.67,
    "last_price": 0.57,
    "volume": 228.0,
    "open_interest": 4.0,
@@ -1779,7 +1779,7 @@
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
     "best_yes_bid": 0.61,
-    "implied_yes_ask": 0.64,
+    "implied_yes_ask": 0.67,
     "contracts_at_yes_touch": 402.56,
     "contracts_at_no_touch": 402.56,
     "yes_depth_within_5c": 1207.68,
@@ -1800,15 +1800,15 @@
     ],
     "no_bids": [
      [
-      0.36,
+      0.33,
       402.56
      ],
      [
-      0.35,
+      0.32,
       402.56
      ],
      [
-      0.34,
+      0.31,
       402.56
      ]
     ]
@@ -1820,45 +1820,45 @@
    "event_ticker": "KXNBAGAME-26DEC20HOUTOR",
    "event_title": "Houston vs Toronto",
    "contract": "Toronto",
-   "yes_bid": 0.36,
-   "yes_ask": 0.4,
+   "yes_bid": 0.31,
+   "yes_ask": 0.38,
    "last_price": 0.36,
    "volume": 168.0,
    "open_interest": 30.0,
    "close_time": "2026-12-22T20:30:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.36,
-    "implied_yes_ask": 0.4,
+    "best_yes_bid": 0.31,
+    "implied_yes_ask": 0.38,
     "contracts_at_yes_touch": 654.14,
     "contracts_at_no_touch": 654.14,
     "yes_depth_within_5c": 1962.42,
     "no_depth_within_5c": 1962.42,
     "yes_bids": [
      [
-      0.36,
+      0.31,
       654.14
      ],
      [
-      0.35,
+      0.3,
       654.14
      ],
      [
-      0.34,
+      0.29,
       654.14
      ]
     ],
     "no_bids": [
      [
+      0.62,
+      654.14
+     ],
+     [
+      0.61,
+      654.14
+     ],
+     [
       0.6,
-      654.14
-     ],
-     [
-      0.59,
-      654.14
-     ],
-     [
-      0.58,
       654.14
      ]
     ]
@@ -1870,25 +1870,21 @@
    "event_ticker": "KXNBAGAME-26DEC20PHXMEM",
    "event_title": "Phoenix vs Memphis",
    "contract": "Phoenix",
-   "yes_bid": 0.34,
-   "yes_ask": 0.37,
+   "yes_bid": 0.33,
+   "yes_ask": 0.38,
    "last_price": 0.34,
    "volume": 332.5,
    "open_interest": 56.0,
    "close_time": "2026-12-22T21:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
-    "best_yes_bid": 0.34,
-    "implied_yes_ask": 0.37,
+    "best_yes_bid": 0.33,
+    "implied_yes_ask": 0.38,
     "contracts_at_yes_touch": 268.09,
     "contracts_at_no_touch": 268.09,
     "yes_depth_within_5c": 804.27,
     "no_depth_within_5c": 804.27,
     "yes_bids": [
-     [
-      0.34,
-      268.09
-     ],
      [
       0.33,
       268.09
@@ -1896,19 +1892,23 @@
      [
       0.32,
       268.09
+     ],
+     [
+      0.31,
+      268.09
      ]
     ],
     "no_bids": [
-     [
-      0.63,
-      268.09
-     ],
      [
       0.62,
       268.09
      ],
      [
       0.61,
+      268.09
+     ],
+     [
+      0.6,
       268.09
      ]
     ]
@@ -1921,19 +1921,19 @@
    "event_title": "Phoenix vs Memphis",
    "contract": "Memphis",
    "yes_bid": 0.64,
-   "yes_ask": 0.67,
+   "yes_ask": 0.66,
    "last_price": 0.66,
-   "volume": 182.0,
-   "open_interest": 18.0,
+   "volume": 256.0,
+   "open_interest": 92.0,
    "close_time": "2026-12-22T21:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
    "book": {
     "best_yes_bid": 0.64,
-    "implied_yes_ask": 0.67,
+    "implied_yes_ask": 0.66,
     "contracts_at_yes_touch": 564.48,
-    "contracts_at_no_touch": 564.48,
+    "contracts_at_no_touch": 490.48,
     "yes_depth_within_5c": 1693.44,
-    "no_depth_within_5c": 1693.44,
+    "no_depth_within_5c": 1619.44,
     "yes_bids": [
      [
       0.64,
@@ -1954,15 +1954,15 @@
     ],
     "no_bids": [
      [
+      0.34,
+      490.48
+     ],
+     [
       0.33,
       564.48
      ],
      [
       0.32,
-      564.48
-     ],
-     [
-      0.31,
       564.48
      ]
     ]
@@ -2074,8 +2074,8 @@
    "event_ticker": "KXNBAGAME-26DEC20UTACLE",
    "event_title": "Utah vs Cleveland",
    "contract": "Utah",
-   "yes_bid": 0.26,
-   "yes_ask": 0.32,
+   "yes_bid": 0.28,
+   "yes_ask": 0.31,
    "last_price": 0.29,
    "volume": 91.0,
    "open_interest": 43.0,
@@ -2088,7 +2088,7 @@
    "event_title": "Utah vs Cleveland",
    "contract": "Cleveland",
    "yes_bid": 0.69,
-   "yes_ask": 0.7,
+   "yes_ask": 0.71,
    "last_price": 0.7,
    "volume": 67.0,
    "open_interest": 3.0,
@@ -2100,8 +2100,8 @@
    "event_ticker": "KXNBAGAME-26DEC20OKCATL",
    "event_title": "Oklahoma City vs Atlanta",
    "contract": "Oklahoma City",
-   "yes_bid": 0.56,
-   "yes_ask": 0.61,
+   "yes_bid": 0.57,
+   "yes_ask": 0.62,
    "last_price": 0.56,
    "volume": 49.0,
    "open_interest": 49.0,
@@ -2113,8 +2113,8 @@
    "event_ticker": "KXNBAGAME-26DEC20OKCATL",
    "event_title": "Oklahoma City vs Atlanta",
    "contract": "Atlanta",
-   "yes_bid": 0.39,
-   "yes_ask": 0.44,
+   "yes_bid": 0.38,
+   "yes_ask": 0.43,
    "last_price": 0.45,
    "volume": 32.0,
    "open_interest": 32.0,
@@ -2126,8 +2126,8 @@
    "event_ticker": "KXNBAGAME-26DEC20SASNOP",
    "event_title": "San Antonio vs New Orleans",
    "contract": "San Antonio",
-   "yes_bid": 0.72,
-   "yes_ask": 0.75,
+   "yes_bid": 0.73,
+   "yes_ask": 0.77,
    "last_price": 0.74,
    "volume": 51.0,
    "open_interest": 51.0,
@@ -2152,11 +2152,11 @@
    "event_ticker": "KXNBAGAME-26DEC20DETBOS",
    "event_title": "Detroit vs Boston",
    "contract": "Detroit",
-   "yes_bid": 0.28,
-   "yes_ask": 0.31,
-   "last_price": 0.35,
-   "volume": 100.0,
-   "open_interest": 8.0,
+   "yes_bid": 0.29,
+   "yes_ask": 0.32,
+   "last_price": 0.32,
+   "volume": 641.95,
+   "open_interest": 549.95,
    "close_time": "2026-12-23T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
   },
@@ -2165,7 +2165,7 @@
    "event_ticker": "KXNBAGAME-26DEC20DETBOS",
    "event_title": "Detroit vs Boston",
    "contract": "Boston",
-   "yes_bid": 0.68,
+   "yes_bid": 0.69,
    "yes_ask": 0.74,
    "last_price": 0.64,
    "volume": 102.0,
@@ -2178,7 +2178,7 @@
    "event_ticker": "KXNBAGAME-26DEC20GSWMIL",
    "event_title": "Golden State vs Milwaukee",
    "contract": "Golden State",
-   "yes_bid": 0.65,
+   "yes_bid": 0.69,
    "yes_ask": 0.73,
    "last_price": 0.65,
    "volume": 88.0,
@@ -2231,7 +2231,7 @@
    "event_title": "New York vs Cleveland",
    "contract": "New York",
    "yes_bid": 0.56,
-   "yes_ask": 0.59,
+   "yes_ask": 0.62,
    "last_price": 0.56,
    "volume": 20.0,
    "open_interest": 2.0,
@@ -2244,7 +2244,7 @@
    "event_title": "New York vs Cleveland",
    "contract": "Cleveland",
    "yes_bid": 0.38,
-   "yes_ask": 0.44,
+   "yes_ask": 0.43,
    "last_price": 0.43,
    "volume": 7.0,
    "open_interest": 7.0,
@@ -2256,8 +2256,8 @@
    "event_ticker": "KXNBAGAME-26DEC21PHICHA",
    "event_title": "Philadelphia vs Charlotte",
    "contract": "Philadelphia",
-   "yes_bid": 0.56,
-   "yes_ask": 0.59,
+   "yes_bid": 0.57,
+   "yes_ask": 0.67,
    "last_price": 0.58,
    "volume": 176.0,
    "open_interest": 2.0,
@@ -2269,8 +2269,8 @@
    "event_ticker": "KXNBAGAME-26DEC21PHICHA",
    "event_title": "Philadelphia vs Charlotte",
    "contract": "Charlotte",
-   "yes_bid": 0.39,
-   "yes_ask": 0.43,
+   "yes_bid": 0.33,
+   "yes_ask": 0.4,
    "last_price": 0.43,
    "volume": 161.0,
    "open_interest": 59.0,
@@ -2282,7 +2282,7 @@
    "event_ticker": "KXNBAGAME-26DEC21PHXMIN",
    "event_title": "Phoenix vs Minnesota",
    "contract": "Phoenix",
-   "yes_bid": 0.28,
+   "yes_bid": 0.3,
    "yes_ask": 0.33,
    "last_price": 0.37,
    "volume": 31.0,
@@ -2295,8 +2295,8 @@
    "event_ticker": "KXNBAGAME-26DEC21PHXMIN",
    "event_title": "Phoenix vs Minnesota",
    "contract": "Minnesota",
-   "yes_bid": 0.64,
-   "yes_ask": 0.69,
+   "yes_bid": 0.65,
+   "yes_ask": 0.7,
    "last_price": 0.71,
    "volume": 58.0,
    "open_interest": 58.0,
@@ -2943,6 +2943,13 @@
       "Cleveland": 0.5,
       "Orlando": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Cleveland": 0.5,
+      "Orlando": 0.5
+     }
     }
    ],
    "official_result": {
@@ -3108,6 +3115,13 @@
     },
     {
      "t": "2026-12-17T18:38:53+00:00",
+     "p": {
+      "Brooklyn": 0.5,
+      "Dallas": 0.5
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
      "p": {
       "Brooklyn": 0.5,
       "Dallas": 0.5
@@ -3281,6 +3295,13 @@
       "Golden State": 0.5,
       "Indiana": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Golden State": 0.5,
+      "Indiana": 0.5
+     }
     }
    ],
    "official_result": {
@@ -3446,6 +3467,13 @@
     },
     {
      "t": "2026-12-17T18:38:53+00:00",
+     "p": {
+      "Charlotte": 0.5,
+      "Los Angeles C": 0.5
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
      "p": {
       "Charlotte": 0.5,
       "Los Angeles C": 0.5
@@ -3619,6 +3647,13 @@
       "Los Angeles L": 0.5,
       "Minnesota": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Los Angeles L": 0.5,
+      "Minnesota": 0.5
+     }
     }
    ],
    "official_result": {
@@ -3784,6 +3819,13 @@
     },
     {
      "t": "2026-12-17T18:38:53+00:00",
+     "p": {
+      "Memphis": 0.5,
+      "Miami": 0.5
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
      "p": {
       "Memphis": 0.5,
       "Miami": 0.5
@@ -3957,6 +3999,13 @@
       "Houston": 0.5,
       "Milwaukee": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Houston": 0.5,
+      "Milwaukee": 0.5
+     }
     }
    ],
    "official_result": {
@@ -4122,6 +4171,13 @@
     },
     {
      "t": "2026-12-17T18:38:53+00:00",
+     "p": {
+      "New Orleans": 0.5,
+      "New York": 0.5
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
      "p": {
       "New Orleans": 0.5,
       "New York": 0.5
@@ -4295,6 +4351,13 @@
       "Detroit": 0.5,
       "Phoenix": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Detroit": 0.5,
+      "Phoenix": 0.5
+     }
     }
    ],
    "official_result": {
@@ -4460,6 +4523,13 @@
     },
     {
      "t": "2026-12-17T18:38:53+00:00",
+     "p": {
+      "Oklahoma City": 0.5,
+      "Sacramento": 0.5
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
      "p": {
       "Oklahoma City": 0.5,
       "Sacramento": 0.5
@@ -4633,6 +4703,13 @@
       "San Antonio": 0.5,
       "Toronto": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "San Antonio": 0.5,
+      "Toronto": 0.5
+     }
     }
    ],
    "official_result": {
@@ -4798,6 +4875,13 @@
     },
     {
      "t": "2026-12-17T18:38:53+00:00",
+     "p": {
+      "Chicago": 0.5,
+      "Utah": 0.5
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
      "p": {
       "Chicago": 0.5,
       "Utah": 0.5
@@ -4971,6 +5055,13 @@
       "Boston": 0.5,
       "Washington": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Boston": 0.5,
+      "Washington": 0.5
+     }
     }
    ],
    "official_result": {
@@ -5136,6 +5227,13 @@
     },
     {
      "t": "2026-12-17T18:38:53+00:00",
+     "p": {
+      "Atlanta": 0.5,
+      "Denver": 0.5
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
      "p": {
       "Atlanta": 0.5,
       "Denver": 0.5
@@ -5309,6 +5407,13 @@
       "Dallas": 0.5,
       "Philadelphia": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Dallas": 0.5,
+      "Philadelphia": 0.5
+     }
     }
    ],
    "official_result": {
@@ -5478,6 +5583,13 @@
       "Indiana": 0.5,
       "Portland": 0.5
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Indiana": 0.5,
+      "Portland": 0.5
+     }
     }
    ],
    "official_result": {
@@ -5502,7 +5614,7 @@
      "team": "Chicago",
      "status": "active",
      "result": null,
-     "last_price": 0.17,
+     "last_price": 0.19,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -5510,7 +5622,7 @@
      "team": "San Antonio",
      "status": "active",
      "result": null,
-     "last_price": 0.78,
+     "last_price": 0.82,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -5647,6 +5759,13 @@
       "Chicago": 0.175,
       "San Antonio": 0.835
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Chicago": 0.175,
+      "San Antonio": 0.825
+     }
     }
    ],
    "official_result": null,
@@ -5664,7 +5783,7 @@
      "team": "Cleveland",
      "status": "active",
      "result": null,
-     "last_price": 0.42,
+     "last_price": 0.47,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -5809,6 +5928,13 @@
       "Cleveland": 0.465,
       "Detroit": 0.535
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Cleveland": 0.465,
+      "Detroit": 0.535
+     }
     }
    ],
    "official_result": null,
@@ -5826,7 +5952,7 @@
      "team": "Golden State",
      "status": "active",
      "result": null,
-     "last_price": 0.51,
+     "last_price": 0.57,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -5834,7 +5960,7 @@
      "team": "Toronto",
      "status": "active",
      "result": null,
-     "last_price": 0.51,
+     "last_price": 0.42,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -5971,6 +6097,13 @@
       "Golden State": 0.51,
       "Toronto": 0.49
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Golden State": 0.57,
+      "Toronto": 0.445
+     }
     }
    ],
    "official_result": null,
@@ -5988,7 +6121,7 @@
      "team": "Houston",
      "status": "active",
      "result": null,
-     "last_price": 0.63,
+     "last_price": 0.6,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -5996,7 +6129,7 @@
      "team": "Memphis",
      "status": "active",
      "result": null,
-     "last_price": 0.38,
+     "last_price": 0.39,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -6133,6 +6266,13 @@
       "Houston": 0.595,
       "Memphis": 0.42
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Houston": 0.615,
+      "Memphis": 0.39
+     }
     }
    ],
    "official_result": null,
@@ -6150,7 +6290,7 @@
      "team": "Los Angeles C",
      "status": "active",
      "result": null,
-     "last_price": 0.28,
+     "last_price": 0.19,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -6158,7 +6298,7 @@
      "team": "Miami",
      "status": "active",
      "result": null,
-     "last_price": 0.77,
+     "last_price": 0.8,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -6295,6 +6435,13 @@
       "Los Angeles C": 0.225,
       "Miami": 0.78
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Los Angeles C": 0.195,
+      "Miami": 0.805
+     }
     }
    ],
    "official_result": null,
@@ -6312,7 +6459,7 @@
      "team": "Los Angeles L",
      "status": "active",
      "result": null,
-     "last_price": 0.51,
+     "last_price": 0.5,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -6320,7 +6467,7 @@
      "team": "Minnesota",
      "status": "active",
      "result": null,
-     "last_price": 0.48,
+     "last_price": 0.51,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -6457,6 +6604,13 @@
       "Los Angeles L": 0.52,
       "Minnesota": 0.49
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Los Angeles L": 0.505,
+      "Minnesota": 0.5
+     }
     }
    ],
    "official_result": null,
@@ -6474,7 +6628,7 @@
      "team": "New York",
      "status": "active",
      "result": null,
-     "last_price": 0.71,
+     "last_price": 0.7,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -6619,6 +6773,13 @@
       "New York": 0.71,
       "Washington": 0.285
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "New York": 0.7,
+      "Washington": 0.29
+     }
     }
    ],
    "official_result": null,
@@ -6636,7 +6797,7 @@
      "team": "Oklahoma City",
      "status": "active",
      "result": null,
-     "last_price": 0.63,
+     "last_price": 0.6,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -6644,7 +6805,7 @@
      "team": "Charlotte",
      "status": "active",
      "result": null,
-     "last_price": 0.36,
+     "last_price": 0.39,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -6781,6 +6942,13 @@
       "Charlotte": 0.385,
       "Oklahoma City": 0.605
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Charlotte": 0.4,
+      "Oklahoma City": 0.605
+     }
     }
    ],
    "official_result": null,
@@ -6806,7 +6974,7 @@
      "team": "Brooklyn",
      "status": "active",
      "result": null,
-     "last_price": 0.43,
+     "last_price": 0.42,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -6943,6 +7111,13 @@
       "Brooklyn": 0.43,
       "Orlando": 0.595
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Brooklyn": 0.405,
+      "Orlando": 0.595
+     }
     }
    ],
    "official_result": null,
@@ -6960,7 +7135,7 @@
      "team": "Phoenix",
      "status": "active",
      "result": null,
-     "last_price": 0.69,
+     "last_price": 0.68,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -7104,6 +7279,13 @@
      "p": {
       "Milwaukee": 0.315,
       "Phoenix": 0.685
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Milwaukee": 0.315,
+      "Phoenix": 0.695
      }
     }
    ],
@@ -7267,6 +7449,13 @@
       "New Orleans": 0.73,
       "Sacramento": 0.275
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "New Orleans": 0.735,
+      "Sacramento": 0.265
+     }
     }
    ],
    "official_result": null,
@@ -7429,6 +7618,13 @@
       "Boston": 0.825,
       "Utah": 0.175
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Boston": 0.85,
+      "Utah": 0.145
+     }
     }
    ],
    "official_result": null,
@@ -7454,7 +7650,7 @@
      "team": "Dallas",
      "status": "active",
      "result": null,
-     "last_price": 0.67,
+     "last_price": 0.66,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -7591,6 +7787,13 @@
       "Chicago": 0.335,
       "Dallas": 0.665
      }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Chicago": 0.34,
+      "Dallas": 0.67
+     }
     }
    ],
    "official_result": null,
@@ -7616,7 +7819,7 @@
      "team": "Denver",
      "status": "active",
      "result": null,
-     "last_price": 0.53,
+     "last_price": 0.55,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -7752,6 +7955,13 @@
      "p": {
       "Denver": 0.57,
       "Los Angeles L": 0.435
+     }
+    },
+    {
+     "t": "2026-12-17T22:30:00+00:00",
+     "p": {
+      "Denver": 0.555,
+      "Los Angeles L": 0.44
      }
     }
    ],
@@ -8089,7 +8299,7 @@
     "winner": false
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8117,7 +8327,7 @@
     "winner": false
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8145,7 +8355,7 @@
     "winner": true
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8173,7 +8383,7 @@
     "winner": false
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8201,7 +8411,7 @@
     "winner": true
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8229,7 +8439,7 @@
     "winner": true
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8257,7 +8467,7 @@
     "winner": true
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8285,7 +8495,7 @@
     "winner": false
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8313,7 +8523,7 @@
     "winner": false
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8341,7 +8551,7 @@
     "winner": true
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8369,7 +8579,7 @@
     "winner": false
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8397,7 +8607,7 @@
     "winner": false
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-16",
@@ -8425,7 +8635,7 @@
     "winner": true
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-17",
@@ -8453,7 +8663,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-17",
@@ -8481,7 +8691,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   },
   {
    "date": "2026-12-17",
@@ -8509,13 +8719,13 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-   "retrieved_at_utc": "2026-12-17T18:38:58+00:00"
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00"
   }
  ],
  "injury": {
   "meta": {
    "index_page_url": "https://official.nba.com/nba-injury-report/",
-   "retrieved_at_utc": "2026-12-17T18:38:59+00:00",
+   "retrieved_at_utc": "2026-12-17T22:30:01+00:00",
    "ok": true,
    "report_revision_et": "2026-12-16T01:30:00 ET",
    "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
@@ -10433,7 +10643,7 @@
     "file": "Injury-Report_2026-12-16_01_30AM.pdf",
     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
     "revision": "2026-12-16T01:30:00 ET",
-    "retrieved_at_utc": "2026-12-17T18:38:59+00:00",
+    "retrieved_at_utc": "2026-12-17T22:30:01+00:00",
     "rows_count": 121,
     "diagnostics": {
      "tokens": 1159,
