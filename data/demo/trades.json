@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T00:59:15Z",
+ "updated_at": "2026-12-17T01:05:44Z",
  "mode": "kalshi-demo-live",
  "trades": [
   {
@@ -52,6 +52,94 @@
    "fill_count": 10.0,
    "fill_yes_cost": 6.1,
    "actual_fees": 0.1666
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+   "side": "yes",
+   "contracts": 10,
+   "entry_price": 0.09,
+   "fee_estimate": 0.0574,
+   "cost_cents": 96,
+   "model_prob": 0.12,
+   "ev_at_entry": 0.2426,
+   "signal_detail": {
+    "exec_price": 0.09,
+    "prior": 0.03
+   },
+   "quote_age_min": 1.1,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:05:40Z",
+   "status": "order_placed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-702a07eca229",
+   "event_ticker": "KXNBAGAME-26DEC16GSWIND",
+   "market_title": "Golden State wins",
+   "nba_game_id": "0022600371",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256525.94,
+   "ledger_hash": "9270f4e52aebf9498fecd6b278c1e68233ed3d3af6700426a215b28f5a02dde8",
+   "client_order_id": "DB8-702a07eca229",
+   "order_route": "v2",
+   "order_http_status": 201,
+   "order_id": "01a28188-8ea0-708b-83f9-4d52bde8744a",
+   "order_response": {
+    "client_order_id": "DB8-702a07eca229",
+    "fill_count": "0.00",
+    "order_id": "01a28188-8ea0-708b-83f9-4d52bde8744a",
+    "remaining_count": "10.00",
+    "ts_ms": 1797469540890
+   },
+   "order_placed_at": "2026-12-17T01:05:40Z",
+   "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+   "order_sha256": "c0c094fe008f108ff11dd64cd0dbb319ed55b11f4e7694d6fe217967abe1e303"
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16GSWIND-IND",
+   "side": "no",
+   "contracts": 10,
+   "entry_price": 0.09,
+   "fee_estimate": 0.0574,
+   "cost_cents": 96,
+   "model_prob": 0.12,
+   "ev_at_entry": 0.2426,
+   "signal_detail": {
+    "exec_price": 0.09,
+    "prior": 0.03
+   },
+   "quote_age_min": 1.1,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:05:41Z",
+   "status": "order_placed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-76819b02d413",
+   "event_ticker": "KXNBAGAME-26DEC16GSWIND",
+   "market_title": "Indiana wins",
+   "nba_game_id": "0022600371",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256525.94,
+   "ledger_hash": "16d6058cc50d1bdcf70b16b7d3efd751f21727a0b6a171b334bc3b4d91e3bd86",
+   "client_order_id": "DB8-76819b02d413",
+   "order_route": "v2",
+   "order_http_status": 201,
+   "order_id": "01a28188-9288-7be0-8aee-82414e20c6af",
+   "order_response": {
+    "client_order_id": "DB8-76819b02d413",
+    "fill_count": "0.00",
+    "order_id": "01a28188-9288-7be0-8aee-82414e20c6af",
+    "remaining_count": "10.00",
+    "ts_ms": 1797469541376
+   },
+   "order_placed_at": "2026-12-17T01:05:41Z",
+   "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+   "order_sha256": "66facbcf0a17943db744e4439d806ffaba7502057ac5e748c15c7c28f433bd2d"
   }
  ]
 }
