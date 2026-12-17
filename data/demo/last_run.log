@@ -508,3 +508,9 @@ cycle: markets 80/80 signals={'SK4_LONGSHOT_EXTREME': 4} new_placed=0 rejected={
 settle: settled_now=0 balance=2551.3094 portfolio_value=12.45 open=819c
 report: settled=0 wins=0 net=0c roi=None z=None chain_ok=True open=7
 ledger entries=15 ok=True problems=[]
+probe: AUTH OK balance=2551.3094 (balance_dollars) portfolio_value=9.6 (portfolio_value_dollars)
+self-test: cooldown (145 min old); skipping
+cycle: markets 84/84 signals={'SK2_DEPTH_IMBALANCE': 1, 'SK4_LONGSHOT_EXTREME': 10} new_placed=0 rejected={'open_position_exists': 2, 'invalid_price': 4} route=v2
+settle: settled_now=0 balance=2551.3094 portfolio_value=10.05 open=819c
+report: settled=0 wins=0 net=0c roi=None z=None chain_ok=True open=12
+ledger entries=25 ok=True problems=[]

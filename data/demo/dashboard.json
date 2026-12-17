@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T01:36:24Z",
+ "generated_at": "2026-12-17T01:42:03Z",
  "performance": {
-  "generated_at": "2026-12-17T01:36:24Z",
+  "generated_at": "2026-12-17T01:42:03Z",
   "mode": "kalshi-demo-live (real demo-account orders, play money)",
   "tested_family": [
    "SK1_JUMP_FADE",
@@ -24,14 +24,14 @@
   },
   "by_strategy": {},
   "by_category": {},
-  "open_picks": 7,
+  "open_picks": 12,
   "settled_picks": 0,
-  "equity_series_points": 84,
+  "equity_series_points": 85,
   "account": {
    "balance": 2551.3094,
-   "portfolio_value": 12.45,
+   "portfolio_value": 10.05,
    "auth_ok": true,
-   "retrieved_at": "2026-12-17T01:36:24Z"
+   "retrieved_at": "2026-12-17T01:42:02Z"
   },
   "route": {
    "route": "v2",
@@ -54,16 +54,17 @@
    "error": null
   },
   "ledger": {
-   "entries": 15,
+   "entries": 25,
    "chain_ok": true,
    "problems": []
   },
   "last_run": {
-   "at": "2026-12-17T01:36:23Z",
-   "tickers": 80,
-   "markets_ok": 80,
+   "at": "2026-12-17T01:42:02Z",
+   "tickers": 84,
+   "markets_ok": 84,
    "signals": {
-    "SK4_LONGSHOT_EXTREME": 4
+    "SK2_DEPTH_IMBALANCE": 1,
+    "SK4_LONGSHOT_EXTREME": 10
    },
    "route": "v2"
   },
@@ -367,6 +368,168 @@
    "equity_cents_at_sizing": 256375.94,
    "ledger_hash": "3065c89f3b6a5dc32bad9fd4bf72b3582edea78141dbd6f9900df17d7233fdd8",
    "client_order_id": "DB8-1c4719bbd770",
+   "order_error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
+  },
+  {
+   "strategy_id": "SK2_DEPTH_IMBALANCE",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16SACOKC-SAC",
+   "side": "yes",
+   "contracts": 10,
+   "entry_price": 0.2,
+   "fee_estimate": 0.112,
+   "cost_cents": 211,
+   "model_prob": 0.65,
+   "ev_at_entry": 4.388,
+   "signal_detail": {
+    "imbalance": 1.0,
+    "yes_depth": 90.0,
+    "no_depth": 0.0,
+    "entry_price": 0.2
+   },
+   "quote_age_min": 0.3,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:42:00Z",
+   "status": "order_failed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-7f8fe23dde73",
+   "event_ticker": "KXNBAGAME-26DEC16SACOKC",
+   "market_title": "Sacramento wins",
+   "nba_game_id": "0022600378",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256090.94,
+   "ledger_hash": "975622ed218dfa9112dbc3d6c252fbd3b6675e364d5eb774c54ab7f713d39a01",
+   "client_order_id": "DB8-7f8fe23dde73",
+   "order_error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
+   "side": "no",
+   "contracts": 10,
+   "entry_price": 0.05,
+   "fee_estimate": 0.0333,
+   "cost_cents": 53,
+   "model_prob": 0.08,
+   "ev_at_entry": 0.2667,
+   "signal_detail": {
+    "exec_price": 0.05,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.3,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:42:00Z",
+   "status": "order_failed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-5bc004dba984",
+   "event_ticker": "KXNBAGAME-26DEC16CLEORL",
+   "market_title": "Cleveland wins",
+   "nba_game_id": "0022600372",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256090.94,
+   "ledger_hash": "1607325d10c2ddb0d7553c60d9f50b88b66849bc37c1d199cf6ef48a7eadf93f",
+   "client_order_id": "DB8-5bc004dba984",
+   "order_error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16CLEORL-ORL",
+   "side": "yes",
+   "contracts": 10,
+   "entry_price": 0.05,
+   "fee_estimate": 0.0333,
+   "cost_cents": 53,
+   "model_prob": 0.08,
+   "ev_at_entry": 0.2667,
+   "signal_detail": {
+    "exec_price": 0.05,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.3,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:42:01Z",
+   "status": "order_failed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-f991f0a11763",
+   "event_ticker": "KXNBAGAME-26DEC16CLEORL",
+   "market_title": "Orlando wins",
+   "nba_game_id": "0022600372",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256090.94,
+   "ledger_hash": "bd589cd7c9ee00514111aa23cec16970a1e2365f314fbc5ae23156be9dfdebad",
+   "client_order_id": "DB8-f991f0a11763",
+   "order_error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16MILHOU-HOU",
+   "side": "no",
+   "contracts": 10,
+   "entry_price": 0.1,
+   "fee_estimate": 0.063,
+   "cost_cents": 106,
+   "model_prob": 0.13,
+   "ev_at_entry": 0.237,
+   "signal_detail": {
+    "exec_price": 0.1,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.3,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-HOU",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:42:01Z",
+   "status": "order_failed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-b3e8d7e69d07",
+   "event_ticker": "KXNBAGAME-26DEC16MILHOU",
+   "market_title": "Houston wins",
+   "nba_game_id": "0022600379",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256090.94,
+   "ledger_hash": "937d25853f1ad8e04622a0e46955ab311cc7f49919e26e72023b44888772f030",
+   "client_order_id": "DB8-b3e8d7e69d07",
+   "order_error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16MILHOU-MIL",
+   "side": "yes",
+   "contracts": 10,
+   "entry_price": 0.1,
+   "fee_estimate": 0.063,
+   "cost_cents": 106,
+   "model_prob": 0.13,
+   "ev_at_entry": 0.237,
+   "signal_detail": {
+    "exec_price": 0.1,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.3,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-MIL",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:42:01Z",
+   "status": "order_failed",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-456ee9842407",
+   "event_ticker": "KXNBAGAME-26DEC16MILHOU",
+   "market_title": "Milwaukee wins",
+   "nba_game_id": "0022600379",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 256090.94,
+   "ledger_hash": "7168e99c77d93ac33143531a06e468b91561cb6e7e856c1c44491f47bb18c685",
+   "client_order_id": "DB8-456ee9842407",
    "order_error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
   }
  ],
@@ -1709,9 +1872,25 @@
     "portfolio_value_source": "portfolio_value_dollars",
     "retrieved_at": "2026-12-17T01:36:24Z",
     "response_sha256": "03c334652705184952e3d9194d4db1136c1911424fa6d7c767cc9c571da8c77b"
+   },
+   {
+    "ts": "2026-12-17T01:42:02Z",
+    "balance": 2551.3094,
+    "portfolio_value": 10.05,
+    "equity_total": 2561.3594,
+    "realized_pnl_cents": 0,
+    "settled_stake_cents": 0,
+    "open_exposure_cents": 819,
+    "open_picks": 3,
+    "settled_picks": 0,
+    "source": "GET /portfolio/balance (authenticated)",
+    "balance_source": "balance_dollars",
+    "portfolio_value_source": "portfolio_value_dollars",
+    "retrieved_at": "2026-12-17T01:42:02Z",
+    "response_sha256": "8ed833deecac580003d4677c600c366fbfe899ecd27e7f13fabae3cfb195780d"
    }
   ],
-  "updated_at": "2026-12-17T01:36:24Z",
+  "updated_at": "2026-12-17T01:42:02Z",
   "mode": "kalshi-demo-live",
   "units": "dollars"
  },
@@ -1719,7 +1898,7 @@
   "kalshi_demo_api": {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2",
    "used_for": "Authenticated portfolio, orders, fills, settlements; public markets, order books, trade prints, events.",
-   "retrieved_at": "2026-12-17T01:36:24Z"
+   "retrieved_at": "2026-12-17T01:42:03Z"
   },
   "kalshi_create_order_v2": {
    "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
@@ -1743,19 +1922,23 @@
   }
  },
  "last_run": {
-  "at": "2026-12-17T01:36:23Z",
+  "at": "2026-12-17T01:42:02Z",
   "stage": "cycle",
-  "tickers": 80,
-  "markets_ok": 80,
-  "books_ok": 80,
+  "tickers": 84,
+  "markets_ok": 84,
+  "books_ok": 84,
   "signals": {
-   "SK4_LONGSHOT_EXTREME": 4
+   "SK2_DEPTH_IMBALANCE": 1,
+   "SK4_LONGSHOT_EXTREME": 10
   },
-  "rejected": {},
+  "rejected": {
+   "open_position_exists": 2,
+   "invalid_price": 4
+  },
   "placed": 0,
   "placed_new": 0,
-  "trade_prints_new": 1529,
-  "trade_prints_duplicate": 172,
+  "trade_prints_new": 1655,
+  "trade_prints_duplicate": 166,
   "history_entries": 10000,
   "prereg_ok": true,
   "prereg_problems": [],
@@ -1768,15 +1951,15 @@
    "max_trades_per_run": 6,
    "mode": "demo"
   },
-  "equity_cents": 256375.94,
+  "equity_cents": 256090.94,
   "dry_run": false
  },
  "auth": {
-  "at": "2026-12-17T01:36:24Z",
+  "at": "2026-12-17T01:42:02Z",
   "auth_ok": true,
   "balance": 2551.3094,
-  "portfolio_value": 12.45,
-  "retrieved_at": "2026-12-17T01:36:24Z",
-  "response_sha256": "03c334652705184952e3d9194d4db1136c1911424fa6d7c767cc9c571da8c77b"
+  "portfolio_value": 10.05,
+  "retrieved_at": "2026-12-17T01:42:02Z",
+  "response_sha256": "8ed833deecac580003d4677c600c366fbfe899ecd27e7f13fabae3cfb195780d"
  }
 }
