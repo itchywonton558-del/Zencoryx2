@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T05:14:24Z",
+ "generated_at": "2026-12-17T05:19:44Z",
  "performance": {
-  "generated_at": "2026-12-17T05:14:24Z",
+  "generated_at": "2026-12-17T05:19:44Z",
   "mode": "kalshi-demo-live (real demo-account orders, play money)",
   "tested_family": [
    "SK1_JUMP_FADE",
@@ -77,9 +77,9 @@
   "equity_series_points": 120,
   "account": {
    "balance": 4989.2534,
-   "portfolio_value": 7.72,
+   "portfolio_value": 7.63,
    "auth_ok": true,
-   "retrieved_at": "2026-12-17T05:14:23Z"
+   "retrieved_at": "2026-12-17T05:19:44Z"
   },
   "route": {
    "route": "v2",
@@ -93,13 +93,13 @@
    "note": "Which order-write route the demo exchange accepted; discovered by the self-test, never assumed."
   },
   "self_test": {
-   "at": "2026-12-16T23:17:10Z",
-   "order_ok": true,
-   "route": "v2",
-   "cancel_ok": true,
+   "at": "2026-12-17T05:19:44Z",
+   "order_ok": false,
+   "route": null,
+   "cancel_ok": null,
    "skipped": null,
    "reason": null,
-   "error": null
+   "error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
   },
   "ledger": {
    "entries": 103,
@@ -116,6 +116,16 @@
    "route": "v2"
   },
   "flags": [
+   {
+    "id": "D-03",
+    "severity": "high",
+    "text": "Order-path self-test failed: POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_m"
+   },
+   {
+    "id": "D-04",
+    "severity": "medium",
+    "text": "No verified order route yet (self-test skipped or pending). Strategy orders may fail until proven."
+   },
    {
     "id": "D-05",
     "severity": "medium",
@@ -3932,7 +3942,7 @@
   "kalshi_demo_api": {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2",
    "used_for": "Authenticated portfolio, orders, fills, settlements; public markets, order books, trade prints, events.",
-   "retrieved_at": "2026-12-17T05:14:24Z"
+   "retrieved_at": "2026-12-17T05:19:44Z"
   },
   "kalshi_create_order_v2": {
    "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
@@ -3985,11 +3995,11 @@
   "dry_run": false
  },
  "auth": {
-  "at": "2026-12-17T05:14:24Z",
+  "at": "2026-12-17T05:19:44Z",
   "auth_ok": true,
   "balance": 4989.2534,
-  "portfolio_value": 7.72,
-  "retrieved_at": "2026-12-17T05:14:23Z",
-  "response_sha256": "bb6249e50a2df4111359c962b7140368828e4c78e46f02710654babee6d26973"
+  "portfolio_value": 7.63,
+  "retrieved_at": "2026-12-17T05:19:44Z",
+  "response_sha256": "e880c9ce73e4736d716d060b5ed2caab0b831bfd80bdb38a16dca678a2c59363"
  }
 }

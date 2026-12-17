@@ -1,12 +1,45 @@
 {
- "at": "2026-12-17T05:14:24Z",
+ "at": "2026-12-17T05:19:44Z",
+ "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+ "key_id_present": true,
+ "key_present": true,
  "auth_ok": true,
+ "http_status": 200,
+ "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
+ "retrieved_at": "2026-12-17T05:19:44Z",
+ "response_sha256": "e880c9ce73e4736d716d060b5ed2caab0b831bfd80bdb38a16dca678a2c59363",
  "units": "dollars",
  "balance": 4989.2534,
  "balance_source": "balance_dollars",
- "portfolio_value": 7.72,
+ "portfolio_value": 7.63,
  "portfolio_value_source": "portfolio_value_dollars",
- "retrieved_at": "2026-12-17T05:14:23Z",
- "response_sha256": "bb6249e50a2df4111359c962b7140368828e4c78e46f02710654babee6d26973",
- "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance"
+ "response": {
+  "balance": 498925,
+  "balance_breakdown": [
+   {
+    "balance": "4979.2534",
+    "exchange_index": 0
+   },
+   {
+    "balance": "0.0000",
+    "exchange_index": 1
+   },
+   {
+    "balance": "10.0000",
+    "exchange_index": 2
+   },
+   {
+    "balance": "0.0000",
+    "exchange_index": 3
+   },
+   {
+    "balance": "0.0000",
+    "exchange_index": 4
+   }
+  ],
+  "balance_dollars": "4989.2534",
+  "portfolio_value": 763,
+  "portfolio_value_dollars": "7.6300",
+  "updated_ts": 1797484784
+ }
 }

@@ -1,24 +1,7 @@
 {
- "at": "2026-12-16T23:17:10Z",
- "ticker": "KXNBAGAME-26DEC16CLEORL-CLE",
+ "at": "2026-12-17T05:19:44Z",
+ "ticker": "KXNBAGAME-26DEC16LALMIN-LAL",
  "purpose": "auth/order-path health check (not a strategy trade)",
- "order_ok": true,
- "route": "v2",
- "http_status": 201,
- "response": {
-  "client_order_id": "DB8-SELF-f7db0a39e3",
-  "fill_count": "0.00",
-  "order_id": "01a28125-38f0-7477-89bd-867b7e515726",
-  "remaining_count": "1.00",
-  "ts_ms": 1797463030615
- },
- "client_order_id": "DB8-SELF-f7db0a39e3",
- "cancel_ok": true,
- "cancel_status": 200,
- "cancel_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders/01a28125-38f0-7477-89bd-867b7e515726",
- "cancel_response": {
-  "order_id": "01a28125-38f0-7477-89bd-867b7e515726",
-  "reduced_by": "1.00",
-  "ts_ms": 1797463030726
- }
+ "order_ok": false,
+ "error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
 }
