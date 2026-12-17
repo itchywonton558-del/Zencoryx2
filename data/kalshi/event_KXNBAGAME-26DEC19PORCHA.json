@@ -1,0 +1,142 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC19PORCHA",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-17T06:55:24Z",
+  "elapsed_ms": 26,
+  "response_sha256": "fc32519fd647638d1b0cc688e7022bdebd47c76a6f02bc7613daa722be9160c2",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXNBAGAME-26DEC19PORCHA",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-15T23:08:14.539276Z",
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXNBAGAME",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "sub_title": "POR vs CHA (Dec 19)",
+   "title": "Portland vs Charlotte"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-21T23:00:00Z",
+    "created_time": "2026-12-15T23:08:14.5296Z",
+    "custom_strike": {
+     "basketball_team": "2229b01e-68eb-46ad-adf4-71a9533c84fc"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC19PORCHA",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-20T05:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.6100",
+    "latest_expiration_time": "2026-12-21T23:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.4400",
+    "no_bid_dollars": "0.4000",
+    "no_sub_title": "Portland",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-20T02:00:00Z",
+    "open_interest_fp": "136.00",
+    "open_time": "2026-12-15T23:36:15Z",
+    "previous_price_dollars": "0.6200",
+    "previous_yes_ask_dollars": "0.7000",
+    "previous_yes_bid_dollars": "0.6000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Portland wins the Portland vs Charlotte Pro Basketball game originally scheduled for Dec 19, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Portland vs Charlotte game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+    "title": "Portland wins",
+    "updated_time": "2026-12-15T23:36:15.259898Z",
+    "volume_24h_fp": "421.00",
+    "volume_fp": "717.00",
+    "yes_ask_dollars": "0.6000",
+    "yes_ask_size_fp": "470.35",
+    "yes_bid_dollars": "0.5600",
+    "yes_bid_size_fp": "470.35",
+    "yes_sub_title": "Portland"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-21T23:00:00Z",
+    "created_time": "2026-12-15T23:08:14.5296Z",
+    "custom_strike": {
+     "basketball_team": "7c980c51-fa76-4571-b165-242b2a00f3a1"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC19PORCHA",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-20T05:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.3300",
+    "latest_expiration_time": "2026-12-21T23:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.6200",
+    "no_bid_dollars": "0.5600",
+    "no_sub_title": "Charlotte",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-20T02:00:00Z",
+    "open_interest_fp": "27.00",
+    "open_time": "2026-12-15T23:36:15Z",
+    "previous_price_dollars": "0.3900",
+    "previous_yes_ask_dollars": "0.4000",
+    "previous_yes_bid_dollars": "0.3100",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Charlotte wins the Portland vs Charlotte Pro Basketball game originally scheduled for Dec 19, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Portland vs Charlotte game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
+    "title": "Charlotte wins",
+    "updated_time": "2026-12-15T23:36:15.259898Z",
+    "volume_24h_fp": "328.00",
+    "volume_fp": "493.00",
+    "yes_ask_dollars": "0.4400",
+    "yes_ask_size_fp": "536.30",
+    "yes_bid_dollars": "0.3800",
+    "yes_bid_size_fp": "536.30",
+    "yes_sub_title": "Charlotte"
+   }
+  ]
+ }
+}
