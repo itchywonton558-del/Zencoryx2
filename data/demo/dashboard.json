@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T02:56:15Z",
+ "generated_at": "2026-12-17T03:02:43Z",
  "performance": {
-  "generated_at": "2026-12-17T02:56:15Z",
+  "generated_at": "2026-12-17T03:02:43Z",
   "mode": "kalshi-demo-live (real demo-account orders, play money)",
   "tested_family": [
    "SK1_JUMP_FADE",
@@ -13,25 +13,61 @@
   "multiple_testing_note": "5 strategies are tested simultaneously (SK1-SK4 frozen in src/shadow_trader.py, H1b frozen in strategies/prereg/). Any publishable claim must survive the per-strategy gates AND this disclosed family size.",
   "z_definition": "z = sum(pnl + fees) / sqrt(sum(stake^2 * p * (1-p))) against the break-even null that the executable price is the true probability; formula published on demo/index.html.",
   "overall": {
-   "n": 0,
+   "n": 11,
    "wins": 0,
-   "losses": 0,
-   "stake_cents": 0,
-   "fees": 0,
-   "net_cents": 0,
-   "roi": null,
-   "z": null
+   "losses": 11,
+   "stake_cents": 778,
+   "fees": 0.2891,
+   "net_cents": -760,
+   "roi": -0.9769,
+   "z": -10.169
   },
-  "by_strategy": {},
-  "by_category": {},
-  "open_picks": 32,
-  "settled_picks": 0,
-  "equity_series_points": 97,
+  "by_strategy": {
+   "SK2_DEPTH_IMBALANCE": {
+    "n": 1,
+    "wins": 0,
+    "losses": 1,
+    "stake_cents": 127,
+    "fees": 0.0456,
+    "net_cents": -125,
+    "roi": -0.9843,
+    "z": -2.918,
+    "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+    "in_testing_family": true
+   },
+   "SK4_LONGSHOT_EXTREME": {
+    "n": 10,
+    "wins": 0,
+    "losses": 10,
+    "stake_cents": 651,
+    "fees": 0.2435,
+    "net_cents": -635,
+    "roi": -0.9754,
+    "z": -10.373,
+    "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+    "in_testing_family": true
+   }
+  },
+  "by_category": {
+   "single": {
+    "n": 11,
+    "wins": 0,
+    "losses": 11,
+    "stake_cents": 778,
+    "fees": 0.2891,
+    "net_cents": -760,
+    "roi": -0.9769,
+    "z": -10.169
+   }
+  },
+  "open_picks": 21,
+  "settled_picks": 11,
+  "equity_series_points": 98,
   "account": {
    "balance": 4986.3793,
-   "portfolio_value": 29.02,
+   "portfolio_value": 11.77,
    "auth_ok": true,
-   "retrieved_at": "2026-12-17T02:56:12Z"
+   "retrieved_at": "2026-12-17T03:02:33Z"
   },
   "route": {
    "route": "v2",
@@ -54,17 +90,17 @@
    "error": null
   },
   "ledger": {
-   "entries": 65,
+   "entries": 76,
    "chain_ok": true,
    "problems": []
   },
   "last_run": {
-   "at": "2026-12-17T02:56:11Z",
-   "tickers": 84,
-   "markets_ok": 84,
+   "at": "2026-12-17T03:02:32Z",
+   "tickers": 74,
+   "markets_ok": 74,
    "signals": {
     "SK2_DEPTH_IMBALANCE": 9,
-    "SK4_LONGSHOT_EXTREME": 12
+    "SK4_LONGSHOT_EXTREME": 10
    },
    "route": "v2"
   },
@@ -167,7 +203,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:05:40Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-702a07eca229",
    "event_ticker": "KXNBAGAME-26DEC16GSWIND",
@@ -193,7 +229,13 @@
    "order_sha256": "c0c094fe008f108ff11dd64cd0dbb319ed55b11f4e7694d6fe217967abe1e303",
    "fill_count": 10.0,
    "fill_yes_cost": 0.9,
-   "actual_fees": 0.0
+   "actual_fees": 0.0,
+   "won": false,
+   "settlement_result": "no",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.9,
+   "pnl_cents": -90,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -214,7 +256,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:05:41Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-76819b02d413",
    "event_ticker": "KXNBAGAME-26DEC16GSWIND",
@@ -240,7 +282,13 @@
    "order_sha256": "66facbcf0a17943db744e4439d806ffaba7502057ac5e748c15c7c28f433bd2d",
    "fill_count": 10.0,
    "fill_yes_cost": 9.1,
-   "actual_fees": 0.0
+   "actual_fees": 0.0,
+   "won": false,
+   "settlement_result": "yes",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.9,
+   "pnl_cents": -90,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -551,7 +599,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:48:06Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-acad672b9348",
    "event_ticker": "KXNBAGAME-26DEC16CLEORL",
@@ -577,7 +625,13 @@
    "order_sha256": "3fd23d2bcb43c6dd91d9f012746743b1060c34ab551b1b1f8b2a1e0d5e46b741",
    "fill_count": 10.0,
    "fill_yes_cost": 9.7,
-   "actual_fees": 0.0
+   "actual_fees": 0.0,
+   "won": false,
+   "settlement_result": "yes",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.3,
+   "pnl_cents": -30,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -598,7 +652,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:48:07Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-658904fa3de3",
    "event_ticker": "KXNBAGAME-26DEC16CLEORL",
@@ -626,7 +680,13 @@
    "order_sha256": "ac9f9841929a48645fc69bd331480fb83351596eaac2068f8e695301bf4d5e37",
    "fill_count": 10.0,
    "fill_yes_cost": 0.3,
-   "actual_fees": 0.0204
+   "actual_fees": 0.0204,
+   "won": false,
+   "settlement_result": "no",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.3204,
+   "pnl_cents": -32,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -647,7 +707,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-CHA",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:48:07Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-65a3703c37aa",
    "event_ticker": "KXNBAGAME-26DEC16LACCHA",
@@ -675,7 +735,13 @@
    "order_sha256": "f200b282b45ada226db85d98407e2418f9f9f713514e2597374ea8e5ca941266",
    "fill_count": 10.0,
    "fill_yes_cost": 9.7,
-   "actual_fees": 0.0204
+   "actual_fees": 0.0204,
+   "won": false,
+   "settlement_result": "yes",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.4204,
+   "pnl_cents": -42,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -696,7 +762,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-LAC",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:48:08Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-ef42fb592d17",
    "event_ticker": "KXNBAGAME-26DEC16LACCHA",
@@ -724,7 +790,13 @@
    "order_sha256": "584426256a8a43e1e5b436dcd740ef940a22fb597a62f53fb9025449c3098883",
    "fill_count": 10.0,
    "fill_yes_cost": 0.3,
-   "actual_fees": 0.0204
+   "actual_fees": 0.0204,
+   "won": false,
+   "settlement_result": "no",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.3204,
+   "pnl_cents": -32,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -843,7 +915,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-DET",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:53:50Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-f93b11495da3",
    "event_ticker": "KXNBAGAME-26DEC16PHXDET",
@@ -871,7 +943,13 @@
    "order_sha256": "03b55c25f23cf7a0814128bd84f727079267d71bc410052a65661f0cffd939b3",
    "fill_count": 10.0,
    "fill_yes_cost": 0.6,
-   "actual_fees": 0.0395
+   "actual_fees": 0.0395,
+   "won": false,
+   "settlement_result": "no",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.8395,
+   "pnl_cents": -84,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -892,7 +970,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-PHX",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:53:50Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-233b266ee883",
    "event_ticker": "KXNBAGAME-26DEC16PHXDET",
@@ -920,7 +998,13 @@
    "order_sha256": "477b50299206d0eea2fb0398792f5699e7c45a7f2b8914d48321d8f2cdd694e7",
    "fill_count": 10.0,
    "fill_yes_cost": 9.2,
-   "actual_fees": 0.0516
+   "actual_fees": 0.0516,
+   "won": false,
+   "settlement_result": "yes",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.8516,
+   "pnl_cents": -85,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -1333,7 +1417,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T02:43:59Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-b22a77948f99",
    "event_ticker": "KXNBAGAME-26DEC16WASBOS",
@@ -1361,7 +1445,13 @@
    "order_sha256": "5b1c115be17a2e55c9a243189be68a9024eccee5327566e4ca93138ae046cc25",
    "fill_count": 10.0,
    "fill_yes_cost": 9.3,
-   "actual_fees": 0.0456
+   "actual_fees": 0.0456,
+   "won": false,
+   "settlement_result": "yes",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -1.2456,
+   "pnl_cents": -125,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK2_DEPTH_IMBALANCE",
@@ -1433,7 +1523,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T02:50:24Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-d95bc76f9cb3",
    "event_ticker": "KXNBAGAME-26DEC16WASBOS",
@@ -1461,7 +1551,13 @@
    "order_sha256": "4e35037b07106c766e203d286be85631debc9e4b235944c3480ec725c41e5237",
    "fill_count": 10.0,
    "fill_yes_cost": 9.3,
-   "actual_fees": 0.0456
+   "actual_fees": 0.0456,
+   "won": false,
+   "settlement_result": "yes",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.7456,
+   "pnl_cents": -75,
+   "settled_at": "2026-12-17T03:02:43Z"
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -1482,7 +1578,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T02:50:25Z",
-   "status": "pending_settlement",
+   "status": "settled",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-7bb8ee54068b",
    "event_ticker": "KXNBAGAME-26DEC16WASBOS",
@@ -1510,7 +1606,13 @@
    "order_sha256": "b746211056698aef96f366ad74ef14704959300bf9c2e13f2c5a88c64ce34c13",
    "fill_count": 10.0,
    "fill_yes_cost": 0.7,
-   "actual_fees": 0.0456
+   "actual_fees": 0.0456,
+   "won": false,
+   "settlement_result": "no",
+   "truth_source": "exchange_market_result",
+   "pnl_dollars": -0.7456,
+   "pnl_cents": -75,
+   "settled_at": "2026-12-17T03:02:43Z"
   }
  ],
  "equity": {
@@ -3060,9 +3162,25 @@
     "portfolio_value_source": "portfolio_value_dollars",
     "retrieved_at": "2026-12-17T02:56:12Z",
     "response_sha256": "7bd4a6875f097778c51bfe0298608fd11f09abc766acd586334e165a0f20c5f0"
+   },
+   {
+    "ts": "2026-12-17T03:02:43Z",
+    "balance": 4986.3793,
+    "portfolio_value": 11.77,
+    "equity_total": 4998.1493,
+    "realized_pnl_cents": -760,
+    "settled_stake_cents": 778,
+    "open_exposure_cents": 2069,
+    "open_picks": 12,
+    "settled_picks": 11,
+    "source": "GET /portfolio/balance (authenticated)",
+    "balance_source": "balance_dollars",
+    "portfolio_value_source": "portfolio_value_dollars",
+    "retrieved_at": "2026-12-17T03:02:33Z",
+    "response_sha256": "b04973e21385ccf4eba3623995f1ed205f183478a7567a7966c99082b8f1f6d3"
    }
   ],
-  "updated_at": "2026-12-17T02:56:15Z",
+  "updated_at": "2026-12-17T03:02:43Z",
   "mode": "kalshi-demo-live",
   "units": "dollars"
  },
@@ -3070,7 +3188,7 @@
   "kalshi_demo_api": {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2",
    "used_for": "Authenticated portfolio, orders, fills, settlements; public markets, order books, trade prints, events.",
-   "retrieved_at": "2026-12-17T02:56:15Z"
+   "retrieved_at": "2026-12-17T03:02:43Z"
   },
   "kalshi_create_order_v2": {
    "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
@@ -3094,24 +3212,24 @@
   }
  },
  "last_run": {
-  "at": "2026-12-17T02:56:11Z",
+  "at": "2026-12-17T03:02:32Z",
   "stage": "cycle",
-  "tickers": 84,
-  "markets_ok": 84,
-  "books_ok": 84,
+  "tickers": 74,
+  "markets_ok": 74,
+  "books_ok": 74,
   "signals": {
    "SK2_DEPTH_IMBALANCE": 9,
-   "SK4_LONGSHOT_EXTREME": 12
+   "SK4_LONGSHOT_EXTREME": 10
   },
   "rejected": {
-   "non_positive_ev_after_fees": 6,
-   "invalid_price": 2,
-   "open_position_exists": 13
+   "non_positive_ev_after_fees": 7,
+   "invalid_price": 1,
+   "open_position_exists": 11
   },
   "placed": 0,
   "placed_new": 0,
-  "trade_prints_new": 1507,
-  "trade_prints_duplicate": 716,
+  "trade_prints_new": 2519,
+  "trade_prints_duplicate": 75,
   "history_entries": 10000,
   "prereg_ok": true,
   "prereg_problems": [],
@@ -3124,15 +3242,15 @@
    "max_trades_per_run": 6,
    "mode": "demo"
   },
-  "equity_cents": 501499.93,
+  "equity_cents": 499874.93,
   "dry_run": false
  },
  "auth": {
-  "at": "2026-12-17T02:56:15Z",
+  "at": "2026-12-17T03:02:43Z",
   "auth_ok": true,
   "balance": 4986.3793,
-  "portfolio_value": 29.02,
-  "retrieved_at": "2026-12-17T02:56:12Z",
-  "response_sha256": "7bd4a6875f097778c51bfe0298608fd11f09abc766acd586334e165a0f20c5f0"
+  "portfolio_value": 11.77,
+  "retrieved_at": "2026-12-17T03:02:33Z",
+  "response_sha256": "b04973e21385ccf4eba3623995f1ed205f183478a7567a7966c99082b8f1f6d3"
  }
 }

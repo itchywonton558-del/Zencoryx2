@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T02:56:15Z",
+ "generated_at": "2026-12-17T03:02:43Z",
  "mode": "kalshi-demo-live (real demo-account orders, play money)",
  "tested_family": [
   "SK1_JUMP_FADE",
@@ -11,25 +11,61 @@
  "multiple_testing_note": "5 strategies are tested simultaneously (SK1-SK4 frozen in src/shadow_trader.py, H1b frozen in strategies/prereg/). Any publishable claim must survive the per-strategy gates AND this disclosed family size.",
  "z_definition": "z = sum(pnl + fees) / sqrt(sum(stake^2 * p * (1-p))) against the break-even null that the executable price is the true probability; formula published on demo/index.html.",
  "overall": {
-  "n": 0,
+  "n": 11,
   "wins": 0,
-  "losses": 0,
-  "stake_cents": 0,
-  "fees": 0,
-  "net_cents": 0,
-  "roi": null,
-  "z": null
+  "losses": 11,
+  "stake_cents": 778,
+  "fees": 0.2891,
+  "net_cents": -760,
+  "roi": -0.9769,
+  "z": -10.169
  },
- "by_strategy": {},
- "by_category": {},
- "open_picks": 32,
- "settled_picks": 0,
- "equity_series_points": 97,
+ "by_strategy": {
+  "SK2_DEPTH_IMBALANCE": {
+   "n": 1,
+   "wins": 0,
+   "losses": 1,
+   "stake_cents": 127,
+   "fees": 0.0456,
+   "net_cents": -125,
+   "roi": -0.9843,
+   "z": -2.918,
+   "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+   "in_testing_family": true
+  },
+  "SK4_LONGSHOT_EXTREME": {
+   "n": 10,
+   "wins": 0,
+   "losses": 10,
+   "stake_cents": 651,
+   "fees": 0.2435,
+   "net_cents": -635,
+   "roi": -0.9754,
+   "z": -10.373,
+   "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+   "in_testing_family": true
+  }
+ },
+ "by_category": {
+  "single": {
+   "n": 11,
+   "wins": 0,
+   "losses": 11,
+   "stake_cents": 778,
+   "fees": 0.2891,
+   "net_cents": -760,
+   "roi": -0.9769,
+   "z": -10.169
+  }
+ },
+ "open_picks": 21,
+ "settled_picks": 11,
+ "equity_series_points": 98,
  "account": {
   "balance": 4986.3793,
-  "portfolio_value": 29.02,
+  "portfolio_value": 11.77,
   "auth_ok": true,
-  "retrieved_at": "2026-12-17T02:56:12Z"
+  "retrieved_at": "2026-12-17T03:02:33Z"
  },
  "route": {
   "route": "v2",
@@ -52,17 +88,17 @@
   "error": null
  },
  "ledger": {
-  "entries": 65,
+  "entries": 76,
   "chain_ok": true,
   "problems": []
  },
  "last_run": {
-  "at": "2026-12-17T02:56:11Z",
-  "tickers": 84,
-  "markets_ok": 84,
+  "at": "2026-12-17T03:02:32Z",
+  "tickers": 74,
+  "markets_ok": 74,
   "signals": {
    "SK2_DEPTH_IMBALANCE": 9,
-   "SK4_LONGSHOT_EXTREME": 12
+   "SK4_LONGSHOT_EXTREME": 10
   },
   "route": "v2"
  },
