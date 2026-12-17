@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T01:48:13Z",
+ "updated_at": "2026-12-17T01:53:53Z",
  "mode": "kalshi-demo-live",
  "trades": [
   {
@@ -456,7 +456,7 @@
    "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE",
    "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
    "entry_at": "2026-12-17T01:48:06Z",
-   "status": "order_placed",
+   "status": "pending_settlement",
    "mode": "kalshi-demo-live",
    "pick_id": "DB8-acad672b9348",
    "event_ticker": "KXNBAGAME-26DEC16CLEORL",
@@ -479,7 +479,10 @@
    },
    "order_placed_at": "2026-12-17T01:48:06Z",
    "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
-   "order_sha256": "3fd23d2bcb43c6dd91d9f012746743b1060c34ab551b1b1f8b2a1e0d5e46b741"
+   "order_sha256": "3fd23d2bcb43c6dd91d9f012746743b1060c34ab551b1b1f8b2a1e0d5e46b741",
+   "fill_count": 10.0,
+   "fill_yes_cost": 9.7,
+   "actual_fees": 0.0
   },
   {
    "strategy_id": "SK4_LONGSHOT_EXTREME",
@@ -725,6 +728,104 @@
    "fill_count": 10.0,
    "fill_yes_cost": 0.7,
    "actual_fees": 0.0456
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16PHXDET-DET",
+   "side": "yes",
+   "contracts": 10,
+   "entry_price": 0.08,
+   "fee_estimate": 0.0516,
+   "cost_cents": 85,
+   "model_prob": 0.11,
+   "ev_at_entry": 0.2484,
+   "signal_detail": {
+    "exec_price": 0.08,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.3,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-DET",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:53:50Z",
+   "status": "pending_settlement",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-f93b11495da3",
+   "event_ticker": "KXNBAGAME-26DEC16PHXDET",
+   "market_title": "Detroit wins",
+   "nba_game_id": "0022600370",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 255965.7,
+   "ledger_hash": "ac829e2269621b33aedbf0a7fd06c73124b1084e34e962845ae56566cd54df6a",
+   "client_order_id": "DB8-f93b11495da3",
+   "order_route": "v2",
+   "order_http_status": 201,
+   "order_id": "01a281b4-a7b0-7b82-b497-db712bd54b74",
+   "order_response": {
+    "average_fee_paid": "0.0039",
+    "average_fill_price": "0.0600",
+    "client_order_id": "DB8-f93b11495da3",
+    "fill_count": "10.00",
+    "order_id": "01a281b4-a7b0-7b82-b497-db712bd54b74",
+    "remaining_count": "0.00",
+    "ts_ms": 1797472430262
+   },
+   "order_placed_at": "2026-12-17T01:53:50Z",
+   "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+   "order_sha256": "03b55c25f23cf7a0814128bd84f727079267d71bc410052a65661f0cffd939b3",
+   "fill_count": 10.0,
+   "fill_yes_cost": 0.6,
+   "actual_fees": 0.0395
+  },
+  {
+   "strategy_id": "SK4_LONGSHOT_EXTREME",
+   "category": "single",
+   "ticker": "KXNBAGAME-26DEC16PHXDET-PHX",
+   "side": "no",
+   "contracts": 10,
+   "entry_price": 0.08,
+   "fee_estimate": 0.0516,
+   "cost_cents": 85,
+   "model_prob": 0.11,
+   "ev_at_entry": 0.2484,
+   "signal_detail": {
+    "exec_price": 0.08,
+    "prior": 0.03
+   },
+   "quote_age_min": 0.3,
+   "quote_source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-PHX",
+   "settlement_rule": "Kalshi market result (yes/no) on the mapped binary; cross-checked vs verified NBA final when available.",
+   "entry_at": "2026-12-17T01:53:50Z",
+   "status": "pending_settlement",
+   "mode": "kalshi-demo-live",
+   "pick_id": "DB8-233b266ee883",
+   "event_ticker": "KXNBAGAME-26DEC16PHXDET",
+   "market_title": "Phoenix wins",
+   "nba_game_id": "0022600370",
+   "nba_source_url": "https://www.nba.com/schedule",
+   "prereg_ok": true,
+   "equity_cents_at_sizing": 255965.7,
+   "ledger_hash": "f974802594b9126ed367cbcfd53c74c7f2e72ae25fb9002cc6bc02237943b923",
+   "client_order_id": "DB8-233b266ee883",
+   "order_route": "v2",
+   "order_http_status": 201,
+   "order_id": "01a281b4-a7b0-7ce3-8a31-0569d3fd6015",
+   "order_response": {
+    "average_fee_paid": "0.0051",
+    "average_fill_price": "0.9200",
+    "client_order_id": "DB8-233b266ee883",
+    "fill_count": "10.00",
+    "order_id": "01a281b4-a7b0-7ce3-8a31-0569d3fd6015",
+    "remaining_count": "0.00",
+    "ts_ms": 1797472430687
+   },
+   "order_placed_at": "2026-12-17T01:53:50Z",
+   "order_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+   "order_sha256": "477b50299206d0eea2fb0398792f5699e7c45a7f2b8914d48321d8f2cdd694e7",
+   "fill_count": 10.0,
+   "fill_yes_cost": 9.2,
+   "actual_fees": 0.0516
   }
  ]
 }
