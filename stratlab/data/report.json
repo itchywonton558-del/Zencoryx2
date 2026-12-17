@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T06:00:29Z",
+ "generated_at": "2026-12-17T13:18:53Z",
  "mode": "DEMO / SIMULATED paper trading \u2014 no orders, no real funds",
  "hypotheses": {
   "freeze_date": "2026-12-16",
@@ -147,7 +147,7 @@
   "all_frozen": true
  },
  "results": {
-  "generated_at": "2026-12-17T06:00:29Z",
+  "generated_at": "2026-12-17T13:18:53Z",
   "H-Z1": {
    "hypothesis": {
     "id": "H-Z1",
@@ -385,10 +385,10 @@
     "sha256": "e485b9c410f337fcfb7fc4327ab0a334fb127ba0ff7e2c814351ea6f79c35f2a"
    },
    "n": 7,
-   "brier_t0": 0.3204,
-   "brier_final": 0.0634,
-   "logloss_t0": 1.8306,
-   "logloss_final": 0.2157,
+   "brier_t0": 0.1543,
+   "brier_final": 0.0215,
+   "logloss_t0": 0.487,
+   "logloss_final": 0.0942,
    "null_holds": true,
    "critique": {
     "name": "H-Z3 closing-line value benchmark",
@@ -402,7 +402,7 @@
      {
       "gate": "efficiency_null",
       "ok": true,
-      "detail": "Brier(T0)=0.3204 vs Brier(final)=0.0634"
+      "detail": "Brier(T0)=0.1543 vs Brier(final)=0.0215"
      }
     ],
     "failed": [],
@@ -477,54 +477,54 @@
      "lo": 0.2,
      "hi": 0.3,
      "n": 1,
-     "implied": 0.27,
+     "implied": 0.205,
      "empirical": 0,
-     "z": -0.61,
+     "z": -0.51,
      "survives": false
     },
     {
      "lo": 0.3,
      "hi": 0.4,
-     "n": 0,
-     "implied": null,
-     "empirical": null,
-     "z": null,
+     "n": 1,
+     "implied": 0.335,
+     "empirical": 0,
+     "z": -0.71,
      "survives": false
     },
     {
      "lo": 0.4,
      "hi": 0.6,
-     "n": 5,
-     "implied": 0.529,
-     "empirical": 0.8,
-     "z": 1.21,
+     "n": 3,
+     "implied": 0.4883,
+     "empirical": 0.6667,
+     "z": 0.62,
      "survives": false
     },
     {
      "lo": 0.6,
      "hi": 0.7,
-     "n": 0,
-     "implied": null,
-     "empirical": null,
-     "z": null,
+     "n": 1,
+     "implied": 0.615,
+     "empirical": 1,
+     "z": 0.79,
      "survives": false
     },
     {
      "lo": 0.7,
      "hi": 0.8,
-     "n": 1,
-     "implied": 0.74,
-     "empirical": 1,
-     "z": 0.59,
+     "n": 0,
+     "implied": null,
+     "empirical": null,
+     "z": null,
      "survives": false
     },
     {
      "lo": 0.8,
      "hi": 1.0,
-     "n": 0,
-     "implied": null,
-     "empirical": null,
-     "z": null,
+     "n": 1,
+     "implied": 0.8,
+     "empirical": 1,
+     "z": 0.5,
      "survives": false
     }
    ],
@@ -541,7 +541,7 @@
      {
       "gate": "calibration_null",
       "ok": null,
-      "detail": "max |z| = 1.21 vs Bonferroni threshold 2.69 (alpha=0.05, m=7)"
+      "detail": "max |z| = 0.79 vs Bonferroni threshold 2.69 (alpha=0.05, m=7)"
      }
     ],
     "failed": [
@@ -579,10 +579,10 @@
    "bucket": "mid <= 0.3",
    "stats": {
     "n": 1,
-    "net_roi": -0.3,
-    "gross_roi": -0.28,
-    "z": -0.62,
-    "oos_roi": -0.3,
+    "net_roi": -0.24,
+    "gross_roi": -0.22,
+    "z": -0.53,
+    "oos_roi": -0.24,
     "win_rate": 0.0,
     "ci": [
      0.0,
@@ -590,10 +590,10 @@
     ],
     "luck": null,
     "boot": [
-     -0.3,
-     -0.3
+     -0.24,
+     -0.24
     ],
-    "implied": 0.28,
+    "implied": 0.22,
     "n_oos": 1
    },
    "critique": {
@@ -608,22 +608,22 @@
      {
       "gate": "net_roi",
       "ok": false,
-      "detail": "net ROI/contract = -0.3000"
+      "detail": "net ROI/contract = -0.2400"
      },
      {
       "gate": "z_score",
       "ok": false,
-      "detail": "z = -0.62 (need >= 1.96)"
+      "detail": "z = -0.53 (need >= 1.96)"
      },
      {
       "gate": "out_of_sample",
       "ok": false,
-      "detail": "OOS ROI/contract = -0.3000"
+      "detail": "OOS ROI/contract = -0.2400"
      },
      {
       "gate": "fee_drag",
       "ok": true,
-      "detail": "fees consume +0.0200 of -0.2800 gross"
+      "detail": "fees consume +0.0200 of -0.2200 gross"
      },
      {
       "gate": "note",
@@ -649,15 +649,15 @@
    },
    "trades": [
     {
-     "ticker": "KXNBAGAME-26DEC08SASMEM-MEM",
-     "event_ticker": "KXNBAGAME-26DEC08SASMEM",
-     "ts": 1796544000,
+     "ticker": "KXNBAGAME-26DEC12MILMEM-MIL",
+     "event_ticker": "KXNBAGAME-26DEC12MILMEM",
+     "ts": 1796832000,
      "side": "YES",
-     "price": 0.28,
+     "price": 0.22,
      "fee": 0.02,
-     "pnl": -0.3,
+     "pnl": -0.24,
      "win": 0,
-     "implied": 0.28
+     "implied": 0.22
     }
    ],
    "universe_n": 7
@@ -685,8 +685,8 @@
    "calls": 16,
    "ok": 14,
    "errors": 2,
-   "retrieved_at": "2026-12-17T06:00:27Z",
-   "response_sha256": "4222145fa9d70dc337a59464b076d2da6e79b5acffacbad7873d57ccc69d50c8",
+   "retrieved_at": "2026-12-17T13:18:51Z",
+   "response_sha256": "6f237c854c48822f809e8925686aba15af9b93b336bffa803af5e524d111d758",
    "settled_markets_fetched": 2600,
    "open_markets_fetched": 0,
    "events_sampled": 100
@@ -799,8 +799,8 @@
      "error": "HTTP 429"
     }
    ],
-   "retrieved_at": "2026-12-17T06:00:29Z",
-   "response_sha256": "f469e9f6f1c8218d0342195a52b37d93ffad7077cf1cfc9b3af11ab47db1f1a6",
+   "retrieved_at": "2026-12-17T13:18:53Z",
+   "response_sha256": "a299fbb6f633ce9cc65264ebdd036941269ae6de9edd6e6b1a77186ab443246b",
    "period_interval_minutes": 60,
    "markets_requested": 200,
    "markets_with_points": 7,
@@ -814,43 +814,43 @@
    "ok": 21,
    "errors": [
     {
-     "ticker": "KXNBAGAME-26DEC16LACCHA-CHA",
+     "ticker": "KXNBAGAME-26DEC16LACCHA-LAC",
      "status": 429,
      "error": "HTTP 429"
     },
     {
-     "ticker": "KXNBAGAME-26DEC17PORIND-POR",
+     "ticker": "KXNBAGAME-26DEC17DALPHI-PHI",
      "status": 429,
      "error": "HTTP 429"
     },
     {
-     "ticker": "KXNBAGAME-26DEC11SASBOS-BOS",
+     "ticker": "KXNBAGAME-26DEC12MILMEM-MIL",
      "status": 429,
      "error": "HTTP 429"
     },
     {
-     "ticker": "KXNBAGAME-26DEC08SASMEM-MEM",
+     "ticker": "KXNBAGAME-26DEC10NYKCHA-CHA",
      "status": 429,
      "error": "HTTP 429"
     },
     {
-     "ticker": "KXNBAGAME-26DEC04SASDAL-SAS",
+     "ticker": "KXNBAGAME-26DEC06MILUTA-UTA",
      "status": 429,
      "error": "HTTP 429"
     },
     {
-     "ticker": "KXNBAGAME-26DEC02ORLDAL-ORL",
+     "ticker": "KXNBAGAME-26DEC02TORSAS-SAS",
      "status": 429,
      "error": "HTTP 429"
     },
     {
-     "ticker": "KXNBAGAME-26NOV30WASCHA-CHA",
+     "ticker": "KXNBAGAME-26NOV30DENDET-DET",
      "status": 429,
      "error": "HTTP 429"
     }
    ],
-   "retrieved_at": "2026-12-17T06:00:29Z",
-   "response_sha256": "bccfc7517280b96fc96f2712b12933023156340ecb8546f126e4e6fc7b7053a1",
+   "retrieved_at": "2026-12-17T13:18:53Z",
+   "response_sha256": "0032f18fb5fd60dfdf84f32e8bf16832f37e4c56dfc7482221ccad8a6bdd1ee6",
    "period_interval_minutes": 1,
    "window_seconds": 21600,
    "markets_requested": 7,
@@ -864,8 +864,8 @@
    "calls": 223,
    "ok": 21,
    "errors": [],
-   "retrieved_at": "2026-12-17T06:00:29Z",
-   "response_sha256": "bccfc7517280b96fc96f2712b12933023156340ecb8546f126e4e6fc7b7053a1",
+   "retrieved_at": "2026-12-17T13:18:53Z",
+   "response_sha256": "0032f18fb5fd60dfdf84f32e8bf16832f37e4c56dfc7482221ccad8a6bdd1ee6",
    "markets_requested": 0,
    "books": 0
   },
@@ -876,8 +876,8 @@
    "calls": 223,
    "ok": 21,
    "errors": 202,
-   "retrieved_at": "2026-12-17T06:00:29Z",
-   "response_sha256": "bccfc7517280b96fc96f2712b12933023156340ecb8546f126e4e6fc7b7053a1"
+   "retrieved_at": "2026-12-17T13:18:53Z",
+   "response_sha256": "0032f18fb5fd60dfdf84f32e8bf16832f37e4c56dfc7482221ccad8a6bdd1ee6"
   }
  },
  "capture_summary": {
