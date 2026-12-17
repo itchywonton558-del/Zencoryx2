@@ -119,6 +119,15 @@
       "path": "data/injuries/2026-12-17/Injury-Report_2026-12-17_12_30AM.pdf"
     },
     {
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_30PM.pdf",
+      "date": "2026-12-17",
+      "label": "12:30PM ET",
+      "sha256": "83e4620ddd1bf6777463b25fc96921470d8219a24de0ae2712f9c417e9a9a97c",
+      "bytes": 86722,
+      "retrieved_at": "2026-12-17T18:21:46Z",
+      "path": "data/injuries/2026-12-17/Injury-Report_2026-12-17_12_30PM.pdf"
+    },
+    {
       "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45AM.pdf",
       "date": "2026-12-17",
       "label": "12:45AM ET",
@@ -126,6 +135,15 @@
       "bytes": 86867,
       "retrieved_at": "2026-12-17T12:52:37Z",
       "path": "data/injuries/2026-12-17/Injury-Report_2026-12-17_12_45AM.pdf"
+    },
+    {
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_45PM.pdf",
+      "date": "2026-12-17",
+      "label": "12:45PM ET",
+      "sha256": "34cff91d4d632df50f471fc89d06640f72fc3df1e906dcb372d5ef78c6246b14",
+      "bytes": 86815,
+      "retrieved_at": "2026-12-17T18:21:47Z",
+      "path": "data/injuries/2026-12-17/Injury-Report_2026-12-17_12_45PM.pdf"
     }
   ],
   "latest_parse": [
@@ -139,6 +157,20 @@
       "game_date": "12/17/2026",
       "game_time": null,
       "raw_line": "Questionable",
+      "team_inferred": false,
+      "extraction": "pdf-table-v1",
+      "verified": false
+    },
+    {
+      "team": null,
+      "team_name": null,
+      "player": null,
+      "status": "Probable",
+      "reason": null,
+      "matchup": "DAL@PHI",
+      "game_date": "12/17/2026",
+      "game_time": null,
+      "raw_line": "Probable",
       "team_inferred": false,
       "extraction": "pdf-table-v1",
       "verified": false
@@ -200,9 +232,29 @@
       "verified": false
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "appeared",
+      "team": null,
+      "status": "Probable",
+      "row": {
+        "team": null,
+        "team_name": null,
+        "player": null,
+        "status": "Probable",
+        "reason": null,
+        "matchup": "DAL@PHI",
+        "game_date": "12/17/2026",
+        "game_time": null,
+        "raw_line": "Probable",
+        "team_inferred": false,
+        "extraction": "pdf-table-v1",
+        "verified": false
+      }
+    }
+  ],
   "parse_error": null,
-  "updated_at": "2026-12-17T17:16:57Z",
+  "updated_at": "2026-12-17T18:21:47Z",
   "source": "https://www.nba.com/players/injury-report",
   "verification": "PDF existence and hash are verified; parsed status rows are machine-extracted and excluded from the bet gate"
 }
