@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T04:27:01Z",
+ "generated_at": "2026-12-17T04:32:58Z",
  "mode": "kalshi-demo-live (real demo-account orders, play money)",
  "tested_family": [
   "SK1_JUMP_FADE",
@@ -11,61 +11,73 @@
  "multiple_testing_note": "5 strategies are tested simultaneously (SK1-SK4 frozen in src/shadow_trader.py, H1b frozen in strategies/prereg/). Any publishable claim must survive the per-strategy gates AND this disclosed family size.",
  "z_definition": "z = sum(pnl + fees) / sqrt(sum(stake^2 * p * (1-p))) against the break-even null that the executable price is the true probability; formula published on demo/index.html.",
  "overall": {
-  "n": 11,
+  "n": 26,
   "wins": 0,
-  "losses": 11,
-  "stake_cents": 778,
-  "fees": 0.2891,
-  "net_cents": -760,
-  "roi": -0.9769,
-  "z": -10.169
+  "losses": 26,
+  "stake_cents": 2425,
+  "fees": 0.9693,
+  "net_cents": -2398,
+  "roi": -0.9889,
+  "z": -7.079
  },
  "by_strategy": {
-  "SK2_DEPTH_IMBALANCE": {
+  "SK1_JUMP_FADE": {
    "n": 1,
    "wins": 0,
    "losses": 1,
-   "stake_cents": 127,
-   "fees": 0.0456,
-   "net_cents": -125,
-   "roi": -0.9843,
-   "z": -2.918,
+   "stake_cents": 21,
+   "fees": 0.0,
+   "net_cents": -20,
+   "roi": -0.9524,
+   "z": -6.803,
+   "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+   "in_testing_family": true
+  },
+  "SK2_DEPTH_IMBALANCE": {
+   "n": 2,
+   "wins": 0,
+   "losses": 2,
+   "stake_cents": 754,
+   "fees": 0.2122,
+   "net_cents": -752,
+   "roi": -0.9973,
+   "z": -2.368,
    "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
    "in_testing_family": true
   },
   "SK4_LONGSHOT_EXTREME": {
-   "n": 10,
+   "n": 23,
    "wins": 0,
-   "losses": 10,
-   "stake_cents": 651,
-   "fees": 0.2435,
-   "net_cents": -635,
-   "roi": -0.9754,
-   "z": -10.373,
+   "losses": 23,
+   "stake_cents": 1650,
+   "fees": 0.7571,
+   "net_cents": -1626,
+   "roi": -0.9855,
+   "z": -15.174,
    "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
    "in_testing_family": true
   }
  },
  "by_category": {
   "single": {
-   "n": 11,
+   "n": 26,
    "wins": 0,
-   "losses": 11,
-   "stake_cents": 778,
-   "fees": 0.2891,
-   "net_cents": -760,
-   "roi": -0.9769,
-   "z": -10.169
+   "losses": 26,
+   "stake_cents": 2425,
+   "fees": 0.9693,
+   "net_cents": -2398,
+   "roi": -0.9889,
+   "z": -7.079
   }
  },
- "open_picks": 25,
- "settled_picks": 11,
- "equity_series_points": 112,
+ "open_picks": 10,
+ "settled_picks": 26,
+ "equity_series_points": 113,
  "account": {
   "balance": 4991.8859,
-  "portfolio_value": 8.98,
+  "portfolio_value": 6.53,
   "auth_ok": true,
-  "retrieved_at": "2026-12-17T04:26:53Z"
+  "retrieved_at": "2026-12-17T04:32:53Z"
  },
  "route": {
   "route": "v2",
@@ -88,18 +100,15 @@
   "error": null
  },
  "ledger": {
-  "entries": 84,
+  "entries": 99,
   "chain_ok": true,
   "problems": []
  },
  "last_run": {
-  "at": "2026-12-17T04:26:52Z",
-  "tickers": 74,
-  "markets_ok": 74,
-  "signals": {
-   "SK2_DEPTH_IMBALANCE": 12,
-   "SK4_LONGSHOT_EXTREME": 13
-  },
+  "at": "2026-12-17T04:32:52Z",
+  "tickers": 60,
+  "markets_ok": 60,
+  "signals": {},
   "route": "v2"
  },
  "flags": [
