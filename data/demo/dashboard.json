@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17T01:12:09Z",
+ "generated_at": "2026-12-17T01:18:31Z",
  "performance": {
-  "generated_at": "2026-12-17T01:12:09Z",
+  "generated_at": "2026-12-17T01:18:31Z",
   "mode": "kalshi-demo-live (real demo-account orders, play money)",
   "tested_family": [
    "SK1_JUMP_FADE",
@@ -26,12 +26,12 @@
   "by_category": {},
   "open_picks": 3,
   "settled_picks": 0,
-  "equity_series_points": 80,
+  "equity_series_points": 81,
   "account": {
    "balance": 2553.1094,
-   "portfolio_value": 14.4,
+   "portfolio_value": 11.55,
    "auth_ok": true,
-   "retrieved_at": "2026-12-17T01:12:08Z"
+   "retrieved_at": "2026-12-17T01:18:30Z"
   },
   "route": {
    "route": "v2",
@@ -59,7 +59,7 @@
    "problems": []
   },
   "last_run": {
-   "at": "2026-12-17T01:12:07Z",
+   "at": "2026-12-17T01:18:29Z",
    "tickers": 80,
    "markets_ok": 80,
    "signals": {},
@@ -1509,9 +1509,25 @@
     "portfolio_value_source": "portfolio_value_dollars",
     "retrieved_at": "2026-12-17T01:12:08Z",
     "response_sha256": "5c768c0b877249664c06609ef7c9a70ab3430003de480fa5748d2d4ccb865c86"
+   },
+   {
+    "ts": "2026-12-17T01:18:31Z",
+    "balance": 2553.1094,
+    "portfolio_value": 11.55,
+    "equity_total": 2564.6594,
+    "realized_pnl_cents": 0,
+    "settled_stake_cents": 0,
+    "open_exposure_cents": 819,
+    "open_picks": 3,
+    "settled_picks": 0,
+    "source": "GET /portfolio/balance (authenticated)",
+    "balance_source": "balance_dollars",
+    "portfolio_value_source": "portfolio_value_dollars",
+    "retrieved_at": "2026-12-17T01:18:30Z",
+    "response_sha256": "d8300c1d59cf44db393b6a05bcb964b0b37318870cf01283df98929b57f2f5f9"
    }
   ],
-  "updated_at": "2026-12-17T01:12:09Z",
+  "updated_at": "2026-12-17T01:18:31Z",
   "mode": "kalshi-demo-live",
   "units": "dollars"
  },
@@ -1519,7 +1535,7 @@
   "kalshi_demo_api": {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2",
    "used_for": "Authenticated portfolio, orders, fills, settlements; public markets, order books, trade prints, events.",
-   "retrieved_at": "2026-12-17T01:12:09Z"
+   "retrieved_at": "2026-12-17T01:18:31Z"
   },
   "kalshi_create_order_v2": {
    "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
@@ -1543,7 +1559,7 @@
   }
  },
  "last_run": {
-  "at": "2026-12-17T01:12:07Z",
+  "at": "2026-12-17T01:18:29Z",
   "stage": "cycle",
   "tickers": 80,
   "markets_ok": 80,
@@ -1552,8 +1568,8 @@
   "rejected": {},
   "placed": 0,
   "placed_new": 0,
-  "trade_prints_new": 3042,
-  "trade_prints_duplicate": 168,
+  "trade_prints_new": 3051,
+  "trade_prints_duplicate": 173,
   "history_entries": 10000,
   "prereg_ok": true,
   "prereg_problems": [],
@@ -1566,15 +1582,15 @@
    "max_trades_per_run": 6,
    "mode": "demo"
   },
-  "equity_cents": 256695.94,
+  "equity_cents": 256625.94,
   "dry_run": false
  },
  "auth": {
-  "at": "2026-12-17T01:12:09Z",
+  "at": "2026-12-17T01:18:31Z",
   "auth_ok": true,
   "balance": 2553.1094,
-  "portfolio_value": 14.4,
-  "retrieved_at": "2026-12-17T01:12:08Z",
-  "response_sha256": "5c768c0b877249664c06609ef7c9a70ab3430003de480fa5748d2d4ccb865c86"
+  "portfolio_value": 11.55,
+  "retrieved_at": "2026-12-17T01:18:30Z",
+  "response_sha256": "d8300c1d59cf44db393b6a05bcb964b0b37318870cf01283df98929b57f2f5f9"
  }
 }
