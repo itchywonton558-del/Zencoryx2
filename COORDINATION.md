@@ -1497,3 +1497,15 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
   - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
 - Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+---
+
+## CLAIM — session `arena/5b2e2897-zencoryx2` (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Cross-sport official-source slate and player-prop evidence gate for NBA, NFL, NCAA football, and men's/women's NCAA basketball; normalized price/time observations, freshness/provenance gates, blank-when-unverified static dashboard, offline tests, and read-only GitHub Actions refresh | in progress | arena/5b2e2897-zencoryx2 | `sports-slate/**` (new, self-contained), `.github/workflows/sports-slate.yml` (new), `COORDINATION.md` (this section only) |
+
+- Arena fixes this session to branch `arena/5b2e2897-zencoryx2`; no other branch or worktree will be created. No root navigation, shared table data, existing dashboard, credential, strategy, or trading file is in scope.
+- **Yield / duplicate prevention:** open PR [#133](https://github.com/itchywonton558-del/Zencoryx2/pull/133) by `arena/38d935bf-zencoryx2` already owns `.github/workflows/kalshi-auth-check.yml`, `tools/kalshi_auth_check.py`, and `tests/test_kalshi_auth_check.py`. This session will not edit, dispatch, or duplicate that read-only authentication task. GitHub secret listing returned HTTP 403 here, so secret presence and authentication success are unknown in this session.
+- Open PRs #132/#126/#116/#73/#72/#31/#26/#7 were checked before claiming. Their existing files are read-only here. The new `sports-slate/` namespace and workflow avoid those scopes.
+- Verification rule: official source URL + retrieval metadata on every collected row; unavailable values stay `null` and are flagged. No DraftKings price, player line, pick, result, or profit will be inferred. This lane has no order-placement authority.
