@@ -17,6 +17,10 @@ The user’s request names NCAA men’s and women’s basketball and “college 
 | Contract markets / timestamps | [Kalshi demo Trade API v2](https://external-api.demo.kalshi.co/trade-api/v2) | Existing committed live capture reports NBA-specific series and timestamps | No NCAA series mapping verified. Public API reachability is not authenticated account access. |
 | DraftKings player-prop prices | [DraftKings Sportsbook](https://sportsbook.draftkings.com/) | Not accessed or captured in this pass | No price, line, market existence, odds history, or comparison is claimed. Obtain authorized, compliant feed/access and archive snapshots before attempting value analysis. |
 
+## Frozen experiment registration (design only)
+
+[`preregistration.json`](preregistration.json) freezes four candidate hypothesis definitions (market-anchored prop distribution, a 9/10 screen, quote-movement response, and correlation-aware parlay comparison) with scope, candidate signals, settlement constraints, and minimum evaluation requirements. Its SHA-256 is in [`preregistration.sha256`](preregistration.sha256); verify with `python3 ncaa/verify_preregistration.py`. There are no results or picks and the registration timestamp is intentionally null because no historical registration time can be established. This is a prospective design record only: it must not be represented as having been frozen before prior trades or data inspection. Any modification should create a new version/hash rather than silently changing a historical record.
+
 ## Testable strategy hypotheses (not claims of edge)
 
 1. **Player-prop probability calibration:** predict player stat distributions from rolling per-game observations, opponent/context features, and availability-informed minutes/usage; compare the full predictive distribution against the contemporaneous executable sportsbook price. A “9 of last 10” streak is a descriptive filter only; it is not a probability model and must not be treated as a 90% forecast.

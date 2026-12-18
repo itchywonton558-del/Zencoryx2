@@ -1,0 +1,100 @@
+{
+  "registration_version": 1,
+  "registered_at_utc": null,
+  "state": "FROZEN_DESIGN_ONLY_NOT_RUN",
+  "universe": [
+    "NCAA_MBB_D1",
+    "NCAA_WBB_D1",
+    "NCAA_FBS"
+  ],
+  "universe_limit": "Discovery subset only; division and FBS scope unresolved with requester. Do not infer broader NCAA coverage.",
+  "data_requirements": [
+    "timestamped quote and retrieval time",
+    "official event/result source",
+    "stable player/team IDs",
+    "settlement rules",
+    "recorded executable side and size",
+    "historical quote revisions"
+  ],
+  "shared_protocol": {
+    "split": "strict expanding-window walk-forward by game date; hold out latest 20% of dates as final untouched test after at least two seasons if archives permit",
+    "unit_of_independence": "game-day cluster; all same-game players/legs stay in same fold",
+    "benchmarks": [
+      "market-implied probability after de-vig when both sides are available",
+      "historical base-rate model fit on training window only"
+    ],
+    "primary_metrics": [
+      "Brier score",
+      "log loss",
+      "fee/hold-adjusted net return",
+      "closing-line value measured using timestamped final pregame quote"
+    ],
+    "multiple_testing": "predeclare one primary hypothesis per strategy; Holm correction across all secondary strategy/market tests",
+    "minimum_gate": "at least 500 settled independent game-day clusters and 200 eligible selections per strategy-market arm, spanning at least two seasons; otherwise exploratory only",
+    "profit_gate": "positive net ROI after documented costs with clustered 95% bootstrap lower confidence bound above zero on untouched test, and calibration/log loss no worse than market benchmark",
+    "robustness": "results must remain directionally positive under 1.5x observed execution costs, worst-quartile liquidity, leave-one-team-out and leave-one-season-out checks; any failure blocks publication",
+    "permitted_actions": "offline analysis and paper simulation only; no sportsbook wagering or live order placement under this registration"
+  },
+  "strategies": [
+    {
+      "id": "NCAA-PROP-BASE",
+      "name": "Market-anchored player prop distribution",
+      "hypothesis": "Player-level outcome distributions using role/minutes, opponent, and availability features add calibrated out-of-sample information beyond the contemporaneous de-vigged market probability.",
+      "candidate_markets": [
+        "points",
+        "rebounds",
+        "assists",
+        "passing yards",
+        "rushing yards",
+        "receiving yards",
+        "receptions"
+      ],
+      "signal": "Model probability minus de-vigged market probability; use executable offered side only.",
+      "threshold": "Not selected; select on training folds only, freeze before test, and include transaction costs.",
+      "settlement": "Use exact market rules and official box score; void/push/DNP/stat correction treatment must be encoded from the market rules before registration is activated."
+    },
+    {
+      "id": "NCAA-RECENT-9OF10",
+      "name": "Recent clearance screen versus calibrated probability",
+      "hypothesis": "A 9-of-10 recent line-clearance indicator contributes incremental predictive information after accounting for current line, opponent, minutes/role, and market probability; it is not itself a 90% probability estimate.",
+      "candidate_markets": [
+        "player props with at least ten valid prior settled appearances"
+      ],
+      "signal": "Descriptive 9/10 indicator computed from strictly pre-decision player games, combined with model-market residual; compare against same model without indicator.",
+      "threshold": "Exactly 9 of prior 10 valid appearances is the preregistered screen; no bet/pick threshold is established.",
+      "settlement": "Exact book-market rules; records with ambiguous void/push or corrected stats are excluded and logged before outcome analysis."
+    },
+    {
+      "id": "NCAA-MOVE-RESPONSE",
+      "name": "Price movement response",
+      "hypothesis": "Large, time-stamped quote changes contain incremental information about subsequent price/settlement after spread, liquidity, time-to-start, and stale-quote controls.",
+      "candidate_markets": [
+        "timestamped pregame markets with both executable sides"
+      ],
+      "signal": "Price change over preregistered observation intervals; evaluate continuation and reversal as separately corrected hypotheses.",
+      "threshold": "Not selected until feed cadence, quote semantics, and training-period distribution are validated; selection then frozen before test.",
+      "settlement": "Same exact market rules; only outcomes confirmed from linked official sources are eligible."
+    },
+    {
+      "id": "NCAA-PARLAY-JOINT",
+      "name": "Correlation-aware parlay comparison",
+      "hypothesis": "Joint outcome modeling can identify offered payouts misaligned with empirical joint probabilities after vig/fees; naive independence pricing is a benchmark only.",
+      "candidate_markets": [
+        "combinations of individually eligible props"
+      ],
+      "signal": "Empirical joint probability minus payout-implied break-even probability using training-fold dependence estimates.",
+      "threshold": "No parlay qualifies until dependence estimate has at least 500 game-day clusters and passes robustness gates; all legs must be same fold.",
+      "settlement": "Every leg uses its exact rule; push/void leg treatment follows the operator’s published parlay rules. Missing rules blocks evaluation."
+    }
+  ],
+  "activation_requirements": [
+    "lawful data access documented",
+    "source coverage verified per competition",
+    "rules and settlement edge cases tested",
+    "quote validator passes",
+    "all thresholds frozen with a new registration hash before test evaluation",
+    "a human reviewer accepts any change to scope or rules"
+  ],
+  "results": null,
+  "picks": []
+}

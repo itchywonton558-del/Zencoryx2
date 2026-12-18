@@ -1484,3 +1484,21 @@ Claim rationale: current board has no active task on `ncaa/**`; this scope is ad
 - Continued within the claimed `ncaa/**` scope; no shared dashboard/navigation, pipelines, credentials, or trading workflows touched.
 - Added `ncaa/observation.schema.json` and a stdlib-only fail-closed validator (`ncaa/validate_observations.py`) for future quote snapshots, plus 12 tests (`ncaa/test_validate_observations.py`). The gate rejects empty data, missing sources/rules URLs, non-HTTPS URLs, timezone-naive timestamps, retrieval timestamps before quote timestamps, unsupported competition codes, sport/competition mismatch, invalid decimal odds, duplicate observations and unknown fields. No synthetic quote is stored. The validator expressly does not authenticate source truth or executable availability.
 - Test evidence: `python3 -m unittest ncaa.test_validate_observations -v` 12/12 pass; `python3 -m json.tool` both JSON files pass; `git diff --check` clean; root validators previously passed in this extension (`scripts/validate_site.py` and `tools/check_site.py`, 17 pages, 0 failures). The global site checker does not yet include ncaa subsite files; this stays recorded as integration follow-up.
+
+### NCAA task extension claim — frozen experiment registration
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Add immutable NCAA experiment registration and tamper check for candidate price/line hypotheses; no market data or picks | in progress | arena/6a8213c8-zencoryx2 | `ncaa/preregistration.json`, `ncaa/preregistration.sha256`, `ncaa/verify_preregistration.py`, `ncaa/test_preregistration.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |
+
+Rationale: continue the existing `ncaa/**` work without crossing other sessions’ shared-site ownership. Strategy definitions are hypotheses only and must remain labeled inactive until supported by complete, lawful, timestamped data.
+
+### NCAA preregistration extension complete — session `arena/6a8213c8-zencoryx2`
+
+- Added four design-only candidate strategy definitions in `ncaa/preregistration.json`: market-anchored player props, a strictly descriptive prior-10 9/10 filter, price-movement response, and correlation-aware parlay assessment. Each is explicitly inactive with `results: null`, `picks: []`; exact thresholds are left unselected where evidence is absent. No synthetic observations/results are present.
+- Added canonical SHA-256 file and verifier; deliberately left `registered_at_utc` null rather than inventing a historical timestamp. Docs state plainly that this cannot be represented as preregistered before earlier data/trades. New registration version/hash is required for edits.
+- Protocol includes game-day-cluster walk-forward separation, market/base-rate benchmarks, 500 independent game-day clusters + 200 selections minimum, untouched final test, multiple-testing correction, fees/hold, confidence-bound gate and slippage/liquidity/team/season robustness checks. This is proposed policy, not measured performance.
+- Verification: 15 NCAA tests passed (12 quote-schema validator + 3 preregistration tests), `python3 ncaa/verify_preregistration.py` PASS; JSON parse and `git diff --check` pass. No sources/odds were retrieved for strategy claims, so no edge is asserted.
+- Task extension status: done in scoped files. Remaining site integration/nav and check-site registration are tracked as follow-up for the integration owner.
+
+| Add immutable NCAA experiment registration and tamper check for candidate price/line hypotheses; no market data or picks | done (design only, no measured strategy results) | arena/6a8213c8-zencoryx2 | `ncaa/preregistration.json`, `ncaa/preregistration.sha256`, `ncaa/verify_preregistration.py`, `ncaa/test_preregistration.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |
