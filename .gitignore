@@ -43,5 +43,5 @@ canvas-app/dist/
 .vscode/
 
 # Kalshi demo credentials belong in untracked local env files or Actions
-# secrets only. Historical key exposure remains in Git history; rotate it.
-config/kalshi_demo_credentials.env
+# secrets only. The tracked config template must remain blank; the repository
+# secret scanner fails on key material. Historical exposure requires rotation.
