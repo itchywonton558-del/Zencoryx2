@@ -1460,3 +1460,17 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+---
+
+## CLAIM — session `arena/f80a1e11-zencoryx2` (2026-12-18 23:46 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Additive five-league market-evidence lane (NBA, NFL, NCAA football, NCAA men's basketball, NCAA women's basketball): official Kalshi series registry, timestamped public price/order-book capture, per-row provenance, blank-and-flagged policy for unavailable values | in progress | arena/f80a1e11-zencoryx2 | `multisport/**` (new), `.github/workflows/multisport.yml` (new), `COORDINATION.md` (own appended rows/log only) |
+| Read-only Ed25519 demo authentication check using exactly GitHub Actions secrets `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; signed GET only, boolean result only, no fallback to tracked/historical credentials and no orders | in progress | arena/f80a1e11-zencoryx2 | `multisport/kalshi_auth.py`, `multisport/tests/**`, `.github/workflows/multisport-auth.yml` (all new), `COORDINATION.md` (own log) |
+| Fail-closed daily player-prop/DraftKings comparison, two-estimator disagreement, frozen strategy specifications, fee-aware simulated trades and robustness/leaderboard reports; no real-order path in this lane | in progress | arena/f80a1e11-zencoryx2 | `multisport/**` (new), `.github/workflows/multisport.yml` (new), `COORDINATION.md` (own log) |
+| Clean static GitHub Pages sub-site with projection/bet separation, executive summary, sources, questions, suggestions, connected-tool limitations and Flagged for Review | in progress | arena/f80a1e11-zencoryx2 | `multisport/**` (new), `COORDINATION.md` (own log) |
+| Final integration for this session only: rebase, full tests/link checks, one additive root navigation link if still unclaimed, PR to `main`, merge, verify Pages, record result | unclaimed | arena/f80a1e11-zencoryx2 | `index.html` (one additive link only at integration), `COORDINATION.md` (own record) |
+
+Coordination notes: the Arena-assigned branch is fixed to `arena/f80a1e11-zencoryx2`; no `session-<id>/<task>` branch will be created. Open PRs #132, #126, #116, #73, #72, #31, #26 and #7 were checked at claim time; none claims the new `multisport/**` namespace or the two new workflow filenames. Existing `data/kalshi/**`, `vercel/**`, root trading engines, shared validators and other sessions' sites are read-only. Actual order execution remains with its existing owners; this session requests that they consume only independently validated, frozen signals rather than duplicating an order path here.
+
