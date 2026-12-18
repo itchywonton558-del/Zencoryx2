@@ -1,151 +1,151 @@
 {
- "generated_at": "2026-12-17T07:35:05Z",
- "mode": "kalshi-demo-live (real demo-account orders, play money)",
- "tested_family": [
-  "SK1_JUMP_FADE",
-  "SK2_DEPTH_IMBALANCE",
-  "SK3_MODEL_VALUE",
-  "SK4_LONGSHOT_EXTREME",
-  "H1B_FAV_LONGSHOT_015"
- ],
- "multiple_testing_note": "5 strategies are tested simultaneously (SK1-SK4 frozen in src/shadow_trader.py, H1b frozen in strategies/prereg/). Any publishable claim must survive the per-strategy gates AND this disclosed family size.",
- "z_definition": "z = sum(pnl + fees) / sqrt(sum(stake^2 * p * (1-p))) against the break-even null that the executable price is the true probability; formula published on demo/index.html.",
- "overall": {
-  "n": 28,
-  "wins": 0,
-  "losses": 28,
-  "stake_cents": 2542,
-  "fees": 1.0421,
-  "net_cents": -2515,
-  "roi": -0.9894,
-  "z": -7.403
- },
- "by_strategy": {
-  "SK1_JUMP_FADE": {
-   "n": 1,
-   "wins": 0,
-   "losses": 1,
-   "stake_cents": 21,
-   "fees": 0.0,
-   "net_cents": -20,
-   "roi": -0.9524,
-   "z": -6.803,
-   "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
-   "in_testing_family": true
+  "generated_at": "2026-12-17T07:35:05Z",
+  "mode": "kalshi-demo-live (real demo-account orders, play money)",
+  "tested_family": [
+    "SK1_JUMP_FADE",
+    "SK2_DEPTH_IMBALANCE",
+    "SK3_MODEL_VALUE",
+    "SK4_LONGSHOT_EXTREME",
+    "H1B_FAV_LONGSHOT_015"
+  ],
+  "multiple_testing_note": "5 strategies are tested simultaneously (SK1-SK4 frozen in src/shadow_trader.py, H1b frozen in strategies/prereg/). Any publishable claim must survive the per-strategy gates AND this disclosed family size.",
+  "z_definition": "z = sum(pnl + fees) / sqrt(sum(stake^2 * p * (1-p))) against the break-even null that the executable price is the true probability; formula published on demo/index.html.",
+  "overall": {
+    "n": 28,
+    "wins": 0,
+    "losses": 28,
+    "stake_cents": 2542,
+    "fees": 1.0421,
+    "net_cents": -2515,
+    "roi": -0.9894,
+    "z": -7.403
   },
-  "SK2_DEPTH_IMBALANCE": {
-   "n": 2,
-   "wins": 0,
-   "losses": 2,
-   "stake_cents": 754,
-   "fees": 0.2122,
-   "net_cents": -752,
-   "roi": -0.9973,
-   "z": -2.368,
-   "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
-   "in_testing_family": true
+  "by_strategy": {
+    "SK1_JUMP_FADE": {
+      "n": 1,
+      "wins": 0,
+      "losses": 1,
+      "stake_cents": 21,
+      "fees": 0.0,
+      "net_cents": -20,
+      "roi": -0.9524,
+      "z": -6.803,
+      "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+      "in_testing_family": true
+    },
+    "SK2_DEPTH_IMBALANCE": {
+      "n": 2,
+      "wins": 0,
+      "losses": 2,
+      "stake_cents": 754,
+      "fees": 0.2122,
+      "net_cents": -752,
+      "roi": -0.9973,
+      "z": -2.368,
+      "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+      "in_testing_family": true
+    },
+    "SK4_LONGSHOT_EXTREME": {
+      "n": 25,
+      "wins": 0,
+      "losses": 25,
+      "stake_cents": 1767,
+      "fees": 0.8299,
+      "net_cents": -1743,
+      "roi": -0.9864,
+      "z": -15.971,
+      "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
+      "in_testing_family": true
+    }
   },
-  "SK4_LONGSHOT_EXTREME": {
-   "n": 25,
-   "wins": 0,
-   "losses": 25,
-   "stake_cents": 1767,
-   "fees": 0.8299,
-   "net_cents": -1743,
-   "roi": -0.9864,
-   "z": -15.971,
-   "publish_gate": "BELOW GATE (need n>=10 and |z|>=2 and net>0)",
-   "in_testing_family": true
-  }
- },
- "by_category": {
-  "single": {
-   "n": 28,
-   "wins": 0,
-   "losses": 28,
-   "stake_cents": 2542,
-   "fees": 1.0421,
-   "net_cents": -2515,
-   "roi": -0.9894,
-   "z": -7.403
-  }
- },
- "open_picks": 10,
- "settled_picks": 28,
- "equity_series_points": 143,
- "account": {
-  "balance": 4990.6631,
-  "portfolio_value": 3.44,
-  "auth_ok": true,
-  "retrieved_at": "2026-12-17T07:35:05Z"
- },
- "route": {
-  "route": "v2",
-  "updated_at": "2026-12-16T23:17:10Z",
-  "evidence": {
-   "self_test_at": "2026-12-16T23:17:10Z",
-   "order_id": "01a28125-38f0-7477-89bd-867b7e515726",
-   "status": "created_and_cancelled",
-   "cancel_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders/01a28125-38f0-7477-89bd-867b7e515726"
+  "by_category": {
+    "single": {
+      "n": 28,
+      "wins": 0,
+      "losses": 28,
+      "stake_cents": 2542,
+      "fees": 1.0421,
+      "net_cents": -2515,
+      "roi": -0.9894,
+      "z": -7.403
+    }
   },
-  "note": "Which order-write route the demo exchange accepted; discovered by the self-test, never assumed."
- },
- "self_test": {
-  "at": "2026-12-17T05:19:44Z",
-  "order_ok": false,
-  "route": null,
-  "cancel_ok": null,
-  "skipped": null,
-  "reason": null,
-  "error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
- },
- "ledger": {
-  "entries": 105,
-  "chain_ok": true,
-  "problems": []
- },
- "last_run": {
-  "at": "2026-12-17T07:35:04Z",
-  "tickers": 58,
-  "markets_ok": 58,
-  "signals": {},
-  "route": "v2"
- },
- "flags": [
-  {
-   "id": "D-03",
-   "severity": "high",
-   "text": "Order-path self-test failed: POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_m"
+  "open_picks": 10,
+  "settled_picks": 28,
+  "equity_series_points": 143,
+  "account": {
+    "balance": 4990.6631,
+    "portfolio_value": 3.44,
+    "auth_ok": true,
+    "retrieved_at": "2026-12-17T07:35:05Z"
   },
-  {
-   "id": "D-04",
-   "severity": "medium",
-   "text": "No verified order route yet (self-test skipped or pending). Strategy orders may fail until proven."
+  "route": {
+    "route": "v2",
+    "updated_at": "2026-12-16T23:17:10Z",
+    "evidence": {
+      "self_test_at": "2026-12-16T23:17:10Z",
+      "order_id": "01a28125-38f0-7477-89bd-867b7e515726",
+      "status": "created_and_cancelled",
+      "cancel_url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders/01a28125-38f0-7477-89bd-867b7e515726"
+    },
+    "note": "Which order-write route the demo exchange accepted; discovered by the self-test, never assumed."
   },
-  {
-   "id": "D-05",
-   "severity": "medium",
-   "text": "Credential is passed as a masked workflow_dispatch input because gh secret set / secrets+variables APIs return HTTP 403 for this integration. Dispatch inputs are stored on the run object; the key also remains in public git history from an earlier commit. ROTATION is the operator remediation."
+  "self_test": {
+    "at": "2026-12-17T05:19:44Z",
+    "order_ok": false,
+    "route": null,
+    "cancel_ok": null,
+    "skipped": null,
+    "reason": null,
+    "error": "POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.\",\"message\":\"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions.\"}}"
   },
-  {
-   "id": "D-06",
-   "severity": "medium",
-   "text": "Fee model is src/market.py kalshi_taker_fee (0.07*p*(1-p) rounded up, labelled verified against the Kalshi fee schedule 2026-07-07). Every settled pick also records the EXACT fee returned by the exchange in fills; any divergence is visible per row."
+  "ledger": {
+    "entries": 105,
+    "chain_ok": true,
+    "problems": []
   },
-  {
-   "id": "D-07",
-   "severity": "low",
-   "text": "Parlay (S3) and player-prop combo (S4) execution is blocked pending measured rho and mapped combo markets — single-game strategies only."
+  "last_run": {
+    "at": "2026-12-17T07:35:04Z",
+    "tickers": 58,
+    "markets_ok": 58,
+    "signals": {},
+    "route": "v2"
   },
-  {
-   "id": "D-08",
-   "severity": "low",
-   "text": "SK3_MODEL_VALUE stays idle until data/projections.json exists (NBA feed gates) — fail closed, nothing invented."
-  },
-  {
-   "id": "D-11",
-   "severity": "low",
-   "text": "Equity points recorded before 2026-12-16T17:34Z carry a pre-fix ×100 unit error (balance was read as dollars while the API returns integer cents). Later points are unit-correct; history is kept unrewritten for auditability and the chart's y-scale is distorted until those points age out."
-  }
- ]
+  "flags": [
+    {
+      "id": "D-03",
+      "severity": "high",
+      "text": "Order-path self-test failed: POST https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders -> HTTP 403: {\"error\":{\"code\":\"Trading_is_not_currently_allowed_in_Washington_on_m"
+    },
+    {
+      "id": "D-04",
+      "severity": "medium",
+      "text": "No verified order route yet (self-test skipped or pending). Strategy orders may fail until proven."
+    },
+    {
+      "id": "D-05",
+      "severity": "high",
+      "text": "The historically exposed demo credential must be revoked/rotated. Credential workflow-dispatch inputs have been removed; authenticated API/order steps use only replacement GitHub Actions Secrets and fail closed when either value is absent. Never reuse the exposed key."
+    },
+    {
+      "id": "D-06",
+      "severity": "medium",
+      "text": "Fee model is src/market.py kalshi_taker_fee (0.07*p*(1-p) rounded up, labelled verified against the Kalshi fee schedule 2026-07-07). Every settled pick also records the EXACT fee returned by the exchange in fills; any divergence is visible per row."
+    },
+    {
+      "id": "D-07",
+      "severity": "low",
+      "text": "Parlay (S3) and player-prop combo (S4) execution is blocked pending measured rho and mapped combo markets — single-game strategies only."
+    },
+    {
+      "id": "D-08",
+      "severity": "low",
+      "text": "SK3_MODEL_VALUE stays idle until data/projections.json exists (NBA feed gates) — fail closed, nothing invented."
+    },
+    {
+      "id": "D-11",
+      "severity": "low",
+      "text": "Equity points recorded before 2026-12-16T17:34Z carry a pre-fix ×100 unit error (balance was read as dollars while the API returns integer cents). Later points are unit-correct; history is kept unrewritten for auditability and the chart's y-scale is distorted until those points age out."
+    }
+  ]
 }

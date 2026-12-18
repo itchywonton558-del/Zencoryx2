@@ -62,8 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID || secrets.KALSHI_DEMO_KEY_ID }}
-      KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY_PEM || secrets.KALSHI_PRIVATE_KEY || secrets.KALSHI_DEMO_PRIVATE_KEY_PEM }}
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,9 +75,16 @@ jobs:
       - name: Refresh public demo snapshot
         run: python terminal/engine.py --refresh
       - name: Read authenticated account (no orders by default)
+        if: env.KALSHI_AUTH_ENABLED == 'true'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python terminal/engine.py --account
       - name: Optional strategy-gated demo order
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades)
+        if: env.KALSHI_AUTH_ENABLED == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades))
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python terminal/engine.py --account --orders
       - name: Verify terminal data and preregistration
         run: python -m terminal.check_site

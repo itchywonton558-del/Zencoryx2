@@ -41,9 +41,9 @@ Safety rails (all frozen, none tunable at runtime):
     re-buy of a ticker that already holds an account position;
   * every order carries a unique client_order_id recorded pre-tip, so a
     retry can never double the same pick;
-  * the credential is read ONLY from the environment (workflow_dispatch
-    input -> masked env var in CI); no key material is ever written to any
-    repository file by this tool.
+  * credentials are read only from environment variables populated from
+    repository Actions Secrets for narrowly scoped authenticated CI steps; no
+    key material is ever written to any repository file by this tool.
 
 Usage:
   python tools/demo_trader.py probe|self-test|cycle|settle|report|all
@@ -1345,13 +1345,12 @@ def _flags(ctx: dict) -> list[dict]:
         flags.append({"id": "D-04", "severity": "medium",
                       "text": "No verified order route yet (self-test skipped or "
                               "pending). Strategy orders may fail until proven."})
-    flags.append({"id": "D-05", "severity": "medium",
-                  "text": "Credential is passed as a masked workflow_dispatch "
-                          "input because gh secret set / secrets+variables APIs "
-                          "return HTTP 403 for this integration. Dispatch inputs "
-                          "are stored on the run object; the key also remains in "
-                          "public git history from an earlier commit. ROTATION "
-                          "is the operator remediation."})
+    flags.append({"id": "D-05", "severity": "high",
+                  "text": "The historically exposed demo credential must be revoked/rotated. "
+                          "Credential workflow-dispatch inputs have been removed; "
+                          "authenticated API/order steps use only replacement "
+                          "GitHub Actions Secrets and fail closed when either "
+                          "value is absent. Never reuse the exposed key."})
     flags.append({"id": "D-06", "severity": "medium",
                   "text": "Fee model is src/market.py kalshi_taker_fee "
                           "(0.07*p*(1-p) rounded up, labelled verified against "

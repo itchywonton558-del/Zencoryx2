@@ -8,15 +8,11 @@ name: paper-trade
 on:
   workflow_dispatch:
   schedule:
-    # Twice per hour (offset from kalshi-sync :00/:20/:40 so snapshots are
-    # fresh): in-game KXNBAGAME prices move fast, H5/H6 need observation-level
-    # sampling to catch >= $0.10 jumps and depth shifts while games are live.
-    - cron: '13,43 * * * *'
+    - cron: '37 */2 * * *'    # every 2 hours
   push:
     branches: ['main', 'arena/**', 'session-**']
     paths:
       - 'tools/paper_trade.py'
-      - 'tools/execute_trades.py'
       - '.github/workflows/paper-trade.yml'
 
 concurrency:
@@ -30,12 +26,10 @@ jobs:
   trade:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Authenticated demo actions require rotated credentials stored in GitHub
-    # Actions secrets. Without them, trade attempts are disabled fail-closed.
+    # Only expose a non-sensitive presence flag job-wide; credentials are
+    # scoped to API/order steps below.
     env:
-      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
-      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-      KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,53 +41,48 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Credential fallback (operator-supplied demo key — documented exception)
-        run: |
-          if [ -z "$KALSHI_API_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
-            echo "::warning::Rotated Actions secrets absent (gh secret set is HTTP 403 for this integration). Falling back to config/kalshi_demo_credentials.env — operator-supplied DEMO key, fully automated trading mandated with no manual input. ROTATE the key (review.html F-30)."
-            set -a
-            . config/kalshi_demo_credentials.env
-            set +a
-            echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-            echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
-          else
-            echo "Using rotated Actions secrets (preferred)."
-          fi
-
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Report authentication mode (never print credential values)
+      - name: Report authentication mode
         run: |
-          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
-            echo "Signed demo trading is configured; model and preregistration gates still apply."
+          if [ "$KALSHI_AUTH_ENABLED" = "true" ]; then
+            echo "Kalshi demo credentials are present in Actions Secrets."
           else
-            echo "::warning::No rotated Kalshi demo secrets configured; orders will be recorded but not submitted."
+            echo "::warning::Kalshi Actions Secrets are not configured; demo account reads/orders are disabled."
           fi
 
       - name: Unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
 
       - name: Refresh Kalshi snapshot
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
         run: |
           set -o pipefail
           mkdir -p data/kalshi data/paper
           python tools/kalshi_sync.py 2>&1 | tee -a data/kalshi/last_run.log
 
       - name: Run paper trader (gated demo orders)
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
         run: |
           set -o pipefail
           python tools/paper_trade.py 2>&1 | tee -a data/paper/last_run.log
 
       - name: Order-path self-test (auth health check, cancel immediately)
+        if: env.KALSHI_AUTH_ENABLED == 'true'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
         run: |
           set -o pipefail
           python tools/paper_trade.py --self-test-order 2>&1 | tee -a data/paper/last_run.log
-
-      - name: Sync live demo account + performance report
-        run: |
-          set -o pipefail
-          python tools/execute_trades.py --sync --report 2>&1 | tee -a data/paper/last_run.log
 
       - name: Verify ledger chain
         run: |

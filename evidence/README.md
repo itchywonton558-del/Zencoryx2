@@ -2,7 +2,7 @@
 
 Static GitHub Pages dashboard and zero-dependency Python 3.11 pipeline for 2026-27 NBA line origination, strategy validation, tamper-evident pre-tip SHA-256 logging, and official Kalshi Trade API v2 market tracking.
 
-> **Security notice:** A Kalshi demo Ed25519 private key (key ID `6a77cab2-a10a-41ff-a364-14c9a32fee8d`) was pasted in the originating session prompt. **Treat it as compromised, revoke/rotate it immediately in Kalshi Demo**, and store the replacement solely in environment variables or GitHub Actions secrets. No private key is stored anywhere in this repository.
+> **Security notice:** A Kalshi demo Ed25519 private key (key ID `[REDACTED COMPROMISED DEMO KEY ID]`) was pasted in the originating session prompt. **Treat it as compromised, revoke/rotate it immediately in Kalshi Demo**, and store the replacement solely in environment variables or GitHub Actions secrets. No private key is stored anywhere in this repository.
 
 ## Live Site & Pages
 

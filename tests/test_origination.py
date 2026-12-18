@@ -152,7 +152,7 @@ def test_sharp_move_detector_flags_ten_cent_moves():
 
 def test_move_cause_is_unexplained_without_official_artifact():
     moves = engine.annotate_moves(
-        [{"market_ticker": "KXNBAGAME-26DEC16WASBOS-WAS", "from_t": "2026-12-16T10:00:00+00:00",
+        [{"market_ticker": "TEST-UNMAPPED-GAME", "from_t": "2026-12-16T10:00:00+00:00",
           "to_t": "2026-12-16T10:05:00+00:00", "from_price": 0.1, "to_price": 0.3, "delta": 0.2,
           "direction": "up", "window_minutes": 60}]
     )

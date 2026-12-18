@@ -502,7 +502,7 @@ contract, whatever their size.</p>
 five cents. Both come from the Kalshi order book (<span class="mono">GET /markets/&lt;ticker&gt;/orderbook</span>).</p>
 {''.join(topic_blocks) if topic_blocks else '<div class="banner warn">No quotes captured yet.</div>'}
 """
-    script = '<script src="app.js"></script>' 
+    script = '<script src="app.js"></script>'
     return page("live.html", "Live board", "Contracts grouped by topic, with price, depth and a captured price path you can window.", body, script)
 
 

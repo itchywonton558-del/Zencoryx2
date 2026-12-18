@@ -229,7 +229,7 @@ def build_all(root_dir: Path, *, max_age_hours: float | None = None, seal_timest
         "fee_table_21_rows": models_output["fee_table_21_rows"],
         "kalshi_status": {
             "api_connected": False,
-            "reason": "Demo API key 6a77cab2-a10a-41ff-a364-14c9a32fee8d exposed in prompt — awaiting rotation & env-var relay configuration",
+            "reason": "Demo API key [REDACTED COMPROMISED DEMO KEY ID] exposed in prompt — awaiting rotation & env-var relay configuration",
             "live_trades": 0,
             "paper_trades_executed": 0,
             "validated_strategies": 0,

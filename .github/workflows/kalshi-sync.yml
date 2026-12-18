@@ -26,12 +26,10 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Authenticated requests only use repo Actions secrets. If unset, the
-    # client remains public-read-only; never source credentials from Git.
+    # Only expose a non-sensitive presence flag job-wide; credential values are
+    # scoped to the API step below.
     env:
-      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
-      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-      KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,34 +41,25 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Credential fallback (operator-supplied demo key — documented exception)
-        run: |
-          if [ -z "$KALSHI_API_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
-            echo "::warning::Rotated Actions secrets absent (gh secret set is HTTP 403 for this integration). Falling back to config/kalshi_demo_credentials.env — operator-supplied DEMO key. ROTATE the key (review.html F-30)."
-            set -a
-            . config/kalshi_demo_credentials.env
-            set +a
-            echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
-            echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
-          else
-            echo "Using rotated Actions secrets (preferred)."
-          fi
-
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Report authentication mode (never print credential values)
+      - name: Report authentication mode
         run: |
-          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
-            echo "Signed requests enabled for the demo environment."
+          if [ "$KALSHI_AUTH_ENABLED" = "true" ]; then
+            echo "Kalshi demo credentials are present in Actions Secrets."
           else
-            echo "::warning::No Kalshi demo secrets configured; public market data only, account endpoints unavailable."
+            echo "::warning::Kalshi Actions Secrets are not configured; this run is public-data-only."
           fi
 
       - name: Run unit tests (Ed25519 signing)
         run: python kalshi/test_client.py
 
       - name: Fetch Kalshi demo data
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
         run: |
           set -o pipefail
           mkdir -p data/kalshi

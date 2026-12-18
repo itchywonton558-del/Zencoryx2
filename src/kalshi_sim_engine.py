@@ -6,7 +6,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-DEFAULT_KEY_ID = "6a77cab2-a10a-41ff-a364-14c9a32fee8d"
+DEFAULT_KEY_ID = "[REDACTED COMPROMISED DEMO KEY ID]"
 
 class KalshiSimulationEngine:
     """Realistic paper and simulated trading engine for Kalshi NBA markets."""

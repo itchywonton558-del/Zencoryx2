@@ -21,7 +21,7 @@ SITE_DIR = REPO_ROOT / "site"
 KALSHI_CONFIG_PATH = CONFIG_DIR / "kalshi.json"
 
 DEFAULT_KALSHI_CONFIG = {
-    "key_id": "6a77cab2-a10a-41ff-a364-14c9a32fee8d",
+    "key_id": "[REDACTED COMPROMISED DEMO KEY ID]",
     "key_type": "Ed25519",
     "demo_base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
     "demo_base_url_alt": "https://demo-api.kalshi.co/trade-api/v2",

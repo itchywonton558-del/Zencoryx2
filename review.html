@@ -46,17 +46,10 @@
     <section class="panel" id="security" style="border-left:5px solid var(--danger)">
       <h2>Immediate Security Action — Compromised Demo Credential</h2>
       <p>
-        Kalshi demo API key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> and its Ed25519 private key were pasted in the user prompt.
-        Treat that key pair as <strong>permanently compromised</strong>. Corrected history (session arena/7d5520b3): the key
-        <em>was</em> committed to this public repo (commit <code>04f1195</code>), later blanked from the working tree (PR #62), and has now been
-        <strong>re-instated in <code>config/kalshi_demo_credentials.env</code></strong> at the operator's explicit direction (fully automated demo
-        trading with no manual input; GitHub Actions secrets are 403-blocked for this integration). The key is already permanently exposed via
-        git history, so the working-tree copy adds no new exposure — but the account is takeover-able until rotation.
-        <strong>Manual action: revoke and rotate the key in Kalshi Demo Account Settings</strong>, store the replacement as the repo secret
-        <code>KALSHI_PRIVATE_KEY</code>, then delete <code>config/kalshi_demo_credentials.env</code> and its
-        <code>scripts/validate_site.py</code> allowlist entry. No production credentials ever belong in this repo.
-                <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API key guidance ↗</a> ·
-                <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a>
+        A Kalshi demo credential was pasted in the request and private-key material is present in historical public Git content. Treat the original credential as <strong>compromised</strong>; deleting or blanking the current template cannot erase its history. The checked-in template now contains blank values and no active workflow sources it. Kalshi sync and paper-trade workflow credentials are read from GitHub Actions Secrets and are scoped to the API/order steps.
+        This session did not reuse the exposed credential or submit any demo orders. Revoke and rotate the old key in Kalshi Demo Account Settings before enabling authenticated account access. Repository-secret listing/configuration was unavailable to this session (HTTP 403), so replacement credentials and authenticated account status remain unverified. Until replacement secrets are securely configured, the system must remain public-data-only and fail closed for orders.
+        <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API key guidance ↗</a> ·
+        <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a>
       </p>
     </section>
 
@@ -483,18 +476,18 @@
               <td><a href="data/verification.json">data/verification.json</a> · <code>scripts/verify_sources.py</code><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/verification.json" target="_blank" rel="noopener">register ↗</a></td>
             </tr>
             <tr class="row-flagged" id="f26">
-              <td>F-26 — no authenticated demo order has ever been placed</td>
-              <td><span class="badge badge-danger">Blocked (environment)</span></td>
-              <td>Authenticated calls return <code>HTTP 401 token_authentication_failure</code>; the demo private key was scrubbed from <code>config/kalshi_demo_credentials.env</code>, and <code>gh secret set</code> is refused with <code>403</code>. Every "trade" in this repo is a simulated fill against real public quotes.</td>
-              <td>Shadow trading stays public-data-only; the ledger labels each fill <code>shadow-simulated</code>. The remediation is one operator action, logged as INT-01.</td>
-              <td><a href="data/paper/equity.json">data/paper/equity.json</a> · <a href="connections.html">Connections</a><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi auth ↗</a></td>
+              <td>F-26 — separate simulated paper and Kalshi demo execution books</td>
+              <td><span class="badge badge-warn">Reconcile separately</span></td>
+              <td>The repository now contains separate simulated-paper artifacts and demo-account execution artifacts from automated runs. A demo order/fill is not a simulated fill; balances, fees, position status, and realized results must be read from the matching ledger and timestamp. Current balance/authentication status is not guaranteed by prior successful runs.</td>
+              <td>Never combine the two books. Validate each demo fill against Kalshi order/fill records and each paper fill against its simulation ledger. The exposed historical credential still requires revocation/rotation; current workflows fail closed without Actions Secrets and no replacement-secret status is verified here.</td>
+              <td><a href="data/demo/trades.json">demo trades</a> · <a href="data/demo/performance.json">demo performance</a> · <a href="data/paper/trades.json">simulated paper</a> · <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
             </tr>
             <tr class="row-flagged" id="f27">
-              <td>F-27 — two paper books disagree</td>
-              <td><span class="badge badge-warn">Inconsistency</span></td>
-              <td><code>data/paper.json</code> / <code>data/paper/trades.json</code> (last run 08:49Z) still report <strong>0 trades</strong> and a $1,000 seed, while <code>data/shadow_trades.json</code> (15:56Z) holds 2 fills and $998.21. Two loops write different books.</td>
-              <td>Not merged blindly: the shadow ledger is hash-chained and is the one the leaderboard reads. The discrepancy is flagged here so the <a href="portfolio.html">Portfolio</a> page is not read as the source of truth.</td>
-              <td><a href="data/paper/trades.json">data/paper/trades.json</a> vs <a href="data/shadow_trades.json">data/shadow_trades.json</a><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/paper/trades.json" target="_blank" rel="noopener">paper book ↗</a></td>
+              <td>F-27 — portfolio books can disagree</td>
+              <td><span class="badge badge-warn">Reconciliation required</span></td>
+              <td>Paper, shadow, and demo-execution records are generated by separate workflows and may have different timestamps, trade states, fees, and fills. Do not infer one book's balance or return from another.</td>
+              <td>Keep simulated and authenticated-demo records separate. Reconcile by strategy, pick/order identifier, event ticker, and timestamp before calculating performance; mismatches remain flagged rather than silently merged.</td>
+              <td><a href="data/paper/trades.json">paper trades</a> · <a href="data/shadow_trades.json">shadow trades</a> · <a href="data/demo/trades.json">demo trades</a> · <a class="src-link" href="https://docs.kalshi.com/api-reference/portfolio/get-fills" target="_blank" rel="noopener">Kalshi fills API ↗</a></td>
             </tr>
             <tr class="row-flagged" id="f28">
               <td>F-28 — SK4 points against the measured bias</td>

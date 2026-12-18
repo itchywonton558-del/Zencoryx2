@@ -23,19 +23,19 @@
         <span class="pill pill-warn">H1 CLOSE-PRICE EDGE FALSIFIED</span>
       </div>
       <h1>Executive Summary — Forensic NBA × Kalshi Quant Audit</h1>
-      <p>Independent, leak-free audit and expanding-window walk-forward suite built directly from committed official NBA box scores (<code>nbaref/data/box/*.json</code>), injury report PDFs, and Kalshi DEMO market histories. <strong>Bottom line:</strong> Both independent estimators clearly beat baseline out-of-sample (<code>n=304</code>), yet neither beats tight Kalshi market prices yet — and the repo's prior <code>H1_report.md</code> discovery cell (<code>z=+2.71</code>) is falsified as a <code>2026-12-02</code> regime switch mixing live/garbage-time prints. The bet surface remains <strong>fail-closed LOCKED</strong> until ≥100 forward T−60m asks verify edge and the exposed demo Ed25519 key is rotated.</p>
+      <p>Independent, leak-free audit and expanding-window walk-forward suite built directly from committed official NBA box scores (<code>nbaref/data/box/*.json</code>), injury report PDFs, and Kalshi DEMO market histories. <strong>Bottom line:</strong> Both independent estimators clearly beat baseline out-of-sample (<code>n=317</code>), yet neither beats tight Kalshi market prices yet — and the repo's prior <code>H1_report.md</code> discovery cell (<code>z=+2.71</code>) is falsified as a <code>2026-12-02</code> regime switch mixing live/garbage-time prints. The bet surface remains <strong>fail-closed LOCKED</strong> until ≥100 forward T−60m asks verify edge and the exposed demo Ed25519 key is rotated.</p>
     </section>
 
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label">Official Reconciliation</div>
-        <div class="kpi-value">383/383</div>
-        <div class="kpi-sub">766 markets · 0 mismatches · 3 premature Dec 17 demo settlements</div>
+        <div class="kpi-value">396/396</div>
+        <div class="kpi-sub">792 markets · 0 mismatches · 3 premature Dec 17 demo settlements</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">E2 Poss×PPP OOS Log Loss</div>
-        <div class="kpi-value">0.6370</div>
-        <div class="kpi-sub">vs 0.6950 baseline (Holm p=0.0000) · Totals MAE 14.68 vs 15.18</div>
+        <div class="kpi-value">0.6340</div>
+        <div class="kpi-sub">vs 0.6949 baseline (Holm p=0.0000) · Totals MAE 14.56 vs 15.02</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Blend vs Kalshi Tight*</div>
@@ -44,8 +44,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Parlay Mispricing Peak</div>
-        <div class="kpi-value">+11.97¢</div>
-        <div class="kpi-sub">PTS vs FG3M (ρ=+0.683, n=5,850)</div>
+        <div class="kpi-value">+11.96¢</div>
+        <div class="kpi-sub">PTS vs FG3M (ρ=+0.683, n=6,049)</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Validation Gates</div>
@@ -54,7 +54,7 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Demo Account Snapshot</div>
-        <div class="kpi-value">$2567.3326</div>
+        <div class="kpi-value">$4986.6701</div>
         <div class="kpi-sub">Play money (BTC only) · Paper sim $1,000 (0 trades)</div>
       </div>
     </div>

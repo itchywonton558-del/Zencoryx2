@@ -11,10 +11,10 @@
     },
     {
       "tool": "Vercel",
-      "status": "ENABLED",
+      "status": "ENABLED_BUT_UNUSED",
       "connector_slug": "vercel",
-      "limitation": "Project zencoryx2-demo-relay (vercx) has production stuck on older pre-PR-#65 errored deploy ('note' key); PR #65 fixed vercel.json and built READY on preview. Sister repo Zencoryx1 has separate projects.",
-      "mitigation": "Do not modify Zencoryx1 projects. Trigger/verify zencoryx2-demo-relay production build after PR merge; keep ENABLE_DEMO_TRADES=0 until rotated key & gates pass.",
+      "limitation": "The user directed GitHub-only work; Vercel is not used or modified in this task. Existing relay notes are historical, not a deployment dependency.",
+      "mitigation": "Keep GitHub Pages canonical and verify deployment through GitHub Actions only; do not alter Vercel projects.",
       "source_url": "https://vercel.com/docs/projects/project-configuration"
     },
     {
@@ -90,8 +90,8 @@
       "severity": "CRITICAL",
       "category": "Security",
       "title": "Rotate chat-exposed Kalshi demo Ed25519 key",
-      "detail": "A demo Ed25519 private key was pasted in the prompt and briefly committed in PR #51 (04f1195) on this public repo before PR #62 removed it from HEAD. Git history retains it; rotate immediately in Kalshi dashboard and store replacement only in Actions/Vercel secrets.",
-      "action": "Revoke old key -> create new demo key -> save as KALSHI_DEMO_KEY_ID & KALSHI_DEMO_PRIVATE_KEY_PEM -> re-enable demo runner.",
+      "detail": "A demo Ed25519 private key was pasted in the prompt and briefly committed in PR #51 (04f1195) on this public repo before PR #62 removed it from HEAD. Git history retains it; revoke/rotate immediately and store any replacement only in repository GitHub Actions Secrets.",
+      "action": "Revoke the exposed key; after rotation only, configure canonical KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY Actions Secrets. Authenticated calls stay disabled until both are present.",
       "source_url": "https://docs.kalshi.com/getting_started/api_keys"
     },
     {
@@ -125,10 +125,10 @@
       "id": "QF-05",
       "severity": "MEDIUM",
       "category": "Deployment",
-      "title": "Vercel zencoryx2-demo-relay production stuck on pre-PR-#65 errored commit",
-      "detail": "Preview built READY after PR #65 removed the invalid 'note' key from vercel/vercel.json; production target remained on cd2ff3b (ERROR). ENABLE_DEMO_TRADES remains 0.",
-      "action": "Monitor next main push deployment on Vercel or promote the clean READY deployment.",
-      "source_url": "https://vercel.com/docs/deployments"
+      "title": "Historical Vercel relay deployment status is not monitored in this GitHub-only task",
+      "detail": "Prior Vercel relay status reports are historical and were not rechecked or modified; GitHub Pages remains the canonical publishing surface.",
+      "action": "Verify site build and deployment through GitHub Actions; do not use or change Vercel under the current scope.",
+      "source_url": "https://docs.github.com/en/pages"
     },
     {
       "id": "QF-06",
@@ -203,7 +203,7 @@
     {
       "id": "Q1",
       "question": "Is ANY current NBA strategy proven profitable after fees and robustness checks?",
-      "known": "NO. Walk-forward n=304 verified games show OOS model comparisons vs baseline/market, and close-price H1 is falsified. 0/5 strategies pass forward gates.",
+      "known": "NO. Walk-forward n=317 verified games show OOS model comparisons vs baseline/market, and close-price H1 is falsified. 0/5 strategies pass forward gates.",
       "missing": ">=100 genuinely forward T-60m executable fills settled against verified NBA finals.",
       "how_to_discover": "Run scheduled T-60m capture & settlement ledger across Dec 2026\u2013Feb 2027 slates.",
       "source_url": "https://docs.kalshi.com/getting_started/api_environments"
@@ -211,7 +211,7 @@
     {
       "id": "Q2",
       "question": "Should automated demo order placement be enabled right now?",
-      "known": "NO \u2014 bet surface is LOCKED, old key was exposed publicly, and ALLOW_DEMO_TRADES=0 on Vercel.",
+      "known": "NO \u2014 bet surface is LOCKED, the demo credential was exposed publicly, rotation is unverified, and replacement Actions Secrets are not verified.",
       "missing": "Rotated Ed25519 demo key stored only in protected secrets + explicit gate unlock.",
       "how_to_discover": "Rotate key in Kalshi Demo UI -> add secrets -> verify /portfolio/balance returns 200.",
       "source_url": "https://docs.kalshi.com/getting_started/api_keys"

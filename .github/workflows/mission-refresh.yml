@@ -34,8 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      KALSHI_DEMO_KEY_ID: ${{ secrets.KALSHI_DEMO_KEY_ID }}
-      KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
       ALLOW_DEMO_TRADES: ${{ github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
@@ -48,10 +47,10 @@ jobs:
         run: pip install cryptography
       - name: Report credential state (names only, never values)
         run: |
-          if [ -n "$KALSHI_DEMO_KEY_ID" ] && [ -n "$KALSHI_DEMO_PRIVATE_KEY" ]; then
-            echo "Kalshi demo secrets present."
+          if [ "$KALSHI_AUTH_ENABLED" = "true" ]; then
+            echo "Replacement Kalshi demo Actions Secrets are present."
           else
-            echo "::warning::KALSHI_DEMO_KEY_ID/KALSHI_DEMO_PRIVATE_KEY secrets not set — public fetch + paper trading still run; signed balance/orders skipped."
+            echo "::warning::Replacement Kalshi Actions Secrets are absent — public fetch + paper trading still run; signed balance/orders skipped."
           fi
           echo "ALLOW_DEMO_TRADES=$ALLOW_DEMO_TRADES"
       - name: Fetch Kalshi demo public markets + candlesticks
@@ -59,7 +58,10 @@ jobs:
       - name: Build dashboard, evaluate paper signals, settle
         run: python3 mission/pipeline/build.py
       - name: Optionally attempt one capped signed demo order
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades && env.KALSHI_AUTH_ENABLED == 'true' }}
+        env:
+          KALSHI_DEMO_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_DEMO_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           python3 mission/pipeline/kalshi_live.py --place-demo
           python3 mission/pipeline/build.py

@@ -25,7 +25,6 @@ from scripts.ledger import hash_preregistration, verify_chain
 
 BANNED_PATTERNS = [
     ("PEM private key", re.compile(r"BEGIN (?:EC |RSA |OPENSSH )?PRIVATE KEY")),
-    ("Exposed pasted demo key ID", re.compile(r"6a77cab2-a10a-41ff-a364-14c9a32fee8d", re.IGNORECASE)),
 ]
 
 EXTERNAL_ASSET_RE = re.compile(
