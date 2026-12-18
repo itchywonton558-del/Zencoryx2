@@ -386,10 +386,10 @@
             </tr>
             <tr>
               <td><b>F-14</b></td>
-              <td>Kalshi DEMO relay (<code>vercel/api/demo.js</code>) is built but not deployed for Zencoryx2 yet</td>
-              <td>Demo-account balance/positions/fills exist only behind a server-side relay; the browser cannot sign requests (CORS does not expose KALSHI-ACCESS-* headers).</td>
-              <td>Deploy <code>vercel/</code> as a Zencoryx2 project (root dir <code>vercel</code>) and set env <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code>, <code>ENABLE_DEMO_TRADES=0</code>. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener">Kalshi API environments ↗</a></td>
-              <td><span class="badge badge-warn">Open — scaffold committed</span></td>
+              <td>Kalshi DEMO relay deployed; trade enablement and credential rotation require review</td>
+              <td>The production health response reported <code>ok: true</code>, <code>key_configured: true</code> and <code>trades_enabled: true</code>; the public NBA markets action returned data. These are point-in-time observations, not proof of key rotation, current account access or strategy profitability.</td>
+              <td>Review the enabled execution path and risk controls against the gated bet policy; the earlier <code>ENABLE_DEMO_TRADES=0</code> instruction is no longer an accurate description. Private account actions require a token and were not authenticated in this check. <a class="src-link" href="https://zencoryx2-demo-relay.vercel.app/api/demo?action=health" target="_blank" rel="noopener">Relay health ↗</a> · <a class="src-link" href="https://zencoryx2-demo-relay.vercel.app/api/demo?action=markets&amp;series=KXNBAGAME&amp;status=open&amp;limit=2" target="_blank" rel="noopener">Public markets ↗</a> · <a class="src-link" href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener">Kalshi API environments ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/vercel/api/demo.js" target="_blank" rel="noopener">Relay handler ↗</a></td>
+              <td><span class="badge badge-warn">Deployed — safety review open</span></td>
             </tr>
             <tr>
               <td><b>F-15</b></td>

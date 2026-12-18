@@ -662,7 +662,9 @@ def detect_sharp_moves(
 
 def annotate_moves(moves: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Attach a cause only when a timestamped official artifact falls inside the window."""
-    finals = verified_data.verified_finals()
+    # verified_finals() does not expose when a final was first observed or
+    # published. A matching date and teams cannot establish timing, so do not
+    # associate a final with a price move until timestamped evidence exists.
     injury = verified_data.injury_report()
     inj_times = [t for t in (injury.get("retrieved_at"), injury.get("revision_at")) if t]
     out = []
@@ -678,18 +680,6 @@ def annotate_moves(moves: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         except ValueError:
             out.append({**mv, "cause": cause})
             continue
-        for f in finals:
-            if f["away"] != parsed["away"] or f["home"] != parsed["home"]:
-                continue
-            if f["date"] != parsed["date"]:
-                continue
-            cause = {
-                "label": "official final posted",
-                "url": f["source"],
-                "detail": f'{f["away"]} {f["away_score"]} - {f["home"]} {f["home_score"]} ({f["date"]}); '
-                "tip-off/finish can move a contract by more than a dime",
-            }
-            break
         if cause["url"] is None:
             for t in inj_times:
                 try:
@@ -698,9 +688,9 @@ def annotate_moves(moves: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                     continue
                 if t0.timestamp() - 300 <= ts.timestamp() <= t1.timestamp() + 300:
                     cause = {
-                        "label": "official injury-report revision",
+                        "label": "official injury report observed near move",
                         "url": injury.get("pdf_url") or injury.get("index_url"),
-                        "detail": f"report revision retrieved {t}",
+                        "detail": f"report timestamp {t}; temporal association only, cause unverified",
                     }
                     break
         out.append({**mv, "cause": cause})
