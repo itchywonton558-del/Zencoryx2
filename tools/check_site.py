@@ -3,7 +3,7 @@ import re, sys
 from html.parser import HTMLParser
 from pathlib import Path
 ROOT = Path(__file__).parent.parent
-PAGES = ["index.html","live.html","projection.html","picks.html","slate.html","injuries.html","strategy.html","portfolio.html","data.html","suggestions.html","review.html","charts.html","questions.html","kalshi-live.html","register.html","connections.html"]
+PAGES = ["index.html","live.html","projection.html","picks.html","slate.html","injuries.html","strategy.html","portfolio.html","data.html","suggestions.html","review.html","charts.html","questions.html","kalshi-live.html","register.html","connections.html","directory.html"]
 class P(HTMLParser):
     def __init__(self): super().__init__(); self.links=[]; self.rows=0; self.rows_with_link=0; self._in_row=False; self._row_link=False
     def handle_starttag(self, tag, attrs):
