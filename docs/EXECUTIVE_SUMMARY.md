@@ -1,4 +1,4 @@
-# Executive summary — NBA Decision Lab (updated 2026-12-16, session arena/7d5520b3)
+# Executive summary — NBA Decision Lab (security remediation updated 2026-12-18, session arena/417204c1)
 
 ## What this is
 An end-to-end, evidence-first NBA prediction-and-trading research system: official-data
@@ -88,8 +88,9 @@ Data & Methods · Questions & Answers · Suggestions · Flagged for Review · su
 - Fee schedule (0.07 · p · (1−p)) is **unverified** (flagged) and applied as an estimate.
 - Arena travel coordinates are approximate; player-prop and parlay execution stays blocked
   until measured rho and mapped combo markets exist (S3/S4 gates).
-- Connected tools: GitHub + Vercel on; Supabase, Linear, Notion, Google Docs/Sheets
-  disconnected in Arena — see `docs/LIMITATIONS.md` for the manual-review checklist.
+- Connected tools: this remediation honored the GitHub-only scope and did not use or
+  re-verify Arena connectors; see the current session note and `docs/LIMITATIONS.md`
+  for the manual-review checklist.
 
 ## Immediately next (automated)
 1. Forward evidence accrual: H1b + H5 + H6 paper/demo trades every 30 min; gates decide
