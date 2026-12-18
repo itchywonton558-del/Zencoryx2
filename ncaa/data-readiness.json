@@ -1,0 +1,58 @@
+{
+  "as_of_utc": "2026-12-18",
+  "purpose": "Readiness inventory only; no picks, prices, odds, player availability, or live NCAA markets are asserted.",
+  "verification_method": "Official NCAA.com pages were fetched during this session. Link presence confirms the NCAA publishes statistics pages; it does not verify any sportsbook line or a usable historical feed.",
+  "sports": [
+    {
+      "sport": "NCAA Division I men's basketball",
+      "official_statistics_url": "https://www.ncaa.com/stats/basketball-men/d1",
+      "official_schedule_url": "https://www.ncaa.com/sports/basketball-men/d1/schedule",
+      "stats_page_fetched": true,
+      "stats_last_updated_as_shown": "Friday, December 18, 2026 7:12 am",
+      "schedule_page_fetched": false,
+      "usable_game_log_feed_confirmed": false,
+      "DraftKings_lines_confirmed": false,
+      "Kalshi_market_mapping_confirmed": false,
+      "decision": "Do not publish picks; sources alone do not provide timestamped lines, player-level game logs, or demonstrated licensed market coverage."
+    },
+    {
+      "sport": "NCAA Division I women's basketball",
+      "official_statistics_url": "https://www.ncaa.com/stats/basketball-women/d1",
+      "official_schedule_url": "https://www.ncaa.com/sports/basketball-women/d1/schedule",
+      "stats_page_fetched": true,
+      "stats_last_updated_as_shown": "Friday, December 18, 2026 1:12 am",
+      "schedule_page_fetched": false,
+      "usable_game_log_feed_confirmed": false,
+      "DraftKings_lines_confirmed": false,
+      "Kalshi_market_mapping_confirmed": false,
+      "decision": "Do not publish picks; sources alone do not provide timestamped lines, player-level game logs, or demonstrated licensed market coverage."
+    },
+    {
+      "sport": "NCAA Division I FBS football",
+      "official_statistics_url": "https://www.ncaa.com/stats/football/fbs",
+      "official_schedule_url": "https://www.ncaa.com/sports/football/fbs/schedule",
+      "stats_page_fetched": true,
+      "stats_last_updated_as_shown": "Thursday, December 17, 2026 8:12 am",
+      "schedule_page_fetched": false,
+      "usable_game_log_feed_confirmed": false,
+      "DraftKings_lines_confirmed": false,
+      "Kalshi_market_mapping_confirmed": false,
+      "decision": "Do not publish picks; season/player stats are not a time-stamped prop price history or a verified schedule/results pipeline."
+    }
+  ],
+  "verified_platform_endpoints": [
+    {
+      "name": "Kalshi demo Trade API v2 base (provided by project; public market data endpoint reachable in committed capture)",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "scope_note": "Existing repository capture covers NBA series. NCAA market availability and account authentication are not established by that NBA evidence."
+    }
+  ],
+  "unverified_requirements": [
+    "DraftKings player-prop line/price history with event time and retrieval time for each requested league.",
+    "Stable player and team identifiers joining official schedules, game logs, injury/availability, and sportsbook markets.",
+    "NCAA women's basketball and men's basketball official box-score/game-log ingestion at the required player granularity.",
+    "NCAA football player prop market coverage, settlement definitions, void rules, and timestamped odds.",
+    "Historical snapshots sufficient to model price changes, closing-line value, and execution slippage.",
+    "Actual Kalshi demo credentials/authentication for account-level paper execution; never infer this from public endpoints."
+  ]
+}
