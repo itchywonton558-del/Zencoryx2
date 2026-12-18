@@ -20,8 +20,7 @@
         <a href="data.html">Data &amp; Arenas</a>
         <a href="nbaref/index.html">NBA Reference</a><a href="questions.html" class="active">Questions &amp; Answers</a>
         <a href="origination/index.html">Origination Desk</a>
-        <a href="verification.html">Verified Data</a><a href="review.html">Flagged &amp; Review</a>
-      </nav>
+<a href="verification.html">Verified Data</a><a href="review.html">Flagged &amp; Review</a><a href="register.html">Register</a><a href="connections.html">Connections</a></nav>
     </div>
   </header>
 
@@ -138,9 +137,9 @@
             <tr>
               <td><strong>B5.</strong> Does the luck gate fail closed when z-scores are missing? <em>(blocks: gate credibility — see F-13)</em></td>
               <td>Fixed in code: <code>src/validate.py</code> now requires finite per-team z-scores (<code>luck_band</code> = false when <code>valid_luck</code> is empty), merged via PR #18. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/src/validate.py" target="_blank" rel="noopener">validate.py ↗</a></td>
-              <td>The published <code>data/status.json</code> (built 06:48 UTC) still shows the pre-fix PASS wording; it must be regenerated to prove the fix end-to-end.</td>
-              <td>Next successful pipeline run must show <code>luck_band: unavailable…</code> FAIL until z-scores exist. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">status.json ↗</a></td>
-              <td><span class="badge badge-warn">OPEN — fix unverified in output</span></td>
+              <td>Verified in output: after re-running the pipeline with the fixed validator, <code>data/status.json</code> reports <code>luck_band: unavailable: no finite per-team luck z-scores</code> (FAIL, surface LOCKED, 2/8 gates).</td>
+              <td>Populate finite per-team luck z-scores (30 teams) once official team stats refresh succeeds, then confirm the gate from the regenerated status. <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/status.json" target="_blank" rel="noopener">status.json ↗</a></td>
+              <td><span class="badge badge-proj">ANSWERED — fail-closed verified</span></td>
             </tr>
             <tr>
               <td><strong>B6.</strong> Are parlay correlations measured (ρ), with the naive product printed beside? <em>(blocks: parlay pricing)</em></td>
@@ -186,7 +185,7 @@
               <td><strong>C3.</strong> Are live prices, liquidity and ≥ $0.10 jumps being captured? <em>(blocks: live dashboard utility)</em></td>
               <td>Live: the <code>live-capture</code> workflow records real demo prices every ~10 minutes — latest capture (07:27Z) stored 1,180 open markets across 4 series, 77 price-history events, 300 settled + 64 active resolutions, and order-book ladders, all with retrieval times; the Live Markets page renders chart, liquidity and ≥ $0.10 jump flags from these files. (Legacy <code>data/ticks.json</code> from the older poller is superseded and still empty.) <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/live-capture/capture_status.json" target="_blank" rel="noopener">Capture status ↗</a></td>
               <td>10-minute sampling makes detected jumps lower bounds (F-16); <code>refresh.yml</code>'s legacy poller path remains idle (key-name bug fixed here but the workflow masks failures — E3).</td>
-              <td>Watch jump rings on <a href="live.html">Live Markets</a>; compare against play-by-play for context (never assert causation). <a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Pro Canvas ↗</a></td>
+              <td>Watch jump rings on <a href="live.html">Live Markets</a><a href="charts.html">Live Charts</a>; compare against play-by-play for context (never assert causation). <a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Pro Canvas ↗</a></td>
               <td><span class="badge badge-proj">ANSWERED — capture running</span></td>
             </tr>
             <tr>
@@ -310,6 +309,58 @@
     </section>
 
     <section class="panel">
+      <h2>F. Execution readiness — can we actually trade, and on what evidence? (session arena/7d5520b3, 2026-12-16)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Question (and the decision it blocks)</th>
+              <th>What we already know — answer with evidence</th>
+              <th>What is still missing</th>
+              <th>How to discover it</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>F1.</strong> Can the system place real orders on the Kalshi demo exchange? <em>(blocks: every "automated demo trade" requirement)</em></td>
+              <td>Answered YES. The legacy write path <code>POST /portfolio/orders</code> is <b>410 Gone</b>; the V2 <code>POST /portfolio/events/orders</code> (single-book bid/ask, fixed-point strings) is the working shape, implemented in <code>kalshi/client.py</code> with side-mapping tests (buy NO @ p ≡ sell YES @ 1−p). Signed <code>GET</code> account routes return HTTP 200 (orders/positions/fills observed 2026-12-16T16:27Z; balance $2,567.33 observed earlier). <a class="src-link" href="https://docs.kalshi.com/api-reference/orders/create-order-v2" target="_blank" rel="noopener">create-order-v2 ↗</a></td>
+              <td>A filled strategy order end-to-end (self-test place+cancel is the first step; H1/H5/H6 gates must cross for real entries).</td>
+              <td>Scheduled 30-min paper-trade runs; each order attempt lands in <code>data/paper/trades.json</code> + the pre-tip ledger; order-path self-test in <code>data/paper/self_test.json</code>.</td>
+              <td><span class="badge badge-proj">ANSWERED — order path verified</span></td>
+            </tr>
+            <tr>
+              <td><strong>F2.</strong> Why did the trading universe look empty (zero game markets)? <em>(blocks: signal generation)</em></td>
+              <td>Answered: <code>GET /events?status=open</code> pagination caps at 4,000 events and tonight's game events sort past the cap — while a series-scoped <code>GET /markets?series_ticker=KXNBAGAME&amp;status=open</code> returns 62 open game markets (verified live 2026-12-16, artifact <code>data/kalshi/open_series_KXNBAGAME.json</code>). <a class="src-link" href="https://docs.kalshi.com/api-reference/market/get-markets" target="_blank" rel="noopener">get-markets ↗</a></td>
+              <td>Nothing — the fix is merged on this branch (series-scoped fetch + game-first snapshot selection).</td>
+              <td>Watch <code>data/kalshi/latest_snapshot.json</code> <code>nba_market_count</code> and the H5/H6 candidate counts in <code>data/paper/signals.json</code> on each run.</td>
+              <td><span class="badge badge-proj">ANSWERED — fixed (F-33)</span></td>
+            </tr>
+            <tr>
+              <td><strong>F3.</strong> Is actual demo-account performance tracked separately from paper equity? <em>(blocks: any performance claim)</em></td>
+              <td>Answered YES: <code>tools/execute_trades.py</code> mirrors the live account (balance/orders/positions/fills, per-section provenance) into <code>data/paper/live_account.json</code> and derives <code>data/paper/performance.json</code> (by strategy, by category, by topic, per-team luck z, pairwise rho at n≥10). <a class="src-link" href="https://docs.kalshi.com/api-reference/portfolio/get-portfolio-positions" target="_blank" rel="noopener">Portfolio API ↗</a></td>
+              <td>Settled volume (currently 0 settled strategy trades) — gates stay closed until evidence accrues.</td>
+              <td>Each 30-min run appends settlements; the Portfolio page renders the latest report.</td>
+              <td><span class="badge badge-proj">ANSWERED — tracking live</span></td>
+            </tr>
+            <tr>
+              <td><strong>F4.</strong> What would make any strategy "profitable" publishable? <em>(blocks: the headline the operator wants)</em></td>
+              <td>Answered by the frozen kill criteria: n ≥ 100 settled, ROI z vs break-even outside ±1.96, out-of-sample Brier better than the entry-price baseline, per-team luck |z| &lt; 2.5 on PnL drivers, and family-wise (multiple-testing) significance across the H1/H1b/H5/H6 + SK1–SK4 family. H1 at its preregistered 0.12 threshold tested as <b>no edge</b> (z = 1.56) and was reported as such. <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+              <td>Sample size — the only missing input. Nothing else can unlock a claim.</td>
+              <td>Accrue forward evidence via scheduled runs; the gates decide automatically; leaderboard shows per-strategy gate state.</td>
+              <td><span class="badge badge-warn">OPEN — evidence accrual in progress</span></td>
+            </tr>
+            <tr>
+              <td><strong>F5.</strong> What operational risks remain for unattended running? <em>(blocks: trusting the system overnight)</em></td>
+              <td>Known and logged: demo key rotation pending (F-30/F-01), GitHub cron not yet fired repo-wide (F-34), demo API 429 rate limits under dispatch bursts (F-32), fee schedule unverified. <a class="src-link" href="https://kalshi.com/fee-schedule" target="_blank" rel="noopener">Kalshi fee schedule ↗</a></td>
+              <td>Rotation (human action), first cron fire confirmation, fee verification against the official PDF.</td>
+              <td>Checklist on <a href="review.html#security">Flagged for Review — security</a> and <a href="docs/LIMITATIONS.md">docs/LIMITATIONS.md</a>.</td>
+              <td><span class="badge badge-warn">OPEN — manual review items</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>How to use this page</h2>
       <ul class="clean">
         <li><strong>Nothing here is a prediction.</strong> OPEN / BLOCKED rows are the honest frontier: they are exactly the information that must be discovered before any decision can be reasonably made.</li>

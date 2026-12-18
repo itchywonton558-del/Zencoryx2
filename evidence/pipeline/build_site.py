@@ -301,7 +301,7 @@ def compute_dashboard(reference_utc: str) -> dict[str, Any]:
     outlier_str = ", ".join(f"{o['tricode']} (z={o['luck_z']:+.2f}, {o['actual_w']}-{o['gp']-o['actual_w']} vs {o['expected_w']:.1f} exp)" for o in luck_outliers) or "None"
 
     review_items = [
-        ("CRITICAL", "Security", "Kalshi demo Ed25519 private key pasted in prompt", "Revoke & rotate key ID 6a77cab2-a10a-41ff-a364-14c9a32fee8d immediately; store the replacement solely in GitHub Actions secrets / local env vars.", "Confirm new key ID in Kalshi demo dashboard and delete old key. Private key is NOT committed anywhere in Zencoryx2.", "https://docs.kalshi.com/getting_started/api_keys"),
+        ("CRITICAL", "Security", "Kalshi demo Ed25519 private key pasted in prompt", "Revoke & rotate key ID [REDACTED COMPROMISED DEMO KEY ID] immediately; store the replacement solely in GitHub Actions secrets / local env vars.", "Confirm new key ID in Kalshi demo dashboard and delete old key. Private key is NOT committed anywhere in Zencoryx2.", "https://docs.kalshi.com/getting_started/api_keys"),
         ("HIGH", "Data anomaly", "Kalshi demo sandbox finalized future Dec 17 NBA markets early", "KXNBAGAME-26DEC17PORIND-IND and KXNBAGAME-26DEC17ATLDEN-DEN show status=finalized on 2026-12-15T01:17Z (~3 days before tip). Demo settlement cannot be trusted as ground truth.", "pipeline/ledger.py strictly requires official NBA.com game_status == 3 before settling; cross-check against prod API before any paper PnL report.", "https://demo-api.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=settled&limit=10"),
         ("HIGH", "Validation gate", "Zero archived out-of-sample (OOS) historical pre-tip closing lines (N=0)", "Cannot fit OOS log-loss blend weight w_model, measure bootstrap ROI CI, run permutation/FDR tests, or calibrate prior weights (sigma=12, fatigue priors).", "Run refresh-data.yml continuously across >= 5 walk-forward folds (>= 100-150 games) logging pre-tip Kalshi orderbooks, injury PDFs, and official NBA finals.", "https://docs.kalshi.com/"),
         ("HIGH", "Model calibration", "Parlay correlation rho is unmeasured", "Gaussian-copula parlay pricing requires >= 200 paired historical game/prop outcomes to estimate rho_hat and SE. Default rho is left blank (never invented).", "Accumulate paired KXNBAGAME + KXNBATOTAL outcomes from official finals and Kalshi candlestick history, then compute rho_hat via pipeline/models.py.", "https://docs.kalshi.com/"),
@@ -409,7 +409,7 @@ def render_index(d: dict[str, Any]) -> str:
     body = f"""
     <div class="callout callout-red">
       <strong>Immediate security action required — rotate exposed Kalshi demo API key</strong>
-      <p>A Kalshi demo Ed25519 private key (key ID <span class="mono">6a77cab2-a10a-41ff-a364-14c9a32fee8d</span>) was pasted in the session prompt. Treat it as compromised, revoke and rotate it immediately in Kalshi Demo, and store the new key strictly in environment variables / GitHub Actions secrets. No private key is committed anywhere in this repository. {ext_link("https://docs.kalshi.com/getting_started/api_keys", "Kalshi API key docs →")}</p>
+      <p>A Kalshi demo Ed25519 private key (key ID <span class="mono">[REDACTED COMPROMISED DEMO KEY ID]</span>) was pasted in the session prompt. Treat it as compromised, revoke and rotate it immediately in Kalshi Demo, and store the new key strictly in environment variables / GitHub Actions secrets. No private key is committed anywhere in this repository. {ext_link("https://docs.kalshi.com/getting_started/api_keys", "Kalshi API key docs →")}</p>
     </div>
 
     <section class="hero">
@@ -1595,7 +1595,7 @@ def render_suggestions(d: dict[str, Any]) -> str:
         for name, st, res, lim, nxt, url in d["connected_tools"]
     )
     q_rows = [
-        ("1", "Have you revoked key 6a77cab2-a10a-41ff-a364-14c9a32fee8d and stored a new key in GitHub Actions secrets?", "Required before any authenticated Kalshi demo balance/order call.", "Check Kalshi Demo API Keys page & GitHub Settings → Secrets.", "https://docs.kalshi.com/getting_started/api_keys"),
+        ("1", "Have you revoked key [REDACTED COMPROMISED DEMO KEY ID] and stored a new key in GitHub Actions secrets?", "Required before any authenticated Kalshi demo balance/order call.", "Check Kalshi Demo API Keys page & GitHub Settings → Secrets.", "https://docs.kalshi.com/getting_started/api_keys"),
         ("2", "Should `Zencoryx2` stay strictly GitHub-only, or may it later add a read-only relay (e.g., Vercel) or database (Supabase)?", "Static GitHub Pages cannot maintain persistent WebSocket streams or hide API keys.", "Clarify deployment budget & session scope in `COORDINATION.md`.", "https://docs.github.com/en/pages"),
         ("3", "What exact paper bankroll, fee schedule, and max daily exposure limit should apply once a strategy passes G1–G6?", "Required for fractional-Kelly sizing inside `PaperPortfolio` and demo execution.", "Confirm current Kalshi taker/maker fee table and risk tolerance.", "https://docs.kalshi.com/"),
         ("4", "Which specific Pro Canvas widgets matter most (since `pro.kalshi.com/canvas` is behind a login wall)?", "Guides layout evolution of `markets.html` beyond chart, jumps, and depth ladder.", "Share a public description or screenshot of preferred panels.", "https://pro.kalshi.com/canvas"),

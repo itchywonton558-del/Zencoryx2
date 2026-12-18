@@ -38,6 +38,14 @@ MAX_EVENT_DETAILS = int(os.environ.get("KALSHI_MAX_EVENT_DETAILS", "20"))
 MAX_MARKET_DEEP = int(os.environ.get("KALSHI_MAX_MARKET_DEEP", "40"))
 SLEEP_BETWEEN_CALLS = float(os.environ.get("KALSHI_SLEEP", "0.25"))
 
+# NBA series fetched explicitly: the global /events?status=open list is capped
+# at 4,000 events and dominated by non-game NBA series (KXSTATELEG*, KXNBARETIRE,
+# ...), so KXNBAGAME game-winner events were never reached and latest_snapshot
+# carried zero tradeable KXNBAGAME markets (paper_trade.py H1 could never fire).
+# Series-scoped /markets is the reliable route (verified: mission/pipeline/
+# kalshi_live.py and the settled-series fetch below use the same parameter).
+NBA_OPEN_SERIES = ("KXNBAGAME", "KXNBATOTAL", "KXNBASPREAD", "KXNBAPTS")
+
 
 def utcnow() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -148,6 +156,25 @@ def main() -> int:
                             {"limit": 200, "status": "open"}, "events", max_pages=20)
     manifest.append(write_artifact(f"{OUT_DIR}/events.json",
                                    {"count": len(events), "events": events}, prov or {}))
+
+    # --------------------------------------------------- open NBA series markets
+    # The 4,000-event global capture above is exhausted by non-game NBA series,
+    # so pull open game markets by series_ticker (same parameter the mission
+    # feed and the settled-series loop below rely on).
+    series_open: list[dict] = []
+    for series in NBA_OPEN_SERIES:
+        try:
+            sms, sp = paginate(client, "/markets",
+                               {"limit": 200, "status": "open",
+                                "series_ticker": series}, "markets", max_pages=10)
+            series_open.extend(sms)
+            manifest.append(write_artifact(
+                f"{OUT_DIR}/open_series_{series}.json",
+                {"count": len(sms), "markets": sms}, sp or {}))
+            print(f"open series {series}: {len(sms)}")
+        except KalshiHTTPError as exc:
+            run_errors.append(f"open series {series}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
     nba_events = [e for e in events if is_nba(e)]
     nba_events.sort(key=lambda e: (-(e.get("volume") or 0), -(e.get("open_interest") or 0)))
     print(f"open events: {len(events)}; NBA events: {len(nba_events)}")
@@ -169,10 +196,21 @@ def main() -> int:
         time.sleep(SLEEP_BETWEEN_CALLS)
 
     # ---------------------------------------------------------------- markets
-    # Collect markets: prefer event-embedded, else query /markets by event.
+    # Collect markets: series-scoped open markets first (they carry the actual
+    # game contracts), then event-embedded detail, then the global fallback.
     markets: list[dict] = []
+    seen_tickers: set[str] = set()
+    for m in series_open:
+        t = m.get("ticker")
+        if t and t not in seen_tickers:
+            seen_tickers.add(t)
+            markets.append(m)
     for det in details:
-        markets.extend(det.get("markets") or [])
+        for m in det.get("markets") or []:
+            t = m.get("ticker")
+            if t and t not in seen_tickers:
+                seen_tickers.add(t)
+                markets.append(m)
     if not markets and nba_events:
         mlist, mprov = paginate(client, "/markets",
                                {"limit": 200, "status": "open"}, "markets", max_pages=10)
@@ -180,11 +218,80 @@ def main() -> int:
                                                "title": m.get("title", "")})] or mlist
         manifest.append(write_artifact(f"{OUT_DIR}/markets_open.json",
                                        {"count": len(markets), "markets": markets}, mprov or {}))
-    markets.sort(key=lambda m: (-(m.get("volume") or 0), -(m.get("open_interest") or 0)))
+    def _num(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return 0.0
+
+    # Raw API market rows carry volume_fp/open_interest_fp (x100 fixed point);
+    # fall back to plain volume/open_interest when a normalized row is mixed in.
+    markets.sort(key=lambda m: (-_num(m.get("volume_fp") or m.get("volume")),
+                                -_num(m.get("open_interest_fp") or m.get("open_interest"))))
     print(f"NBA markets collected: {len(markets)}")
 
-    # Orderbook + trade tape for the most liquid markets.
-    deep = markets[:MAX_MARKET_DEEP]
+    # ---- series-scoped OPEN game markets (BUGFIX, session arena/7d5520b3) ----
+    # /events pagination caps at max_pages and the demo exchange serves 4,000+
+    # open events, so tonight's game events (KXNBAGAME-*) sort past the cap and
+    # were silently missing from the snapshot — the trading loop (H1/H5/H6) and
+    # the order-path self-test saw zero game markets. series_ticker is a
+    # supported /markets parameter (verified for status=settled below), so
+    # fetch each game series directly and merge, dedupe by ticker.
+    by_open = {m["ticker"]: m for m in markets if m.get("ticker")}
+    game_event_tickers: set = set()
+    for series in ("KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL"):
+        try:
+            oms, op = paginate(client, "/markets",
+                               {"limit": 200, "status": "open",
+                                "series_ticker": series}, "markets", max_pages=25)
+            for m in oms:
+                if m.get("ticker") and m["ticker"] not in by_open:
+                    by_open[m["ticker"]] = m
+                if m.get("event_ticker"):
+                    game_event_tickers.add(m["event_ticker"])
+            manifest.append(write_artifact(
+                f"{OUT_DIR}/open_series_{series}.json",
+                {"count": len(oms), "markets": oms}, op or {}))
+            print(f"open series {series}: {len(oms)}")
+        except KalshiHTTPError as exc:
+            run_errors.append(f"open series {series}: {exc}")
+        time.sleep(SLEEP_BETWEEN_CALLS)
+    if game_event_tickers:
+        # Event details for the game events (titles + embedded markets) so the
+        # snapshot's event list carries real titles instead of blanks.
+        have_ev = {e.get("event_ticker") for e in nba_events}
+        for et in sorted(game_event_tickers)[:MAX_EVENT_DETAILS]:
+            if et in have_ev:
+                continue
+            try:
+                data, p = client.get_event(et)
+                ev = data.get("event", data)
+                nba_events.append({"event_ticker": et,
+                                   "title": ev.get("title"),
+                                   "status": ev.get("status"),
+                                   "volume": ev.get("volume"),
+                                   "open_interest": ev.get("open_interest")})
+                manifest.append(write_artifact(f"{OUT_DIR}/event_{et}.json",
+                                               data, prov_dict(p)))
+                for m in (data.get("markets") or []):
+                    if m.get("ticker") and m["ticker"] not in by_open:
+                        by_open[m["ticker"]] = m
+            except KalshiHTTPError as exc:
+                run_errors.append(f"event {et}: {exc}")
+            time.sleep(SLEEP_BETWEEN_CALLS)
+        markets = list(by_open.values())
+        markets.sort(key=lambda m: (-(m.get("volume") or 0), -(m.get("open_interest") or 0)))
+        nba_events.sort(key=lambda e: (-(e.get("volume") or 0), -(e.get("open_interest") or 0)))
+        print(f"merged open game markets: NBA markets now {len(markets)}, "
+              f"NBA events now {len(nba_events)}")
+
+    # Orderbook + trade tape for the most liquid markets. Game-winner markets
+    # (KXNBAGAME — the H1/H5/H6 trading universe) always come FIRST: the raw
+    # volume sort buried them under hundreds of player-prop markets and the
+    # snapshot ended up with zero game markets (BUGFIX session arena/7d5520b3).
+    game_first = [m for m in markets if (m.get("ticker") or "").startswith("KXNBAGAME")]
+    rest = [m for m in markets if not (m.get("ticker") or "").startswith("KXNBAGAME")]
+    deep = (game_first[:80] + rest[:MAX_MARKET_DEEP])[:120]
     for m in deep:
         ticker = m.get("ticker")
         if not ticker:
@@ -330,17 +437,23 @@ def main() -> int:
              "no_bid": m.get("no_bid_dollars"),
              "no_ask": m.get("no_ask_dollars"),
              "last_price": m.get("last_price_dollars"),
-             "yes_bid_size": (float(m["yes_bid_size_fp"]) / 100.0)
-                             if m.get("yes_bid_size_fp") is not None else None,
-             "yes_ask_size": (float(m["yes_ask_size_fp"]) / 100.0)
-                             if m.get("yes_ask_size_fp") is not None else None,
+             # Kalshi fixed-point docs (2026-11-25): contract-quantity *_fp
+             # fields are fixed-point strings with up to 2 decimals, i.e. the
+             # value IS the contract count ("1.55" = 1.55 contracts). It is NOT
+             # a x100 integer encoding — dividing by 100 made displayed depth
+             # 100x too small and blocked H1's min_no_depth=50 gate forever.
+             # Source: https://docs.kalshi.com/getting_started/fixed_point_migration
+             "yes_bid_size": (float(m["yes_bid_size_fp"])
+                             if m.get("yes_bid_size_fp") not in (None, "") else None),
+             "yes_ask_size": (float(m["yes_ask_size_fp"])
+                             if m.get("yes_ask_size_fp") not in (None, "") else None),
              # NO-ask depth == YES-bid depth (complementary books).
-             "no_ask_size": (float(m["yes_bid_size_fp"]) / 100.0)
-                            if m.get("yes_bid_size_fp") is not None else None,
-             "volume": (float(m["volume_fp"]) / 100.0)
-                       if m.get("volume_fp") is not None else None,
-             "open_interest": (float(m["open_interest_fp"]) / 100.0)
-                              if m.get("open_interest_fp") is not None else None,
+             "no_ask_size": (float(m["yes_bid_size_fp"])
+                            if m.get("yes_bid_size_fp") not in (None, "") else None),
+             "volume": (float(m["volume_fp"])
+                       if m.get("volume_fp") not in (None, "") else None),
+             "open_interest": (float(m["open_interest_fp"])
+                              if m.get("open_interest_fp") not in (None, "") else None),
              "result": m.get("result"), "close_time": m.get("close_time"),
              "close_time_dollars_note": None}
             for m in deep

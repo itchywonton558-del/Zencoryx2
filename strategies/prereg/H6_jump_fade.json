@@ -1,0 +1,40 @@
+{
+  "id": "H6",
+  "name": "Jump-fade overreaction (non-extreme prices)",
+  "status": "preregistered",
+  "frozen_at": "2026-12-16T16:05:00Z",
+  "hypothesis_ref": "strategies/hypotheses.md#h6--jump-fade-overreaction-non-extreme",
+  "family": "overreaction",
+  "category": "single",
+  "hypothesis": "Sharp price jumps of >= $0.10 within 60 minutes on NBA game markets overreact to flow/news; when the new price is non-extreme (0.20-0.80), fading at least 5c of the move within the next observation window is profitable after fees often enough to clear a 3c edge gate.",
+  "signal": {
+    "market": "Kalshi NBA single-game winner series KXNBAGAME (open, >=30 min to close)",
+    "condition": "last two YES-price observations within 60 minutes differ by |delta| >= 0.10 and the current YES price is in [0.20, 0.80]; total top-of-book depth >= 50 contracts",
+    "action": "FADE the jump: buy the side opposite the move at its ask (delta <= -0.10 => buy YES; delta >= +0.10 => buy NO)",
+    "model_p": "entry_price + 0.05 (reversion prior), capped [0.05, 0.95]. No market anchor here: the jump moved last_price, so anchoring to it would shrink the reversion prior below the edge gate (discussed and rejected pre-first-bet, see REGISTER note).",
+    "size_contracts": 5
+  },
+  "thresholds": {
+    "jump": 0.10,
+    "lookback_minutes": 60,
+    "reversion_prior": 0.05,
+    "price_band_min": 0.20,
+    "price_band_max": 0.80,
+    "min_after_fee_edge_cents": 2,
+    "fee_rate_assumed": 0.07,
+    "min_total_depth": 50,
+    "min_minutes_to_close": 30
+  },
+  "universe": "Current-season (2026-27) regular-season Kalshi NBA single-game winner markets (KXNBAGAME), demo account only",
+  "settlement_rule": "Settle YES iff official NBA final score (verified final, quarter sums checked) awards the game to the YES side; cross-check Kalshi market.result; disagreement => flag, no publish. PnL per contract = settlement_value - price_paid (cents), fees reported separately.",
+  "kill_criteria": [
+    "n < 30 settled => no profitability claim (report insufficient_n)",
+    "ROI z-score vs break-even within +/-1.96 after n>=30 => reject as luck",
+    "out-of-sample Brier not better than the entry-price baseline => reject",
+    "per-team luck |z| >= 2.5 for teams driving >=30% of PnL => refuse publication",
+    "strategy family-wise: tested alongside H1/H1b/H5 and SK1-SK4 => claim requires Bonferroni-adjusted significance or an explicitly labelled discovery cell"
+  ],
+  "gates_required": ["prereg_frozen", "freshness_kalshi", "min_sample", "luck_band"],
+  "correlation_note": "rho vs other strategies computed from settled return series when n>=10 per pair; until then parlay legs from this strategy are refused (S3 gate).",
+  "notes": "Price history source: data/shadow_quotes.json (shadow-trader poll + public trade prints). SK1 in src/shadow_trader.py is the simulated-feed sibling (jump-fade at EXTREME prices only); H6 is the non-extreme band variant and is separately pre-registered. Multiple-testing disclosure: H6 is one member of the disclosed strategy family."
+}

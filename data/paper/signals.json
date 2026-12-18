@@ -1,6 +1,32 @@
 {
- "generated_at": "2026-12-16T16:05:13Z",
- "signals": [],
+ "generated_at": "2026-12-16T16:58:20Z",
+ "signals": [
+  {
+   "pick_id": "P-3eb8ec218c86",
+   "strategy": "H5",
+   "category": "single",
+   "prereg_file": "strategies/prereg/H5_depth_imbalance.json",
+   "ticker": "KXNBAGAME-26DEC16GSWIND-GSW",
+   "action": "buy",
+   "side": "yes",
+   "price_cents": 41,
+   "count": 5,
+   "p_fair_yes": 0.4889,
+   "edge_cents": 7.89,
+   "est_fee_cents_per_contract": 1.693,
+   "detail": {
+    "imbalance": 0.4517,
+    "yes_bid_depth": 346.04,
+    "no_bid_depth": 130.71,
+    "total_depth": 476.75,
+    "model_raw": 0.5677,
+    "anchored": 0.4889,
+    "minutes_to_close": 3301.7
+   },
+   "created_at": "2026-12-16T16:58:20Z",
+   "ledger_hash": "7a25f09dd5fec812c429abcab25c52b64ee2f5636d42004c13c7af2977a93c58"
+  }
+ ],
  "gates": {
   "gates": [
    {
@@ -11,7 +37,7 @@
    {
     "gate": "freshness_nba_results",
     "pass": true,
-    "detail": "source=nbaref/data/status.json age 8.5 h (limit 48)"
+    "detail": "source=nbaref/data/status.json age 9.3 h (limit 48)"
    },
    {
     "gate": "prereg_frozen",
@@ -22,10 +48,28 @@
     "gate": "disagreement_gate",
     "pass": true,
     "detail": "applied <= 8pp to 0 candidate(s)"
+   },
+   {
+    "gate": "prereg_frozen",
+    "pass": true,
+    "detail": "H5 hash verified against REGISTER.json"
+   },
+   {
+    "gate": "h5_candidates",
+    "pass": true,
+    "detail": "1 candidate(s) after depth/value gates"
+   },
+   {
+    "gate": "prereg_frozen",
+    "pass": true,
+    "detail": "H6 hash verified against REGISTER.json"
+   },
+   {
+    "gate": "h6_candidates",
+    "pass": true,
+    "detail": "0 candidate(s) after jump/band/fee gates"
    }
   ],
-  "blocked_reasons": [
-   "demo_credentials_missing_or_non_demo_host"
-  ]
+  "blocked_reasons": []
  }
 }

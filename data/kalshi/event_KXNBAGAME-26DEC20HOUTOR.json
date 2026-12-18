@@ -1,0 +1,142 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC20HOUTOR",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-18T00:29:38Z",
+  "elapsed_ms": 56,
+  "response_sha256": "a1610d2c9c6c5ef8273327daa4561c96e4b7b00b8c0b583e6b6af09f4ae94a24",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXNBAGAME-26DEC20HOUTOR",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-16T21:08:35.551672Z",
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXNBAGAME",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "sub_title": "HOU vs TOR (Dec 20)",
+   "title": "Houston vs Toronto"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-22T20:30:00Z",
+    "created_time": "2026-12-16T21:08:35.539805Z",
+    "custom_strike": {
+     "basketball_team": "a8625e4b-4ae6-4062-a7c1-0b6e1f4ae211"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC20HOUTOR",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-21T02:30:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.5700",
+    "latest_expiration_time": "2026-12-22T20:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.3700",
+    "no_bid_dollars": "0.3100",
+    "no_sub_title": "Houston",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-20T23:30:00Z",
+    "open_interest_fp": "4.00",
+    "open_time": "2026-12-16T21:36:37Z",
+    "previous_price_dollars": "0.6100",
+    "previous_yes_ask_dollars": "0.6700",
+    "previous_yes_bid_dollars": "0.6100",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Houston wins the Houston vs Toronto Pro Basketball game originally scheduled for Dec 20, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Houston vs Toronto game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC20HOUTOR-HOU",
+    "title": "Houston wins",
+    "updated_time": "2026-12-16T21:36:37.793382Z",
+    "volume_24h_fp": "193.00",
+    "volume_fp": "228.00",
+    "yes_ask_dollars": "0.6900",
+    "yes_ask_size_fp": "402.56",
+    "yes_bid_dollars": "0.6300",
+    "yes_bid_size_fp": "402.56",
+    "yes_sub_title": "Houston"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-22T20:30:00Z",
+    "created_time": "2026-12-16T21:08:35.539805Z",
+    "custom_strike": {
+     "basketball_team": "96c447dd-2cdd-4c58-a151-ef0df87de981"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC20HOUTOR",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-21T02:30:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.3600",
+    "latest_expiration_time": "2026-12-22T20:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.7000",
+    "no_bid_dollars": "0.6300",
+    "no_sub_title": "Toronto",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-20T23:30:00Z",
+    "open_interest_fp": "30.00",
+    "open_time": "2026-12-16T21:36:37Z",
+    "previous_price_dollars": "0.3800",
+    "previous_yes_ask_dollars": "0.3900",
+    "previous_yes_bid_dollars": "0.3300",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Toronto wins the Houston vs Toronto Pro Basketball game originally scheduled for Dec 20, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Houston vs Toronto game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC20HOUTOR-TOR",
+    "title": "Toronto wins",
+    "updated_time": "2026-12-16T21:36:37.793382Z",
+    "volume_24h_fp": "135.00",
+    "volume_fp": "168.00",
+    "yes_ask_dollars": "0.3700",
+    "yes_ask_size_fp": "654.14",
+    "yes_bid_dollars": "0.3000",
+    "yes_bid_size_fp": "654.14",
+    "yes_sub_title": "Toronto"
+   }
+  ]
+ }
+}

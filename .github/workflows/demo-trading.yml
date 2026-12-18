@@ -1,0 +1,132 @@
+name: demo-trading
+
+# End-to-end Kalshi DEMO execution using repository Actions Secrets only.
+# The historically exposed key is never restored or accepted as dispatch input.
+# Authenticated API/order steps fail closed when replacement secrets are absent.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-trading
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Report authentication mode
+        run: |
+          if [ "$KALSHI_AUTH_ENABLED" = "true" ]; then
+            echo "Replacement Kalshi demo Actions Secrets are present."
+          else
+            echo "::warning::Kalshi demo Actions Secrets are absent; authenticated account/order steps are disabled."
+          fi
+
+      - name: Unit tests (engine + Ed25519 signing)
+        run: |
+          python -m unittest tests.test_demo_trader -v
+          python kalshi/test_client.py
+
+      - name: Probe authenticated balance
+        id: probe
+        if: env.KALSHI_AUTH_ENABLED == 'true'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+        run: |
+          set -o pipefail
+          mkdir -p data/demo
+          python tools/demo_trader.py probe 2>&1 | tee -a data/demo/last_run.log
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Order-route self-test (place 1 @ 1c, cancel)
+        if: env.KALSHI_AUTH_ENABLED == 'true' && steps.probe.outputs.rc == '0'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+        run: |
+          set -o pipefail
+          python tools/demo_trader.py self-test 2>&1 | tee -a data/demo/last_run.log
+
+      - name: Strategy cycle (signals -> pre-tip ledger -> demo orders)
+        if: env.KALSHI_AUTH_ENABLED == 'true' && steps.probe.outputs.rc == '0'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+        run: |
+          set -o pipefail
+          python tools/demo_trader.py cycle 2>&1 | tee -a data/demo/last_run.log
+
+      - name: Settle from account fills + equity point
+        if: env.KALSHI_AUTH_ENABLED == 'true' && steps.probe.outputs.rc == '0'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+        run: |
+          set -o pipefail
+          python tools/demo_trader.py settle 2>&1 | tee -a data/demo/last_run.log
+
+      - name: Performance report + dashboard bundle
+        if: always()
+        run: |
+          set -o pipefail
+          python tools/demo_trader.py report 2>&1 | tee -a data/demo/last_run.log
+
+      - name: Verify ledger chain
+        run: |
+          python - <<'PY' 2>&1 | tee -a data/demo/last_run.log
+          import sys
+          sys.path.insert(0, ".")
+          from tools.demo_trader import read_jsonl, ledger_chain_ok, LEDGER_PATH
+          rows = read_jsonl(LEDGER_PATH)
+          if not rows:
+              print("ledger empty (0 picks) — OK before first bet")
+              sys.exit(0)
+          ok, problems = ledger_chain_ok(rows)
+          print(f"ledger entries={len(rows)} ok={ok} problems={problems}")
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Commit demo state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/demo || true
+          if git diff --cached --quiet; then
+            echo "No changes; skipping commit."
+            exit 0
+          fi
+          git commit -m "data(demo): execution cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" || echo "rebase attempt $i failed (continuing)"
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              echo "pushed"; exit 0
+            fi
+            echo "retry $i"; sleep 5
+          done
+          echo "push failed after retries"; git status; exit 1

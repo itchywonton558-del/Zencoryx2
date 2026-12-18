@@ -1,1225 +1,7 @@
 {
- "generated_at": "2026-12-16T16:08:56+00:00",
+ "generated_at": "2026-12-17T03:21:28+00:00",
  "slate_date": "2026-12-16",
  "games": [
-  {
-   "game_id": "0022600368",
-   "date": "2026-12-16",
-   "tip_time_utc": "2026-12-17T00:00:00Z",
-   "tip_time_et": "7:00 pm ET",
-   "matchup": "WAS @ BOS",
-   "home_team": "BOS",
-   "away_team": "WAS",
-   "venue": "TD Garden, Boston, MA",
-   "source": "https://www.nba.com/game/0022600368/box-score",
-   "schedule_source": "https://www.nba.com/schedule",
-   "estimators": {
-    "e1_possessions_ppp": {
-     "possessions": 96.82,
-     "ppp_home": 1.1827,
-     "ppp_away": 1.018,
-     "total": 213.07,
-     "home_margin": 17.3,
-     "home_win_prob": 0.8766,
-     "inputs": {
-      "pace_home": 97.6,
-      "pace_away": 99.3,
-      "league_pace": 100.1,
-      "offrtg_home": 114.6,
-      "defrtg_home": 104.9,
-      "offrtg_away": 108.8,
-      "defrtg_away": 115.7,
-      "league_def_rtg": 112.11
-     },
-     "sources": [
-      "https://www.nba.com/team/1610612738/celtics",
-      "https://www.nba.com/team/1610612764/wizards",
-      "https://www.nba.com/stats/teams/advanced"
-     ]
-    },
-    "e2_scoring_means": {
-     "home_points": 114.05,
-     "away_points": 105.85,
-     "total": 219.9,
-     "home_margin": 9.56,
-     "home_win_prob": 0.7389,
-     "sources": [
-      "https://www.nba.com/team/1610612738/celtics",
-      "https://www.nba.com/team/1610612764/wizards",
-      "https://www.nba.com/stats/teams/traditional"
-     ]
-    }
-   },
-   "headline_disagreement": {
-    "points": 7.74,
-    "percentage_points": 13.77,
-    "grade": "LOW",
-    "rule": "HIGH <= 1.5 pts, MEDIUM <= 3.0 pts, LOW > 3.0 pts"
-   },
-   "blend": {
-    "total": 216.49,
-    "home_margin": 13.43,
-    "home_win_prob": 0.8077,
-    "note": "published underneath the disagreement headline, never as the headline"
-   },
-   "home_court": {
-    "win_rate": 0.5092,
-    "points": 1.36,
-    "games": 381,
-    "pinned": true,
-    "source": "https://www.nba.com/schedule (measured on verified finals)"
-   },
-   "sigma": {
-    "value": 14.94,
-    "method": "normal sigma = MAE * sqrt(pi/2) from the measured walk-forward margin MAE",
-    "n": 304,
-    "mae_model": 11.92,
-    "source": "nbaref/data/totals_walkforward.json (official results, no look-ahead)"
-   },
-   "rest": {
-    "home_rest_days": 1,
-    "away_rest_days": 1,
-    "home_b2b": false,
-    "away_b2b": false,
-    "home_3_in_4": false,
-    "away_3_in_4": false,
-    "home_last_game": "2026-12-14",
-    "away_last_game": "2026-12-14"
-   },
-   "travel": null,
-   "rotation": {
-    "home": {
-     "team": "BOS",
-     "available": true,
-     "top8_share": 0.792,
-     "out_share": 0.0,
-     "doubtful_share": 0.1305,
-     "questionable_share": 0.0,
-     "listed": [
-      {
-       "player": "Derrick White",
-       "status": "Doubtful",
-       "min_share": 0.1305
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    },
-    "away": {
-     "team": "WAS",
-     "available": true,
-     "top8_share": 0.8793,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.1059,
-     "listed": [
-      {
-       "player": "Alex Sarr",
-       "status": "Questionable",
-       "min_share": 0.1059
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    }
-   },
-   "luck": {
-    "home": {
-     "team": "BOS",
-     "record": "18-8",
-     "games": 26,
-     "actual_win_pct": 0.6923,
-     "pyth_win_pct": 0.7737,
-     "luck_residual": -0.0814,
-     "z_score": -0.99,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 20.1,
-     "luck_wins": -2.1,
-     "source": "https://www.nba.com/team/1610612738/celtics"
-    },
-    "away": {
-     "team": "WAS",
-     "record": "9-17",
-     "games": 26,
-     "actual_win_pct": 0.3462,
-     "pyth_win_pct": 0.2979,
-     "luck_residual": 0.0483,
-     "z_score": 0.54,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 7.7,
-     "luck_wins": 1.3,
-     "source": "https://www.nba.com/team/1610612764/wizards"
-    },
-    "gate_passed": true
-   },
-   "market": {
-    "available": false,
-    "reason": "no market quote supplied",
-    "edge": null,
-    "market_prob": null,
-    "note": "blank on purpose: no verified quote"
-   },
-   "market_anchor": {
-    "available": false,
-    "reason": "no verified market quote"
-   },
-   "surface": "projection",
-   "market_join": {
-    "matched": true,
-    "home_quote": false,
-    "away_quote": false,
-    "total_quotes": 29
-   }
-  },
-  {
-   "game_id": "0022600369",
-   "date": "2026-12-16",
-   "tip_time_utc": "2026-12-17T00:00:00Z",
-   "tip_time_et": "7:00 pm ET",
-   "matchup": "LAC @ CHA",
-   "home_team": "CHA",
-   "away_team": "LAC",
-   "venue": "Spectrum Center, Charlotte, NC",
-   "source": "https://www.nba.com/game/0022600369/box-score",
-   "schedule_source": "https://www.nba.com/schedule",
-   "estimators": {
-    "e1_possessions_ppp": {
-     "possessions": 96.2,
-     "ppp_home": 1.0819,
-     "ppp_away": 1.0945,
-     "total": 209.36,
-     "home_margin": 0.16,
-     "home_win_prob": 0.5042,
-     "inputs": {
-      "pace_home": 96.1,
-      "pace_away": 100.2,
-      "league_pace": 100.1,
-      "offrtg_home": 106.4,
-      "defrtg_home": 113.4,
-      "offrtg_away": 108.2,
-      "defrtg_away": 114.0,
-      "league_def_rtg": 112.11
-     },
-     "sources": [
-      "https://www.nba.com/team/1610612766/hornets",
-      "https://www.nba.com/team/1610612746/clippers",
-      "https://www.nba.com/stats/teams/advanced"
-     ]
-    },
-    "e2_scoring_means": {
-     "home_points": 108.95,
-     "away_points": 109.4,
-     "total": 218.35,
-     "home_margin": 0.91,
-     "home_win_prob": 0.5243,
-     "sources": [
-      "https://www.nba.com/team/1610612766/hornets",
-      "https://www.nba.com/team/1610612746/clippers",
-      "https://www.nba.com/stats/teams/traditional"
-     ]
-    }
-   },
-   "headline_disagreement": {
-    "points": 0.75,
-    "percentage_points": 2.01,
-    "grade": "HIGH",
-    "rule": "HIGH <= 1.5 pts, MEDIUM <= 3.0 pts, LOW > 3.0 pts"
-   },
-   "blend": {
-    "total": 213.85,
-    "home_margin": 0.53,
-    "home_win_prob": 0.5142,
-    "note": "published underneath the disagreement headline, never as the headline"
-   },
-   "home_court": {
-    "win_rate": 0.5092,
-    "points": 1.36,
-    "games": 381,
-    "pinned": true,
-    "source": "https://www.nba.com/schedule (measured on verified finals)"
-   },
-   "sigma": {
-    "value": 14.94,
-    "method": "normal sigma = MAE * sqrt(pi/2) from the measured walk-forward margin MAE",
-    "n": 304,
-    "mae_model": 11.92,
-    "source": "nbaref/data/totals_walkforward.json (official results, no look-ahead)"
-   },
-   "rest": {
-    "home_rest_days": 1,
-    "away_rest_days": 2,
-    "home_b2b": false,
-    "away_b2b": false,
-    "home_3_in_4": false,
-    "away_3_in_4": false,
-    "home_last_game": "2026-12-14",
-    "away_last_game": "2026-12-13"
-   },
-   "travel": {
-    "from_city": "San Antonio",
-    "from_date": "2026-12-13",
-    "to_city": "Charlotte",
-    "source": "nbaref/data/schedule.json + U.S. Census Gazetteer coordinates"
-   },
-   "rotation": {
-    "home": {
-     "team": "CHA",
-     "available": true,
-     "top8_share": 0.8358,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    },
-    "away": {
-     "team": "LAC",
-     "available": true,
-     "top8_share": 0.8347,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    }
-   },
-   "luck": {
-    "home": {
-     "team": "CHA",
-     "record": "7-17",
-     "games": 24,
-     "actual_win_pct": 0.2917,
-     "pyth_win_pct": 0.2921,
-     "luck_residual": -0.0004,
-     "z_score": -0.0,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 7.0,
-     "luck_wins": -0.0,
-     "source": "https://www.nba.com/team/1610612766/hornets"
-    },
-    "away": {
-     "team": "LAC",
-     "record": "5-19",
-     "games": 24,
-     "actual_win_pct": 0.2083,
-     "pyth_win_pct": 0.3245,
-     "luck_residual": -0.1162,
-     "z_score": -1.22,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 7.8,
-     "luck_wins": -2.8,
-     "source": "https://www.nba.com/team/1610612746/clippers"
-    },
-    "gate_passed": true
-   },
-   "market": {
-    "available": false,
-    "reason": "no market quote supplied",
-    "edge": null,
-    "market_prob": null,
-    "note": "blank on purpose: no verified quote"
-   },
-   "market_anchor": {
-    "available": false,
-    "reason": "no verified market quote"
-   },
-   "surface": "projection",
-   "market_join": {
-    "matched": true,
-    "home_quote": false,
-    "away_quote": false,
-    "total_quotes": 29
-   }
-  },
-  {
-   "game_id": "0022600370",
-   "date": "2026-12-16",
-   "tip_time_utc": "2026-12-17T00:00:00Z",
-   "tip_time_et": "7:00 pm ET",
-   "matchup": "PHX @ DET",
-   "home_team": "DET",
-   "away_team": "PHX",
-   "venue": "Little Caesars Arena, Detroit, MI",
-   "source": "https://www.nba.com/game/0022600370/box-score",
-   "schedule_source": "https://www.nba.com/schedule",
-   "estimators": {
-    "e1_possessions_ppp": {
-     "possessions": 97.12,
-     "ppp_home": 1.1499,
-     "ppp_away": 1.0845,
-     "total": 217.0,
-     "home_margin": 7.71,
-     "home_win_prob": 0.697,
-     "inputs": {
-      "pace_home": 97.9,
-      "pace_away": 99.3,
-      "league_pace": 100.1,
-      "offrtg_home": 112.1,
-      "defrtg_home": 107.6,
-      "offrtg_away": 113.0,
-      "defrtg_away": 115.0,
-      "league_def_rtg": 112.11
-     },
-     "sources": [
-      "https://www.nba.com/team/1610612765/pistons",
-      "https://www.nba.com/team/1610612756/suns",
-      "https://www.nba.com/stats/teams/advanced"
-     ]
-    },
-    "e2_scoring_means": {
-     "home_points": 112.7,
-     "away_points": 109.45,
-     "total": 222.15,
-     "home_margin": 4.61,
-     "home_win_prob": 0.6212,
-     "sources": [
-      "https://www.nba.com/team/1610612765/pistons",
-      "https://www.nba.com/team/1610612756/suns",
-      "https://www.nba.com/stats/teams/traditional"
-     ]
-    }
-   },
-   "headline_disagreement": {
-    "points": 3.1,
-    "percentage_points": 7.59,
-    "grade": "LOW",
-    "rule": "HIGH <= 1.5 pts, MEDIUM <= 3.0 pts, LOW > 3.0 pts"
-   },
-   "blend": {
-    "total": 219.58,
-    "home_margin": 6.16,
-    "home_win_prob": 0.6591,
-    "note": "published underneath the disagreement headline, never as the headline"
-   },
-   "home_court": {
-    "win_rate": 0.5092,
-    "points": 1.36,
-    "games": 381,
-    "pinned": true,
-    "source": "https://www.nba.com/schedule (measured on verified finals)"
-   },
-   "sigma": {
-    "value": 14.94,
-    "method": "normal sigma = MAE * sqrt(pi/2) from the measured walk-forward margin MAE",
-    "n": 304,
-    "mae_model": 11.92,
-    "source": "nbaref/data/totals_walkforward.json (official results, no look-ahead)"
-   },
-   "rest": {
-    "home_rest_days": 1,
-    "away_rest_days": 1,
-    "home_b2b": false,
-    "away_b2b": false,
-    "home_3_in_4": false,
-    "away_3_in_4": false,
-    "home_last_game": "2026-12-14",
-    "away_last_game": "2026-12-14"
-   },
-   "travel": {
-    "from_city": "Phoenix",
-    "from_date": "2026-12-14",
-    "to_city": "Detroit",
-    "source": "nbaref/data/schedule.json + U.S. Census Gazetteer coordinates"
-   },
-   "rotation": {
-    "home": {
-     "team": "DET",
-     "available": true,
-     "top8_share": 0.8083,
-     "out_share": 0.057,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [
-      {
-       "player": "Paul Reed",
-       "status": "Out",
-       "min_share": 0.057
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    },
-    "away": {
-     "team": "PHX",
-     "available": true,
-     "top8_share": 0.8406,
-     "out_share": 0.1132,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [
-      {
-       "player": "Collin Gillespie",
-       "status": "Out",
-       "min_share": 0.1132
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    }
-   },
-   "luck": {
-    "home": {
-     "team": "DET",
-     "record": "15-10",
-     "games": 25,
-     "actual_win_pct": 0.6,
-     "pyth_win_pct": 0.6386,
-     "luck_residual": -0.0386,
-     "z_score": -0.4,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 16.0,
-     "luck_wins": -1.0,
-     "source": "https://www.nba.com/team/1610612765/pistons"
-    },
-    "away": {
-     "team": "PHX",
-     "record": "11-14",
-     "games": 25,
-     "actual_win_pct": 0.44,
-     "pyth_win_pct": 0.4379,
-     "luck_residual": 0.0021,
-     "z_score": 0.02,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 10.9,
-     "luck_wins": 0.1,
-     "source": "https://www.nba.com/team/1610612756/suns"
-    },
-    "gate_passed": true
-   },
-   "market": {
-    "available": false,
-    "reason": "no market quote supplied",
-    "edge": null,
-    "market_prob": null,
-    "note": "blank on purpose: no verified quote"
-   },
-   "market_anchor": {
-    "available": false,
-    "reason": "no verified market quote"
-   },
-   "surface": "projection",
-   "market_join": {
-    "matched": true,
-    "home_quote": false,
-    "away_quote": false,
-    "total_quotes": 29
-   }
-  },
-  {
-   "game_id": "0022600371",
-   "date": "2026-12-16",
-   "tip_time_utc": "2026-12-17T00:00:00Z",
-   "tip_time_et": "7:00 pm ET",
-   "matchup": "GSW @ IND",
-   "home_team": "IND",
-   "away_team": "GSW",
-   "venue": "Gainbridge Fieldhouse, Indianapolis, IN",
-   "source": "https://www.nba.com/game/0022600371/box-score",
-   "schedule_source": "https://www.nba.com/schedule",
-   "estimators": {
-    "e1_possessions_ppp": {
-     "possessions": 101.6,
-     "ppp_home": 1.1199,
-     "ppp_away": 1.1309,
-     "total": 228.69,
-     "home_margin": 0.24,
-     "home_win_prob": 0.5064,
-     "inputs": {
-      "pace_home": 101.5,
-      "pace_away": 100.2,
-      "league_pace": 100.1,
-      "offrtg_home": 111.7,
-      "defrtg_home": 112.4,
-      "offrtg_away": 112.8,
-      "defrtg_away": 112.4,
-      "league_def_rtg": 112.11
-     },
-     "sources": [
-      "https://www.nba.com/team/1610612754/pacers",
-      "https://www.nba.com/team/1610612744/warriors",
-      "https://www.nba.com/stats/teams/advanced"
-     ]
-    },
-    "e2_scoring_means": {
-     "home_points": 113.15,
-     "away_points": 113.75,
-     "total": 226.9,
-     "home_margin": 0.76,
-     "home_win_prob": 0.5203,
-     "sources": [
-      "https://www.nba.com/team/1610612754/pacers",
-      "https://www.nba.com/team/1610612744/warriors",
-      "https://www.nba.com/stats/teams/traditional"
-     ]
-    }
-   },
-   "headline_disagreement": {
-    "points": 0.52,
-    "percentage_points": 1.39,
-    "grade": "HIGH",
-    "rule": "HIGH <= 1.5 pts, MEDIUM <= 3.0 pts, LOW > 3.0 pts"
-   },
-   "blend": {
-    "total": 227.79,
-    "home_margin": 0.5,
-    "home_win_prob": 0.5133,
-    "note": "published underneath the disagreement headline, never as the headline"
-   },
-   "home_court": {
-    "win_rate": 0.5092,
-    "points": 1.36,
-    "games": 381,
-    "pinned": true,
-    "source": "https://www.nba.com/schedule (measured on verified finals)"
-   },
-   "sigma": {
-    "value": 14.94,
-    "method": "normal sigma = MAE * sqrt(pi/2) from the measured walk-forward margin MAE",
-    "n": 304,
-    "mae_model": 11.92,
-    "source": "nbaref/data/totals_walkforward.json (official results, no look-ahead)"
-   },
-   "rest": {
-    "home_rest_days": 2,
-    "away_rest_days": 1,
-    "home_b2b": false,
-    "away_b2b": false,
-    "home_3_in_4": false,
-    "away_3_in_4": false,
-    "home_last_game": "2026-12-13",
-    "away_last_game": "2026-12-14"
-   },
-   "travel": {
-    "from_city": "Memphis",
-    "from_date": "2026-12-14",
-    "to_city": "Indianapolis",
-    "source": "nbaref/data/schedule.json + U.S. Census Gazetteer coordinates"
-   },
-   "rotation": {
-    "home": {
-     "team": "IND",
-     "available": true,
-     "top8_share": 0.7944,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    },
-    "away": {
-     "team": "GSW",
-     "available": true,
-     "top8_share": 0.7709,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0782,
-     "listed": [
-      {
-       "player": "Draymond Green",
-       "status": "Questionable",
-       "min_share": 0.0782
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    }
-   },
-   "luck": {
-    "home": {
-     "team": "IND",
-     "record": "10-15",
-     "games": 25,
-     "actual_win_pct": 0.4,
-     "pyth_win_pct": 0.4768,
-     "luck_residual": -0.0768,
-     "z_score": -0.77,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 11.9,
-     "luck_wins": -1.9,
-     "source": "https://www.nba.com/team/1610612754/pacers"
-    },
-    "away": {
-     "team": "GSW",
-     "record": "14-11",
-     "games": 25,
-     "actual_win_pct": 0.56,
-     "pyth_win_pct": 0.5135,
-     "luck_residual": 0.0465,
-     "z_score": 0.47,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 12.8,
-     "luck_wins": 1.2,
-     "source": "https://www.nba.com/team/1610612744/warriors"
-    },
-    "gate_passed": true
-   },
-   "market": {
-    "available": false,
-    "reason": "no market quote supplied",
-    "edge": null,
-    "market_prob": null,
-    "note": "blank on purpose: no verified quote"
-   },
-   "market_anchor": {
-    "available": false,
-    "reason": "no verified market quote"
-   },
-   "surface": "projection",
-   "market_join": {
-    "matched": true,
-    "home_quote": false,
-    "away_quote": false,
-    "total_quotes": 29
-   }
-  },
-  {
-   "game_id": "0022600372",
-   "date": "2026-12-16",
-   "tip_time_utc": "2026-12-17T00:00:00Z",
-   "tip_time_et": "7:00 pm ET",
-   "matchup": "CLE @ ORL",
-   "home_team": "ORL",
-   "away_team": "CLE",
-   "venue": "Kia Center, Orlando, FL",
-   "source": "https://www.nba.com/game/0022600372/box-score",
-   "schedule_source": "https://www.nba.com/schedule",
-   "estimators": {
-    "e1_possessions_ppp": {
-     "possessions": 98.77,
-     "ppp_home": 1.1547,
-     "ppp_away": 1.1178,
-     "total": 224.46,
-     "home_margin": 5.0,
-     "home_win_prob": 0.6311,
-     "inputs": {
-      "pace_home": 97.7,
-      "pace_away": 101.2,
-      "league_pace": 100.1,
-      "offrtg_home": 111.5,
-      "defrtg_home": 110.9,
-      "offrtg_away": 113.0,
-      "defrtg_away": 116.1,
-      "league_def_rtg": 112.11
-     },
-     "sources": [
-      "https://www.nba.com/team/1610612753/magic",
-      "https://www.nba.com/team/1610612739/cavaliers",
-      "https://www.nba.com/stats/teams/advanced"
-     ]
-    },
-    "e2_scoring_means": {
-     "home_points": 113.6,
-     "away_points": 111.8,
-     "total": 225.4,
-     "home_margin": 3.16,
-     "home_win_prob": 0.5838,
-     "sources": [
-      "https://www.nba.com/team/1610612753/magic",
-      "https://www.nba.com/team/1610612739/cavaliers",
-      "https://www.nba.com/stats/teams/traditional"
-     ]
-    }
-   },
-   "headline_disagreement": {
-    "points": 1.84,
-    "percentage_points": 4.74,
-    "grade": "MEDIUM",
-    "rule": "HIGH <= 1.5 pts, MEDIUM <= 3.0 pts, LOW > 3.0 pts"
-   },
-   "blend": {
-    "total": 224.93,
-    "home_margin": 4.08,
-    "home_win_prob": 0.6074,
-    "note": "published underneath the disagreement headline, never as the headline"
-   },
-   "home_court": {
-    "win_rate": 0.5092,
-    "points": 1.36,
-    "games": 381,
-    "pinned": true,
-    "source": "https://www.nba.com/schedule (measured on verified finals)"
-   },
-   "sigma": {
-    "value": 14.94,
-    "method": "normal sigma = MAE * sqrt(pi/2) from the measured walk-forward margin MAE",
-    "n": 304,
-    "mae_model": 11.92,
-    "source": "nbaref/data/totals_walkforward.json (official results, no look-ahead)"
-   },
-   "rest": {
-    "home_rest_days": 1,
-    "away_rest_days": 0,
-    "home_b2b": false,
-    "away_b2b": true,
-    "home_3_in_4": false,
-    "away_3_in_4": false,
-    "home_last_game": "2026-12-14",
-    "away_last_game": "2026-12-15"
-   },
-   "travel": {
-    "from_city": "Cleveland",
-    "from_date": "2026-12-15",
-    "to_city": "Orlando",
-    "source": "nbaref/data/schedule.json + U.S. Census Gazetteer coordinates"
-   },
-   "rotation": {
-    "home": {
-     "team": "ORL",
-     "available": true,
-     "top8_share": 0.8972,
-     "out_share": 0.1265,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [
-      {
-       "player": "Franz Wagner",
-       "status": "Out",
-       "min_share": 0.1265
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    },
-    "away": {
-     "team": "CLE",
-     "available": true,
-     "top8_share": 0.8379,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    }
-   },
-   "luck": {
-    "home": {
-     "team": "ORL",
-     "record": "13-11",
-     "games": 24,
-     "actual_win_pct": 0.5417,
-     "pyth_win_pct": 0.5186,
-     "luck_residual": 0.0231,
-     "z_score": 0.23,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 12.4,
-     "luck_wins": 0.6,
-     "source": "https://www.nba.com/team/1610612753/magic"
-    },
-    "away": {
-     "team": "CLE",
-     "record": "10-16",
-     "games": 26,
-     "actual_win_pct": 0.3846,
-     "pyth_win_pct": 0.4091,
-     "luck_residual": -0.0245,
-     "z_score": -0.25,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 10.6,
-     "luck_wins": -0.6,
-     "source": "https://www.nba.com/team/1610612739/cavaliers"
-    },
-    "gate_passed": true
-   },
-   "market": {
-    "available": false,
-    "reason": "no market quote supplied",
-    "edge": null,
-    "market_prob": null,
-    "note": "blank on purpose: no verified quote"
-   },
-   "market_anchor": {
-    "available": false,
-    "reason": "no verified market quote"
-   },
-   "surface": "projection",
-   "market_join": {
-    "matched": true,
-    "home_quote": false,
-    "away_quote": false,
-    "total_quotes": 29
-   }
-  },
-  {
-   "game_id": "0022600373",
-   "date": "2026-12-16",
-   "tip_time_utc": "2026-12-17T00:30:00Z",
-   "tip_time_et": "7:30 pm ET",
-   "matchup": "DAL @ BKN",
-   "home_team": "BKN",
-   "away_team": "DAL",
-   "venue": "Barclays Center, Brooklyn, NY",
-   "source": "https://www.nba.com/game/0022600373/box-score",
-   "schedule_source": "https://www.nba.com/schedule",
-   "estimators": {
-    "e1_possessions_ppp": {
-     "possessions": 99.9,
-     "ppp_home": 1.0951,
-     "ppp_away": 1.1629,
-     "total": 225.56,
-     "home_margin": -5.42,
-     "home_win_prob": 0.3585,
-     "inputs": {
-      "pace_home": 99.3,
-      "pace_away": 100.7,
-      "league_pace": 100.1,
-      "offrtg_home": 110.8,
-      "defrtg_home": 116.3,
-      "offrtg_away": 112.1,
-      "defrtg_away": 110.8,
-      "league_def_rtg": 112.11
-     },
-     "sources": [
-      "https://www.nba.com/team/1610612751/nets",
-      "https://www.nba.com/team/1610612742/mavericks",
-      "https://www.nba.com/stats/teams/advanced"
-     ]
-    },
-    "e2_scoring_means": {
-     "home_points": 111.25,
-     "away_points": 114.7,
-     "total": 225.95,
-     "home_margin": -2.09,
-     "home_win_prob": 0.4444,
-     "sources": [
-      "https://www.nba.com/team/1610612751/nets",
-      "https://www.nba.com/team/1610612742/mavericks",
-      "https://www.nba.com/stats/teams/traditional"
-     ]
-    }
-   },
-   "headline_disagreement": {
-    "points": 3.33,
-    "percentage_points": 8.59,
-    "grade": "LOW",
-    "rule": "HIGH <= 1.5 pts, MEDIUM <= 3.0 pts, LOW > 3.0 pts"
-   },
-   "blend": {
-    "total": 225.75,
-    "home_margin": -3.75,
-    "home_win_prob": 0.4014,
-    "note": "published underneath the disagreement headline, never as the headline"
-   },
-   "home_court": {
-    "win_rate": 0.5092,
-    "points": 1.36,
-    "games": 381,
-    "pinned": true,
-    "source": "https://www.nba.com/schedule (measured on verified finals)"
-   },
-   "sigma": {
-    "value": 14.94,
-    "method": "normal sigma = MAE * sqrt(pi/2) from the measured walk-forward margin MAE",
-    "n": 304,
-    "mae_model": 11.92,
-    "source": "nbaref/data/totals_walkforward.json (official results, no look-ahead)"
-   },
-   "rest": {
-    "home_rest_days": 1,
-    "away_rest_days": 1,
-    "home_b2b": false,
-    "away_b2b": false,
-    "home_3_in_4": false,
-    "away_3_in_4": false,
-    "home_last_game": "2026-12-14",
-    "away_last_game": "2026-12-14"
-   },
-   "travel": {
-    "from_city": "Dallas",
-    "from_date": "2026-12-14",
-    "to_city": "Brooklyn",
-    "source": "nbaref/data/schedule.json + U.S. Census Gazetteer coordinates"
-   },
-   "rotation": {
-    "home": {
-     "team": "BKN",
-     "available": true,
-     "top8_share": 0.8726,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    },
-    "away": {
-     "team": "DAL",
-     "available": true,
-     "top8_share": 0.8,
-     "out_share": 0.0,
-     "doubtful_share": 0.0972,
-     "questionable_share": 0.1071,
-     "listed": [
-      {
-       "player": "Kyrie Irving",
-       "status": "Questionable",
-       "min_share": 0.1071
-      },
-      {
-       "player": "P.J. Washington",
-       "status": "Doubtful",
-       "min_share": 0.0972
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    }
-   },
-   "luck": {
-    "home": {
-     "team": "BKN",
-     "record": "9-16",
-     "games": 25,
-     "actual_win_pct": 0.36,
-     "pyth_win_pct": 0.3394,
-     "luck_residual": 0.0206,
-     "z_score": 0.22,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 8.5,
-     "luck_wins": 0.5,
-     "source": "https://www.nba.com/team/1610612751/nets"
-    },
-    "away": {
-     "team": "DAL",
-     "record": "14-10",
-     "games": 24,
-     "actual_win_pct": 0.5833,
-     "pyth_win_pct": 0.5412,
-     "luck_residual": 0.0421,
-     "z_score": 0.41,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 13.0,
-     "luck_wins": 1.0,
-     "source": "https://www.nba.com/team/1610612742/mavericks"
-    },
-    "gate_passed": true
-   },
-   "market": {
-    "available": false,
-    "reason": "no market quote supplied",
-    "edge": null,
-    "market_prob": null,
-    "note": "blank on purpose: no verified quote"
-   },
-   "market_anchor": {
-    "available": false,
-    "reason": "no verified market quote"
-   },
-   "surface": "projection",
-   "market_join": {
-    "matched": true,
-    "home_quote": false,
-    "away_quote": false,
-    "total_quotes": 29
-   }
-  },
-  {
-   "game_id": "0022600374",
-   "date": "2026-12-16",
-   "tip_time_utc": "2026-12-17T00:30:00Z",
-   "tip_time_et": "7:30 pm ET",
-   "matchup": "SAS @ TOR",
-   "home_team": "TOR",
-   "away_team": "SAS",
-   "venue": "Scotiabank Arena, Toronto, ON",
-   "source": "https://www.nba.com/game/0022600374/box-score",
-   "schedule_source": "https://www.nba.com/schedule",
-   "estimators": {
-    "e1_possessions_ppp": {
-     "possessions": 98.6,
-     "ppp_home": 1.0761,
-     "ppp_away": 1.1722,
-     "total": 221.69,
-     "home_margin": -8.11,
-     "home_win_prob": 0.2935,
-     "inputs": {
-      "pace_home": 98.8,
-      "pace_away": 99.9,
-      "league_pace": 100.1,
-      "offrtg_home": 113.6,
-      "defrtg_home": 112.9,
-      "offrtg_away": 116.4,
-      "defrtg_away": 106.2,
-      "league_def_rtg": 112.11
-     },
-     "sources": [
-      "https://www.nba.com/team/1610612761/raptors",
-      "https://www.nba.com/team/1610612759/spurs",
-      "https://www.nba.com/stats/teams/advanced"
-     ]
-    },
-    "e2_scoring_means": {
-     "home_points": 109.85,
-     "away_points": 114.55,
-     "total": 224.4,
-     "home_margin": -3.34,
-     "home_win_prob": 0.4115,
-     "sources": [
-      "https://www.nba.com/team/1610612761/raptors",
-      "https://www.nba.com/team/1610612759/spurs",
-      "https://www.nba.com/stats/teams/traditional"
-     ]
-    }
-   },
-   "headline_disagreement": {
-    "points": 4.77,
-    "percentage_points": 11.8,
-    "grade": "LOW",
-    "rule": "HIGH <= 1.5 pts, MEDIUM <= 3.0 pts, LOW > 3.0 pts"
-   },
-   "blend": {
-    "total": 223.04,
-    "home_margin": -5.73,
-    "home_win_prob": 0.3525,
-    "note": "published underneath the disagreement headline, never as the headline"
-   },
-   "home_court": {
-    "win_rate": 0.5092,
-    "points": 1.36,
-    "games": 381,
-    "pinned": true,
-    "source": "https://www.nba.com/schedule (measured on verified finals)"
-   },
-   "sigma": {
-    "value": 14.94,
-    "method": "normal sigma = MAE * sqrt(pi/2) from the measured walk-forward margin MAE",
-    "n": 304,
-    "mae_model": 11.92,
-    "source": "nbaref/data/totals_walkforward.json (official results, no look-ahead)"
-   },
-   "rest": {
-    "home_rest_days": 1,
-    "away_rest_days": 0,
-    "home_b2b": false,
-    "away_b2b": true,
-    "home_3_in_4": false,
-    "away_3_in_4": false,
-    "home_last_game": "2026-12-14",
-    "away_last_game": "2026-12-15"
-   },
-   "travel": {
-    "from_city": "Cleveland",
-    "from_date": "2026-12-15",
-    "to_city": "Toronto",
-    "source": "nbaref/data/schedule.json + U.S. Census Gazetteer coordinates"
-   },
-   "rotation": {
-    "home": {
-     "team": "TOR",
-     "available": true,
-     "top8_share": 0.8674,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    },
-    "away": {
-     "team": "SAS",
-     "available": true,
-     "top8_share": 0.8228,
-     "out_share": 0.0,
-     "doubtful_share": 0.0,
-     "questionable_share": 0.0,
-     "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
-     "source": "https://www.nba.com/players/injury-report",
-     "box_source": "https://www.nba.com/stats/players/boxscores"
-    }
-   },
-   "luck": {
-    "home": {
-     "team": "TOR",
-     "record": "10-15",
-     "games": 25,
-     "actual_win_pct": 0.4,
-     "pyth_win_pct": 0.5235,
-     "luck_residual": -0.1235,
-     "z_score": -1.24,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 13.1,
-     "luck_wins": -3.1,
-     "source": "https://www.nba.com/team/1610612761/raptors"
-    },
-    "away": {
-     "team": "SAS",
-     "record": "22-5",
-     "games": 27,
-     "actual_win_pct": 0.8148,
-     "pyth_win_pct": 0.7807,
-     "luck_residual": 0.0341,
-     "z_score": 0.43,
-     "in_noise_band": true,
-     "status": "IN BAND (|z| <= 2.0)",
-     "expected_wins": 21.1,
-     "luck_wins": 0.9,
-     "source": "https://www.nba.com/team/1610612759/spurs"
-    },
-    "gate_passed": true
-   },
-   "market": {
-    "available": false,
-    "reason": "no market quote supplied",
-    "edge": null,
-    "market_prob": null,
-    "note": "blank on purpose: no verified quote"
-   },
-   "market_anchor": {
-    "available": false,
-    "reason": "no verified market quote"
-   },
-   "surface": "projection",
-   "market_join": {
-    "matched": true,
-    "home_quote": false,
-    "away_quote": false,
-    "total_quotes": 29
-   }
-  },
   {
    "game_id": "0022600375",
    "date": "2026-12-16",
@@ -1319,8 +101,8 @@
      "doubtful_share": 0.0,
      "questionable_share": 0.0,
      "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     },
@@ -1338,8 +120,8 @@
        "min_share": 0.127
       }
      ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     }
@@ -1499,8 +281,8 @@
        "min_share": 0.0796
       }
      ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     },
@@ -1512,8 +294,8 @@
      "doubtful_share": 0.0,
      "questionable_share": 0.0,
      "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     }
@@ -1667,8 +449,8 @@
      "doubtful_share": 0.0,
      "questionable_share": 0.0,
      "listed": [],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     },
@@ -1686,8 +468,8 @@
        "min_share": 0.0447
       }
      ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     }
@@ -1837,18 +619,18 @@
      "team": "OKC",
      "available": true,
      "top8_share": 0.8449,
-     "out_share": 0.0,
+     "out_share": 0.1091,
      "doubtful_share": 0.0,
-     "questionable_share": 0.1091,
+     "questionable_share": 0.0,
      "listed": [
       {
        "player": "Isaiah Hartenstein",
-       "status": "Questionable",
+       "status": "Out",
        "min_share": 0.1091
       }
      ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     },
@@ -1858,16 +640,10 @@
      "top8_share": 0.8303,
      "out_share": 0.0,
      "doubtful_share": 0.0,
-     "questionable_share": 0.1318,
-     "listed": [
-      {
-       "player": "Keegan Murray",
-       "status": "Questionable",
-       "min_share": 0.1318
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "questionable_share": 0.0,
+     "listed": [],
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     }
@@ -2019,16 +795,10 @@
      "top8_share": 0.9041,
      "out_share": 0.0,
      "doubtful_share": 0.0,
-     "questionable_share": 0.1283,
-     "listed": [
-      {
-       "player": "Alperen Sengun",
-       "status": "Questionable",
-       "min_share": 0.1283
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "questionable_share": 0.0,
+     "listed": [],
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     },
@@ -2036,9 +806,9 @@
      "team": "MIL",
      "available": true,
      "top8_share": 0.7727,
-     "out_share": 0.0845,
+     "out_share": 0.2472,
      "doubtful_share": 0.0,
-     "questionable_share": 0.0832,
+     "questionable_share": 0.0,
      "listed": [
       {
        "player": "Jaime Jaquez Jr.",
@@ -2047,12 +817,17 @@
       },
       {
        "player": "Nate Ament",
-       "status": "Questionable",
+       "status": "Out",
        "min_share": 0.0832
+      },
+      {
+       "player": "Kyle Kuzma",
+       "status": "Out",
+       "min_share": 0.0795
       }
      ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     }
@@ -2202,23 +977,28 @@
      "team": "MIN",
      "available": true,
      "top8_share": 0.8868,
-     "out_share": 0.0,
+     "out_share": 0.1562,
      "doubtful_share": 0.0,
-     "questionable_share": 0.1562,
+     "questionable_share": 0.1012,
      "listed": [
       {
-       "player": "Terrence Shannon Jr",
+       "player": "Bones Hyland",
        "status": "Questionable",
+       "min_share": 0.1012
+      },
+      {
+       "player": "Terrence Shannon Jr",
+       "status": "Out",
        "min_share": 0.0932
       },
       {
        "player": "Joan Beringer",
-       "status": "Questionable",
+       "status": "Out",
        "min_share": 0.063
       }
      ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     },
@@ -2228,16 +1008,10 @@
      "top8_share": 0.867,
      "out_share": 0.0,
      "doubtful_share": 0.0,
-     "questionable_share": 0.122,
-     "listed": [
-      {
-       "player": "Luka Doncic",
-       "status": "Questionable",
-       "min_share": 0.122
-      }
-     ],
-     "report_revision_et": "2026-12-16 02:30 ET",
-     "report_retrieved_at": "2026-12-16T07:34:23+00:00",
+     "questionable_share": 0.0,
+     "listed": [],
+     "report_revision_et": "2026-12-16 19:45 ET",
+     "report_retrieved_at": "2026-12-17T00:57:51+00:00",
      "source": "https://www.nba.com/players/injury-report",
      "box_source": "https://www.nba.com/stats/players/boxscores"
     }
@@ -2293,8 +1067,8 @@
    }
   }
  ],
- "count": 13,
- "quotes_generated_at": "2026-12-16T15:54:48+00:00",
+ "count": 6,
+ "quotes_generated_at": "2026-12-17T03:21:27+00:00",
  "failures": [],
  "source": "nbaref official snapshot + Kalshi demo public quotes"
 }

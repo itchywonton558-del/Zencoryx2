@@ -1,0 +1,110 @@
+{
+ "retrieved_at": "20261216T231631Z",
+ "http_status": 200,
+ "relay_url": "https://zencoryx2-demo-relay.vercel.app/api/demo?action=execute",
+ "source": {
+  "signal_source": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json",
+  "strategy": "M3_MODEL_VS_MARKET",
+  "preregistration": "mission/strategies/preregistration.json (M3, frozen 2026-12-16)"
+ },
+ "response": {
+  "ok": false,
+  "mode": "kalshi-demo-signed",
+  "dry_run": false,
+  "executed_at": "2026-12-16T23:16:31.597Z",
+  "strategy": {
+   "id": "M3_MODEL_VS_MARKET",
+   "preregistration": "mission/strategies/preregistration.json (M3, frozen 2026-12-16)",
+   "demo_rule": "YES-side, net edge >= 0.07 after fees, <= 10 contracts, <= $10, one order per call"
+  },
+  "gates": {
+   "trades_enabled": true,
+   "credentials_configured": true,
+   "signed_reads_ok": true,
+   "positions_cap_ok": true,
+   "balance_ok": true
+  },
+  "source": {
+   "dashboard_status": 200,
+   "dashboard_url": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json",
+   "dashboard_built_at": "2026-12-16T16:18:17.354296Z",
+   "dashboard_freshness": [
+    {
+     "label": "NBA site bundle (standings/stats/projections/injuries)",
+     "file": "data/site_bundle.json",
+     "retrieved_at": "2026-12-16T06:53:38Z",
+     "age_hours_at_build": 9.41,
+     "fresh_36h": true,
+     "source_url": null
+    },
+    {
+     "label": "Kalshi desk markets snapshot",
+     "file": "desk/data/markets.json",
+     "retrieved_at": "2026-12-16T08:06:47Z",
+     "age_hours_at_build": 8.19,
+     "fresh_36h": true,
+     "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+    },
+    {
+     "label": "Kalshi shadow quotes/trades",
+     "file": "data/shadow_trades.json",
+     "retrieved_at": "2026-12-16T15:58:56.366930Z",
+     "age_hours_at_build": 0.32,
+     "fresh_36h": true,
+     "source_url": null
+    }
+   ],
+   "surface_bet": "LOCKED \u2014 publishable strategies: 0",
+   "paper_candidates": 1
+  },
+  "candidates": [
+   {
+    "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM",
+    "signal_id": "M3_MODEL_VS_MARKET|KXNBAGAME-26DEC16MIAMEM-MEM|YES|2026-12-16T08:37:21.637617+00:00",
+    "quote_ts": "2026-12-16T08:37:21.637617+00:00",
+    "paper_net_edge_usd": 0.182,
+    "paper_price": 0.45,
+    "model_prob_home": 0.6493,
+    "home": "MEM",
+    "away": "MIA",
+    "decision": "skip_already_held",
+    "client_order_id": "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500"
+   }
+  ],
+  "order": null,
+  "portfolio": {
+   "balance_cents": 255310,
+   "open_market_positions": 7,
+   "held_tickers": [
+    "KXNBAGAME-26DEC16SASTOR-TOR",
+    "KXNBAGAME-26DEC16MIAMEM-MEM",
+    "KXNBAGAME-26DEC16GSWIND-GSW",
+    "KXNBAGAME-26DEC16SACOKC-OKC",
+    "KXBTCY-27JAN0100-B32500",
+    "KXBTCY-27JAN0100-B37500",
+    "KXBTCY-27JAN0100-B42500"
+   ],
+   "recent_client_order_ids": [
+    "DB8-70a9b300f6f9",
+    "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500",
+    "DB8-SELF-1082c0f884",
+    "P-3eb8ec218c86",
+    "P-b16a6b0bb242",
+    "SELFTEST-acf724c6",
+    "v0-7e3a-maker-1797318963252-1",
+    "v0-7e3a-maker-1797318963252-0",
+    "zc-man-mxnx55nj",
+    "zc-man-mxnwynah"
+   ]
+  },
+  "docs": {
+   "create_order_v2": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+   "quick_start": "https://docs.kalshi.com/getting_started/quick_start_create_order",
+   "api_keys": "https://docs.kalshi.com/getting_started/api_keys",
+   "fees": "https://docs.kalshi.com/trading/fees",
+   "mission_dashboard": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json"
+  },
+  "notes": "DEMO/play money only. Signals come from the committed mission dashboard; this endpoint cannot be steered by the caller.",
+  "detail": "no order placed (KXNBAGAME-26DEC16MIAMEM-MEM:skip_already_held)"
+ }
+}

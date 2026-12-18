@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo Execution &amp; Performance · NBA Decision Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>NBA Decision Lab</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html">Overview</a>
+        <a href="../kalshi-live.html">Kalshi Live</a>
+        <a href="index.html" class="active">Demo Execution</a>
+        <a href="../leaderboard.html">Leaderboard</a>
+        <a href="../strategy.html">Strategy Lab</a>
+        <a href="../review.html">Flagged &amp; Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Kalshi Demo Execution &amp; Performance</h1>
+        <p class="subtitle">
+          Real signed orders on the Kalshi <strong>demo exchange</strong> (play money), executed only by
+          frozen pre-registered strategies, sealed in a tamper-evident ledger <em>before</em> each order,
+          and reconciled against the account's own fills and settlements. Every value below is read from
+          <code>data/demo/</code> committed by the <code>demo-trading</code> workflow.
+        </p>
+      </div>
+      <div class="head-badges">
+        <span class="badge badge-neutral" id="auth-badge">auth: …</span>
+        <span class="badge badge-info" id="gen-badge">loading…</span>
+        <button class="btn" id="refresh-btn" type="button">Refresh</button>
+      </div>
+    </div>
+
+    <section class="cards" id="cards" aria-label="Account summary"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Equity (account balance + portfolio value)</h2>
+        <div class="win-btns" id="equity-windows">
+          <button class="btn mini active" data-n="0" type="button">All</button>
+          <button class="btn mini" data-n="24" type="button">Last 24 pts</button>
+          <button class="btn mini" data-n="8" type="button">Last 8 pts</button>
+        </div>
+      </div>
+      <div id="equity-chart" class="chart-box" aria-label="Equity chart">No equity points yet — the chain appends one per settlement run.</div>
+      <div class="table-scroll">
+        <table class="data" id="equity-table">
+          <thead><tr><th>Timestamp (UTC)</th><th>Balance</th><th>Portfolio value</th><th>Equity total</th><th>Realized PnL</th><th>Open exposure</th><th>Open / settled picks</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Performance by strategy</h2>
+        <span class="badge badge-warn" id="family-note"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="data" id="strategy-table">
+          <thead>
+            <tr>
+              <th>Strategy</th><th>Frozen definition</th><th>n settled</th><th>Wins</th>
+              <th>Stake</th><th>Fees</th><th>Net PnL</th><th>ROI</th><th>z</th><th>Publish gate</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="z-def"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Trade log (every pick, pre-tip hash → order → settlement)</h2>
+        <select id="trade-filter" class="select" aria-label="Filter trades">
+          <option value="all">All picks</option>
+          <option value="open">Open / in flight</option>
+          <option value="settled">Settled</option>
+          <option value="failed">Failed / cancelled</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table class="data" id="trade-table">
+          <thead>
+            <tr>
+              <th>Entry (UTC)</th><th>Market</th><th>Strategy</th><th>Side</th>
+              <th>Qty</th><th>Entry</th><th>Fee est / actual</th><th>Model p</th>
+              <th>EV</th><th>Status</th><th>Settlement</th><th>PnL</th><th>Ledger hash</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Market links resolve to the canonical Kalshi market page (pattern verified live 2026-12-16)
+        and to the demo API row for manual review. Settlement truth source is recorded per pick —
+        <code>exchange_settlement</code>, <code>exchange_market_result</code>, with an NBA-final cross-check when a verified final exists.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Live open markets (demo API, 15 s refresh)</h2>
+        <span class="badge badge-neutral" id="live-badge">idle</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data" id="live-table">
+          <thead><tr><th>Market</th><th>Yes bid</th><th>Yes ask</th><th>Spread</th><th>24h volume</th><th>Open interest</th><th>Status</th><th>Chart</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Depth ladders, second-level price charts with time-window selectors, and ≥&nbsp;$0.10 sharp-move
+        alerts with source links live on <a href="../kalshi-live.html">Kalshi Live</a> — this table is the compact
+        execution-side strip.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Ledger chain verification (runs in your browser)</h2>
+        <button class="btn" id="verify-btn" type="button">Verify chain</button>
+      </div>
+      <p class="note" id="verify-result">Not verified yet. Each pick is SHA-256 hashed and published to
+        <code>data/demo/ledger.jsonl</code> before its order exists; settlement entries extend the same chain.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Flagged for review (this surface)</h2>
+      <div class="table-scroll">
+        <table class="data" id="flags-table">
+          <thead><tr><th>ID</th><th>Severity</th><th>Issue / limitation</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Sources</h2>
+      <div class="table-scroll">
+        <table class="data" id="sources-table">
+          <thead><tr><th>Source</th><th>Used for</th><th>Retrieved</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Last run diagnostics</h2>
+      <div id="lastrun" class="kv"></div>
+      <p class="note">Protocol: <a href="PROTOCOL.md">demo execution protocol</a> (hypothesis → test → critique) ·
+        Research plan: <a href="../research/strategy-hypothesis-and-test-plan.md">strategy falsification plan</a> ·
+        Frozen pre-registrations: <a href="../strategies/prereg/REGISTER.json">REGISTER.json</a> ·
+        Workflow: <a href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/.github/workflows/demo-trading.yml">demo-trading.yml ↗</a></p>
+    </section>
+
+    <footer class="foot">
+      Demo environment only — play money, no real funds. Not financial advice.
+      Generated <span id="foot-gen">—</span> · <a href="../index.html">Back to dashboard</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@
       <a href="index.html">Overview</a>
       <a href="projection.html">Projection Board</a>
       <a href="strategy.html">Strategy Lab &amp; Leaderboard</a>
-      <a href="kalshi.html">Kalshi Live Trading</a>
+      <a href="kalshi.html">Kalshi Live Trading</a><a href="charts.html">Live Charts</a>
       <a href="data.html">Data &amp; Methods</a>
       <a class="active" href="connections.html">Connected Tools</a>
       <a href="nbaref/index.html">NBA Reference</a><a href="questions.html">Questions &amp; Answers</a><a href="origination/index.html">Origination Desk</a>
@@ -72,7 +72,7 @@
             <td><strong>Vercel</strong></td>
             <td><span class="tag">ENABLED</span> <span class="small">connector <code>vercel</code> returned <code>enabled</code>; project inventory read this session</span></td>
             <td>Project read, env-var management and deployment creation are available to the connector. Three projects exist: <code>zencoryx2-demo-relay</code> (root <code>vercel/</code>, production branch <code>main</code>), <code>zencoryx1-kalshi-relay</code> (sister repo), <code>zencoryx-demo-exec</code>.</td>
-            <td><code>zencoryx2-demo-relay</code> has <strong>no successful deployment</strong>: the latest production and preview deployments all report <code>readyState: ERROR</code>. Its env carries <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code> (sensitive) and <code>ENABLE_DEMO_TRADES=0</code>, so the signing key is <em>not</em> in git — but the relay cannot be called until it builds. The sandbox cannot reach <code>*.vercel.app</code> to test it either way.</td>
+            <td><code>zencoryx2-demo-relay</code> has <strong>no successful production deployment</strong>: the latest production builds of <code>main</code> report <code>readyState: ERROR</code> (they predate the <code>vercel.json</code> schema fix in PR #65). Preview deployments from the fix branch are <code>READY</code> (e.g. <code>dpl_F58ySF5u…</code>, <code>dpl_8c1uFmWz…</code>, observed via the connector), so the schema fix builds; a fresh production deployment awaits the next push to <code>main</code>. Its env carries <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code> (sensitive) and <code>ENABLE_DEMO_TRADES=0</code>, so the signing key is <em>not</em> in git — but the relay cannot be called until it builds. The sandbox cannot reach <code>*.vercel.app</code> to test it either way.</td>
             <td>Either redeploy <code>vercel/</code> after fixing the build, or retire the relay and use Actions secrets for signing. Do not put the private key back in git.</td>
             <td><a href="https://vercel.com/docs/deployments/troubleshoot-a-build">Vercel build troubleshooting</a></td>
           </tr>
@@ -80,9 +80,9 @@
             <td><strong>Kalshi demo API</strong></td>
             <td><span class="tag">PUBLIC: LIVE</span> <span class="tag warn">AUTHENTICATED: 401</span> <span class="small">public: run 49839182548 quoted 58/58 mapped markets and order books; authenticated: recorded in <code>data/paper/equity.json</code></span></td>
             <td>Public endpoints (events, markets, order books, trade prints, candlesticks) drive the live board, the jump detector and the shadow-trading loop. That loop produced the <strong>first two real simulated fills</strong> on 2026-12-16T15:56:42Z (<code>KXNBAGAME-26DEC16MILHOU</code>).</td>
-            <td>Authenticated calls (balance, orders, positions, fills) return <code>HTTP 401 token_authentication_failure</code> because the demo private key was removed from <code>config/kalshi_demo_credentials.env</code> (its value is now empty). Balance therefore reads <em>unknown</em>, not zero, and no order has ever been sent to the exchange.</td>
+            <td>Authenticated calls in this branch remain unverified because replacement Actions Secrets cannot be inspected through this integration; absent either secret, the balance/order steps are skipped and balance is unknown, not zero. The separate <code>demo-trading</code> workflow preserves its execution records in <code>data/demo/</code>, distinct from <code>data/paper/</code> simulation records. This task made no authenticated request or order. The workflow now accepts credentials only from canonical repository Actions Secrets, scoped to authenticated steps; it no longer accepts credential dispatch inputs or re-dispatches credentials (see INT-LOG-04). Historical Git objects still contain the compromised credential and operator rotation remains required.</td>
             <td>Rotate the demo key in the Kalshi demo UI and store the new one as Actions secrets (see GitHub row). Until then paper trading stays public-data-only, which is what the shadow ledger is designed for.</td>
-            <td><a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a> · <a href="https://docs.kalshi.com/trading/fees">fees</a></td>
+            <td><a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a> · <a href="https://docs.kalshi.com/trading/fees">fees</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/.github/workflows/demo-trading.yml">demo-trading workflow ↗</a></td>
           </tr>
           <tr>
             <td><strong>Supabase</strong></td>
@@ -128,6 +128,34 @@
       </table>
     </div>
 
+    <!-- Sandbox Network Egress Boundary Panel -->
+    <section class="panel" style="margin-top:20px;">
+      <p class="eyebrow">ENVIRONMENTAL SECURITY CONSTRAINTS</p>
+      <h2>Sandbox Network Egress Boundary & Simulation Fallback Architecture</h2>
+      <p>
+        In accordance with Arena.ai sandbox security policies, outbound network access is strictly bounded to the following whitelisted hosts:
+      </p>
+      <ul>
+        <li><code>github.com</code> and <code>api.github.com</code> (Git synchronization and GitHub CLI)</li>
+        <li><code>codeload.github.com</code> (Repository archive fetching)</li>
+        <li><code>registry.npmjs.org</code> (Node package resolution)</li>
+        <li><code>pypi.org</code> and <code>files.pythonhosted.org</code> (Python package installation)</li>
+      </ul>
+      <p style="margin-top:12px;">
+        All external TLS handshakes to non-whitelisted destinations (such as <code>demo-api.kalshi.co</code>, <code>stats.nba.com</code>,
+        and <code>official.nba.com</code>) receive immediate EOF connection resets at the proxy layer (re-measured this session:
+        <code>curl</code> to the Kalshi demo host exits 35).
+        Two independent paths compensate, and they are never conflated in published numbers:
+        <strong>(1) GitHub-hosted runners</strong> — where the sandbox allowlist does not apply — run the live pipelines
+        (<code>kalshi-sync</code>, <code>paper-trade</code>, <code>demo-trading</code>, <code>data-refresh</code>) against the real demo
+        API and commit provenance-stamped snapshots; and <strong>(2) a deterministic offline engine</strong> — the
+        simulation/shadow surfaces — that executes paper trades against committed snapshot fixtures so tests and the site
+        stay green with no network at all. NBA official feeds (<code>cdn.nba.com</code>, <code>stats.nba.com</code>) are
+        additionally blocked from runner egress and fail closed through freshness gates rather than guessing values.
+      </p>
+      <p style="margin-top:12px;" class="eyebrow">LAST VERIFIED: 2026-12-16 (session arena/db025dd8-zencoryx2) — see INT-LOG-04 for the re-tested secrets-API failures.</p>
+    </section>
+
     <h2 style="margin-top:24px;">Limitations log (for manual review)</h2>
     <p class="small">Each entry is a known gap with its evidence. IDs are stable so a reviewer can cite them.</p>
     <div class="table-wrap">
@@ -149,7 +177,23 @@
             <td>No upload of repository secrets from this environment</td>
             <td><code>gh secret list</code> → <code>HTTP 403 Resource not accessible by integration</code></td>
             <td>Public-endpoint pipelines only; the shadow ledger never needs a key</td>
-            <td>Operator adds the two secrets</td>
+            <td>Operator adds the two secrets <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">Ref ↗</a></td>
+          </tr>
+          <tr>
+            <td><code>INT-LOG-04</code></td>
+            <td>2026-12-16</td>
+            <td>Signed demo trading needs a credential channel, and every standard channel is blocked or forbidden: secrets API 403 (re-tested this session: <code>gh secret set</code> fails fetching the public key; <code>GET /actions/secrets</code> 403; <code>PUT /actions/variables/*</code> 404/403), and committing key material is correctly failed by the repo secret scanner + <code>tests/test_credential_hygiene.py</code></td>
+            <td>Exact commands and responses recorded in this session's COORDINATION.md log; scanner re-verified ALL PASS on 2026-12-16</td>
+            <td>Credential dispatch-input channel has been removed. Authenticated balance/order steps now read only canonical repository Actions Secrets and are skipped when either replacement value is absent; the exposed key remains in historical Git objects</td>
+            <td><strong>Operator:</strong> revoke/rotate the exposed demo credential; only after rotation, add the replacement <code>KALSHI_API_KEY_ID</code> and <code>KALSHI_PRIVATE_KEY</code> as repository Actions Secrets. Never reuse the exposed credential <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">Ref ↗</a></td>
+          </tr>
+          <tr>
+            <td><code>INT-LOG-05</code></td>
+            <td>2026-12-16</td>
+            <td>10+ agent sessions push to this repository concurrently; shared files (root nav, <code>index.html</code>, validators, <code>COORDINATION.md</code>, this page) conflict if edited ad hoc — this page itself needed a three-way union merge during session db025dd8's rebase</td>
+            <td>Claim timeline in <code>COORDINATION.md</code>: db025dd8 claimed demo execution + this page at 16:12:07Z; a0f19a35 claimed a parallel demo-exec loop at 16:33:49Z with disjoint file scopes</td>
+            <td>Claim-first protocol with per-session file scopes; conflicts resolved as unions that keep every session's content; this branch removes the credential dispatch-input path and uses Actions Secrets only for narrowly scoped authenticated steps</td>
+            <td>Review the claim table before starting work; stale claims (&gt;60 min, no commits) may be taken over with a handoff note <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/COORDINATION.md" target="_blank" rel="noopener">COORDINATION.md ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-02</code></td>
@@ -157,7 +201,7 @@
             <td>Demo private key was committed to this public repo (PR #51, commit <code>04f1195</code>) and later scrubbed from the working tree</td>
             <td><code>config/kalshi_demo_credentials.env</code> — <code>KALSHI_PRIVATE_KEY</code> is now empty; git history still contains it</td>
             <td>Scrubbed value; authenticated calls fail closed with 401; secret scanner blocks new key material</td>
-            <td><strong>Rotate the key</strong> — history cannot be un-published</td>
+            <td><strong>Rotate the key</strong> — history cannot be un-published <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-03</code></td>
@@ -165,15 +209,15 @@
             <td>No outbound network except GitHub/PyPI/npm from the authoring sandbox</td>
             <td>All fetches happen on Actions runners; artifacts carry <code>retrieved_at</code> + HTTP status</td>
             <td>Fetchers run in CI; the site reads committed JSON only</td>
-            <td>None needed — this is the intended architecture</td>
+            <td>None needed — this is the intended architecture <a class="src-link" href="https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-04</code></td>
             <td>2026-12-16</td>
             <td>Vercel demo relay never built successfully</td>
-            <td><code>zencoryx2-demo-relay</code> latest deployments: <code>readyState ERROR</code> (production <code>dpl_6jigWjfci…</code>, previews <code>dpl_3rVMatdK…</code>, <code>dpl_ANsG2uWSA…</code>); the repo's Vercel status check on every PR resolves to <code>upgradeToPro=build-rate-limit</code> on the Hobby plan</td>
+            <td>Production builds of <code>main</code> returned <code>readyState ERROR</code> (<code>vercel.json</code> schema rejected a non-schema <code>note</code> key; fixed in PR #65); older previews also ERROR. After the fix, preview deployments are <code>READY</code> (<code>dpl_F58ySF5u…</code>, <code>dpl_8c1uFmWz…</code>), so the remaining gap is a production rebuild on the next <code>main</code> push. The repo's Vercel status check on PRs also reports <code>upgradeToPro=build-rate-limit</code> on the Hobby plan</td>
             <td>GitHub Pages remains the published surface; the relay is optional infrastructure</td>
-            <td>Fix the build or retire the project; keep the key in Vercel env, never in git</td>
+            <td>Fix the build or retire the project; keep the key in Vercel env, never in git <a class="src-link" href="https://vercel.com/docs/concepts/projects/project-configuration" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-05</code></td>
@@ -181,7 +225,7 @@
             <td>Supabase / Linear / Notion / Google Docs / Google Sheets unavailable</td>
             <td><code>list_connector_tools</code> returned <code>disconnected</code> for each, twice this session</td>
             <td>Everything is git-native: JSON data, Markdown docs, HTML pages</td>
-            <td>Reconnect in Arena settings if cross-tool sync is wanted</td>
+            <td>Reconnect in Arena settings if cross-tool sync is wanted <a class="src-link" href="https://supabase.com/docs" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-06</code></td>
@@ -189,7 +233,7 @@
             <td>Kalshi Pro Canvas is behind a login wall</td>
             <td><code>pro.kalshi.com/canvas</code> requires an authenticated browser session; the sandbox cannot reach it at all</td>
             <td>Canvas-style trending topics are reconstructed from public <code>events</code>/<code>markets</code> data on the <a href="live.html">Live Markets</a> page</td>
-            <td>Reviewer can compare the reconstruction with the real Canvas while signed in</td>
+            <td>Reviewer can compare the reconstruction with the real Canvas while signed in <a class="src-link" href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
           <tr>
             <td><code>INT-07</code></td>
@@ -197,7 +241,7 @@
             <td>A source link on the site is a recorded claim, not a re-fetch</td>
             <td><a href="verification.html">Verified Data</a> counts every row's source by host and lists what has none</td>
             <td>Every pipeline artifact stores <code>source_url</code> + <code>retrieved_at</code> + HTTP status at fetch time</td>
-            <td>Re-fetch from a network with access to nba.com/kalshi.com to confirm live</td>
+            <td>Re-fetch from a network with access to nba.com/kalshi.com to confirm live <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/verification.html" target="_blank" rel="noopener">Ref ↗</a></td>
           </tr>
         </tbody>
       </table>
@@ -220,4 +264,4 @@
     </footer>
   </main>
 </body>
-</html>
+</html><a href="register.html">Register</a>

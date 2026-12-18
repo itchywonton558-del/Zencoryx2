@@ -236,7 +236,7 @@ def flags() -> List[Dict[str, Any]]:
         {
             "id": "F-38", "severity": "HIGH", "area": "Security",
             "finding": "The Kalshi demo Ed25519 private key was pasted in chat and must be treated as compromised",
-            "detail": "Key id 6a77cab2-a10a-41ff-a364-14c9a32fee8d. Earlier sessions removed the key material from tracked files; git history still contains it.",
+            "detail": "Key id [REDACTED COMPROMISED DEMO KEY ID]. Earlier sessions removed the key material from tracked files; git history still contains it.",
             "action": "No key is used or stored by this session. Rotation in the Kalshi demo dashboard is the only real fix; until then no authenticated call is made.",
             "status": "OWED BY OPERATOR",
             "source": "https://docs.kalshi.com/getting_started/api_keys",
@@ -489,10 +489,15 @@ def _record_failure(stage: str, exc: BaseException) -> None:
     import traceback
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    tb = traceback.extract_tb(exc.__traceback__)
+    frame = tb[-1] if tb else None
     payload = {
         "at": engine._now(),
         "stage": stage,
         "error": f"{type(exc).__name__}: {exc}",
+        "file": frame.filename if frame else None,
+        "line": frame.lineno if frame else None,
+        "function": frame.name if frame else None,
         "traceback": traceback.format_exc()[-4000:],
     }
     (OUT_DIR / "last_error.json").write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
@@ -504,13 +509,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--skip-site", action="store_true")
     args = ap.parse_args(argv)
-    stage = "start"
+    state = {"stage": "start"}
     try:
-        return _run(args, lambda name: globals().__setitem__("stage", name))
+        return _run(args, lambda name: state.__setitem__("stage", name))
     except SystemExit:
         raise
     except BaseException as exc:  # noqa: BLE001 - recorded then re-raised
-        _record_failure(stage, exc)
+        _record_failure(state["stage"], exc)
         return 1
 
 

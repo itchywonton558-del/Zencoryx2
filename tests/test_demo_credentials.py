@@ -47,6 +47,19 @@ class DemoCredentialSafetyTests(unittest.TestCase):
             self.assertIn("secrets.KALSHI_API_KEY_ID", text)
             self.assertIn("secrets.KALSHI_PRIVATE_KEY", text)
 
+    def test_all_workflows_reject_tracked_or_dispatch_credentials(self):
+        workflow_dir = ROOT / ".github" / "workflows"
+        for path in workflow_dir.glob("*.yml"):
+            text = path.read_text()
+            self.assertNotIn("config/kalshi_demo_credentials.env", text, path.name)
+            self.assertNotIn("inputs.kalshi_api_key_id", text, path.name)
+            self.assertNotIn("inputs.kalshi_private_key", text, path.name)
+        demo = (workflow_dir / "demo-trading.yml").read_text()
+        self.assertIn("secrets.KALSHI_API_KEY_ID", demo)
+        self.assertIn("secrets.KALSHI_PRIVATE_KEY", demo)
+        self.assertNotIn("actions: write", demo)
+        self.assertNotIn("gh workflow run", demo)
+
     def test_tracked_credential_template_has_no_key_material(self):
         path = ROOT / "config" / "kalshi_demo_credentials.env"
         if not path.exists():

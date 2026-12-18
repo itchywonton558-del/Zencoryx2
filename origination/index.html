@@ -18,7 +18,7 @@
 <h1>NBA origination desk</h1>
 <p class="sub">Verified official data → two independent estimators → gated picks → sealed, settle-only-on-official-finals ledger. Paper trading on the Kalshi demo environment.</p>
 
-<div class="banner bad"><strong>Data gates: NOT PASSED.</strong> Affected surfaces stay locked; the reasons are published, not hidden.<ul class="tight"><li><strong>quote_freshness</strong> — freshest quote 494.1 min old (limit 30)</li></ul></div>
+<div class="banner info"><strong>Data gates: PASS.</strong> official_snapshot_fresh=True; official_snapshot_gates=True; market_quotes_present=True; quote_freshness=True; preregistration_hashes=True; ledger_chain=True; settlement_official_only=True</div>
 <div class="banner info">
   <strong>What this is.</strong> A paper-only NBA research desk. It originates its own lines from
   official NBA data with two independent estimators, prices them against live Kalshi demo quotes,
@@ -28,14 +28,14 @@
 
 <div class="grid g4">
   <div class="card"><div class="lbl">Upcoming slate</div>
-    <div class="kpi">13</div>
+    <div class="kpi">6</div>
     <div class="note">2026-12-16 · official schedule</div></div>
   <div class="card"><div class="lbl">Kalshi demo markets quoted</div>
-    <div class="kpi">1180</div>
-    <div class="note">captured 2026-12-16T07:54:40+00:00</div></div>
+    <div class="kpi">1019</div>
+    <div class="note">captured 2026-12-17T03:21:23+00:00</div></div>
   <div class="card"><div class="lbl">Eligible picks (all gates)</div>
     <div class="kpi">0</div>
-    <div class="note">26 candidates evaluated, 0 sealed in the ledger</div></div>
+    <div class="note">12 candidates evaluated, 0 sealed in the ledger</div></div>
   <div class="card"><div class="lbl">Publishable strategies</div>
     <div class="kpi">0</div>
     <div class="note">of 5 pre-registered · gates below</div></div>
@@ -43,8 +43,8 @@
     <div class="kpi small">$1,000.00</div>
     <div class="note">net 0.00 USD on 0 settled trades</div></div>
   <div class="card"><div class="lbl">Sharp moves ≥ $0.10</div>
-    <div class="kpi">0</div>
-    <div class="note">1821 captured price points</div></div>
+    <div class="kpi">73</div>
+    <div class="note">14920 captured price points</div></div>
 </div>
 
 <h2>Executive summary</h2>
@@ -66,7 +66,7 @@ verified (schedule × box score × quarter sums), with the settlement stamp kept
 </div>
 
 <h2>Readiness at a glance</h2>
-<table><thead><tr><th class="">Surface</th><th class="">What it publishes</th><th class="">State</th><th class="">Why</th><th class="">Source</th></tr></thead><tbody><tr><td class=""><a href='lines.html'>Lines &amp; slate</a></td><td class="">Model totals/margins, disagreement, rest/travel, rotation</td><td class=""><span class="chip ok">publish now</span></td><td class="">Descriptive projections only — no money at risk.</td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class=""><a href='picks.html'>Picks</a></td><td class="">Gate-checked candidates + sealed ledger entries</td><td class=""><span class="chip warn">gated</span></td><td class="">0 of 26 candidates passed every gate on this run.</td><td class=""><a class="src" href="https://docs.kalshi.com/" target="_blank" rel="noopener">source ↗ kalshi.co</a></td></tr><tr><td class=""><a href='portfolio.html'>Portfolio</a></td><td class="">Paper equity from settled picks</td><td class=""><span class="chip warn">paper only</span></td><td class="">Simulated fills at the quoted ask + Kalshi taker fee; no demo order placed.</td><td class=""><a class="src" href="https://docs.kalshi.com/trading/fees" target="_blank" rel="noopener">source ↗ kalshi.co</a></td></tr><tr><td class=""><a href='leaderboard.html'>Strategies</a></td><td class="">Pre-registered specs, gates, measured performance</td><td class=""><span class="chip bad">0 publishable</span></td><td class="">A strategy needs n ≥ 30 settled picks, positive net of fees and z ≥ 2.</td><td class=""><a class="src" href="https://www.nba.com/standings" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr></tbody></table>
+<table><thead><tr><th class="">Surface</th><th class="">What it publishes</th><th class="">State</th><th class="">Why</th><th class="">Source</th></tr></thead><tbody><tr><td class=""><a href='lines.html'>Lines &amp; slate</a></td><td class="">Model totals/margins, disagreement, rest/travel, rotation</td><td class=""><span class="chip ok">publish now</span></td><td class="">Descriptive projections only — no money at risk.</td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class=""><a href='picks.html'>Picks</a></td><td class="">Gate-checked candidates + sealed ledger entries</td><td class=""><span class="chip warn">gated</span></td><td class="">0 of 12 candidates passed every gate on this run.</td><td class=""><a class="src" href="https://docs.kalshi.com/" target="_blank" rel="noopener">source ↗ kalshi.co</a></td></tr><tr><td class=""><a href='portfolio.html'>Portfolio</a></td><td class="">Paper equity from settled picks</td><td class=""><span class="chip warn">paper only</span></td><td class="">Simulated fills at the quoted ask + Kalshi taker fee; no demo order placed.</td><td class=""><a class="src" href="https://docs.kalshi.com/trading/fees" target="_blank" rel="noopener">source ↗ kalshi.co</a></td></tr><tr><td class=""><a href='leaderboard.html'>Strategies</a></td><td class="">Pre-registered specs, gates, measured performance</td><td class=""><span class="chip bad">0 publishable</span></td><td class="">A strategy needs n ≥ 30 settled picks, positive net of fees and z ≥ 2.</td><td class=""><a class="src" href="https://www.nba.com/standings" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr></tbody></table>
 
 <h2>What we know, what we are measuring, what is still missing</h2>
 <table><thead><tr><th class="">Measure</th><th class="">Value</th><th class="">Status</th><th class="">How it was measured</th><th class="">Source</th></tr></thead><tbody><tr><td class="">Home-court advantage</td><td class="">50.92% / +1.36 pts</td><td class=""><span class="chip ok">measured</span></td><td class="">194 home wins in 381 verified finals</td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Model OOS log-loss (win prob)</td><td class="">0.6487 vs baseline 0.6956</td><td class=""><span class="chip ok">measured</span></td><td class="">n=254 walk-forward finals, no look-ahead</td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Total model MAE</td><td class="">15.21 pts vs league-average 15.07</td><td class=""><span class="chip ok">measured</span></td><td class="">n=304 — the total model has NOT beaten the league-average baseline</td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Leader after Q1 wins</td><td class="">60.66% (95% CI 55.5–65.6%)</td><td class=""><span class="chip ok">measured</span></td><td class="">382 games, 16 overtime</td><td class=""><a class="src" href="https://www.nba.com/schedule" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Measured ρ (PTS vs REB)</td><td class="">0.2515 (n=6204)</td><td class=""><span class="chip ok">measured</span></td><td class="">paired player-game outcomes from official box scores</td><td class=""><a class="src" href="https://www.nba.com/stats/players/boxscores" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Teams outside luck band |z|&gt;2</td><td class="">1 (PHI)</td><td class=""><span class="chip ok">measured</span></td><td class="">selection gate refuses picks leaning on these teams</td><td class=""><a class="src" href="https://www.nba.com/standings" target="_blank" rel="noopener">source ↗ nba.com</a></td></tr><tr><td class="">Closing-line log-loss (market anchor)</td><td class="">not measured</td><td class=""><span class="chip warn">unmeasured</span></td><td class="">needs archived pre-tip quotes; the anchor weight stays off until then</td><td class=""><span class="chip tag-unv">no source</span></td></tr><tr><td class="">Kalshi demo account balance</td><td class="">not readable</td><td class=""><span class="chip warn">unmeasured</span></td><td class="">demo key treated as compromised and gh secret set is 403 for this session</td><td class=""><span class="chip tag-unv">no source</span></td></tr></tbody></table>
@@ -96,7 +96,7 @@ in-sample fit; a strategy with no settled picks shows zeros and stays blocked.</
 <footer><div class="in">
   Every published row links an official source. Values that could not be confirmed are rendered
   <span class="chip tag-unv">UNVERIFIED</span> and listed on <a href="review.html">Flagged for review</a>.
-  Generated 2026-12-16 16:08 UTC · engine: <a href="methods.html">methods</a>
+  Generated 2026-12-17 03:21 UTC · engine: <a href="methods.html">methods</a>
   · repo: <a href="https://github.com/itchywonton558-del/Zencoryx2">GitHub</a>
 </div></footer>
 

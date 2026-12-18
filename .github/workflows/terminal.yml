@@ -1,0 +1,119 @@
+name: NBA Decision Terminal — tests, static build and public refresh
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "terminal/**"
+      - "tests/test_terminal_*.py"
+      - ".github/workflows/terminal.yml"
+  pull_request:
+    paths:
+      - "terminal/**"
+      - "tests/test_terminal_*.py"
+      - ".github/workflows/terminal.yml"
+  workflow_dispatch:
+    inputs:
+      enable_demo_trades:
+        description: "Attempt strategy-gated Kalshi DEMO order only (no action unless forward gates pass)"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "11,41 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: terminal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install signing dependency for unit tests
+        run: pip install cryptography
+      - name: Python engine tests
+        run: python -m unittest discover -s tests -p 'test_terminal_*.py' -v
+      - name: Build static terminal pages
+        run: python terminal/build.py
+      - name: Check links, snapshots and preregistration
+        run: python -m terminal.check_site
+      - name: JavaScript syntax
+        run: node --check terminal/app.js
+      - name: Headless render all 12 terminal pages
+        run: |
+          npm install --prefix /tmp/sitetest jsdom@24 --no-audit --no-fund
+          node terminal/render_check.mjs
+      - name: Check generated pages are unchanged
+        run: git diff --exit-code -- terminal/*.html
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install signing dependency
+        run: pip install cryptography pypdf
+      - name: Refresh public demo snapshot
+        run: python terminal/engine.py --refresh
+      - name: Read authenticated account (no orders by default)
+        if: env.KALSHI_AUTH_ENABLED == 'true'
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python terminal/engine.py --account
+      - name: Optional strategy-gated demo order
+        if: env.KALSHI_AUTH_ENABLED == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.enable_demo_trades))
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY_PEM: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python terminal/engine.py --account --orders
+      - name: Verify terminal data and preregistration
+        run: python -m terminal.check_site
+      - name: Publish safe refresh summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s=json.load(open('terminal/data/snapshot.json'))
+          d=s.get('demo') or {}
+          print('### NBA Decision Terminal refresh')
+          print('- mode:', s.get('mode'))
+          print('- markets:', len(s.get('markets', [])))
+          print('- credential:', d.get('credential_status'))
+          print('- terminal demo orders placed:', d.get('orders_placed', 0))
+          print('- refresh errors:', s.get('refresh_errors', []))
+          PY
+      - name: Commit only terminal data
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add terminal/data/snapshot.json
+          if [ -f terminal/data/forward_ledger.json ]; then git add terminal/data/forward_ledger.json; fi
+          if [ -d terminal/data/injury ] && [ -n "$(find terminal/data/injury -name '*.pdf' -print -quit)" ]; then git add terminal/data/injury; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(terminal): refresh public Kalshi demo snapshot [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin main; then exit 0; fi
+            sleep 10
+          done
+          exit 1

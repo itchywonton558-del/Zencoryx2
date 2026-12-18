@@ -30,8 +30,7 @@ jobs:
         working-directory: desk
     env:
       KALSHI_ENV: demo
-      KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
-      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      KALSHI_AUTH_ENABLED: ${{ secrets.KALSHI_API_KEY_ID != '' && secrets.KALSHI_PRIVATE_KEY != '' }}
       ENABLE_PAPER_TRADING: ${{ (github.event_name == 'workflow_dispatch' && inputs.enable_paper_trading) && '1' || '0' }}
       PYTHONUNBUFFERED: "1"
     steps:
@@ -45,12 +44,15 @@ jobs:
         run: pip install -r requirements.txt
       - name: Report which authenticated steps can run
         run: |
-          if [ -n "$KALSHI_API_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
-            echo "Kalshi demo credentials present."
+          if [ "$KALSHI_AUTH_ENABLED" = "true" ]; then
+            echo "Replacement Kalshi demo Actions Secrets are present."
           else
-            echo "::warning::KALSHI_API_KEY_ID / KALSHI_PRIVATE_KEY are not set. Public market data, NBA feeds, models, gates and the site still run; demo orders cannot be placed and the balance read is skipped."
+            echo "::warning::Replacement Kalshi Actions Secrets are absent. Public market data, NBA feeds, models, gates and the site still run; demo orders cannot be placed and the balance read is skipped."
           fi
       - name: Run pipeline
+        env:
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python -m engine.cli all
       - name: Verify ledger chain
         run: python -m engine.cli verify

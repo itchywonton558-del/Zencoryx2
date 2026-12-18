@@ -18,6 +18,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
+def _f(value):
+    """Coerce a possibly-string marketplace number to float (None-safe)."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "origination"
 
@@ -680,7 +688,7 @@ def _market_block(g: Dict[str, Any]) -> str:
 
 
 def page_picks(bundle: Dict[str, Any]) -> str:
-    picks = sorted(bundle["picks"], key=lambda p: (not p["eligible"], -abs(p["edge"] or 0)))
+    picks = sorted(bundle["picks"], key=lambda p: (not p["eligible"], -abs(_f(p.get("edge")) or 0.0)))
     rows = []
     for p in picks:
         blockers = [g["gate"] for g in p["gates"] if not g["pass"]]
@@ -834,7 +842,7 @@ copula with the measured ρ. Where ρ is unmeasured, the cell stays blank.</p>
             esc(r.get("noise_band")),
             link(r.get("source_url")),
         ]
-        for r in sorted(bundle["luck"], key=lambda r: -abs(r["luck_z"]))
+        for r in sorted(bundle["luck"], key=lambda r: -abs(_f(r.get("luck_z")) or 0.0))
     ],
     numeric=[2,3,4,5],
 )}

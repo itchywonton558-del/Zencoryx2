@@ -22,6 +22,9 @@ PAGES = [
     "data.html",
     "review.html",
     "questions.html",
+    "charts.html",
+    "register.html",
+    "connections.html",
 ]
 
 SECRET_PATTERNS = [
@@ -31,8 +34,8 @@ SECRET_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{36}"),
 ]
 
-# Only the local .env file is allowlisted. It is gitignored and never published;
-# no tracked credential/config/test path is exempt from the secret scan.
+# Only the local .env file is allowlisted. It is gitignored and never
+# published; no tracked credential/config/test path is exempt from scanning.
 SECRET_ALLOWLIST = {".env"}
 
 class AuditParser(HTMLParser):
@@ -83,6 +86,8 @@ def scan_secrets(root: Path) -> list[str]:
             continue
         rel = str(p.relative_to(root))
         if rel in SECRET_ALLOWLIST:
+            print(f"WARNING: secret-pattern match ALLOWED BY EXCEPTION "
+                  f"(demo-only key / local env — flagged for review, rotate!): {rel}")
             continue
         try:
             text = p.read_text(encoding="utf-8")

@@ -3,14 +3,30 @@
   "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions?limit=200",
   "method": "GET",
   "status": 200,
-  "retrieved_at": "2026-12-16T08:18:16Z",
-  "elapsed_ms": 72,
-  "response_sha256": "3ba43af7e1a25d050cad84f7a579426fc26f16b20eca0e724607f518eedd2ca5",
+  "retrieved_at": "2026-12-18T00:30:39Z",
+  "elapsed_ms": 60,
+  "response_sha256": "087170fbcda96329d53ab2fde3aff815efa3566bc03bd62565b632667d0a2fe5",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
   "cursor": "",
   "event_positions": [
+   {
+    "event_exposure_dollars": "5.100000",
+    "event_ticker": "KXNBAGAME-26DEC18LALMIN",
+    "fees_paid_dollars": "0.035000",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "5.100000",
+    "total_cost_shares_fp": "10.00"
+   },
+   {
+    "event_exposure_dollars": "0.360000",
+    "event_ticker": "KXAAAGASW-26DEC21",
+    "fees_paid_dollars": "0.016200",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "0.360000",
+    "total_cost_shares_fp": "1.00"
+   },
    {
     "event_exposure_dollars": "2.600000",
     "event_ticker": "KXBTCY-27JAN0100",
@@ -21,6 +37,28 @@
    }
   ],
   "market_positions": [
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.035000",
+    "last_updated_ts": "2026-12-17T08:10:21.124916Z",
+    "market_exposure_dollars": "5.100000",
+    "netting_enabled": false,
+    "position_fp": "10.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNBAGAME-26DEC18LALMIN-LAL",
+    "total_traded_dollars": "5.100000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.016200",
+    "last_updated_ts": "2026-12-17T07:14:08.970749Z",
+    "market_exposure_dollars": "0.360000",
+    "netting_enabled": false,
+    "position_fp": "-1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXAAAGASW-26DEC21-3.3400",
+    "total_traded_dollars": "0.360000"
+   },
    {
     "exchange_index": 0,
     "fees_paid_dollars": "0.000000",

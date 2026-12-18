@@ -117,3 +117,17 @@ class TestBacktestAndParsing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestProvenanceGateFailClosed(unittest.TestCase):
+    def test_empty_manifest_cannot_pass_provenance(self):
+        report = gates([], 0, {}, False, None)
+        row = next(r for r in report["gates"] if r["gate"] == "provenance")
+        self.assertFalse(row["pass"])
+        self.assertIn("cannot verify provenance", row["detail"])
+
+    def test_complete_snapshot_passes_provenance(self):
+        snap = {"ok": True, "source_url": "https://www.nba.com/schedule", "retrieved_at": "2026-12-16T16:00:00+00:00"}
+        report = gates([snap], 0, {}, False, None)
+        row = next(r for r in report["gates"] if r["gate"] == "provenance")
+        self.assertTrue(row["pass"])
