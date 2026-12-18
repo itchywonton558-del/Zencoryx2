@@ -1460,3 +1460,11 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+
+## CLAIM — arena/b05a306e-zencoryx2 (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Standalone strategy evaluation: chronological out-of-sample metrics and uncertainty, dependence-aware bootstrap and measured parlay correlation, with fail-closed gates | in progress | arena/b05a306e-zencoryx2 | `robustness/**`, `COORDINATION.md` (own claim/log only) |
+
+Independent additive scope; other sessions retain ownership of shared dashboards, trading, authentication, and integration. No orders or secrets involved.
