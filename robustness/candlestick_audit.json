@@ -1,0 +1,45 @@
+{
+  "input_path": "stratlab/data/candles_minute.json",
+  "input_sha256": "580e8ede107f41a4c73056d5fa6e25ad35c1d481854307af660ec8de76ca71c1",
+  "retrieved_at_as_recorded": "2026-12-18T22:07:30Z",
+  "market_requests_as_recorded": 50,
+  "fetch_errors_as_recorded": 3,
+  "counts": {
+    "markets": 47,
+    "rows": 3462,
+    "adjacent_pairs": 3415,
+    "gaps_over_one_minute": 2,
+    "missing_periods_within_recorded_span": 2,
+    "invalid_time_steps": 0,
+    "close_equals_bid_and_mean_missing": 22,
+    "positive_spread_rows": 3462,
+    "no_valid_two_sided_quote_rows": 0,
+    "candidate_index_windows": 1835,
+    "index_windows_with_inexact_elapsed_time": 60,
+    "jump_signal_windows": 315,
+    "jump_signal_windows_with_inexact_elapsed_time": 30
+  },
+  "first_gap_examples": [
+    {
+      "ticker": "KXNBAGAME-26DEC15SASCLE-SAS",
+      "previous_end_ts": 1797393720,
+      "next_end_ts": 1797393840,
+      "gap_seconds": 120
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC15SASCLE-CLE",
+      "previous_end_ts": 1797392940,
+      "next_end_ts": 1797393060,
+      "gap_seconds": 120
+    }
+  ],
+  "interpretation": [
+    "Normalized close may be a bid fallback; the export does not retain a flag identifying which.",
+    "A missing mean and a close equal to bid are not proof of a fallback.",
+    "Positive quoted spread means midpoint execution is not an immediately executable taker price.",
+    "Index windows are not necessarily the same as five and thirty elapsed minutes.",
+    "Values are a local snapshot audit, not independent verification of exchange records or evidence of profitability."
+  ],
+  "official_candlestick_docs": "https://docs.kalshi.com/api-reference/market/get-market-candlesticks",
+  "official_orderbook_docs": "https://docs.kalshi.com/api-reference/market/get-market-orderbook"
+}

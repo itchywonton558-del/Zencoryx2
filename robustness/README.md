@@ -20,3 +20,7 @@ For a descriptive two-leg diagnostic use `python3 robustness/evaluate.py pairs.j
 - [NBA Stats FAQ](https://stats.nba.com/help/faq): the official FAQ states its stats are not available for download for academic or personal use. Review applicable rights and authorized feeds before collecting or redistributing data.
 
 No claim is made that the URLs supplied by a user are official or that an input record was verified. This module is not wired into automated trading or the shared site and does not satisfy the user's end-to-end requirements by itself.
+
+## Price-time data review
+
+See [CANDLESTICK_AUDIT.md](CANDLESTICK_AUDIT.md) for a reproducible audit of gaps, ambiguous close substitutions and midpoint execution assumptions in a local Kalshi demo snapshot. Re-run `python3 robustness/audit_candles.py stratlab/data/candles_minute.json` after data refresh. The audit is read-only and records no orders.
