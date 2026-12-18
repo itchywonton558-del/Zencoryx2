@@ -150,7 +150,13 @@ def test_sharp_move_detector_flags_ten_cent_moves():
     assert moves[0]["direction"] == "up"
 
 
-def test_move_cause_is_unexplained_without_official_artifact():
+def test_move_cause_is_unexplained_without_official_artifact(monkeypatch):
+    monkeypatch.setattr(engine.verified_data, "injury_report", lambda: {})
+    monkeypatch.setattr(engine.verified_data, "verified_finals", lambda: [{
+        "date": "2026-12-16", "away": "WAS", "home": "BOS",
+        "away_score": 100, "home_score": 101,
+        "source": "https://www.nba.com/game/example/box-score",
+    }])
     moves = engine.annotate_moves(
         [{"market_ticker": "KXNBAGAME-26DEC16WASBOS-WAS", "from_t": "2026-12-16T10:00:00+00:00",
           "to_t": "2026-12-16T10:05:00+00:00", "from_price": 0.1, "to_price": 0.3, "delta": 0.2,
@@ -158,6 +164,21 @@ def test_move_cause_is_unexplained_without_official_artifact():
     )
     assert moves[0]["cause"]["label"] == "UNEXPLAINED"
     assert moves[0]["cause"]["url"] is None
+
+
+def test_move_annotation_can_link_timestamped_injury_report(monkeypatch):
+    monkeypatch.setattr(engine.verified_data, "injury_report", lambda: {
+        "retrieved_at": "2026-12-16T10:03:00+00:00",
+        "pdf_url": "https://official.nba.com/example.pdf",
+    })
+    moves = engine.annotate_moves([{
+        "market_ticker": "KXNBAGAME-26DEC16WASBOS-WAS",
+        "from_t": "2026-12-16T10:00:00+00:00",
+        "to_t": "2026-12-16T10:05:00+00:00",
+    }])
+    assert moves[0]["cause"]["label"] == "official injury report observed near move"
+    assert "cause unverified" in moves[0]["cause"]["detail"]
+    assert moves[0]["cause"]["url"] == "https://official.nba.com/example.pdf"
 
 
 def test_portfolio_is_flat_without_settlements():

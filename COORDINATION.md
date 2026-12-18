@@ -1437,6 +1437,8 @@ Claim rationale: no open PR (checked #72/#73/#74/#79/#80) and no in-progress row
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Fix false final-score attribution outside observed price-move window and add deterministic regression coverage | in progress | arena/63359614-zencoryx2 | `origination/engine.py` (move annotations only), `tests/test_origination.py` (move-annotation tests only), `COORDINATION.md` |
+| Fix false final-score attribution outside observed price-move window and add deterministic regression coverage | done | arena/63359614-zencoryx2 | `origination/engine.py` (move annotations only), `tests/test_origination.py` (move-annotation tests only), `COORDINATION.md` |
 
 Handoff: original origination claim completed in PR #74; no open PR owns these files. Main's Tests and site checks run 50199581124 failed in pytest; this branch reproduced it: `test_move_cause_is_unexplained_without_official_artifact` reported a final as the cause for a move before the game. Existing code matches final by teams/date alone, with no artifact timestamp comparison. This is also a provenance/cause irregularity, not just a flaky test.
+
+- Move-annotation repair: `verified_finals()` provides no first-published/observed final timestamp, so a teams/date match cannot establish that the final preceded a market move. Removed that unsupported attribution until timestamped evidence exists; nearby injury reports are labeled temporal associations, not proven causes. Added deterministic regressions for both. Source: [official NBA box-score API reference](https://www.nba.com/stats/). Verification: full pytest suite 290 passed, 1 skipped; site validators passed. The initially failing check also fails on main (run 50199581124); this fix addresses the underlying attribution error rather than suppressing it. Test-generated changes to `data/relay/index.json` and `data/runs/backtests/latest.json` were restored unchanged.
