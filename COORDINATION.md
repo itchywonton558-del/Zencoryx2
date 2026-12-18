@@ -1460,3 +1460,11 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+
+## CLAIM — session `arena/38d935bf-zencoryx2` (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Add a dedicated read-only Kalshi DEMO authentication check using GitHub Actions secrets `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; prove it cannot submit orders and report only pass/fail | in progress | arena/38d935bf-zencoryx2 | `.github/workflows/kalshi-auth-check.yml` (new), `tools/kalshi_auth_check.py` (new), `tests/test_kalshi_auth_check.py` (new), `COORDINATION.md` (append-only) |
+
+Claim rationale: separate from existing demo execution scopes; no orders, key dispatch inputs, credential fallback, artifact write, or response-body logging. Only successful authenticated GET `/portfolio/balance` is allowed. All work stays on the fixed Arena branch `arena/38d935bf-zencoryx2`.
