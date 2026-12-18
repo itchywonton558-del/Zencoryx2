@@ -1,0 +1,64 @@
+{
+  "schema_version": "sports-slate-preregistration-v1",
+  "strategy_id": "CONSERVATIVE_TWO_ESTIMATE_V1",
+  "registration_date": "2026-12-18",
+  "status": "preregistered_before_local_live_backtest",
+  "independent_of_other_sessions": false,
+  "independence_limitation": "Other sessions' shared outputs existed before this registration. This is not an independent replication and must not be pooled as independent evidence.",
+  "family_size": 3,
+  "alpha": 0.05,
+  "min_edge": 0.03,
+  "max_disagreement": 0.03,
+  "fee_per_unit": 0.0,
+  "max_price_age_seconds": 300,
+  "min_seconds_before_event": 300,
+  "max_estimator_disagreement": 0.03,
+  "min_edge_after_costs": 0.03,
+  "max_availability_age_seconds": 21600,
+  "walk_forward": {
+    "method": "contiguous forward folds by event time; fixed thresholds; no random shuffle and no fitted parameters",
+    "fold_count": 5,
+    "min_train_rows": 20,
+    "min_test_bets": 30,
+    "min_active_folds": 3,
+    "feature_rule": "available_at < event_at; training outcomes settled_at <= fold start",
+    "bootstrap": "circular block bootstrap, five-observation blocks, fixed seed 20261218"
+  },
+  "robustness_grid": {
+    "min_edge_values": [
+      0.02,
+      0.03,
+      0.04
+    ],
+    "max_disagreement_values": [
+      0.02,
+      0.03,
+      0.04
+    ],
+    "selection_allowed": false,
+    "review_required": true
+  },
+  "hypotheses": [
+    {
+      "id": "H1_CONSERVATIVE_EDGE",
+      "statement": "When two independently trained pre-event estimates agree within 0.03 and their conservative minimum exceeds the no-vig two-way market probability by at least 0.03 after costs, the fixed rule has positive out-of-sample mean unit return.",
+      "falsification": "Stop promotion if family-wise adjusted p > 0.05, block-bootstrap lower 95% mean <= 0, fewer than 30 test bets or three active folds, or any active fold has non-positive ROI.",
+      "surface": "gated_bet_only_after_all_checks"
+    },
+    {
+      "id": "H2_LAST_TEN_INCREMENT",
+      "statement": "A descriptive 9-of-last-10 clearance screen adds positive prospective incremental return beyond H1's price and two-estimate features.",
+      "falsification": "The incremental effect is not promoted if its forward family-wise adjusted p > 0.05 or lower block-bootstrap 95% bound <= 0. Historical 9/10 alone never qualifies as a bet.",
+      "surface": "research_screen_only_until_prospective_test"
+    },
+    {
+      "id": "H3_MOVE_REVERSION",
+      "statement": "Observed YES-price moves of at least $0.10 have negative mean subsequent 15-minute returns after costs, without assuming an injury or news cause.",
+      "falsification": "Reject the reversion hypothesis if the preregistered forward mean is non-negative or its family-wise adjusted luck control fails. Cause annotations remain null unless an official timestamped artifact is matched.",
+      "surface": "time_price_research_not_automatic_bet"
+    }
+  ],
+  "parlay_rule": "No 9-of-10 parlay is published from historical clearance alone. Every leg must independently pass H1, the joint correlation model and stake must be preregistered, and the complete parlay must pass prospective family-wise evaluation.",
+  "settlement_rule": "Settle only from unique cross-source matched official finals with identical numeric scores and no unresolved start-time or status discrepancy.",
+  "protocol_sha256": "03b6183ac7fd6f5e9d9b967f7ea06e34b4ef51365d3aff1965012a85ec0d272b"
+}
