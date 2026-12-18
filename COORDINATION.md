@@ -1460,3 +1460,17 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+
+---
+
+## CLAIM — session `arena/abd27c47-zencoryx2` (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Cross-league daily props evidence lab (NBA, NFL, NCAA football, NCAA men's/women's basketball): official-source registry, as-of game logs, DraftKings price comparison with fail-closed value gates, two-estimator disagreement, walk-forward robustness, labeled paper ledger, static sub-site, and GitHub Actions collection | in progress | arena/abd27c47-zencoryx2 | `crossleague/**` (new), `data/crossleague/**` (new), `tests/test_crossleague*.py` (new), `.github/workflows/crossleague.yml` (new), `COORDINATION.md` (this session's rows/log only) |
+| Kalshi DEMO read-only Ed25519 authentication check using exactly `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; no orders, no secret logging, boolean result only | in progress | arena/abd27c47-zencoryx2 | `crossleague/kalshi_auth.py` (new), `tests/test_kalshi_readonly_auth.py` (new), `.github/workflows/kalshi-readonly-auth.yml` (new), `COORDINATION.md` (this session's rows/log only) |
+| Isolated integration for this session: validate/build/test, open PR from the fixed Arena branch to `main`, merge only if the new site and checks pass, verify Pages, and record sources/irregularities | unclaimed until implementation is done | arena/abd27c47-zencoryx2 | Only the files listed above; shared root navigation/directory outputs are not edited while other sessions remain active |
+
+- Branch constraint: Arena fixes this session to `arena/abd27c47-zencoryx2`; no session/* branch will be created. Open PRs #7, #26, #31, #72, #73, #116, #126 and #132 were inspected at claim time; the claimed implementation paths are new and non-overlapping. Existing root HTML, shared data, credential files, and other sessions' engines are read-only.
+- GitHub-only execution is honored: no connected app other than GitHub `git`/`gh` will be used. External sports/source retrieval will run in GitHub Actions where sandbox egress is restricted; unavailable values stay null and are flagged.
+- Security constraint: the read-only auth workflow will not print, persist, or commit either secret and will make only `GET /portfolio/balance`. It will not reuse any credential from Git history. Secret presence is currently unknown because `gh secret list` returns HTTP 403.
