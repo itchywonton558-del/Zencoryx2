@@ -1,0 +1,24 @@
+name: Kalshi demo read-only authentication check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal request dependencies
+        run: python -m pip install 'requests>=2.31' 'cryptography>=42'
+      - name: Signed read-only balance authentication probe
+        run: python scripts/read_only_kalshi_auth.py
