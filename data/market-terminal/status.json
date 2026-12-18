@@ -1,734 +1,661 @@
 {
- "generated_at": "2026-12-16T16:36:56Z",
+ "generated_at": "2026-12-18T01:29:43Z",
  "mode": "live",
- "latest_market_retrieved_at": "2026-12-16T16:36:52Z",
- "market_count": 1801,
- "event_count": 128,
- "book_count": 106,
- "history_tickers": 60,
- "jump_count": 71,
- "sources": [],
+ "latest_market_retrieved_at": "2026-12-18T01:29:38Z",
+ "market_count": 3826,
+ "event_count": 195,
+ "book_count": 329,
+ "history_tickers": 72,
+ "jump_count": 88,
+ "sources": [
+  {
+   "file": "desk/data/markets.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+   "retrieved_at": "2026-12-17T18:24:52Z"
+  },
+  {
+   "file": "data/kalshi/markets_open.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIw9WI2QYQqN-atwESI0tYTkFTREFRMTAwVS0yNkRFQzE3SDExMDAtVDI1MTg5Ljk5&limit=200&status=open",
+   "retrieved_at": "2026-12-16T07:24:37Z"
+  },
+  {
+   "file": "data/kalshi/latest_snapshot.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+   "retrieved_at": "2026-12-18T00:31:22Z"
+  },
+  {
+   "file": "data/kalshi_series_map.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=50",
+   "retrieved_at": "2026-12-16T15:58:24Z"
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBAGAME.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgoIw4rFygYQgIUoEhtLWE5CQUdBTUUtMjVERUMzMERFVExBTC1MQUw&limit=200&series_ticker=KXNBAGAME&status=settled",
+   "retrieved_at": "2026-12-18T00:30:53Z"
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBASPREAD.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwIoL-O2AYQkK6ElQMSH0tYTkJBU1BSRUFELTI2Tk9WMjNTQVNTQUMtU0FTMzg&limit=200&series_ticker=KXNBASPREAD&status=settled",
+   "retrieved_at": "2026-12-18T00:31:03Z"
+  },
+  {
+   "file": "data/kalshi/settled_series_KXNBATOTAL.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgsIv-uD2AYQ-KrlbhIcS1hOQkFUT1RBTC0yNk5PVjIxTk9QU0FTLTI1MA&limit=200&series_ticker=KXNBATOTAL&status=settled",
+   "retrieved_at": "2026-12-18T00:31:13Z"
+  },
+  {
+   "file": "data/shadow_quotes.json",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+   "retrieved_at": "2026-12-16T15:58:56Z"
+  },
+  {
+   "file": "desk/data/series.json",
+   "url": "https://docs.kalshi.com/api-reference/market/get-market-candlesticks",
+   "retrieved_at": "2026-12-17T18:24:56Z"
+  }
+ ],
  "calls": [
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:19Z",
+   "retrieved_at": "2026-12-18T01:29:15Z",
    "sha256": "affb7c3a2053e75691a660010afdc6809904820508d7a716e8e7db0afe23a5e1"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:19Z",
-   "sha256": "9d06f713e07851278ab21bc325e4d2a41864cb5d42fff2f7336934bff22799d2"
+   "retrieved_at": "2026-12-18T01:29:16Z",
+   "sha256": "93269b328b75554eb1d83e5569c07a9a502c7cd2e2e66b40b5922f127c52f659"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBASPREAD&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:20Z",
-   "sha256": "0807c26ca5fd41623618462b3474454876e805cab9de2e86870b029537680fa7"
+   "retrieved_at": "2026-12-18T01:29:16Z",
+   "sha256": "754ced3b8504320945239b38558bcd3b3dc3002013cc5ca77c22dbfb5d119c36"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBASPREAD&status=open&limit=200&cursor=CgsIra2R2QYQqJDiDxIeS1hOQkFTUFJFQUQtMjZERUMxOEhPVU1FTS1NRU02",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:16Z",
+   "sha256": "3f475b45dcc7836a02e5f08de52c09133109762beb1acc2208262baebea26ee0"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBASPREAD&status=open&limit=200&cursor=CgsIpIiN2QYQ0NezZBIeS1hOQkFTUFJFQUQtMjZERUMxN0FUTERFTi1ERU42",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:17Z",
+   "sha256": "edb51dd8ed339a10ccf0ddb7dfb40b25099274e896ad93f9ce1e31bf96c8371d"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:20Z",
-   "sha256": "31475207a09b2afa9aec98d640612c17dd2ff53ef34e5c5fe0edc194d4cc9510"
+   "retrieved_at": "2026-12-18T01:29:17Z",
+   "sha256": "39b4d364bd0f500bab04df6f9aa1e380ff4bb4a130721b6c9b67ca671bf8b775"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=open&limit=200&cursor=CgwIrK2R2QYQuKTLpQISHEtYTkJBVE9UQUwtMjZERUMxOEhPVU1FTS0yMDE",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:18Z",
+   "sha256": "98f843e7a695afabf651c21e3228d51b929a03a328441f40465264f7369de8df"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:21Z",
-   "sha256": "5db3bf82ffac0b73160dbc24c95188adbf764f5bb71efe9fb69e6d008f39279e"
+   "retrieved_at": "2026-12-18T01:29:18Z",
+   "sha256": "2ebfcf00d2be53b7e2c7e8c0e7a9166ab54dfed78d412140cd51992eb4aaa074"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAREB&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:21Z",
-   "sha256": "227e6e9ad8e74213e3fed03fa0ab85d72f434bd5839b2df024ebef6aaae010cb"
+   "retrieved_at": "2026-12-18T01:29:18Z",
+   "sha256": "c9bc064f6d91731567d7f669f2841ba54a2b2311f3704084c5dc1a6e6d76c994"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAAST&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:22Z",
-   "sha256": "c50be345f4942f2aa2ea2730d0c248a6fa699832b3e6a80b2984212c1aeea4e4"
+   "retrieved_at": "2026-12-18T01:29:19Z",
+   "sha256": "ac159aae631169a5d1187fcc78736b1cb6a515d86afb84074298ccee1dc8836f"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBA3PT&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:23Z",
-   "sha256": "b8107efeeaffc3764ff0586cb5455495f7e7c1b34da17da35e9faab244960f11"
+   "retrieved_at": "2026-12-18T01:29:19Z",
+   "sha256": "77e9a034f6186abd4c11636e556c62e9fdb0b802a00426a4b37f15cb92d5b6c4"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPRA&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:23Z",
-   "sha256": "c770a698de5d8eaa37ab2c8784b894b5294f267496fcf7ab97402b8a4bd50751"
+   "retrieved_at": "2026-12-18T01:29:20Z",
+   "sha256": "1b8e95b72a5bde05d87dce3058aad5ad7bc9c7e3bb04774cf6ba13c51e912db0"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBATEAMTOTAL&status=open&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:24Z",
-   "sha256": "e2b28c64135c742f712b38c938506f70a7984314e366d9e064b92c7a54cf1885"
+   "retrieved_at": "2026-12-18T01:29:20Z",
+   "sha256": "a93848a0f2861de6bae8b13c8caf4a0739690dc4c5be6f72332205013a98262e"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=100",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBATEAMTOTAL&status=open&limit=200&cursor=CgsI05CR2QYQqLT5LRIjS1hOQkFURUFNVE9UQUwtMjZERUMxOE5ZS1dBUy1XQVMxMTk",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:25Z",
-   "sha256": "91094ef5c8ab57e83d5bcf6b922917bda751e965d82d82a6735fae9f9fab098d"
+   "retrieved_at": "2026-12-18T01:29:21Z",
+   "sha256": "1eeb5bc7a029a70cc0992fcdf7e1dc54f0dc9545041e6fe9e0f96b8ca429ff7e"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open&limit=100",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBATEAMTOTAL&status=open&limit=200&cursor=CgsIpIiN2QYQ6JTQUxIiS1hOQkFURUFNVE9UQUwtMjZERUMxN0FUTERFTi1BVEw5OA",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:25Z",
-   "sha256": "542ce8de02cd990264516a05887ce7610e8208e29a01b9877348ddbd6af22a49"
+   "retrieved_at": "2026-12-18T01:29:21Z",
+   "sha256": "4b7f1c6390fe3087656b8fdec256b0e96603057a86e4ab567d7001e31690c952"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open&limit=100",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=active&with_nested_markets=true&limit=200",
    "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:26Z",
-   "sha256": "e09e7603980f3133969d1057b163a5ce0fb65fe50737ca6411d8d71533b2c7df"
+   "status": 400,
+   "retrieved_at": "2026-12-18T01:29:21Z",
+   "sha256": "d738863cddba5ea4737e054b1692e1359a86ae1f1b68cf977817f1d93e8af4b4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&with_nested_markets=true&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:26Z",
-   "sha256": "fa646bd68fd444e1f5fcb5c173561eb4e07756de40a69239724d03c766fadc9f"
+   "retrieved_at": "2026-12-18T01:29:22Z",
+   "sha256": "1c3ab7d2d1966b37f33d3d2ddf31aa0ae8c139d791d047076bf6a8cde075eb13"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=unopened&with_nested_markets=true&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:26Z",
-   "sha256": "aa0f9e5fb74d7d9b804c2dd9bf37fdd75d9fbd6da1f834c9976ccc63c38505b5"
+   "retrieved_at": "2026-12-18T01:29:22Z",
+   "sha256": "911bfc23385421a80349ad4759bd64904153e23f752cc59140f20eb07c201e90"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=active&with_nested_markets=true&limit=200",
    "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:27Z",
-   "sha256": "50964f88e203129a0e1007754950e2379cb973a44b3ebe8ea77a3dc3de492704"
+   "status": 400,
+   "retrieved_at": "2026-12-18T01:29:22Z",
+   "sha256": "d738863cddba5ea4737e054b1692e1359a86ae1f1b68cf977817f1d93e8af4b4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open&with_nested_markets=true&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:27Z",
-   "sha256": "28abfd939c50985670ef448516a0d223e904e02b444082a9ba2fd21c8f6043f2"
+   "retrieved_at": "2026-12-18T01:29:22Z",
+   "sha256": "db55dc93691f501fb593da70f8b0d2df4d66053a3b84e6ae7de61662231f747e"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=unopened&with_nested_markets=true&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:27Z",
-   "sha256": "820d9dd524ae7f583b96c15da3e4baf572d2c9b90528b20f27a891b2cc27607b"
+   "retrieved_at": "2026-12-18T01:29:23Z",
+   "sha256": "911bfc23385421a80349ad4759bd64904153e23f752cc59140f20eb07c201e90"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=active&with_nested_markets=true&limit=200",
    "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:28Z",
-   "sha256": "2160ff87af232f9a284f62a0bec7c4f9873cb681c4fda285b1e3a987e9c2e205"
+   "status": 400,
+   "retrieved_at": "2026-12-18T01:29:23Z",
+   "sha256": "d738863cddba5ea4737e054b1692e1359a86ae1f1b68cf977817f1d93e8af4b4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open&with_nested_markets=true&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:28Z",
-   "sha256": "bc0e92a3207d128e7d930c849102816ec68a143928d5a2b4d385540c6e4a654a"
+   "retrieved_at": "2026-12-18T01:29:23Z",
+   "sha256": "723b3b2eb4b38cee9218e423204ce58df6c800753cae8be36d37c50b45283964"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=unopened&with_nested_markets=true&limit=200",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:28Z",
-   "sha256": "4e2ff33fe5e81b2421cd0d2edd6031f05bdb0de53871e3b86d46b04a5b76cc96"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:29Z",
-   "sha256": "1c6457a4a9a982afa38dc5d556795355f712e8b7e59b23f1aacdfd58850b6c84"
+   "retrieved_at": "2026-12-18T01:29:24Z",
+   "sha256": "911bfc23385421a80349ad4759bd64904153e23f752cc59140f20eb07c201e90"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:29Z",
-   "sha256": "b59d1cbca4a3fa204615ad05d3a576193dbc4b2ad39ac2693a3593f4c85c0123"
+   "retrieved_at": "2026-12-18T01:29:24Z",
+   "sha256": "37c8c46ad8af630ab089e56791a272e2fc927c0f76bf6d045f3f1fbcc441cf0f"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-CHA",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:29Z",
-   "sha256": "fff1b4fa3dbf77efd9c335a1479ff72e8998bec62fba1898d87e94308cc55e11"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-DET",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:30Z",
-   "sha256": "754c15c1e207ba8e3e355fa24f3e2dc638456b73db5cad89cc243556ad64c6a0"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-LAC",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:30Z",
-   "sha256": "48238f480fdc26582322b902f4a2c212e99dc0740f72c5e710a8c3805bc3f894"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NYK",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:30Z",
-   "sha256": "f36cc0d96c80b8668b48dac99ea9d76a96c4de29d9ee0226e8e518853c527707"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:30Z",
-   "sha256": "2c84b8cf398743367a3e6d943987dca48289344f786e75aad4e5c25d292928ca"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:31Z",
-   "sha256": "1ecd433970fe2bd35fc2411ee640e36ef6f2ec69dc79e7219b449ea7ae7f34e7"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:31Z",
-   "sha256": "c690fa02a66b0d91a9b9398ca6454c3535e3c63eb45fdffd575ee1e73a0b57fa"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-DAL",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:31Z",
-   "sha256": "3b2743637d5f3954f8123677e1a9163e22cbcb6a417689bfc045baac0bcec472"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-CHI",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:32Z",
-   "sha256": "030e2bb031a54dd9797bc12c8c17ea266bdc9c510f8de89927d1ead54c9df0a9"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:32Z",
-   "sha256": "3b9b1e3b892cf6b2a7a3ca906448d74ca0862f2cd93b9e0b22859ee894ebe173"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-MIL",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:32Z",
-   "sha256": "d6fae8cff52576d8ecfa2a56a491f99891b47a1c709cc79cbc1e0ff801d57553"
+   "retrieved_at": "2026-12-18T01:29:24Z",
+   "sha256": "18da02e0e4a450f2eb3ef8a77294b77f1bc75518e6050140ee326169a19aeb4e"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-BKN",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:33Z",
-   "sha256": "7b718c31ecffc59f760a97cf2a9bffab19a9c9d43697cb27ff3e9776581848b0"
+   "retrieved_at": "2026-12-18T01:29:25Z",
+   "sha256": "0d8ca195810e1f01056def8dfaacbffcd0e05ae4352e486acd52112b44155b50"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-PHX",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-DAL",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:33Z",
-   "sha256": "49f5e542253d73c777e8195b5aa8e3c578c127af6f1e811cb39e15bcfe767165"
+   "retrieved_at": "2026-12-18T01:29:25Z",
+   "sha256": "73c13ccf4c7410a7de346071ba1472bd321396b15cbb6b9c9c0a219fb4503683"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MIA",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:33Z",
-   "sha256": "3ef4a4b2feb043ae821f0fb61d5a35a752721afc0d9154ca6430ac9d1e8a8e6a"
+   "retrieved_at": "2026-12-18T01:29:25Z",
+   "sha256": "bbeddd3f59d71a60e339d2f9712974b5e4259cb5e5cae27224a15a17da8f5ad8"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ATL",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:34Z",
-   "sha256": "8e7b8b36b91e80b8a524e2fa2b31373d470d10d54341df7db3b014a8669bf6e9"
+   "retrieved_at": "2026-12-18T01:29:25Z",
+   "sha256": "eecf9f32082b49501a851da49f7c637e9d19f8da6ce3db6cd64021edeebb7324"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-DAL",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-CHA",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:34Z",
-   "sha256": "f7a4b5317970c07d44b9c3c5d2a14c5ccd856186b94696b09fdc6524cfa8f54f"
+   "retrieved_at": "2026-12-18T01:29:26Z",
+   "sha256": "2a56977ec9db14e2fdca37050693eee65108308ed29c0bd4eae843b0389aa5ee"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-LAC",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:26Z",
+   "sha256": "b7f6f8415fd968c7c79f755bdd40f895676dcd3dc863ec8c2aded642d8f342c2"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-LAL",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:34Z",
-   "sha256": "1dd4d2248536b44a54a6a9db715d4f84d904bed9e0aecc5c5bfe64906dc0ae79"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-HOU",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:35Z",
-   "sha256": "6cbb9b5567b046fc31ff47e8ec1ec1ed45b1c887559562b162e8df1e9c7cb6a6"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-OKC",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:35Z",
-   "sha256": "f8eb6958f6192e0ed1edc9e8691988616baf689059b2c971ec15c7a63c1b8b7a"
+   "retrieved_at": "2026-12-18T01:29:26Z",
+   "sha256": "5f60175525f6b27ec23c12a458fef6be066d4ea99fca10505125433d7d457301"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LALMIN-MIN",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:35Z",
-   "sha256": "cea006bc5d733fa64b2909a2f339065c6449f76e0e251b44db980de4f641467b"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:35Z",
-   "sha256": "600f1fb4dd6303602586aad0bb74508d889d51f34643ed379f173e4cdbc0d80c"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-PHI",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:36Z",
-   "sha256": "fa4dba9cbc97a2de6ce831f1bfbfe33bd49038b938cc0a68da413d2930b39c81"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18UTABOS-BOS",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:36Z",
-   "sha256": "c978ded02cd38e4efe4c767208db8cf6129f4c4c54fd4372247829b9d5fc35ea"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC21PHICHA-CHA",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:36Z",
-   "sha256": "25681987a6bd6ac26c1aba16a37c7e987ef69d51f185b55b3a52c38134d767a3"
+   "retrieved_at": "2026-12-18T01:29:26Z",
+   "sha256": "2e23d83786062214a42948b0683758f557f6819ced858c07e5b8d07126b31c23"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MEM",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:37Z",
-   "sha256": "1e031e77d3e9d69f03a410bd7ee6e94e5c666c7fc089eb4a5aa3243b9481842a"
+   "retrieved_at": "2026-12-18T01:29:27Z",
+   "sha256": "09ff70fdfced7f27e8a7b3ee57540e9744f3b76c60472dc0cb74cc561132f1e2"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18HOUMEM-MEM",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MIAMEM-MIA",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:37Z",
-   "sha256": "f2b43b6b13ec75a3686222d62cc35e0562f897bbb5bf74d5aa2ab2a9181a9dec"
+   "retrieved_at": "2026-12-18T01:29:27Z",
+   "sha256": "309115529b8d1f482e3880be081c8c8499b79af778d6b4fc6e5e685fa7584fb7"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-LAC",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-HOU",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:37Z",
-   "sha256": "16a4270b214f04310b989643a701bb1874205f09c9fbe657deb0d82190a9b359"
+   "retrieved_at": "2026-12-18T01:29:27Z",
+   "sha256": "dc64e25bccdb151333116baf394a5a67f958692f7412ef8170bd8ea03c3943fe"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18SACNOP-SAC",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16MILHOU-MIL",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:38Z",
-   "sha256": "86a339349d569b91a8e82e242319d41403a6c2c245e7de80eeb4f312f15f836e"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18HOUMEM-HOU",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:38Z",
-   "sha256": "f5c1b172ecfa7c882ae39024645271e04043e3c2bc25ba8d563c2fcc03883874"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-CHI",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:38Z",
-   "sha256": "3d4aa8b812f56c68c4f7df1716444a0feade3e9d2664d397cccc787f06bd1e35"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18ORLBKN-ORL",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:39Z",
-   "sha256": "94a87c957a7f63fc58b6015fe9ef6159a1ed08d5173c953f408dde1defd73437"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC20INDLAC-IND",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:39Z",
-   "sha256": "ac50597b813ea0842da9c3228a26e34897103f069b019ccabd7f17b42f279a6b"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18NYKWAS-NYK",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:39Z",
-   "sha256": "2b471e2b245e1091592e24eae0cdc1dd0dc461addbace55fc8c5f16d3776efe0"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CLEDET-DET",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:40Z",
-   "sha256": "66dbf77c0113e7875448280e664ca6eb26b65672f32eba1f84ce82daa9b21631"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LACMIA-LAC",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:40Z",
-   "sha256": "2d1bacccb7eaa12f931e5012caf4643d6d8c149cfd2bbbb62cd0d7c302fc81cf"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18SACNOP-NOP",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:40Z",
-   "sha256": "b48ff196818657b1fe623653c3761ca9434384df94aec572d5df2e59f81199f5"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18PHXMIL-PHX",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:40Z",
-   "sha256": "0046342492bb49b85d808205c629c4ac96ae5accb055185bbc57d9502b3896dc"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-GSW",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:41Z",
-   "sha256": "90eac98cb48f5b28ee46d60a21320a325f346b6978f1c572d92a98f0fcc0ae9c"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-SAS",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:41Z",
-   "sha256": "0591f2345dfe69ad2974fab754e4f06516536738696fb5201352ec44eaf7725c"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:41Z",
-   "sha256": "78bb50f483ce3b1e7b44c7a8883f9786c3683ea4e70d12de48b83968e6ae711a"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18ORLBKN-BKN",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:42Z",
-   "sha256": "3555b319fd0c55ee077b87cbd9907b54457737e7ec6f9d96a468fba64f7435cd"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CLEDET-CLE",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:42Z",
-   "sha256": "addb9d2cafc786e49916b49a6b4b308941e841455a33db78309844814ec54cc4"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-UTA",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:42Z",
-   "sha256": "7c1bc013868b635a33d17b2762428d6bfe263011dfac3188a63a388a2273f9d2"
-  },
-  {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19CHIDAL-CHI",
-   "method": "GET",
-   "status": 200,
-   "retrieved_at": "2026-12-16T16:36:43Z",
-   "sha256": "bcbaf4c107b513a65c66ab7baae901241494c4cada32fb6065078d63197e2d14"
+   "retrieved_at": "2026-12-18T01:29:27Z",
+   "sha256": "e8f49f3b08ca9ab29eb93166648ade7c48f5a2bda0210a874b8f4b7b531cff54"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NOP",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:43Z",
-   "sha256": "c28758a0012e41b8b811d2ce5427e425b0196999050bf7e90778a7e29ff98b23"
+   "retrieved_at": "2026-12-18T01:29:28Z",
+   "sha256": "1f41c3fa2f4a6e2570defc90bc086ca5b6e700d6eb865e003dbac323296d8422"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19ORLATL-ORL",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NYK",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:43Z",
-   "sha256": "4fb24b29f6aec1d8bb1eac899935ae33d5efd86ad9371eb7df5534c9aa3ffe68"
+   "retrieved_at": "2026-12-18T01:29:28Z",
+   "sha256": "ca9cd4075b79f23947eb2e95549a386d1d40c7f828c350f9ed3ff1b1da9fa099"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18UTABOS-UTA",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-DET",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:44Z",
-   "sha256": "8eee2973de0983e1d5dad2c42ee0b7d257c5cb5fc9e978e0d9be9df7fd29fad4"
+   "retrieved_at": "2026-12-18T01:29:28Z",
+   "sha256": "83cb7d28045c8c236e7c5fbfdddc515b6478061a912826ee0aa2da207288089c"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18PHXMIL-MIL",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-PHX",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:44Z",
-   "sha256": "0972258a442f75ad227e0d79aa53faecf47ab3fdcc2814f5adc54dd59f4a5486"
+   "retrieved_at": "2026-12-18T01:29:28Z",
+   "sha256": "9bc328e0c0d929274fbd2255a04940dfccf6a6170c1b9810f0a4852a0bcc44f4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-TOR",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:44Z",
-   "sha256": "4092c9cd1b7d1a299a62a9d701ff971e74b9f26b42d6dca19cf0f75e60192432"
+   "retrieved_at": "2026-12-18T01:29:29Z",
+   "sha256": "1edc5c91874799ab49f4a16a8682329081e2a7eef0850b80e48bcc74dc7eb33d"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18NYKWAS-WAS",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:45Z",
-   "sha256": "6b2115597f4c37da43e686610930123a155546c2e26a945677653c6eaaf62169"
+   "retrieved_at": "2026-12-18T01:29:29Z",
+   "sha256": "7de9f36888b5f738cdbd1258e10b3cb3ee725e858c3bdad26ccf927fd5eca2e8"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LACMIA-MIA",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:45Z",
-   "sha256": "04dc2b51f0d433498d644f57a2517a90bad62343a4e3268f26aced85c6de52f6"
+   "retrieved_at": "2026-12-18T01:29:29Z",
+   "sha256": "21d0d822ab86d890aa6d3001e32ddd242ace5180202b650c97768084ef2f94e7"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-CHA",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:45Z",
-   "sha256": "1de1708205ed8b5e6f28b820c85b2b3a8dd73101ad31f129778a7fec64cd2a74"
+   "retrieved_at": "2026-12-18T01:29:29Z",
+   "sha256": "808842c39ac3f3dd3c81b3a98d329066bff794cd7e92907b1195473c140299a8"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-SAC/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-CHI",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:46Z",
-   "sha256": "918a2aca0f6ea1eb75836c844eabdd5df76c45c63aca66dcef5e0131f91cab0f"
+   "retrieved_at": "2026-12-18T01:29:30Z",
+   "sha256": "3ba0817d551d67e6cfabd5498d061dd58e2cb23a43e47ac03e7aaf226138cfc4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SACOKC-OKC/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-UTA",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:46Z",
-   "sha256": "e41880ad2cad0bf32deac6495351d86d4c638d1f808c22cfe6df56c70e435dcf"
+   "retrieved_at": "2026-12-18T01:29:30Z",
+   "sha256": "4ea6b737c229a531019daa758e49ed4d3287c2e0184338f504c13f881a32d71c"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-SAS/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:46Z",
-   "sha256": "e96a78c8995ea0cedc6b4877384a3556fea0194b7924314a051601ffa27f4b04"
+   "retrieved_at": "2026-12-18T01:29:30Z",
+   "sha256": "a85efd5b73785a08535adaac791b474e8e0456cbc624025392e140cf1e6a4e0f"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-BOS/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:47Z",
-   "sha256": "fdc3650ac7ad4c7dea848e4181c615a213ef2867a43645e647d37552514c355e"
+   "retrieved_at": "2026-12-18T01:29:30Z",
+   "sha256": "f57c5c54651db3f3b8ec440f3bd1102afd19196b967e5e4a0962e730acd46d14"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16SASTOR-TOR/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-MIN/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:47Z",
-   "sha256": "9d31b586fd8dd333ccdc9ee78b1235343aa475d4247bb2a79787a76f64837d0d"
+   "retrieved_at": "2026-12-18T01:29:31Z",
+   "sha256": "5179e81ba841d455e8ad486b0eb86449c2df4462b29ccad0b7254765b0851e61"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16WASBOS-WAS/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LALMIN-LAL/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:47Z",
-   "sha256": "afc02b813828240b58811baaefca1916cd387f1527f3b27a70ea8578f46d0b6d"
+   "retrieved_at": "2026-12-18T01:29:31Z",
+   "sha256": "b959598100e375f8149e96ce4eeb12ed268389ebdfbb148635290f5da555f3d4"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-GSW/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-TOR/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:47Z",
-   "sha256": "4b69a5c28ac69c2d080e8de517400e1b705e1238c11b7eb7f36ed501ce60dc8d"
+   "retrieved_at": "2026-12-18T01:29:31Z",
+   "sha256": "701e0a79ccecc96ab354fcdd1fdd4e5f09eeefb7ffbfa4bb7e96288ecc8b5315"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16GSWIND-IND/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18GSWTOR-GSW/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:48Z",
-   "sha256": "0cc17a86b3df3da91e08925a555e53dcbc3477e6968469a09fcf8767ca56475e"
+   "retrieved_at": "2026-12-18T01:29:31Z",
+   "sha256": "5bff5770f865ffbfc3ec70b040ee2d7c379d31651dcef522f4799f9c2947d7ca"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-ORL/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-SAS/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:48Z",
-   "sha256": "0e29de85215a25a0e7dd53ff694ca16449f2da6850338bfbcba5c8f7836753dd"
+   "retrieved_at": "2026-12-18T01:29:32Z",
+   "sha256": "7d104b47b3462c513900bc24b7b2c7bab77581c73c2aaee7ea2056b043281213"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16CLEORL-CLE/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-OKC/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:48Z",
-   "sha256": "994f787058085ea1085aa4a86e267b22bf11069a0dbe9bffe3930b75fd30a457"
+   "retrieved_at": "2026-12-18T01:29:33Z",
+   "sha256": "c789c8e4f20dbae87064efbff45a8fc465b1c405ba703cfec71f1dca733f0a15"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-CHA/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CHISAS-CHI/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:49Z",
-   "sha256": "8efa367561b523cda909b8340784380e897de4215dc94af0e43bb7744b7b56e4"
+   "retrieved_at": "2026-12-18T01:29:33Z",
+   "sha256": "cdc0f18ad3e60bdcd353aee70b7bc069769ad7b3cacb29ba58af139a0429899e"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16PHXDET-DET/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LACMIA-LAC/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:49Z",
-   "sha256": "0f2a0be3a6ed57d76162d6d4724e051d53b132ca3a53232276afb5b12f6db846"
+   "retrieved_at": "2026-12-18T01:29:33Z",
+   "sha256": "8f0abddbf0e9291aac6de0dcc11163785f1e26cb236d01d6c32f6e0969c01f39"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16LACCHA-LAC/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18UTABOS-BOS/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:49Z",
-   "sha256": "28650d2bd87bf5e8a7bed777f71d7ab35bcd4b04af5f41b1d7d519cc55f399ff"
+   "retrieved_at": "2026-12-18T01:29:34Z",
+   "sha256": "79f705effacdaef7e58ba93a5c51a6a2fbf8860dd073f06439a32d5a0e8842b9"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16NYKNOP-NYK/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18OKCCHA-CHA/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:50Z",
-   "sha256": "f487a298629e57616996cc88329cd7007bb73171f68d611fe937cff26282e4cc"
+   "retrieved_at": "2026-12-18T01:29:34Z",
+   "sha256": "315832d780daf3dc8545c55dad20a8678207326825f2cf867e246414bb086318"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-LAL/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18LACMIA-MIA/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:50Z",
-   "sha256": "0acd380ebbc6d04cf3417d85391be3133ede999c91704a1c4b6e0f4679862863"
+   "retrieved_at": "2026-12-18T01:29:34Z",
+   "sha256": "555766fc671b8b57aca97caecefccd06e3b705abf34bf0c22e29c9b9ef54a385"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19LALDEN-DEN/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18SACNOP-SAC/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:50Z",
-   "sha256": "6bfbd8fd769a7009179e442d4afae41b04dcbb9dbdea4758608d6bb557c34d97"
+   "retrieved_at": "2026-12-18T01:29:34Z",
+   "sha256": "ac762d7a055e9f817484219ab85e748a3992e5c39c1a45107fa4508305f93805"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-POR/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18HOUMEM-MEM/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:51Z",
-   "sha256": "e1e6722305deeeb158487b2805ea31f897beed410ed56e74d636f9999714a077"
+   "retrieved_at": "2026-12-18T01:29:35Z",
+   "sha256": "8588a1b8e3cb2b382a7679d3b593ae3c54bc1f698ddbda9fcbc86ad9ef230f37"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16DALBKN-DAL/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18PHXMIL-PHX/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:51Z",
-   "sha256": "dfb68825c8c87ccad635d7b36f1af8c920f31e56a93c5aeb8a5c3d67d9812ddf"
+   "retrieved_at": "2026-12-18T01:29:35Z",
+   "sha256": "12731d463bfc15c586a4a2d4bdc984a429a608646f4ef692b926876c5114f607"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC16UTACHI-CHI/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18HOUMEM-HOU/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:51Z",
-   "sha256": "9571bfc7e5a33736b14db76f56c067f9f8163cad9dfcc83cb78e8cf4ca7d33e0"
+   "retrieved_at": "2026-12-18T01:29:35Z",
+   "sha256": "c92cc75294aff10e3cf6130f947c3b21ba2d9e7bdd64e8f659d5b0fc812eb461"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC19PORCHA-CHA/orderbook?depth=10",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18UTABOS-UTA/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:52Z",
-   "sha256": "06e18386d1e6bf8d45fbfe5ff8f55dfd522bbbdbadb5fd82d69a118570d66615"
+   "retrieved_at": "2026-12-18T01:29:35Z",
+   "sha256": "d516302e4d5babfc7232bda690ccc6ca6907ad682c493c77cdfca6f7383522ef"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16SACOKC-SAC/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18CLEDET-DET/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:52Z",
-   "sha256": "acade1e7892690ed70df41972ac3dec45272f8c014a574f6caef1d74fe028343"
+   "retrieved_at": "2026-12-18T01:29:36Z",
+   "sha256": "d3b3db29340420e65402570fe8205889360c75e76827a9fffa8e3c21058592b3"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16SACOKC-OKC/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18ORLBKN-ORL/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:52Z",
-   "sha256": "02ee4ace0f107034fa001834afdddea9fe5607485c6f7f45a9372a7f5e25c396"
+   "retrieved_at": "2026-12-18T01:29:36Z",
+   "sha256": "85077b6509fb8e78d676030f41403453586e4d96b917d1c8ad7df25c37205329"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16SASTOR-SAS/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18NYKWAS-NYK/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:53Z",
-   "sha256": "dd8e2f45766a0661c4c1bd2626694c66ecb62749fd60e5c4a451de00a8d66c01"
+   "retrieved_at": "2026-12-18T01:29:36Z",
+   "sha256": "28bfccd16e63e8a7ec79e4a1a251e1589be4339abe7625a4c85636b8df0a8be1"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16WASBOS-BOS/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC18SACNOP-NOP/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:53Z",
-   "sha256": "eec360f183faeaff1a042acd8d48dbd4108b8260d0588024b00590f3ce4ec8bb"
+   "retrieved_at": "2026-12-18T01:29:36Z",
+   "sha256": "ce84e23922dc1e743f7d4eae59be47669a4498655aa81e80e19c17339c08d041"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16SASTOR-TOR/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17PORIND-IND21/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:54Z",
-   "sha256": "d42c159dd933e9064ee3351332e6e11754182b9a66ffb31276bb211764533304"
+   "retrieved_at": "2026-12-18T01:29:37Z",
+   "sha256": "249122a0d8c8c7b56b7d6a5f3b7b6fe3a64ab528dd0c88b8af6dd54f72e70652"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16WASBOS-WAS/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17DALPHI-DAL15/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:54Z",
-   "sha256": "a85a727ee7fb41d250a69640ea43d14d7b905739984c5ef8b73bd0ffa0754517"
+   "retrieved_at": "2026-12-18T01:29:37Z",
+   "sha256": "e15a65661f8e34a45429805ffee574d40f9c4afbc98f57b9d505f6ef66e84be7"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16GSWIND-GSW/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17PORIND-IND19/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:55Z",
-   "sha256": "8454f19a2e4889ebeb19762acb592ed29ecce6ce6f9bf3186eb0ee9315ae9957"
+   "retrieved_at": "2026-12-18T01:29:37Z",
+   "sha256": "3f559d61115e11a917490e295b78d679fb14f39769e110ca6c5df52077cc4e9f"
   },
   {
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC16GSWIND-IND/candlesticks?start_ts=1797417412&end_ts=1797439012&period_interval=1",
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17DALPHI-PHI26/orderbook?depth=10",
    "method": "GET",
    "status": 200,
-   "retrieved_at": "2026-12-16T16:36:55Z",
-   "sha256": "ccd2a726decdc8eb562c5429cdfa71d1dded30b59a7cf92684d7d0497257380e"
+   "retrieved_at": "2026-12-18T01:29:37Z",
+   "sha256": "525d4037197808fe8b2f361c951e0b4279dd2002a5764cf74addf207e91d6afc"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17DALPHI-PHI22/orderbook?depth=10",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:38Z",
+   "sha256": "15a47ab407f5539e1bd30d1ec0db553a253e65bda133516f70973e47ddc28ae9"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17DALPHI-DAL17/orderbook?depth=10",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:38Z",
+   "sha256": "de264add2c1ca95c581761ba4e19821cceceb74b70baecadf96c03b2d1666c90"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17DALPHI-DAL11/orderbook?depth=10",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:38Z",
+   "sha256": "a40e90d0de4eb8dc5f42dd5689c06e671caae6126b5a3ab5ed519895a90a2941"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXNBASPREAD-26DEC17DALPHI-PHI32/orderbook?depth=10",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:38Z",
+   "sha256": "9a191ca810190c3d606232542e030a0bf08e398ec3b047790c5a54de8d977fd7"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18LALMIN-MIN/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:39Z",
+   "sha256": "e60f6d18fb1fa402e6e08d96325210bab58595095a50139ffb1d204e38907e58"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18LALMIN-LAL/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:39Z",
+   "sha256": "6f2bb546b7b9d61a3e86bef045e82824543f2c885afac5ca076639ecc4d699ab"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18GSWTOR-TOR/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:39Z",
+   "sha256": "b2e61b830538b3572f41aa418bf671b2d2685e822b9a0167cda205d022376677"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18GSWTOR-GSW/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:40Z",
+   "sha256": "239b963fc017b011856accc5a4486905f1bb90feb2e66e492b2a85330e5473f0"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18CHISAS-SAS/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:40Z",
+   "sha256": "ab76d2817399a66a9032e143fbce8f24b4c52397d2234d02fa8892356fbb50db"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18OKCCHA-OKC/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:40Z",
+   "sha256": "f4ccff0969d0fa6793980b1e543f5f0a18cf2fc47f4c72c2e28928ca2f97e99d"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18CHISAS-CHI/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:41Z",
+   "sha256": "ed7beeaf96989de4f42f33a86d955d0548d4f3fad69cebfb801fd10dd2467103"
+  },
+  {
+   "url": "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNBAGAME/markets/KXNBAGAME-26DEC18LACMIA-LAC/candlesticks?start_ts=1797535779&end_ts=1797557379&period_interval=1",
+   "method": "GET",
+   "status": 200,
+   "retrieved_at": "2026-12-18T01:29:41Z",
+   "sha256": "e13c780e94e6fc7a98486a9f5437542e0b6cdd95b2e5197ee3aff6599d796971"
   }
  ],
  "order_route_probe": [
@@ -736,14 +663,14 @@
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
    "method": "POST",
    "status": 401,
-   "retrieved_at": "2026-12-16T16:36:56Z",
+   "retrieved_at": "2026-12-18T01:29:43Z",
    "sha256": "293c77c80bc4d584c7d51f899e62dcacc438607595a175a76608b86420300449"
   },
   {
    "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders",
    "method": "POST",
    "status": 410,
-   "retrieved_at": "2026-12-16T16:36:56Z",
+   "retrieved_at": "2026-12-18T01:29:43Z",
    "sha256": "2dab0f75350114aeb54695157407b2f6f9febf9a2be267fac394564392d9c99d"
   }
  ]
