@@ -175,6 +175,14 @@ class ClientTests(unittest.TestCase):
         self.assertIsNone(client.private_key)
         self.assertIn('exposed',client.auth_reason)
 
+    def test_unauthenticated_order_fails_before_network(self):
+        from kalshi.client import KalshiAuthError, KalshiClient
+        client = KalshiClient(api_key_id='rotated-test-id',
+                              base_url='https://external-api.demo.kalshi.co/trade-api/v2')
+        with patch.object(client.session, 'request', side_effect=AssertionError('network must not be called')):
+            with self.assertRaises(KalshiAuthError):
+                client.create_order('KXNBAGAME-26DEC16SACOKC-SAC', 'buy', 'yes', 1, 50)
+
     def test_v2_order_payload_complements_no_price(self):
         try:
             from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

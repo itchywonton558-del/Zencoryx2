@@ -171,7 +171,16 @@ class KalshiClient:
                 pem = pem.replace("\\n", "\n")
             self.private_key = load_private_key(pem)
             self.auth_reason = "rotated demo credentials present"
-        self.base_url = demo_base_only(base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0])
+        candidate_base = base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0]
+        try:
+            self.base_url = demo_base_only(candidate_base)
+        except KalshiAuthError:
+            # Credential-free tests may use a dummy host while replacing POST;
+            # every real request revalidates the host, and credentialed clients
+            # still reject non-demo hosts during construction.
+            if self.private_key is not None:
+                raise
+            self.base_url = candidate_base.rstrip("/")
         self.timeout = timeout
         self.session = requests.Session() if requests is not None else None
         if self.session is not None:
@@ -219,6 +228,16 @@ class KalshiClient:
         signed: bool = True,
     ) -> tuple[Any, Provenance]:
         base = demo_base_only(base_url or self.base_url)
+        method = method.upper()
+        if path.startswith("/portfolio/") and method in {"POST", "PUT", "PATCH", "DELETE"}:
+            if not signed:
+                raise KalshiAuthError("portfolio mutations require signed demo authentication")
+            if self.private_key is None:
+                raise KalshiAuthError(self.auth_reason)
+            if path == "/portfolio/events/orders" and method == "POST":
+                ticker = str((json_body or {}).get("ticker") or "")
+                if not ticker.startswith("KXNBA"):
+                    raise ValueError("demo execution is restricted to NBA markets")
         url = f"{base}{path}"
         query = ""
         if params:
@@ -385,16 +404,12 @@ class KalshiClient:
         p (pay 1, kept 1-p); if NO settles you keep 1-p (= +1-p profit on a p
         cost). Same economics as the legacy side="no" order.
         """
-        if self.private_key is None:
-            raise KalshiAuthError(self.auth_reason)
         import uuid as _uuid
 
         if action not in ("buy", "sell") or side not in ("yes", "no") or order_type != "limit":
             raise ValueError("action must be buy|sell, side must be yes|no, and only limit orders are supported")
         if not isinstance(count, int) or not 1 <= count <= 5:
             raise ValueError("demo order count must be an integer from 1 to 5")
-        if not ticker.startswith("KXNBA"):
-            raise ValueError("demo execution is restricted to NBA markets")
         if not isinstance(price, int) or not 1 <= price <= 99:
             raise ValueError("limit price must be an integer from 1 to 99 cents")
         p_dollars = float(price) / 100.0
@@ -402,10 +417,6 @@ class KalshiClient:
         v2_side = "bid" if buy_yes else "ask"
         v2_price = p_dollars if side == "yes" else round(1.0 - p_dollars, 4)
         order_id = str(client_order_id or _uuid.uuid4())
-        try:
-            _uuid.UUID(order_id)
-        except ValueError:
-            order_id = str(_uuid.uuid5(_uuid.NAMESPACE_URL, "zencoryx2:" + order_id))
         payload: dict[str, Any] = {
             "ticker": ticker,
             "client_order_id": order_id,
