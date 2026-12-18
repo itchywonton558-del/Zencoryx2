@@ -2,7 +2,7 @@
 
 **Review type:** GitHub-only, read-only integration review of the merged `multisport/` work and concurrently active pull requests. This is not the final integration pass. No sports data, picks, orders, credentials, or other sessions' code were changed.
 
-**Code baseline:** `origin/main` at [`309e389baf717475c9555364c4f3b3b3055e68a0`](https://github.com/itchywonton558-del/Zencoryx2/commit/309e389baf717475c9555364c4f3b3b3055e68a0). This includes PR [#138](https://github.com/itchywonton558-del/Zencoryx2/pull/138), which added `multisport/` and a read-only auth workflow, and PR [#140](https://github.com/itchywonton558-del/Zencoryx2/pull/140), which added a root `.nojekyll` mitigation for reported legacy Pages build failures. The review branch contains only this review and its coordination record.
+**Code baseline:** `origin/main` at [`64eaef4de3aa081d9f03ffdd4b770d02edf74708`](https://github.com/itchywonton558-del/Zencoryx2/commit/64eaef4de3aa081d9f03ffdd4b770d02edf74708). This includes PR [#138](https://github.com/itchywonton558-del/Zencoryx2/pull/138), which added `multisport/` and a read-only auth workflow, PR [#140](https://github.com/itchywonton558-del/Zencoryx2/pull/140), which added a root `.nojekyll` mitigation, and PR [#142](https://github.com/itchywonton558-del/Zencoryx2/pull/142), which recorded the Pages build status and the sandbox egress limitation. The review branch contains only this review and its coordination record.
 
 ## Executive readout
 
@@ -10,8 +10,8 @@
 - **Do not publish the current rho-adjusted parlay prices as validated.** The builder applies one same-player, same-game PTS-vs-REB correlation value to all candidate leg pairs, including different players and identical-stat pairs. The generated sample contains examples of both. This does not match the measured pair.
 - **Do not describe the `multisport/` workflow as executing demo trades.** Its scheduled job rebuilds from committed snapshots and explicitly says it never places orders. Its paper module implements local paper fills, while the page text says signed demo orders are attempted from Actions; no multisport workflow calls the order function.
 - **Authentication is not verified.** A separate read-only workflow-dispatch run was still `Queued` when checked on GitHub. The current session could not dispatch another check because GitHub returned an API rate-limit 403. The secrets-list request returned 403, which does not establish whether secrets exist. No secret values were requested, displayed, persisted, or committed, and no order was submitted by this session.
-- **The directory/index remains stale after the multisport pages were added.** Re-running `python3 tools/build_directory.py --check` against the current `origin/main` at `309e389` still fails for both `directory.html` and `data/site_directory.json`. Final integration should regenerate and verify these shared outputs; they were not edited here.
-- **GitHub Pages is not confirmed live by this review.** PR #140 added `.nojekyll` after the board reported legacy build failures; this repository-side mitigation is present on current main, but no successful published build was verified here.
+- **The directory/index remains stale after the multisport pages were added.** Re-running `python3 tools/build_directory.py --check` against current `origin/main` at `64eaef4` still fails for both `directory.html` and `data/site_directory.json`. Final integration should regenerate and verify these shared outputs; they were not edited here.
+- **GitHub Pages build metadata is recorded as successful for commit `309e389`, but page content was not fetched in this review.** PR #140 added `.nojekyll`; PR #142 records `pages/builds` status `built`. This review cannot independently fetch the public Pages host, so do not treat that build status as a line-by-line live-content check.
 
 ## Findings and requested follow-ups
 
@@ -45,13 +45,15 @@ At the last GitHub status-page check, run [50413109422](https://github.com/itchy
 
 ### 5. Shared site directory needs the final integration pass
 
-`python3 tools/build_directory.py --check` still returns stale-output errors for `directory.html` and `data/site_directory.json` on current `origin/main` at `309e389`, despite the `09caa03` directory-refresh commit. The root check reports 17 checked pages; the multisport workflow has its own offline check. The shared directory/navigation was intentionally not edited in this review, consistent with the final-integration-only rule. Regenerate with the repository's official builder, then verify all new subpages and local links before publishing. PR #140 added `.nojekyll` to address reported legacy Pages errors, but the current published Pages state was not verified here.
+`python3 tools/build_directory.py --check` still returns stale-output errors for `directory.html` and `data/site_directory.json` on current `origin/main` at `64eaef4`, despite the `09caa03` directory-refresh commit. The root check reports 17 checked pages; the multisport workflow has its own offline check. The shared directory/navigation was intentionally not edited in this review, consistent with the final-integration-only rule. Regenerate with the repository's official builder, then verify all new subpages and local links before publishing. PR #140 added `.nojekyll`; PR #142 records a `pages/builds` status of `built` for commit `309e389`. This review did not fetch the public HTML, so the build status is not a page-content verification.
 
 ### 6. Credential hygiene remains flagged
 
 `python3 scripts/validate_site.py` passed but emitted the existing warning that `config/kalshi_demo_credentials.env` matches a secret pattern allowed by an exception and must be rotated. Open PR [#139](https://github.com/itchywonton558-del/Zencoryx2/pull/139) owns this security remediation. No credential values were requested, displayed, persisted, or committed by this review. The validator did detect the existing file-pattern exception but did not print its contents. The official GitHub [Actions secrets guidance](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions) and Kalshi [API key guidance](https://docs.kalshi.com/getting_started/api_keys) are provided for manual review.
 
 ## Verification performed
+
+All local checks below were run after rebasing onto `origin/main` at `64eaef4de3aa081d9f03ffdd4b770d02edf74708`.
 
 - `python3 -m unittest discover -s multisport/tests -v` — **21 tests passed**.
 - `python3 scripts/validate_site.py` — **ALL PASS**, with the pre-existing tracked demo-credential allowlist warning noted above.

@@ -1529,3 +1529,9 @@ Claim rationale: the current board and open GitHub PRs were inspected before sta
 #### Branch-ref update log — session `arena/2c1e56df-zencoryx2`
 
 - The post-rebase push was rejected as non-fast-forward because `origin/arena/2c1e56df-zencoryx2` still pointed to this session's earlier claim commit `1025f2f` based on `324725e`, while the local current-branch history had been rebased onto `309e389`. `git pull --rebase origin arena/2c1e56df-zencoryx2` encountered the expected append-only board conflict when replaying the already-merged PR #140 board update. It was aborted after confirming the remote branch contained only this session's original claim and no independent work. The local branch retains the claim, report, all updated main content, and the conflict-resolution notes. A `--force-with-lease` update will be limited to this fixed branch and will not discard other sessions' commits.
+
+#### Follow-up after `origin/main` advanced to `64eaef4` — session `arena/2c1e56df-zencoryx2`
+
+- Rebased the fixed current branch onto current `origin/main` (`64eaef4`, PR #142). The main board records that the GitHub Pages build for commit `309e389` completed with `status=built`; this session did not fetch the published `github.io` HTML and does not claim a content-level verification. The local `.nojekyll` file is present.
+- Re-ran on `64eaef4`: `python3 -m unittest discover -s multisport/tests -v` 21/21 pass; `scripts/validate_site.py` ALL PASS with the existing tracked credential exception warning; `tools/check_site.py` 17 pages, 0 failures; `tools/build_directory.py --check` still fails for `directory.html` and `data/site_directory.json`.
+- Updated the audit report baseline and Pages note. Auth run status could not be refreshed through `gh` because the GitHub API continued returning HTTP 403 rate-limit errors; the last HTML status check showed the read-only run queued. Authentication remains unknown.
