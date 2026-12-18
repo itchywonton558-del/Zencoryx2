@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Q1 • NBA quote monitor</title>
+<style>body{margin:5vw auto;padding:0 4%;max-width:960px;background:#101924;color:#e4ecfa;font:16px system-ui}small,a{color:#67ddca}select,td,th{padding:10px;background:#1b293a;color:inherit;border:0}svg{width:100%;background:#142132;margin-top:20px}table{width:100%;text-align:left}div{overflow:auto}</style>
+<small>Q1 / NBA • ARCHIVED DEMO QUOTES</small><h1>Price & depth</h1>
+<select id=market aria-label=Contract></select> <select id=spanChoice aria-label=Window><option value=60>60 seconds</option><option value=300>5 minutes</option><option value=3600 selected>1 hour</option></select>
+<svg viewBox='0 0 840 330' id=chart></svg><p id=depth></p>
+<h2>Paper outcomes</h2><p>One unit per side · net cents after assumed costs · blank = unpriced, not zero</p><div><table><thead><tr><th>Contract</th><th>Signal UTC</th><th>Jump ¢</th><th>Trend ¢</th><th>Fade ¢</th><th>Source</th></tr></thead><tbody id=results></tbody></table></div>
+<h2>Flagged for Review</h2><p id=flags></p><a id=source>Kalshi demo market endpoint</a>
+<script>
+const data=DATA_HERE, utc=t=>new Date(t*1000).toISOString().slice(11,19);
+source.href=data.source;
+flags.textContent=`${data.errors.length} collection errors. ${data.rows.length} observations. ${data.trades.length} signals. No verified catalysts or actual fills. Times are receipt times.`;
+for(const t of data.trades){const tr=results.insertRow();for(const v of [t.ticker,utc(t.signal),t.jump,t.trend,t.fade])tr.insertCell().textContent=v??'';tr.insertCell().append(source.cloneNode(true))}
+for(const k of new Set(data.rows.map(q=>q.ticker)))market.add(new Option(k,k));
+function draw(){let rows=data.rows.filter(q=>q.ticker===market.value),last=rows.at(-1);if(!last)return;
+rows=rows.filter(q=>last.t-q.t<=+spanChoice.value);const first=rows[0],x=q=>60+720*(q.t-first.t)/(last.t-first.t||1),y=p=>270-2.4*p;
+chart.innerHTML=[0,25,50,75,100].map(p=>`<path d="M60 ${y(p)}h720" stroke="#314257"/><text x="8" y="${y(p)+5}" fill="white">${p}¢</text>`).join('')+`<text x="60" y="306" fill="white">${utc(first.t)} UTC</text><text x="670" y="306" fill="white">${utc(last.t)} UTC</text>`;
+for(const [key,c] of [['bid','#67ddca'],['ask','#ffb35c']])rows.forEach((q,i)=>{let prev=rows[i-1];if(prev&&q.t-prev.t<=25)chart.innerHTML+=`<path d="M${x(prev)} ${y(prev[key])} L${x(q)} ${y(q[key])}" stroke="${c}" stroke-width="2"/>`;chart.innerHTML+=`<circle cx="${x(q)}" cy="${y(q[key])}" r="4" fill="${c}"><title>${utc(q.t)} ${key} ${q[key]}¢ × ${q[key+'Size']}</title></circle>`});
+depth.textContent=`${new Date(last.t*1000).toISOString()} · Bid (mint) ${last.bid}¢ × ${last.bidSize} · Ask (orange) ${last.ask}¢ × ${last.askSize}`}
+market.onchange=spanChoice.onchange=draw;draw();</script>
