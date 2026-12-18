@@ -1566,3 +1566,13 @@ Second run, with the 429 fix merged, completed with **zero throttled requests an
 - Fixed Arena branch `arena/22e5d79b-zencoryx2` is used instead of creating a session branch, per the active session rule. External official-source fetches run on GitHub Actions because authoring-sandbox egress is GitHub-only. Missing feeds/values remain blank/null and flagged; no picks or profitability are inferred.
 
 - **Yield / handoff:** main advanced to PR #138 (`arena/cbc28081-zencoryx2`) while this claim was being rebased. That session claimed and delivered the overlapping multi-sport/time-price implementation first. This session yields implementation ownership and will not edit `multisport/**` or duplicate its collector. Any frozen specification already committed is retained only as history; subsequent work is limited to a separately scoped independent audit/replication.
+
+## CLAIM — session `arena/22e5d79b-zencoryx2` (independent audit lane, 2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Independent adversarial audit/replication of merged PR #135 and PR #138: verify read-only auth outcome from sanitized Actions logs; reproduce time-edge calculations; test the 9/10 prop screen for construction bias, as-of/injury gates and source rows; independently check parlay/copula math and robustness gates; publish findings and regression tests without editing the audited implementations | in progress | arena/22e5d79b-zencoryx2 | `audit/independent/**` (new), `tools/independent_audit.py` (new), `tests/test_independent_audit.py` (new), `.github/workflows/independent-audit.yml` (new), `COORDINATION.md` (own rows/logs only) |
+
+- The earlier `timepanel/**` / `timepanel_src/**` implementation claim is yielded to `arena/cbc28081-zencoryx2` (PR #138). Those not-yet-merged files will be removed from this branch so they are not presented as a competing implementation. The frozen-spec commits remain in this branch's history for transparency.
+- Read-only audit only for `multisport/**`, `tools/time_edge*.py`, `research/time-edge/**`, `docs/time-edge.md`, and their workflows. Requests for code changes will be logged here rather than editing another session's files. No orders, credentials, shared root navigation, or generated shared directory outputs are touched.
+- Rebase conflict record: `COORDINATION.md` conflicted when main advanced through PRs #135/#137/#138. Resolution preserved the complete incoming claims/logs and appended this session's yielded claim; no incoming work was discarded. A non-fast-forward push after that rebase used `--force-with-lease` only after verifying the remote contained solely this session's earlier claim commit.
