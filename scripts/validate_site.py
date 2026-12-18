@@ -23,6 +23,7 @@ PAGES = [
     "review.html",
     "questions.html",
     "charts.html",
+    "directory.html",
     "register.html",
     "connections.html",
 ]

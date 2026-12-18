@@ -1,0 +1,104 @@
+name: Site directory
+
+# Keeps directory.html + data/site_directory.json honest:
+#   * verify — on every PR/push that touches pages or the generator: rebuild
+#     and fail on drift, run the regression test, run the site link checks.
+#   * refresh — on push to main only: if a page changed without a rebuild,
+#     bot-commit the regenerated directory (same pattern as origination.yml).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "tools/build_directory.py"
+      - "tests/test_site_directory.py"
+      - "data/site_directory.json"
+      - "directory.html"
+      - "tools/check_site.py"
+      - "scripts/validate_site.py"
+      - ".github/workflows/directory.yml"
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "tools/build_directory.py"
+      - "tests/test_site_directory.py"
+      - "data/site_directory.json"
+      - "directory.html"
+      - "tools/check_site.py"
+      - "scripts/validate_site.py"
+      - ".github/workflows/directory.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: directory-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Drift check — directory must match a rebuild
+        run: python3 tools/build_directory.py --check
+
+      - name: Regression tests (site directory)
+        run: python3 -m unittest tests.test_site_directory -v
+
+      - name: Site validators (directory registered)
+        run: |
+          python3 tools/check_site.py
+          python3 scripts/validate_site.py
+
+  refresh:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rebuild directory and commit drift on main
+        run: |
+          set -euo pipefail
+          python3 tools/build_directory.py
+          if git diff --quiet -- directory.html data/site_directory.json; then
+            echo "directory already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add directory.html data/site_directory.json
+          git commit -q -m "chore(directory): rebuild site directory $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          pushed=false
+          for i in 1 2 3 4 5 6; do
+            if git pull -q --rebase --autostash origin main > /tmp/pull.log 2>&1 \
+              && git push -q origin HEAD:main > /tmp/push.log 2>&1; then
+              pushed=true
+              break
+            fi
+            echo "push attempt $i failed; rebasing and retrying"
+            sleep $((i * 3))
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "::error::failed to push directory rebuild after retries"
+            cat /tmp/pull.log 2>/dev/null || true
+            cat /tmp/push.log 2>/dev/null || true
+            exit 1
+          fi
+          echo "pushed directory rebuild"

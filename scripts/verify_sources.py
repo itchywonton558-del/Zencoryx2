@@ -63,6 +63,7 @@ INTERNAL_FILES = {
     "data/paper.json", "data/verification.json", "data/data_manifest.json",
     "data/shadow_performance.json", "data/shadow_trades.json", "data/status.json",
     "data/manifest.json", "data/provenance/sources.json", "data/live_snapshot.json",
+    "data/site_directory.json",
 }
 
 SCAN_DIRS = ["data"]
