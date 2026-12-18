@@ -3,14 +3,62 @@
   "url": "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions?limit=200",
   "method": "GET",
   "status": 200,
-  "retrieved_at": "2026-12-18T21:54:41Z",
-  "elapsed_ms": 20,
-  "response_sha256": "087170fbcda96329d53ab2fde3aff815efa3566bc03bd62565b632667d0a2fe5",
+  "retrieved_at": "2026-12-18T23:06:27Z",
+  "elapsed_ms": 74,
+  "response_sha256": "b981878ca7275fcee7631868a2d27c4dbab2c7cf9f65a449c66f01431c137a55",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
   "cursor": "",
   "event_positions": [
+   {
+    "event_exposure_dollars": "1.120000",
+    "event_ticker": "KXHIGHTATL-26DEC19",
+    "fees_paid_dollars": "0.034600",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "1.120000",
+    "total_cost_shares_fp": "2.00"
+   },
+   {
+    "event_exposure_dollars": "0.560000",
+    "event_ticker": "KXDEMOFUTHOURLY-26DEC19H00",
+    "fees_paid_dollars": "0.000000",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "0.560000",
+    "total_cost_shares_fp": "1.00"
+   },
+   {
+    "event_exposure_dollars": "1.110000",
+    "event_ticker": "KXHIGHTPHX-26DEC19",
+    "fees_paid_dollars": "0.032100",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "1.110000",
+    "total_cost_shares_fp": "2.00"
+   },
+   {
+    "event_exposure_dollars": "0.270000",
+    "event_ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV",
+    "fees_paid_dollars": "0.013800",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "0.270000",
+    "total_cost_shares_fp": "1.00"
+   },
+   {
+    "event_exposure_dollars": "0.060000",
+    "event_ticker": "KXCS2GAME-26DEC181400HOTUBBL",
+    "fees_paid_dollars": "0.004000",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "0.060000",
+    "total_cost_shares_fp": "1.00"
+   },
+   {
+    "event_exposure_dollars": "0.430000",
+    "event_ticker": "KXBTCD-26DEC1917",
+    "fees_paid_dollars": "0.023400",
+    "realized_pnl_dollars": "0.000000",
+    "total_cost_dollars": "0.430000",
+    "total_cost_shares_fp": "2.00"
+   },
    {
     "event_exposure_dollars": "5.100000",
     "event_ticker": "KXNBAGAME-26DEC18LALMIN",
@@ -37,6 +85,94 @@
    }
   ],
   "market_positions": [
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.034600",
+    "last_updated_ts": "2026-12-18T23:06:16.846517Z",
+    "market_exposure_dollars": "1.120000",
+    "netting_enabled": false,
+    "position_fp": "2.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXHIGHTATL-26DEC19-B49.5",
+    "total_traded_dollars": "1.120000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.000000",
+    "last_updated_ts": "2026-12-18T23:05:01.921334Z",
+    "market_exposure_dollars": "0.560000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXDEMOFUTHOURLY-26DEC19H00-UP",
+    "total_traded_dollars": "0.560000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.017100",
+    "last_updated_ts": "2026-12-18T23:01:32.880658Z",
+    "market_exposure_dollars": "0.420000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXHIGHTPHX-26DEC19-B72.5",
+    "total_traded_dollars": "0.420000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.015000",
+    "last_updated_ts": "2026-12-18T23:01:32.729312Z",
+    "market_exposure_dollars": "0.690000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXHIGHTPHX-26DEC19-B74.5",
+    "total_traded_dollars": "0.690000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.013800",
+    "last_updated_ts": "2026-12-18T22:54:35.688191Z",
+    "market_exposure_dollars": "0.270000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXNCAAMBTOTAL-26DEC18CSUNEV-177",
+    "total_traded_dollars": "0.270000"
+   },
+   {
+    "exchange_index": 0,
+    "fees_paid_dollars": "0.004000",
+    "last_updated_ts": "2026-12-18T22:41:07.923385Z",
+    "market_exposure_dollars": "0.060000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXCS2GAME-26DEC181400HOTUBBL-BBL",
+    "total_traded_dollars": "0.060000"
+   },
+   {
+    "exchange_index": 2,
+    "fees_paid_dollars": "0.013500",
+    "last_updated_ts": "2026-12-18T22:39:48.385931Z",
+    "market_exposure_dollars": "0.260000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXBTCD-26DEC1917-T46249.99",
+    "total_traded_dollars": "0.260000"
+   },
+   {
+    "exchange_index": 2,
+    "fees_paid_dollars": "0.009900",
+    "last_updated_ts": "2026-12-18T22:39:48.28553Z",
+    "market_exposure_dollars": "0.170000",
+    "netting_enabled": false,
+    "position_fp": "1.00",
+    "realized_pnl_dollars": "0.000000",
+    "ticker": "KXBTCD-26DEC1917-T46499.99",
+    "total_traded_dollars": "0.170000"
+   },
    {
     "exchange_index": 0,
     "fees_paid_dollars": "0.035000",

@@ -1,17 +1,121 @@
 {
  "provenance": {
-  "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwI28SU2QYQ4M7B5gESKktYRUJBU0tFVEJBTExHQU1FLTI2REVDMTgwOTI4R0FWSU1JTEUtTUlMRQ&limit=200&status=settled",
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?cursor=CgwI2OCU2QYQqIDFzAISKEtYSVRGV0RPVUJMRVMtMjZERUMxOEdBUlNJTUxFS1BSSS1MRUtQUkk&limit=200&status=settled",
   "method": "GET",
   "status": 200,
-  "retrieved_at": "2026-12-18T21:54:48Z",
-  "elapsed_ms": 42,
-  "response_sha256": "09f79aa281e37333598e10d9ab25d675b324d34a081d4fd0bffdc60c7696a528",
+  "retrieved_at": "2026-12-18T23:06:37Z",
+  "elapsed_ms": 151,
+  "response_sha256": "ebe4f3a1102c6ba7a9434f14f69d10e7d940e457bf3c315fda6517ed6c48a97e",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
  "data": {
-  "count": 12882,
+  "count": 12884,
   "fetched_total": 4000,
   "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-18T21:49:23Z",
+    "created_time": "2026-12-18T20:08:55.099652Z",
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXSERIEAGOAL-26DEC18LECINT",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-18T22:45:00Z",
+    "expiration_value": "",
+    "floor_strike": 1.5,
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2026-12-20T19:45:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Nicolo Barella: 2+",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-18T22:45:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-18T20:36:39Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "primary_participant_key": "soccer_player",
+    "result": "yes",
+    "rules_primary": "If Nicolo Barella records at least 2 goals during the entire game (regulation, stoppage and any extra time periods) of the Lecce vs Inter professional Serie A soccer game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+    "rules_secondary": "The following market refers to a player in the entire game (regulation, stoppage and any extra time periods) of the Lecce vs Inter professional Serie A soccer game originally scheduled for Dec 18, 2026. If a player is active but never enters the game, the market settles to the fair market price before game start. Once a player enters the game, the market settles based on the player's goals scored.\n\nIf the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "settlement_ts": "2026-12-18T21:56:50.55284Z",
+    "settlement_value_dollars": "1.0000",
+    "status": "finalized",
+    "strike_type": "greater",
+    "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTNBAREL23-2",
+    "title": "Nicolo Barella: 2+ goals",
+    "updated_time": "2026-12-18T21:56:50.866448Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Nicolo Barella: 2+"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-18T21:49:23Z",
+    "created_time": "2026-12-18T20:08:55.099652Z",
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXSERIEAGOAL-26DEC18LECINT",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-18T22:45:00Z",
+    "expiration_value": "",
+    "floor_strike": 0.5,
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2026-12-20T19:45:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.0000",
+    "no_sub_title": "Nicolo Barella: 1+",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-18T22:45:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-12-18T20:36:39Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.0000",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "primary_participant_key": "soccer_player",
+    "result": "yes",
+    "rules_primary": "If Nicolo Barella records at least 1 goal during the entire game (regulation, stoppage and any extra time periods) of the Lecce vs Inter professional Serie A soccer game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+    "rules_secondary": "The following market refers to a player in the entire game (regulation, stoppage and any extra time periods) of the Lecce vs Inter professional Serie A soccer game originally scheduled for Dec 18, 2026. If a player is active but never enters the game, the market settles to the fair market price before game start. Once a player enters the game, the market settles based on the player's goals scored.\n\nIf the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 300,
+    "settlement_ts": "2026-12-18T21:56:50.545415Z",
+    "settlement_value_dollars": "1.0000",
+    "status": "finalized",
+    "strike_type": "greater",
+    "ticker": "KXSERIEAGOAL-26DEC18LECINT-INTNBAREL23-1",
+    "title": "Nicolo Barella: 1+ goals",
+    "updated_time": "2026-12-18T21:56:50.866448Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "1.0000",
+    "yes_ask_size_fp": "0.00",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Nicolo Barella: 1+"
+   },
    {
     "can_close_early": true,
     "close_time": "2026-12-15T01:16:40Z",
@@ -140514,9 +140618,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "6820.30",
     "open_time": "2026-12-17T05:06:33Z",
-    "previous_price_dollars": "0.3400",
+    "previous_price_dollars": "0.3200",
     "previous_yes_ask_dollars": "0.3300",
-    "previous_yes_bid_dollars": "0.3200",
+    "previous_yes_bid_dollars": "0.3100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140537,7 +140641,7 @@
     "ticker": "KXNBASPREAD-26DEC17PORIND-POR8",
     "title": "Portland wins by over 7.5 points",
     "updated_time": "2026-12-18T04:01:14.295995Z",
-    "volume_24h_fp": "49678.77",
+    "volume_24h_fp": "49677.77",
     "volume_fp": "49735.77",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -140622,7 +140726,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.3900",
     "previous_yes_ask_dollars": "0.3900",
-    "previous_yes_bid_dollars": "0.3700",
+    "previous_yes_bid_dollars": "0.3800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140727,8 +140831,8 @@
     "open_interest_fp": "6699.80",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.4600",
-    "previous_yes_ask_dollars": "0.4600",
-    "previous_yes_bid_dollars": "0.4500",
+    "previous_yes_ask_dollars": "0.4500",
+    "previous_yes_bid_dollars": "0.4300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140779,9 +140883,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "8699.78",
     "open_time": "2026-12-17T05:06:33Z",
-    "previous_price_dollars": "0.4900",
-    "previous_yes_ask_dollars": "0.4900",
-    "previous_yes_bid_dollars": "0.4800",
+    "previous_price_dollars": "0.4600",
+    "previous_yes_ask_dollars": "0.4800",
+    "previous_yes_bid_dollars": "0.4700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -140802,7 +140906,7 @@
     "ticker": "KXNBASPREAD-26DEC17PORIND-POR3",
     "title": "Portland wins by over 2.5 points",
     "updated_time": "2026-12-18T04:01:14.295995Z",
-    "volume_24h_fp": "49444.94",
+    "volume_24h_fp": "49340.61",
     "volume_fp": "50083.95",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -141045,8 +141149,8 @@
     "open_interest_fp": "7779.55",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.1000",
-    "previous_yes_ask_dollars": "0.0900",
-    "previous_yes_bid_dollars": "0.0800",
+    "previous_yes_ask_dollars": "0.1000",
+    "previous_yes_bid_dollars": "0.0900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141522,8 +141626,8 @@
     "open_interest_fp": "10292.69",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.3200",
-    "previous_yes_bid_dollars": "0.3100",
+    "previous_yes_ask_dollars": "0.3300",
+    "previous_yes_bid_dollars": "0.3200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -141575,7 +141679,7 @@
     "open_interest_fp": "7700.87",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.3100",
-    "previous_yes_ask_dollars": "0.3600",
+    "previous_yes_ask_dollars": "0.3500",
     "previous_yes_bid_dollars": "0.3400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -141841,7 +141945,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.0400",
     "previous_yes_ask_dollars": "0.0500",
-    "previous_yes_bid_dollars": "0.0300",
+    "previous_yes_bid_dollars": "0.0400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142052,8 +142156,8 @@
     "open_interest_fp": "15200.56",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.0900",
-    "previous_yes_ask_dollars": "0.1000",
-    "previous_yes_bid_dollars": "0.0900",
+    "previous_yes_ask_dollars": "0.0900",
+    "previous_yes_bid_dollars": "0.0800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142211,8 +142315,8 @@
     "open_interest_fp": "10436.00",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.1800",
-    "previous_yes_ask_dollars": "0.1900",
-    "previous_yes_bid_dollars": "0.1800",
+    "previous_yes_ask_dollars": "0.2000",
+    "previous_yes_bid_dollars": "0.1900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142793,7 +142897,7 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "10174.61",
     "open_time": "2026-12-17T02:36:21Z",
-    "previous_price_dollars": "0.5600",
+    "previous_price_dollars": "0.5200",
     "previous_yes_ask_dollars": "0.5300",
     "previous_yes_bid_dollars": "0.5200",
     "price_level_structure": "linear_cent",
@@ -142816,7 +142920,7 @@
     "ticker": "KXNBASPREAD-26DEC17DALPHI-PHI8",
     "title": "Philadelphia wins by over 7.5 points",
     "updated_time": "2026-12-18T04:01:14.296032Z",
-    "volume_24h_fp": "59448.83",
+    "volume_24h_fp": "59393.83",
     "volume_fp": "59724.06",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142846,9 +142950,9 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "7939.21",
     "open_time": "2026-12-17T02:36:21Z",
-    "previous_price_dollars": "0.0000",
+    "previous_price_dollars": "0.5700",
     "previous_yes_ask_dollars": "0.5700",
-    "previous_yes_bid_dollars": "0.5600",
+    "previous_yes_bid_dollars": "0.5500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142869,7 +142973,7 @@
     "ticker": "KXNBASPREAD-26DEC17DALPHI-PHI7",
     "title": "Philadelphia wins by over 6.5 points",
     "updated_time": "2026-12-18T04:01:14.296032Z",
-    "volume_24h_fp": "58004.62",
+    "volume_24h_fp": "57918.42",
     "volume_fp": "58004.62",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -142900,8 +143004,8 @@
     "open_interest_fp": "10213.58",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.6300",
-    "previous_yes_ask_dollars": "0.6100",
-    "previous_yes_bid_dollars": "0.6000",
+    "previous_yes_ask_dollars": "0.6000",
+    "previous_yes_bid_dollars": "0.5900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -142952,8 +143056,8 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "8829.86",
     "open_time": "2026-12-17T02:36:21Z",
-    "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.6500",
+    "previous_price_dollars": "0.6300",
+    "previous_yes_ask_dollars": "0.6400",
     "previous_yes_bid_dollars": "0.6300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -142975,7 +143079,7 @@
     "ticker": "KXNBASPREAD-26DEC17DALPHI-PHI5",
     "title": "Philadelphia wins by over 4.5 points",
     "updated_time": "2026-12-18T04:01:14.296032Z",
-    "volume_24h_fp": "56986.36",
+    "volume_24h_fp": "56973.45",
     "volume_fp": "56986.36",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -143006,8 +143110,8 @@
     "open_interest_fp": "7352.71",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.6700",
-    "previous_yes_bid_dollars": "0.6600",
+    "previous_yes_ask_dollars": "0.6600",
+    "previous_yes_bid_dollars": "0.6500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -143059,8 +143163,8 @@
     "open_interest_fp": "12098.90",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0400",
-    "previous_yes_ask_dollars": "0.0400",
-    "previous_yes_bid_dollars": "0.0300",
+    "previous_yes_ask_dollars": "0.0500",
+    "previous_yes_bid_dollars": "0.0400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -143166,7 +143270,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.7000",
-    "previous_yes_bid_dollars": "0.6900",
+    "previous_yes_bid_dollars": "0.6800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -143324,7 +143428,7 @@
     "open_interest_fp": "9910.91",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1200",
-    "previous_yes_ask_dollars": "0.1300",
+    "previous_yes_ask_dollars": "0.1200",
     "previous_yes_bid_dollars": "0.1100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -143378,7 +143482,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1700",
     "previous_yes_ask_dollars": "0.1600",
-    "previous_yes_bid_dollars": "0.1400",
+    "previous_yes_bid_dollars": "0.1500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -143430,7 +143534,7 @@
     "open_interest_fp": "10476.30",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2000",
-    "previous_yes_ask_dollars": "0.2000",
+    "previous_yes_ask_dollars": "0.1900",
     "previous_yes_bid_dollars": "0.1800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -143483,8 +143587,8 @@
     "open_interest_fp": "9678.37",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.7000",
-    "previous_yes_ask_dollars": "0.7300",
-    "previous_yes_bid_dollars": "0.7100",
+    "previous_yes_ask_dollars": "0.7200",
+    "previous_yes_bid_dollars": "0.7000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -143536,7 +143640,7 @@
     "open_interest_fp": "10780.72",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2500",
-    "previous_yes_ask_dollars": "0.2400",
+    "previous_yes_ask_dollars": "0.2300",
     "previous_yes_bid_dollars": "0.2200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -143589,8 +143693,8 @@
     "open_interest_fp": "10279.85",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.3000",
-    "previous_yes_ask_dollars": "0.2900",
-    "previous_yes_bid_dollars": "0.2700",
+    "previous_yes_ask_dollars": "0.2800",
+    "previous_yes_bid_dollars": "0.2600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -143642,7 +143746,7 @@
     "open_interest_fp": "10476.80",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.3300",
-    "previous_yes_ask_dollars": "0.3400",
+    "previous_yes_ask_dollars": "0.3300",
     "previous_yes_bid_dollars": "0.3200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -143695,7 +143799,7 @@
     "open_interest_fp": "10014.71",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.4100",
-    "previous_yes_ask_dollars": "0.4000",
+    "previous_yes_ask_dollars": "0.3900",
     "previous_yes_bid_dollars": "0.3800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -143908,7 +144012,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1400",
     "previous_yes_ask_dollars": "0.1500",
-    "previous_yes_bid_dollars": "0.1300",
+    "previous_yes_bid_dollars": "0.1400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -143961,7 +144065,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1600",
     "previous_yes_ask_dollars": "0.1900",
-    "previous_yes_bid_dollars": "0.1700",
+    "previous_yes_bid_dollars": "0.1800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -144013,8 +144117,8 @@
     "open_interest_fp": "9241.38",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2100",
-    "previous_yes_ask_dollars": "0.2200",
-    "previous_yes_bid_dollars": "0.2100",
+    "previous_yes_ask_dollars": "0.2300",
+    "previous_yes_bid_dollars": "0.2200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -144120,7 +144224,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.0300",
-    "previous_yes_bid_dollars": "0.0100",
+    "previous_yes_bid_dollars": "0.0200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -144172,8 +144276,8 @@
     "open_interest_fp": "8728.66",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2400",
-    "previous_yes_ask_dollars": "0.2500",
-    "previous_yes_bid_dollars": "0.2400",
+    "previous_yes_ask_dollars": "0.2600",
+    "previous_yes_bid_dollars": "0.2500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -144491,7 +144595,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.3700",
-    "previous_yes_bid_dollars": "0.3600",
+    "previous_yes_bid_dollars": "0.3500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -144543,8 +144647,8 @@
     "open_interest_fp": "7386.46",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.4100",
-    "previous_yes_bid_dollars": "0.3900",
+    "previous_yes_ask_dollars": "0.4000",
+    "previous_yes_bid_dollars": "0.3800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -144809,7 +144913,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0200",
     "previous_yes_ask_dollars": "0.0300",
-    "previous_yes_bid_dollars": "0.0100",
+    "previous_yes_bid_dollars": "0.0200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -145180,7 +145284,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1000",
     "previous_yes_ask_dollars": "0.1100",
-    "previous_yes_bid_dollars": "0.1000",
+    "previous_yes_bid_dollars": "0.0900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -145232,8 +145336,8 @@
     "open_interest_fp": "8378.00",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1300",
-    "previous_yes_ask_dollars": "0.1400",
-    "previous_yes_bid_dollars": "0.1300",
+    "previous_yes_ask_dollars": "0.1300",
+    "previous_yes_bid_dollars": "0.1200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -145286,7 +145390,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.5900",
     "previous_yes_ask_dollars": "0.6100",
-    "previous_yes_bid_dollars": "0.5900",
+    "previous_yes_bid_dollars": "0.6000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -145445,7 +145549,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2300",
     "previous_yes_ask_dollars": "0.2400",
-    "previous_yes_bid_dollars": "0.2300",
+    "previous_yes_bid_dollars": "0.2200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -145497,7 +145601,7 @@
     "open_interest_fp": "8385.33",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2600",
-    "previous_yes_ask_dollars": "0.2700",
+    "previous_yes_ask_dollars": "0.2600",
     "previous_yes_bid_dollars": "0.2500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -145762,7 +145866,7 @@
     "open_interest_fp": "6172.50",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2300",
-    "previous_yes_ask_dollars": "0.2300",
+    "previous_yes_ask_dollars": "0.2400",
     "previous_yes_bid_dollars": "0.2200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -145816,7 +145920,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2800",
     "previous_yes_ask_dollars": "0.2900",
-    "previous_yes_bid_dollars": "0.2800",
+    "previous_yes_bid_dollars": "0.2700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -146133,7 +146237,7 @@
     "open_interest_fp": "7147.71",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1100",
-    "previous_yes_ask_dollars": "0.1300",
+    "previous_yes_ask_dollars": "0.1200",
     "previous_yes_bid_dollars": "0.1100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -146186,7 +146290,7 @@
     "open_interest_fp": "7992.03",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1500",
-    "previous_yes_ask_dollars": "0.1600",
+    "previous_yes_ask_dollars": "0.1500",
     "previous_yes_bid_dollars": "0.1400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -405513,7 +405617,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.0800",
-    "previous_yes_bid_dollars": "0.0700",
+    "previous_yes_bid_dollars": "0.0600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405662,8 +405766,8 @@
     "open_interest_fp": "809.88",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.1300",
-    "previous_yes_ask_dollars": "0.1400",
-    "previous_yes_bid_dollars": "0.1300",
+    "previous_yes_ask_dollars": "0.1300",
+    "previous_yes_bid_dollars": "0.1200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -405962,8 +406066,8 @@
     "open_interest_fp": "65.54",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.3300",
-    "previous_yes_bid_dollars": "0.3100",
+    "previous_yes_ask_dollars": "0.3200",
+    "previous_yes_bid_dollars": "0.3000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406063,7 +406167,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.4100",
     "previous_yes_ask_dollars": "0.4100",
-    "previous_yes_bid_dollars": "0.4000",
+    "previous_yes_bid_dollars": "0.3900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406263,7 +406367,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.5800",
     "previous_yes_ask_dollars": "0.5900",
-    "previous_yes_bid_dollars": "0.5700",
+    "previous_yes_bid_dollars": "0.5600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406313,7 +406417,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.6400",
     "previous_yes_ask_dollars": "0.6400",
-    "previous_yes_bid_dollars": "0.6300",
+    "previous_yes_bid_dollars": "0.6200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406363,7 +406467,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.6800",
     "previous_yes_ask_dollars": "0.6900",
-    "previous_yes_bid_dollars": "0.6800",
+    "previous_yes_bid_dollars": "0.6700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406462,7 +406566,7 @@
     "open_interest_fp": "56.74",
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.7600",
-    "previous_yes_ask_dollars": "0.7700",
+    "previous_yes_ask_dollars": "0.7600",
     "previous_yes_bid_dollars": "0.7500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -406563,7 +406667,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.8200",
     "previous_yes_ask_dollars": "0.8300",
-    "previous_yes_bid_dollars": "0.8100",
+    "previous_yes_bid_dollars": "0.8200",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406613,7 +406717,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.8500",
     "previous_yes_ask_dollars": "0.8600",
-    "previous_yes_bid_dollars": "0.8400",
+    "previous_yes_bid_dollars": "0.8500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -406713,7 +406817,7 @@
     "open_time": "2026-12-17T05:06:33Z",
     "previous_price_dollars": "0.9000",
     "previous_yes_ask_dollars": "0.9100",
-    "previous_yes_bid_dollars": "0.8900",
+    "previous_yes_bid_dollars": "0.9000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407212,8 +407316,8 @@
     "open_interest_fp": "9856.21",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0600",
-    "previous_yes_ask_dollars": "0.0600",
-    "previous_yes_bid_dollars": "0.0500",
+    "previous_yes_ask_dollars": "0.0700",
+    "previous_yes_bid_dollars": "0.0600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407463,7 +407567,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.1500",
     "previous_yes_ask_dollars": "0.1600",
-    "previous_yes_bid_dollars": "0.1400",
+    "previous_yes_bid_dollars": "0.1500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407513,7 +407617,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.1900",
-    "previous_yes_bid_dollars": "0.1800",
+    "previous_yes_bid_dollars": "0.1700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407563,7 +407667,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.2400",
     "previous_yes_ask_dollars": "0.2200",
-    "previous_yes_bid_dollars": "0.2100",
+    "previous_yes_bid_dollars": "0.2000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407662,8 +407766,8 @@
     "open_interest_fp": "6787.85",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.3100",
-    "previous_yes_ask_dollars": "0.2900",
-    "previous_yes_bid_dollars": "0.2800",
+    "previous_yes_ask_dollars": "0.2700",
+    "previous_yes_bid_dollars": "0.2600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407712,8 +407816,8 @@
     "open_interest_fp": "7663.28",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.3400",
-    "previous_yes_ask_dollars": "0.3300",
-    "previous_yes_bid_dollars": "0.3100",
+    "previous_yes_ask_dollars": "0.3200",
+    "previous_yes_bid_dollars": "0.3000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407763,7 +407867,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.3900",
     "previous_yes_ask_dollars": "0.3700",
-    "previous_yes_bid_dollars": "0.3600",
+    "previous_yes_bid_dollars": "0.3500",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407813,7 +407917,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.4400",
     "previous_yes_ask_dollars": "0.4100",
-    "previous_yes_bid_dollars": "0.4000",
+    "previous_yes_bid_dollars": "0.3900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407912,8 +408016,8 @@
     "open_interest_fp": "8075.64",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.5000",
-    "previous_yes_ask_dollars": "0.4900",
-    "previous_yes_bid_dollars": "0.4800",
+    "previous_yes_ask_dollars": "0.5000",
+    "previous_yes_bid_dollars": "0.4900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -407962,7 +408066,7 @@
     "open_interest_fp": "6461.87",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.5400",
+    "previous_yes_ask_dollars": "0.5500",
     "previous_yes_bid_dollars": "0.5300",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -408012,7 +408116,7 @@
     "open_interest_fp": "6107.75",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.6100",
+    "previous_yes_ask_dollars": "0.6000",
     "previous_yes_bid_dollars": "0.5900",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -408062,7 +408166,7 @@
     "open_interest_fp": "9138.08",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.6700",
-    "previous_yes_ask_dollars": "0.6500",
+    "previous_yes_ask_dollars": "0.6600",
     "previous_yes_bid_dollars": "0.6400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -408112,7 +408216,7 @@
     "open_interest_fp": "7500.24",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.7100",
-    "previous_yes_ask_dollars": "0.7000",
+    "previous_yes_ask_dollars": "0.6900",
     "previous_yes_bid_dollars": "0.6800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -408212,7 +408316,7 @@
     "open_interest_fp": "8630.19",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.7700",
-    "previous_yes_ask_dollars": "0.7700",
+    "previous_yes_ask_dollars": "0.7800",
     "previous_yes_bid_dollars": "0.7600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -408412,7 +408516,7 @@
     "open_interest_fp": "10858.30",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.9000",
-    "previous_yes_ask_dollars": "0.9000",
+    "previous_yes_ask_dollars": "0.8900",
     "previous_yes_bid_dollars": "0.8800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -408662,7 +408766,7 @@
     "open_interest_fp": "9612.78",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.0900",
+    "previous_yes_ask_dollars": "0.0800",
     "previous_yes_bid_dollars": "0.0700",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -408763,7 +408867,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.1200",
-    "previous_yes_bid_dollars": "0.1100",
+    "previous_yes_bid_dollars": "0.1000",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -408912,7 +409016,7 @@
     "open_interest_fp": "6235.84",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
-    "previous_yes_ask_dollars": "0.2000",
+    "previous_yes_ask_dollars": "0.1900",
     "previous_yes_bid_dollars": "0.1800",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -409311,7 +409415,7 @@
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "5952.46",
     "open_time": "2026-12-17T02:36:21Z",
-    "previous_price_dollars": "0.4700",
+    "previous_price_dollars": "0.4900",
     "previous_yes_ask_dollars": "0.5000",
     "previous_yes_bid_dollars": "0.4900",
     "price_level_structure": "linear_cent",
@@ -409334,7 +409438,7 @@
     "ticker": "KXNBATOTAL-26DEC17ATLDEN-235",
     "title": "Full Game: Over 234.5 points scored",
     "updated_time": "2026-12-18T05:28:19.289932Z",
-    "volume_24h_fp": "35759.61",
+    "volume_24h_fp": "35713.61",
     "volume_fp": "36298.89",
     "yes_ask_dollars": "1.0000",
     "yes_ask_size_fp": "0.00",
@@ -409512,7 +409616,7 @@
     "open_interest_fp": "9058.33",
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.6500",
-    "previous_yes_ask_dollars": "0.6700",
+    "previous_yes_ask_dollars": "0.6800",
     "previous_yes_bid_dollars": "0.6600",
     "price_level_structure": "linear_cent",
     "price_ranges": [
@@ -409613,7 +409717,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.7400",
     "previous_yes_ask_dollars": "0.7500",
-    "previous_yes_bid_dollars": "0.7300",
+    "previous_yes_bid_dollars": "0.7400",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
@@ -409913,7 +410017,7 @@
     "open_time": "2026-12-17T02:36:21Z",
     "previous_price_dollars": "0.0000",
     "previous_yes_ask_dollars": "0.9200",
-    "previous_yes_bid_dollars": "0.9000",
+    "previous_yes_bid_dollars": "0.9100",
     "price_level_structure": "linear_cent",
     "price_ranges": [
      {
