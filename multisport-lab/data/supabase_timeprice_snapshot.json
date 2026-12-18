@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "captured_at_utc": "2026-12-18T23:47:02Z",
+  "source": {
+    "provider": "Supabase (connected read-only)",
+    "project_name": "zencoryx-kalshi-demo",
+    "project_ref": "feaxzaenefobyfiuyyur",
+    "region": "us-east-1",
+    "postgres_version": "17.12.0.002",
+    "status": "ACTIVE_HEALTHY",
+    "kalshi_demo_api_base": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "official_docs_url": "https://docs.kalshi.com/getting_started/api_environments"
+  },
+  "table_counts": {
+    "public_tables_total": 62,
+    "z7_ticks": 776711,
+    "z7_swings": 1303,
+    "z7_sim_trades": 960,
+    "z7_backtests": 1014,
+    "z7_markets": 1620,
+    "z7_series": 6202,
+    "z7_account_snapshots": 5752,
+    "tracked_event": 6252,
+    "tracked_market": 824,
+    "price_tick": 570,
+    "live_ticks": 83,
+    "live_resolutions": 31,
+    "demo_order": 3,
+    "demo_autopilot_orders": 1
+  },
+  "bounds": {
+    "z7_ticks_start": "2026-12-15T18:35:04.131Z",
+    "z7_ticks_end": "2026-12-18T23:47:02.476Z",
+    "z7_ticks_unique_tickers": 217,
+    "z7_swings_start": "2026-12-15T18:37:15.06502Z",
+    "z7_swings_end": "2026-12-18T23:35:13.791Z",
+    "z7_swings_unique_tickers": 52,
+    "z7_swings_causality_verified": 0,
+    "z7_sim_trades_unique_tickers": 44
+  },
+  "swings_by_horizon": [
+    {"horizon": "<60s (seconds)", "n_swings": 1030, "avg_abs_delta": 0.289, "med_abs_delta": 0.13, "up_cnt": 509, "down_cnt": 521, "verified_cnt": 0},
+    {"horizon": "1-60m (minutes)", "n_swings": 263, "avg_abs_delta": 0.2933, "med_abs_delta": 0.12, "up_cnt": 124, "down_cnt": 139, "verified_cnt": 0},
+    {"horizon": ">=60m (hours)", "n_swings": 10, "avg_abs_delta": 0.3394, "med_abs_delta": 0.287, "up_cnt": 8, "down_cnt": 2, "verified_cnt": 0}
+  ],
+  "swings_by_price_bucket": [
+    {"price_bucket": "0.00-0.19", "n_swings": 613, "avg_abs_delta": 0.2844, "med_window_s": 28.3},
+    {"price_bucket": "0.20-0.39", "n_swings": 55, "avg_abs_delta": 0.202, "med_window_s": 30.4},
+    {"price_bucket": "0.40-0.59", "n_swings": 226, "avg_abs_delta": 0.3208, "med_window_s": 15.1},
+    {"price_bucket": "0.60-0.79", "n_swings": 210, "avg_abs_delta": 0.1331, "med_window_s": 15.0},
+    {"price_bucket": "0.80-1.00", "n_swings": 199, "avg_abs_delta": 0.4638, "med_window_s": 30.0}
+  ],
+  "swings_by_topic": [
+    {"topic": "crypto", "up_cnt": 380, "down_cnt": 413, "total": 793},
+    {"topic": "culture", "up_cnt": 152, "down_cnt": 128, "total": 280},
+    {"topic": "elections", "up_cnt": 61, "down_cnt": 74, "total": 135, "note": "Dominated by KXECCOMPACT-30 flickering 0.01 <-> 0.99 (avg |delta| ~0.89-0.92)"},
+    {"topic": "gas", "up_cnt": 47, "down_cnt": 47, "total": 94},
+    {"topic": "golf", "up_cnt": 1, "down_cnt": 0, "total": 1}
+  ],
+  "markets_by_topic": [
+    {"topic": "crypto", "total_markets": 871, "resolved_markets": 725, "yes_count": 9, "no_count": 716, "yes_rate": 0.0124, "avg_spread": 0.0425, "dollar_vol_24h": 84570000},
+    {"topic": "elections", "total_markets": 282, "resolved_markets": 4, "yes_count": 0, "no_count": 4, "yes_rate": 0.0, "avg_spread": 0.0363, "dollar_vol_24h": 73630000},
+    {"topic": "gas", "total_markets": 231, "resolved_markets": 93, "yes_count": 14, "no_count": 79, "yes_rate": 0.1505, "avg_spread": 0.5447, "dollar_vol_24h": 2030000},
+    {"topic": "culture", "total_markets": 134, "resolved_markets": 20, "yes_count": 19, "no_count": 1, "yes_rate": 0.95, "avg_spread": 0.0435, "dollar_vol_24h": 17740000},
+    {"topic": "golf", "total_markets": 102, "resolved_markets": 0, "yes_count": 0, "no_count": 0, "yes_rate": null, "avg_spread": 0.0292, "dollar_vol_24h": 4}
+  ],
+  "sim_trades_by_strategy": [
+    {"strategy": "liquid_payoff", "n_trades": 25, "n_closed": 25, "wins": 5, "losses": 20, "net_pnl": -52.87, "total_fees": 20.38, "gross_pnl_before_fees": -32.49, "avg_pnl": -2.1148},
+    {"strategy": "swing_fade", "n_trades": 133, "n_closed": 130, "wins": 18, "losses": 113, "net_pnl": -67.058, "total_fees": 113.92, "gross_pnl_before_fees": 46.862, "avg_pnl": -0.5119},
+    {"strategy": "swing_momentum", "n_trades": 802, "n_closed": 791, "wins": 17, "losses": 781, "net_pnl": -3730.269, "total_fees": 333.18, "gross_pnl_before_fees": -3397.089, "avg_pnl": -4.6745}
+  ],
+  "backtests_by_strategy": [
+    {"strategy": "liquid_payoff", "n_runs": 338, "avg_win_rate": 0.4035, "avg_pnl": -0.217, "min_pnl": -10.77, "max_pnl": 3.4, "avg_max_dd": 0.7091},
+    {"strategy": "swing_fade", "n_runs": 338, "avg_win_rate": 0.1918, "avg_pnl": -0.613, "min_pnl": -15.207, "max_pnl": 12.35, "avg_max_dd": 1.2695},
+    {"strategy": "swing_momentum", "n_runs": 338, "avg_win_rate": 0.154, "avg_pnl": -19.2535, "min_pnl": -604.25, "max_pnl": 3.01, "avg_max_dd": 20.0944}
+  ],
+  "hourly_microstructure": [
+    {"utc_hour": 0, "n_ticks": 30145, "n_tickers": 117, "avg_spread": 0.0108, "n_swings": 4, "avg_abs_delta": 0.1225, "extreme_ge_50c": 0},
+    {"utc_hour": 1, "n_ticks": 29792, "n_tickers": 119, "avg_spread": 0.0114, "n_swings": 32, "avg_abs_delta": 0.7495, "extreme_ge_50c": 28},
+    {"utc_hour": 2, "n_ticks": 31225, "n_tickers": 120, "avg_spread": 0.0115, "n_swings": 67, "avg_abs_delta": 0.3894, "extreme_ge_50c": 24},
+    {"utc_hour": 3, "n_ticks": 30889, "n_tickers": 119, "avg_spread": 0.0122, "n_swings": 70, "avg_abs_delta": 0.4491, "extreme_ge_50c": 31},
+    {"utc_hour": 4, "n_ticks": 28638, "n_tickers": 126, "avg_spread": 0.0115, "n_swings": 27, "avg_abs_delta": 0.255, "extreme_ge_50c": 5},
+    {"utc_hour": 5, "n_ticks": 29961, "n_tickers": 127, "avg_spread": 0.0108, "n_swings": 13, "avg_abs_delta": 0.7254, "extreme_ge_50c": 9},
+    {"utc_hour": 6, "n_ticks": 30092, "n_tickers": 127, "avg_spread": 0.011, "n_swings": 30, "avg_abs_delta": 0.416, "extreme_ge_50c": 10},
+    {"utc_hour": 7, "n_ticks": 28894, "n_tickers": 155, "avg_spread": 0.0108, "n_swings": 16, "avg_abs_delta": 0.5906, "extreme_ge_50c": 9},
+    {"utc_hour": 8, "n_ticks": 28610, "n_tickers": 130, "avg_spread": 0.0184, "n_swings": 351, "avg_abs_delta": 0.2436, "extreme_ge_50c": 1},
+    {"utc_hour": 9, "n_ticks": 28845, "n_tickers": 120, "avg_spread": 0.0188, "n_swings": 378, "avg_abs_delta": 0.2291, "extreme_ge_50c": 0},
+    {"utc_hour": 10, "n_ticks": 28769, "n_tickers": 118, "avg_spread": 0.011, "n_swings": 10, "avg_abs_delta": 0.215, "extreme_ge_50c": 0},
+    {"utc_hour": 11, "n_ticks": 27712, "n_tickers": 120, "avg_spread": 0.0104, "n_swings": 0, "avg_abs_delta": 0.0, "extreme_ge_50c": 0},
+    {"utc_hour": 12, "n_ticks": 28348, "n_tickers": 118, "avg_spread": 0.0105, "n_swings": 5, "avg_abs_delta": 0.194, "extreme_ge_50c": 0},
+    {"utc_hour": 13, "n_ticks": 29300, "n_tickers": 113, "avg_spread": 0.0104, "n_swings": 0, "avg_abs_delta": 0.0, "extreme_ge_50c": 0},
+    {"utc_hour": 14, "n_ticks": 29387, "n_tickers": 125, "avg_spread": 0.0104, "n_swings": 7, "avg_abs_delta": 0.1186, "extreme_ge_50c": 0},
+    {"utc_hour": 15, "n_ticks": 30500, "n_tickers": 133, "avg_spread": 0.0108, "n_swings": 25, "avg_abs_delta": 0.1524, "extreme_ge_50c": 0},
+    {"utc_hour": 16, "n_ticks": 31039, "n_tickers": 128, "avg_spread": 0.0103, "n_swings": 4, "avg_abs_delta": 0.1175, "extreme_ge_50c": 0},
+    {"utc_hour": 17, "n_ticks": 31521, "n_tickers": 127, "avg_spread": 0.0107, "n_swings": 8, "avg_abs_delta": 0.125, "extreme_ge_50c": 0},
+    {"utc_hour": 18, "n_ticks": 36765, "n_tickers": 138, "avg_spread": 0.0102, "n_swings": 15, "avg_abs_delta": 0.41, "extreme_ge_50c": 5},
+    {"utc_hour": 19, "n_ticks": 41593, "n_tickers": 172, "avg_spread": 0.012, "n_swings": 104, "avg_abs_delta": 0.2388, "extreme_ge_50c": 15},
+    {"utc_hour": 20, "n_ticks": 41036, "n_tickers": 147, "avg_spread": 0.0119, "n_swings": 81, "avg_abs_delta": 0.3271, "extreme_ge_50c": 19},
+    {"utc_hour": 21, "n_ticks": 41178, "n_tickers": 150, "avg_spread": 0.0109, "n_swings": 31, "avg_abs_delta": 0.5173, "extreme_ge_50c": 15},
+    {"utc_hour": 22, "n_ticks": 42012, "n_tickers": 146, "avg_spread": 0.0109, "n_swings": 7, "avg_abs_delta": 0.15, "extreme_ge_50c": 0},
+    {"utc_hour": 23, "n_ticks": 40689, "n_tickers": 153, "avg_spread": 0.011, "n_swings": 18, "avg_abs_delta": 0.1106, "extreme_ge_50c": 0}
+  ],
+  "latest_swings_sample": [
+    {"ticker": "KXRT-DUNE-75", "topic": "culture", "direction": "up", "from_price": 0.80, "to_price": 0.92, "delta": 0.12, "window_seconds": 0.0, "observed_at": "2026-12-18T23:35:13.791Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXRT-DUNE-75"},
+    {"ticker": "KXAAAGASW-26DEC21-3.3400", "topic": "gas", "direction": "down", "from_price": 0.70, "to_price": 0.58, "delta": -0.12, "window_seconds": 2085.178, "observed_at": "2026-12-18T21:59:13.058931Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXAAAGASW-26DEC21-3.3400&limit=2"},
+    {"ticker": "KXETHD-26DEC1817-T1529.99", "topic": "crypto", "direction": "up", "from_price": 0.01, "to_price": 0.24, "delta": 0.23, "window_seconds": 3356.034, "observed_at": "2026-12-18T21:56:41.020578Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1529.99&limit=2"},
+    {"ticker": "KXBTCD-26DEC1817-T44999.99", "topic": "crypto", "direction": "down", "from_price": 0.99, "to_price": 0.89, "delta": -0.10, "window_seconds": 165.731, "observed_at": "2026-12-18T21:56:12.93Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1817-T44999.99"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "down", "from_price": 0.99, "to_price": 0.01, "delta": -0.98, "window_seconds": 0.0, "observed_at": "2026-12-18T21:47:26.261Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"},
+    {"ticker": "KXBTCD-26DEC1817-T46499.99", "topic": "crypto", "direction": "up", "from_price": 0.03, "to_price": 0.13, "delta": 0.10, "window_seconds": 270.754, "observed_at": "2026-12-18T21:39:22.029Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1817-T46499.99"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "up", "from_price": 0.01, "to_price": 0.99, "delta": 0.98, "window_seconds": 49.2, "observed_at": "2026-12-18T21:37:15.162773Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "down", "from_price": 0.99, "to_price": 0.01, "delta": -0.98, "window_seconds": 182.807, "observed_at": "2026-12-18T21:36:36.686Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"},
+    {"ticker": "KXETHD-26DEC1817-T1489.99", "topic": "crypto", "direction": "up", "from_price": 0.76, "to_price": 0.97, "delta": 0.21, "window_seconds": 1847.995, "observed_at": "2026-12-18T21:35:50.504512Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "up", "from_price": 0.01, "to_price": 0.99, "delta": 0.98, "window_seconds": 70.393, "observed_at": "2026-12-18T21:33:25.696002Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "down", "from_price": 0.99, "to_price": 0.01, "delta": -0.98, "window_seconds": 0.0, "observed_at": "2026-12-18T21:32:18.868Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"},
+    {"ticker": "KXAAAGASD-26DEC19-3.3500", "topic": "gas", "direction": "down", "from_price": 0.88, "to_price": 0.30, "delta": -0.58, "window_seconds": 0.0, "observed_at": "2026-12-18T21:30:48.682Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXAAAGASD-26DEC19-3.3500"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "up", "from_price": 0.01, "to_price": 0.99, "delta": 0.98, "window_seconds": 49.082, "observed_at": "2026-12-18T21:07:15.674342Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "down", "from_price": 0.99, "to_price": 0.01, "delta": -0.98, "window_seconds": 0.0, "observed_at": "2026-12-18T21:06:29.565Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"},
+    {"ticker": "KXETHD-26DEC1817-T1489.99", "topic": "crypto", "direction": "up", "from_price": 0.65, "to_price": 0.80, "delta": 0.15, "window_seconds": 400.228, "observed_at": "2026-12-18T21:00:22.588703Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "up", "from_price": 0.01, "to_price": 0.99, "delta": 0.98, "window_seconds": 49.161, "observed_at": "2026-12-18T20:57:15.183164Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"},
+    {"ticker": "KXECCOMPACT-30", "topic": "elections", "direction": "down", "from_price": 0.99, "to_price": 0.01, "delta": -0.98, "window_seconds": 0.0, "observed_at": "2026-12-18T20:56:26.988Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"},
+    {"ticker": "KXETHD-26DEC1817-T1489.99", "topic": "crypto", "direction": "up", "from_price": 0.52, "to_price": 0.65, "delta": 0.13, "window_seconds": 239.287, "observed_at": "2026-12-18T20:53:42.360562Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"},
+    {"ticker": "KXETHD-26DEC1817-T1489.99", "topic": "crypto", "direction": "down", "from_price": 0.71, "to_price": 0.60, "delta": -0.11, "window_seconds": 155.112, "observed_at": "2026-12-18T20:47:41.000311Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"},
+    {"ticker": "KXETHD-26DEC1817-T1489.99", "topic": "crypto", "direction": "down", "from_price": 0.83, "to_price": 0.71, "delta": -0.12, "window_seconds": 765.788, "observed_at": "2026-12-18T20:45:05.888586Z", "causality_verified": false, "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"}
+  ]
+}

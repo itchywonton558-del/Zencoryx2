@@ -1495,3 +1495,17 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
   - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
 - Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+
+### Session `arena/9cb2089c-zencoryx2` — Multi-Sport & Time-Price Sub-Site (2026-12-18)
+- **Status:** COMPLETED (ready for PR → `main`)
+- **Isolated additive paths (no collision with PRs #126/#132/#133/#134/#135/#136):** `multisport-lab/**`, `.github/workflows/multisport-lab-ci.yml`
+- **Deliverables:**
+  - 13 zero-CDN static HTML pages under `multisport-lab/` (`index`, `projection`, `bet`, `props`, `parlays`, `ncaab`, `timeprice`, `live`, `ledger`, `review`, `questions`, `suggestions`, `limitations`) + `multisport-lab/data/multisport_bundle.json` + `multisport-lab/data/supabase_timeprice_snapshot.json`
+  - Stdlib Python core (`math_core.py`, `draftkings_edge.py`, `parlay_9of10.py`, `ncaab_origination.py`, `time_price_analysis.py`, `build_site.py`), validator (`validate_site.py`), and 13/13 passing unit tests (`test_multisport.py`)
+  - Key verified empirical findings (read-only Supabase `feaxzaenefobyfiuyyur` + local `data/shadow_quotes.json`): `776,711` ticks, `1,303` swings (0 `causality_verified=true`); `swing_fade` made `+$46.86` gross before `$113.92` fees (`-$67.06` net); `79.0%` of swings occur in `<60s` and `55.9%` in `08:00–09:59 UTC` (+72% spread spike with flat tick counts); real NBA trade prints show `67/79` (`84.8%`) jumps in `<60s` and `44` next-tick reversals vs `1` continuation (`97.8%` directional reversal rate).
+  - Cross-app sync (all 8 connectors `enabled`, zero touches to unrelated files):
+    - Notion child page: `43af5ba3-4326-818d-9e7e-d58450e7f93f`
+    - Linear issue: `X24-46` (`16b960f0-91ef-4b94-b2d2-7461c45f8796`)
+    - Google Sheet: `1wb1-1XqX3NCDI_-S21JGiei0cC8Gtwr7REXUiwUAISY`
+    - Google Doc: `1lHfkOF9Rt7q3DMbROJ1hEQ5tB2ZIf4QNoBQ-vu5GCIw`
+  - SHA-256 ledger tip (4 frozen pre-regs): `386dd68bed9644280c154b6958af943719118e5b45f42ac3ea2648ef2083255d` (`chain_verified=True`). Bet surface remains LOCKED (0/8 gates).

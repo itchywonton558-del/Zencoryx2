@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="zencoryx-surface" content="banner-bet">
+<title>Bet (Locked) — Zencoryx2 Multi-Sport</title>
+<style>
+:root{
+  --bg:#0b1016;--surface:#121922;--surface2:#17212d;--border:#243244;
+  --text:#e6edf5;--muted:#93a4b8;--accent:#38bdf8;--green:#22c55e;
+  --amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header.topbar{background:#0e151e;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;font-size:15px}
+.brand-badge{background:#123047;color:#7dd3fc;border:1px solid #1e4d6e;border-radius:6px;padding:2px 8px;font-size:11px;font-family:var(--mono)}
+nav.nav{display:flex;flex-wrap:wrap;gap:4px}
+nav.nav a{padding:5px 9px;border-radius:6px;color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap}
+nav.nav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+nav.nav a.active{background:#183047;color:#7dd3fc;border:1px solid #245073}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+.surface-banner{padding:10px 16px;border-radius:8px;margin-bottom:18px;font-size:12px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;letter-spacing:.2px}
+.banner-proj{background:#0d2233;border:1px solid #1e4a6d;color:#93d5fa}
+.banner-bet{background:#2d1616;border:1px solid #6b2626;color:#fca5a5}
+.banner-neutral{background:#151f2b;border:1px solid var(--border);color:#cbd5e1}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:17px;margin:26px 0 10px;color:#f1f5f9;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{font-size:14px;margin:14px 0 6px;color:#cbd5e1}
+p.lead{color:var(--muted);margin:0 0 18px;max-width:900px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.kpi-val{font-size:24px;font-weight:700;font-family:var(--mono);font-variant-numeric:tabular-nums;margin:4px 0}
+.kpi-sub{font-size:12px;color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--amber)}.info{color:var(--accent)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;font-family:var(--mono);white-space:nowrap}
+.p-green{background:#0e2b1d;color:#4ade80;border:1px solid #1d5738}
+.p-red{background:#311414;color:#f87171;border:1px solid #6b2525}
+.p-amber{background:#30210b;color:#fbbf24;border:1px solid #6b4713}
+.p-blue{background:#0f263b;color:#7dd3fc;border:1px solid #1e4d6e}
+.p-slate{background:#1b2533;color:#cbd5e1;border:1px solid #304157}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #1c2836;vertical-align:top}
+th{background:#16202c;color:#cbd5e1;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#16212e}
+.btn{background:#162333;border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+.btn:hover{background:#1e3046}
+.btn.active{background:#183a56;border-color:#2b6c9c;color:#7dd3fc}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+input[type=number],input[type=text],select{background:#0e151e;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 9px;font-family:var(--mono);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.svg-box{background:#0d141c;border:1px solid var(--border);border-radius:10px;padding:12px;overflow-x:auto}
+footer{border-top:1px solid var(--border);margin-top:40px;padding-top:14px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:11px;color:#93c5fd;word-break:break-all}
+.callout{border-left:3px solid var(--accent);background:#101c28;padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.callout.warn{border-left-color:var(--amber);background:#1f1910}
+.callout.bad{border-left-color:var(--red);background:#221314}
+.callout.good{border-left-color:var(--green);background:#0f2018}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>Zencoryx2</span>
+      <span class="brand-badge">multisport-lab / v1</span>
+      <a href="../index.html" style="font-size:12px;font-weight:500;color:var(--muted)">← Root Dashboard</a>
+    </div>
+    <nav class="nav"><a href="index.html" class="">Overview</a>
+<a href="projection.html" class="">Projection</a>
+<a href="bet.html" class="active">Bet (Locked)</a>
+<a href="props.html" class="">Props / DK Gate</a>
+<a href="parlays.html" class="">9-of-10 Parlays</a>
+<a href="ncaab.html" class="">NCAAB / Leader</a>
+<a href="timeprice.html" class="">Time × Price</a>
+<a href="live.html" class="">Live Topics</a>
+<a href="ledger.html" class="">SHA-256 Ledger</a>
+<a href="review.html" class="">Flagged</a>
+<a href="questions.html" class="">Q&amp;A</a>
+<a href="suggestions.html" class="">Suggestions</a>
+<a href="limitations.html" class="">Limits &amp; Apps</a></nav>
+  </div>
+</header>
+<main>
+  <div class="surface-banner banner-bet">
+    <span>BET SURFACE · STRICTLY GATED · LOCKED (0/8 GATES PASSED · 0 LIVE BETS)</span>
+    <span class="mono">Snapshot: 2026-12-18 UTC · Demo-Only · Fail-Closed</span>
+  </div>
+  
+<h1>Bet Surface — Strictly Gated (LOCKED)</h1>
+<p class="lead">
+  No live or demo wagering picks are unlocked. Every strategy must clear <strong>all 8 fail-closed validation gates</strong> before
+  moving from Projection/Research to Bet. Real Kalshi demo simulations in Supabase confirm all 3 existing strategies are negative after fees.
+</p>
+<div class="callout bad">
+  <strong>Execution Safeguard:</strong> Real-money endpoints are disabled. Demo API keys live only in GitHub/Vercel secrets (note: previously pasted demo key requires rotation). <code>POST /portfolio/orders</code> returns <strong>410 Gone</strong> on current Kalshi docs; current endpoint is <code>POST /portfolio/events/orders</code>.
+</div>
+<h2>8-Gate Unlock Checklist (Representative Strategy: MS-S1)</h2>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Gate</th><th>Status</th><th>Observed</th><th>Required Threshold</th><th>Source</th></tr></thead>
+  <tbody><tr><td class='mono'>1_preregistration_frozen</td><td><span class="pill p-green">PASS</span></td><td class='mono'>943cb6ce98e4da47</td><td class='mono'>SHA-256 frozen pre-tip</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr><tr><td class='mono'>2_sample_size_settled</td><td><span class="pill p-red">FAIL</span></td><td class='mono'>0</td><td class='mono'>&gt;= 100 settled bets</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr><tr><td class='mono'>3_net_pnl_after_fees</td><td><span class="pill p-red">FAIL</span></td><td class='mono'>$0.00 (fees_verified=False)</td><td class='mono'>&gt; $0.00 AND verified fee schedule</td><td><a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr><tr><td class='mono'>4_stat_sig_vs_breakeven</td><td><span class="pill p-red">FAIL</span></td><td class='mono'>z=0.00</td><td class='mono'>z &gt;= +1.96 (p &lt; 0.05)</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr><tr><td class='mono'>5_luck_stripped_residual</td><td><span class="pill p-red">FAIL</span></td><td class='mono'>+0.0000</td><td class='mono'>&gt; 0.0000 after Pythagorean luck strip</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr><tr><td class='mono'>6_positive_clv_vs_close</td><td><span class="pill p-red">FAIL</span></td><td class='mono'>null</td><td class='mono'>&gt; 0.0000 vs closing line</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/timeprice.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr><tr><td class='mono'>7_bootstrap_ci_lower_bound</td><td><span class="pill p-red">FAIL</span></td><td class='mono'>null</td><td class='mono'>95% CI lo &gt; 0.0000</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/parlays.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr><tr><td class='mono'>8_live_dk_and_max_drawdown</td><td><span class="pill p-red">FAIL</span></td><td class='mono'>dk=False, dd=0.0%</td><td class='mono'>DK verified AND max DD &lt;= 15%</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/props.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr></tbody>
+</table></div>
+<h2>Why Existing Demo Strategies Remain Blocked (Real Supabase z7_sim_trades)</h2>
+<div class="svg-box"><svg viewBox="0 0 760 220" width="100%" role="img" aria-label="Gross vs Net PnL after fees by strategy">
+  <rect x="0" y="0" width="760" height="220" fill="#0d141c" rx="8"/>
+  <line x1="615.6" y1="28" x2="615.6" y2="190" stroke="#475569" stroke-dasharray="3,3"/>
+  <text x="130" y="57.9" fill="#e2e8f0" font-size="12" font-family="monospace" text-anchor="end">liquid_payoff</text><rect x="562.1" y="38.8" width="53.5" height="15.1" fill="#f59e0b" rx="2"/><rect x="549.0" y="56.9" width="66.6" height="15.1" fill="#ef4444" rx="2"/><text x="146" y="71.9" fill="#93a4b8" font-size="10.5" font-family="monospace">gross -32.49 | fees -20.38 | net -52.87 (n=25)</text><text x="130" y="111.9" fill="#e2e8f0" font-size="12" font-family="monospace" text-anchor="end">swing_fade</text><rect x="615.6" y="92.8" width="63.1" height="15.1" fill="#22c55e" rx="2"/><rect x="541.4" y="110.9" width="74.2" height="15.1" fill="#ef4444" rx="2"/><text x="146" y="125.9" fill="#93a4b8" font-size="10.5" font-family="monospace">gross +46.86 | fees -113.92 | net -67.06 (n=133)</text><text x="130" y="165.9" fill="#e2e8f0" font-size="12" font-family="monospace" text-anchor="end">swing_momentum</text><rect x="181.9" y="146.8" width="433.7" height="15.1" fill="#f59e0b" rx="2"/><rect x="163.2" y="164.9" width="452.4" height="15.1" fill="#ef4444" rx="2"/><text x="146" y="179.9" fill="#93a4b8" font-size="10.5" font-family="monospace">gross -3397.09 | fees -333.18 | net -3730.27 (n=802)</text>
+  <text x="140" y="17" fill="#cbd5e1" font-size="11" font-weight="600">Gross PnL before fees (green/amber) vs Net PnL after fees (red) · Signed sqrt scale</text>
+</svg></div>
+<div class="tbl-wrap" style="margin-top:12px"><table>
+  <thead><tr><th>Strategy</th><th>Trades (Closed)</th><th>W / L</th><th>Gross Before Fees</th><th>Est. Fees</th><th>Net Realized PnL</th><th>Backtest Avg WR (n=338)</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td class='mono'>liquid_payoff</td><td class='mono'>25 (25)</td><td class='mono'>5 / 20</td><td class='mono neg'>$-32.49</td><td class='mono warn'>-$20.38</td><td class='mono neg'>$-52.87</td><td class='mono'>40.4%</td><td><a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener noreferrer">Fee PDF</a></td></tr><tr><td class='mono'>swing_fade</td><td class='mono'>133 (130)</td><td class='mono'>18 / 113</td><td class='mono pos'>$+46.86</td><td class='mono warn'>-$113.92</td><td class='mono neg'>$-67.06</td><td class='mono'>19.2%</td><td><a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener noreferrer">Fee PDF</a></td></tr><tr><td class='mono'>swing_momentum</td><td class='mono'>802 (791)</td><td class='mono'>17 / 781</td><td class='mono neg'>$-3397.09</td><td class='mono warn'>-$333.18</td><td class='mono neg'>$-3730.27</td><td class='mono'>15.4%</td><td><a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf" target="_blank" rel="noopener noreferrer">Fee PDF</a></td></tr>
+  </tbody>
+</table></div>
+
+  <footer>
+    <span>Zencoryx2 additive sub-site (<code>multisport-lab/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
+    <span><a href="../directory.html">Site Directory</a> · <a href="limitations.html">Limitations Log</a> · <a href="review.html">Flagged for Review</a></span>
+  </footer>
+</main>
+
+</body>
+</html>

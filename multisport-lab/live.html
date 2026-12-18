@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="zencoryx-surface" content="banner-neutral">
+<title>Live Topics — Zencoryx2 Multi-Sport</title>
+<style>
+:root{
+  --bg:#0b1016;--surface:#121922;--surface2:#17212d;--border:#243244;
+  --text:#e6edf5;--muted:#93a4b8;--accent:#38bdf8;--green:#22c55e;
+  --amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header.topbar{background:#0e151e;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;font-size:15px}
+.brand-badge{background:#123047;color:#7dd3fc;border:1px solid #1e4d6e;border-radius:6px;padding:2px 8px;font-size:11px;font-family:var(--mono)}
+nav.nav{display:flex;flex-wrap:wrap;gap:4px}
+nav.nav a{padding:5px 9px;border-radius:6px;color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap}
+nav.nav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+nav.nav a.active{background:#183047;color:#7dd3fc;border:1px solid #245073}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+.surface-banner{padding:10px 16px;border-radius:8px;margin-bottom:18px;font-size:12px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;letter-spacing:.2px}
+.banner-proj{background:#0d2233;border:1px solid #1e4a6d;color:#93d5fa}
+.banner-bet{background:#2d1616;border:1px solid #6b2626;color:#fca5a5}
+.banner-neutral{background:#151f2b;border:1px solid var(--border);color:#cbd5e1}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:17px;margin:26px 0 10px;color:#f1f5f9;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{font-size:14px;margin:14px 0 6px;color:#cbd5e1}
+p.lead{color:var(--muted);margin:0 0 18px;max-width:900px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.kpi-val{font-size:24px;font-weight:700;font-family:var(--mono);font-variant-numeric:tabular-nums;margin:4px 0}
+.kpi-sub{font-size:12px;color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--amber)}.info{color:var(--accent)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;font-family:var(--mono);white-space:nowrap}
+.p-green{background:#0e2b1d;color:#4ade80;border:1px solid #1d5738}
+.p-red{background:#311414;color:#f87171;border:1px solid #6b2525}
+.p-amber{background:#30210b;color:#fbbf24;border:1px solid #6b4713}
+.p-blue{background:#0f263b;color:#7dd3fc;border:1px solid #1e4d6e}
+.p-slate{background:#1b2533;color:#cbd5e1;border:1px solid #304157}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #1c2836;vertical-align:top}
+th{background:#16202c;color:#cbd5e1;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#16212e}
+.btn{background:#162333;border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+.btn:hover{background:#1e3046}
+.btn.active{background:#183a56;border-color:#2b6c9c;color:#7dd3fc}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+input[type=number],input[type=text],select{background:#0e151e;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 9px;font-family:var(--mono);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.svg-box{background:#0d141c;border:1px solid var(--border);border-radius:10px;padding:12px;overflow-x:auto}
+footer{border-top:1px solid var(--border);margin-top:40px;padding-top:14px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:11px;color:#93c5fd;word-break:break-all}
+.callout{border-left:3px solid var(--accent);background:#101c28;padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.callout.warn{border-left-color:var(--amber);background:#1f1910}
+.callout.bad{border-left-color:var(--red);background:#221314}
+.callout.good{border-left-color:var(--green);background:#0f2018}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>Zencoryx2</span>
+      <span class="brand-badge">multisport-lab / v1</span>
+      <a href="../index.html" style="font-size:12px;font-weight:500;color:var(--muted)">← Root Dashboard</a>
+    </div>
+    <nav class="nav"><a href="index.html" class="">Overview</a>
+<a href="projection.html" class="">Projection</a>
+<a href="bet.html" class="">Bet (Locked)</a>
+<a href="props.html" class="">Props / DK Gate</a>
+<a href="parlays.html" class="">9-of-10 Parlays</a>
+<a href="ncaab.html" class="">NCAAB / Leader</a>
+<a href="timeprice.html" class="">Time × Price</a>
+<a href="live.html" class="active">Live Topics</a>
+<a href="ledger.html" class="">SHA-256 Ledger</a>
+<a href="review.html" class="">Flagged</a>
+<a href="questions.html" class="">Q&amp;A</a>
+<a href="suggestions.html" class="">Suggestions</a>
+<a href="limitations.html" class="">Limits &amp; Apps</a></nav>
+  </div>
+</header>
+<main>
+  <div class="surface-banner banner-neutral">
+    <span>LIVE EVENTS BOARD · 5 TOPICS STRICTLY SEPARATED · NBA INJURY PDF VERIFIED</span>
+    <span class="mono">Snapshot: 2026-12-18 UTC · Demo-Only · Fail-Closed</span>
+  </div>
+  
+<h1>Live Events &amp; Separated 5-Topic Board</h1>
+<p class="lead">
+  All 5 active Supabase market topics are strictly separated with exact resolution base rates and 24h volume — never lumped into Sports.
+</p>
+<h2>Supabase z7_markets by Topic (1,620 Markets)</h2>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Topic</th><th>Total</th><th>Resolved</th><th>YES Rate (Y/N)</th><th>Avg Spread</th><th>24h Dollar Vol</th><th>Source</th></tr></thead>
+  <tbody><tr><td><strong>CRYPTO</strong></td><td class='mono'>871</td><td class='mono'>725</td><td class='mono'>1.2% (9Y/716N)</td><td class='mono'>$0.0425</td><td class='mono'>$84,570,000</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener noreferrer">Kalshi API</a></td></tr><tr><td><strong>ELECTIONS</strong></td><td class='mono'>282</td><td class='mono'>4</td><td class='mono'>0.0% (0Y/4N)</td><td class='mono'>$0.0363</td><td class='mono'>$73,630,000</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener noreferrer">Kalshi API</a></td></tr><tr><td><strong>GAS</strong></td><td class='mono'>231</td><td class='mono'>93</td><td class='mono'>15.0% (14Y/79N)</td><td class='mono'>$0.5447</td><td class='mono'>$2,030,000</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener noreferrer">Kalshi API</a></td></tr><tr><td><strong>CULTURE</strong></td><td class='mono'>134</td><td class='mono'>20</td><td class='mono'>95.0% (19Y/1N)</td><td class='mono'>$0.0435</td><td class='mono'>$17,740,000</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener noreferrer">Kalshi API</a></td></tr><tr><td><strong>GOLF</strong></td><td class='mono'>102</td><td class='mono'>0</td><td class='mono'>n/a (0Y/0N)</td><td class='mono'>$0.0292</td><td class='mono'>$4</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener noreferrer">Kalshi API</a></td></tr></tbody>
+</table></div>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <div class="kpi-label">Official NBA Injury PDF Revision (Verified)</div>
+    <h3 style="margin:6px 0">Revision: 2026-12-18T17:30:00 ET</h3>
+    <p class="kpi-sub mono">Retrieved UTC: 2026-12-18T22:39:28+00:00</p>
+    <p class="kpi-sub">Rows: <strong>154</strong> · Status changes vs 2026-12-18T17:15:00 ET: <strong>2</strong></p>
+    <p style="margin:8px 0"><code class="hash">SHA-256: 96fc27afd6fe33ec9a3f382f852831b9acbc4199dccfa2d4866e1c984aa69df8</code></p>
+    <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_05_30PM.pdf" target="_blank" rel="noopener noreferrer">Official NBA Injury PDF ↗</a>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Live Capture Gate Summary</div>
+    <h3 style="margin:6px 0">Captured: 2026-12-18T22:39:28+00:00</h3>
+    <p class="kpi-sub">Kalshi open: <strong>1,429</strong> · Settled: <strong>7,597</strong></p>
+    <p class="kpi-sub">NBA games today: <strong>12</strong> · Auth demo orders placed: <strong>0</strong></p>
+    <p style="margin:8px 0"><span class="pill p-green">Public Read OK</span> <span class="pill p-red">Bet Surface LOCKED</span></p>
+  </div>
+</div>
+<h2>NBA Scoreboard Sample (from data/live-capture/nba_live_scoreboard.json)</h2>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Date</th><th>Matchup</th><th>Score (A-H)</th><th>Status</th><th>Source</th></tr></thead>
+  <tbody><tr><td class='mono'>2026-12-15</td><td>SA @ CLE</td><td class='mono'>117.0 - 113.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-15</td><td>DEN @ POR</td><td class='mono'>120.0 - 111.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>WSH @ BOS</td><td class='mono'>114.0 - 119.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>LAC @ CHA</td><td class='mono'>86.0 - 109.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>PHX @ DET</td><td class='mono'>120.0 - 108.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>GS @ IND</td><td class='mono'>106.0 - 129.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>CLE @ ORL</td><td class='mono'>130.0 - 112.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>DAL @ BKN</td><td class='mono'>124.0 - 118.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>SA @ TOR</td><td class='mono'>106.0 - 93.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>UTAH @ CHI</td><td class='mono'>96.0 - 131.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>MIA @ MEM</td><td class='mono'>106.0 - 113.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr><tr><td class='mono'>2026-12-16</td><td>NY @ NO</td><td class='mono'>114.0 - 113.0</td><td><span class='pill p-slate'>Final</span></td><td><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN</a></td></tr></tbody>
+</table></div>
+
+  <footer>
+    <span>Zencoryx2 additive sub-site (<code>multisport-lab/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
+    <span><a href="../directory.html">Site Directory</a> · <a href="limitations.html">Limitations Log</a> · <a href="review.html">Flagged for Review</a></span>
+  </footer>
+</main>
+
+</body>
+</html>

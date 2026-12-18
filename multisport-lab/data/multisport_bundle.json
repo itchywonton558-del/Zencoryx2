@@ -1,0 +1,1777 @@
+{
+  "generated_at_utc": "2026-12-18T23:55:00Z",
+  "props": {
+    "surface": "PROJECTION_ONLY_GATED",
+    "bet_eligible_props": 0,
+    "live_draftkings_connected": false,
+    "policy": "Fail-closed: DraftKings odds fields stay blank/null whenever no authorized live DraftKings quote exists. No synthetic or guessed lines are ever published.",
+    "sports": [
+      {
+        "sport": "NBA",
+        "league": "National Basketball Association",
+        "kalshi_game_series": "KXNBAGAME",
+        "kalshi_demo_status": "VERIFIED (series-scoped; 33 local event JSONs, 5,217 trade prints)",
+        "draftkings_live_feed": "UNAVAILABLE (no authorized API key/feed; blank by policy)",
+        "official_scoreboard_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+        "official_injury_url": "https://official.nba.com/nba-injury-report/",
+        "kalshi_endpoint": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&with_nested_markets=true",
+        "props_published": 0,
+        "gate_decision": "BLOCKED \u2014 No verified live DraftKings odds feed"
+      },
+      {
+        "sport": "NFL",
+        "league": "National Football League",
+        "kalshi_game_series": "KXNFLGAME (unverified on demo)",
+        "kalshi_demo_status": "NOT IN /events (only awards/retirements like KXESPYNFL, KXNFLRETIRE in generic capture)",
+        "draftkings_live_feed": "UNAVAILABLE (no authorized API key/feed; blank by policy)",
+        "official_scoreboard_url": "https://www.espn.com/nfl/scoreboard",
+        "official_injury_url": "https://www.nfl.com/injuries/",
+        "kalshi_endpoint": "https://external-api.demo.kalshi.co/trade-api/v2/series?category=Sports",
+        "props_published": 0,
+        "gate_decision": "BLOCKED \u2014 Missing series-verified game tickers + DK feed"
+      },
+      {
+        "sport": "NCAAF",
+        "league": "NCAA Football (Men's FBS)",
+        "kalshi_game_series": "KXNCAAFGAME (unverified on demo)",
+        "kalshi_demo_status": "NOT IN /events (only futures/coach-leave like KXNCAAFTFUT, KXNCAAFCOACHLEAVE)",
+        "draftkings_live_feed": "UNAVAILABLE (no authorized API key/feed; blank by policy)",
+        "official_scoreboard_url": "https://www.espn.com/college-football/scoreboard",
+        "official_injury_url": "https://www.espn.com/college-sports/scoreboard",
+        "kalshi_endpoint": "https://external-api.demo.kalshi.co/trade-api/v2/series?category=Sports",
+        "props_published": 0,
+        "gate_decision": "BLOCKED \u2014 Missing series-verified game tickers + DK feed"
+      },
+      {
+        "sport": "NCAAB (M)",
+        "league": "NCAA Men's Basketball (D-I)",
+        "kalshi_game_series": "KXNCAAMBGAME (unverified on demo)",
+        "kalshi_demo_status": "NOT IN /events (only coach-leave like KXNCAAMBCOACHLEAVE in generic capture)",
+        "draftkings_live_feed": "UNAVAILABLE (no authorized API key/feed; blank by policy)",
+        "official_scoreboard_url": "https://www.espn.com/mens-college-basketball/scoreboard",
+        "official_injury_url": "https://www.espn.com/college-sports/scoreboard",
+        "kalshi_endpoint": "https://external-api.demo.kalshi.co/trade-api/v2/series?category=Sports",
+        "props_published": 0,
+        "gate_decision": "BLOCKED \u2014 Missing D-I game logs + DK feed + series verify"
+      },
+      {
+        "sport": "NCAAW (W)",
+        "league": "NCAA Women's Basketball (D-I)",
+        "kalshi_game_series": "KXNCAAWBGAME (unverified on demo)",
+        "kalshi_demo_status": "NOT IN /events (only conf-streak/backpay like KXNCAAWBCONFSTREAK)",
+        "draftkings_live_feed": "UNAVAILABLE (no authorized API key/feed; blank by policy)",
+        "official_scoreboard_url": "https://www.espn.com/womens-college-basketball/scoreboard",
+        "official_injury_url": "https://www.espn.com/college-sports/scoreboard",
+        "kalshi_endpoint": "https://external-api.demo.kalshi.co/trade-api/v2/series?category=Sports",
+        "props_published": 0,
+        "gate_decision": "BLOCKED \u2014 Missing D-I game logs + DK feed + series verify"
+      }
+    ],
+    "worked_math_example_label": "SYNTHETIC FORMULA VERIFICATION ONLY (NOT A LIVE BET)",
+    "worked_math_example": {
+      "dk_raw_over": 0.574468,
+      "dk_raw_under": 0.47619,
+      "dk_devig_mult": 0.54677,
+      "dk_devig_power": 0.550363,
+      "shrunk_stats": {
+        "raw_rate": 0.9,
+        "shrunk_prob": 0.725,
+        "wilson_lo": 0.59585,
+        "wilson_hi": 0.982124,
+        "prior_mean": 0.55,
+        "prior_strength": 10.0,
+        "shrinkage_weight": 0.5
+      },
+      "edge_vs_dk_power": 0.174637,
+      "kalshi_fee_analysis": {
+        "fair_prob": 0.725,
+        "ask_price": 0.58,
+        "fee_estimate_dollars": 0.02,
+        "fee_verified": false,
+        "effective_cost": 0.6,
+        "gross_edge": 0.145,
+        "net_edge": 0.125,
+        "full_kelly": 0.3125,
+        "quarter_kelly": 0.078125
+      },
+      "min_edge_threshold": 0.03,
+      "decision": "PASS_CANDIDATE (requires live verification)"
+    }
+  },
+  "parlays": {
+    "surface": "PROJECTION_ONLY_GATED",
+    "live_parlays_published": 0,
+    "fail_closed_reason": "Only 20 committed NBA sample log rows exist in data/player_game_logs.json and 0 verified live DraftKings/multi-sport 10-game player logs exist. Publishing live 9-of-10 parlays without verified L10 logs and live pricing would fabricate hit rates.",
+    "repo_player_logs_audit": {
+      "dataset": "nba_player_game_logs_and_leaders",
+      "season": "2026-27",
+      "retrieved_at_utc": "2026-12-16T06:50:00Z",
+      "coverage_limitation": "Full single-game box score captured for 2026-12-15 SAS@CLE (0022600366) plus Top-14 scoring leaders season averages from nba.com/stats/players/traditional. Remaining injury-report players require scheduled stats.nba.com game-log ingestion; missing values are left blank/null and never inferred.",
+      "sample_records": 20
+    },
+    "shrinkage_demonstration_9_of_10": {
+      "raw_rate": 0.9,
+      "shrunk_prob": 0.725,
+      "wilson_lo": 0.59585,
+      "wilson_hi": 0.982124,
+      "prior_mean": 0.55,
+      "prior_strength": 10.0,
+      "shrinkage_weight": 0.5
+    },
+    "naive_vs_correlated_2leg": [
+      {
+        "rho": 0.0,
+        "raw_naive_9of10": 0.81,
+        "shrunk_naive": 0.525625,
+        "shrunk_correlated": 0.525625,
+        "ratio_corr_vs_naive": 1.0,
+        "fair_decimal_corr": 1.9025
+      },
+      {
+        "rho": 0.15,
+        "raw_naive_9of10": 0.81,
+        "shrunk_naive": 0.525625,
+        "shrunk_correlated": 0.542802,
+        "ratio_corr_vs_naive": 1.0327,
+        "fair_decimal_corr": 1.8423
+      },
+      {
+        "rho": 0.3,
+        "raw_naive_9of10": 0.81,
+        "shrunk_naive": 0.525625,
+        "shrunk_correlated": 0.561122,
+        "ratio_corr_vs_naive": 1.0675,
+        "fair_decimal_corr": 1.7821
+      },
+      {
+        "rho": 0.45,
+        "raw_naive_9of10": 0.81,
+        "shrunk_naive": 0.525625,
+        "shrunk_correlated": 0.581012,
+        "ratio_corr_vs_naive": 1.1054,
+        "fair_decimal_corr": 1.7211
+      }
+    ],
+    "naive_vs_correlated_3leg": [
+      {
+        "rho": 0.0,
+        "raw_naive_9of10": 0.729,
+        "shrunk_naive": 0.381078,
+        "shrunk_correlated": 0.381078,
+        "ratio_corr_vs_naive": 1.0,
+        "fair_decimal_corr": 2.6241
+      },
+      {
+        "rho": 0.15,
+        "raw_naive_9of10": 0.729,
+        "shrunk_naive": 0.381078,
+        "shrunk_correlated": 0.417043,
+        "ratio_corr_vs_naive": 1.0944,
+        "fair_decimal_corr": 2.3978
+      },
+      {
+        "rho": 0.3,
+        "raw_naive_9of10": 0.729,
+        "shrunk_naive": 0.381078,
+        "shrunk_correlated": 0.45297,
+        "ratio_corr_vs_naive": 1.1887,
+        "fair_decimal_corr": 2.2076
+      },
+      {
+        "rho": 0.45,
+        "raw_naive_9of10": 0.729,
+        "shrunk_naive": 0.381078,
+        "shrunk_correlated": 0.489949,
+        "ratio_corr_vs_naive": 1.2857,
+        "fair_decimal_corr": 2.041
+      }
+    ],
+    "source_urls": [
+      "https://itchywonton558-del.github.io/Zencoryx2/data/player_game_logs.json",
+      "https://www.espn.com/nba/stats/player",
+      "https://www.espn.com/mens-college-basketball/scoreboard",
+      "https://www.espn.com/womens-college-basketball/scoreboard"
+    ]
+  },
+  "ncaab": {
+    "surface": "PROJECTION_AND_PREREGISTRATION",
+    "bet_unlocked": false,
+    "ncaab_womens_data_status": "SCHEMA_READY_DATA_GAP: ESPN scoreboards verified reachable for 2026-12-18 (Grambling vs #6 Duke, Mount St. Mary's vs #21 Nebraska, Holy Cross vs #23 Texas A&M), but historical D-I team efficiency, pace, arena coordinates, and game-level Kalshi demo series tickers are NOT yet ingested. No synthetic college Elo ratings are fabricated.",
+    "verified_espn_urls": [
+      "https://www.espn.com/mens-college-basketball/scoreboard",
+      "https://www.espn.com/womens-college-basketball/scoreboard",
+      "https://www.espn.com/college-football/scoreboard",
+      "https://www.espn.com/nfl/scoreboard"
+    ],
+    "preregs": [
+      {
+        "strategy_id": "MS-S1",
+        "name": "Dual-Estimator Disagreement Singles",
+        "universe": "NBA / NCAAB (M) / NCAAW (W) game moneylines",
+        "signal": "Enter only when |p_Elo - p_Eff| <= 0.06 AND |blend - market_ask - fee| >= 0.04",
+        "estimator_pin": "Elo HCA pinned to trailing measured home-win rate; Possessions x PPP",
+        "luck_filter": "Exclude teams with |Pythagorean luck z| > 2.0",
+        "settlement_rule": "Official league final score / Kalshi resolution == yes|no",
+        "frozen_at_utc": "2026-12-18T00:00:00Z",
+        "reward_tier_rule": "Tier A only if all 8 validation gates pass",
+        "prereg_sha256": "943cb6ce98e4da47b5b95bca535cb597291391f59abe73f0aee439b6404fc9a9"
+      },
+      {
+        "strategy_id": "MS-S2",
+        "name": "Luck-Stripped Noise-Band Fade",
+        "universe": "NBA & NCAAB (M) over-performing favorites (|z| > 2.0)",
+        "signal": "Fade teams winning >2.0 sigma above Pythagorean expectation when ask >= model + fee + 0.03",
+        "estimator_pin": "Pythagorean exponent 13.91 (NBA) / 11.5 (NCAAB placeholder pending fit)",
+        "luck_filter": "Requires >= 12 games played before z-score eligibility",
+        "settlement_rule": "Official league final score / Kalshi resolution",
+        "frozen_at_utc": "2026-12-18T00:00:00Z",
+        "reward_tier_rule": "Tier B if n >= 100 settled, net PnL > 0, luck-stripped residual > 0",
+        "prereg_sha256": "50424af54d7bf25c162dd7174cb643c4f062e68b9824dd6de879248432573b17"
+      },
+      {
+        "strategy_id": "MS-S3",
+        "name": "Shrunk 9-of-10 Same-Slate Correlated Parlay",
+        "universe": "Verified L10 player props across NBA/NFL/NCAAF/NCAAB/NCAAW",
+        "signal": "Beta-Binomial shrunk prob (prior 0.55, k=10) priced via Gaussian copula rho vs naive",
+        "estimator_pin": "Measured empirical rho required (n >= 30 overlapping games per pair)",
+        "luck_filter": "Reject legs whose Wilson 95% CI lower bound <= market implied prob",
+        "settlement_rule": "Official box score + DraftKings settlement rules",
+        "frozen_at_utc": "2026-12-18T00:00:00Z",
+        "reward_tier_rule": "Blocked until live DK feed + verified L10 logs exist",
+        "prereg_sha256": "7e8a8f2923eed4d2b03fb9cc9c27a6e56cb8e60bd068b2c2bdc484ea40e663ef"
+      },
+      {
+        "strategy_id": "MS-S4",
+        "name": "Injury Minutes-Redistribution Prop",
+        "universe": "NBA & NCAAB games within 60m of verified official injury PDF revision",
+        "signal": "Redistribute OUT player minutes across active top-8 rotation conserving 240/200 min",
+        "estimator_pin": "Revision timestamp + retrieval timestamp both logged before tip",
+        "luck_filter": "No attribution without timestamped official PDF artifact",
+        "settlement_rule": "Official box score + verified closing line",
+        "frozen_at_utc": "2026-12-18T00:00:00Z",
+        "reward_tier_rule": "Research-only until n >= 100 post-revision settled props",
+        "prereg_sha256": "9bea64c5e77d5856a8c966a0822062f2af12ed999c81b7cbcd9585e1bf095c37"
+      }
+    ],
+    "leaderboard": [
+      {
+        "strategy_id": "MS-S1",
+        "name": "Dual-Estimator Disagreement Singles",
+        "prereg_sha256": "943cb6ce98e4da47b5b95bca535cb597291391f59abe73f0aee439b6404fc9a9",
+        "n_settled": 0,
+        "reward_tier": "NONE (GATED)",
+        "gates_passed": "1/8",
+        "status": "LOCKED (FAIL-CLOSED)",
+        "gate_detail": {
+          "n_passed": 1,
+          "n_total": 8,
+          "unlocked_for_bet": false,
+          "status": "LOCKED (FAIL-CLOSED)",
+          "gates": [
+            {
+              "name": "1_preregistration_frozen",
+              "passed": true,
+              "observed": "943cb6ce98e4da47",
+              "threshold": "SHA-256 frozen pre-tip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+            },
+            {
+              "name": "2_sample_size_settled",
+              "passed": false,
+              "observed": "0",
+              "threshold": ">= 100 settled bets",
+              "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+            },
+            {
+              "name": "3_net_pnl_after_fees",
+              "passed": false,
+              "observed": "$0.00 (fees_verified=False)",
+              "threshold": "> $0.00 AND verified fee schedule",
+              "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+            },
+            {
+              "name": "4_stat_sig_vs_breakeven",
+              "passed": false,
+              "observed": "z=0.00",
+              "threshold": "z >= +1.96 (p < 0.05)",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "5_luck_stripped_residual",
+              "passed": false,
+              "observed": "+0.0000",
+              "threshold": "> 0.0000 after Pythagorean luck strip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "6_positive_clv_vs_close",
+              "passed": false,
+              "observed": "null",
+              "threshold": "> 0.0000 vs closing line",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/timeprice.html"
+            },
+            {
+              "name": "7_bootstrap_ci_lower_bound",
+              "passed": false,
+              "observed": "null",
+              "threshold": "95% CI lo > 0.0000",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/parlays.html"
+            },
+            {
+              "name": "8_live_dk_and_max_drawdown",
+              "passed": false,
+              "observed": "dk=False, dd=0.0%",
+              "threshold": "DK verified AND max DD <= 15%",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/props.html"
+            }
+          ]
+        }
+      },
+      {
+        "strategy_id": "MS-S2",
+        "name": "Luck-Stripped Noise-Band Fade",
+        "prereg_sha256": "50424af54d7bf25c162dd7174cb643c4f062e68b9824dd6de879248432573b17",
+        "n_settled": 0,
+        "reward_tier": "NONE (GATED)",
+        "gates_passed": "1/8",
+        "status": "LOCKED (FAIL-CLOSED)",
+        "gate_detail": {
+          "n_passed": 1,
+          "n_total": 8,
+          "unlocked_for_bet": false,
+          "status": "LOCKED (FAIL-CLOSED)",
+          "gates": [
+            {
+              "name": "1_preregistration_frozen",
+              "passed": true,
+              "observed": "50424af54d7bf25c",
+              "threshold": "SHA-256 frozen pre-tip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+            },
+            {
+              "name": "2_sample_size_settled",
+              "passed": false,
+              "observed": "0",
+              "threshold": ">= 100 settled bets",
+              "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+            },
+            {
+              "name": "3_net_pnl_after_fees",
+              "passed": false,
+              "observed": "$0.00 (fees_verified=False)",
+              "threshold": "> $0.00 AND verified fee schedule",
+              "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+            },
+            {
+              "name": "4_stat_sig_vs_breakeven",
+              "passed": false,
+              "observed": "z=0.00",
+              "threshold": "z >= +1.96 (p < 0.05)",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "5_luck_stripped_residual",
+              "passed": false,
+              "observed": "+0.0000",
+              "threshold": "> 0.0000 after Pythagorean luck strip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "6_positive_clv_vs_close",
+              "passed": false,
+              "observed": "null",
+              "threshold": "> 0.0000 vs closing line",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/timeprice.html"
+            },
+            {
+              "name": "7_bootstrap_ci_lower_bound",
+              "passed": false,
+              "observed": "null",
+              "threshold": "95% CI lo > 0.0000",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/parlays.html"
+            },
+            {
+              "name": "8_live_dk_and_max_drawdown",
+              "passed": false,
+              "observed": "dk=False, dd=0.0%",
+              "threshold": "DK verified AND max DD <= 15%",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/props.html"
+            }
+          ]
+        }
+      },
+      {
+        "strategy_id": "MS-S3",
+        "name": "Shrunk 9-of-10 Same-Slate Correlated Parlay",
+        "prereg_sha256": "7e8a8f2923eed4d2b03fb9cc9c27a6e56cb8e60bd068b2c2bdc484ea40e663ef",
+        "n_settled": 0,
+        "reward_tier": "NONE (GATED)",
+        "gates_passed": "1/8",
+        "status": "LOCKED (FAIL-CLOSED)",
+        "gate_detail": {
+          "n_passed": 1,
+          "n_total": 8,
+          "unlocked_for_bet": false,
+          "status": "LOCKED (FAIL-CLOSED)",
+          "gates": [
+            {
+              "name": "1_preregistration_frozen",
+              "passed": true,
+              "observed": "7e8a8f2923eed4d2",
+              "threshold": "SHA-256 frozen pre-tip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+            },
+            {
+              "name": "2_sample_size_settled",
+              "passed": false,
+              "observed": "0",
+              "threshold": ">= 100 settled bets",
+              "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+            },
+            {
+              "name": "3_net_pnl_after_fees",
+              "passed": false,
+              "observed": "$0.00 (fees_verified=False)",
+              "threshold": "> $0.00 AND verified fee schedule",
+              "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+            },
+            {
+              "name": "4_stat_sig_vs_breakeven",
+              "passed": false,
+              "observed": "z=0.00",
+              "threshold": "z >= +1.96 (p < 0.05)",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "5_luck_stripped_residual",
+              "passed": false,
+              "observed": "+0.0000",
+              "threshold": "> 0.0000 after Pythagorean luck strip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "6_positive_clv_vs_close",
+              "passed": false,
+              "observed": "null",
+              "threshold": "> 0.0000 vs closing line",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/timeprice.html"
+            },
+            {
+              "name": "7_bootstrap_ci_lower_bound",
+              "passed": false,
+              "observed": "null",
+              "threshold": "95% CI lo > 0.0000",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/parlays.html"
+            },
+            {
+              "name": "8_live_dk_and_max_drawdown",
+              "passed": false,
+              "observed": "dk=False, dd=0.0%",
+              "threshold": "DK verified AND max DD <= 15%",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/props.html"
+            }
+          ]
+        }
+      },
+      {
+        "strategy_id": "MS-S4",
+        "name": "Injury Minutes-Redistribution Prop",
+        "prereg_sha256": "9bea64c5e77d5856a8c966a0822062f2af12ed999c81b7cbcd9585e1bf095c37",
+        "n_settled": 0,
+        "reward_tier": "NONE (GATED)",
+        "gates_passed": "1/8",
+        "status": "LOCKED (FAIL-CLOSED)",
+        "gate_detail": {
+          "n_passed": 1,
+          "n_total": 8,
+          "unlocked_for_bet": false,
+          "status": "LOCKED (FAIL-CLOSED)",
+          "gates": [
+            {
+              "name": "1_preregistration_frozen",
+              "passed": true,
+              "observed": "9bea64c5e77d5856",
+              "threshold": "SHA-256 frozen pre-tip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+            },
+            {
+              "name": "2_sample_size_settled",
+              "passed": false,
+              "observed": "0",
+              "threshold": ">= 100 settled bets",
+              "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
+            },
+            {
+              "name": "3_net_pnl_after_fees",
+              "passed": false,
+              "observed": "$0.00 (fees_verified=False)",
+              "threshold": "> $0.00 AND verified fee schedule",
+              "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+            },
+            {
+              "name": "4_stat_sig_vs_breakeven",
+              "passed": false,
+              "observed": "z=0.00",
+              "threshold": "z >= +1.96 (p < 0.05)",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "5_luck_stripped_residual",
+              "passed": false,
+              "observed": "+0.0000",
+              "threshold": "> 0.0000 after Pythagorean luck strip",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ncaab.html"
+            },
+            {
+              "name": "6_positive_clv_vs_close",
+              "passed": false,
+              "observed": "null",
+              "threshold": "> 0.0000 vs closing line",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/timeprice.html"
+            },
+            {
+              "name": "7_bootstrap_ci_lower_bound",
+              "passed": false,
+              "observed": "null",
+              "threshold": "95% CI lo > 0.0000",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/parlays.html"
+            },
+            {
+              "name": "8_live_dk_and_max_drawdown",
+              "passed": false,
+              "observed": "dk=False, dd=0.0%",
+              "threshold": "DK verified AND max DD <= 15%",
+              "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/props.html"
+            }
+          ]
+        }
+      }
+    ],
+    "nba_dual_estimator_calibration_checks": [
+      {
+        "matchup": "CLE @ SAS",
+        "home_record": "22-5",
+        "away_record": "10-16",
+        "dual": {
+          "disagreement_headline": 0.015716,
+          "flag_high_disagreement": false,
+          "p_elo": 0.928336,
+          "p_efficiency": 0.91262,
+          "oos_weighted_blend": 0.920478,
+          "weights": {
+            "elo": 0.5,
+            "efficiency": 0.5
+          }
+        },
+        "expected_margin": 15.61,
+        "home_luck_z": 0.42,
+        "home_pass_luck_band": true,
+        "source_url": "https://www.nba.com/stats/teams/advanced",
+        "retrieved_at_utc": "2026-12-16T06:50:00Z"
+      },
+      {
+        "matchup": "POR @ DEN",
+        "home_record": "13-10",
+        "away_record": "15-10",
+        "dual": {
+          "disagreement_headline": 0.050602,
+          "flag_high_disagreement": false,
+          "p_elo": 0.374598,
+          "p_efficiency": 0.4252,
+          "oos_weighted_blend": 0.399899,
+          "weights": {
+            "elo": 0.5,
+            "efficiency": 0.5
+          }
+        },
+        "expected_margin": -2.17,
+        "home_luck_z": 0.943,
+        "home_pass_luck_band": true,
+        "source_url": "https://www.nba.com/stats/teams/advanced",
+        "retrieved_at_utc": "2026-12-16T06:50:00Z"
+      },
+      {
+        "matchup": "WAS @ BOS",
+        "home_record": "18-8",
+        "away_record": "9-17",
+        "dual": {
+          "disagreement_headline": 0.009795,
+          "flag_high_disagreement": false,
+          "p_elo": 0.962752,
+          "p_efficiency": 0.952957,
+          "oos_weighted_blend": 0.957854,
+          "weights": {
+            "elo": 0.5,
+            "efficiency": 0.5
+          }
+        },
+        "expected_margin": 19.25,
+        "home_luck_z": -1.022,
+        "home_pass_luck_band": true,
+        "source_url": "https://www.nba.com/stats/teams/advanced",
+        "retrieved_at_utc": "2026-12-16T06:50:00Z"
+      },
+      {
+        "matchup": "CHA @ LAC",
+        "home_record": "5-19",
+        "away_record": "7-17",
+        "dual": {
+          "disagreement_headline": 0.007757,
+          "flag_high_disagreement": false,
+          "p_elo": 0.60761,
+          "p_efficiency": 0.615367,
+          "oos_weighted_blend": 0.611488,
+          "weights": {
+            "elo": 0.5,
+            "efficiency": 0.5
+          }
+        },
+        "expected_margin": 3.37,
+        "home_luck_z": -1.143,
+        "home_pass_luck_band": true,
+        "source_url": "https://www.nba.com/stats/teams/advanced",
+        "retrieved_at_utc": "2026-12-16T06:50:00Z"
+      }
+    ],
+    "minutes_redistribution_demo": {
+      "label": "UNIT TEST CONSERVING 240.0 TEAM MINUTES (NOT A LIVE PROJECTION)",
+      "out_players": [
+        "Out_Player"
+      ],
+      "total_minutes_after": 240.0,
+      "top_5_after": {
+        "Starter_1": 35.65,
+        "Starter_2": 33.55,
+        "Starter_3": 31.46,
+        "Starter_4": 29.36,
+        "Starter_5": 27.26
+      }
+    },
+    "ledger": {
+      "entry_count": 4,
+      "chain_verified": true,
+      "chain_error": null,
+      "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "tip_hash": "386dd68bed9644280c154b6958af943719118e5b45f42ac3ea2648ef2083255d",
+      "entries": [
+        {
+          "seq": 0,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "entry_hash": "1b106bc1ac13b8337acc76947847b1582ef183ad1633dcb8bd9d09249b629327",
+          "payload": {
+            "event_type": "PREREGISTRATION_FROZEN",
+            "strategy_id": "MS-S1",
+            "prereg_sha256": "943cb6ce98e4da47b5b95bca535cb597291391f59abe73f0aee439b6404fc9a9",
+            "frozen_at_utc": "2026-12-18T00:00:00Z",
+            "universe": "NBA / NCAAB (M) / NCAAW (W) game moneylines",
+            "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+          }
+        },
+        {
+          "seq": 1,
+          "prev_hash": "1b106bc1ac13b8337acc76947847b1582ef183ad1633dcb8bd9d09249b629327",
+          "entry_hash": "2f9cb28105274df4050a2589bba46255a96c8e5980428a6543666ab708ee3623",
+          "payload": {
+            "event_type": "PREREGISTRATION_FROZEN",
+            "strategy_id": "MS-S2",
+            "prereg_sha256": "50424af54d7bf25c162dd7174cb643c4f062e68b9824dd6de879248432573b17",
+            "frozen_at_utc": "2026-12-18T00:00:00Z",
+            "universe": "NBA & NCAAB (M) over-performing favorites (|z| > 2.0)",
+            "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+          }
+        },
+        {
+          "seq": 2,
+          "prev_hash": "2f9cb28105274df4050a2589bba46255a96c8e5980428a6543666ab708ee3623",
+          "entry_hash": "4744e7a33bc5788dfb81c9fc7a8cf74ca6035a8c1d1ee811a5c51ec544ec0b9c",
+          "payload": {
+            "event_type": "PREREGISTRATION_FROZEN",
+            "strategy_id": "MS-S3",
+            "prereg_sha256": "7e8a8f2923eed4d2b03fb9cc9c27a6e56cb8e60bd068b2c2bdc484ea40e663ef",
+            "frozen_at_utc": "2026-12-18T00:00:00Z",
+            "universe": "Verified L10 player props across NBA/NFL/NCAAF/NCAAB/NCAAW",
+            "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+          }
+        },
+        {
+          "seq": 3,
+          "prev_hash": "4744e7a33bc5788dfb81c9fc7a8cf74ca6035a8c1d1ee811a5c51ec544ec0b9c",
+          "entry_hash": "386dd68bed9644280c154b6958af943719118e5b45f42ac3ea2648ef2083255d",
+          "payload": {
+            "event_type": "PREREGISTRATION_FROZEN",
+            "strategy_id": "MS-S4",
+            "prereg_sha256": "9bea64c5e77d5856a8c966a0822062f2af12ed999c81b7cbcd9585e1bf095c37",
+            "frozen_at_utc": "2026-12-18T00:00:00Z",
+            "universe": "NBA & NCAAB games within 60m of verified official injury PDF revision",
+            "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html"
+          }
+        }
+      ]
+    }
+  },
+  "timeprice": {
+    "supabase_snapshot": {
+      "schema_version": "1.0.0",
+      "captured_at_utc": "2026-12-18T23:47:02Z",
+      "source": {
+        "provider": "Supabase (connected read-only)",
+        "project_name": "zencoryx-kalshi-demo",
+        "project_ref": "feaxzaenefobyfiuyyur",
+        "region": "us-east-1",
+        "postgres_version": "17.12.0.002",
+        "status": "ACTIVE_HEALTHY",
+        "kalshi_demo_api_base": "https://external-api.demo.kalshi.co/trade-api/v2",
+        "official_docs_url": "https://docs.kalshi.com/getting_started/api_environments"
+      },
+      "table_counts": {
+        "public_tables_total": 62,
+        "z7_ticks": 776711,
+        "z7_swings": 1303,
+        "z7_sim_trades": 960,
+        "z7_backtests": 1014,
+        "z7_markets": 1620,
+        "z7_series": 6202,
+        "z7_account_snapshots": 5752,
+        "tracked_event": 6252,
+        "tracked_market": 824,
+        "price_tick": 570,
+        "live_ticks": 83,
+        "live_resolutions": 31,
+        "demo_order": 3,
+        "demo_autopilot_orders": 1
+      },
+      "bounds": {
+        "z7_ticks_start": "2026-12-15T18:35:04.131Z",
+        "z7_ticks_end": "2026-12-18T23:47:02.476Z",
+        "z7_ticks_unique_tickers": 217,
+        "z7_swings_start": "2026-12-15T18:37:15.06502Z",
+        "z7_swings_end": "2026-12-18T23:35:13.791Z",
+        "z7_swings_unique_tickers": 52,
+        "z7_swings_causality_verified": 0,
+        "z7_sim_trades_unique_tickers": 44
+      },
+      "swings_by_horizon": [
+        {
+          "horizon": "<60s (seconds)",
+          "n_swings": 1030,
+          "avg_abs_delta": 0.289,
+          "med_abs_delta": 0.13,
+          "up_cnt": 509,
+          "down_cnt": 521,
+          "verified_cnt": 0
+        },
+        {
+          "horizon": "1-60m (minutes)",
+          "n_swings": 263,
+          "avg_abs_delta": 0.2933,
+          "med_abs_delta": 0.12,
+          "up_cnt": 124,
+          "down_cnt": 139,
+          "verified_cnt": 0
+        },
+        {
+          "horizon": ">=60m (hours)",
+          "n_swings": 10,
+          "avg_abs_delta": 0.3394,
+          "med_abs_delta": 0.287,
+          "up_cnt": 8,
+          "down_cnt": 2,
+          "verified_cnt": 0
+        }
+      ],
+      "swings_by_price_bucket": [
+        {
+          "price_bucket": "0.00-0.19",
+          "n_swings": 613,
+          "avg_abs_delta": 0.2844,
+          "med_window_s": 28.3
+        },
+        {
+          "price_bucket": "0.20-0.39",
+          "n_swings": 55,
+          "avg_abs_delta": 0.202,
+          "med_window_s": 30.4
+        },
+        {
+          "price_bucket": "0.40-0.59",
+          "n_swings": 226,
+          "avg_abs_delta": 0.3208,
+          "med_window_s": 15.1
+        },
+        {
+          "price_bucket": "0.60-0.79",
+          "n_swings": 210,
+          "avg_abs_delta": 0.1331,
+          "med_window_s": 15.0
+        },
+        {
+          "price_bucket": "0.80-1.00",
+          "n_swings": 199,
+          "avg_abs_delta": 0.4638,
+          "med_window_s": 30.0
+        }
+      ],
+      "swings_by_topic": [
+        {
+          "topic": "crypto",
+          "up_cnt": 380,
+          "down_cnt": 413,
+          "total": 793
+        },
+        {
+          "topic": "culture",
+          "up_cnt": 152,
+          "down_cnt": 128,
+          "total": 280
+        },
+        {
+          "topic": "elections",
+          "up_cnt": 61,
+          "down_cnt": 74,
+          "total": 135,
+          "note": "Dominated by KXECCOMPACT-30 flickering 0.01 <-> 0.99 (avg |delta| ~0.89-0.92)"
+        },
+        {
+          "topic": "gas",
+          "up_cnt": 47,
+          "down_cnt": 47,
+          "total": 94
+        },
+        {
+          "topic": "golf",
+          "up_cnt": 1,
+          "down_cnt": 0,
+          "total": 1
+        }
+      ],
+      "markets_by_topic": [
+        {
+          "topic": "crypto",
+          "total_markets": 871,
+          "resolved_markets": 725,
+          "yes_count": 9,
+          "no_count": 716,
+          "yes_rate": 0.0124,
+          "avg_spread": 0.0425,
+          "dollar_vol_24h": 84570000
+        },
+        {
+          "topic": "elections",
+          "total_markets": 282,
+          "resolved_markets": 4,
+          "yes_count": 0,
+          "no_count": 4,
+          "yes_rate": 0.0,
+          "avg_spread": 0.0363,
+          "dollar_vol_24h": 73630000
+        },
+        {
+          "topic": "gas",
+          "total_markets": 231,
+          "resolved_markets": 93,
+          "yes_count": 14,
+          "no_count": 79,
+          "yes_rate": 0.1505,
+          "avg_spread": 0.5447,
+          "dollar_vol_24h": 2030000
+        },
+        {
+          "topic": "culture",
+          "total_markets": 134,
+          "resolved_markets": 20,
+          "yes_count": 19,
+          "no_count": 1,
+          "yes_rate": 0.95,
+          "avg_spread": 0.0435,
+          "dollar_vol_24h": 17740000
+        },
+        {
+          "topic": "golf",
+          "total_markets": 102,
+          "resolved_markets": 0,
+          "yes_count": 0,
+          "no_count": 0,
+          "yes_rate": null,
+          "avg_spread": 0.0292,
+          "dollar_vol_24h": 4
+        }
+      ],
+      "sim_trades_by_strategy": [
+        {
+          "strategy": "liquid_payoff",
+          "n_trades": 25,
+          "n_closed": 25,
+          "wins": 5,
+          "losses": 20,
+          "net_pnl": -52.87,
+          "total_fees": 20.38,
+          "gross_pnl_before_fees": -32.49,
+          "avg_pnl": -2.1148
+        },
+        {
+          "strategy": "swing_fade",
+          "n_trades": 133,
+          "n_closed": 130,
+          "wins": 18,
+          "losses": 113,
+          "net_pnl": -67.058,
+          "total_fees": 113.92,
+          "gross_pnl_before_fees": 46.862,
+          "avg_pnl": -0.5119
+        },
+        {
+          "strategy": "swing_momentum",
+          "n_trades": 802,
+          "n_closed": 791,
+          "wins": 17,
+          "losses": 781,
+          "net_pnl": -3730.269,
+          "total_fees": 333.18,
+          "gross_pnl_before_fees": -3397.089,
+          "avg_pnl": -4.6745
+        }
+      ],
+      "backtests_by_strategy": [
+        {
+          "strategy": "liquid_payoff",
+          "n_runs": 338,
+          "avg_win_rate": 0.4035,
+          "avg_pnl": -0.217,
+          "min_pnl": -10.77,
+          "max_pnl": 3.4,
+          "avg_max_dd": 0.7091
+        },
+        {
+          "strategy": "swing_fade",
+          "n_runs": 338,
+          "avg_win_rate": 0.1918,
+          "avg_pnl": -0.613,
+          "min_pnl": -15.207,
+          "max_pnl": 12.35,
+          "avg_max_dd": 1.2695
+        },
+        {
+          "strategy": "swing_momentum",
+          "n_runs": 338,
+          "avg_win_rate": 0.154,
+          "avg_pnl": -19.2535,
+          "min_pnl": -604.25,
+          "max_pnl": 3.01,
+          "avg_max_dd": 20.0944
+        }
+      ],
+      "hourly_microstructure": [
+        {
+          "utc_hour": 0,
+          "n_ticks": 30145,
+          "n_tickers": 117,
+          "avg_spread": 0.0108,
+          "n_swings": 4,
+          "avg_abs_delta": 0.1225,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 1,
+          "n_ticks": 29792,
+          "n_tickers": 119,
+          "avg_spread": 0.0114,
+          "n_swings": 32,
+          "avg_abs_delta": 0.7495,
+          "extreme_ge_50c": 28
+        },
+        {
+          "utc_hour": 2,
+          "n_ticks": 31225,
+          "n_tickers": 120,
+          "avg_spread": 0.0115,
+          "n_swings": 67,
+          "avg_abs_delta": 0.3894,
+          "extreme_ge_50c": 24
+        },
+        {
+          "utc_hour": 3,
+          "n_ticks": 30889,
+          "n_tickers": 119,
+          "avg_spread": 0.0122,
+          "n_swings": 70,
+          "avg_abs_delta": 0.4491,
+          "extreme_ge_50c": 31
+        },
+        {
+          "utc_hour": 4,
+          "n_ticks": 28638,
+          "n_tickers": 126,
+          "avg_spread": 0.0115,
+          "n_swings": 27,
+          "avg_abs_delta": 0.255,
+          "extreme_ge_50c": 5
+        },
+        {
+          "utc_hour": 5,
+          "n_ticks": 29961,
+          "n_tickers": 127,
+          "avg_spread": 0.0108,
+          "n_swings": 13,
+          "avg_abs_delta": 0.7254,
+          "extreme_ge_50c": 9
+        },
+        {
+          "utc_hour": 6,
+          "n_ticks": 30092,
+          "n_tickers": 127,
+          "avg_spread": 0.011,
+          "n_swings": 30,
+          "avg_abs_delta": 0.416,
+          "extreme_ge_50c": 10
+        },
+        {
+          "utc_hour": 7,
+          "n_ticks": 28894,
+          "n_tickers": 155,
+          "avg_spread": 0.0108,
+          "n_swings": 16,
+          "avg_abs_delta": 0.5906,
+          "extreme_ge_50c": 9
+        },
+        {
+          "utc_hour": 8,
+          "n_ticks": 28610,
+          "n_tickers": 130,
+          "avg_spread": 0.0184,
+          "n_swings": 351,
+          "avg_abs_delta": 0.2436,
+          "extreme_ge_50c": 1
+        },
+        {
+          "utc_hour": 9,
+          "n_ticks": 28845,
+          "n_tickers": 120,
+          "avg_spread": 0.0188,
+          "n_swings": 378,
+          "avg_abs_delta": 0.2291,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 10,
+          "n_ticks": 28769,
+          "n_tickers": 118,
+          "avg_spread": 0.011,
+          "n_swings": 10,
+          "avg_abs_delta": 0.215,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 11,
+          "n_ticks": 27712,
+          "n_tickers": 120,
+          "avg_spread": 0.0104,
+          "n_swings": 0,
+          "avg_abs_delta": 0.0,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 12,
+          "n_ticks": 28348,
+          "n_tickers": 118,
+          "avg_spread": 0.0105,
+          "n_swings": 5,
+          "avg_abs_delta": 0.194,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 13,
+          "n_ticks": 29300,
+          "n_tickers": 113,
+          "avg_spread": 0.0104,
+          "n_swings": 0,
+          "avg_abs_delta": 0.0,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 14,
+          "n_ticks": 29387,
+          "n_tickers": 125,
+          "avg_spread": 0.0104,
+          "n_swings": 7,
+          "avg_abs_delta": 0.1186,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 15,
+          "n_ticks": 30500,
+          "n_tickers": 133,
+          "avg_spread": 0.0108,
+          "n_swings": 25,
+          "avg_abs_delta": 0.1524,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 16,
+          "n_ticks": 31039,
+          "n_tickers": 128,
+          "avg_spread": 0.0103,
+          "n_swings": 4,
+          "avg_abs_delta": 0.1175,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 17,
+          "n_ticks": 31521,
+          "n_tickers": 127,
+          "avg_spread": 0.0107,
+          "n_swings": 8,
+          "avg_abs_delta": 0.125,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 18,
+          "n_ticks": 36765,
+          "n_tickers": 138,
+          "avg_spread": 0.0102,
+          "n_swings": 15,
+          "avg_abs_delta": 0.41,
+          "extreme_ge_50c": 5
+        },
+        {
+          "utc_hour": 19,
+          "n_ticks": 41593,
+          "n_tickers": 172,
+          "avg_spread": 0.012,
+          "n_swings": 104,
+          "avg_abs_delta": 0.2388,
+          "extreme_ge_50c": 15
+        },
+        {
+          "utc_hour": 20,
+          "n_ticks": 41036,
+          "n_tickers": 147,
+          "avg_spread": 0.0119,
+          "n_swings": 81,
+          "avg_abs_delta": 0.3271,
+          "extreme_ge_50c": 19
+        },
+        {
+          "utc_hour": 21,
+          "n_ticks": 41178,
+          "n_tickers": 150,
+          "avg_spread": 0.0109,
+          "n_swings": 31,
+          "avg_abs_delta": 0.5173,
+          "extreme_ge_50c": 15
+        },
+        {
+          "utc_hour": 22,
+          "n_ticks": 42012,
+          "n_tickers": 146,
+          "avg_spread": 0.0109,
+          "n_swings": 7,
+          "avg_abs_delta": 0.15,
+          "extreme_ge_50c": 0
+        },
+        {
+          "utc_hour": 23,
+          "n_ticks": 40689,
+          "n_tickers": 153,
+          "avg_spread": 0.011,
+          "n_swings": 18,
+          "avg_abs_delta": 0.1106,
+          "extreme_ge_50c": 0
+        }
+      ],
+      "latest_swings_sample": [
+        {
+          "ticker": "KXRT-DUNE-75",
+          "topic": "culture",
+          "direction": "up",
+          "from_price": 0.8,
+          "to_price": 0.92,
+          "delta": 0.12,
+          "window_seconds": 0.0,
+          "observed_at": "2026-12-18T23:35:13.791Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXRT-DUNE-75"
+        },
+        {
+          "ticker": "KXAAAGASW-26DEC21-3.3400",
+          "topic": "gas",
+          "direction": "down",
+          "from_price": 0.7,
+          "to_price": 0.58,
+          "delta": -0.12,
+          "window_seconds": 2085.178,
+          "observed_at": "2026-12-18T21:59:13.058931Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXAAAGASW-26DEC21-3.3400&limit=2"
+        },
+        {
+          "ticker": "KXETHD-26DEC1817-T1529.99",
+          "topic": "crypto",
+          "direction": "up",
+          "from_price": 0.01,
+          "to_price": 0.24,
+          "delta": 0.23,
+          "window_seconds": 3356.034,
+          "observed_at": "2026-12-18T21:56:41.020578Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1529.99&limit=2"
+        },
+        {
+          "ticker": "KXBTCD-26DEC1817-T44999.99",
+          "topic": "crypto",
+          "direction": "down",
+          "from_price": 0.99,
+          "to_price": 0.89,
+          "delta": -0.1,
+          "window_seconds": 165.731,
+          "observed_at": "2026-12-18T21:56:12.93Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1817-T44999.99"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "down",
+          "from_price": 0.99,
+          "to_price": 0.01,
+          "delta": -0.98,
+          "window_seconds": 0.0,
+          "observed_at": "2026-12-18T21:47:26.261Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"
+        },
+        {
+          "ticker": "KXBTCD-26DEC1817-T46499.99",
+          "topic": "crypto",
+          "direction": "up",
+          "from_price": 0.03,
+          "to_price": 0.13,
+          "delta": 0.1,
+          "window_seconds": 270.754,
+          "observed_at": "2026-12-18T21:39:22.029Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXBTCD-26DEC1817-T46499.99"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "up",
+          "from_price": 0.01,
+          "to_price": 0.99,
+          "delta": 0.98,
+          "window_seconds": 49.2,
+          "observed_at": "2026-12-18T21:37:15.162773Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "down",
+          "from_price": 0.99,
+          "to_price": 0.01,
+          "delta": -0.98,
+          "window_seconds": 182.807,
+          "observed_at": "2026-12-18T21:36:36.686Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"
+        },
+        {
+          "ticker": "KXETHD-26DEC1817-T1489.99",
+          "topic": "crypto",
+          "direction": "up",
+          "from_price": 0.76,
+          "to_price": 0.97,
+          "delta": 0.21,
+          "window_seconds": 1847.995,
+          "observed_at": "2026-12-18T21:35:50.504512Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "up",
+          "from_price": 0.01,
+          "to_price": 0.99,
+          "delta": 0.98,
+          "window_seconds": 70.393,
+          "observed_at": "2026-12-18T21:33:25.696002Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "down",
+          "from_price": 0.99,
+          "to_price": 0.01,
+          "delta": -0.98,
+          "window_seconds": 0.0,
+          "observed_at": "2026-12-18T21:32:18.868Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"
+        },
+        {
+          "ticker": "KXAAAGASD-26DEC19-3.3500",
+          "topic": "gas",
+          "direction": "down",
+          "from_price": 0.88,
+          "to_price": 0.3,
+          "delta": -0.58,
+          "window_seconds": 0.0,
+          "observed_at": "2026-12-18T21:30:48.682Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXAAAGASD-26DEC19-3.3500"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "up",
+          "from_price": 0.01,
+          "to_price": 0.99,
+          "delta": 0.98,
+          "window_seconds": 49.082,
+          "observed_at": "2026-12-18T21:07:15.674342Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "down",
+          "from_price": 0.99,
+          "to_price": 0.01,
+          "delta": -0.98,
+          "window_seconds": 0.0,
+          "observed_at": "2026-12-18T21:06:29.565Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"
+        },
+        {
+          "ticker": "KXETHD-26DEC1817-T1489.99",
+          "topic": "crypto",
+          "direction": "up",
+          "from_price": 0.65,
+          "to_price": 0.8,
+          "delta": 0.15,
+          "window_seconds": 400.228,
+          "observed_at": "2026-12-18T21:00:22.588703Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "up",
+          "from_price": 0.01,
+          "to_price": 0.99,
+          "delta": 0.98,
+          "window_seconds": 49.161,
+          "observed_at": "2026-12-18T20:57:15.183164Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXECCOMPACT-30&limit=2"
+        },
+        {
+          "ticker": "KXECCOMPACT-30",
+          "topic": "elections",
+          "direction": "down",
+          "from_price": 0.99,
+          "to_price": 0.01,
+          "delta": -0.98,
+          "window_seconds": 0.0,
+          "observed_at": "2026-12-18T20:56:26.988Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/KXECCOMPACT-30"
+        },
+        {
+          "ticker": "KXETHD-26DEC1817-T1489.99",
+          "topic": "crypto",
+          "direction": "up",
+          "from_price": 0.52,
+          "to_price": 0.65,
+          "delta": 0.13,
+          "window_seconds": 239.287,
+          "observed_at": "2026-12-18T20:53:42.360562Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"
+        },
+        {
+          "ticker": "KXETHD-26DEC1817-T1489.99",
+          "topic": "crypto",
+          "direction": "down",
+          "from_price": 0.71,
+          "to_price": 0.6,
+          "delta": -0.11,
+          "window_seconds": 155.112,
+          "observed_at": "2026-12-18T20:47:41.000311Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"
+        },
+        {
+          "ticker": "KXETHD-26DEC1817-T1489.99",
+          "topic": "crypto",
+          "direction": "down",
+          "from_price": 0.83,
+          "to_price": 0.71,
+          "delta": -0.12,
+          "window_seconds": 765.788,
+          "observed_at": "2026-12-18T20:45:05.888586Z",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXETHD-26DEC1817-T1489.99&limit=2"
+        }
+      ]
+    },
+    "nba_local_quotes_summary": {
+      "available": true,
+      "source_file": "data/shadow_quotes.json",
+      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "updated_at": "2026-12-16T15:58:56.338210+00:00",
+      "total_quotes": 5217,
+      "unique_tickers": 60,
+      "dt_quantiles_s": {
+        "p25": 1.55,
+        "p50": 6.2,
+        "p75": 30.11,
+        "p95": 11619.99
+      },
+      "jumps_ge_10c_total": 79,
+      "jumps_by_horizon": {
+        "<60s": 67,
+        "1-60m": 9,
+        ">=60m": 3
+      },
+      "next_tick_reversals": 44,
+      "next_tick_continuations": 1,
+      "next_tick_flat": 34,
+      "directional_reversal_rate": 0.9778,
+      "top_jumps": [
+        {
+          "ticker": "KXNBAGAME-26DEC15DENPOR-DEN",
+          "from_price": 0.96,
+          "to_price": 0.0,
+          "delta": -0.96,
+          "elapsed_s": 2200.08,
+          "observed_at": "2026-12-16T07:32:02.256663+00:00",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC15DENPOR-DEN&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.48,
+          "to_price": 0.68,
+          "delta": 0.2,
+          "elapsed_s": 581.69,
+          "observed_at": "2026-12-16T00:06:50.427341Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.65,
+          "to_price": 0.47,
+          "delta": -0.18,
+          "elapsed_s": 2.2,
+          "observed_at": "2026-12-15T23:56:12.482252Z",
+          "next_delta": 0.18,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.47,
+          "to_price": 0.65,
+          "delta": 0.18,
+          "elapsed_s": 51.8,
+          "observed_at": "2026-12-15T23:57:04.280988Z",
+          "next_delta": -0.17,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.65,
+          "to_price": 0.48,
+          "delta": -0.17,
+          "elapsed_s": 4.46,
+          "observed_at": "2026-12-15T23:57:08.741764Z",
+          "next_delta": 0.2,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.52,
+          "to_price": 0.69,
+          "delta": 0.17,
+          "elapsed_s": 20.41,
+          "observed_at": "2026-12-16T00:12:37.667112Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.68,
+          "to_price": 0.51,
+          "delta": -0.17,
+          "elapsed_s": 10.11,
+          "observed_at": "2026-12-16T00:13:18.330421Z",
+          "next_delta": 0.17,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.51,
+          "to_price": 0.68,
+          "delta": 0.17,
+          "elapsed_s": 10.11,
+          "observed_at": "2026-12-16T00:13:28.442234Z",
+          "next_delta": -0.16,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.68,
+          "to_price": 0.52,
+          "delta": -0.16,
+          "elapsed_s": 316.72,
+          "observed_at": "2026-12-16T00:12:17.260031Z",
+          "next_delta": 0.17,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.68,
+          "to_price": 0.52,
+          "delta": -0.16,
+          "elapsed_s": 30.38,
+          "observed_at": "2026-12-16T00:13:58.82501Z",
+          "next_delta": 0.16,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.52,
+          "to_price": 0.68,
+          "delta": 0.16,
+          "elapsed_s": 10.07,
+          "observed_at": "2026-12-16T00:14:08.890047Z",
+          "next_delta": -0.16,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.68,
+          "to_price": 0.52,
+          "delta": -0.16,
+          "elapsed_s": 10.14,
+          "observed_at": "2026-12-16T00:14:19.025279Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
+          "from_price": 0.46,
+          "to_price": 0.31,
+          "delta": -0.15,
+          "elapsed_s": 1256.89,
+          "observed_at": "2026-12-16T00:06:30.176112Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-CHA&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.52,
+          "to_price": 0.67,
+          "delta": 0.15,
+          "elapsed_s": 30.39,
+          "observed_at": "2026-12-16T00:15:39.918628Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16LALMIN-MIN",
+          "from_price": 0.56,
+          "to_price": 0.7,
+          "delta": 0.14,
+          "elapsed_s": 273.39,
+          "observed_at": "2026-12-13T05:12:07.545215Z",
+          "next_delta": -0.12,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC16LALMIN-MIN&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.65,
+          "to_price": 0.51,
+          "delta": -0.14,
+          "elapsed_s": 2.21,
+          "observed_at": "2026-12-15T23:56:08.082585Z",
+          "next_delta": 0.14,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.51,
+          "to_price": 0.65,
+          "delta": 0.14,
+          "elapsed_s": 2.2,
+          "observed_at": "2026-12-15T23:56:10.281965Z",
+          "next_delta": -0.18,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
+          "from_price": 0.44,
+          "to_price": 0.31,
+          "delta": -0.13,
+          "elapsed_s": 30.31,
+          "observed_at": "2026-12-16T00:16:00.141357Z",
+          "next_delta": 0.01,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-CHA&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16DALBKN-BKN",
+          "from_price": 0.42,
+          "to_price": 0.3,
+          "delta": -0.12,
+          "elapsed_s": 36622.77,
+          "observed_at": "2026-12-14T00:43:17.039318Z",
+          "next_delta": 0.03,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC16DALBKN-BKN&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC16LALMIN-MIN",
+          "from_price": 0.7,
+          "to_price": 0.58,
+          "delta": -0.12,
+          "elapsed_s": 1651.14,
+          "observed_at": "2026-12-13T05:39:38.681502Z",
+          "next_delta": 0.05,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC16LALMIN-MIN&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
+          "from_price": 0.31,
+          "to_price": 0.43,
+          "delta": 0.12,
+          "elapsed_s": 347.22,
+          "observed_at": "2026-12-16T00:12:27.469816Z",
+          "next_delta": -0.11,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-CHA&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-CHA",
+          "from_price": 0.31,
+          "to_price": 0.43,
+          "delta": 0.12,
+          "elapsed_s": 10.11,
+          "observed_at": "2026-12-16T00:14:39.232075Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-CHA&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19PORCHA-POR",
+          "from_price": 0.57,
+          "to_price": 0.69,
+          "delta": 0.12,
+          "elapsed_s": 10575.89,
+          "observed_at": "2026-12-16T12:44:47.85855Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19PORCHA-POR&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19LALDEN-LAL",
+          "from_price": 0.38,
+          "to_price": 0.5,
+          "delta": 0.12,
+          "elapsed_s": 20.14,
+          "observed_at": "2026-12-16T05:05:10.687326Z",
+          "next_delta": 0.0,
+          "outcome": "flat",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19LALDEN-LAL&limit=5"
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC19LALDEN-LAL",
+          "from_price": 0.5,
+          "to_price": 0.38,
+          "delta": -0.12,
+          "elapsed_s": 10.1,
+          "observed_at": "2026-12-16T05:05:30.83626Z",
+          "next_delta": 0.12,
+          "outcome": "reversal",
+          "causality_verified": false,
+          "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets/trades?ticker=KXNBAGAME-26DEC19LALDEN-LAL&limit=5"
+        }
+      ]
+    },
+    "key_empirical_findings": [
+      {
+        "id": "F-TP-01",
+        "headline": "Fee drag turns positive gross fade into net loss",
+        "evidence": "Across 133 real Supabase z7_sim_trades for swing_fade: net PnL = -$67.06, estimated fees = $113.92 -> gross PnL BEFORE fees = +$46.86 (+$0.35/trade). Meanwhile swing_momentum (802 trades) lost -$3,730.27 net (-$3,397.09 gross; 2.1% win rate).",
+        "implication": "Never chase jump spikes; maker/limit execution and verified fee tiers are mandatory before live deployment."
+      },
+      {
+        "id": "F-TP-02",
+        "headline": "79.0% of swings happen in <60s & 55.9% cluster in 08:00-09:59 UTC",
+        "evidence": "1,030 / 1,303 z7_swings occur in <60s windows. During 08:00-09:59 UTC, avg bid-ask spread spikes +72% ($0.0108 -> $0.0184-$0.0188) while tick counts STAY FLAT (~28.7k vs 41.6k at 19:00 UTC).",
+        "implication": "Burst swings are liquidity-withdrawal / quote-widening artifacts, NOT high-volume news arrivals."
+      },
+      {
+        "id": "F-TP-03",
+        "headline": "Phantom flicker dominates elections (KXECCOMPACT-30: 0.01 <-> 0.99)",
+        "evidence": "Multiple adjacent +/-$0.98 flips within 0-183 seconds keep pushing elections avg |delta| to ~$0.90. Zero (0 / 1,303) swings carry causality_verified=true.",
+        "implication": "Require minimum top-of-book depth & dual-side quote persistence before emitting any move alert."
+      },
+      {
+        "id": "F-TP-04",
+        "headline": "NBA real trade prints confirm extreme next-tick jump reversal",
+        "evidence": "Across 5,217 real KXNBAGAME trade prints (60 tickers), 79 adjacent >=$0.10 jumps recorded 44 next-tick reversals vs 1 continuations (97.8% directional reversal rate).",
+        "implication": "Bid-ask bounce dominates naive >=$0.10 jump triggers on NBA game books."
+      }
+    ]
+  }
+}
