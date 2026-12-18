@@ -1,15 +1,15 @@
-name: Multi-Sport CI
+name: Multi-Sport Lab CI
 
 on:
   push:
     branches: [main]
     paths:
-      - 'multisport/**'
-      - '.github/workflows/multisport-ci.yml'
+      - 'multisport-lab/**'
+      - '.github/workflows/multisport-lab-ci.yml'
   pull_request:
     paths:
-      - 'multisport/**'
-      - '.github/workflows/multisport-ci.yml'
+      - 'multisport-lab/**'
+      - '.github/workflows/multisport-lab-ci.yml'
 
 permissions:
   contents: read
@@ -23,8 +23,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Rebuild multisport static site
-        run: python3 multisport/src/build_site.py
+        run: python3 multisport-lab/src/build_site.py
       - name: Validate HTML, links, CDN rules & fail-closed JSON
-        run: python3 multisport/scripts/validate_site.py
+        run: python3 multisport-lab/scripts/validate_site.py
       - name: Run multisport stdlib unittest suite
-        run: python3 -m unittest discover -s multisport/tests -v
+        run: python3 -m unittest discover -s multisport-lab/tests -v

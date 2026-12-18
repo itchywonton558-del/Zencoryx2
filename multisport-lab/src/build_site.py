@@ -131,7 +131,7 @@ def shell(title: str, active: str, surface_cls: str, surface_text: str, body: st
   <div class="topbar-inner">
     <div class="brand">
       <span>Zencoryx2</span>
-      <span class="brand-badge">multisport / v1</span>
+      <span class="brand-badge">multisport-lab / v1</span>
       <a href="../index.html" style="font-size:12px;font-weight:500;color:var(--muted)">← Root Dashboard</a>
     </div>
     <nav class="nav">{nav_links}</nav>
@@ -144,7 +144,7 @@ def shell(title: str, active: str, surface_cls: str, surface_text: str, body: st
   </div>
   {body}
   <footer>
-    <span>Zencoryx2 additive sub-site (<code>multisport/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
+    <span>Zencoryx2 additive sub-site (<code>multisport-lab/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
     <span><a href="../directory.html">Site Directory</a> · <a href="limitations.html">Limitations Log</a> · <a href="review.html">Flagged for Review</a></span>
   </footer>
 </main>
@@ -853,7 +853,7 @@ def build_all() -> Dict[str, Any]:
     <tr><td>Kalshi /events Cap</td><td>Generic /events endpoint caps at 4,000 events and misses game series; use series_ticker queries.</td><td>{src_link("https://docs.kalshi.com/getting_started/api_environments")}</td></tr>
     <tr><td>GitHub Secrets Visibility</td><td><code>gh secret list</code> returns 403 under sandbox integration token; Actions log downloads hit EOF.</td><td>{src_link("https://github.com/itchywonton558-del/Zencoryx2/actions")}</td></tr>
     <tr><td>NBA Stats Host Blocking</td><td><code>stats.nba.com</code> / <code>cdn.nba.com</code> block cloud runners; ESPN API + official injury PDF remain reliable.</td><td>{src_link("https://official.nba.com/nba-injury-report/")}</td></tr>
-    <tr><td>Supabase Read-Only Policy</td><td>Zero destructive DDL/DML run on existing tables; snapshot exported cleanly to <code>multisport/data/</code>.</td><td>{src_link("https://itchywonton558-del.github.io/Zencoryx2/multisport/timeprice.html")}</td></tr>
+    <tr><td>Supabase Read-Only Policy</td><td>Zero destructive DDL/DML run on existing tables; snapshot exported cleanly to <code>multisport-lab/data/</code>.</td><td>{src_link("https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/timeprice.html")}</td></tr>
   </tbody>
 </table></div>
 """

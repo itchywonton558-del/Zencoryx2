@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="zencoryx-surface" content="banner-proj">
-<title>9-of-10 Parlays — Zencoryx2 Multi-Sport</title>
+<meta name="zencoryx-surface" content="banner-neutral">
+<title>Limits &amp; Apps — Zencoryx2 Multi-Sport</title>
 <style>
 :root{
   --bg:#0b1016;--surface:#121922;--surface2:#17212d;--border:#243244;
@@ -78,14 +78,14 @@ code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-rad
   <div class="topbar-inner">
     <div class="brand">
       <span>Zencoryx2</span>
-      <span class="brand-badge">multisport / v1</span>
+      <span class="brand-badge">multisport-lab / v1</span>
       <a href="../index.html" style="font-size:12px;font-weight:500;color:var(--muted)">← Root Dashboard</a>
     </div>
     <nav class="nav"><a href="index.html" class="">Overview</a>
 <a href="projection.html" class="">Projection</a>
 <a href="bet.html" class="">Bet (Locked)</a>
 <a href="props.html" class="">Props / DK Gate</a>
-<a href="parlays.html" class="active">9-of-10 Parlays</a>
+<a href="parlays.html" class="">9-of-10 Parlays</a>
 <a href="ncaab.html" class="">NCAAB / Leader</a>
 <a href="timeprice.html" class="">Time × Price</a>
 <a href="live.html" class="">Live Topics</a>
@@ -93,92 +93,36 @@ code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-rad
 <a href="review.html" class="">Flagged</a>
 <a href="questions.html" class="">Q&amp;A</a>
 <a href="suggestions.html" class="">Suggestions</a>
-<a href="limitations.html" class="">Limits &amp; Apps</a></nav>
+<a href="limitations.html" class="active">Limits &amp; Apps</a></nav>
   </div>
 </header>
 <main>
-  <div class="surface-banner banner-proj">
-    <span>PARLAY RESEARCH · SHRINKAGE + CORRELATED ρ VS NAIVE PRODUCT</span>
+  <div class="surface-banner banner-neutral">
+    <span>CONNECTED TOOLS AUDIT (8/8 ENABLED) &amp; LIMITATIONS LOG</span>
     <span class="mono">Snapshot: 2026-12-18 UTC · Demo-Only · Fail-Closed</span>
   </div>
   
-<h1>Daily 9-of-10 Parlays — Shrinkage &amp; Correlation (ρ) Lab</h1>
-<p class="lead">
-  A raw 9-of-10 hit streak has a <strong>Wilson 95% CI of [59.6%, 98.2%]</strong> — huge sampling noise!
-  Beta-Binomial shrinkage pulls 90.0% down to <strong>72.50%</strong>, and correlated parlay pricing ALWAYS prints
-  the <strong>naive independent product right beside the ρ-adjusted Gaussian copula probability</strong>.
-</p>
-<div class="callout warn">
-  <strong>Fail-Closed Status:</strong> Only 20 committed NBA sample log rows exist in data/player_game_logs.json and 0 verified live DraftKings/multi-sport 10-game player logs exist. Publishing live 9-of-10 parlays without verified L10 logs and live pricing would fabricate hit rates.
-</div>
-<h2>Interactive ρ-Adjusted vs Naive Parlay Pricer</h2>
-<div class="card">
-  <div class="form-grid">
-    <label class="field">Number of Legs <select id="pLegs"><option value="2">2 Legs</option><option value="3" selected>3 Legs</option><option value="4">4 Legs</option></select></label>
-    <label class="field">Same-Game Correlation ρ: <strong id="rhoLbl" class="mono">0.25</strong> <input id="pRho" type="range" min="0" max="0.60" step="0.05" value="0.25"></label>
-    <label class="field">Prior Mean <input id="pPrior" type="number" step="0.01" min="0.2" max="0.8" value="0.55"></label>
-    <label class="field">Prior Strength (k) <input id="pK" type="number" min="1" max="40" value="10"></label>
-  </div>
-  <div id="pOut" class="svg-box" style="margin-top:8px"></div>
-</div>
-<div class="grid g2" style="margin-top:16px">
-  <div><h2>2-Leg Sensitivity (Shrunk 9-of-10)</h2><div class="tbl-wrap"><table><thead><tr><th>ρ</th><th>Raw Naive</th><th>Shrunk Naive</th><th>Correlated</th><th>Lift</th><th>Fair Dec</th></tr></thead><tbody><tr><td class='mono'>0.00</td><td class='mono'>81.00%</td><td class='mono'>52.56%</td><td class='mono info'><strong>52.56%</strong></td><td class='mono'>1.000×</td><td class='mono'>1.90x</td></tr><tr><td class='mono'>0.15</td><td class='mono'>81.00%</td><td class='mono'>52.56%</td><td class='mono info'><strong>54.28%</strong></td><td class='mono'>1.033×</td><td class='mono'>1.84x</td></tr><tr><td class='mono'>0.30</td><td class='mono'>81.00%</td><td class='mono'>52.56%</td><td class='mono info'><strong>56.11%</strong></td><td class='mono'>1.067×</td><td class='mono'>1.78x</td></tr><tr><td class='mono'>0.45</td><td class='mono'>81.00%</td><td class='mono'>52.56%</td><td class='mono info'><strong>58.10%</strong></td><td class='mono'>1.105×</td><td class='mono'>1.72x</td></tr></tbody></table></div></div>
-  <div><h2>3-Leg Sensitivity (Shrunk 9-of-10)</h2><div class="tbl-wrap"><table><thead><tr><th>ρ</th><th>Raw Naive</th><th>Shrunk Naive</th><th>Correlated</th><th>Lift</th><th>Fair Dec</th></tr></thead><tbody><tr><td class='mono'>0.00</td><td class='mono'>72.90%</td><td class='mono'>38.11%</td><td class='mono info'><strong>38.11%</strong></td><td class='mono'>1.000×</td><td class='mono'>2.62x</td></tr><tr><td class='mono'>0.15</td><td class='mono'>72.90%</td><td class='mono'>38.11%</td><td class='mono info'><strong>41.70%</strong></td><td class='mono'>1.094×</td><td class='mono'>2.40x</td></tr><tr><td class='mono'>0.30</td><td class='mono'>72.90%</td><td class='mono'>38.11%</td><td class='mono info'><strong>45.30%</strong></td><td class='mono'>1.189×</td><td class='mono'>2.21x</td></tr><tr><td class='mono'>0.45</td><td class='mono'>72.90%</td><td class='mono'>38.11%</td><td class='mono info'><strong>48.99%</strong></td><td class='mono'>1.286×</td><td class='mono'>2.04x</td></tr></tbody></table></div></div>
-</div>
+<h1>Connected Tools Suite Audit &amp; Limitations Log</h1>
+<p class="lead">Supersedes the 2026-12-16 snapshot where connectors appeared disconnected. All 8 apps are confirmed <strong>enabled</strong> on 2026-12-18.</p>
+<h2>All 8 Connected Apps Status</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Connector</th><th>Status</th><th>Verified Capability / Constraint</th></tr></thead><tbody><tr><td><strong>Supabase</strong></td><td><span class='pill p-green'>enabled</span></td><td>ACTIVE_HEALTHY — zencoryx-kalshi-demo (feaxzaenefobyfiuyyur), 62 tables, 776,711 z7_ticks read-only verified.</td></tr><tr><td><strong>Vercel</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated; zencoryx3-demo-relay holds KALSHI_KEY_ID/PRIVATE_KEY env; server latest deploy ERROR; free-tier build-rate limit.</td></tr><tr><td><strong>Linear</strong></td><td><span class='pill p-green'>enabled</span></td><td>Team X24; projects Zencoryx Kalshi Demo &amp; Dashboard active.</td></tr><tr><td><strong>Notion</strong></td><td><span class='pill p-green'>enabled</span></td><td>Parent hub Zencoryx — Kalshi Demo (436f5ba3-4326-81a4-9b35-ddd5879de044) writable.</td></tr><tr><td><strong>Google Docs</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated &amp; writable for executive summaries.</td></tr><tr><td><strong>Google Sheets</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated &amp; writable for multi-sport &amp; time-price registers.</td></tr><tr><td><strong>Google Drive</strong></td><td><span class='pill p-green'>enabled</span></td><td>Readable (16 sheets, 20 files listed; unrelated NYC Trip files untouched).</td></tr><tr><td><strong>Google Slides</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated; ready for executive decks when requested.</td></tr></tbody></table></div>
+<h2>Hard Technical Limitations</h2>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Constraint</th><th>Detail</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>DraftKings Feed</td><td>No authorized API key/feed; props columns stay blank (fail-closed).</td><td><a href="https://www.espn.com/college-sports/scoreboard" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
+    <tr><td>Kalshi /events Cap</td><td>Generic /events endpoint caps at 4,000 events and misses game series; use series_ticker queries.</td><td><a href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
+    <tr><td>GitHub Secrets Visibility</td><td><code>gh secret list</code> returns 403 under sandbox integration token; Actions log downloads hit EOF.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
+    <tr><td>NBA Stats Host Blocking</td><td><code>stats.nba.com</code> / <code>cdn.nba.com</code> block cloud runners; ESPN API + official injury PDF remain reliable.</td><td><a href="https://official.nba.com/nba-injury-report/" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
+    <tr><td>Supabase Read-Only Policy</td><td>Zero destructive DDL/DML run on existing tables; snapshot exported cleanly to <code>multisport-lab/data/</code>.</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/timeprice.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
+  </tbody>
+</table></div>
 
   <footer>
-    <span>Zencoryx2 additive sub-site (<code>multisport/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
+    <span>Zencoryx2 additive sub-site (<code>multisport-lab/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
     <span><a href="../directory.html">Site Directory</a> · <a href="limitations.html">Limitations Log</a> · <a href="review.html">Flagged for Review</a></span>
   </footer>
 </main>
-<script>
-(function(){
-  const erf = x => {
-    const s = x<0?-1:1; x=Math.abs(x);
-    const t=1/(1+0.3275911*x);
-    const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
-    return s*y;
-  };
-  const ncdf = x => 0.5*(1+erf(x/Math.SQRT2));
-  const invCdf = p => {
-    let lo=-5, hi=5;
-    for(let i=0;i<50;i++){const m=(lo+hi)/2; ncdf(m)<p ? lo=m : hi=m;}
-    return (lo+hi)/2;
-  };
-  const corrP = (p, m, rho) => {
-    if(rho<=0) return Math.pow(p, m);
-    const t = invCdf(p), sr=Math.sqrt(rho), s1=Math.sqrt(1-rho);
-    let sum=0; const dz=9/120;
-    for(let i=0;i<120;i++){
-      const z=-4.5+(i+0.5)*dz, w=Math.exp(-0.5*z*z)/Math.sqrt(2*Math.PI)*dz;
-      sum += w*Math.pow(ncdf((t-sr*z)/s1), m);
-    }
-    return sum;
-  };
-  const upd = () => {
-    const m = +document.getElementById('pLegs').value;
-    const rho = +document.getElementById('pRho').value;
-    const pm = Math.min(0.85, Math.max(0.15, +document.getElementById('pPrior').value));
-    const k = Math.max(1, +document.getElementById('pK').value);
-    document.getElementById('rhoLbl').textContent = rho.toFixed(2);
-    const pSh = (9 + pm*k)/(10 + k);
-    const rawN = Math.pow(0.9, m), shN = Math.pow(pSh, m), shC = corrP(pSh, m, rho);
-    const bars = [
-      ['Raw 9/10 Naive (OVEROPTIMISTIC)', rawN, '#ef4444'],
-      ['Shrunk Naive (ρ=0.00)', shN, '#f59e0b'],
-      [`Shrunk Correlated (ρ=${rho.toFixed(2)})`, shC, '#38bdf8']
-    ];
-    const svg = bars.map((b,i)=>{
-      const w = Math.max(4, b[1]*540);
-      return `<text x="10" y="${30+i*42}" fill="#e2e8f0" font-size="12">${b[0]}</text>
-              <rect x="255" y="${15+i*42}" width="${w}" height="22" fill="${b[2]}" rx="4"/>
-              <text x="${262+w}" y="${30+i*42}" fill="#f8fafc" font-size="12" font-family="monospace">${(b[1]*100).toFixed(2)}% (fair ${(1/b[1]).toFixed(2)}x)</text>`;
-    }).join('');
-    document.getElementById('pOut').innerHTML = `<svg viewBox="0 0 920 142" width="100%">${svg}</svg>`;
-  };
-  ['pLegs','pRho','pPrior','pK'].forEach(id=>document.getElementById(id).addEventListener('input', upd));
-  upd();
-})();
-</script>
+
 </body>
 </html>

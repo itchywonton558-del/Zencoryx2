@@ -167,7 +167,7 @@ def build_ncaab_and_ledger_report(repo_root: Path) -> Dict[str, Any]:
             "prereg_sha256": sp["prereg_sha256"],
             "frozen_at_utc": sp["frozen_at_utc"],
             "universe": sp["universe"],
-            "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport/ledger.html",
+            "source_url": "https://itchywonton558-del.github.io/Zencoryx2/multisport-lab/ledger.html",
         }
         for sp in preregs
     ]

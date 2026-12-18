@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="zencoryx-surface" content="banner-neutral">
-<title>Limits &amp; Apps — Zencoryx2 Multi-Sport</title>
+<meta name="zencoryx-surface" content="banner-proj">
+<title>Projection — Zencoryx2 Multi-Sport</title>
 <style>
 :root{
   --bg:#0b1016;--surface:#121922;--surface2:#17212d;--border:#243244;
@@ -78,11 +78,11 @@ code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-rad
   <div class="topbar-inner">
     <div class="brand">
       <span>Zencoryx2</span>
-      <span class="brand-badge">multisport / v1</span>
+      <span class="brand-badge">multisport-lab / v1</span>
       <a href="../index.html" style="font-size:12px;font-weight:500;color:var(--muted)">← Root Dashboard</a>
     </div>
     <nav class="nav"><a href="index.html" class="">Overview</a>
-<a href="projection.html" class="">Projection</a>
+<a href="projection.html" class="active">Projection</a>
 <a href="bet.html" class="">Bet (Locked)</a>
 <a href="props.html" class="">Props / DK Gate</a>
 <a href="parlays.html" class="">9-of-10 Parlays</a>
@@ -93,33 +93,38 @@ code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-rad
 <a href="review.html" class="">Flagged</a>
 <a href="questions.html" class="">Q&amp;A</a>
 <a href="suggestions.html" class="">Suggestions</a>
-<a href="limitations.html" class="active">Limits &amp; Apps</a></nav>
+<a href="limitations.html" class="">Limits &amp; Apps</a></nav>
   </div>
 </header>
 <main>
-  <div class="surface-banner banner-neutral">
-    <span>CONNECTED TOOLS AUDIT (8/8 ENABLED) &amp; LIMITATIONS LOG</span>
+  <div class="surface-banner banner-proj">
+    <span>PROJECTION SURFACE · SAFE TO PUBLISH · NO BET RECOMMENDATIONS</span>
     <span class="mono">Snapshot: 2026-12-18 UTC · Demo-Only · Fail-Closed</span>
   </div>
   
-<h1>Connected Tools Suite Audit &amp; Limitations Log</h1>
-<p class="lead">Supersedes the 2026-12-16 snapshot where connectors appeared disconnected. All 8 apps are confirmed <strong>enabled</strong> on 2026-12-18.</p>
-<h2>All 8 Connected Apps Status</h2>
-<div class="tbl-wrap"><table><thead><tr><th>Connector</th><th>Status</th><th>Verified Capability / Constraint</th></tr></thead><tbody><tr><td><strong>Supabase</strong></td><td><span class='pill p-green'>enabled</span></td><td>ACTIVE_HEALTHY — zencoryx-kalshi-demo (feaxzaenefobyfiuyyur), 62 tables, 776,711 z7_ticks read-only verified.</td></tr><tr><td><strong>Vercel</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated; zencoryx3-demo-relay holds KALSHI_KEY_ID/PRIVATE_KEY env; server latest deploy ERROR; free-tier build-rate limit.</td></tr><tr><td><strong>Linear</strong></td><td><span class='pill p-green'>enabled</span></td><td>Team X24; projects Zencoryx Kalshi Demo &amp; Dashboard active.</td></tr><tr><td><strong>Notion</strong></td><td><span class='pill p-green'>enabled</span></td><td>Parent hub Zencoryx — Kalshi Demo (436f5ba3-4326-81a4-9b35-ddd5879de044) writable.</td></tr><tr><td><strong>Google Docs</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated &amp; writable for executive summaries.</td></tr><tr><td><strong>Google Sheets</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated &amp; writable for multi-sport &amp; time-price registers.</td></tr><tr><td><strong>Google Drive</strong></td><td><span class='pill p-green'>enabled</span></td><td>Readable (16 sheets, 20 files listed; unrelated NYC Trip files untouched).</td></tr><tr><td><strong>Google Slides</strong></td><td><span class='pill p-green'>enabled</span></td><td>Validated; ready for executive decks when requested.</td></tr></tbody></table></div>
-<h2>Hard Technical Limitations</h2>
+<h1>Projection Surface (Safe to Publish)</h1>
+<p class="lead">
+  Strictly separated from the Bet surface. Every matchup displays <strong>estimator disagreement |p_Elo − p_Eff| as the headline</strong>
+  with the OOS-weighted blend underneath, plus Pythagorean luck z-score gating. Zero wagering recommendations appear here.
+</p>
+<div class="callout">
+  <strong>Calibration note:</strong> Elo HCA is pinned to a documented baseline (57% home win rate → +49.0 Elo pts placeholder pending full trailing-season fit). College D-I ratings remain blank until verified ESPN/NCAA team efficiency feeds are ingested.
+</div>
+<h2>NBA Dual-Estimator Calibration Check (Committed 2026-12-16 Stats)</h2>
 <div class="tbl-wrap"><table>
-  <thead><tr><th>Constraint</th><th>Detail</th><th>Source</th></tr></thead>
-  <tbody>
-    <tr><td>DraftKings Feed</td><td>No authorized API key/feed; props columns stay blank (fail-closed).</td><td><a href="https://www.espn.com/college-sports/scoreboard" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
-    <tr><td>Kalshi /events Cap</td><td>Generic /events endpoint caps at 4,000 events and misses game series; use series_ticker queries.</td><td><a href="https://docs.kalshi.com/getting_started/api_environments" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
-    <tr><td>GitHub Secrets Visibility</td><td><code>gh secret list</code> returns 403 under sandbox integration token; Actions log downloads hit EOF.</td><td><a href="https://github.com/itchywonton558-del/Zencoryx2/actions" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
-    <tr><td>NBA Stats Host Blocking</td><td><code>stats.nba.com</code> / <code>cdn.nba.com</code> block cloud runners; ESPN API + official injury PDF remain reliable.</td><td><a href="https://official.nba.com/nba-injury-report/" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
-    <tr><td>Supabase Read-Only Policy</td><td>Zero destructive DDL/DML run on existing tables; snapshot exported cleanly to <code>multisport/data/</code>.</td><td><a href="https://itchywonton558-del.github.io/Zencoryx2/multisport/timeprice.html" target="_blank" rel="noopener noreferrer">Source ↗</a></td></tr>
-  </tbody>
+  <thead><tr><th>Matchup</th><th>Rec (H/A)</th><th>Headline |Δ|</th><th>Elo P(H)</th><th>Eff P(H)</th><th>Blend</th><th>Exp Margin</th><th>Home Luck z</th><th>Source</th></tr></thead>
+  <tbody><tr><td class='mono'>CLE @ SAS</td><td>22-5 / 10-16</td><td class='mono'><strong>1.57%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>92.8%</td><td class='mono'>91.3%</td><td class='mono'>92.0%</td><td class='mono'>+15.6</td><td class='mono'>+0.42 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr><tr><td class='mono'>POR @ DEN</td><td>13-10 / 15-10</td><td class='mono'><strong>5.06%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>37.5%</td><td class='mono'>42.5%</td><td class='mono'>40.0%</td><td class='mono'>-2.2</td><td class='mono'>+0.94 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr><tr><td class='mono'>WAS @ BOS</td><td>18-8 / 9-17</td><td class='mono'><strong>0.98%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>96.3%</td><td class='mono'>95.3%</td><td class='mono'>95.8%</td><td class='mono'>+19.2</td><td class='mono'>-1.02 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr><tr><td class='mono'>CHA @ LAC</td><td>5-19 / 7-17</td><td class='mono'><strong>0.78%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>60.8%</td><td class='mono'>61.5%</td><td class='mono'>61.1%</td><td class='mono'>+3.4</td><td class='mono'>-1.14 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr></tbody>
 </table></div>
+<h2>Multi-Sport Official Scoreboards (Reachability Reference)</h2>
+<div class="grid g4">
+  <div class="card"><div class="kpi-label">NBA</div><p style="margin:6px 0"><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NBA API ↗</a></p><div class="kpi-sub">12 games today · <a href="https://official.nba.com/nba-injury-report/" target="_blank" rel="noopener noreferrer">Official Injury PDF</a></div></div>
+  <div class="card"><div class="kpi-label">NCAAB (M)</div><p style="margin:6px 0"><a href="https://www.espn.com/mens-college-basketball/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NCAAM ↗</a></p><div class="kpi-sub">2026-12-18 active (Duke, Nebraska, Texas A&amp;M)</div></div>
+  <div class="card"><div class="kpi-label">NCAAW (W)</div><p style="margin:6px 0"><a href="https://www.espn.com/womens-college-basketball/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NCAAW ↗</a></p><div class="kpi-sub">Active index verified via ESPN college hub</div></div>
+  <div class="card"><div class="kpi-label">NFL &amp; NCAAF</div><p style="margin:6px 0"><a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NFL ↗</a> · <a href="https://www.espn.com/college-football/scoreboard" target="_blank" rel="noopener noreferrer">NCAAF ↗</a></p><div class="kpi-sub">Bowl/late-season calendar; series ticks unverified</div></div>
+</div>
 
   <footer>
-    <span>Zencoryx2 additive sub-site (<code>multisport/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
+    <span>Zencoryx2 additive sub-site (<code>multisport-lab/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
     <span><a href="../directory.html">Site Directory</a> · <a href="limitations.html">Limitations Log</a> · <a href="review.html">Flagged for Review</a></span>
   </footer>
 </main>

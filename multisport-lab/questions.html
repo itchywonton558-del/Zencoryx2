@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="zencoryx-surface" content="banner-proj">
-<title>Projection — Zencoryx2 Multi-Sport</title>
+<meta name="zencoryx-surface" content="banner-neutral">
+<title>Q&amp;A — Zencoryx2 Multi-Sport</title>
 <style>
 :root{
   --bg:#0b1016;--surface:#121922;--surface2:#17212d;--border:#243244;
@@ -78,11 +78,11 @@ code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-rad
   <div class="topbar-inner">
     <div class="brand">
       <span>Zencoryx2</span>
-      <span class="brand-badge">multisport / v1</span>
+      <span class="brand-badge">multisport-lab / v1</span>
       <a href="../index.html" style="font-size:12px;font-weight:500;color:var(--muted)">← Root Dashboard</a>
     </div>
     <nav class="nav"><a href="index.html" class="">Overview</a>
-<a href="projection.html" class="active">Projection</a>
+<a href="projection.html" class="">Projection</a>
 <a href="bet.html" class="">Bet (Locked)</a>
 <a href="props.html" class="">Props / DK Gate</a>
 <a href="parlays.html" class="">9-of-10 Parlays</a>
@@ -91,40 +91,27 @@ code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-rad
 <a href="live.html" class="">Live Topics</a>
 <a href="ledger.html" class="">SHA-256 Ledger</a>
 <a href="review.html" class="">Flagged</a>
-<a href="questions.html" class="">Q&amp;A</a>
+<a href="questions.html" class="active">Q&amp;A</a>
 <a href="suggestions.html" class="">Suggestions</a>
 <a href="limitations.html" class="">Limits &amp; Apps</a></nav>
   </div>
 </header>
 <main>
-  <div class="surface-banner banner-proj">
-    <span>PROJECTION SURFACE · SAFE TO PUBLISH · NO BET RECOMMENDATIONS</span>
+  <div class="surface-banner banner-neutral">
+    <span>DECISION Q&amp;A · KNOWN, UNKNOWN &amp; NEXT STEPS</span>
     <span class="mono">Snapshot: 2026-12-18 UTC · Demo-Only · Fail-Closed</span>
   </div>
   
-<h1>Projection Surface (Safe to Publish)</h1>
-<p class="lead">
-  Strictly separated from the Bet surface. Every matchup displays <strong>estimator disagreement |p_Elo − p_Eff| as the headline</strong>
-  with the OOS-weighted blend underneath, plus Pythagorean luck z-score gating. Zero wagering recommendations appear here.
-</p>
-<div class="callout">
-  <strong>Calibration note:</strong> Elo HCA is pinned to a documented baseline (57% home win rate → +49.0 Elo pts placeholder pending full trailing-season fit). College D-I ratings remain blank until verified ESPN/NCAA team efficiency feeds are ingested.
-</div>
-<h2>NBA Dual-Estimator Calibration Check (Committed 2026-12-16 Stats)</h2>
-<div class="tbl-wrap"><table>
-  <thead><tr><th>Matchup</th><th>Rec (H/A)</th><th>Headline |Δ|</th><th>Elo P(H)</th><th>Eff P(H)</th><th>Blend</th><th>Exp Margin</th><th>Home Luck z</th><th>Source</th></tr></thead>
-  <tbody><tr><td class='mono'>CLE @ SAS</td><td>22-5 / 10-16</td><td class='mono'><strong>1.57%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>92.8%</td><td class='mono'>91.3%</td><td class='mono'>92.0%</td><td class='mono'>+15.6</td><td class='mono'>+0.42 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr><tr><td class='mono'>POR @ DEN</td><td>13-10 / 15-10</td><td class='mono'><strong>5.06%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>37.5%</td><td class='mono'>42.5%</td><td class='mono'>40.0%</td><td class='mono'>-2.2</td><td class='mono'>+0.94 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr><tr><td class='mono'>WAS @ BOS</td><td>18-8 / 9-17</td><td class='mono'><strong>0.98%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>96.3%</td><td class='mono'>95.3%</td><td class='mono'>95.8%</td><td class='mono'>+19.2</td><td class='mono'>-1.02 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr><tr><td class='mono'>CHA @ LAC</td><td>5-19 / 7-17</td><td class='mono'><strong>0.78%</strong> <span class="pill p-green">ALIGNED</span></td><td class='mono'>60.8%</td><td class='mono'>61.5%</td><td class='mono'>61.1%</td><td class='mono'>+3.4</td><td class='mono'>-1.14 <span class="pill p-green">PASS</span></td><td><a href="https://www.nba.com/stats/teams/advanced" target="_blank" rel="noopener noreferrer">NBA Stats</a></td></tr></tbody>
-</table></div>
-<h2>Multi-Sport Official Scoreboards (Reachability Reference)</h2>
-<div class="grid g4">
-  <div class="card"><div class="kpi-label">NBA</div><p style="margin:6px 0"><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NBA API ↗</a></p><div class="kpi-sub">12 games today · <a href="https://official.nba.com/nba-injury-report/" target="_blank" rel="noopener noreferrer">Official Injury PDF</a></div></div>
-  <div class="card"><div class="kpi-label">NCAAB (M)</div><p style="margin:6px 0"><a href="https://www.espn.com/mens-college-basketball/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NCAAM ↗</a></p><div class="kpi-sub">2026-12-18 active (Duke, Nebraska, Texas A&amp;M)</div></div>
-  <div class="card"><div class="kpi-label">NCAAW (W)</div><p style="margin:6px 0"><a href="https://www.espn.com/womens-college-basketball/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NCAAW ↗</a></p><div class="kpi-sub">Active index verified via ESPN college hub</div></div>
-  <div class="card"><div class="kpi-label">NFL &amp; NCAAF</div><p style="margin:6px 0"><a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noopener noreferrer">ESPN NFL ↗</a> · <a href="https://www.espn.com/college-football/scoreboard" target="_blank" rel="noopener noreferrer">NCAAF ↗</a></p><div class="kpi-sub">Bowl/late-season calendar; series ticks unverified</div></div>
+<h1>Decision Q&amp;A</h1>
+<div class="grid g2">
+  <div class="card"><h3>What is verified live right now?</h3><p>All 8 connected apps (Supabase, Vercel, Linear, Notion, Google Docs/Slides/Sheets/Drive) are enabled. Supabase holds 776,711 live ticks, 1,303 swings, 960 sim trades, and 1,014 backtests. Kalshi demo public REST and ESPN scoreboards respond cleanly.</p></div>
+  <div class="card"><h3>Why are 0 DraftKings props and 0 bets posted?</h3><p>Fail-closed rule: no authorized live DraftKings feed exists, fee schedule tier isn't formally verified per series, and 0 strategies pass all 8 validation gates (all 3 Supabase demo strategies lost money net of fees).</p></div>
+  <div class="card"><h3>Why did swing_fade still lose if gross PnL was +$46.86?</h3><p>Estimated fees totaled $113.92 across 133 trades — 243% of the gross profit! Moving from taker crossing to passive limit/maker orders on verified fee tiers is the #1 leverage point.</p></div>
+  <div class="card"><h3>What is unknown / blocking promotion?</h3><p>(1) Exact Kalshi production/demo game ticker series for NFL/NCAAF/NCAAB/NCAAW, (2) authorized DraftKings or multi-book odds source, (3) full D-I college efficiency + L10 player box-score feeds, (4) GitHub Actions secret-name alignment (<code>KALSHI_DEMO_KEY_ID</code> vs <code>KALSHI_KEY_ID</code>).</p></div>
 </div>
 
   <footer>
-    <span>Zencoryx2 additive sub-site (<code>multisport/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
+    <span>Zencoryx2 additive sub-site (<code>multisport-lab/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
     <span><a href="../directory.html">Site Directory</a> · <a href="limitations.html">Limitations Log</a> · <a href="review.html">Flagged for Review</a></span>
   </footer>
 </main>
