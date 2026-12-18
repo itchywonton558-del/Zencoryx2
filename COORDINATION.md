@@ -1460,3 +1460,9 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| College/NFL market-coverage research: verified source map, fail-closed daily-market inventory specification, sport-specific candidate strategy preregistration and read-only Kalshi auth-check workflow using requested Actions secret names | in progress | arena/01f617c4-zencoryx2 | `college/` (new standalone pages + research spec), `scripts/read_only_kalshi_auth.py` (new), `.github/workflows/kalshi-readonly-auth.yml` (new), `COORDINATION.md` (own row/log only); no shared navigation or existing pipeline edits |
+
+Claim rationale: inspected the current board and repository. Existing lanes own shared root navigation, data refreshers, credential workflows and execution infrastructure; this task avoids those files and all existing data. Scope adds only a standalone research section and a manually dispatched read-only credential check. No verified NFL/NCAA sports markets or DraftKings price feed are currently present in the committed snapshots, so this scope will explicitly leave those inventories empty/unverified rather than fabricate coverage.
