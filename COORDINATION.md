@@ -1477,3 +1477,11 @@ This is a narrow independent task, not final integration. Existing sessions' sco
 - **Integration request / irregularity:** PRs #133, #134, and #135 appeared during this task and also address read-only authentication. Concurrent branch-local board entries were not visible before claiming. Final integration should compare these approaches, retain one, and not merge duplicate implementations blindly. This session did not alter other owners' files.
 - **Security review request:** existing `.github/workflows/kalshi-sync.yml` contains a fallback that sources a tracked credential file and writes values to `GITHUB_ENV`; do not infer whether that file contains valid credentials. Review and remove the fallback through its owner; do not expose values. Prior security PRs #72 and #73 remain open.
 - Full project verification and final integration are not complete. The latest observed main Tests and site checks run failed: https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50202990598. Latest observed Pages deployment workflow succeeded: https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50397782032. Do not treat that as verification of this branch.
+
+## CLAIM — arena/f314f6a2-zencoryx2 (2026-12-18, ledger integrity)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Harden origination pick ledger settlement binding and verifiable settlement stamps; add isolated regression tests and report unresolved publication-timing limits | in progress | arena/f314f6a2-zencoryx2 | `src/tamper_ledger.py`, `tests/test_tamper_settlement_integrity.py` (new), `COORDINATION.md` (this entry only) |
+
+Read existing coordination and current open PRs; no open PR found editing the scoped ledger module. Do not edit origination engine, main navigation, existing data, or another session's claimed work.
