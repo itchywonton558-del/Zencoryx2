@@ -1,0 +1,138 @@
+{
+  "snapshot": "09caa03573b0be24ac8f2eaf23aa5d3d638bd316",
+  "snapshot_committed_at": "2026-12-18T23:53:12Z",
+  "branch_audited": "origin/main",
+  "isolation": "Disposable git-archive copies; no audit test wrote to the working branch. No Kalshi authentication, order, paper-trading, or mission workflow was dispatched by this session.",
+  "environment": {
+    "local_python": "3.11.2",
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1",
+    "requests": "2.34.2",
+    "main_tests_workflow_python": "3.12",
+    "limitation": "Local results are reproducible evidence but are not a substitute for the Actions Python 3.12 run."
+  },
+  "primary_run": {
+    "started_at": "2026-12-18T23:54:02Z",
+    "finished_at": "2026-12-18T23:54:11Z",
+    "checks": [
+      {
+        "name": "unittest-main",
+        "command": "python -m unittest discover -s tests -v",
+        "exit_code": 0,
+        "result": {"ran": 235, "failures": 0, "errors": 0}
+      },
+      {
+        "name": "pytest-main-after-unittest",
+        "command": "python -m pytest tests -q",
+        "exit_code": 1,
+        "result": {"passed": 312, "skipped": 1, "failed": 1},
+        "failed_test": "tests/test_origination.py::test_move_cause_is_unexplained_without_official_artifact"
+      },
+      {
+        "name": "check-site",
+        "command": "python tools/check_site.py",
+        "exit_code": 0,
+        "result": {"pages": 17, "failures": 0}
+      },
+      {
+        "name": "validate-site",
+        "command": "python scripts/validate_site.py",
+        "exit_code": 0,
+        "result": {"pages": 14, "status": "PASS with explicit tracked-credential allowlist warning"},
+        "limitation": "This covers only the registered pages and retains config/kalshi_demo_credentials.env as an exception."
+      },
+      {
+        "name": "directory-check",
+        "command": "python tools/build_directory.py --check",
+        "exit_code": 0,
+        "result": {"published_pages": 129, "reachable_from_index": 95, "not_reachable": 34}
+      },
+      {
+        "name": "verify-sources-post-test",
+        "command": "python scripts/verify_sources.py --strict",
+        "exit_code": 0,
+        "result": {
+          "generated_at": "2026-12-18T23:54:11Z",
+          "files": 695,
+          "rows": 140472,
+          "rows_with_source": 4656,
+          "rows_official": 4564,
+          "rows_third_party_only": 92,
+          "rows_without_source": 135816,
+          "internal_record": 15,
+          "partial_rows": 29,
+          "unverified": 84,
+          "verified_document": 557,
+          "verified_rows": 10,
+          "critical_unverified": 0
+        },
+        "limitation": "This ran after tests had deleted data/relay/index.json; see the clean-archive check and verification_drift.json."
+      },
+      {
+        "name": "pytest-mission",
+        "command": "python -m pytest mission/tests -q",
+        "exit_code": 0,
+        "result": {"passed": 18, "failed": 0}
+      },
+      {
+        "name": "pytest-multisport",
+        "command": "python -m pytest multisport/tests -q",
+        "exit_code": 0,
+        "result": {"passed": 21, "failed": 0}
+      }
+    ]
+  },
+  "independent_fresh_pytest": {
+    "finished_at": "2026-12-18T23:54:25Z",
+    "command": "python -m pytest tests -q",
+    "exit_code": 1,
+    "result": {"passed": 312, "skipped": 1, "failed": 1},
+    "failed_test": "tests/test_origination.py::test_move_cause_is_unexplained_without_official_artifact",
+    "purpose": "Confirm the failure without any earlier test-run file writes."
+  },
+  "clean_archive_source_verification": {
+    "generated_at": "2026-12-18T23:56:53Z",
+    "command": "python scripts/verify_sources.py --strict",
+    "exit_code": 0,
+    "result": {
+      "files": 696,
+      "rows": 140472,
+      "rows_with_source": 4656,
+      "rows_official": 4564,
+      "rows_third_party_only": 92,
+      "rows_without_source": 135816,
+      "internal_record": 15,
+      "partial_rows": 29,
+      "unverified": 85,
+      "verified_document": 557,
+      "verified_rows": 10,
+      "critical_unverified": 0
+    }
+  },
+  "relay_test_side_effect_check": {
+    "command": "python -m pytest tests/test_relay_strategy.py -q",
+    "exit_code": 0,
+    "result": {"passed": 14, "failed": 0, "data/relay/index.json_exists_afterward": false},
+    "cause": "tests/test_relay_strategy.py checks whether the string 'index.json' is in a backup dictionary keyed by Path objects; the cleanup therefore unlinks the restored file."
+  },
+  "reproduction_script_validation": {
+    "command": "PYTHON=.venv/bin/python bash audit/65ff5163/reproduce.sh 09caa03573b0be24ac8f2eaf23aa5d3d638bd316",
+    "finished_at": "2026-12-18T23:57:27Z",
+    "exit_code": 1,
+    "failed_checks": 2,
+    "interpretation": "The same origination test failed in the CI-order and independent fresh pytest runs; this is one distinct defect, not two."
+  },
+  "workspace_hygiene": {
+    "initial_test_run_changes_restored": [
+      "data/relay/index.json",
+      "data/runs/backtests/latest.json"
+    ],
+    "reason": "The branch was clean before that run; the changes were test side effects. All subsequent audit commands used disposable archives."
+  },
+  "official_method_sources": [
+    "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/.github/workflows/tests.yml",
+    "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/.github/workflows/verify-sources.yml",
+    "https://docs.kalshi.com/getting_started/api_keys",
+    "https://docs.kalshi.com/getting_started/fee_rounding"
+  ]
+}

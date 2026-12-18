@@ -1,0 +1,314 @@
+{
+  "snapshot": "09caa03573b0be24ac8f2eaf23aa5d3d638bd316",
+  "merge_policy": "Per the user, flagged items do not block a static-site merge; every flag must be published on Flagged for Review. The blocks field below gates only the affected authentication, betting, performance, or publication claim.",
+  "issues": [
+    {
+      "id": "AUD-01",
+      "title": "Three auth implementations do not satisfy the exact read-only Ed25519 contract",
+      "severity": "critical",
+      "status": "open — integration consolidation required",
+      "owner": "Final integration with the auth PR owners; this audit session yielded its duplicate claim",
+      "blocks": ["authentication success claim", "bet surface", "order enablement"],
+      "evidence": [
+        ".github/workflows/demo-readonly.yml has a push trigger, maps secrets to KEY_ID/KEY, accepts RSA as well as Ed25519, and reads balance JSON as part of the predicate.",
+        ".github/workflows/kalshi-auth-check.yml prints SKIPPED and exits 0 when secrets are missing, prints HTTP/error categories, and has no explicit Ed25519 type check.",
+        "multisport/auth_check.py imports engine.kalshi_client; that client contains place_order, legacy KALSHI_DEMO_* credential fallbacks, and a KALSHI_BASE_URL override. The auth script prints response keys and HTTP statuses rather than only a boolean."
+      ],
+      "repair_request": "Through recorded handoffs, consolidate on one manual-dispatch, GET-only demo check using exactly KALSHI_KEY_ID and KALSHI_PRIVATE_KEY, explicit Ed25519 parsing, no fallback or order-capable import, no redirects/retries, and one boolean result. Add offline protocol tests before any dispatch. Do not dispatch the competing implementations as a substitute.",
+      "source_urls": [
+        "https://docs.kalshi.com/getting_started/api_keys",
+        "https://docs.kalshi.com/api-reference/portfolio/get-balance",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/.github/workflows/demo-readonly.yml",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/.github/workflows/kalshi-auth-check.yml",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/kalshi_client.py"
+      ]
+    },
+    {
+      "id": "AUD-02",
+      "title": "Tracked credential material and fallback remain under an explicit scanner exception",
+      "severity": "critical",
+      "status": "remediation open in PR #139 — not merged or verified at this snapshot",
+      "owner": "arena/417204c1-zencoryx2 / PR #139; credential owner must rotate the historically exposed key",
+      "blocks": ["credential use", "authentication", "bet surface"],
+      "evidence": [
+        "scripts/validate_site.py exits 0 while printing an explicit allowlist warning for config/kalshi_demo_credentials.env.",
+        "Existing kalshi-sync and paper-trade workflows have legacy names/fallback behavior; this audit did not source the file or retrieve secret values.",
+        "gh secret list returned HTTP 403, so replacement-secret presence is unknown."
+      ],
+      "repair_request": "Review PR #139 without duplicating its scope; verify removal of tracked material, legacy fallbacks, and scanner exceptions. Rotate/revoke the historically exposed key and configure only the exact Actions secrets through GitHub. Never print or commit replacement values.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/pull/139",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/scripts/validate_site.py",
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+      ]
+    },
+    {
+      "id": "AUD-03",
+      "title": "Same-day finals are labelled as price-move causes without a timestamp-window check",
+      "severity": "high",
+      "status": "open — reproduced on a fresh archive",
+      "owner": "Origination engine/data owners",
+      "blocks": ["causal move labels", "green main pytest run"],
+      "evidence": [
+        "Fresh pytest: 312 passed, 1 skipped, 1 failed; tests/test_origination.py::test_move_cause_is_unexplained_without_official_artifact expects UNEXPLAINED but receives official final posted.",
+        "origination/engine.py annotate_moves matches team and date but does not compare an official final timestamp with from_t/to_t.",
+        "src/verified_data.py verified_finals exposes date and box URL but no official final-published timestamp."
+      ],
+      "repair_request": "Require a timestamped official artifact inside the move window before attribution. If final-published time is unavailable, keep UNEXPLAINED; do not substitute retrieval time or weaken the test. Add before/during/after-window regression cases.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/origination/engine.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/src/verified_data.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/tests/test_origination.py",
+        "https://www.nba.com/game/0022600368/box-score"
+      ]
+    },
+    {
+      "id": "AUD-04",
+      "title": "The props 9/10 qualification is circular and has no offered-line comparison",
+      "severity": "high",
+      "status": "open — research screen only; not qualified picks",
+      "owner": "Multisport props owner and final integration",
+      "blocks": ["automatic picks", "DraftKings-beating claim", "requested parlays", "bet surface"],
+      "evidence": [
+        "props_audit.json records 339 screened rows, 100 in data, 60 visible per page, and 5 parlays.",
+        "All 100 published rows derive line as the second-smallest value of the same last10 array; all 100 clear counts recompute from that array. No offered/DraftKings line field exists.",
+        "The page itself marks DraftKings lines UNVERIFIED while still presenting a long screen and Daily parlays."
+      ],
+      "repair_request": "Do not present the implied-line screen as satisfaction of the requested offered-line rule. Until timestamped official/approved offered lines are available, leave qualification and DK-edge fields blank/UNVERIFIED and withhold automatic picks and requested parlays. Emphasize only strong opportunities that actually beat the offered price, not a long list.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/props.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/props.html",
+        "https://www.nba.com/stats/"
+      ]
+    },
+    {
+      "id": "AUD-05",
+      "title": "Every published parlay reuses a PTS-REB rho regardless of its actual leg pair",
+      "severity": "high",
+      "status": "open",
+      "owner": "Multisport parlay/model owner",
+      "blocks": ["rho-adjusted parlay prices", "parlay publication", "bet surface"],
+      "evidence": [
+        "All 5 parlays use rho=0.2526 from the dashboard's pooled same-player PTS-vs-REB row.",
+        "Published pairs include AST-AST, PTS-PTS, REB-AST, and REB-REB across same or different players; no leg has a pair-specific rho field.",
+        "The review page acknowledges that leg-pair n>=30 is still needed while adjusted numbers remain published."
+      ],
+      "repair_request": "Publish naive products beside pair-specific rho-aware estimates only when the exact leg pair, same-game window, sample size, and robustness gates pass. Otherwise leave rho and rho_adjusted blank/UNVERIFIED; do not reuse a pooled PTS-REB estimate as a universal correlation.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/build.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/props.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/review.html"
+      ]
+    },
+    {
+      "id": "AUD-06",
+      "title": "Documented OUT-injury filtering is absent from the props qualification path",
+      "severity": "high",
+      "status": "open",
+      "owner": "Multisport props/injury-data owner",
+      "blocks": ["rotation-aware props qualification", "automatic picks", "bet surface"],
+      "evidence": [
+        "props.py says no OUT injury status qualifies, but props_audit.json finds no injury reference in load_logs, screen, or build.main.",
+        "INJURY is assigned as a path constant but not used in those functions."
+      ],
+      "repair_request": "Join the official injury report as of the frozen slate timestamp and implement availability/rotation gates with tests for OUT, doubtful, active, missing, and stale reports. Unknown availability must remain UNVERIFIED rather than inferred healthy.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/props.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/build.py",
+        "https://www.nba.com/players/injury-report",
+        "https://official.nba.com/nba-injury-report/"
+      ]
+    },
+    {
+      "id": "AUD-07",
+      "title": "Paper cost omits current balance-alignment fee mechanics and rounds output independently",
+      "severity": "high",
+      "status": "open — actual account net fee unknown",
+      "owner": "Paper-performance model owner",
+      "blocks": ["fee-inclusive performance claim", "profitability claim", "bet surface"],
+      "evidence": [
+        "fee_audit.json uses Kalshi's synthetic $0.055 one-contract example. Code trade fee is $0.003639, raw cost $0.058639, then published cost rounds to $0.0586.",
+        "Kalshi's non-direct example requires a $0.001361 rounding fee and $0.060000 aligned cost before accumulator rebate; published code cost is $0.001400 lower in total.",
+        "A direct-member $0.0001 precision calculation gives $0.058700 aligned cost before rebate, $0.000100 above published code cost. Account type and actual net fee are deliberately null."
+      ],
+      "repair_request": "Model trade fee, balance-alignment rounding fee, order-level accumulator, and rebate separately using official account precision and applicable multiplier. Add official worked-example tests and do not round total cost with an unrelated four-decimal rule. Leave actual net performance unverified until account type and fill history are known.",
+      "source_urls": [
+        "https://docs.kalshi.com/getting_started/fee_rounding",
+        "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/paper.py"
+      ]
+    },
+    {
+      "id": "AUD-08",
+      "title": "Portfolio text claims scheduled paper/demo automation that the workflow does not implement",
+      "severity": "high",
+      "status": "open",
+      "owner": "Multisport workflow/portfolio owner",
+      "blocks": ["automation claim", "demo-fill claim", "live ledger claim", "order enablement"],
+      "evidence": [
+        "multisport.yml runs tests, build.py, and data commits; it never calls engine.paper or place_order.",
+        "multisport/data/paper_ledger.jsonl is absent at the snapshot.",
+        "paper.py documents a signed mode but contains paper_fill and settle only; no signed-order execution path is implemented there.",
+        "portfolio.html nevertheless says the scheduled workflow evaluates signals/appends fills and that signed demo orders are attempted on dispatch."
+      ],
+      "repair_request": "Correct the page to describe only implemented behavior and keep projection, simulated paper, and real demo surfaces separate. Any future execution needs its own recorded scope, frozen pre-registration, explicit dispatch, independent tests, and settlement/ledger verification; never represent simulated fills as demo fills.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/.github/workflows/multisport.yml",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/engine/paper.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/portfolio.html"
+      ]
+    },
+    {
+      "id": "AUD-09",
+      "title": "Published table-row source coverage is incomplete and validator scope is too narrow",
+      "severity": "high",
+      "status": "open — measured with the repository's own static-row rule",
+      "owner": "Final integration and each page/data owner",
+      "blocks": ["compliant publication of affected rows", "all-rows-sourced claim"],
+      "evidence": [
+        "source_row_scan.json scans 129 published pages and flags 945 static rows across 23 pages with no HTTPS source link.",
+        "scripts/validate_site.py checks only 14 registered pages; tools/check_site.py checks 17.",
+        "Dynamic multisport rows also lack per-row sources: requested_sports has no source column; time-price, sharp-move, hypothesis, and parlay renderers emit no source link. Props and registry renderers do emit links, but link truth was not thereby proven."
+      ],
+      "repair_request": "Extend validation to every published page and generated-data row schema. Add an official source link for every published row or leave the value blank and flag it UNVERIFIED. Include dynamic rows in tests; do not treat a zero exit from the current 14-page validator as full-site coverage.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/scripts/validate_site.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/app.js",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/tools/build_directory.py"
+      ]
+    },
+    {
+      "id": "AUD-10",
+      "title": "Source-register freshness drift is discarded by the workflow comparison",
+      "severity": "high",
+      "status": "open",
+      "owner": "Source-verification workflow owner and final integration",
+      "blocks": ["register freshness claim", "all-data-verified claim"],
+      "evidence": [
+        "Committed register: 550 files, 75 unverified, 25 partial_rows, generated 2026-12-18T01:32:01Z.",
+        "Clean-archive regeneration: 696 files, 85 unverified, 29 partial_rows, generated 2026-12-18T23:56:53Z; critical unverified remains none.",
+        "verify-sources.yml regenerates and then restores the committed JSON/summary before comparing verification.html, so it never fails on the semantic drift between current data and the committed register.",
+        "Post-test regeneration reports 84 rather than 85 unverified because the relay test deleted data/relay/index.json."
+      ],
+      "repair_request": "Compare regenerated semantic content (excluding only the generation timestamp) against the committed register before restoring files, and fail on drift. After test isolation is fixed, regenerate and commit the register, summary, and page through the final integration owner. Preserve the distinction between no critical unverified files and all rows verified.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/.github/workflows/verify-sources.yml",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/scripts/verify_sources.py"
+      ]
+    },
+    {
+      "id": "AUD-11",
+      "title": "Green tests mutate tracked evidence and can change later verification counts",
+      "severity": "high",
+      "status": "open — relay cause isolated; backtest write confirmed",
+      "owner": "Relay/backtest test owners and CI owner",
+      "blocks": ["clean-tree confidence", "post-test verification counts"],
+      "evidence": [
+        "tests/test_relay_strategy.py alone reports 14 passed but data/relay/index.json is absent afterward.",
+        "Its cleanup tests the string 'index.json' against a dictionary keyed by Path objects, so it unlinks the file even after restoring bytes.",
+        "tests/test_core.py calls run_backtest; src/zencoryx/backtest/engine.py writes data/runs/backtests/latest.json without test cleanup.",
+        "Clean source verification counts 696 files/85 unverified; post-test counts 695/84, with relay index present before and absent after."
+      ],
+      "repair_request": "Fix the Path-versus-string cleanup check, redirect backtest outputs to temporary directories, assert restoration, and add a CI clean-tree check immediately after tests. Run subsequent validators on a fresh checkout so evidence cannot be changed by the tests meant to validate it.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/tests/test_relay_strategy.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/tests/test_core.py",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/src/zencoryx/backtest/engine.py"
+      ]
+    },
+    {
+      "id": "AUD-12",
+      "title": "The multisport live chart is a single-fetch static summary, not an interactive live chart",
+      "severity": "medium",
+      "status": "open",
+      "owner": "Multisport frontend owner",
+      "blocks": ["interactive live-chart acceptance"],
+      "evidence": [
+        "app.js contains one fetch and no setInterval, event listener, selector, or range input.",
+        "drawChart prints a 'select a ticker' placeholder although no selector exists, then draws mean-price bucket points rather than a selectable timestamped contract series."
+      ],
+      "repair_request": "Implement selectable contract/topic time-price charts with timestamped bid/ask/liquidity/resolution data, visible freshness, manual review links, and explicit refresh behavior. Test rendering with fixtures and label the current static summary until then.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/app.js",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/live.html",
+        "https://docs.kalshi.com/api-reference/market/get-markets"
+      ]
+    },
+    {
+      "id": "AUD-13",
+      "title": "Connection documentation conflicts with the enabled connector inventory",
+      "severity": "low",
+      "status": "open — documentation correction for integration",
+      "owner": "Final integration",
+      "blocks": ["connection-state accuracy"],
+      "evidence": [
+        "multisport/review.html says Supabase, Linear, Notion, and Google are 'not connected'.",
+        "Arena's current note and prior list_connector_tools discovery report those apps enabled; schema enumeration is not an end-to-end external-account test.",
+        "No non-GitHub app data writes or replication were performed under the user's GitHub-only instruction."
+      ],
+      "repair_request": "Use connections.md as the accurate limitation log: enabled tool discovery does not prove account permissions, quotas, freshness, or synchronization. Keep GitHub canonical and do not claim non-GitHub integration.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/multisport/review.html",
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+      ]
+    },
+    {
+      "id": "AUD-14",
+      "title": "Failed Actions root causes remain unaudited because log retrieval failed",
+      "severity": "medium",
+      "status": "open — no root cause inferred",
+      "owner": "Final integration / Actions maintainer",
+      "blocks": ["failed-run root-cause closure", "auditable status claim"],
+      "evidence": [
+        "actions_evidence.json records five failed runs and the exact failed steps available from metadata.",
+        "Log retrieval for run 50405573535 ended in EOF; a later job-metadata request hit GitHub API rate limiting at 2026-12-18T23:52:11Z.",
+        "No failed authentication run is treated as proof of missing credentials, and no public-data success is treated as authenticated access."
+      ],
+      "repair_request": "When API capacity is available, retrieve run/job/step logs through GitHub, record immutable run URLs and root causes, and retry failed refreshes through their owning workflows. Do not dispatch order-capable jobs merely to diagnose authentication.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50413434286",
+        "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50405573535",
+        "https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/using-workflow-run-logs"
+      ]
+    },
+    {
+      "id": "AUD-15",
+      "title": "34 of 129 published pages remain organically unreachable from the index",
+      "severity": "low",
+      "status": "open — already measured and listed by the directory",
+      "owner": "Final integration (shared navigation scope)",
+      "blocks": ["clean-navigation acceptance"],
+      "evidence": [
+        "At the audited snapshot the directory check passes with 129 pages, 95 reachable from index.html, and 34 not reachable.",
+        "The earlier 123-versus-129 directory drift was fixed by automation before this snapshot and is not reported as a current failure."
+      ],
+      "repair_request": "In the final integration session only, add intentional organic navigation or keep every orphan explicitly flagged; re-run directory and link checks after combined data is frozen.",
+      "source_urls": [
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/data/site_directory.json",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/directory.html"
+      ]
+    },
+    {
+      "id": "AUD-16",
+      "title": "Current official sports/market coverage was not freshly verified by this audit",
+      "severity": "medium",
+      "status": "open — unknown values remain blank",
+      "owner": "Official refresh owners and final integration",
+      "blocks": ["current multi-sport coverage claim", "live trading"],
+      "evidence": [
+        "This session performed no official NBA/NFL/NCAA refresh and no Kalshi market/authentication request.",
+        "The committed nbaref status was built at 2026-12-18T22:03:19Z and is historical evidence, not a new fetch by this audit.",
+        "The multisport registry marks NFL and NCAA game series UNVERIFIED; no missing series or price is inferred here."
+      ],
+      "repair_request": "Through the owning public-refresh workflows, capture timestamped official schedule/standings/stats/results/injuries and public market liquidity with provenance and freshness gates. Record failures and leave unsupported values blank/UNVERIFIED; do not use an order-capable workflow for a read-only check.",
+      "source_urls": [
+        "https://www.nba.com/schedule",
+        "https://www.nba.com/standings",
+        "https://www.nba.com/players/injury-report",
+        "https://official.nba.com/nba-injury-report/",
+        "https://docs.kalshi.com/getting_started/api_environments",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/nbaref/data/status.json"
+      ]
+    }
+  ]
+}

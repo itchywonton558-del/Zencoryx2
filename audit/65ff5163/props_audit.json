@@ -1,0 +1,132 @@
+{
+  "snapshot": "09caa03573b0be24ac8f2eaf23aa5d3d638bd316",
+  "screened_total_in_data": 339,
+  "screened_rows_in_data": 100,
+  "screened_rows_visible_per_page": 60,
+  "published_parlays": 5,
+  "offered_line_fields": [],
+  "rows_whose_line_equals_second_smallest_of_same_last10": 100,
+  "rows_whose_published_clears_recompute_from_same_last10": 100,
+  "rows_with_at_least_9_of_10_at_derived_line": 100,
+  "published_rows_have_offered_line_fields": false,
+  "single_source_url_rows": 100,
+  "source_url_array_rows": 0,
+  "source_url_hosts": {
+    "www.nba.com": 100
+  },
+  "shared_dashboard_pts_reb_rho": 0.2526,
+  "parlays_using_shared_rho": 5,
+  "distinct_parlay_rho_values": [
+    0.2526
+  ],
+  "parlay_pairs": [
+    {
+      "team": "ATL",
+      "legs": [
+        {
+          "player": "Aaron Wiggins",
+          "stat": "AST",
+          "has_pair_specific_rho_field": false
+        },
+        {
+          "player": "Dyson Daniels",
+          "stat": "AST",
+          "has_pair_specific_rho_field": false
+        }
+      ],
+      "pricing": {
+        "naive": 0.9025,
+        "rho_adjusted": 0.9062,
+        "rho": 0.2526
+      }
+    },
+    {
+      "team": "UTA",
+      "legs": [
+        {
+          "player": "Ace Bailey",
+          "stat": "PTS",
+          "has_pair_specific_rho_field": false
+        },
+        {
+          "player": "Brice Sensabaugh",
+          "stat": "PTS",
+          "has_pair_specific_rho_field": false
+        }
+      ],
+      "pricing": {
+        "naive": 0.9025,
+        "rho_adjusted": 0.9062,
+        "rho": 0.2526
+      }
+    },
+    {
+      "team": "OKC",
+      "legs": [
+        {
+          "player": "Ajay Mitchell",
+          "stat": "REB",
+          "has_pair_specific_rho_field": false
+        },
+        {
+          "player": "Ajay Mitchell",
+          "stat": "AST",
+          "has_pair_specific_rho_field": false
+        }
+      ],
+      "pricing": {
+        "naive": 0.9025,
+        "rho_adjusted": 0.9062,
+        "rho": 0.2526
+      }
+    },
+    {
+      "team": "TOR",
+      "legs": [
+        {
+          "player": "Allen Graves",
+          "stat": "REB",
+          "has_pair_specific_rho_field": false
+        },
+        {
+          "player": "Ja'Kobe Walter",
+          "stat": "REB",
+          "has_pair_specific_rho_field": false
+        }
+      ],
+      "pricing": {
+        "naive": 0.9025,
+        "rho_adjusted": 0.9062,
+        "rho": 0.2526
+      }
+    },
+    {
+      "team": "HOU",
+      "legs": [
+        {
+          "player": "Amen Thompson",
+          "stat": "AST",
+          "has_pair_specific_rho_field": false
+        },
+        {
+          "player": "Jabari Smith Jr.",
+          "stat": "REB",
+          "has_pair_specific_rho_field": false
+        }
+      ],
+      "pricing": {
+        "naive": 0.9025,
+        "rho_adjusted": 0.9062,
+        "rho": 0.2526
+      }
+    }
+  ],
+  "injury_name_references_in_qualification_path": {
+    "load_logs": false,
+    "screen": false,
+    "build_main": false
+  },
+  "injury_data_referenced_in_qualification_path": false,
+  "out_injury_filter_implemented_in_qualification_path": false,
+  "interpretation": "A second-smallest line derived from the same ten outcomes is circular, not an independent offered-line qualification. A shared PTS-REB rho is not pair-specific evidence for every published leg pair. Static name checks do not prove injury status correct; they test whether the documented filter exists in this qualification path."
+}
