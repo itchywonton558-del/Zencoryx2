@@ -28,6 +28,8 @@ The user’s request names NCAA men’s and women’s basketball and “college 
 
 Persist immutable observations with event/game ID, sport/division, player ID, market/selection, line, American/decimal odds or contract price, quote timestamp, retrieval timestamp, source URL, market status, bid/ask or executable price, available size, and rules/settlement text. Preserve every revision rather than overwriting. Join player logs using stable IDs, not display names. Track voids, pushes, DNPs, overtime treatment and stat corrections from the exact market rules. Store result-source and retrieval provenance per game.
 
+The versioned quote contract is [`observation.schema.json`](observation.schema.json). Run the fail-closed structural checks using `python3 ncaa/validate_observations.py SNAPSHOT.json`; unit tests are `python3 -m unittest ncaa.test_validate_observations -v`. A structural pass does **not** certify source authenticity, odds executability, complete market coverage, or predictive edge. Empty snapshots are explicitly rejected; no sample quote data is bundled.
+
 ## Validation gates (fail closed)
 
 - **Coverage/freshness:** daily slate completeness checked against official schedule; every listed event and line has a source, timestamp, and legal/authorized retrieval path. Stale or unmatched rows are withheld.
