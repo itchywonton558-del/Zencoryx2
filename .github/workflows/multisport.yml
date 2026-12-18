@@ -1,0 +1,80 @@
+name: Multisport lab — build, test, refresh
+
+# Rebuilds multisport/data/dashboard.json from committed verified snapshots,
+# runs offline unit tests, and commits refreshed data. Never places orders
+# and never touches an authenticated endpoint (public snapshots only).
+# Sources: https://external-api.demo.kalshi.co/trade-api/v2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "multisport/**"
+      - ".github/workflows/multisport.yml"
+  pull_request:
+    paths:
+      - "multisport/**"
+      - ".github/workflows/multisport.yml"
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: multisport-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (offline)
+        run: python3 -m unittest discover -s multisport/tests -v
+      - name: Deterministic build
+        run: python3 multisport/engine/build.py
+      - name: Site check (pages + data present, no external scripts)
+        run: |
+          for f in multisport/index.html multisport/live.html multisport/props.html multisport/hypothesis.html multisport/portfolio.html multisport/review.html multisport/style.css multisport/app.js multisport/data/dashboard.json; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+          if grep -rE 'src="https?://' multisport/*.html; then echo "External script found"; exit 1; fi
+          echo "Site check OK"
+
+  refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (offline)
+        run: python3 -m unittest discover -s multisport/tests -v
+      - name: Rebuild dashboard data
+        run: python3 multisport/engine/build.py
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add multisport/data
+          if git diff --cached --quiet; then
+            echo "No multisport data change this run."
+          else
+            git commit -m "chore(multisport): scheduled refresh $(date -u +%F-%H:%M) [skip ci]"
+            ok=""
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then ok=1; break; fi
+              sleep 15
+            done
+            if [ -z "$ok" ]; then echo "::error::multisport data commit could not be pushed after 5 attempts"; exit 1; fi
+          fi

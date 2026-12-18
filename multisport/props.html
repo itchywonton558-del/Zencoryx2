@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player props 9/10 — Multi-Sport Lab</title>
+<meta name="description" content="Daily player-props screener: players who cleared the line in 9 of their last 10 games, from official game logs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🎯 Player props — 9/10 rule</h1>
+  <p>Daily slate screener from official NBA game logs · parlays priced naive vs rho-adjusted · DraftKings lines UNVERIFIED (no verified source in-repo)</p>
+  <p><a href="index.html">← Overview</a> · <a href="../nbaref/props.html">NBA Reference props</a> · <a href="../origination/">Origination desk</a></p>
+</header>
+<nav class="sections" aria-label="Sections">
+  <a href="index.html">Overview</a><a href="live.html">Live time-price</a><a href="props.html">Player props 9/10</a><a href="hypothesis.html">Hypotheses &amp; gates</a><a href="portfolio.html">Paper portfolio</a><a href="review.html">Flagged for review</a>
+</nav>
+<main>
+  <p id="load-error" class="warnbox" hidden>Could not load <span class="mono">data/dashboard.json</span>.</p>
+  <p class="small" id="meta-line"></p>
+  <section>
+    <h2>How the screener works</h2>
+    <p>For each player with ≥10 logged games and ≥15 MPG average, the screener takes the last 10 games and finds the <b>implied line</b> (2nd-smallest outcome — the value cleared in 9 of 10). Lines of 0 are trivial and never published. The ranked list below is the full screen; <b>strong picks are the top rows</b> (10/10 clears, high minutes). Compare the implied line against the day's DraftKings price yourself — this lab does not fetch DK lines (UNVERIFIED). The executable price surface is Kalshi <span class="mono">KXNBAPTS</span> (VERIFIED).</p>
+  </section>
+  <section>
+    <h2>Screened props (top 60 of full list)</h2>
+    <div class="scroll"><table id="props-table"><thead><tr><th>Player</th><th>Team</th><th>Stat</th><th>Line</th><th>Clears</th><th>Mean</th><th>Avg min</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section>
+    <h2>Daily parlays (2-leg, same team)</h2>
+    <p class="small">Naive product assumes independence. Rho-adjusted uses the measured PTS-vs-REB correlation (ρ from <span class="mono">nbaref/data/prop_correlations.json</span>, 288 players). Marginals capped at 0.95 — 10/10 never means certainty.</p>
+    <div class="scroll"><table id="parlay-table"><thead><tr><th>Team</th><th>Legs</th><th>Naive</th><th>Rho-adjusted</th><th>ρ</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer>Paper research only · DraftKings comparison UNVERIFIED · Kalshi KXNBAPTS is the executable surface</footer>
+<script src="app.js"></script>
+</body>
+</html>
