@@ -1460,3 +1460,15 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+---
+
+## CLAIM — session `arena/417204c1-zencoryx2` (2026-12-18, UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Stale-claim handoff + credential regression remediation: blank the re-populated tracked demo credential, remove workflow file fallback and scanner exception, require GitHub Actions secrets only, and publish the current security status without reproducing credential values | in progress | arena/417204c1-zencoryx2 | `config/kalshi_demo_credentials.env`, `.github/workflows/{kalshi-sync,paper-trade}.yml`, `.gitignore`, `scripts/validate_site.py`, `tests/{test_credential_hygiene,test_demo_credentials}.py`, `review.html`, `docs/EXECUTIVE_SUMMARY.md`, `COORDINATION.md` (own rows/logs only) |
+
+Handoff basis: PR #72 (last commit 2026-12-18T01:34Z), PR #73 (last commit 2026-12-16T16:26Z), and the credential portions of PR #132 (last commit 2026-12-18T01:48Z) have had no commits for more than 60 minutes. This session takes over only the stale credential-remediation lane on its fixed Arena branch; it does not take over the market-terminal or paper-strategy work in those PRs. Active PRs #133–#136 (opened 2026-12-18T23:47Z) own the read-only authentication and multi-sport/time-edge lanes and are not modified or duplicated here.
+
+No credential value was printed, copied, committed, or used for an API request during this audit. The GitHub Actions secret-list endpoint returned HTTP 403, so replacement-secret presence is unknown. The exposed key must be revoked/rotated; removing it from the working tree does not erase Git history. No order will be placed by this session.
+
