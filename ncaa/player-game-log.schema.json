@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itchywonton558-del.github.io/Zencoryx2/ncaa/player-game-log.schema.json",
+  "title": "NCAA player game-log row",
+  "description": "Per-appearance official box-score observation. No values are bundled; validate identifiers and sources before use.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["competition", "season", "game_id", "game_date", "team_id", "opponent_id", "player_id", "source_url", "retrieved_at_utc", "statistics"],
+  "properties": {
+    "competition": {"enum": ["NCAA_MBB_D1", "NCAA_WBB_D1", "NCAA_FBS"]},
+    "season": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"},
+    "game_id": {"type": "string", "minLength": 1},
+    "game_date": {"type": "string", "format": "date"},
+    "team_id": {"type": "string", "minLength": 1},
+    "opponent_id": {"type": "string", "minLength": 1},
+    "player_id": {"type": "string", "minLength": 1},
+    "player_name_as_published": {"type": ["string", "null"]},
+    "source_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+    "retrieved_at_utc": {"type": "string", "format": "date-time"},
+    "statistics": {"type": "object", "description": "Only official box-score fields actually published for this sport; do not substitute missing as zero.", "additionalProperties": {"type": ["number", "integer", "string", "null"]}},
+    "source_record_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}
+  }
+}

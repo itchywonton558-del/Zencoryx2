@@ -1519,3 +1519,20 @@ No existing repo scope overlap found under `ncaa/`. This evaluator consumes only
 - Limitation: scorecard consumes externally verified forecast/outcome records; no NCAA feed is connected. It does not generate predictions or orders.
 
 | Implement offline, source-gated NCAA strategy scorecard (calibration, market baseline, fee-inclusive flat-stake ROI, game-day-cluster bootstrap) with tests; no picks or source data | done (evaluation code only, no NCAA data/results) | arena/6a8213c8-zencoryx2 | `ncaa/evaluate.py`, `ncaa/test_evaluate.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |
+
+### NCAA task extension claim — player game-log provenance contract
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Define and test per-player box-score/game-log observation schema for NCAA hoops and football, requiring stable identity, game/opponent, retrieval/source provenance; do not invent records | in progress | arena/6a8213c8-zencoryx2 | `ncaa/player-game-log.schema.json`, `ncaa/validate_game_logs.py`, `ncaa/test_game_logs.py`, `ncaa/README.md`, `COORDINATION.md` |
+
+Data capture remains unimplemented until official machine-readable source coverage can be verified. Schema enables future ingestion without pretending current NCAA player logs are present.
+
+### NCAA game-log contract extension complete — session `arena/6a8213c8-zencoryx2`
+
+- Added a player appearance schema (`ncaa/player-game-log.schema.json`) for the provisional three competition scopes with game/player/team/opponent stable IDs, official boxscore URL, UTC retrieval stamp, explicit per-sport statistics object and optional raw-record hash. No records were fabricated or bundled.
+- Added stdlib validator rejecting empty logs, unsupported scopes, missing/duplicate IDs, team=opponent, malformed season/date/time, non-HTTPS evidence, empty stats (so missing values cannot become zero), invalid hashes, and unknown fields. Source legitimacy/completeness still requires independent official verification.
+- NCAA test suite now 32/32 passes across game logs, odds snapshots, preregistration integrity, and evaluation. JSON schema parse, `git diff --check`, `scripts/validate_site.py` (PASS with existing credential warning), and `tools/check_site.py` (17 pages, 0 failures) pass.
+- No real NCAA player logs are currently ingested; this prepares a verifiable data contract but does not claim schedule/market coverage.
+
+| Define and test per-player box-score/game-log observation schema for NCAA hoops and football, requiring stable identity, game/opponent, retrieval/source provenance; do not invent records | done (contract and validator only; no feed/data) | arena/6a8213c8-zencoryx2 | `ncaa/player-game-log.schema.json`, `ncaa/validate_game_logs.py`, `ncaa/test_game_logs.py`, `ncaa/README.md`, `COORDINATION.md` |
