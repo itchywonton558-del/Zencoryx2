@@ -236,6 +236,13 @@
               <td>Nothing changed in the workflows here (credential-handling files are owned by other active sessions). Recorded so the operator sets one canonical pair and the workflow mapping is normalised.</td>
               <td><a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/tree/main/.github/workflows" target="_blank" rel="noopener">Workflows ↗</a></td>
             </tr>
+            <tr class="row-flagged" id="f48">
+              <td>F-48 — Injury index fetch got HTTP 403 in CI, so every run fell back to the fixed 01:30 AM PDF</td>
+              <td><span class="badge badge-warn">Fixed in code</span></td>
+              <td>After F-43/F-44 landed, the capture's metadata made the cause visible: <code>index_attempts</code> showed <b>HTTP 403</b> on both <code>official.nba.com/nba-injury-report/</code> and <code>www.nba.com/players/injury-report</code> (2026-12-18T01:15Z), while the same job downloaded the PDF from <code>ak-static.cms.nba.com</code> fine. The capture sent a sparse bot User-Agent; Akamai in front of nba.com 403s that (the repo's own <code>tools/nba_sync.py</code> and <code>tools/nba_probe.py</code> already document this and use Chrome-like headers, and the probe gets <b>200</b> on the same index page). So the "latest two revisions" logic could never fire in CI.</td>
+              <td><code>pipeline/live_capture.py</code> now sends a Chrome-like header set to <code>*.nba.com</code> hosts only (<code>NBA_BROWSER_HEADERS</code>, <code>_is_nba_host</code>; Kalshi/ESPN keep the identifying UA), and when both live index URLs still fail it falls back to the committed raw index page <code>data/nba/raw/official_injury_page.html</code> (refreshed by the probe with working headers) instead of the hard-coded 01:30 AM PDF, recording <code>committed_index_used</code> / <code>committed_index_mtime_utc</code>. The fixed default remains only as a last resort. 17 offline tests in <code>tests/test_injury_index.py</code>.</td>
+              <td><a class="src-link" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">Injury index ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/pipeline/live_capture.py" target="_blank" rel="noopener">live_capture.py ↗</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
