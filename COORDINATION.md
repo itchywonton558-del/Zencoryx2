@@ -1432,3 +1432,11 @@ Claim rationale: no open PR (checked #72/#73/#74/#79/#80) and no in-progress row
 - **Verification:** `python3 -m unittest tests.test_injury_index -v` 10 OK; `python3 -m unittest discover -s tests` 115 tests (111 OK, 1 skipped, 3 errors = pytest not installed in this sandbox only); `mission/tests` 16 OK; `desk/tests` OK(1 skip); `evidence/tests` OK; `quant/tests` OK; `lab/tests` OK; `scripts/validate_site.py` ALL PASS; `tools/check_site.py` 13 pages 0 failures; `git diff --check` clean.
 
 - Integration note: a subsequent main update conflicted in appended coordination notes; both sessions’ entries were retained, with current main data and F-14 correction preserved. An ordinary pull --rebase attempted to replay merged main history and was aborted without resolving away other work; a fast-forward-only pull is used before push.
+
+## Claim — session `arena/63359614-zencoryx2` — origination move annotation
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Fix false final-score attribution outside observed price-move window and add deterministic regression coverage | in progress | arena/63359614-zencoryx2 | `origination/engine.py` (move annotations only), `tests/test_origination.py` (move-annotation tests only), `COORDINATION.md` |
+
+Handoff: original origination claim completed in PR #74; no open PR owns these files. Main's Tests and site checks run 50199581124 failed in pytest; this branch reproduced it: `test_move_cause_is_unexplained_without_official_artifact` reported a final as the cause for a move before the game. Existing code matches final by teams/date alone, with no artifact timestamp comparison. This is also a provenance/cause irregularity, not just a flaky test.
