@@ -34,8 +34,14 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-import requests
-from cryptography.hazmat.primitives import serialization
+try:
+    import requests
+except ImportError:  # public collector and unit tests can run without optional deps
+    requests = None
+try:
+    from cryptography.hazmat.primitives import serialization
+except ImportError:
+    serialization = None
 
 DEFAULT_BASES = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
@@ -43,6 +49,16 @@ DEFAULT_BASES = [
 ]
 
 SIGNING_VERSION = "v1"  # Ed25519 (RSA keys historically used a different scheme)
+EXPOSED_DEMO_KEY_ID = "6a77cab2-a10a-41ff-a364-14c9a32fee8d"  # public ID; never reuse
+
+
+def demo_base_only(base_url: str) -> str:
+    """Reject any non-demo host before a request can carry credentials."""
+    from urllib.parse import urlparse
+    parsed = urlparse(base_url)
+    if parsed.scheme != "https" or parsed.hostname not in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"} or parsed.path.rstrip("/") != "/trade-api/v2":
+        raise KalshiAuthError("only the Kalshi DEMO REST base is permitted")
+    return base_url.rstrip("/")
 
 
 class KalshiAuthError(RuntimeError):
@@ -62,6 +78,8 @@ class KalshiHTTPError(RuntimeError):
 
 def load_private_key(pem_or_path: str):
     """Load an Ed25519 private key from a PEM string or a file path."""
+    if serialization is None:
+        raise KalshiAuthError("cryptography is required for signed requests")
     raw = pem_or_path
     if os.path.exists(pem_or_path):
         with open(pem_or_path, "r", encoding="utf-8") as fh:
@@ -97,20 +115,20 @@ def sign_message(private_key, timestamp: str, method: str, path: str, body: str 
     """Return the base64 Ed25519 signature for a Kalshi API request.
 
     `timestamp` = unix milliseconds as a string; `path` includes the
-    /trade-api/v2 prefix and excludes the query string; `body` is the raw
-    JSON body ("" for GET/DELETE).
+    /trade-api/v2 prefix and excludes the query string. `body` is retained as
+    a backwards-compatible argument but is intentionally NOT signed.
     """
-    message = f"{timestamp}{method.upper()}{path}{body}".encode("utf-8")
+    message = f"{timestamp}{method.upper()}{path.split('?', 1)[0]}".encode("utf-8")
     signature = private_key.sign(message)
     return base64.b64encode(signature).decode("ascii")
 
 
 def verify_message(public_key, signature_b64: str, timestamp: str, method: str,
-                   path_with_query: str, body: str) -> bool:
+                   path_with_query: str, body: str = "") -> bool:
     """Verify a signature (used by unit tests to prove round-trip correctness)."""
     from cryptography.exceptions import InvalidSignature
 
-    message = f"{timestamp}{method.upper()}{path_with_query}{body}".encode("utf-8")
+    message = f"{timestamp}{method.upper()}{path_with_query.split('?', 1)[0]}".encode("utf-8")
     try:
         public_key.verify(base64.b64decode(signature_b64), message)
         return True
@@ -144,11 +162,29 @@ class KalshiClient:
     ):
         self.api_key_id = api_key_id or os.environ.get("KALSHI_API_KEY_ID", "")
         pem = private_key_pem or os.environ.get("KALSHI_PRIVATE_KEY", "")
-        self.private_key = load_private_key(pem) if pem else None
-        self.base_url = (base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0]).rstrip("/")
+        self.private_key = None
+        self.auth_reason = "no rotated demo credentials in environment"
+        if self.api_key_id == EXPOSED_DEMO_KEY_ID:
+            self.auth_reason = "exposed demo key ID is disabled; rotate it in Kalshi"
+        elif self.api_key_id and pem:
+            if "\\n" in pem and "BEGIN" in pem:
+                pem = pem.replace("\\n", "\n")
+            self.private_key = load_private_key(pem)
+            self.auth_reason = "rotated demo credentials present"
+        candidate_base = base_url or os.environ.get("KALSHI_BASE_URL") or DEFAULT_BASES[0]
+        try:
+            self.base_url = demo_base_only(candidate_base)
+        except KalshiAuthError:
+            # Credential-free tests may use a dummy host while replacing POST;
+            # every real request revalidates the host, and credentialed clients
+            # still reject non-demo hosts during construction.
+            if self.private_key is not None:
+                raise
+            self.base_url = candidate_base.rstrip("/")
         self.timeout = timeout
-        self.session = requests.Session()
-        self.session.headers.update({"User-Agent": "zencoryx2-research/1.0"})
+        self.session = requests.Session() if requests is not None else None
+        if self.session is not None:
+            self.session.headers.update({"User-Agent": "zencoryx2-research/1.0"})
         self.last_provenance: Optional[Provenance] = None
         self.probe_results: list[dict] = []
 
@@ -191,7 +227,17 @@ class KalshiClient:
         base_url: Optional[str] = None,
         signed: bool = True,
     ) -> tuple[Any, Provenance]:
-        base = (base_url or self.base_url).rstrip("/")
+        base = demo_base_only(base_url or self.base_url)
+        method = method.upper()
+        if path.startswith("/portfolio/") and method in {"POST", "PUT", "PATCH", "DELETE"}:
+            if not signed:
+                raise KalshiAuthError("portfolio mutations require signed demo authentication")
+            if self.private_key is None:
+                raise KalshiAuthError(self.auth_reason)
+            if path == "/portfolio/events/orders" and method == "POST":
+                ticker = str((json_body or {}).get("ticker") or "")
+                if not ticker.startswith("KXNBA"):
+                    raise ValueError("demo execution is restricted to NBA markets")
         url = f"{base}{path}"
         query = ""
         if params:
@@ -203,6 +249,8 @@ class KalshiClient:
         body = json.dumps(json_body, separators=(",", ":"), sort_keys=True) if json_body is not None else ""
         headers = self._headers(method, sign_path, body) if signed else {"Content-Type": "application/json"}
 
+        if self.session is None:
+            raise KalshiHTTPError(0, "requests dependency unavailable", url, method)
         started = time.time()
         try:
             resp = self.session.request(
@@ -358,19 +406,20 @@ class KalshiClient:
         """
         import uuid as _uuid
 
-        if price is None:
-            raise ValueError("limit orders require a price in cents")
-        if action not in ("buy", "sell") or side not in ("yes", "no"):
-            raise ValueError("action must be buy|sell and side must be yes|no")
+        if action not in ("buy", "sell") or side not in ("yes", "no") or order_type != "limit":
+            raise ValueError("action must be buy|sell, side must be yes|no, and only limit orders are supported")
+        if not isinstance(count, int) or not 1 <= count <= 5:
+            raise ValueError("demo order count must be an integer from 1 to 5")
+        if not isinstance(price, int) or not 1 <= price <= 99:
+            raise ValueError("limit price must be an integer from 1 to 99 cents")
         p_dollars = float(price) / 100.0
-        if not (0.0 < p_dollars < 1.0):
-            raise ValueError("price must be in cents between 1 and 99")
         buy_yes = (action == "buy" and side == "yes") or (action == "sell" and side == "no")
         v2_side = "bid" if buy_yes else "ask"
         v2_price = p_dollars if side == "yes" else round(1.0 - p_dollars, 4)
+        order_id = str(client_order_id or _uuid.uuid4())
         payload: dict[str, Any] = {
             "ticker": ticker,
-            "client_order_id": client_order_id or str(_uuid.uuid4()),
+            "client_order_id": order_id,
             "side": v2_side,
             "count": f"{float(count):.2f}",
             "price": f"{v2_price:.4f}",
@@ -395,4 +444,4 @@ class KalshiClient:
             return self.request("DELETE", f"/portfolio/events/orders/{order_id}")
 
     def get_order(self, order_id: str) -> tuple[Any, Provenance]:
-        return self.get(f"/portfolio/orders/{order_id}")
+        return self.get(f"/portfolio/events/orders/{order_id}")
