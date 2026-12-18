@@ -122,8 +122,9 @@ class TestGeneratedArtifacts(unittest.TestCase):
     def test_forensic_official_reconciliation(self) -> None:
         audit = json.loads((QUANT / "data/forensic_audit.json").read_text())
         s = audit["summary"]
-        self.assertEqual(s["matched_games_vs_official"], 383)
-        self.assertEqual(s["matched_markets_vs_official"], 766)
+        official_games = len(json.loads((ROOT / "nbaref/data/results.json").read_text())["verified"])
+        self.assertEqual(s["matched_games_vs_official"], official_games)
+        self.assertEqual(s["matched_markets_vs_official"], 2 * official_games)
         self.assertEqual(s["winner_mismatches_vs_official"], 0)
         self.assertGreaterEqual(s["premature_settlement_games"], 3)
 

@@ -26,7 +26,7 @@ EXPECTED_PAGES = [
 ]
 SECRET_PATTERNS = [
     re.compile(r"BEGIN\s+(?:[A-Z0-9 ]+\s+)?PRIVATE\s+KEY"),
-    re.compile(r"[REDACTED COMPROMISED DEMO KEY ID]"),
+    re.compile(r"(?i)key id[ ]+[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"),
     re.compile(r"ghp_[A-Za-z0-9]{20,}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
 ]

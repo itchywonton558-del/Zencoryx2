@@ -3,25 +3,25 @@
   "eligibility": {
     "min_games": 8,
     "min_mpg": 15.0,
-    "players": 286
+    "players": 285
   },
   "note": "Illustrative 50%/50% two-leg joint probabilities using measured 2026-27 empirical Pearson rho and Gaussian copula. KXMVE combo taker fee uses M=2 multiplier per July 7, 2026 Kalshi fee schedule.",
   "pooled_combos": [
     {
       "pair": "same player, same game: PTS vs REB",
-      "n": 6204,
-      "groups": 286,
-      "rho": 0.2515,
+      "n": 6417,
+      "groups": 285,
+      "rho": 0.25,
       "ci95": [
-        0.2275,
-        0.2752
+        0.2264,
+        0.2733
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.2905,
-      "mispricing_cents": 4.05,
+      "copula_rho_price": 0.2902,
+      "mispricing_cents": 4.02,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
       "taker_fee_std": 0.0145,
@@ -30,19 +30,19 @@
     },
     {
       "pair": "same player, same game: PTS vs AST",
-      "n": 6204,
-      "groups": 286,
-      "rho": 0.1625,
+      "n": 6417,
+      "groups": 285,
+      "rho": 0.1585,
       "ci95": [
-        0.1376,
-        0.1873
+        0.134,
+        0.1828
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.276,
-      "mispricing_cents": 2.6,
+      "copula_rho_price": 0.2753,
+      "mispricing_cents": 2.53,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
       "taker_fee_std": 0.014,
@@ -51,40 +51,40 @@
     },
     {
       "pair": "same player, same game: REB vs AST",
-      "n": 6204,
-      "groups": 286,
-      "rho": 0.196,
+      "n": 6417,
+      "groups": 285,
+      "rho": 0.1934,
       "ci95": [
-        0.1714,
-        0.2204
+        0.1691,
+        0.2173
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.2814,
-      "mispricing_cents": 3.14,
+      "copula_rho_price": 0.281,
+      "mispricing_cents": 3.1,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
       "taker_fee_std": 0.0142,
-      "taker_fee_kxmve_m2": 0.0284,
+      "taker_fee_kxmve_m2": 0.0283,
       "source_url": "https://www.nba.com/stats/players/traditional"
     },
     {
       "pair": "same player, same game: PTS vs FG3M",
-      "n": 5850,
-      "groups": 269,
-      "rho": 0.6834,
+      "n": 6049,
+      "groups": 268,
+      "rho": 0.6828,
       "ci95": [
-        0.6692,
-        0.6971
+        0.6687,
+        0.6963
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.3697,
-      "mispricing_cents": 11.97,
+      "copula_rho_price": 0.3696,
+      "mispricing_cents": 11.96,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
       "taker_fee_std": 0.0164,
@@ -93,19 +93,19 @@
     },
     {
       "pair": "same player, same game: PTS vs MIN",
-      "n": 6204,
-      "groups": 286,
-      "rho": 0.5143,
+      "n": 6417,
+      "groups": 285,
+      "rho": 0.5178,
       "ci95": [
-        0.4953,
-        0.5328
+        0.4993,
+        0.5359
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.336,
-      "mispricing_cents": 8.6,
+      "copula_rho_price": 0.3366,
+      "mispricing_cents": 8.66,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
       "taker_fee_std": 0.0157,
@@ -114,61 +114,61 @@
     },
     {
       "pair": "same player, same game: PTS vs team points",
-      "n": 6204,
-      "groups": 286,
-      "rho": 0.1812,
+      "n": 6417,
+      "groups": 285,
+      "rho": 0.187,
       "ci95": [
-        0.1565,
-        0.2058
+        0.1627,
+        0.211
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.279,
-      "mispricing_cents": 2.9,
+      "copula_rho_price": 0.2799,
+      "mispricing_cents": 2.99,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
-      "taker_fee_std": 0.0141,
-      "taker_fee_kxmve_m2": 0.0282,
+      "taker_fee_std": 0.0142,
+      "taker_fee_kxmve_m2": 0.0283,
       "source_url": "https://www.nba.com/stats/players/traditional"
     },
     {
       "pair": "same player, same game: PTS vs game total points",
-      "n": 6204,
-      "groups": 286,
-      "rho": 0.1411,
+      "n": 6417,
+      "groups": 285,
+      "rho": 0.1461,
       "ci95": [
-        0.116,
-        0.1659
+        0.1216,
+        0.1705
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.2725,
-      "mispricing_cents": 2.25,
+      "copula_rho_price": 0.2733,
+      "mispricing_cents": 2.33,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
-      "taker_fee_std": 0.0139,
-      "taker_fee_kxmve_m2": 0.0278,
+      "taker_fee_std": 0.014,
+      "taker_fee_kxmve_m2": 0.0279,
       "source_url": "https://www.nba.com/stats/players/traditional"
     },
     {
       "pair": "teammates (top-5 minutes), same game: PTS vs PTS",
-      "n": 6614,
+      "n": 6800,
       "groups": 300,
-      "rho": -0.0384,
+      "rho": -0.0394,
       "ci95": [
-        -0.063,
-        -0.0138
+        -0.0636,
+        -0.0151
       ],
       "low_n": false,
       "marginal_p1": 0.5,
       "marginal_p2": 0.5,
       "naive_product": 0.25,
-      "copula_rho_price": 0.2439,
-      "mispricing_cents": -0.61,
+      "copula_rho_price": 0.2437,
+      "mispricing_cents": -0.63,
       "frechet_lo": 0.0,
       "frechet_hi": 0.5,
       "taker_fee_std": 0.013,
@@ -193,169 +193,169 @@
       "source_url": "https://www.nba.com/team/1610612749/bucks"
     },
     {
-      "pair": "Zach LaVine PTS vs Keegan Murray PTS",
-      "team": "SAC",
-      "n": 9,
-      "rho": -0.6631,
+      "pair": "AJ Dybantsa PTS vs Alex Sarr PTS",
+      "team": "WAS",
+      "n": 22,
+      "rho": -0.5582,
       "ci95": [
-        -0.9214,
-        0.0018
+        -0.7931,
+        -0.1786
       ],
       "low_n": true,
       "naive_product": 0.25,
-      "copula_rho_price": 0.1346,
-      "mispricing_cents": -11.54,
-      "source_url": "https://www.nba.com/team/1610612758/kings"
-    },
-    {
-      "pair": "Scottie Barnes PTS vs Jakob Poeltl PTS",
-      "team": "TOR",
-      "n": 17,
-      "rho": 0.6541,
-      "ci95": [
-        0.2529,
-        0.8633
-      ],
-      "low_n": true,
-      "naive_product": 0.25,
-      "copula_rho_price": 0.3635,
-      "mispricing_cents": 11.35,
-      "source_url": "https://www.nba.com/team/1610612761/raptors"
+      "copula_rho_price": 0.1557,
+      "mispricing_cents": -9.43,
+      "source_url": "https://www.nba.com/team/1610612764/wizards"
     },
     {
       "pair": "De'Andre Hunter PTS vs Keegan Murray PTS",
       "team": "SAC",
-      "n": 15,
-      "rho": 0.6222,
+      "n": 16,
+      "rho": 0.5413,
       "ci95": [
-        0.1614,
-        0.8603
+        0.0623,
+        0.8176
       ],
       "low_n": true,
       "naive_product": 0.25,
-      "copula_rho_price": 0.3569,
-      "mispricing_cents": 10.69,
+      "copula_rho_price": 0.341,
+      "mispricing_cents": 9.1,
       "source_url": "https://www.nba.com/team/1610612758/kings"
     },
     {
-      "pair": "AJ Dybantsa PTS vs Alex Sarr PTS",
-      "team": "WAS",
+      "pair": "Naz Reid PTS vs Grayson Allen PTS",
+      "team": "CHA",
       "n": 21,
-      "rho": -0.5522,
+      "rho": 0.5232,
       "ci95": [
-        -0.7945,
-        -0.1583
+        0.1182,
+        0.7789
       ],
       "low_n": true,
       "naive_product": 0.25,
-      "copula_rho_price": 0.1569,
-      "mispricing_cents": -9.31,
+      "copula_rho_price": 0.3376,
+      "mispricing_cents": 8.76,
+      "source_url": "https://www.nba.com/team/1610612766/hornets"
+    },
+    {
+      "pair": "Trae Young PTS vs AJ Dybantsa PTS",
+      "team": "WAS",
+      "n": 23,
+      "rho": -0.5033,
+      "ci95": [
+        -0.7582,
+        -0.1149
+      ],
+      "low_n": true,
+      "naive_product": 0.25,
+      "copula_rho_price": 0.1661,
+      "mispricing_cents": -8.39,
       "source_url": "https://www.nba.com/team/1610612764/wizards"
     },
     {
       "pair": "Jonathan Kuminga PTS vs LaMelo Ball PTS",
       "team": "MIN",
-      "n": 19,
-      "rho": -0.5465,
-      "ci95": [
-        -0.8017,
-        -0.1228
-      ],
-      "low_n": true,
-      "naive_product": 0.25,
-      "copula_rho_price": 0.158,
-      "mispricing_cents": -9.2,
-      "source_url": "https://www.nba.com/team/1610612750/timberwolves"
-    },
-    {
-      "pair": "Trae Young PTS vs AJ Dybantsa PTS",
-      "team": "WAS",
-      "n": 22,
-      "rho": -0.5062,
-      "ci95": [
-        -0.7646,
-        -0.1075
-      ],
-      "low_n": true,
-      "naive_product": 0.25,
-      "copula_rho_price": 0.1655,
-      "mispricing_cents": -8.45,
-      "source_url": "https://www.nba.com/team/1610612764/wizards"
-    },
-    {
-      "pair": "Naz Reid PTS vs Grayson Allen PTS",
-      "team": "CHA",
       "n": 20,
-      "rho": 0.488,
+      "rho": -0.4978,
       "ci95": [
-        0.058,
-        0.7652
+        -0.7706,
+        -0.0709
       ],
       "low_n": true,
       "naive_product": 0.25,
-      "copula_rho_price": 0.3311,
-      "mispricing_cents": 8.11,
-      "source_url": "https://www.nba.com/team/1610612766/hornets"
-    },
-    {
-      "pair": "Darius Acuff Jr. PTS vs Domantas Sabonis PTS",
-      "team": "SAC",
-      "n": 23,
-      "rho": -0.4722,
-      "ci95": [
-        -0.7403,
-        -0.0746
-      ],
-      "low_n": true,
-      "naive_product": 0.25,
-      "copula_rho_price": 0.1717,
-      "mispricing_cents": -7.83,
-      "source_url": "https://www.nba.com/team/1610612758/kings"
+      "copula_rho_price": 0.1671,
+      "mispricing_cents": -8.29,
+      "source_url": "https://www.nba.com/team/1610612750/timberwolves"
     },
     {
       "pair": "Josh Giddey PTS vs Tre Jones PTS",
       "team": "CHI",
-      "n": 23,
-      "rho": -0.467,
+      "n": 24,
+      "rho": -0.4698,
       "ci95": [
-        -0.7373,
-        -0.0679
+        -0.7341,
+        -0.0819
       ],
       "low_n": true,
       "naive_product": 0.25,
-      "copula_rho_price": 0.1727,
-      "mispricing_cents": -7.73,
+      "copula_rho_price": 0.1722,
+      "mispricing_cents": -7.78,
       "source_url": "https://www.nba.com/team/1610612741/bulls"
-    },
-    {
-      "pair": "Ja'Kobe Walter PTS vs Jakob Poeltl PTS",
-      "team": "TOR",
-      "n": 23,
-      "rho": -0.4619,
-      "ci95": [
-        -0.7343,
-        -0.0614
-      ],
-      "low_n": true,
-      "naive_product": 0.25,
-      "copula_rho_price": 0.1736,
-      "mispricing_cents": -7.64,
-      "source_url": "https://www.nba.com/team/1610612761/raptors"
     },
     {
       "pair": "Shai Gilgeous-Alexander PTS vs Kenrich Williams PTS",
       "team": "OKC",
-      "n": 24,
-      "rho": 0.4598,
+      "n": 25,
+      "rho": 0.4677,
       "ci95": [
-        0.0692,
-        0.7281
+        0.089,
+        0.7283
       ],
       "low_n": true,
       "naive_product": 0.25,
-      "copula_rho_price": 0.326,
-      "mispricing_cents": 7.6,
+      "copula_rho_price": 0.3275,
+      "mispricing_cents": 7.75,
       "source_url": "https://www.nba.com/team/1610612760/thunder"
+    },
+    {
+      "pair": "Ja'Kobe Walter PTS vs Scottie Barnes PTS",
+      "team": "TOR",
+      "n": 20,
+      "rho": -0.4506,
+      "ci95": [
+        -0.7447,
+        -0.0101
+      ],
+      "low_n": true,
+      "naive_product": 0.25,
+      "copula_rho_price": 0.1756,
+      "mispricing_cents": -7.44,
+      "source_url": "https://www.nba.com/team/1610612761/raptors"
+    },
+    {
+      "pair": "Dyson Daniels PTS vs Aaron Wiggins PTS",
+      "team": "ATL",
+      "n": 25,
+      "rho": 0.4498,
+      "ci95": [
+        0.0665,
+        0.7174
+      ],
+      "low_n": true,
+      "naive_product": 0.25,
+      "copula_rho_price": 0.3243,
+      "mispricing_cents": 7.43,
+      "source_url": "https://www.nba.com/team/1610612737/hawks"
+    },
+    {
+      "pair": "Cedric Coward PTS vs Ty Jerome PTS",
+      "team": "MEM",
+      "n": 18,
+      "rho": -0.4436,
+      "ci95": [
+        -0.7543,
+        0.0294
+      ],
+      "low_n": true,
+      "naive_product": 0.25,
+      "copula_rho_price": 0.1769,
+      "mispricing_cents": -7.31,
+      "source_url": "https://www.nba.com/team/1610612763/grizzlies"
+    },
+    {
+      "pair": "Zion Williamson PTS vs Saddiq Bey PTS",
+      "team": "NOP",
+      "n": 25,
+      "rho": -0.441,
+      "ci95": [
+        -0.712,
+        -0.0555
+      ],
+      "low_n": true,
+      "naive_product": 0.25,
+      "copula_rho_price": 0.1773,
+      "mispricing_cents": -7.27,
+      "source_url": "https://www.nba.com/team/1610612740/pelicans"
     }
   ],
   "kxmve_execution_status": "BLOCKED \u2014 Kalshi demo KXMVE combo contracts are not yet mapped one-to-one to NBA prop legs; OOS rho holdout pending.",
