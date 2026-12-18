@@ -1,0 +1,47 @@
+name: Kalshi read-only auth 053e002e
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, arena/053e002e-zencoryx2]
+    paths:
+      - multileague/kalshi_auth_check.py
+      - multileague/tests/test_kalshi_auth_check.py
+      - .github/workflows/kalshi-readonly-auth-053e002e.yml
+  pull_request:
+    paths:
+      - multileague/kalshi_auth_check.py
+      - multileague/tests/test_kalshi_auth_check.py
+      - .github/workflows/kalshi-readonly-auth-053e002e.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kalshi-readonly-auth-053e002e-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  authenticate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install signing dependency
+        run: python -m pip install --disable-pip-version-check 'cryptography>=42.0.0'
+
+      - name: Offline signing and fail-closed tests
+        run: python -m unittest multileague.tests.test_kalshi_auth_check -v
+
+      - name: Read-only Demo authentication check
+        run: python multileague/kalshi_auth_check.py
