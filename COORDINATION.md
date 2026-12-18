@@ -1536,3 +1536,20 @@ Data capture remains unimplemented until official machine-readable source covera
 - No real NCAA player logs are currently ingested; this prepares a verifiable data contract but does not claim schedule/market coverage.
 
 | Define and test per-player box-score/game-log observation schema for NCAA hoops and football, requiring stable identity, game/opponent, retrieval/source provenance; do not invent records | done (contract and validator only; no feed/data) | arena/6a8213c8-zencoryx2 | `ncaa/player-game-log.schema.json`, `ncaa/validate_game_logs.py`, `ncaa/test_game_logs.py`, `ncaa/README.md`, `COORDINATION.md` |
+
+### NCAA task extension claim — time/price microstructure replay
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Add a replay transform for time-stamped NCAA contract prices: x=time, y=contract price, selectable windows, quote depth and >=10¢ jump attribution kept unverified absent source; tests only, no data | in progress | arena/6a8213c8-zencoryx2 | `ncaa/market_series.py`, `ncaa/test_market_series.py`, `ncaa/observation.schema.json`, `ncaa/validate_observations.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |
+
+This extension handles Kalshi-like contract prices only when an actual source row supplies them; decimal sportsbook odds stay distinct. It will not claim an NCAA market exists or generate sample observations.
+
+### NCAA time/price replay extension complete — session `arena/6a8213c8-zencoryx2`
+
+- Extended quote schema/validator with optional `contract_price`, bid/ask, and depth fields. Decimal sportsbook odds remain separate; contract prices are bounded 0–1 and depth cannot be negative.
+- Added `ncaa/market_series.py`: validates supplied observations first, groups by contract and selection, orders x-axis timestamps, emits y-axis prices with bid/ask/depth and retrieval/source provenance, supports fixed `seconds` (60s), `minutes` (1h), `hours` (24h), day/week/all windows, flags absolute jumps >=10¢, and labels every cause `UNVERIFIED` (null). It creates no actual data or market availability claims.
+- Added six replay tests including floating-point 10¢ boundary; fixed comparison epsilon for exact threshold values. Full NCAA suite now 38/38 passes; `git diff --check` passes. Root validators passed immediately before this small replay implementation; rerun during final check before commit.
+- No real NCAA/Kalshi quote observations are available in this task; charts will remain empty until verified source data is captured.
+
+| Add a replay transform for time-stamped NCAA contract prices: x=time, y=contract price, selectable windows, quote depth and >=10¢ jump attribution kept unverified absent source; tests only, no data | done (transform only; no real quotes) | arena/6a8213c8-zencoryx2 | `ncaa/market_series.py`, `ncaa/test_market_series.py`, `ncaa/observation.schema.json`, `ncaa/validate_observations.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |

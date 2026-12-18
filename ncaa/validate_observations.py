@@ -49,7 +49,7 @@ def validate(rows: Any) -> list[str]:
         if not isinstance(row, dict):
             errors.append(f"{prefix}: expected object")
             continue
-        for key in row.keys() - set(REQUIRED) - {"player_id", "player_name", "bookmaker", "bid", "ask", "available_size", "raw_record_sha256"}:
+        for key in row.keys() - set(REQUIRED) - {"player_id", "player_name", "bookmaker", "bid", "ask", "available_size", "raw_record_sha256", "contract_price", "contract_bid", "contract_ask", "bid_size", "ask_size"}:
             errors.append(f"{prefix}.{key}: unknown field; review schema before use")
         for key in REQUIRED:
             if key not in row:
@@ -79,6 +79,14 @@ def validate(rows: Any) -> list[str]:
                 errors.append(f"{prefix}.{key}: absolute HTTPS URL required")
         if row.get("status") not in STATUSES:
             errors.append(f"{prefix}.status: unsupported status")
+        for key in ("contract_price", "contract_bid", "contract_ask"):
+            value = row.get(key)
+            if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1):
+                errors.append(f"{prefix}.{key}: contract price must be in [0,1] or null")
+        for key in ("bid_size", "ask_size"):
+            value = row.get(key)
+            if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0):
+                errors.append(f"{prefix}.{key}: size must be non-negative or null")
         sha = row.get("raw_record_sha256")
         if sha is not None and (not isinstance(sha, str) or not SHA.fullmatch(sha)):
             errors.append(f"{prefix}.raw_record_sha256: expected lowercase SHA-256 or null")

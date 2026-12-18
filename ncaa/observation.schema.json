@@ -5,26 +5,164 @@
   "description": "A quote observation must be independently auditable. This schema does not assert that any market exists or any value is true.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["sport", "competition", "event_id", "market_id", "selection", "line", "odds_decimal", "event_time_utc", "retrieved_at_utc", "source_url", "market_rules_url", "status"],
+  "required": [
+    "sport",
+    "competition",
+    "event_id",
+    "market_id",
+    "selection",
+    "line",
+    "odds_decimal",
+    "event_time_utc",
+    "retrieved_at_utc",
+    "source_url",
+    "market_rules_url",
+    "status"
+  ],
   "properties": {
-    "sport": {"enum": ["basketball", "football"]},
-    "competition": {"enum": ["NCAA_MBB_D1", "NCAA_WBB_D1", "NCAA_FBS"]},
-    "event_id": {"type": "string", "minLength": 1},
-    "market_id": {"type": "string", "minLength": 1},
-    "player_id": {"type": ["string", "null"]},
-    "player_name": {"type": ["string", "null"]},
-    "selection": {"type": "string", "minLength": 1},
-    "line": {"type": ["number", "null"]},
-    "odds_decimal": {"type": "number", "exclusiveMinimum": 1},
-    "event_time_utc": {"type": "string", "format": "date-time"},
-    "retrieved_at_utc": {"type": "string", "format": "date-time"},
-    "source_url": {"type": "string", "format": "uri", "pattern": "^https://"},
-    "market_rules_url": {"type": "string", "format": "uri", "pattern": "^https://"},
-    "bookmaker": {"type": "string", "minLength": 1},
-    "bid": {"type": ["number", "null"], "minimum": 0},
-    "ask": {"type": ["number", "null"], "minimum": 0},
-    "available_size": {"type": ["number", "null"], "minimum": 0},
-    "status": {"enum": ["open", "suspended", "closed", "settled", "unknown"]},
-    "raw_record_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}
+    "sport": {
+      "enum": [
+        "basketball",
+        "football"
+      ]
+    },
+    "competition": {
+      "enum": [
+        "NCAA_MBB_D1",
+        "NCAA_WBB_D1",
+        "NCAA_FBS"
+      ]
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "market_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "player_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "player_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "selection": {
+      "type": "string",
+      "minLength": 1
+    },
+    "line": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "odds_decimal": {
+      "type": "number",
+      "exclusiveMinimum": 1
+    },
+    "event_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "retrieved_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "market_rules_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "bookmaker": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bid": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ask": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "available_size": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "open",
+        "suspended",
+        "closed",
+        "settled",
+        "unknown"
+      ]
+    },
+    "raw_record_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "contract_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "contract_bid": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "contract_ask": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "bid_size": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ask_size": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    }
   }
 }
