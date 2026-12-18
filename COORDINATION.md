@@ -1465,6 +1465,15 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Isolated read-only Kalshi demo authentication check using exactly the requested GitHub Actions secrets; no order route, no persisted credentials; test fail-closed behavior | in progress | arena/f314f6a2-zencoryx2 | `.github/workflows/kalshi-readonly-auth.yml` (new), `tools/kalshi_readonly_auth.py` (new), `tests/test_kalshi_readonly_auth.py` (new), `COORDINATION.md` (this entry only) |
+| Isolated read-only Kalshi demo authentication check using exactly the requested GitHub Actions secrets; no order route, no persisted credentials; test fail-closed behavior | needs review | arena/f314f6a2-zencoryx2 | `.github/workflows/kalshi-readonly-auth.yml` (new), `tools/kalshi_readonly_auth.py` (new), `tests/test_kalshi_readonly_auth.py` (new), `COORDINATION.md` (this entry only) |
 
 This is a narrow independent task, not final integration. Existing sessions' scopes and shared navigation remain untouched. Existing credential-fallback workflows require separate security review; no credentials are read by this session.
+
+### arena/f314f6a2-zencoryx2 — result and integration request
+
+- Read-only authentication did not succeed: https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50413020094. No orders were placed by this check. No inference about the cause is supported by the deliberately non-diagnostic result.
+- Tests: `.venv/bin/python -m unittest tests.test_kalshi_readonly_auth` (3 passed). The test verifies a signed GET to the fixed demo balance URL, rejects malformed responses and blocks redirects.
+- Official sources checked: [demo environment](https://docs.kalshi.com/getting_started/api_environments), [key signing](https://docs.kalshi.com/getting_started/api_keys), [balance endpoint](https://docs.kalshi.com/api-reference/portfolio/get-balance).
+- **Integration request / irregularity:** PRs #133, #134, and #135 appeared during this task and also address read-only authentication. Concurrent branch-local board entries were not visible before claiming. Final integration should compare these approaches, retain one, and not merge duplicate implementations blindly. This session did not alter other owners' files.
+- **Security review request:** existing `.github/workflows/kalshi-sync.yml` contains a fallback that sources a tracked credential file and writes values to `GITHUB_ENV`; do not infer whether that file contains valid credentials. Review and remove the fallback through its owner; do not expose values. Prior security PRs #72 and #73 remain open.
+- Full project verification and final integration are not complete. The latest observed main Tests and site checks run failed: https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50202990598. Latest observed Pages deployment workflow succeeded: https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50397782032. Do not treat that as verification of this branch.
