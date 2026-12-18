@@ -1460,3 +1460,11 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+
+## CLAIM — arena/f314f6a2-zencoryx2 (2026-12-18)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Isolated read-only Kalshi demo authentication check using exactly the requested GitHub Actions secrets; no order route, no persisted credentials; test fail-closed behavior | in progress | arena/f314f6a2-zencoryx2 | `.github/workflows/kalshi-readonly-auth.yml` (new), `tools/kalshi_readonly_auth.py` (new), `tests/test_kalshi_readonly_auth.py` (new), `COORDINATION.md` (this entry only) |
+
+This is a narrow independent task, not final integration. Existing sessions' scopes and shared navigation remain untouched. Existing credential-fallback workflows require separate security review; no credentials are read by this session.
