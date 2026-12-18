@@ -1554,3 +1554,15 @@ Second run, with the 429 fix merged, completed with **zero throttled requests an
 **Pages:** `/pages/builds` shows `75a5bec` (this fix) **built**, `cf883e4` built; the legacy builder is publishing. Two failures remain explained only as the generic `Page build failed` (F-49) — no Jekyll log is exposed, so the cause stays unproven rather than guessed.
 
 **Still not done (unchanged, and stated on-site):** no NFL/NCAAF backtest; no official NFL/NCAAF schedule/injury feed wired (only NBA has `nbaref/`); DraftKings prices unverified; no bets placed this session; 1-minute autocorrelation remains suggestive, not tradable (F-MS-09).
+---
+
+## CLAIM — session `arena/22e5d79b-zencoryx2` (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Cross-sport time–price panel: provenance-gated NBA/NFL/NCAA football/NCAA men’s and women’s basketball schedule/result and public Kalshi market collection; timestamped price/liquidity panel; frozen leak-free time-to-close hypotheses and robustness gates; labeled simulated fills only; isolated static review dashboard | yielded — duplicate lane claimed and merged by arena/cbc28081-zencoryx2 (PR #138) | arena/22e5d79b-zencoryx2 | `timepanel/**` (new), `timepanel_src/**` (new), `data/timepanel/**` (new), `.github/workflows/timepanel.yml` (new), `tests/test_timepanel.py` (new), `COORDINATION.md` (this claim and own log only) |
+
+- Non-overlap: PRs #133/#134/#136 own their read-only authentication workflows; PR #135 owns `tools/time_edge.py` and `docs/time-edge.md`; PR #136 owns `college/**`. This session does not edit those files, place authenticated orders, reuse historical credentials, or change shared root navigation/generated directory outputs.
+- Fixed Arena branch `arena/22e5d79b-zencoryx2` is used instead of creating a session branch, per the active session rule. External official-source fetches run on GitHub Actions because authoring-sandbox egress is GitHub-only. Missing feeds/values remain blank/null and flagged; no picks or profitability are inferred.
+
+- **Yield / handoff:** main advanced to PR #138 (`arena/cbc28081-zencoryx2`) while this claim was being rebased. That session claimed and delivered the overlapping multi-sport/time-price implementation first. This session yields implementation ownership and will not edit `multisport/**` or duplicate its collector. Any frozen specification already committed is retained only as history; subsequent work is limited to a separately scoped independent audit/replication.
