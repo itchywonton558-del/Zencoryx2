@@ -1460,3 +1460,4 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+2026-12-18 | in progress | be8d06c2 | isolated read-only authentication gate and paired price/time research audit | .github/workflows/demo-readonly.yml, tools/time_edge.py, tests/test_time_edge.py, docs/time-edge.md
