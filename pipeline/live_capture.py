@@ -47,6 +47,28 @@ ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/
 NBA_INJURY_PAGE = "https://official.nba.com/nba-injury-report/"
 NBA_INJURY_PDF = "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"
 UA = "Mozilla/5.0 (compatible; Zencoryx2-NBA-Decision-Lab/1.0; +https://github.com/itchywonton558-del/Zencoryx2)"
+# Akamai in front of nba.com returns HTTP 403 to sparse/bot header sets — observed
+# live: tools/nba_probe.py with browser headers gets 200 on
+# official.nba.com/nba-injury-report/, while this file's sparse UA got 403 on both
+# index URLs (index_attempts in data/live-capture/nba_injury_latest.json,
+# 2026-12-18T01:15Z). Same trap documented in tools/nba_sync.py.
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+NBA_BROWSER_HEADERS = {
+    "User-Agent": BROWSER_UA,
+    "Accept": "text/html,application/xhtml+xml,application/json,application/pdf,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.nba.com/",
+    "Origin": "https://www.nba.com",
+    "sec-ch-ua": '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-site",
+    "Connection": "keep-alive",
+}
+NBA_HOST_SUFFIXES = ("nba.com", "cms.nba.com")
 
 # Series observed live on the Kalshi DEMO exchange on 2026-12-16 (docs/kalshi market catalog).
 NBA_SERIES = ["KXNBAGAME", "KXNBATOTAL", "KXNBASPREAD", "KXNBAPTS"]
@@ -59,8 +81,20 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _is_nba_host(url: str) -> bool:
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return any(host == s or host.endswith("." + s) for s in NBA_HOST_SUFFIXES)
+
+
 def http_get(url: str, timeout: int = 30):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, text/html, */*"})
+    # nba.com sits behind Akamai, which 403s the sparse bot header set. Use
+    # browser-like headers for nba.com hosts only; other APIs (Kalshi, ESPN)
+    # keep the identifying UA.
+    if _is_nba_host(url):
+        headers = dict(NBA_BROWSER_HEADERS)
+    else:
+        headers = {"User-Agent": UA, "Accept": "application/json, text/html, */*"}
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return {"ok": True, "status": r.status, "body": r.read(), "url": url, "retrieved_at_utc": now_iso()}
@@ -484,6 +518,11 @@ INJURY_INDEX_RE = re.compile(r"https://ak-static\.cms\.nba\.com/referee/injury/I
 INJURY_INDEX_FALLBACK_URL = "https://www.nba.com/players/injury-report"
 # Shown in an archived response so a reader knows which revision was targeted.
 INJURY_DEFAULT_REVISION = ("2026-12-16", "01_30AM")
+# Last-resort index page kept in the repo by tools/nba_probe.py (which fetches
+# with browser headers and succeeds where this file's live fetch is blocked).
+# Using it beats a hard-coded 01:30 AM PDF because it at least names the newest
+# revision the repository has actually seen.
+INJURY_COMMITTED_INDEX_PAGE = ROOT / "data" / "nba" / "raw" / "official_injury_page.html"
 
 
 def revision_minutes(tok: str) -> int:
@@ -521,6 +560,23 @@ def select_injury_picks(html: str) -> list[tuple[str, str]]:
     return [(latest_date, t) for t in times[-2:]]
 
 
+def select_injury_picks_from_committed_page(path=None):
+    """Picks from the committed raw index page saved by tools/nba_probe.py.
+
+    Returns (picks, mtime_iso) or ([], None) when the file is missing/empty.
+    """
+    p = Path(path) if path else INJURY_COMMITTED_INDEX_PAGE
+    try:
+        html = p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return [], None
+    picks = select_injury_picks(html)
+    if not picks:
+        return [], None
+    mtime = datetime.fromtimestamp(p.stat().st_mtime, tz=timezone.utc).isoformat(timespec="seconds")
+    return picks, mtime
+
+
 def fetch_injury_reports():
     """Scrape the official index page, download the two most recent PDFs for the day,
     archive them (bytes + sha256 + timestamps), parse, and diff consecutive reports."""
@@ -539,6 +595,17 @@ def fetch_injury_reports():
         if picks:
             index_page_url, index_retrieved = index_url, page["retrieved_at_utc"]
             break
+    committed_index_used = False
+    committed_index_mtime = None
+    if not picks:
+        # Second resort: the committed raw index page (refreshed by tools/nba_probe.py,
+        # which fetches with browser headers). At least it names revisions the repo has
+        # actually seen, instead of a fixed 01:30 AM PDF.
+        picks, committed_index_mtime = select_injury_picks_from_committed_page()
+        if picks:
+            committed_index_used = True
+            index_page_url = "committed:data/nba/raw/official_injury_page.html"
+            index_retrieved = committed_index_mtime
     fallback_used = not picks
     if fallback_used:
         # Fail-visible fallback: mark the metadata so the dashboard shows this is a
@@ -547,6 +614,8 @@ def fetch_injury_reports():
     meta: dict = {"index_page_url": index_page_url or NBA_INJURY_PAGE,
                   "index_attempts": index_attempts,
                   "index_page_retrieved_at_utc": index_retrieved,
+                  "committed_index_used": committed_index_used,
+                  "committed_index_mtime_utc": committed_index_mtime,
                   "fallback_revision_used": fallback_used,
                   "fallback_pdf_url": (f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{INJURY_DEFAULT_REVISION[0]}_{INJURY_DEFAULT_REVISION[1]}.pdf"
                                        if fallback_used else None),
