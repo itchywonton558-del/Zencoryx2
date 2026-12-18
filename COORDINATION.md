@@ -1460,3 +1460,11 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+
+## CLAIM — session `arena/6a8213c8-zencoryx2` (2026-12-18)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| NCAA expansion readiness: document official-source coverage, missing NCAA M/W basketball + FBS football data/odds feeds, strategy preregistration and validation plan; add a standalone review page/data register without editing shared navigation or existing dashboards | in progress | arena/6a8213c8-zencoryx2 | `ncaa/README.md`, `ncaa/data-readiness.json`, `ncaa/index.html`, `COORDINATION.md` (append-only) |
+
+Claim rationale: current board has no active task on `ncaa/**`; this scope is additive and avoids shared root pages, pipelines, workflows, or datasets. NBA-only infrastructure is established, but the checked-in evidence inspected in this session does not establish an official NCAA odds/player-props feed or any NCAA slate data. The task will explicitly leave unsupported values blank and mark them unverified; no trades or credentials will be introduced.
