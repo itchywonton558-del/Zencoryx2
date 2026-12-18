@@ -287,6 +287,19 @@ def sync_team_stats(season: str, manifest: list) -> None:
         time.sleep(SLEEP)
 
 # -------------------------------------------------------------------- injuries
+def _injury_link_sort_key(url: str) -> tuple:
+    """Chronological sort key for an official injury-report PDF URL.
+
+    Matches Injury-Report_YYYY-MM-DD_HH_MMAM.pdf (and the older HHMMAM shape).
+    Falls back to the URL text so unrecognised links still order deterministically.
+    """
+    m = re.search(r"Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{1,2})(?:_(\d{2}))?([AP]M)\.pdf", url)
+    if not m:
+        return (1, url)
+    d, hh, mm, ampm = m.group(1), int(m.group(2)), int(m.group(3) or 0), m.group(4)
+    return (0, d, (hh % 12 + (12 if ampm == "PM" else 0)) * 60 + mm)
+
+
 def sync_injuries(season: str, manifest: list) -> Optional[dict]:
     """Store every official injury-report PDF with its timestamp, extract text,
     and diff consecutive reports to detect status changes."""
@@ -294,13 +307,26 @@ def sync_injuries(season: str, manifest: list) -> Optional[dict]:
     # URL returns HTML without PDF links; PDFs live on ak-static.cms.nba.com.
     page_url = "https://official.nba.com/nba-injury-report/"
     raw, prov = fetch(page_url, OFFICIAL_HEADERS)
+    if raw is None or not re.search(r'Injury-Report_[^"\'\s<>]+\.pdf', raw.decode("utf-8", "replace")):
+        # The official short URL redirects to the canonical index at
+        # www.nba.com/players/injury-report, which is where the PDF list lives.
+        # Try it before giving up so a 200-with-no-links page is not read as "no reports".
+        fallback = "https://www.nba.com/players/injury-report"
+        fraw, fprov = fetch(fallback, OFFICIAL_HEADERS)
+        if fraw is not None:
+            raw, prov, page_url = fraw, fprov, fallback
     if raw is None:
         gate("injury_page_fetch", False, f"official injury page fetch failed: {prov.get('error')}")
         return None
     html = raw.decode("utf-8", "replace")
+    # Actual filename shape is Injury-Report_2026-12-16_01_30AM.pdf; the older
+    # [0-9-]+_[0-9]+ shape is kept for older archives. Tokens sort
+    # chronologically (01_30AM < 11_00AM), never lexicographically.
     links = sorted(set(
-        re.findall(r'https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[0-9-]+_[0-9]+[AP]M\.pdf', html)
-        + re.findall(r'https://official\.nba\.com/[^"\'\s<>]+[Ii]njury[^"\'\s<>]*\.pdf', html)))
+        re.findall(r'https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_\d{4}-\d{2}-\d{2}_\d{2}_\d{2}[AP]M\.pdf', html)
+        + re.findall(r'https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_[0-9-]+_[0-9]+[AP]M\.pdf', html)
+        + re.findall(r'https://official\.nba\.com/[^"\'\s<>]+[Ii]njury[^"\'\s<>]*\.pdf', html)),
+        key=_injury_link_sort_key)
     inj_links = links
     gate("injury_pdf_links_found", len(inj_links) > 0,
          f"{len(inj_links)} PDF link(s) on {page_url}")
