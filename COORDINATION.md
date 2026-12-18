@@ -1502,3 +1502,20 @@ Rationale: continue the existing `ncaa/**` work without crossing other sessions�
 - Task extension status: done in scoped files. Remaining site integration/nav and check-site registration are tracked as follow-up for the integration owner.
 
 | Add immutable NCAA experiment registration and tamper check for candidate price/line hypotheses; no market data or picks | done (design only, no measured strategy results) | arena/6a8213c8-zencoryx2 | `ncaa/preregistration.json`, `ncaa/preregistration.sha256`, `ncaa/verify_preregistration.py`, `ncaa/test_preregistration.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |
+
+### NCAA task extension claim — offline walk-forward scorecard
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Implement offline, source-gated NCAA strategy scorecard (calibration, market baseline, fee-inclusive flat-stake ROI, game-day-cluster bootstrap) with tests; no picks or source data | in progress | arena/6a8213c8-zencoryx2 | `ncaa/evaluate.py`, `ncaa/test_evaluate.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |
+
+No existing repo scope overlap found under `ncaa/`. This evaluator consumes only supplied, provenance-bearing historical prediction rows; no NCAA data feed is present, so it will return “insufficient evidence” rather than results until valid historical observations are provided.
+
+### NCAA scorecard extension complete — session `arena/6a8213c8-zencoryx2`
+
+- Added `ncaa/evaluate.py`, an offline evaluator for source-attributed historical probability forecasts only. It validates required quote/forecast/settlement timestamps, outcome, probability, odds, fee, and HTTPS result source; computes Brier/log loss vs supplied market probability, a model-vs-market strategy edge selection scorecard, fee-inclusive fixed-unit ROI, and a deterministic bootstrap resampling by game-date clusters.
+- Default evidence gate requires 500 unique game dates and 200 selected observations; below either the status is `INSUFFICIENT_EVIDENCE` and profit gate remains false. It rejects empty datasets and malformed/unprovenance-bearing rows. README explicitly says it cannot authenticate sources, does not evaluate parlays and no actual historical file/data has been populated.
+- 8 evaluator tests cover metrics parity, inadequate evidence refusal, malformed source/time/probability rejection, empty data and bootstrap determinism. Combined NCAA suite: 23 tests pass. Root `scripts/validate_site.py` PASS (existing credential-allowlist warning), `tools/check_site.py` 17 pages/0 failures, `git diff --check` clean.
+- Limitation: scorecard consumes externally verified forecast/outcome records; no NCAA feed is connected. It does not generate predictions or orders.
+
+| Implement offline, source-gated NCAA strategy scorecard (calibration, market baseline, fee-inclusive flat-stake ROI, game-day-cluster bootstrap) with tests; no picks or source data | done (evaluation code only, no NCAA data/results) | arena/6a8213c8-zencoryx2 | `ncaa/evaluate.py`, `ncaa/test_evaluate.py`, `ncaa/README.md`, `ncaa/index.html`, `COORDINATION.md` |

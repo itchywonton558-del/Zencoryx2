@@ -34,6 +34,8 @@ Persist immutable observations with event/game ID, sport/division, player ID, ma
 
 The versioned quote contract is [`observation.schema.json`](observation.schema.json). Run the fail-closed structural checks using `python3 ncaa/validate_observations.py SNAPSHOT.json`; unit tests are `python3 -m unittest ncaa.test_validate_observations -v`. A structural pass does **not** certify source authenticity, odds executability, complete market coverage, or predictive edge. Empty snapshots are explicitly rejected; no sample quote data is bundled.
 
+For a future dataset of time-stamped pregame forecasts and verified settled outcomes, [`evaluate.py`](evaluate.py) computes Brier/log loss against a market-probability benchmark, fee-inclusive flat-unit returns, and a deterministic bootstrap resampling game dates as clusters. Usage: `python3 ncaa/evaluate.py VERIFIED_FORECASTS.json`; the supplied file path is never populated by this project with fabricated data. Its default minimum gate is 500 unique game dates and 200 qualifying selections. Below that it returns `INSUFFICIENT_EVIDENCE` and refuses a positive profitability gate. This is a mechanical scorecard, not proof that its caller’s sources are authentic; a market-implied benchmark and odds source must be de-vigged and independently validated before interpretation. Parlays are not evaluated by this single-leg evaluator.
+
 ## Validation gates (fail closed)
 
 - **Coverage/freshness:** daily slate completeness checked against official schedule; every listed event and line has a source, timestamp, and legal/authorized retrieval path. Stale or unmatched rows are withheld.
