@@ -641,3 +641,11 @@ root `*.html` (one additive nav link each), `COORDINATION.md`.
 - **Verification (local, on the rebased tree at `184d115`):** `python3 -m unittest discover -s tests` 104 OK; `python3 -m pytest tests -q` 161 passed, 1 skipped; `python3 tools/check_site.py` 13 pages, 0 failures; `python3 scripts/validate_site.py` ALL PASS; `python3 audit/check.py` OK; `node --test audit/review.test.cjs` 9 pass; `git diff --check` clean.
 - **Operator action still pending:** rotate demo key `6a77cab2-a10a-41ff-a364-14c9a32fee8d` (retained in public git history) and set repo secrets `KALSHI_API_KEY_ID` / `KALSHI_PRIVATE_KEY`; until then authenticated Kalshi calls return 401 and the repo runs unsigned. Vercel: next `main` push should rebuild production from the fixed `vercel.json`.
 - **Git-reset incident:** this session's sandbox `.git` was replaced by a fresh shallow clone mid-run; recovery was `git fetch --unshallow` + re-application of the edits (a `/tmp` copy was backed up to `/home/user/backup-mine`, outside the repo).
+
+## Claim — session `arena/63359614-zencoryx2` — relay review correction
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Correct stale F-14 relay deployment status, record public evidence and remaining execution/security review | in progress | arena/63359614-zencoryx2 | `review.html` (F-14 only), `COORDINATION.md` (claim and log) |
+
+Handoff: prior F-12/F-13 and integration claims touching `review.html` were completed in PRs #45 and #79; old in-progress rows are stale. PR #90 adds separate relay-related findings in other files; execution code belongs to the PR #99 lane and is outside this claim. The restored local workspace was preserved in a local Git stash before synchronizing this branch.
