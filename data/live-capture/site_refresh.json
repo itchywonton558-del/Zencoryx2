@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-18T01:15:43+00:00",
+ "generated_at_utc": "2026-12-18T01:21:54+00:00",
  "capture_status_url": "data/live-capture/capture_status.json",
  "desk_snapshot_url": "data/live-capture/desk_snapshot.json",
  "price_history_url": "data/live-capture/kalshi_price_history.json",
@@ -8,23 +8,22 @@
   "kalshi_markets_open": 1023,
   "kalshi_markets_settled_in_capture": 7249,
   "kalshi_games_tracked": 88,
-  "price_observations": 1725,
+  "price_observations": 1813,
   "jumps_ge_10c": 20,
   "nba_games_today": 12,
   "nba_games_live_now": 2,
   "nba_games_final_in_window": 15,
   "nba_games_upcoming_in_window": 13,
-  "injury_rows": 121,
+  "injury_rows": 161,
   "injury_status_counts": {
-   "NOT YET SUBMITTED": 8,
-   "Out": 86,
-   "Questionable": 17,
+   "Out": 128,
+   "Available": 10,
+   "Questionable": 16,
    "Doubtful": 4,
-   "Probable": 3,
-   "Available": 3
+   "Probable": 3
   },
-  "injury_report_revision_et": "2026-12-16T01:30:00 ET",
-  "injury_report_retrieved_at_utc": "2026-12-18T01:15:43+00:00",
+  "injury_report_revision_et": "2026-12-17T20:15:00 ET",
+  "injury_report_retrieved_at_utc": "2026-12-18T01:21:54+00:00",
   "kalshi_api_authenticated": false,
   "demo_orders_placed": 0
  },
@@ -39,11 +38,11 @@
   },
   "official_injury_pdf": {
    "pass": true,
-   "detail": "121 rows parsed from official PDF revisions None vs 2026-12-16T01:30:00 ET; diff status_changes=0"
+   "detail": "161 rows parsed from official PDF revisions 2026-12-17T20:00:00 ET vs 2026-12-17T20:15:00 ET; diff status_changes=0"
   },
   "real_price_history": {
    "pass": true,
-   "detail": "1725 real observations across 88 game events"
+   "detail": "1813 real observations across 88 game events"
   },
   "authenticated_demo_account": {
    "pass": false,
@@ -63,13 +62,13 @@
    "contract": "Golden State",
    "yes_bid": 0.49,
    "yes_ask": 0.51,
-   "last_price": 0.49,
-   "volume": 14237.15,
-   "open_interest": 358.02,
+   "last_price": 0.51,
+   "volume": 15394.22,
+   "open_interest": 443.46,
    "implied_yes_ask": 0.51,
-   "contracts_at_yes_touch": 395.39,
-   "yes_depth_within_5c": 1253.91,
-   "no_depth_within_5c": 1219.01,
+   "contracts_at_yes_touch": 178.25,
+   "yes_depth_within_5c": 1036.77,
+   "no_depth_within_5c": 1309.74,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
   },
@@ -80,13 +79,13 @@
    "contract": "Toronto",
    "yes_bid": 0.5,
    "yes_ask": 0.51,
-   "last_price": 0.51,
-   "volume": 15648.6,
-   "open_interest": 290.54,
+   "last_price": 0.5,
+   "volume": 16455.27,
+   "open_interest": 338.2,
    "implied_yes_ask": 0.51,
-   "contracts_at_yes_touch": 375.08,
-   "yes_depth_within_5c": 1778.18,
-   "no_depth_within_5c": 1751.05,
+   "contracts_at_yes_touch": 795.08,
+   "yes_depth_within_5c": 2198.18,
+   "no_depth_within_5c": 2154.27,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
   },
@@ -153,7 +152,7 @@
    "open_interest": 130.0,
    "implied_yes_ask": 0.38,
    "contracts_at_yes_touch": 418.08,
-   "yes_depth_within_5c": 1254.24,
+   "yes_depth_within_5c": 1255.24,
    "no_depth_within_5c": 1254.24,
    "close_time": "2026-12-21T00:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
@@ -214,7 +213,7 @@
    "event_ticker": "KXNBAGAME-26DEC18ORLBKN",
    "event_title": "Orlando vs Brooklyn",
    "contract": "Brooklyn",
-   "yes_bid": 0.42,
+   "yes_bid": 0.43,
    "yes_ask": 0.44,
    "last_price": 0.41,
    "volume": 66.0,
@@ -231,14 +230,14 @@
    "event_ticker": "KXNBAGAME-26DEC18UTABOS",
    "event_title": "Utah vs Boston",
    "contract": "Utah",
-   "yes_bid": 0.15,
-   "yes_ask": 0.16,
+   "yes_bid": 0.14,
+   "yes_ask": 0.15,
    "last_price": 0.18,
    "volume": 93.0,
    "open_interest": 70.0,
-   "implied_yes_ask": 0.16,
+   "implied_yes_ask": 0.15,
    "contracts_at_yes_touch": 253.86,
-   "yes_depth_within_5c": 762.58,
+   "yes_depth_within_5c": 761.58,
    "no_depth_within_5c": 762.58,
    "close_time": "2026-12-21T00:30:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
@@ -333,8 +332,8 @@
    "event_ticker": "KXNBAGAME-26DEC18LACMIA",
    "event_title": "Los Angeles C vs Miami",
    "contract": "Los Angeles C",
-   "yes_bid": 0.18,
-   "yes_ask": 0.21,
+   "yes_bid": 0.19,
+   "yes_ask": 0.2,
    "last_price": 0.19,
    "volume": 174.0,
    "open_interest": 167.0,
@@ -367,15 +366,15 @@
    "event_ticker": "KXNBAGAME-26DEC18LALMIN",
    "event_title": "Los Angeles L vs Minnesota",
    "contract": "Los Angeles L",
-   "yes_bid": 0.45,
-   "yes_ask": 0.46,
+   "yes_bid": 0.46,
+   "yes_ask": 0.47,
    "last_price": 0.46,
-   "volume": 160984.62,
-   "open_interest": 1796.18,
-   "implied_yes_ask": 0.46,
-   "contracts_at_yes_touch": 187.95,
-   "yes_depth_within_5c": 933.39,
-   "no_depth_within_5c": 899.9,
+   "volume": 161846.05,
+   "open_interest": 1854.54,
+   "implied_yes_ask": 0.47,
+   "contracts_at_yes_touch": 108.81,
+   "yes_depth_within_5c": 1226.97,
+   "no_depth_within_5c": 1145.61,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
   },
@@ -384,15 +383,15 @@
    "event_ticker": "KXNBAGAME-26DEC18LALMIN",
    "event_title": "Los Angeles L vs Minnesota",
    "contract": "Minnesota",
-   "yes_bid": 0.55,
-   "yes_ask": 0.56,
-   "last_price": 0.56,
-   "volume": 165128.56,
-   "open_interest": 2168.89,
-   "implied_yes_ask": 0.56,
-   "contracts_at_yes_touch": 337.74,
-   "yes_depth_within_5c": 1196.02,
-   "no_depth_within_5c": 1025.42,
+   "yes_bid": 0.54,
+   "yes_ask": 0.55,
+   "last_price": 0.55,
+   "volume": 166237.9,
+   "open_interest": 2111.99,
+   "implied_yes_ask": 0.55,
+   "contracts_at_yes_touch": 210.01,
+   "yes_depth_within_5c": 1067.29,
+   "no_depth_within_5c": 1093.98,
    "close_time": "2026-12-21T01:00:00Z",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
   },
@@ -401,7 +400,7 @@
    "event_ticker": "KXNBAGAME-26DEC18PHXMIL",
    "event_title": "Phoenix vs Milwaukee",
    "contract": "Phoenix",
-   "yes_bid": 0.69,
+   "yes_bid": 0.7,
    "yes_ask": 0.71,
    "last_price": 0.72,
    "volume": 100.0,
@@ -419,11 +418,11 @@
    "event_title": "Phoenix vs Milwaukee",
    "contract": "Milwaukee",
    "yes_bid": 0.28,
-   "yes_ask": 0.31,
+   "yes_ask": 0.3,
    "last_price": 0.29,
    "volume": 43.0,
    "open_interest": 25.0,
-   "implied_yes_ask": 0.31,
+   "implied_yes_ask": 0.3,
    "contracts_at_yes_touch": 526.61,
    "yes_depth_within_5c": 1761.83,
    "no_depth_within_5c": 1580.83,
@@ -521,11 +520,11 @@
    "event_title": "Orlando vs Atlanta",
    "contract": "Atlanta",
    "yes_bid": 0.57,
-   "yes_ask": 0.6,
+   "yes_ask": 0.59,
    "last_price": 0.61,
    "volume": 428.0,
    "open_interest": 66.0,
-   "implied_yes_ask": 0.6,
+   "implied_yes_ask": 0.59,
    "contracts_at_yes_touch": 568.73,
    "yes_depth_within_5c": 1706.19,
    "no_depth_within_5c": 1706.19,
@@ -555,11 +554,11 @@
    "event_title": "Chicago vs Dallas",
    "contract": "Dallas",
    "yes_bid": 0.68,
-   "yes_ask": 0.7,
+   "yes_ask": 0.69,
    "last_price": 0.66,
    "volume": 473.0,
    "open_interest": 14.0,
-   "implied_yes_ask": 0.7,
+   "implied_yes_ask": 0.69,
    "contracts_at_yes_touch": 528.92,
    "yes_depth_within_5c": 1586.76,
    "no_depth_within_5c": 1586.76,
@@ -639,7 +638,7 @@
    "event_ticker": "KXNBAGAME-26DEC20HOUTOR",
    "event_title": "Houston vs Toronto",
    "contract": "Houston",
-   "yes_bid": 0.64,
+   "yes_bid": 0.61,
    "yes_ask": 0.69,
    "last_price": 0.57,
    "volume": 228.0,
@@ -1015,9 +1014,9 @@
    "contract": "Sacramento",
    "yes_bid": 0.26,
    "yes_ask": 0.33,
-   "last_price": 0.0,
-   "volume": 0.0,
-   "open_interest": 0.0,
+   "last_price": 0.32,
+   "volume": 21.0,
+   "open_interest": 15.0,
    "implied_yes_ask": null,
    "contracts_at_yes_touch": null,
    "yes_depth_within_5c": null,
@@ -1030,11 +1029,11 @@
    "event_ticker": "KXNBAGAME-26DEC21SACORL",
    "event_title": "Sacramento vs Orlando",
    "contract": "Orlando",
-   "yes_bid": 0.67,
+   "yes_bid": 0.66,
    "yes_ask": 0.7,
-   "last_price": 0.0,
-   "volume": 0.0,
-   "open_interest": 0.0,
+   "last_price": 0.67,
+   "volume": 15.0,
+   "open_interest": 1.0,
    "implied_yes_ask": null,
    "contracts_at_yes_touch": null,
    "yes_depth_within_5c": null,
@@ -1049,9 +1048,9 @@
    "contract": "Portland",
    "yes_bid": 0.56,
    "yes_ask": 0.65,
-   "last_price": 0.0,
-   "volume": 0.0,
-   "open_interest": 0.0,
+   "last_price": 0.57,
+   "volume": 47.0,
+   "open_interest": 1.0,
    "implied_yes_ask": null,
    "contracts_at_yes_touch": null,
    "yes_depth_within_5c": null,
@@ -1066,9 +1065,9 @@
    "contract": "Brooklyn",
    "yes_bid": 0.37,
    "yes_ask": 0.43,
-   "last_price": 0.0,
-   "volume": 0.0,
-   "open_interest": 0.0,
+   "last_price": 0.42,
+   "volume": 16.0,
+   "open_interest": 6.0,
    "implied_yes_ask": null,
    "contracts_at_yes_touch": null,
    "yes_depth_within_5c": null,
@@ -1737,6 +1736,13 @@
       "Cleveland": 0.5,
       "Orlando": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "Cleveland": 0.5,
+      "Orlando": 0.5
+     }
     }
    ],
    "official_result": {
@@ -1923,6 +1929,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "Brooklyn": 0.5,
+      "Dallas": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "Brooklyn": 0.5,
       "Dallas": 0.5
@@ -2117,6 +2130,13 @@
       "Golden State": 0.5,
       "Indiana": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "Golden State": 0.5,
+      "Indiana": 0.5
+     }
     }
    ],
    "official_result": {
@@ -2303,6 +2323,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "Charlotte": 0.5,
+      "Los Angeles C": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "Charlotte": 0.5,
       "Los Angeles C": 0.5
@@ -2497,6 +2524,13 @@
       "Los Angeles L": 0.5,
       "Minnesota": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "Los Angeles L": 0.5,
+      "Minnesota": 0.5
+     }
     }
    ],
    "official_result": {
@@ -2683,6 +2717,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "Memphis": 0.5,
+      "Miami": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "Memphis": 0.5,
       "Miami": 0.5
@@ -2877,6 +2918,13 @@
       "Houston": 0.5,
       "Milwaukee": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "Houston": 0.5,
+      "Milwaukee": 0.5
+     }
     }
    ],
    "official_result": {
@@ -3063,6 +3111,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "New Orleans": 0.5,
+      "New York": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "New Orleans": 0.5,
       "New York": 0.5
@@ -3257,6 +3312,13 @@
       "Detroit": 0.5,
       "Phoenix": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "Detroit": 0.5,
+      "Phoenix": 0.5
+     }
     }
    ],
    "official_result": {
@@ -3443,6 +3505,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "Oklahoma City": 0.5,
+      "Sacramento": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "Oklahoma City": 0.5,
       "Sacramento": 0.5
@@ -3637,6 +3706,13 @@
       "San Antonio": 0.5,
       "Toronto": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "San Antonio": 0.5,
+      "Toronto": 0.5
+     }
     }
    ],
    "official_result": {
@@ -3823,6 +3899,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "Chicago": 0.5,
+      "Utah": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "Chicago": 0.5,
       "Utah": 0.5
@@ -4017,6 +4100,13 @@
       "Boston": 0.5,
       "Washington": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "Boston": 0.5,
+      "Washington": 0.5
+     }
     }
    ],
    "official_result": {
@@ -4203,6 +4293,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "Atlanta": 0.5,
+      "Denver": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "Atlanta": 0.5,
       "Denver": 0.5
@@ -4397,6 +4494,13 @@
       "Dallas": 0.5,
       "Philadelphia": 0.5
      }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
+     "p": {
+      "Dallas": 0.5,
+      "Philadelphia": 0.5
+     }
     }
    ],
    "official_result": {
@@ -4583,6 +4687,13 @@
     },
     {
      "t": "2026-12-18T01:15:37+00:00",
+     "p": {
+      "Indiana": 0.5,
+      "Portland": 0.5
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:52+00:00",
      "p": {
       "Indiana": 0.5,
       "Portland": 0.5
@@ -4777,6 +4888,13 @@
       "Chicago": 0.165,
       "San Antonio": 0.835
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Chicago": 0.165,
+      "San Antonio": 0.835
+     }
     }
    ],
    "official_result": null,
@@ -4960,6 +5078,13 @@
       "Cleveland": 0.485,
       "Detroit": 0.525
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Cleveland": 0.485,
+      "Detroit": 0.525
+     }
     }
    ],
    "official_result": null,
@@ -4977,7 +5102,7 @@
      "team": "Golden State",
      "status": "active",
      "result": null,
-     "last_price": 0.49,
+     "last_price": 0.51,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     },
     {
@@ -4985,7 +5110,7 @@
      "team": "Toronto",
      "status": "active",
      "result": null,
-     "last_price": 0.51,
+     "last_price": 0.5,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -5139,6 +5264,13 @@
     },
     {
      "t": "2026-12-18T01:15:36+00:00",
+     "p": {
+      "Golden State": 0.5,
+      "Toronto": 0.505
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
      "p": {
       "Golden State": 0.5,
       "Toronto": 0.505
@@ -5326,6 +5458,13 @@
       "Houston": 0.605,
       "Memphis": 0.395
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Houston": 0.605,
+      "Memphis": 0.395
+     }
     }
    ],
    "official_result": null,
@@ -5509,6 +5648,13 @@
       "Los Angeles C": 0.195,
       "Miami": 0.8
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Los Angeles C": 0.195,
+      "Miami": 0.8
+     }
     }
    ],
    "official_result": null,
@@ -5534,7 +5680,7 @@
      "team": "Minnesota",
      "status": "active",
      "result": null,
-     "last_price": 0.56,
+     "last_price": 0.55,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open"
     }
    ],
@@ -5691,6 +5837,13 @@
      "p": {
       "Los Angeles L": 0.455,
       "Minnesota": 0.555
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Los Angeles L": 0.465,
+      "Minnesota": 0.545
      }
     }
    ],
@@ -5871,6 +6024,13 @@
     },
     {
      "t": "2026-12-18T01:15:36+00:00",
+     "p": {
+      "New York": 0.705,
+      "Washington": 0.29
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
      "p": {
       "New York": 0.705,
       "Washington": 0.29
@@ -6058,6 +6218,13 @@
       "Charlotte": 0.375,
       "Oklahoma City": 0.615
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Charlotte": 0.375,
+      "Oklahoma City": 0.615
+     }
     }
    ],
    "official_result": null,
@@ -6239,6 +6406,13 @@
      "t": "2026-12-18T01:15:36+00:00",
      "p": {
       "Brooklyn": 0.43,
+      "Orlando": 0.565
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Brooklyn": 0.435,
       "Orlando": 0.565
      }
     }
@@ -6424,6 +6598,13 @@
       "Milwaukee": 0.295,
       "Phoenix": 0.7
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Milwaukee": 0.29,
+      "Phoenix": 0.705
+     }
     }
    ],
    "official_result": null,
@@ -6603,6 +6784,13 @@
     },
     {
      "t": "2026-12-18T01:15:36+00:00",
+     "p": {
+      "New Orleans": 0.755,
+      "Sacramento": 0.245
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
      "p": {
       "New Orleans": 0.755,
       "Sacramento": 0.245
@@ -6790,6 +6978,13 @@
       "Boston": 0.845,
       "Utah": 0.155
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Boston": 0.845,
+      "Utah": 0.145
+     }
     }
    ],
    "official_result": null,
@@ -6973,6 +7168,13 @@
       "Chicago": 0.325,
       "Dallas": 0.69
      }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
+     "p": {
+      "Chicago": 0.325,
+      "Dallas": 0.685
+     }
     }
    ],
    "official_result": null,
@@ -7152,6 +7354,13 @@
     },
     {
      "t": "2026-12-18T01:15:36+00:00",
+     "p": {
+      "Denver": 0.56,
+      "Los Angeles L": 0.44
+     }
+    },
+    {
+     "t": "2026-12-18T01:21:51+00:00",
      "p": {
       "Denver": 0.56,
       "Los Angeles L": 0.44
@@ -7492,7 +7701,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-17",
@@ -7520,7 +7729,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-17",
@@ -7548,7 +7757,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7576,7 +7785,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7604,7 +7813,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7632,7 +7841,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7660,7 +7869,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7688,7 +7897,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7716,7 +7925,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7744,7 +7953,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7772,7 +7981,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7800,7 +8009,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7828,7 +8037,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7856,7 +8065,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   },
   {
    "date": "2026-12-18",
@@ -7884,7 +8093,7 @@
     "winner": null
    },
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T01:15:43+00:00"
+   "retrieved_at_utc": "2026-12-18T01:21:53+00:00"
   }
  ],
  "topics": {
@@ -7901,10 +8110,10 @@
      "status": "active",
      "yes_bid": 0.49,
      "yes_ask": 0.51,
-     "last_price": 0.49,
+     "last_price": 0.51,
      "floor_strike": null,
-     "volume": 14237.15,
-     "open_interest": 358.02,
+     "volume": 15394.22,
+     "open_interest": 443.46,
      "close_time": "2026-12-21T00:00:00Z",
      "occurrence_datetime": "2026-12-19T03:00:00Z",
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
@@ -7918,10 +8127,10 @@
      "status": "active",
      "yes_bid": 0.5,
      "yes_ask": 0.51,
-     "last_price": 0.51,
+     "last_price": 0.5,
      "floor_strike": null,
-     "volume": 15648.6,
-     "open_interest": 290.54,
+     "volume": 16455.27,
+     "open_interest": 338.2,
      "close_time": "2026-12-21T00:00:00Z",
      "occurrence_datetime": "2026-12-19T03:00:00Z",
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
@@ -8052,7 +8261,7 @@
      "event_title": "Orlando vs Brooklyn",
      "title": "Brooklyn wins",
      "status": "active",
-     "yes_bid": 0.42,
+     "yes_bid": 0.43,
      "yes_ask": 0.44,
      "last_price": 0.41,
      "floor_strike": null,
@@ -8069,8 +8278,8 @@
      "event_title": "Utah vs Boston",
      "title": "Utah wins",
      "status": "active",
-     "yes_bid": 0.15,
-     "yes_ask": 0.16,
+     "yes_bid": 0.14,
+     "yes_ask": 0.15,
      "last_price": 0.18,
      "floor_strike": null,
      "volume": 93.0,
@@ -8171,8 +8380,8 @@
      "event_title": "Los Angeles C vs Miami",
      "title": "Los Angeles C wins",
      "status": "active",
-     "yes_bid": 0.18,
-     "yes_ask": 0.21,
+     "yes_bid": 0.19,
+     "yes_ask": 0.2,
      "last_price": 0.19,
      "floor_strike": null,
      "volume": 174.0,
@@ -8205,12 +8414,12 @@
      "event_title": "Los Angeles L vs Minnesota",
      "title": "Los Angeles L wins",
      "status": "active",
-     "yes_bid": 0.45,
-     "yes_ask": 0.46,
+     "yes_bid": 0.46,
+     "yes_ask": 0.47,
      "last_price": 0.46,
      "floor_strike": null,
-     "volume": 160984.62,
-     "open_interest": 1796.18,
+     "volume": 161846.05,
+     "open_interest": 1854.54,
      "close_time": "2026-12-21T01:00:00Z",
      "occurrence_datetime": "2026-12-19T04:00:00Z",
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
@@ -8222,12 +8431,12 @@
      "event_title": "Los Angeles L vs Minnesota",
      "title": "Minnesota wins",
      "status": "active",
-     "yes_bid": 0.55,
-     "yes_ask": 0.56,
-     "last_price": 0.56,
+     "yes_bid": 0.54,
+     "yes_ask": 0.55,
+     "last_price": 0.55,
      "floor_strike": null,
-     "volume": 165128.56,
-     "open_interest": 2168.89,
+     "volume": 166237.9,
+     "open_interest": 2111.99,
      "close_time": "2026-12-21T01:00:00Z",
      "occurrence_datetime": "2026-12-19T04:00:00Z",
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open",
@@ -8239,7 +8448,7 @@
      "event_title": "Phoenix vs Milwaukee",
      "title": "Phoenix wins",
      "status": "active",
-     "yes_bid": 0.69,
+     "yes_bid": 0.7,
      "yes_ask": 0.71,
      "last_price": 0.72,
      "floor_strike": null,
@@ -8257,7 +8466,7 @@
      "title": "Milwaukee wins",
      "status": "active",
      "yes_bid": 0.28,
-     "yes_ask": 0.31,
+     "yes_ask": 0.3,
      "last_price": 0.29,
      "floor_strike": null,
      "volume": 43.0,
@@ -8332,11 +8541,11 @@
      "title": "Cooper Flagg: 20+ points",
      "status": "active",
      "yes_bid": 0.81,
-     "yes_ask": 0.82,
-     "last_price": 0.82,
+     "yes_ask": 0.83,
+     "last_price": 0.81,
      "floor_strike": 19.5,
-     "volume": 2733.29,
-     "open_interest": 1601.25,
+     "volume": 4649.29,
+     "open_interest": 2152.22,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8349,11 +8558,11 @@
      "title": "Cooper Flagg: 25+ points",
      "status": "active",
      "yes_bid": 0.54,
-     "yes_ask": 0.55,
-     "last_price": 0.54,
+     "yes_ask": 0.56,
+     "last_price": 0.56,
      "floor_strike": 24.5,
-     "volume": 2841.97,
-     "open_interest": 1431.53,
+     "volume": 4643.21,
+     "open_interest": 2012.63,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8367,10 +8576,10 @@
      "status": "active",
      "yes_bid": 0.26,
      "yes_ask": 0.27,
-     "last_price": 0.26,
+     "last_price": 0.27,
      "floor_strike": 29.5,
-     "volume": 2403.67,
-     "open_interest": 1393.99,
+     "volume": 4152.7,
+     "open_interest": 1996.94,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8382,12 +8591,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Cooper Flagg: 35+ points",
      "status": "active",
-     "yes_bid": 0.09,
-     "yes_ask": 0.1,
-     "last_price": 0.09,
+     "yes_bid": 0.08,
+     "yes_ask": 0.09,
+     "last_price": 0.08,
      "floor_strike": 34.5,
-     "volume": 2714.73,
-     "open_interest": 1413.85,
+     "volume": 4216.59,
+     "open_interest": 1903.22,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8399,12 +8608,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Morez Johnson Jr.: 10+ points",
      "status": "active",
-     "yes_bid": 0.24,
-     "yes_ask": 0.26,
-     "last_price": 0.26,
+     "yes_bid": 0.16,
+     "yes_ask": 0.22,
+     "last_price": 0.22,
      "floor_strike": 9.5,
-     "volume": 3105.06,
-     "open_interest": 1421.62,
+     "volume": 5215.29,
+     "open_interest": 2122.94,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8418,10 +8627,10 @@
      "status": "active",
      "yes_bid": 0.05,
      "yes_ask": 0.06,
-     "last_price": 0.06,
+     "last_price": 0.05,
      "floor_strike": 14.5,
-     "volume": 2562.91,
-     "open_interest": 1425.24,
+     "volume": 4997.49,
+     "open_interest": 2539.29,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8434,11 +8643,11 @@
      "title": "Morez Johnson Jr.: 20+ points",
      "status": "active",
      "yes_bid": 0.01,
-     "yes_ask": 0.03,
-     "last_price": 0.03,
+     "yes_ask": 0.02,
+     "last_price": 0.02,
      "floor_strike": 19.5,
-     "volume": 2839.82,
-     "open_interest": 1679.1,
+     "volume": 4475.55,
+     "open_interest": 2550.47,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8452,10 +8661,10 @@
      "status": "active",
      "yes_bid": 0.33,
      "yes_ask": 0.34,
-     "last_price": 0.33,
+     "last_price": 0.34,
      "floor_strike": 4.5,
-     "volume": 2991.36,
-     "open_interest": 1436.76,
+     "volume": 5172.66,
+     "open_interest": 2016.95,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8467,12 +8676,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Caleb Martin: 10+ points",
      "status": "active",
-     "yes_bid": 0.04,
-     "yes_ask": 0.05,
-     "last_price": 0.05,
+     "yes_bid": 0.06,
+     "yes_ask": 0.07,
+     "last_price": 0.06,
      "floor_strike": 9.5,
-     "volume": 2939.5,
-     "open_interest": 1251.72,
+     "volume": 5632.82,
+     "open_interest": 2296.17,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8488,8 +8697,8 @@
      "yes_ask": 0.02,
      "last_price": 0.01,
      "floor_strike": 14.5,
-     "volume": 3087.43,
-     "open_interest": 1629.21,
+     "volume": 5287.2,
+     "open_interest": 2767.71,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8505,8 +8714,8 @@
      "yes_ask": 0.52,
      "last_price": 0.51,
      "floor_strike": 9.5,
-     "volume": 1956.97,
-     "open_interest": 1141.22,
+     "volume": 3931.61,
+     "open_interest": 2280.23,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8518,12 +8727,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Zaccharie Risacher: 15+ points",
      "status": "active",
-     "yes_bid": 0.13,
+     "yes_bid": 0.1,
      "yes_ask": 0.15,
-     "last_price": 0.13,
+     "last_price": 0.1,
      "floor_strike": 14.5,
-     "volume": 2959.55,
-     "open_interest": 1559.59,
+     "volume": 4373.28,
+     "open_interest": 2316.09,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8537,10 +8746,10 @@
      "status": "active",
      "yes_bid": 0.02,
      "yes_ask": 0.03,
-     "last_price": 0.02,
+     "last_price": 0.03,
      "floor_strike": 19.5,
-     "volume": 3444.21,
-     "open_interest": 2074.17,
+     "volume": 5213.9,
+     "open_interest": 2991.28,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8554,10 +8763,10 @@
      "status": "active",
      "yes_bid": 0.89,
      "yes_ask": 0.9,
-     "last_price": 0.9,
+     "last_price": 0.89,
      "floor_strike": 9.5,
-     "volume": 2808.18,
-     "open_interest": 1432.8,
+     "volume": 4156.1,
+     "open_interest": 1994.98,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8570,11 +8779,11 @@
      "title": "Naji Marshall: 15+ points",
      "status": "active",
      "yes_bid": 0.51,
-     "yes_ask": 0.52,
-     "last_price": 0.52,
+     "yes_ask": 0.54,
+     "last_price": 0.54,
      "floor_strike": 14.5,
-     "volume": 3187.41,
-     "open_interest": 1543.5,
+     "volume": 4429.73,
+     "open_interest": 1779.57,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8588,10 +8797,10 @@
      "status": "active",
      "yes_bid": 0.16,
      "yes_ask": 0.17,
-     "last_price": 0.17,
+     "last_price": 0.16,
      "floor_strike": 19.5,
-     "volume": 3007.25,
-     "open_interest": 1345.34,
+     "volume": 4828.13,
+     "open_interest": 1830.48,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8603,12 +8812,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Daniel Gafford: 10+ points",
      "status": "active",
-     "yes_bid": 0.7,
-     "yes_ask": 0.71,
+     "yes_bid": 0.69,
+     "yes_ask": 0.7,
      "last_price": 0.7,
      "floor_strike": 9.5,
-     "volume": 2764.63,
-     "open_interest": 1470.58,
+     "volume": 4373.42,
+     "open_interest": 2102.32,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8620,12 +8829,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Daniel Gafford: 15+ points",
      "status": "active",
-     "yes_bid": 0.23,
+     "yes_bid": 0.22,
      "yes_ask": 0.24,
-     "last_price": 0.24,
+     "last_price": 0.22,
      "floor_strike": 14.5,
-     "volume": 3004.72,
-     "open_interest": 1578.16,
+     "volume": 4490.78,
+     "open_interest": 2154.22,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8637,12 +8846,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Daniel Gafford: 20+ points",
      "status": "active",
-     "yes_bid": 0.04,
-     "yes_ask": 0.05,
-     "last_price": 0.04,
+     "yes_bid": 0.03,
+     "yes_ask": 0.06,
+     "last_price": 0.06,
      "floor_strike": 19.5,
-     "volume": 3179.13,
-     "open_interest": 1346.19,
+     "volume": 5494.16,
+     "open_interest": 2327.36,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8654,12 +8863,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "VJ Edgecombe: 10+ points",
      "status": "active",
-     "yes_bid": 0.89,
-     "yes_ask": 0.92,
-     "last_price": 0.89,
+     "yes_bid": 0.9,
+     "yes_ask": 0.91,
+     "last_price": 0.9,
      "floor_strike": 9.5,
-     "volume": 3698.31,
-     "open_interest": 2082.53,
+     "volume": 6015.18,
+     "open_interest": 3395.74,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8671,12 +8880,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "VJ Edgecombe: 15+ points",
      "status": "active",
-     "yes_bid": 0.51,
-     "yes_ask": 0.52,
-     "last_price": 0.52,
+     "yes_bid": 0.48,
+     "yes_ask": 0.51,
+     "last_price": 0.51,
      "floor_strike": 14.5,
-     "volume": 3295.77,
-     "open_interest": 1663.57,
+     "volume": 5134.86,
+     "open_interest": 2483.47,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8688,12 +8897,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "VJ Edgecombe: 20+ points",
      "status": "active",
-     "yes_bid": 0.14,
-     "yes_ask": 0.15,
-     "last_price": 0.15,
+     "yes_bid": 0.11,
+     "yes_ask": 0.14,
+     "last_price": 0.14,
      "floor_strike": 19.5,
-     "volume": 2706.46,
-     "open_interest": 1349.51,
+     "volume": 4996.69,
+     "open_interest": 2591.89,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8705,12 +8914,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Jaylen Brown: 10+ points",
      "status": "active",
-     "yes_bid": 0.79,
+     "yes_bid": 0.8,
      "yes_ask": 0.81,
-     "last_price": 0.81,
+     "last_price": 0.8,
      "floor_strike": 9.5,
-     "volume": 2807.05,
-     "open_interest": 1900.15,
+     "volume": 4295.87,
+     "open_interest": 2347.8,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8722,12 +8931,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Jaylen Brown: 15+ points",
      "status": "active",
-     "yes_bid": 0.43,
-     "yes_ask": 0.45,
-     "last_price": 0.45,
+     "yes_bid": 0.4,
+     "yes_ask": 0.44,
+     "last_price": 0.44,
      "floor_strike": 14.5,
-     "volume": 2511.88,
-     "open_interest": 1014.79,
+     "volume": 4779.42,
+     "open_interest": 2005.55,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8739,12 +8948,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Points",
      "title": "Jaylen Brown: 20+ points",
      "status": "active",
-     "yes_bid": 0.14,
-     "yes_ask": 0.16,
-     "last_price": 0.14,
+     "yes_bid": 0.11,
+     "yes_ask": 0.14,
+     "last_price": 0.11,
      "floor_strike": 19.5,
-     "volume": 3141.23,
-     "open_interest": 1880.26,
+     "volume": 4345.12,
+     "open_interest": 2208.0,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open",
@@ -8765,10 +8974,10 @@
      "status": "active",
      "yes_bid": 0.01,
      "yes_ask": 0.02,
-     "last_price": 0.01,
+     "last_price": 0.02,
      "floor_strike": 31.5,
-     "volume": 33894.18,
-     "open_interest": 7690.2,
+     "volume": 35941.21,
+     "open_interest": 8076.42,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8784,8 +8993,8 @@
      "yes_ask": 0.02,
      "last_price": 0.02,
      "floor_strike": 29.5,
-     "volume": 31896.29,
-     "open_interest": 8592.74,
+     "volume": 33458.75,
+     "open_interest": 8691.33,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8797,12 +9006,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Spread",
      "title": "Philadelphia wins by over 27.5 points",
      "status": "active",
-     "yes_bid": 0.02,
+     "yes_bid": 0.01,
      "yes_ask": 0.04,
      "last_price": 0.04,
      "floor_strike": 27.5,
-     "volume": 32117.95,
-     "open_interest": 6193.59,
+     "volume": 34975.7,
+     "open_interest": 6270.42,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8815,11 +9024,11 @@
      "title": "Philadelphia wins by over 25.5 points",
      "status": "active",
      "yes_bid": 0.03,
-     "yes_ask": 0.05,
-     "last_price": 0.03,
+     "yes_ask": 0.04,
+     "last_price": 0.04,
      "floor_strike": 25.5,
-     "volume": 33382.81,
-     "open_interest": 9508.52,
+     "volume": 36015.1,
+     "open_interest": 10068.41,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8833,10 +9042,10 @@
      "status": "active",
      "yes_bid": 0.05,
      "yes_ask": 0.06,
-     "last_price": 0.05,
+     "last_price": 0.06,
      "floor_strike": 23.5,
-     "volume": 31579.58,
-     "open_interest": 5961.49,
+     "volume": 33785.36,
+     "open_interest": 6133.43,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8852,8 +9061,8 @@
      "yes_ask": 0.09,
      "last_price": 0.08,
      "floor_strike": 21.5,
-     "volume": 34555.23,
-     "open_interest": 7860.43,
+     "volume": 37320.1,
+     "open_interest": 8307.41,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8866,11 +9075,11 @@
      "title": "Philadelphia wins by over 19.5 points",
      "status": "active",
      "yes_bid": 0.11,
-     "yes_ask": 0.13,
-     "last_price": 0.13,
+     "yes_ask": 0.12,
+     "last_price": 0.11,
      "floor_strike": 19.5,
-     "volume": 28493.81,
-     "open_interest": 5869.24,
+     "volume": 30810.88,
+     "open_interest": 6039.22,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8886,8 +9095,8 @@
      "yes_ask": 0.16,
      "last_price": 0.15,
      "floor_strike": 17.5,
-     "volume": 29734.87,
-     "open_interest": 7433.66,
+     "volume": 32188.01,
+     "open_interest": 7511.04,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8903,8 +9112,8 @@
      "yes_ask": 0.2,
      "last_price": 0.2,
      "floor_strike": 15.5,
-     "volume": 30047.76,
-     "open_interest": 6967.83,
+     "volume": 32021.6,
+     "open_interest": 6779.31,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8920,8 +9129,8 @@
      "yes_ask": 0.27,
      "last_price": 0.27,
      "floor_strike": 13.5,
-     "volume": 29015.16,
-     "open_interest": 7654.69,
+     "volume": 31607.52,
+     "open_interest": 7454.02,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8935,10 +9144,10 @@
      "status": "active",
      "yes_bid": 0.33,
      "yes_ask": 0.34,
-     "last_price": 0.34,
+     "last_price": 0.33,
      "floor_strike": 11.5,
-     "volume": 26797.58,
-     "open_interest": 5864.23,
+     "volume": 28731.21,
+     "open_interest": 6334.22,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8952,10 +9161,10 @@
      "status": "active",
      "yes_bid": 0.36,
      "yes_ask": 0.37,
-     "last_price": 0.37,
+     "last_price": 0.36,
      "floor_strike": 10.5,
-     "volume": 27690.86,
-     "open_interest": 6483.8,
+     "volume": 30411.75,
+     "open_interest": 6615.8,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8967,12 +9176,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Spread",
      "title": "Philadelphia wins by over 9.5 points",
      "status": "active",
-     "yes_bid": 0.4,
+     "yes_bid": 0.39,
      "yes_ask": 0.41,
-     "last_price": 0.41,
+     "last_price": 0.39,
      "floor_strike": 9.5,
-     "volume": 29409.49,
-     "open_interest": 5980.62,
+     "volume": 31408.46,
+     "open_interest": 6055.47,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -8988,8 +9197,8 @@
      "yes_ask": 0.46,
      "last_price": 0.46,
      "floor_strike": 8.5,
-     "volume": 29826.01,
-     "open_interest": 6883.35,
+     "volume": 31892.09,
+     "open_interest": 7296.01,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9005,8 +9214,8 @@
      "yes_ask": 0.5,
      "last_price": 0.49,
      "floor_strike": 7.5,
-     "volume": 30336.26,
-     "open_interest": 5454.85,
+     "volume": 31749.97,
+     "open_interest": 5566.25,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9020,10 +9229,10 @@
      "status": "active",
      "yes_bid": 0.54,
      "yes_ask": 0.55,
-     "last_price": 0.54,
+     "last_price": 0.55,
      "floor_strike": 6.5,
-     "volume": 30494.18,
-     "open_interest": 6407.38,
+     "volume": 32346.42,
+     "open_interest": 6580.14,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9037,10 +9246,10 @@
      "status": "active",
      "yes_bid": 0.57,
      "yes_ask": 0.59,
-     "last_price": 0.59,
+     "last_price": 0.6,
      "floor_strike": 5.5,
-     "volume": 28665.74,
-     "open_interest": 6774.85,
+     "volume": 31105.37,
+     "open_interest": 7358.67,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9056,8 +9265,8 @@
      "yes_ask": 0.65,
      "last_price": 0.65,
      "floor_strike": 4.5,
-     "volume": 26363.66,
-     "open_interest": 5737.59,
+     "volume": 28230.38,
+     "open_interest": 5936.3,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9069,12 +9278,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Spread",
      "title": "Philadelphia wins by over 3.5 points",
      "status": "active",
-     "yes_bid": 0.68,
-     "yes_ask": 0.69,
-     "last_price": 0.69,
+     "yes_bid": 0.67,
+     "yes_ask": 0.68,
+     "last_price": 0.68,
      "floor_strike": 3.5,
-     "volume": 26584.95,
-     "open_interest": 4980.48,
+     "volume": 29099.7,
+     "open_interest": 5294.18,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9090,8 +9299,8 @@
      "yes_ask": 0.72,
      "last_price": 0.71,
      "floor_strike": 2.5,
-     "volume": 27878.32,
-     "open_interest": 6786.77,
+     "volume": 29268.07,
+     "open_interest": 6843.78,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9107,8 +9316,8 @@
      "yes_ask": 0.75,
      "last_price": 0.75,
      "floor_strike": 1.5,
-     "volume": 26740.13,
-     "open_interest": 5393.7,
+     "volume": 28639.5,
+     "open_interest": 5791.72,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9122,10 +9331,10 @@
      "status": "active",
      "yes_bid": 0.22,
      "yes_ask": 0.23,
-     "last_price": 0.23,
+     "last_price": 0.22,
      "floor_strike": 1.5,
-     "volume": 27602.87,
-     "open_interest": 5437.91,
+     "volume": 29046.54,
+     "open_interest": 5211.4,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9141,8 +9350,8 @@
      "yes_ask": 0.2,
      "last_price": 0.19,
      "floor_strike": 2.5,
-     "volume": 27132.41,
-     "open_interest": 5646.58,
+     "volume": 29213.61,
+     "open_interest": 5649.91,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9158,8 +9367,8 @@
      "yes_ask": 0.15,
      "last_price": 0.14,
      "floor_strike": 4.5,
-     "volume": 29618.93,
-     "open_interest": 6206.85,
+     "volume": 31885.16,
+     "open_interest": 6796.51,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9173,10 +9382,10 @@
      "status": "active",
      "yes_bid": 0.1,
      "yes_ask": 0.11,
-     "last_price": 0.1,
+     "last_price": 0.11,
      "floor_strike": 6.5,
-     "volume": 31037.35,
-     "open_interest": 5819.07,
+     "volume": 32884.84,
+     "open_interest": 5760.03,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open",
@@ -9229,12 +9438,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 200.5 points scored",
      "status": "active",
-     "yes_bid": 0.97,
+     "yes_bid": 0.98,
      "yes_ask": 0.99,
-     "last_price": 0.97,
+     "last_price": 0.99,
      "floor_strike": 200.5,
-     "volume": 14056.75,
-     "open_interest": 5164.61,
+     "volume": 15926.24,
+     "open_interest": 5677.16,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9246,12 +9455,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 202.5 points scored",
      "status": "active",
-     "yes_bid": 0.97,
+     "yes_bid": 0.96,
      "yes_ask": 0.98,
-     "last_price": 0.97,
+     "last_price": 0.96,
      "floor_strike": 202.5,
-     "volume": 14077.32,
-     "open_interest": 4008.79,
+     "volume": 15818.14,
+     "open_interest": 4437.19,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9267,8 +9476,8 @@
      "yes_ask": 0.96,
      "last_price": 0.96,
      "floor_strike": 204.5,
-     "volume": 13020.83,
-     "open_interest": 5367.47,
+     "volume": 14457.4,
+     "open_interest": 5821.76,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9282,10 +9491,10 @@
      "status": "active",
      "yes_bid": 0.93,
      "yes_ask": 0.94,
-     "last_price": 0.94,
+     "last_price": 0.93,
      "floor_strike": 206.5,
-     "volume": 12753.97,
-     "open_interest": 5373.6,
+     "volume": 14728.16,
+     "open_interest": 5240.81,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9301,8 +9510,8 @@
      "yes_ask": 0.92,
      "last_price": 0.92,
      "floor_strike": 208.5,
-     "volume": 13375.77,
-     "open_interest": 4573.88,
+     "volume": 15237.33,
+     "open_interest": 5114.31,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9314,12 +9523,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 210.5 points scored",
      "status": "active",
-     "yes_bid": 0.88,
-     "yes_ask": 0.89,
-     "last_price": 0.89,
+     "yes_bid": 0.87,
+     "yes_ask": 0.91,
+     "last_price": 0.91,
      "floor_strike": 210.5,
-     "volume": 12846.07,
-     "open_interest": 3853.88,
+     "volume": 15004.75,
+     "open_interest": 4404.3,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9331,12 +9540,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 212.5 points scored",
      "status": "active",
-     "yes_bid": 0.84,
+     "yes_bid": 0.83,
      "yes_ask": 0.85,
-     "last_price": 0.85,
+     "last_price": 0.83,
      "floor_strike": 212.5,
-     "volume": 11917.57,
-     "open_interest": 3769.03,
+     "volume": 14195.0,
+     "open_interest": 3996.16,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9348,12 +9557,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 214.5 points scored",
      "status": "active",
-     "yes_bid": 0.79,
-     "yes_ask": 0.8,
-     "last_price": 0.79,
+     "yes_bid": 0.78,
+     "yes_ask": 0.79,
+     "last_price": 0.78,
      "floor_strike": 214.5,
-     "volume": 12266.95,
-     "open_interest": 4308.18,
+     "volume": 13715.44,
+     "open_interest": 4295.27,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9367,10 +9576,10 @@
      "status": "active",
      "yes_bid": 0.74,
      "yes_ask": 0.75,
-     "last_price": 0.74,
+     "last_price": 0.75,
      "floor_strike": 216.5,
-     "volume": 11575.87,
-     "open_interest": 3468.93,
+     "volume": 12924.45,
+     "open_interest": 3606.54,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9382,12 +9591,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 218.5 points scored",
      "status": "active",
-     "yes_bid": 0.68,
-     "yes_ask": 0.69,
-     "last_price": 0.69,
+     "yes_bid": 0.67,
+     "yes_ask": 0.68,
+     "last_price": 0.68,
      "floor_strike": 218.5,
-     "volume": 13732.28,
-     "open_interest": 4519.64,
+     "volume": 16317.06,
+     "open_interest": 5111.5,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9399,12 +9608,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 220.5 points scored",
      "status": "active",
-     "yes_bid": 0.61,
-     "yes_ask": 0.62,
-     "last_price": 0.62,
+     "yes_bid": 0.6,
+     "yes_ask": 0.63,
+     "last_price": 0.6,
      "floor_strike": 220.5,
-     "volume": 15171.04,
-     "open_interest": 4451.72,
+     "volume": 17281.59,
+     "open_interest": 4800.31,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9416,12 +9625,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 222.5 points scored",
      "status": "active",
-     "yes_bid": 0.54,
+     "yes_bid": 0.53,
      "yes_ask": 0.55,
-     "last_price": 0.54,
+     "last_price": 0.55,
      "floor_strike": 222.5,
-     "volume": 10855.4,
-     "open_interest": 3600.41,
+     "volume": 13077.21,
+     "open_interest": 3855.76,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9433,12 +9642,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 224.5 points scored",
      "status": "active",
-     "yes_bid": 0.47,
-     "yes_ask": 0.48,
-     "last_price": 0.48,
+     "yes_bid": 0.46,
+     "yes_ask": 0.47,
+     "last_price": 0.47,
      "floor_strike": 224.5,
-     "volume": 12975.81,
-     "open_interest": 3940.83,
+     "volume": 14802.97,
+     "open_interest": 4536.94,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9450,12 +9659,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 226.5 points scored",
      "status": "active",
-     "yes_bid": 0.41,
-     "yes_ask": 0.43,
-     "last_price": 0.43,
+     "yes_bid": 0.4,
+     "yes_ask": 0.41,
+     "last_price": 0.41,
      "floor_strike": 226.5,
-     "volume": 13112.86,
-     "open_interest": 4237.97,
+     "volume": 14550.57,
+     "open_interest": 4562.89,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9467,12 +9676,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 228.5 points scored",
      "status": "active",
-     "yes_bid": 0.36,
-     "yes_ask": 0.37,
-     "last_price": 0.37,
+     "yes_bid": 0.34,
+     "yes_ask": 0.36,
+     "last_price": 0.34,
      "floor_strike": 228.5,
-     "volume": 14811.97,
-     "open_interest": 4389.45,
+     "volume": 17186.44,
+     "open_interest": 4568.02,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9484,12 +9693,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 230.5 points scored",
      "status": "active",
-     "yes_bid": 0.27,
-     "yes_ask": 0.3,
-     "last_price": 0.27,
+     "yes_bid": 0.28,
+     "yes_ask": 0.31,
+     "last_price": 0.28,
      "floor_strike": 230.5,
-     "volume": 11642.02,
-     "open_interest": 3528.93,
+     "volume": 13939.48,
+     "open_interest": 3874.62,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9505,8 +9714,8 @@
      "yes_ask": 0.25,
      "last_price": 0.24,
      "floor_strike": 232.5,
-     "volume": 12663.87,
-     "open_interest": 4264.94,
+     "volume": 14378.03,
+     "open_interest": 4276.01,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9519,11 +9728,11 @@
      "title": "Full Game: Over 234.5 points scored",
      "status": "active",
      "yes_bid": 0.19,
-     "yes_ask": 0.21,
-     "last_price": 0.21,
+     "yes_ask": 0.22,
+     "last_price": 0.19,
      "floor_strike": 234.5,
-     "volume": 13919.14,
-     "open_interest": 4035.5,
+     "volume": 16061.36,
+     "open_interest": 3923.19,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9537,10 +9746,10 @@
      "status": "active",
      "yes_bid": 0.15,
      "yes_ask": 0.16,
-     "last_price": 0.15,
+     "last_price": 0.16,
      "floor_strike": 236.5,
-     "volume": 11333.52,
-     "open_interest": 3953.79,
+     "volume": 13173.22,
+     "open_interest": 4166.07,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9554,10 +9763,10 @@
      "status": "active",
      "yes_bid": 0.12,
      "yes_ask": 0.14,
-     "last_price": 0.12,
+     "last_price": 0.14,
      "floor_strike": 238.5,
-     "volume": 12445.71,
-     "open_interest": 5231.23,
+     "volume": 14769.1,
+     "open_interest": 5059.24,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9570,11 +9779,11 @@
      "title": "Full Game: Over 240.5 points scored",
      "status": "active",
      "yes_bid": 0.1,
-     "yes_ask": 0.11,
-     "last_price": 0.11,
+     "yes_ask": 0.12,
+     "last_price": 0.12,
      "floor_strike": 240.5,
-     "volume": 14935.17,
-     "open_interest": 3417.17,
+     "volume": 17724.53,
+     "open_interest": 4349.69,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9588,10 +9797,10 @@
      "status": "active",
      "yes_bid": 0.07,
      "yes_ask": 0.09,
-     "last_price": 0.07,
+     "last_price": 0.09,
      "floor_strike": 242.5,
-     "volume": 12858.05,
-     "open_interest": 4800.34,
+     "volume": 14872.31,
+     "open_interest": 4830.66,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9603,12 +9812,12 @@
      "event_title": "DAL Mavericks vs PHI 76ers: Total Points",
      "title": "Full Game: Over 244.5 points scored",
      "status": "active",
-     "yes_bid": 0.06,
-     "yes_ask": 0.07,
-     "last_price": 0.06,
+     "yes_bid": 0.05,
+     "yes_ask": 0.08,
+     "last_price": 0.05,
      "floor_strike": 244.5,
-     "volume": 15206.25,
-     "open_interest": 4778.75,
+     "volume": 17015.28,
+     "open_interest": 5236.53,
      "close_time": "2026-12-20T00:00:00Z",
      "occurrence_datetime": null,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open",
@@ -9618,24 +9827,23 @@
   }
  },
  "injury": {
-  "report_revision_et": "2026-12-16T01:30:00 ET",
-  "retrieved_at_utc": "2026-12-18T01:15:43+00:00",
-  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf",
-  "rows": 121,
+  "report_revision_et": "2026-12-17T20:15:00 ET",
+  "retrieved_at_utc": "2026-12-18T01:21:54+00:00",
+  "pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_15PM.pdf",
+  "rows": 161,
   "status_counts": {
-   "NOT YET SUBMITTED": 8,
-   "Out": 86,
-   "Questionable": 17,
+   "Out": 128,
+   "Available": 10,
+   "Questionable": 16,
    "Doubtful": 4,
-   "Probable": 3,
-   "Available": 3
+   "Probable": 3
   },
   "diff": {
-   "prev": 0,
-   "curr": 121,
+   "prev": 161,
+   "curr": 161,
    "status_changes": 0,
    "reason_changes": 0,
-   "added": 113,
+   "added": 0,
    "removed": 0
   }
  }

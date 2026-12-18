@@ -141,5 +141,110 @@ class TestCommittedRawPageResolution(unittest.TestCase):
                         nba_sync._injury_link_sort_key(unknown))
 
 
+class TestNbaHostHeaders(unittest.TestCase):
+    """Akamai 403s sparse bot headers on nba.com hosts (observed in CI 2026-12-18)."""
+
+    def test_nba_hosts_are_detected(self):
+        self.assertTrue(live_capture._is_nba_host("https://www.nba.com/players/injury-report"))
+        self.assertTrue(live_capture._is_nba_host("https://official.nba.com/nba-injury-report/"))
+        self.assertTrue(live_capture._is_nba_host(
+            "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_30AM.pdf"))
+        self.assertFalse(live_capture._is_nba_host("https://external-api.demo.kalshi.co/trade-api/v2/events"))
+        self.assertFalse(live_capture._is_nba_host("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"))
+        # suffix check must not match lookalike domains
+        self.assertFalse(live_capture._is_nba_host("https://not-nba.com/x"))
+
+    def test_browser_headers_are_full_set(self):
+        h = live_capture.NBA_BROWSER_HEADERS
+        self.assertIn("Chrome/", h["User-Agent"])
+        self.assertNotIn("compatible;", h["User-Agent"])
+        for key in ("Accept", "Accept-Language", "Referer", "Origin",
+                    "sec-ch-ua", "Sec-Fetch-Mode"):
+            self.assertIn(key, h)
+
+    def test_http_get_sends_browser_headers_to_nba_and_bot_ua_elsewhere(self):
+        sent = []
+        orig = live_capture.urllib.request.urlopen
+
+        class _Resp:
+            status = 200
+            def read(self):
+                return b"ok"
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+
+        def fake_urlopen(req, timeout=30):
+            sent.append(req)
+            return _Resp()
+
+        live_capture.urllib.request.urlopen = fake_urlopen
+        try:
+            live_capture.http_get("https://www.nba.com/players/injury-report")
+            live_capture.http_get("https://external-api.demo.kalshi.co/trade-api/v2/events")
+        finally:
+            live_capture.urllib.request.urlopen = orig
+        nba_req = sent[0].headers
+        kalshi_req = sent[1].headers
+        self.assertIn("Chrome/", nba_req.get("User-agent", ""))
+        self.assertNotIn("Chrome/", kalshi_req.get("User-agent", ""))
+
+
+class TestCommittedIndexFallback(unittest.TestCase):
+    RAW = ROOT / "data" / "nba" / "raw" / "official_injury_page.html"
+
+    @unittest.skipUnless(RAW.is_file(), "committed raw injury page not present")
+    def test_committed_index_page_yields_dated_picks(self):
+        picks, mtime = live_capture.select_injury_picks_from_committed_page(self.RAW)
+        self.assertTrue(picks)
+        self.assertTrue(all(len(d) == 10 and "_" in t for d, t in picks))
+        self.assertIsNotNone(mtime)
+        # picks are chronological, never the midnight wrap tokens
+        self.assertEqual([live_capture.revision_minutes(t) for _d, t in picks],
+                         sorted(live_capture.revision_minutes(t) for _d, t in picks))
+
+    def test_missing_committed_index_page_returns_empty(self):
+        picks, mtime = live_capture.select_injury_picks_from_committed_page(ROOT / "does-not-exist.html")
+        self.assertEqual(picks, [])
+        self.assertIsNone(mtime)
+
+    @unittest.skipUnless(RAW.is_file(), "committed raw injury page not present")
+    def test_fetch_injury_reports_falls_back_to_committed_index_not_hardcoded_pdf(self):
+        """When both live index URLs 403 (observed in CI), the committed raw index
+        page is used and the metadata says so; only if that is also unusable does
+        the hard-coded default kick in."""
+        calls = []
+        orig = live_capture.http_get
+
+        def fake_http_get(url, timeout=30):
+            calls.append(url)
+            return {"ok": False, "status": 403, "body": b"", "url": url,
+                    "retrieved_at_utc": "2026-12-18T01:15:43+00:00", "error": "HTTP 403"}
+
+        live_capture.http_get = fake_http_get
+        try:
+            res = live_capture.fetch_injury_reports()
+        finally:
+            live_capture.http_get = orig
+        meta = res["meta"]
+        self.assertTrue(meta["committed_index_used"])
+        self.assertFalse(meta["fallback_revision_used"])
+        self.assertEqual(meta["index_page_url"], "committed:data/nba/raw/official_injury_page.html")
+        self.assertEqual(len(meta["index_attempts"]), 2)
+        # the PDF URLs attempted come from the committed page, not the fixed default
+        attempted_pdfs = [u for u in calls if u.endswith(".pdf")]
+        self.assertTrue(attempted_pdfs)
+        self.assertNotIn(live_capture.INJURY_DEFAULT_REVISION[1], attempted_pdfs[0])
+
+    def test_page_without_links_returns_empty(self):
+        tmp = ROOT / ".tmp_injury_empty.html"
+        try:
+            tmp.write_text("<html>nothing</html>", encoding="utf-8")
+            self.assertEqual(live_capture.select_injury_picks_from_committed_page(tmp), ([], None))
+        finally:
+            tmp.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     unittest.main()
