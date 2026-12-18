@@ -1498,3 +1498,17 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
 - **Base changed during review:** PR #133 was closed unmerged; PRs #135, #137 and #138 merged while this claim was being rebased. Current `main` now contains multiple auth surfaces and a `multisport/**` implementation. This session will audit those actual files, will not create another competing implementation by default, and will record duplicate-PR disposition. Public demo inventory observed during review contradicts blanket “NFL/NCAA absent” wording; current public availability will be separated from archived production evidence.
 - **Fixed-branch note:** Arena requires this session to remain on `arena/85f1a3eb-zencoryx2`; no `session-<id>/<task>` branch will be created. Integration merges/reviews the other sessions' commits into this current branch without switching branches.
 - **Out of scope:** open PRs #7, #26, #31, #72, #73, #116, #126 and #132 and all their file scopes; no live order placement, no credential retrieval from Git history, no secret values in logs or artifacts.
+
+---
+
+## SUPERSEDED HISTORICAL CLAIM — final integration of simultaneous PRs #133–#136 — session `arena/85f1a3eb-zencoryx2`
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Line-by-line review and non-duplicative integration of open PRs #133, #134, #135 and #136: retain one fail-closed read-only Kalshi demo auth check using `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, preserve the distinct multi-sport research hub and time/price analysis, rebuild shared navigation/directory outputs, run combined verification, then PR → merge → Pages verification | in progress (claimed 2026-12-18T23:48:39Z) | arena/85f1a3eb-zencoryx2 | Current fixed branch `arena/85f1a3eb-zencoryx2`; integration review/merge of those four PR branches only; canonical auth files selected after comparison; `college/**`, `tools/time_edge.py`, `docs/time-edge.md`, their tests; new `audit/integration-85f1a3eb/**`; shared `index.html`, `directory.html`, `data/site_directory.json`, validators/generated outputs only at integration; `COORDINATION.md` own entries |
+
+- **Duplicate claim detected:** PRs #133 and #134 both add `.github/workflows/kalshi-auth-check.yml`, `tools/kalshi_auth_check.py`, and `tests/test_kalshi_auth_check.py`; PRs #135 and #136 add additional auth checks. This session will not create another auth implementation. It will compare all versions, select or repair one canonical GET-only check, and record duplicate-PR disposition.
+- **Fixed-branch note:** Arena requires this session to remain on `arena/85f1a3eb-zencoryx2`; no `session-<id>/<task>` branch will be created. Integration merges/reviews the other sessions' commits into this current branch without switching branches.
+- **Out of scope:** open PRs #7, #26, #31, #72, #73, #116, #126 and #132 and all their file scopes; no live order placement, no credential retrieval from Git history, no secret values in logs or artifacts.
+
+- **Conflict resolution:** both the updated claim and the complete superseded claim are retained above. The older scope is historical only; no code was changed by either coordination commit.
