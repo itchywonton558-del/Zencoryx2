@@ -2,6 +2,174 @@
   "runs": [
     {
       "command": "build",
+      "started_at": "2026-12-18T23:41:36Z",
+      "finished_at": "2026-12-18T23:41:36Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "site bundles",
+          "ok": true,
+          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        }
+      ]
+    },
+    {
+      "command": "paper",
+      "started_at": "2026-12-18T23:41:36Z",
+      "finished_at": "2026-12-18T23:41:36Z",
+      "ok": true,
+      "steps": [
+        {
+          "step": "pre-registration",
+          "ok": true,
+          "detail": "0 newly frozen, 6 already frozen",
+          "source": "data/preregistrations/*.json",
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        },
+        {
+          "step": "signal generation",
+          "ok": true,
+          "detail": "0 candidates across 6 strategies",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        },
+        {
+          "step": "ledger sealing",
+          "ok": true,
+          "detail": "0 picks sealed before execution",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        },
+        {
+          "step": "execution",
+          "ok": true,
+          "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        }
+      ]
+    },
+    {
+      "command": "project",
+      "started_at": "2026-12-18T23:41:36Z",
+      "finished_at": "2026-12-18T23:41:36Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "training sample",
+          "ok": true,
+          "detail": "1 completed regular-season games",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        },
+        {
+          "step": "ratings",
+          "ok": false,
+          "detail": "need >= 8 completed games and >= 30 decided games to pin home-court advantage; the official schedule feed supplies them over time",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        }
+      ]
+    },
+    {
+      "command": "settle",
+      "started_at": "2026-12-18T23:41:32Z",
+      "finished_at": "2026-12-18T23:41:36Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "refresh official finals",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-18T23:41:36Z"
+        },
+        {
+          "step": "paper settlement",
+          "ok": true,
+          "detail": "0 positions settled",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        },
+        {
+          "step": "ledger settlement",
+          "ok": true,
+          "detail": "0 picks settled; chain ok=True",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:36Z"
+        }
+      ]
+    },
+    {
+      "command": "ingest",
+      "started_at": "2026-12-18T23:38:16Z",
+      "finished_at": "2026-12-18T23:41:32Z",
+      "ok": false,
+      "steps": [
+        {
+          "step": "kalshi markets + books + candles",
+          "ok": true,
+          "detail": "167 open NBA markets, 10 books, 14 series with candles (10289 points)",
+          "source": "https://docs.kalshi.com/api-reference/market/get-markets",
+          "error": null,
+          "ts": "2026-12-18T23:38:19Z"
+        },
+        {
+          "step": "nba scoreboard + results",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-18T23:38:23Z"
+        },
+        {
+          "step": "nba schedule + slate",
+          "ok": false,
+          "detail": "RuntimeError",
+          "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+          "error": "HTTP 403",
+          "ts": "2026-12-18T23:38:25Z"
+        },
+        {
+          "step": "nba injury reports",
+          "ok": true,
+          "detail": "75 links, 0 new PDFs stored, 25 parsed rows, 0 changes",
+          "source": "https://www.nba.com/players/injury-report",
+          "error": null,
+          "ts": "2026-12-18T23:38:27Z"
+        },
+        {
+          "step": "nba team stats probe",
+          "ok": true,
+          "detail": "0/3 team-stat probes returned 200",
+          "source": "https://www.nba.com/stats",
+          "error": null,
+          "ts": "2026-12-18T23:41:32Z"
+        },
+        {
+          "step": "write market bundles",
+          "ok": true,
+          "detail": "167 markets, 11 jumps >= $0.10",
+          "source": null,
+          "error": null,
+          "ts": "2026-12-18T23:41:32Z"
+        }
+      ]
+    },
+    {
+      "command": "build",
       "started_at": "2026-12-18T19:46:12Z",
       "finished_at": "2026-12-18T19:46:12Z",
       "ok": true,
@@ -1173,174 +1341,6 @@
           "source": null,
           "error": null,
           "ts": "2026-12-17T17:20:02Z"
-        }
-      ]
-    },
-    {
-      "command": "build",
-      "started_at": "2026-12-17T12:55:46Z",
-      "finished_at": "2026-12-17T12:55:46Z",
-      "ok": true,
-      "steps": [
-        {
-          "step": "site bundles",
-          "ok": true,
-          "detail": "status, strategies, questions, sources, portfolio, results and 8 more written",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        }
-      ]
-    },
-    {
-      "command": "paper",
-      "started_at": "2026-12-17T12:55:46Z",
-      "finished_at": "2026-12-17T12:55:46Z",
-      "ok": true,
-      "steps": [
-        {
-          "step": "pre-registration",
-          "ok": true,
-          "detail": "0 newly frozen, 6 already frozen",
-          "source": "data/preregistrations/*.json",
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        },
-        {
-          "step": "signal generation",
-          "ok": true,
-          "detail": "0 candidates across 6 strategies",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        },
-        {
-          "step": "ledger sealing",
-          "ok": true,
-          "detail": "0 picks sealed before execution",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        },
-        {
-          "step": "execution",
-          "ok": true,
-          "detail": "0 filled / 0 rejected via simulated_recorded_quote; mode=simulation",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        }
-      ]
-    },
-    {
-      "command": "project",
-      "started_at": "2026-12-17T12:55:46Z",
-      "finished_at": "2026-12-17T12:55:46Z",
-      "ok": false,
-      "steps": [
-        {
-          "step": "training sample",
-          "ok": true,
-          "detail": "1 completed regular-season games",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        },
-        {
-          "step": "ratings",
-          "ok": false,
-          "detail": "need >= 8 completed games and >= 30 decided games to pin home-court advantage; the official schedule feed supplies them over time",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        }
-      ]
-    },
-    {
-      "command": "settle",
-      "started_at": "2026-12-17T12:55:42Z",
-      "finished_at": "2026-12-17T12:55:46Z",
-      "ok": false,
-      "steps": [
-        {
-          "step": "refresh official finals",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
-          "error": "HTTP 403",
-          "ts": "2026-12-17T12:55:46Z"
-        },
-        {
-          "step": "paper settlement",
-          "ok": true,
-          "detail": "0 positions settled",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        },
-        {
-          "step": "ledger settlement",
-          "ok": true,
-          "detail": "0 picks settled; chain ok=True",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:46Z"
-        }
-      ]
-    },
-    {
-      "command": "ingest",
-      "started_at": "2026-12-17T12:52:25Z",
-      "finished_at": "2026-12-17T12:55:42Z",
-      "ok": false,
-      "steps": [
-        {
-          "step": "kalshi markets + books + candles",
-          "ok": true,
-          "detail": "58 open NBA markets, 10 books, 14 series with candles (4005 points)",
-          "source": "https://docs.kalshi.com/api-reference/market/get-markets",
-          "error": null,
-          "ts": "2026-12-17T12:52:29Z"
-        },
-        {
-          "step": "nba scoreboard + results",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
-          "error": "HTTP 403",
-          "ts": "2026-12-17T12:52:33Z"
-        },
-        {
-          "step": "nba schedule + slate",
-          "ok": false,
-          "detail": "RuntimeError",
-          "source": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
-          "error": "HTTP 403",
-          "ts": "2026-12-17T12:52:34Z"
-        },
-        {
-          "step": "nba injury reports",
-          "ok": true,
-          "detail": "32 links, 1 new PDFs stored, 5 parsed rows, 0 changes",
-          "source": "https://www.nba.com/players/injury-report",
-          "error": null,
-          "ts": "2026-12-17T12:52:37Z"
-        },
-        {
-          "step": "nba team stats probe",
-          "ok": true,
-          "detail": "0/3 team-stat probes returned 200",
-          "source": "https://www.nba.com/stats",
-          "error": null,
-          "ts": "2026-12-17T12:55:42Z"
-        },
-        {
-          "step": "write market bundles",
-          "ok": true,
-          "detail": "58 markets, 8 jumps >= $0.10",
-          "source": null,
-          "error": null,
-          "ts": "2026-12-17T12:55:42Z"
         }
       ]
     }
