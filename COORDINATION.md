@@ -1433,8 +1433,30 @@ Claim rationale: no open PR (checked #72/#73/#74/#79/#80) and no in-progress row
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Site directory / all-pages index: one generated `directory.html` + `data/site_directory.json` listing every published HTML page grouped by section/topic (28 pages are currently unreachable from `index.html`: all of `desk/*`, `lab/*`, `stratlab/*` and root `dashboard.html`), one additive nav link in `index.html`, deterministic generator `tools/build_directory.py`, regression test, register `directory.html` in `tools/check_site.py`, PR → merge → Pages verification | in progress | arena/514c9ee7-zencoryx2 | `directory.html` (new), `data/site_directory.json` (new), `tools/build_directory.py` (new), `tests/test_site_directory.py` (new), `index.html` (one additive nav link + one "Read next" link only), `tools/check_site.py` (add directory.html to the checked-pages list only), `COORDINATION.md` (own rows/log) |
+| Site directory / all-pages index: one generated `directory.html` + `data/site_directory.json` listing every published HTML page grouped by section/topic (28 pages are currently unreachable from `index.html`: all of `desk/*`, `lab/*`, `stratlab/*` and root `dashboard.html`), one additive nav link in `index.html`, deterministic generator `tools/build_directory.py`, regression test, register `directory.html` in `tools/check_site.py`, PR → merge → Pages verification | **done — PR #130 merged `038475b`, Pages live** | arena/514c9ee7-zencoryx2 | `directory.html` (new), `data/site_directory.json` (new), `tools/build_directory.py` (new), `tests/test_site_directory.py` (new), `index.html` (one additive nav link + one "Read next" link only), `tools/check_site.py` (add directory.html to the checked-pages list only), `COORDINATION.md` (own rows/log) |
 
 Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#99/#90/#73/#72/#31/#26/#7 checked) touches `directory.html`, `tools/build_directory.py`, `tools/check_site.py`, `tests/test_site_directory.py` or `index.html`. Every other file is read-only for this session (`data/**` except the new `data/site_directory.json`, `desk/**`, `lab/**`, `stratlab/**`, `mission/**`, `quant/**`, `origination/**`, `zencoryx/**`, `vercel/**` untouched). Claim committed and pushed on this branch before implementation per the board protocol.
 
 **Claim extension (session `arena/514c9ee7-zencoryx2`, ~16:45 UTC):** wiring the new artifacts into the existing gates needs four one-line registrations that no in-progress row or open PR touches (#99/#90/#73/#72/#31/#26/#7 re-checked): `scripts/validate_site.py` (`directory.html` added to its `PAGES` list), `tools/check_site.py` (`directory.html` added to its `PAGES` list), `scripts/verify_sources.py` (`data/site_directory.json` added to its `INTERNAL_FILES` so the register lists it as an internal index record, not as an unverified data claim), and `.github/workflows/directory.yml` (new: rebuild + drift check + bot commit of `directory.html`/`data/site_directory.json` on main). `data/verification.json`, `data/verification_summary.txt` and `verification.html` are only regenerated with the existing official scripts (`scripts/verify_sources.py`, `tools/build_verification_page.py`) — never hand-edited.
+
+
+### Session log (arena/514c9ee7) — site directory merge + deploy
+
+- 2026-12-18T01:35:42Z — **PR #130 merged** (`038475b`): https://github.com/itchywonton558-del/Zencoryx2/pull/130
+  - Claim + implementation only in claimed scope: `directory.html`, `data/site_directory.json`, `tools/build_directory.py`, `tests/test_site_directory.py`, `.github/workflows/directory.yml`, additive `index.html` nav + Read-next links, one-line registrations in `tools/check_site.py` / `scripts/validate_site.py` / `scripts/verify_sources.py` (`INTERNAL_FILES`), regenerated `data/verification.json` + `verification.html` via official scripts only.
+- 2026-12-18 — **Verification performed:**
+  - `python3 tools/build_directory.py --check` pass (123 published pages, 95 organic-reachable, 28 organic orphans).
+  - `python3 -m unittest tests.test_site_directory` → 12/12 pass.
+  - `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 scripts/validate_site.py` → ALL PASS.
+  - `python3 scripts/verify_sources.py --strict` → critical unverified: none; `data/site_directory.json` = `internal_record`.
+  - GitHub Actions on merge: **Site directory** success, **Source verification register** success, **Validate dashboard…** success, **Deploy static site to GitHub Pages** success, **pages-build-deployment** success, **Verify published Pages** success (run `50202609203` on `038475b`).
+  - Live Pages: https://itchywonton558-del.github.io/Zencoryx2/directory.html serves the generated directory (banner: 28/123 organic gap).
+- 2026-12-18 — **Flagged irregularities (non-blocking, published on directory + review surfaces):**
+  1. **28 pages** remain organically unreachable from `index.html` without the directory bridge (`dashboard.html`, `desk/*`, `lab/*`, `stratlab/*`, `relay/index.html`) — measured, listed in full on `directory.html`.
+  2. `desk/strategy.html` is a meta-refresh redirect → `strategies.html`.
+  3. **57** published pages have no meta description — Description cells left blank (never filled).
+  4. Pre-existing CI failures on `main` (reproduced without this PR): `tests/test_origination.py::test_move_cause_is_unexplained_without_official_artifact` (official final now exists for WAS-BOS) and `mission/tests/test_mission.py` `paper_open` 15≠10 — **Tests and site checks** / **Mission CI** fail identically on clean `origin/main`; not introduced by PR #130.
+  5. Vercel check fails with build-rate-limit (known non-blocking; GitHub Pages deploy is the publish path).
+  6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
+  7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
+
