@@ -1,5 +1,5 @@
 {
- "captured_at_utc": "2026-12-18T14:07:35+00:00",
+ "captured_at_utc": "2026-12-18T18:52:31+00:00",
  "sources": {
   "kalshi_demo_rest": "https://external-api.demo.kalshi.co/trade-api/v2",
   "kalshi_docs": "https://docs.kalshi.com/getting_started/api_environments",
@@ -9,26 +9,26 @@
   "nba_stats_not_reachable_from_actions": "https://www.nba.com/stats"
  },
  "kpis": {
-  "kalshi_markets_open": 1391,
+  "kalshi_markets_open": 1401,
   "kalshi_markets_settled_in_capture": 7597,
   "kalshi_games_tracked": 94,
-  "price_observations": 2177,
+  "price_observations": 2271,
   "jumps_ge_10c": 20,
   "nba_games_today": 12,
   "nba_games_live_now": 0,
   "nba_games_final_in_window": 18,
   "nba_games_upcoming_in_window": 12,
-  "injury_rows": 133,
+  "injury_rows": 141,
   "injury_status_counts": {
-   "Out": 99,
-   "Questionable": 16,
-   "Doubtful": 4,
-   "Available": 3,
-   "Probable": 3,
+   "Out": 108,
+   "Questionable": 14,
+   "Available": 6,
+   "Probable": 2,
+   "Doubtful": 3,
    "NOT YET SUBMITTED": 8
   },
-  "injury_report_revision_et": "2026-12-18T09:00:00 ET",
-  "injury_report_retrieved_at_utc": "2026-12-18T14:07:35+00:00",
+  "injury_report_revision_et": "2026-12-18T13:45:00 ET",
+  "injury_report_retrieved_at_utc": "2026-12-18T18:52:31+00:00",
   "kalshi_api_authenticated": false,
   "demo_orders_placed": 0
  },
@@ -43,11 +43,11 @@
   },
   "official_injury_pdf": {
    "pass": true,
-   "detail": "133 rows parsed from official PDF revisions 2026-12-18T08:45:00 ET vs 2026-12-18T09:00:00 ET; diff status_changes=0"
+   "detail": "141 rows parsed from official PDF revisions 2026-12-18T13:30:00 ET vs 2026-12-18T13:45:00 ET; diff status_changes=0"
   },
   "real_price_history": {
    "pass": true,
-   "detail": "2177 real observations across 94 game events"
+   "detail": "2271 real observations across 94 game events"
   },
   "authenticated_demo_account": {
    "pass": false,
@@ -62,98 +62,98 @@
  "fetch_manifest": [
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:31+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:27+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=settled&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:31+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:27+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=open&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:31+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:27+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBATOTAL&status=settled&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:31+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:27+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=open&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:32+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:27+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBASPREAD&status=settled&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:32+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:27+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=open&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:32+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:27+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNBAPTS&status=settled&with_nested_markets=true&limit=100",
-   "retrieved_at_utc": "2026-12-18T14:07:33+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:28+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
-   "retrieved_at_utc": "2026-12-18T14:07:33+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:28+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216",
-   "retrieved_at_utc": "2026-12-18T14:07:33+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:28+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-   "retrieved_at_utc": "2026-12-18T14:07:33+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:29+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",
-   "retrieved_at_utc": "2026-12-18T14:07:34+00:00",
+   "retrieved_at_utc": "2026-12-18T18:52:30+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
-   "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_08_45AM.pdf",
-   "retrieved_at_utc": "2026-12-18T14:07:35+00:00",
+   "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_30PM.pdf",
+   "retrieved_at_utc": "2026-12-18T18:52:31+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
   },
   {
-   "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_09_00AM.pdf",
-   "retrieved_at_utc": "2026-12-18T14:07:35+00:00",
+   "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_45PM.pdf",
+   "retrieved_at_utc": "2026-12-18T18:52:31+00:00",
    "ok": true,
    "http_status": 200,
    "error": null
