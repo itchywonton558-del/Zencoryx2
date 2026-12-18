@@ -1482,6 +1482,15 @@ This is a narrow independent task, not final integration. Existing sessions' sco
 
 | Task | Status | Owner | Scope |
 |---|---|---|---|
-| Harden origination pick ledger settlement binding and verifiable settlement stamps; add isolated regression tests and report unresolved publication-timing limits | in progress | arena/f314f6a2-zencoryx2 | `src/tamper_ledger.py`, `tests/test_tamper_settlement_integrity.py` (new), `COORDINATION.md` (this entry only) |
+| Harden origination pick ledger settlement binding and verifiable settlement stamps; add isolated regression tests and report unresolved publication-timing limits | needs review | arena/f314f6a2-zencoryx2 | `src/tamper_ledger.py`, `tests/test_tamper_settlement_integrity.py` (new), `COORDINATION.md` (this entry only) |
 
 Read existing coordination and current open PRs; no open PR found editing the scoped ledger module. Do not edit origination engine, main navigation, existing data, or another session's claimed work.
+
+### Ledger integrity hardening — arena/f314f6a2-zencoryx2
+
+- Added official-final-to-pick identity checks, verifiable full settlement stamps including timestamp and period scores, overwrite refusal, sequence checks, copied inputs, and a snapshot hash for independent anchoring. No real game outcomes were changed.
+- Tests: targeted `pytest tests/test_tamper_settlement_integrity.py tests/test_nba_pipeline.py tests/test_integrity_repair.py -q`: 28 passed; site checks: 17 pages, 0 failures; `scripts/validate_site.py` passes (but has a flagged credential-scan exception). Full `pytest tests` had 313 passed, 1 skipped, 2 failed: known origination price-move attribution failure (PR #126), and stale generated site directory (PR #137). Full unittest similarly failed stale directory. Tests temporarily modified two tracked data files; restored to their clean pre-test state.
+- Official references: [NBA schedule](https://www.nba.com/schedule), [NBA box scores](https://www.nba.com/games), [NIST FIPS 180-4 SHA-256](https://csrc.nist.gov/pubs/fips/180-4/upd1/final). These specify source or algorithm, not proof of the live dataset. Fixtures are synthetic.
+- **Integration request (origination owner):** `origination/engine.py` reads `ledger.entries` directly in leaderboard and portfolio without calling `verify_chain`; these consumers should fail closed on failed integrity. `seal_pick` currently accepts a claimed publication timestamp without independently proving pre-tip publication, and the entry point does not itself enforce a tip time. Publish and externally anchor a snapshot hash before tip and after settlement; without an independent anchor an attacker can rewrite history or remove a settlement. Previous settlement records lacking their original timestamp fail the new verifier and need explicit review, not blind migration. The current committed origination ledger was empty at inspection.
+- **Additional strategy review:** the existing origination leaderboard calculates a win-rate z-score against 0.5 irrespective of contract prices and fees, which is not a valid generic test of profitable edge. Do not promote strategies on that statistic; require a pre-specified price- and fee-aware out-of-sample test. This request concerns files outside this session's scope.
+- No PR or merge performed: parallel work remains in progress and checks are not all green.

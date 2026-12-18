@@ -25,6 +25,7 @@ Sources:
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -214,6 +215,9 @@ class TamperEvidentLedger:
             raise ValueError("a sealed pick must carry the official source_url of its market/fixture")
         if not payload.get("published_at_utc"):
             raise ValueError("a sealed pick must carry published_at_utc (pre-tip)")
+        if not self.verify_chain()["ok"]:
+            raise ValueError("ledger integrity check failed; refusing to append")
+        payload = copy.deepcopy(payload)
         prev = self.entries[-1]["record_hash"] if self.entries else self.GENESIS
         record = {
             "seq": len(self.entries) + 1,
@@ -240,39 +244,64 @@ class TamperEvidentLedger:
         entry = next((e for e in self.entries if e["seq"] == seq), None)
         if not entry:
             raise ValueError(f"no ledger entry {seq}")
-        stamp = canonical_hash(
-            {
-                "record_hash": entry["record_hash"],
-                "game_id": verified["game_id"],
-                "away_score": verified["away_score"],
-                "home_score": verified["home_score"],
-                "settled_at_utc": final.get("settled_at_utc")
-                or datetime.now(timezone.utc).isoformat(),
-                "source": verified["source"],
-            }
-        )
-        entry["settlement"] = {
+        if not self.verify_chain()["ok"]:
+            raise verified_data.VerificationError("ledger integrity check failed; refusing settlement")
+        if entry.get("settlement") is not None:
+            raise verified_data.VerificationError("pick is already settled; refusing overwrite")
+        payload = entry["payload"]
+        # The verified final must belong to the sealed pick, not merely any
+        # official game supplied by the caller. Do not infer missing identity.
+        if (payload.get("date") != verified["date"] or
+                payload.get("matchup") != f'{verified["away"]} @ {verified["home"]}' or
+                (payload.get("game_id") is not None and
+                 str(payload["game_id"]) != str(verified["game_id"]))):
+            raise verified_data.VerificationError("verified final does not match sealed pick")
+        settlement = {
+            "date": verified["date"],
             "game_id": verified["game_id"],
             "away": verified["away"],
             "home": verified["home"],
             "away_score": verified["away_score"],
             "home_score": verified["home_score"],
-            "away_periods": verified["away_periods"],
-            "home_periods": verified["home_periods"],
+            "away_periods": copy.deepcopy(verified["away_periods"]),
+            "home_periods": copy.deepcopy(verified["home_periods"]),
             "source": verified["source"],
-            "settlement_stamp_sha256": stamp,
+            "settled_at_utc": final.get("settled_at_utc") or datetime.now(timezone.utc).isoformat(),
         }
-        return entry["settlement"]
+        settlement["settlement_stamp_sha256"] = canonical_hash(
+            {"record_hash": entry["record_hash"], "settlement": settlement}
+        )
+        entry["settlement"] = settlement
+        return copy.deepcopy(settlement)
 
     # -- verification --------------------------------------------------- #
     def verify_chain(self) -> Dict[str, Any]:
+        """Verify pick links and complete settlement stamps, not publication time.
+
+        The head must also be independently anchored to detect a full rewrite or
+        tail truncation. Old settlement stamps lacking their original timestamp
+        cannot be verified and are intentionally rejected rather than migrated.
+        """
         prev = self.GENESIS
-        for e in self.entries:
-            expect = canonical_hash({"payload": e["payload"], "prev_hash": prev})
-            if e["prev_hash"] != prev or e["record_hash"] != expect:
-                return {"ok": False, "broken_at": e["seq"], "count": len(self.entries)}
-            prev = e["record_hash"]
-        return {"ok": True, "count": len(self.entries), "head_hash": prev}
+        for position, e in enumerate(self.entries, 1):
+            try:
+                expect = canonical_hash({"payload": e["payload"], "prev_hash": prev})
+                valid = (e["seq"] == position and e["prev_hash"] == prev and e["record_hash"] == expect)
+                settlement = e.get("settlement")
+                if settlement is not None:
+                    body = {k: v for k, v in settlement.items() if k != "settlement_stamp_sha256"}
+                    valid = valid and bool(body.get("settled_at_utc")) and (
+                        settlement.get("settlement_stamp_sha256") == canonical_hash(
+                            {"record_hash": e["record_hash"], "settlement": body}
+                        )
+                    )
+                if not valid:
+                    return {"ok": False, "broken_at": position, "count": len(self.entries)}
+                prev = e["record_hash"]
+            except (AttributeError, KeyError, TypeError, ValueError):
+                return {"ok": False, "broken_at": position, "count": len(self.entries)}
+        return {"ok": True, "count": len(self.entries), "head_hash": prev,
+                "snapshot_hash": canonical_hash(self.entries)}
 
     def settled(self) -> List[Dict[str, Any]]:
         return [e for e in self.entries if e.get("settlement")]
@@ -284,7 +313,7 @@ class TamperEvidentLedger:
             "count": len(self.entries),
             "settled_count": len(self.settled()),
             "entries": self.entries,
-            "note": "Published before tip-off. Settlement only against nbaref verified finals.",
+            "note": "Hash integrity alone cannot prove pre-tip publication or prevent full-history rewriting; independently anchor the snapshot hash, including after settlement. Settlement requires matching nbaref verified finals.",
         }
 
     # -- io ------------------------------------------------------------- #
