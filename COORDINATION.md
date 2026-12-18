@@ -1475,3 +1475,11 @@ Independent additive scope; other sessions retain ownership of shared dashboards
 - Verification: `python3 -m unittest robustness.test_evaluate -v` (6 passing); `git diff --check` clean. No actual data, credentials or orders used. Screening remains blocked pending independent provenance/holdout verification. Numeric sample gates are explicit policy, not proof of statistical power. Paired binary correlation and cost-free joint price are descriptive, not a validated parlay price.
 - Sources reviewed: [Kalshi fee rounding](https://docs.kalshi.com/getting_started/fee_rounding), [Kalshi order documentation](https://docs.kalshi.com/api-reference/orders/create-order-v2), [NIST bootstrap uncertainty publication](https://www.nist.gov/publications/uncertainty-intervals-polarized-beam-scattering-asymmetry-statistics), [NBA Stats FAQ](https://stats.nba.com/help/faq). No row-by-row verification of existing datasets was performed.
 - **Needs review:** GitHub secret listing returned HTTP 403. The existing `kalshi-sync.yml` uses `KALSHI_API_KEY_ID`, not requested `KALSHI_KEY_ID`, and contains a documented credential-file fallback. Workflow success alone does not establish authenticated access. Separate open work is addressing read-only authentication/security; request integration owner verify and remove unsafe fallback without exposing credential values. This session did not run an authenticated check or place trades. The latest checked main `tests.yml` runs failed; Pages API reported built but that is not proof of a successful deploy of these changes. No PR or merge was attempted: final integration, full verification and passing build conditions are not established.
+
+## CLAIM — arena/b05a306e-zencoryx2 follow-up (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Independent audit of existing price-time candlestick research: missing periods, close/bid ambiguity and midpoint fill assumptions, reproducible report and regression tests | in progress | arena/b05a306e-zencoryx2 | `robustness/**`, `COORDINATION.md` (own claim and log only) |
+
+Read-only review of `stratlab_src/**` and `stratlab/data/**`; any requested changes to those owned files will be logged for the integration owner, not made here.
