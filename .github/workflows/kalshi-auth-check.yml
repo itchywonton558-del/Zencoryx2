@@ -1,0 +1,25 @@
+name: Kalshi DEMO read-only authentication check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  authenticate-read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install runtime dependencies
+        run: pip install requests cryptography
+      - name: Check authenticated account read
+        run: python tools/kalshi_auth_check.py
