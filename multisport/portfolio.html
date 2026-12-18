@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper portfolio — Multi-Sport Lab</title>
+<meta name="description" content="Automated paper and simulated trades on the Kalshi demo account, with hash-chained ledger and fee-inclusive performance.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>💼 Paper portfolio (Kalshi demo)</h1>
+  <p>Automated simulated fills at ask + fees · signed demo orders only via Actions with secrets · hash-chained ledger</p>
+  <p><a href="index.html">← Overview</a> · <a href="../mission/">Mission portfolio</a> · <a href="../origination/portfolio.html">Origination portfolio</a></p>
+</header>
+<nav class="sections" aria-label="Sections">
+  <a href="index.html">Overview</a><a href="live.html">Live time-price</a><a href="props.html">Player props 9/10</a><a href="hypothesis.html">Hypotheses &amp; gates</a><a href="portfolio.html">Paper portfolio</a><a href="review.html">Flagged for review</a>
+</nav>
+<main>
+  <p id="load-error" class="warnbox" hidden>Could not load <span class="mono">data/dashboard.json</span>.</p>
+  <p class="small" id="meta-line"></p>
+  <section>
+    <h2>How trading works here</h2>
+    <ol>
+      <li><b>Paper fills</b> simulate at the quoted ask plus the Kalshi taker fee (<span class="mono">ceil(0.07·C·P·(1−P))</span>). No order is sent. Caps: ≤10 contracts, ≤$10 notional.</li>
+      <li><b>Signed demo orders</b> are attempted only from GitHub Actions with <span class="mono">KALSHI_KEY_ID</span> / <span class="mono">KALSHI_PRIVATE_KEY</span> secrets on explicit dispatch — at most one capped order per run. The browser can never place an order.</li>
+      <li><b>Settlement</b> is from official finals only (<span class="mono">nbaref/data/results.json</span> verified finals). Demo settlement is never trusted as ground truth.</li>
+      <li><b>Ledger</b> is append-only and hash-chained (<span class="mono">multisport/data/paper_ledger.jsonl</span>). Verify with <span class="mono">python3 -m engine.paper</span> logic in tests.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Current state</h2>
+    <p>No paper fills have been appended yet in this lab — the ledger starts empty by design (no invented trades). The scheduled workflow (<span class="mono">multisport.yml</span>) evaluates frozen signals each run and appends fills only when a signal passes every gate. Check <span class="mono">multisport/data/paper_ledger.jsonl</span> for the live ledger.</p>
+    <div class="warnbox"><b>Demo account:</b> run the read-only auth check (<span class="mono">kalshi-auth-check.yml</span>) to verify the demo key without placing orders. Report shows only whether authentication succeeded — never the key.</div>
+  </section>
+</main>
+<footer>Paper research only · Demo ≠ production · Fees included</footer>
+<script src="app.js"></script>
+</body>
+</html>

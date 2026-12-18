@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypotheses &amp; gates — Multi-Sport Lab</title>
+<meta name="description" content="Pre-registered strategy hypotheses, frozen before any bet, with validation gates and robustness critique.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🧪 Hypotheses &amp; validation gates</h1>
+  <p>Frozen pre-registrations (SHA-256 before first bet) · forward paper trading only · nothing publishable until every gate passes</p>
+  <p><a href="index.html">← Overview</a> · <a href="../origination/leaderboard.html">Origination leaderboard</a></p>
+</header>
+<nav class="sections" aria-label="Sections">
+  <a href="index.html">Overview</a><a href="live.html">Live time-price</a><a href="props.html">Player props 9/10</a><a href="hypothesis.html">Hypotheses &amp; gates</a><a href="portfolio.html">Paper portfolio</a><a href="review.html">Flagged for review</a>
+</nav>
+<main>
+  <p id="load-error" class="warnbox" hidden>Could not load <span class="mono">data/dashboard.json</span>.</p>
+  <p class="small" id="meta-line"></p>
+  <section>
+    <h2>Pre-registered hypotheses</h2>
+    <div class="scroll"><table id="hyp-table"><thead><tr><th>ID</th><th>Title</th><th>Frozen hash</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    <p class="small">Full specs (signal, thresholds, universe, settlement rule, falsification) are in <span class="mono">multisport/data/hypothesis.json</span> and <span class="mono">multisport/engine/hypothesis.py</span>. Hashes are computed from the frozen spec — never literals.</p>
+  </section>
+  <section>
+    <h2>Validation gates (all must pass)</h2>
+    <div class="scroll"><table><thead><tr><th>Gate</th><th>Rule</th><th>Why</th></tr></thead><tbody>
+      <tr><td>Preregistration frozen</td><td>SHA-256 of spec verified before first bet</td><td>No goalpost-moving</td></tr>
+      <tr><td>Sample size</td><td>≥ 30 settled trades</td><td>Small n cannot separate skill from luck</td></tr>
+      <tr><td>Positive net</td><td>Net PnL &gt; 0 after Kalshi taker fees</td><td>Fees are real</td></tr>
+      <tr><td>Statistical signal</td><td>|z| ≥ 2.0 on net PnL</td><td>Noise band discipline</td></tr>
+      <tr><td>Luck band</td><td>No team outside |z| ≤ 2 noise band</td><td>Refuse luck-leaning strategies</td></tr>
+      <tr><td>Multiple testing</td><td>Benjamini–Hochberg across all hypotheses</td><td>5 hypotheses → one looks good by chance</td></tr>
+    </tbody></table></div>
+  </section>
+  <section>
+    <h2>Robustness critique (always published)</h2>
+    <ul>
+      <li><b>Multiple testing:</b> with 5 hypotheses, the chance one appears profitable by luck is high. BH correction is required before any publish claim.</li>
+      <li><b>Luck band:</b> a strategy leaning on a team outside the noise band is refused — skill must be separated from luck.</li>
+      <li><b>Sample size:</b> n &lt; 30 cannot distinguish skill from noise at z ≥ 2.</li>
+      <li><b>Demo ≠ production:</b> demo liquidity is ~84× thinner (see <a href="../evidence/">Evidence</a>), so demo fills overstate production edge.</li>
+      <li><b>In-sample never promotes:</b> only forward paper trading counts.</li>
+    </ul>
+  </section>
+</main>
+<footer>Paper research only · No strategy is claimed profitable</footer>
+<script src="app.js"></script>
+</body>
+</html>
