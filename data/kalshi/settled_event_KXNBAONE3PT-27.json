@@ -3,8 +3,8 @@
   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27",
   "method": "GET",
   "status": 200,
-  "retrieved_at": "2026-12-18T00:31:21Z",
-  "elapsed_ms": 57,
+  "retrieved_at": "2026-12-18T01:31:11Z",
+  "elapsed_ms": 19,
   "response_sha256": "292a476b285967c8d0c37d1beb1b38d3196a4eb21e7ffb219c021b86d742246b",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
  },
@@ -626,7 +626,7 @@
     "market_type": "binary",
     "no_ask_dollars": "0.9900",
     "no_bid_dollars": "0.0000",
-    "no_sub_title": "Moussa Diabaté",
+    "no_sub_title": "Moussa Diabat\u00e9",
     "notional_value_dollars": "1.0000",
     "open_interest_fp": "0.00",
     "open_time": "2026-11-30T17:34:30Z",
@@ -642,14 +642,14 @@
      }
     ],
     "result": "",
-    "rules_primary": "If Moussa Diabaté makes at least 1 three-pointer in the 2026-27 Pro Basketball regular season, then the market resolves to Yes.",
+    "rules_primary": "If Moussa Diabat\u00e9 makes at least 1 three-pointer in the 2026-27 Pro Basketball regular season, then the market resolves to Yes.",
     "rules_secondary": "Only a made three-pointer in regular season games count. Preseason, playoffs (including the Play-In Tournament), the All-Star Game, and the NBA Cup Championship game are excluded. NBA Cup games before the Championship game are part of the regular season and do count.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
     "settlement_bounds_type": "default",
     "settlement_timer_seconds": 300,
     "status": "active",
     "strike_type": "greater",
     "ticker": "KXNBAONE3PT-27-MDIABATE14",
-    "title": "Moussa Diabaté to make at least 1 three-pointer",
+    "title": "Moussa Diabat\u00e9 to make at least 1 three-pointer",
     "updated_time": "2026-11-30T17:34:30.744821Z",
     "volume_24h_fp": "0.00",
     "volume_fp": "0.00",
@@ -657,7 +657,7 @@
     "yes_ask_size_fp": "0.00",
     "yes_bid_dollars": "0.0100",
     "yes_bid_size_fp": "4.00",
-    "yes_sub_title": "Moussa Diabaté"
+    "yes_sub_title": "Moussa Diabat\u00e9"
    },
    {
     "can_close_early": true,
@@ -711,33 +711,5 @@
     "yes_sub_title": "Ivica Zubac"
    }
   ]
- },
- "merge_provenance": [
-  {
-   "ref": "main-at-rebase",
-   "retrieved_at": "2026-12-16T17:08:25Z",
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27",
-   "method": "GET",
-   "status": 200,
-   "response_sha256": "292a476b285967c8d0c37d1beb1b38d3196a4eb21e7ffb219c021b86d742246b"
-  },
-  {
-   "ref": "incoming-46fd037",
-   "retrieved_at": "2026-12-16T16:36:08Z",
-   "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAONE3PT-27",
-   "method": "GET",
-   "status": 200,
-   "response_sha256": "292a476b285967c8d0c37d1beb1b38d3196a4eb21e7ffb219c021b86d742246b"
-  }
- ],
- "source_snapshots": [
-  {
-   "ref": "main-at-rebase",
-   "retrieved_at": "2026-12-16T17:08:25Z"
-  },
-  {
-   "ref": "incoming-46fd037",
-   "retrieved_at": "2026-12-16T16:36:08Z"
-  }
- ]
+ }
 }
