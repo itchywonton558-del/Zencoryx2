@@ -103,6 +103,13 @@
               <td>Schedules stay registered; manual dispatch is the verified path until the first cron fires (check after merge).</td>
               <td><a class="src-link" href="https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule" target="_blank" rel="noopener">workflow schedule ↗</a></td>
             </tr>
+            <tr class="row-flagged" id="f49">
+              <td><b>F-49</b> — Pages publish path is the legacy branch builder, and it is erroring</td>
+              <td>High (site delivery)</td>
+              <td><code>GET /repos/itchywonton558-del/Zencoryx2/pages</code> on 2026-12-18T23:52Z returned <code>build_type: legacy</code>, <code>source: main:/</code>, <code>status: errored</code>. The three most recent <code>main</code> pushes each created a <code>pages/builds</code> row with <code>error.message = "Page build failed."</code> (commits <code>f161bcd</code>, <code>9a2f0cc</code>, <code>4d093e1</code>), while the build for <code>296af07</code> at 23:41Z was <code>built</code>. The generic message carries no Jekyll log, so the failing input is <b>not identified</b> — this row states the observed API facts only.</td>
+              <td>Mitigation committed: repo-root <code>.nojekyll</code> makes the legacy builder copy the tree verbatim instead of rendering it. Switching the repo to the existing <b>Deploy static site to GitHub Pages</b> Actions workflow (already in <code>.github/workflows/pages.yml</code>) is the durable fix, but <code>PUT /repos/.../pages</code> from this session's token returns <b>403 Resource not accessible by integration</b> — <b>operator action required</b>: Settings → Pages → Source = GitHub Actions. Until then, treat the published site as stale and check <code>/pages/builds</code> after each merge.</td>
+              <td><a class="src-link" href="https://docs.github.com/en/rest/pages/pages#get-a-github-pages-site" target="_blank" rel="noopener">Pages REST API ↗</a> · <a class="src-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">publishing source ↗</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
