@@ -208,6 +208,41 @@
               <td>Fixed in PR #6 and enforced across all 8 pages by <code>scripts/validate_site.py</code></td>
               <td><a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/pull/2" target="_blank" rel="noopener">PR #2 ↗</a></td>
             </tr>
+            <tr class="row-flagged" id="f43">
+              <td>F-43 — Injury archive stuck on the 01:30 AM ET revision (fixed)</td>
+              <td><span class="badge badge-warn">Fixed in code; data refreshes next run</span></td>
+              <td>The capture sorted filename time tokens lexicographically, so <code>12_45AM</code> outranked <code>11_00AM</code>, and it fell back silently to a fixed 01:30 AM PDF. Live fetch of the official index on 2026-12-16 listed revisions through <code>11_00 AM ET</code> (Curry, Stephen — Questionable, absent from the archived 01:30 report).</td>
+              <td><code>pipeline/live_capture.py</code> now sorts chronologically (<code>revision_minutes</code>), tries <code>www.nba.com/players/injury-report</code> as an index fallback, and records <code>fallback_revision_used</code> + <code>index_attempts</code> in metadata so a fallback can never look like a fresh latest. Regression tests in <code>tests/test_injury_index.py</code>.</td>
+              <td><a class="src-link" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">Injury index ↗</a> · <a class="src-link" href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_11_00AM.pdf" target="_blank" rel="noopener">11:00 AM PDF ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f44">
+              <td>F-44 — <code>nba_sync</code> injury-link regex matched 0 links (fixed)</td>
+              <td><span class="badge badge-warn">Fixed in code</span></td>
+              <td>The pattern <code>Injury-Report_[0-9-]+_[0-9]+[AP]M</code> expects <code>_HHMMAM</code>; official filenames are <code>Injury-Report_2026-12-16_11_00AM.pdf</code>. Against the saved official index page the old regex found 0 links (the gate reported "0 PDF link(s)") while the real page carries 26.</td>
+              <td>Regex accepts the current <code>YYYY-MM-DD_HH_MM[AP]M</code> shape (legacy shape kept) and links sort chronologically via <code>_injury_link_sort_key</code>; page falls back to <code>www.nba.com/players/injury-report</code> when the short URL has no links. Tests in <code>tests/test_injury_index.py</code>.</td>
+              <td><a class="src-link" href="https://www.nba.com/players/injury-report" target="_blank" rel="noopener">Injury index ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/tools/nba_sync.py" target="_blank" rel="noopener">nba_sync.py ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f45">
+              <td>F-45 — Demo relay endpoint unreachable and URL differs from the documented one</td>
+              <td><span class="badge badge-warn">Flagged for Review</span></td>
+              <td>Every <code>zencoryx2-demo-relay</code> deployment is in ERROR (<code>vercel.json</code> was fixed only after those builds). Even the READY previews sit behind Vercel Deployment Protection (<code>ssoProtection: all_except_custom_domains</code>), so an anonymous browser gets a Vercel login page, and the site text points at <code>zencoryx2-demo-relay.vercel.app</code> while the project's production alias is <code>zencoryx2-demo-relay-vercx.vercel.app</code>. A fresh production deploy was attempted from this session and was refused by Vercel's free-tier cap (HTTP 402, &gt;100 deployments/day).</td>
+              <td>GitHub Pages remains canonical; the relay banner is informational only and nothing on the site depends on it. Fix path: wait for the daily deployment quota to reset, deploy <code>main</code>, disable Deployment Protection for the production alias (or add a custom domain), then correct the banner URL.</td>
+              <td><a class="src-link" href="https://vercel.com/docs/deployment-protection" target="_blank" rel="noopener">Vercel Deployment Protection ↗</a> · <a class="src-link" href="https://vercel.com/docs/errors/deployments-free-per-day" target="_blank" rel="noopener">Deployments limit ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f46">
+              <td>F-46 — Seven Dec 14 slate rows use CBS ids/sources instead of official NBA ids</td>
+              <td><span class="badge badge-warn">Flagged for Review</span></td>
+              <td><code>data/schedule_rolling_slate.json</code> lists TOR@CHA, BKN@DET, MIA@CHI, MIL@DAL, GSW@MEM, NYK@HOU, ATL@PHX with synthetic ids (<code>cbss-20261214-…</code>) and <code>cbssports.com</code> source links. Official NBA ids for the same seven games exist in the repo's own <code>nbaref/data/schedule.json</code> (<code>0022600355/56/59/60/61/62/63</code>) and resolve on nba.com/game pages.</td>
+              <td>Left unchanged (shared root data file; a same-day repair needs re-verification of all seven official pages). Reported here; the schedule rows are not used for scoring or settlement.</td>
+              <td><a class="src-link" href="https://www.nba.com/game/tor-vs-cha-0022600355" target="_blank" rel="noopener">NBA 0022600355 ↗</a> · <a class="src-link" href="https://www.nba.com/game/bkn-vs-det-0022600356" target="_blank" rel="noopener">NBA 0022600356 ↗</a> · <a class="src-link" href="https://www.nba.com/game/atl-vs-phx-0022600363" target="_blank" rel="noopener">NBA 0022600363 ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f47">
+              <td>F-47 — Five different secret names referenced for one Kalshi demo credential pair</td>
+              <td><span class="badge badge-warn">Flagged for Review</span></td>
+              <td>Workflows read <code>KALSHI_API_KEY_ID</code>/<code>KALSHI_PRIVATE_KEY</code> (desk/kalshi-sync/paper-trade), <code>KALSHI_DEMO_KEY_ID</code>/<code>KALSHI_PRIVATE_KEY</code> (mission-refresh), <code>KALSHI_DEMO_PRIVATE_KEY_PEM</code> (data-refresh), <code>KALSHI_PRIVATE_KEY_PEM</code> (refresh). An operator setting one pair only enables the workflows that read it.</td>
+              <td>Nothing changed in the workflows here (credential-handling files are owned by other active sessions). Recorded so the operator sets one canonical pair and the workflow mapping is normalised.</td>
+              <td><a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a> · <a class="src-link" href="https://github.com/itchywonton558-del/Zencoryx2/tree/main/.github/workflows" target="_blank" rel="noopener">Workflows ↗</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
