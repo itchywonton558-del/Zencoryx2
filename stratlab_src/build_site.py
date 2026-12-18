@@ -84,14 +84,48 @@ def pill(status: str) -> str:
     return f'<span class="pill p-{esc(status)}">{esc(status)}</span>'
 
 
+def _headline(report: dict) -> str:
+    """Executive summary generated from the gated results (no hand-written numbers)."""
+    r = report["results"]
+    z3 = r.get("H-Z3", {})
+    z1 = r.get("H-Z1", {})
+    z2 = r.get("H-Z2", {})
+    z4 = r.get("H-Z4", {})
+    z5 = r.get("H-Z5", {})
+    items = []
+    if z3.get("n"):
+        items.append(
+            f"The closing line is far more accurate than the first print "
+            f"(Brier {z3.get('brier_final')} vs {z3.get('brier_t0')}, n={z3.get('n')}). "
+            f"Betting at the open is not supported by this data.")
+    items.append(
+        f"Favourite–longshot at the first print (H-Z1): {z1.get('critique', {}).get('status')} "
+        f"(n={z1.get('stats', {}).get('n')}).")
+    if z2.get("n"):
+        p = z2.get("paper_stats") or {}
+        items.append(
+            f"Sharp moves (≥ $0.10) continuation sign test z={z2.get('z')} "
+            f"(n={z2.get('n')}), but the fee-inclusive follow-the-move paper trade nets "
+            f"{p.get('net_roi')} per contract — the sign edge is not tradable after fees.")
+    items.append(
+        f"First-print calibration across price buckets (H-Z4): "
+        f"{z4.get('critique', {}).get('status')} (no bucket survives the Bonferroni threshold).")
+    items.append(
+        f"Forward-only first-print underdog (H-Z5): {z5.get('critique', {}).get('status')} "
+        f"(n={z5.get('stats', {}).get('n')}, out-of-sample ROI {z5.get('stats', {}).get('oos_roi')}).")
+    return '<div class="card"><h2>What the data says</h2><ul>' + "".join(
+        f"<li>{esc(x)}</li>" for x in items) + "</ul></div>"
+
+
 def render_index(report: dict, data: dict) -> str:
     r = report["results"]
     z1, z2, z3 = r["H-Z1"], r["H-Z2"], r["H-Z3"]
-    prov = report.get("provenance", {})
-    cs = prov.get("collect_summary.json", {}) or {}
-    summary = cs.get("summary", {}) if isinstance(cs, dict) else {}
+    z4, z5 = r.get("H-Z4", {}), r.get("H-Z5", {})
+    n_hyp = len([k for k in ("H-Z1", "H-Z2", "H-Z3", "H-Z4", "H-Z5") if k in r])
+    summary = report.get("capture_summary") or {}
+    n_markets = len(data.get("markets", []))
     kpis = [
-        (summary.get("events_sampled", len(data.get("markets", []))), "events sampled"),
+        (summary.get("events_sampled", n_markets // 2 or n_markets), "events sampled"),
         (summary.get("hourly_markets", len(data.get("hourly", {}))), "hourly series"),
         (summary.get("minute_markets", len(data.get("minute", {}))), "1-minute series"),
         (z1["stats"]["n"], "H-Z1 paper trades"),
@@ -103,11 +137,13 @@ def render_index(report: dict, data: dict) -> str:
     body = f"""
 <div class="banner"><strong>DEMO / SIMULATED.</strong> {esc(report['mode'])}. Data captured from the
 Kalshi demo public REST API on a GitHub Actions runner. Nothing here is a real order or financial advice.</div>
+{_headline(report)}
 <div class="card"><h2>Hypothesis verdicts</h2>
 <table><thead><tr><th>ID</th><th>Hypothesis</th><th>Verdict</th></tr></thead><tbody>
 {''.join(f"<tr><td><code>{hid}</code></td><td>{esc(obj['hypothesis']['title'])}</td>"
          f"<td>{pill(obj['critique']['status'])}</td></tr>"
-         for hid, obj in (('H-Z1', z1), ('H-Z2', z2), ('H-Z3', z3)))}
+         for hid, obj in (('H-Z1', z1), ('H-Z2', z2), ('H-Z3', z3),
+                          ('H-Z4', z4), ('H-Z5', z5)) if hid in r)}
 </tbody></table>
 <p class="muted">Full statistics, gates and the robustness critique are on
 <a href="results.html">Results &amp; critique</a>. Every published number is gated; a hypothesis is
@@ -203,7 +239,9 @@ CHART_JS = r"""
 def render_results(report: dict) -> str:
     r = report["results"]
     out = []
-    for hid in ("H-Z1", "H-Z2", "H-Z3"):
+    for hid in ("H-Z1", "H-Z2", "H-Z3", "H-Z4", "H-Z5"):
+        if hid not in r:
+            continue
         obj = r[hid]
         h = obj["hypothesis"]
         out.append(f'<div class="card"><h2><code>{hid}</code> — {esc(h["title"])}</h2>')
@@ -241,6 +279,7 @@ def _result_table(hid: str, obj: dict) -> str:
 <tr><td>bootstrap 95% CI of net ROI</td><td>{s['boot']}</td><td>{c['boot']}</td></tr>
 </tbody></table>"""
     if hid == "H-Z2":
+        p = obj.get("paper_stats") or {}
         return f"""<table><tbody>
 <tr><td>sharp-move events</td><td>{obj['n']}</td></tr>
 <tr><td>continuation hits</td><td>{obj['hits']}</td></tr>
@@ -249,6 +288,32 @@ def _result_table(hid: str, obj: dict) -> str:
 <tr><td>binomial z vs 50%</td><td>{obj['z']}</td></tr>
 <tr><td>pearson(move, forward)</td><td>{obj['corr']}</td></tr>
 <tr><td>markets with rate &gt; 0.5</td><td>{sum(1 for e in obj['events'] if e['rate'] > 0.5)} of {len(obj['events'])}</td></tr>
+<tr><td>paper follow-the-move trades</td><td>{p.get('n')}</td></tr>
+<tr><td>paper net ROI/contract (after both fees)</td><td>{p.get('net_roi')}</td></tr>
+<tr><td>paper bootstrap 95% CI</td><td>{p.get('boot')}</td></tr>
+<tr><td>paper out-of-sample ROI/contract</td><td>{p.get('oos_roi')} (n={p.get('n_oos')})</td></tr>
+</tbody></table>"""
+    if hid == "H-Z4":
+        rows = ""
+        for b in obj["buckets"]:
+            rows += (f"<tr><td>[{b['lo']:.1f}, {b['hi']:.1f})</td><td>{b['n']}</td>"
+                     f"<td>{b['implied']}</td><td>{b['empirical']}</td>"
+                     f"<td>{b['z']}</td><td>{'YES' if b['survives'] else 'no'}</td></tr>")
+        return f"""<table><thead><tr><th>T0 mid bucket</th><th>n</th><th>mean implied</th>
+<th>empirical</th><th>z</th><th>survives Bonferroni (|z|&ge;{obj['zcrit']})</th></tr></thead>
+<tbody>{rows}</tbody></table>"""
+    if hid == "H-Z5":
+        s = obj["stats"]
+        return f"""<table><tbody>
+<tr><td>n</td><td>{s['n']}</td></tr>
+<tr><td>implied probability (mean)</td><td>{s['implied']}</td></tr>
+<tr><td>win rate</td><td>{s['win_rate']}</td></tr>
+<tr><td>95% CI (Wilson)</td><td>{s['ci']}</td></tr>
+<tr><td>net ROI/contract (after fees)</td><td>{s['net_roi']}</td></tr>
+<tr><td>binomial z</td><td>{s['z']}</td></tr>
+<tr><td>out-of-sample ROI/contract</td><td>{s['oos_roi']} (n={s['n_oos']})</td></tr>
+<tr><td>luck z</td><td>{s['luck']}</td></tr>
+<tr><td>bootstrap 95% CI of net ROI</td><td>{s['boot']}</td></tr>
 </tbody></table>"""
     return f"""<table><tbody>
 <tr><td>markets</td><td>{obj['n']}</td></tr>

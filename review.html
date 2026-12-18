@@ -14,7 +14,7 @@
         <a href="index.html">Overview</a>
         <a href="projection.html" class="nav-proj">Projection Surface</a>
         <a href="bet.html" class="nav-bet">Bet Surface (Gated)</a>
-        <a href="kalshi.html">Kalshi Demo</a>
+        <a href="kalshi.html">Kalshi Demo</a><a href="charts.html">Live Charts</a>
         <a href="injuries.html">Injuries &amp; Logs</a>
         <a href="strategy.html">Strategy Lab</a><a href="leaderboard.html">Leaderboard</a>
         <a href="data.html">Data &amp; Arenas</a>
@@ -23,7 +23,7 @@
         <a href="origination/index.html">Origination Desk</a>
         <a href="verification.html">Verified Data</a><a href="review.html">Flagged &amp; Review</a>
         <a href="audit.html">Official-Source Audit</a>
-      </nav>
+      <a href="register.html">Register</a><a href="connections.html">Connections</a></nav>
     </div>
   </header>
 
@@ -46,10 +46,67 @@
     <section class="panel" id="security" style="border-left:5px solid var(--danger)">
       <h2>Immediate Security Action — Compromised Demo Credential</h2>
       <p>
-        The Kalshi demo key pair was pasted in the request and its private-key material was committed to public Git history (commit <code>04f1195</code>; historical Git objects remain exposed). Prior session records report an authenticated demo-balance request using it. The current working tree contains only a blank credential template, and current workflows no longer load it. Treat the original key pair as <strong>compromised</strong>; this session cannot revoke it at Kalshi. Rotate/revoke in Kalshi Demo Account Settings. The current GitHub integration returns HTTP 403 when listing Actions secrets, so replacement-secret presence is unknown. Until both rotated credentials are configured as Actions secrets, authenticated portfolio reads and demo orders remain unavailable. Current sync/trade workflows read secrets only, pin to the demo host, and fail closed without them.
-        <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API key guidance ↗</a> ·
-        <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a>
+        Kalshi demo API key ID <code>6a77cab2-a10a-41ff-a364-14c9a32fee8d</code> and its Ed25519 private key were pasted in the user prompt.
+        Treat that key pair as <strong>permanently compromised</strong>. Corrected history (session arena/7d5520b3): the key
+        <em>was</em> committed to this public repo (commit <code>04f1195</code>), later blanked from the working tree (PR #62), and has now been
+        <strong>re-instated in <code>config/kalshi_demo_credentials.env</code></strong> at the operator's explicit direction (fully automated demo
+        trading with no manual input; GitHub Actions secrets are 403-blocked for this integration). The key is already permanently exposed via
+        git history, so the working-tree copy adds no new exposure — but the account is takeover-able until rotation.
+        <strong>Manual action: revoke and rotate the key in Kalshi Demo Account Settings</strong>, store the replacement as the repo secret
+        <code>KALSHI_PRIVATE_KEY</code>, then delete <code>config/kalshi_demo_credentials.env</code> and its
+        <code>scripts/validate_site.py</code> allowlist entry. No production credentials ever belong in this repo.
+                <a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API key guidance ↗</a> ·
+                <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">GitHub Actions secrets ↗</a>
       </p>
+    </section>
+
+    <section class="panel">
+      <h2>Session arena/7d5520b3 findings (2026-12-16) — Flagged for Review</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Severity</th><th>Observed Fact</th><th>Resolution / Status</th><th>Official Source</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-flagged" id="f30">
+              <td><b>F-30</b> — Demo key re-instated for automation</td>
+              <td>High (demo funds only)</td>
+              <td>Operator mandated automated demo trades; <code>gh secret set</code> returns HTTP 403 for this integration (re-verified). Key restored to the tracked env file with rotation notice; already exposed in public git history.</td>
+              <td>Automated demo trading enabled end-to-end. Rotation remains required (see security panel).</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API keys ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f31">
+              <td><b>F-31</b> — Legacy order endpoint removed</td>
+              <td>High (blocked all trading)</td>
+              <td><code>POST /portfolio/orders</code> returns <b>410 Gone</b> on the demo exchange; the V2 shape <code>POST /portfolio/events/orders</code> (side bid=buy YES / ask=sell YES, fixed-point strings) is the only working write path (verified by desk engine notes + create-order-v2 docs).</td>
+              <td><code>kalshi/client.py</code> migrated to the V2 endpoint with a side-mapping unit test (buy NO @ p ≡ sell YES @ 1−p). **Order path VERIFIED LIVE**: real 1-contract demo order placed and cancelled — HTTP 201, order <code>01a27fba-8d30-77bc-9bff-500e6063e659</code> (2026-12-16T16:41:02Z, <code>data/paper/self_test.json</code>). Signing fix included: the message is timestamp+method+path <em>without</em> the body (body-inclusive variant → 401 INCORRECT_API_KEY_SIGNATURE on POST).</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/api-reference/orders/create-order-v2" target="_blank" rel="noopener">create-order-v2 ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f32">
+              <td><b>F-32</b> — Demo API rate limit</td>
+              <td>Medium</td>
+              <td><code>GET /portfolio/balance</code> returned HTTP 429 <code>too_many_requests</code> during a burst of workflow dispatches (2026-12-16T16:27Z); other account routes returned 200 in the same run.</td>
+              <td>Recorded honestly in <code>data/paper/live_account.json</code> errors; scheduled 30-min cadence is well inside limits — dispatch bursts are the trigger.</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API docs ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f33">
+              <td><b>F-33</b> — Game markets hidden by pagination cap</td>
+              <td>High (silently empty trading universe)</td>
+              <td><code>GET /events?status=open</code> stops at 4,000 events (max_pages); tonight's KXNBAGAME events sort past the cap, so the snapshot contained <b>zero</b> game markets even though 62 were open (series-scoped fetch proved it).</td>
+              <td><code>tools/kalshi_sync.py</code> now fetches KXNBAGAME/SPREAD/TOTAL series-scoped and pins the game universe first in the snapshot.</td>
+              <td><a class="src-link" href="https://docs.kalshi.com/api-reference/market/get-markets" target="_blank" rel="noopener">get-markets ↗</a></td>
+            </tr>
+            <tr class="row-flagged" id="f34">
+              <td><b>F-34</b> — GitHub cron unverified repo-wide</td>
+              <td>Medium (automation timing)</td>
+              <td>Actions API <code>event=schedule</code> run count is still 0 across all sessions' workflows; observed runs are dispatch/push-triggered.</td>
+              <td>Schedules stay registered; manual dispatch is the verified path until the first cron fires (check after merge).</td>
+              <td><a class="src-link" href="https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule" target="_blank" rel="noopener">workflow schedule ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Full limitations log (connected tools, platform, API quirks, model limits): <a href="docs/LIMITATIONS.md">docs/LIMITATIONS.md</a>.</p>
     </section>
 
     <section class="panel">

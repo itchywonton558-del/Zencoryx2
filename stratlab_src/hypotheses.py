@@ -81,6 +81,64 @@ _HYPOTHESES = [
         ],
     },
     {
+        "id": "H-Z4",
+        "title": "First-print calibration across the price distribution (multiple-bucket test)",
+        "statement": (
+            "The first hourly close (T0) is calibrated: within each price bucket the "
+            "empirical settlement frequency equals the mean T0 price. Any bucket-level "
+            "deviation is noise. The classic favourite-longshot bias would show the "
+            "lowest bucket's empirical rate BELOW its implied price."
+        ),
+        "signal": (
+            "Bucket T0 mid into [0,0.2) [0.2,0.3) [0.3,0.4) [0.4,0.6) [0.6,0.7) "
+            "[0.7,0.8) [0.8,1.0]; per bucket compute mean implied, empirical rate and "
+            "z = (empirical - implied) / sqrt(implied*(1-implied)/n)."
+        ),
+        "thresholds": {"buckets": [[0.0, 0.2], [0.2, 0.3], [0.3, 0.4], [0.4, 0.6],
+                                   [0.6, 0.7], [0.7, 0.8], [0.8, 1.0]],
+                       "alpha": 0.05, "bonferroni_m": 7, "min_bucket_n": 8},
+        "universe": UNIVERSE,
+        "settlement_rule": SETTLE,
+        "fees": "none (calibration comparison)",
+        "why_it_might_fail": (
+            "Buckets are small; the demo book is thin; T0 is a single hourly print and "
+            "may not represent the true opening line."
+        ),
+        "kill_criteria": [
+            "any bucket survives the Bonferroni-corrected z threshold",
+            "fewer than 30 markets overall",
+        ],
+    },
+    {
+        "id": "H-Z5",
+        "title": "First-print underdog value (forward-only, discovery-driven)",
+        "statement": (
+            "Underdogs at the first hourly print (T0 mid <= 0.30) are undervalued: "
+            "buying YES at the T0 ask and holding to settlement is positive-EV after "
+            "fees. This threshold was chosen after inspecting the first capture, so "
+            "it is FORWARD-ONLY: the current sample is the in-sample discovery cell "
+            "and does not count as validation."
+        ),
+        "signal": (
+            "For markets with T0 mid <= 0.30 and a T0 YES ask, buy YES at the ask, "
+            "1 contract, hold to settlement."
+        ),
+        "thresholds": {"t0_max_mid": 0.30, "contracts": 1, "forward_only": True,
+                       "discovery_cell": "capture 2026-12-16T16:18Z"},
+        "universe": UNIVERSE,
+        "settlement_rule": SETTLE,
+        "fees": FEE_NOTE,
+        "why_it_might_fail": (
+            "The threshold is data-mined; the effect is small relative to its standard "
+            "error; the T0 ask may be stale; fees may eat the edge."
+        ),
+        "kill_criteria": [
+            "fewer than 30 out-of-sample observations",
+            "out-of-sample net ROI/contract <= 0 after fees",
+            "out-of-sample binomial z < 1.96",
+        ],
+    },
+    {
         "id": "H-Z3",
         "title": "Closing-line value benchmark (the efficiency null)",
         "statement": (

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay Snapshot · Kalshi DEMO</title>
+<meta name="description" content="Kalshi DEMO relay health, ≥$0.10 jump alerts with official NBA event links, demo-order performance, KXNBAGAME depth — refreshed every 30 min from the relay and the demo API.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b7a58'/><text x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' fill='white'>R</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html"><span class="dot">R</span>Relay Snapshot</a>
+    <div class="top-meta" id="top-meta">loading…</div>
+  </div>
+  <nav class="main" aria-label="Sections">
+    <a href="#health">Relay health</a>
+    <a href="#jumps">Jump alerts ≥&nbsp;$0.10</a>
+    <a href="#performance">Demo orders</a>
+    <a href="#markets">Markets &amp; depth</a>
+    <a href="#chart">Price chart</a>
+    <a href="#sources">Sources &amp; limits</a>
+  </nav>
+</header>
+
+<main>
+  <noscript>
+    <div class="banner warn">This page renders from committed JSON snapshots
+    (<code>data/relay/</code>) and needs JavaScript. Raw data:
+    <a href="../data/relay/snapshot.json">snapshot.json</a> ·
+    <a href="../data/relay/performance.json">performance.json</a> ·
+    <a href="../data/relay/index.json">index.json</a>.</div>
+  </noscript>
+
+  <section id="health" class="panel">
+    <h2>Relay health <span class="badge" id="health-badge">…</span></h2>
+    <div class="cards" id="health-cards"></div>
+    <p class="note" id="health-note"></p>
+  </section>
+
+  <section id="jumps" class="panel">
+    <h2>Price jump alerts ≥&nbsp;$0.10 <span class="badge" id="jump-badge">…</span></h2>
+    <p class="note">Detected between consecutive 30-minute snapshots
+    (last traded price). Each row links the official NBA page for the game
+    behind the market — the event that can cause the move. Rows stay visible
+    for one cycle after detection; <code>jumps_are_stale</code> marks reuse.</p>
+    <div id="jump-table">loading…</div>
+  </section>
+
+  <section id="performance" class="panel">
+    <h2>Demo order performance <span class="badge" id="perf-badge">…</span></h2>
+    <div class="cards" id="perf-cards"></div>
+    <h3>Orders placed (Kalshi DEMO, play money)</h3>
+    <div id="orders-table">loading…</div>
+    <h3>Balance series (cents, from signed relay reads)</h3>
+    <div id="balance-chart" class="chart-box">loading…</div>
+    <h3>Fetch errors (last 10)</h3>
+    <div id="errors-table">loading…</div>
+  </section>
+
+  <section id="markets" class="panel">
+    <h2>KXNBAGAME markets &amp; depth <span class="badge" id="mkt-badge">…</span></h2>
+    <p class="note">Sorted by 24h volume. Depth = best-level bid + ask size
+    (contracts). Spread = yes ask − yes bid.</p>
+    <div id="markets-table">loading…</div>
+  </section>
+
+  <section id="chart" class="panel">
+    <h2>Price chart — selected ticker <span class="badge" id="chart-badge">…</span></h2>
+    <label class="note">Ticker:
+      <select id="chart-ticker"></select>
+      <span class="hint">X: snapshot time (30-min steps, UTC) · Y: last price (USD)</span>
+    </label>
+    <div id="price-chart" class="chart-box">loading…</div>
+  </section>
+
+  <section id="sources" class="panel">
+    <h2>Sources &amp; limitations</h2>
+    <div id="sources-body">loading…</div>
+  </section>
+</main>
+
+<footer>
+  Kalshi DEMO environment — play money, not financial advice. Snapshots are
+  committed by <code>.github/workflows/relay-snapshot.yml</code> every 30 min;
+  between snapshots the page shows the last committed state. ·
+  <a href="../demo/index.html">Execution &amp; performance</a> ·
+  <a href="../index.html">Home</a> ·
+  <a href="../connections.html">Connections</a> ·
+  <a href="https://github.com/itchywonton558-del/Zencoryx2">Repository</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

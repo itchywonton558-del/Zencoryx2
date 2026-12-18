@@ -1,0 +1,142 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC16NYKNOP",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-17T03:30:27Z",
+  "elapsed_ms": 33,
+  "response_sha256": "72b8eae5054055dd73f4cbe63ff4736ac7d9ccd4d69bb64c38021319991d0ca7",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXNBAGAME-26DEC16NYKNOP",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-13T01:38:11.085163Z",
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXNBAGAME",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "sub_title": "NYK vs NOP (Dec 16)",
+   "title": "New York vs New Orleans"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-19T01:00:00Z",
+    "created_time": "2026-12-13T01:38:11.074838Z",
+    "custom_strike": {
+     "basketball_team": "67468ecc-b868-43a4-b9dc-751a52894bb0"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC16NYKNOP",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-17T07:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.2800",
+    "latest_expiration_time": "2026-12-19T01:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.7300",
+    "no_bid_dollars": "0.7200",
+    "no_sub_title": "New York",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-17T04:00:00Z",
+    "open_interest_fp": "7264.05",
+    "open_time": "2026-12-13T02:06:02Z",
+    "previous_price_dollars": "0.6800",
+    "previous_yes_ask_dollars": "0.6900",
+    "previous_yes_bid_dollars": "0.6800",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If New York wins the New York vs New Orleans Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the New York vs New Orleans game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC16NYKNOP-NYK",
+    "title": "New York wins",
+    "updated_time": "2026-12-13T02:06:03.057008Z",
+    "volume_24h_fp": "49867.26",
+    "volume_fp": "50355.19",
+    "yes_ask_dollars": "0.2800",
+    "yes_ask_size_fp": "347.62",
+    "yes_bid_dollars": "0.2700",
+    "yes_bid_size_fp": "395.24",
+    "yes_sub_title": "New York"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-19T01:00:00Z",
+    "created_time": "2026-12-13T01:38:11.074838Z",
+    "custom_strike": {
+     "basketball_team": "d3c8c2ac-c4a0-4d67-8b16-53cb91118dfc"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC16NYKNOP",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-17T07:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.7100",
+    "latest_expiration_time": "2026-12-19T01:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.2900",
+    "no_bid_dollars": "0.2800",
+    "no_sub_title": "New Orleans",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-17T04:00:00Z",
+    "open_interest_fp": "6801.79",
+    "open_time": "2026-12-13T02:06:02Z",
+    "previous_price_dollars": "0.3300",
+    "previous_yes_ask_dollars": "0.3200",
+    "previous_yes_bid_dollars": "0.3100",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If New Orleans wins the New York vs New Orleans Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the New York vs New Orleans game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC16NYKNOP-NOP",
+    "title": "New Orleans wins",
+    "updated_time": "2026-12-13T02:06:03.057008Z",
+    "volume_24h_fp": "51798.55",
+    "volume_fp": "51981.71",
+    "yes_ask_dollars": "0.7200",
+    "yes_ask_size_fp": "452.26",
+    "yes_bid_dollars": "0.7100",
+    "yes_bid_size_fp": "552.31",
+    "yes_sub_title": "New Orleans"
+   }
+  ]
+ }
+}

@@ -213,7 +213,7 @@ def _side_view(quote: Dict[str, Any], model_prob: float) -> Dict[str, Any]:
         "available": True,
         "market_prob": mid,
         "edge": round(model_prob - mid, 4),
-        "depth_at_touch": quote.get("contracts_at_yes_touch"),
+        "depth_at_touch": _num(quote.get("contracts_at_yes_touch")),
         "retrieved_at": quote.get("retrieved_at"),
         "source": quote.get("source_url"),
     }
@@ -306,7 +306,7 @@ def evaluate_moneyline_pick(line: Dict[str, Any], side: str = "home") -> Dict[st
             luck["home"]["source"],
         )
     )
-    depth = view.get("depth_at_touch") if view.get("available") else None
+    depth = _num(view.get("depth_at_touch")) if view.get("available") else None
     gates.append(
         _gate(
             "top_of_book_depth",
@@ -657,7 +657,7 @@ def detect_sharp_moves(
         key = (m["market_ticker"], m["from_t"])
         if key not in dedup or abs(m["delta"]) > abs(dedup[key]["delta"]):
             dedup[key] = m
-    return sorted(dedup.values(), key=lambda m: -abs(m["delta"]))
+    return sorted(dedup.values(), key=lambda m: -abs(_num(m["delta"]) or 0.0))
 
 
 def annotate_moves(moves: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -736,7 +736,7 @@ def largest_moves(history: List[Dict[str, Any]], window_minutes: int = 360, limi
                 "window_minutes": window_minutes,
             }
         )
-    rows.sort(key=lambda r: -r["range"])
+    rows.sort(key=lambda r: -(_num(r["range"]) or 0.0))
     return rows[:limit]
 
 
@@ -761,9 +761,9 @@ def build_board(quotes: Dict[str, Any], history: Optional[List[Dict[str, Any]]] 
                 "yes_ask": ask,
                 "mid": mid,
                 "last_price": q.get("last_price"),
-                "volume": q.get("volume"),
-                "open_interest": q.get("open_interest"),
-                "depth_at_yes_touch": q.get("contracts_at_yes_touch"),
+                "volume": _num(q.get("volume")),
+                "open_interest": _num(q.get("open_interest")),
+                "depth_at_yes_touch": _num(q.get("contracts_at_yes_touch")),
                 "depth_within_5c": q.get("yes_depth_within_5c"),
                 "quote_age_minutes": _age_minutes(q.get("retrieved_at")),
                 "retrieved_at": q.get("retrieved_at"),
@@ -780,7 +780,10 @@ def build_board(quotes: Dict[str, Any], history: Optional[List[Dict[str, Any]]] 
         "quotes_source": quotes.get("source"),
         "topic_count": len(topics),
         "market_count": sum(len(v) for v in topics.values()),
-        "topics": {k: sorted(v, key=lambda m: -(m.get("volume") or 0)) for k, v in sorted(topics.items())},
+        "topics": {
+            k: sorted(v, key=lambda m: -(_num(m.get("volume")) or 0.0))
+            for k, v in sorted(topics.items())
+        },
         "sharp_moves": {
             "threshold": 0.10,
             "window_minutes": 60,

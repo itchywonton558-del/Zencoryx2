@@ -1,0 +1,30 @@
+{
+  "schema": "terminal-demo-execution-policy-v1",
+  "environment": "Kalshi DEMO only",
+  "default": "No orders unless the workflow explicitly enables the capped exploratory arm.",
+  "max_orders_per_run": 1,
+  "max_contracts_per_order": 1,
+  "max_price": 0.70,
+  "max_open_events": 1,
+  "minimum_executable_depth": 20,
+  "maximum_spread": 0.06,
+  "maximum_quote_age_seconds": 300,
+  "minimum_minutes_before_tip": 60,
+  "required": [
+    "A rotated Ed25519 key in protected GitHub repository secrets; the publicly exposed ID is refused.",
+    "A fresh public market quote and a fresh order book from the Kalshi DEMO host.",
+    "An exact NBA date and team join to an official game ID and tip time.",
+    "A T01 jump >= $0.10 followed by opposite confirmation >= $0.02 within 300 seconds; no duplicate event in the sealed forward ledger.",
+    "A one-contract limit order at the executable ask; balance must cover price plus $0.02 estimated fees.",
+    "A pre-order SHA-256 hash-chain record published to terminal/data/forward_ledger.json before submission."
+  ],
+  "settlement": "Kalshi YES/NO result must agree with a verified NBA final and quarter sums. Missing or conflicting evidence is held, never settled by assumption.",
+  "no_profitability_claim": true,
+  "sources": {
+    "demo_rest": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "api_keys": "https://docs.kalshi.com/getting_started/api_keys",
+    "fees": "https://docs.kalshi.com/trading/fees",
+    "nba": "https://www.nba.com/schedule",
+    "github_secrets": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+  }
+}

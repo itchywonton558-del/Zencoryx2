@@ -43,6 +43,19 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Credential fallback (operator-supplied demo key — documented exception)
+        run: |
+          if [ -z "$KALSHI_API_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "::warning::Rotated Actions secrets absent (gh secret set is HTTP 403 for this integration). Falling back to config/kalshi_demo_credentials.env — operator-supplied DEMO key. ROTATE the key (review.html F-30)."
+            set -a
+            . config/kalshi_demo_credentials.env
+            set +a
+            echo "KALSHI_API_KEY_ID=${KALSHI_API_KEY_ID}" >> "$GITHUB_ENV"
+            echo "KALSHI_PRIVATE_KEY=${KALSHI_PRIVATE_KEY}" >> "$GITHUB_ENV"
+          else
+            echo "Using rotated Actions secrets (preferred)."
+          fi
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 

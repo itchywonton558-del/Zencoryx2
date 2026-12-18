@@ -1,0 +1,142 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC18GSWTOR",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-18T00:29:33Z",
+  "elapsed_ms": 58,
+  "response_sha256": "87723a58067aa9d63a7461b8ba9b272070efb92d83208d710d26fcbb047378cf",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXNBAGAME-26DEC18GSWTOR",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-15T00:07:59.893934Z",
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXNBAGAME",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "sub_title": "GSW vs TOR (Dec 18)",
+   "title": "Golden State vs Toronto"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-21T00:00:00Z",
+    "created_time": "2026-12-15T00:07:59.886402Z",
+    "custom_strike": {
+     "basketball_team": "502c629b-4da7-40fd-92ab-20cb55411c35"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC18GSWTOR",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-19T06:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.5200",
+    "latest_expiration_time": "2026-12-21T00:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.4900",
+    "no_bid_dollars": "0.4800",
+    "no_sub_title": "Golden State",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-19T03:00:00Z",
+    "open_interest_fp": "331.86",
+    "open_time": "2026-12-15T00:36:12Z",
+    "previous_price_dollars": "0.3900",
+    "previous_yes_ask_dollars": "0.4000",
+    "previous_yes_bid_dollars": "0.3800",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Golden State wins the Golden State vs Toronto Pro Basketball game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Golden State vs Toronto game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC18GSWTOR-GSW",
+    "title": "Golden State wins",
+    "updated_time": "2026-12-15T00:36:12.634076Z",
+    "volume_24h_fp": "6103.73",
+    "volume_fp": "7080.92",
+    "yes_ask_dollars": "0.5200",
+    "yes_ask_size_fp": "284.10",
+    "yes_bid_dollars": "0.5100",
+    "yes_bid_size_fp": "308.79",
+    "yes_sub_title": "Golden State"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-21T00:00:00Z",
+    "created_time": "2026-12-15T00:07:59.886402Z",
+    "custom_strike": {
+     "basketball_team": "96c447dd-2cdd-4c58-a151-ef0df87de981"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC18GSWTOR",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-19T06:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.5000",
+    "latest_expiration_time": "2026-12-21T00:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.5100",
+    "no_bid_dollars": "0.5000",
+    "no_sub_title": "Toronto",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-19T03:00:00Z",
+    "open_interest_fp": "340.41",
+    "open_time": "2026-12-15T00:36:12Z",
+    "previous_price_dollars": "0.5100",
+    "previous_yes_ask_dollars": "0.6100",
+    "previous_yes_bid_dollars": "0.6000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Toronto wins the Golden State vs Toronto Pro Basketball game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Golden State vs Toronto game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC18GSWTOR-TOR",
+    "title": "Toronto wins",
+    "updated_time": "2026-12-15T00:36:12.634076Z",
+    "volume_24h_fp": "6995.68",
+    "volume_fp": "8374.23",
+    "yes_ask_dollars": "0.5000",
+    "yes_ask_size_fp": "821.55",
+    "yes_bid_dollars": "0.4900",
+    "yes_bid_size_fp": "811.42",
+    "yes_sub_title": "Toronto"
+   }
+  ]
+ }
+}

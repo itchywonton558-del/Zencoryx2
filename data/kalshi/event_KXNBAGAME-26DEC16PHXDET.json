@@ -1,0 +1,142 @@
+{
+ "provenance": {
+  "url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXNBAGAME-26DEC16PHXDET",
+  "method": "GET",
+  "status": 200,
+  "retrieved_at": "2026-12-17T00:52:38Z",
+  "elapsed_ms": 55,
+  "response_sha256": "4c1878108336d975ffd2df93d227caac8710d3f4118c4d163c35690e2d4e3cc6",
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2"
+ },
+ "data": {
+  "event": {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXNBAGAME-26DEC16PHXDET",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-13T00:38:27.525485Z",
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "Pro Basketball (M)",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXNBAGAME",
+   "settlement_sources": [
+    {
+     "name": "the Governing League",
+     "url": "https://www.nba.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com"
+    }
+   ],
+   "sub_title": "PHX vs DET (Dec 16)",
+   "title": "Phoenix vs Detroit"
+  },
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-19T00:00:00Z",
+    "created_time": "2026-12-13T00:38:27.518816Z",
+    "custom_strike": {
+     "basketball_team": "ace11dff-c5d1-4ab9-9452-5312253659fd"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC16PHXDET",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-17T06:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.5100",
+    "latest_expiration_time": "2026-12-19T00:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.4900",
+    "no_bid_dollars": "0.4800",
+    "no_sub_title": "Phoenix",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-17T03:00:00Z",
+    "open_interest_fp": "1143.98",
+    "open_time": "2026-12-13T01:06:20Z",
+    "previous_price_dollars": "0.3600",
+    "previous_yes_ask_dollars": "0.3700",
+    "previous_yes_bid_dollars": "0.3600",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Phoenix wins the Phoenix vs Detroit Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Phoenix vs Detroit game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC16PHXDET-PHX",
+    "title": "Phoenix wins",
+    "updated_time": "2026-12-13T01:06:21.352371Z",
+    "volume_24h_fp": "11603.13",
+    "volume_fp": "12414.41",
+    "yes_ask_dollars": "0.5200",
+    "yes_ask_size_fp": "456.91",
+    "yes_bid_dollars": "0.5100",
+    "yes_bid_size_fp": "342.47",
+    "yes_sub_title": "Phoenix"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-19T00:00:00Z",
+    "created_time": "2026-12-13T00:38:27.518816Z",
+    "custom_strike": {
+     "basketball_team": "65569528-1888-40aa-9d62-2b0e8142a9b4"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNBAGAME-26DEC16PHXDET",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-17T06:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.4800",
+    "latest_expiration_time": "2026-12-19T00:00:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.5200",
+    "no_bid_dollars": "0.5100",
+    "no_sub_title": "Detroit",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-17T03:00:00Z",
+    "open_interest_fp": "1491.37",
+    "open_time": "2026-12-13T01:06:20Z",
+    "previous_price_dollars": "0.6300",
+    "previous_yes_ask_dollars": "0.6400",
+    "previous_yes_bid_dollars": "0.6300",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Detroit wins the Phoenix vs Detroit Pro Basketball game originally scheduled for Dec 16, 2026, then the market resolves to Yes.",
+    "rules_secondary": "If the Phoenix vs Detroit game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNBAGAME-26DEC16PHXDET-DET",
+    "title": "Detroit wins",
+    "updated_time": "2026-12-13T01:06:21.352371Z",
+    "volume_24h_fp": "13663.70",
+    "volume_fp": "14920.56",
+    "yes_ask_dollars": "0.4900",
+    "yes_ask_size_fp": "586.06",
+    "yes_bid_dollars": "0.4800",
+    "yes_bid_size_fp": "540.62",
+    "yes_sub_title": "Detroit"
+   }
+  ]
+ }
+}

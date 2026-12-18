@@ -204,3 +204,131 @@ def test_workflows_are_valid_yaml_and_keep_the_origination_triggers():
     assert any("Fallback rebuild" in (n or "") for n in names)
     verify = [step.get("run", "") for step in wf["jobs"]["verify"]["steps"]]
     assert any("origination_build.py" in r for r in verify)
+
+
+def test_live_shaped_strings_do_not_break_the_board():
+    """The demo API returns fixed-point strings for volume/open interest/depth."""
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc).isoformat()
+    games = verified_data.upcoming_slate()
+    if not games:
+        pytest.skip("no un-played game")
+    g = games[0]
+    from datetime import date as _date
+
+    d = _date.fromisoformat(g["date"])
+    mon = [m for m, i in engine.MONTHS.items() if i == d.month][0]
+    event = f"KXNBAGAME-{str(d.year)[2:]}{mon}{d.day:02d}{g['away_team']}{g['home_team']}"
+    quote = {
+        "market_ticker": f"{event}-{g['home_team']}",
+        "event_ticker": event,
+        "series": "KXNBAGAME",
+        "yes_sub_title": g["home_team"],
+        "yes_bid": "0.4100",
+        "yes_ask": "0.4300",
+        "last_price": "0.42",
+        "volume": "1187.00",
+        "open_interest": "649.66",
+        "contracts_at_yes_touch": "649.66",
+        "retrieved_at": now,
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+        "status": "active",
+    }
+    quotes = {"quotes": [quote], "generated_at": now, "mode": "test"}
+    board = engine.build_board(quotes, history=[])
+    assert board["topics"]
+    lines = engine.build_lines(quotes=quotes)
+    pick = engine.evaluate_moneyline_pick(lines["games"][0], "home")
+    gates = {g_["gate"]: g_["pass"] for g_ in pick["gates"]}
+    assert gates["market_quote"] is True
+    assert gates["top_of_book_depth"] is True
+
+
+class _FakeResponse:
+    def __init__(self, payload, status=200):
+        self._payload = payload
+        self.status_code = status
+
+    def json(self):
+        return self._payload
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+class _FakeSession:
+    """Minimal stand-in for requests.Session covering the two live routes."""
+
+    def __init__(self):
+        self.headers = {}
+        self.calls = []
+
+    def get(self, url, params=None, timeout=None):
+        self.calls.append((url, dict(params or {})))
+        if url.endswith("/events"):
+            event = {
+                "event_ticker": "KXNBAGAME-26DEC16WASBOS",
+                "series_ticker": "KXNBAGAME",
+                "markets": [
+                    {
+                        "ticker": "KXNBAGAME-26DEC16WASBOS-BOS",
+                        "event_ticker": "KXNBAGAME-26DEC16WASBOS",
+                        "yes_sub_title": "Boston",
+                        "status": "active",
+                        "yes_bid_dollars": "0.4100",
+                        "yes_ask_dollars": "0.4300",
+                        "volume_fp": "1187.00",
+                        "close_time": "2026-12-17T00:00:00Z",
+                    },
+                    {
+                        "ticker": "KXNBAGAME-26DEC16WASBOS-WAS",
+                        "event_ticker": "KXNBAGAME-26DEC16WASBOS",
+                        "yes_sub_title": "Washington",
+                        "status": "active",
+                        "yes_bid_dollars": "0.5700",
+                        "yes_ask_dollars": "0.5900",
+                        "volume_fp": "900.00",
+                        "close_time": "2026-12-17T00:00:00Z",
+                    },
+                    {  # must be dropped: already final
+                        "ticker": "KXNBAGAME-26DEC10WASBOS-BOS",
+                        "yes_sub_title": "Boston",
+                        "status": "finalized",
+                    },
+                ],
+            }
+            return _FakeResponse({"events": [event]})
+        if url.endswith("/orderbook"):
+            return _FakeResponse(
+                {"orderbook_fp": {"yes_dollars": [["0.4100", "649.66"]], "no_dollars": [["0.5500", "120.00"]]}}
+            )
+        return _FakeResponse({"markets": []})
+
+
+def test_live_fetch_uses_events_route_and_normalises(monkeypatch):
+    import sys
+    import types
+
+    fake = types.SimpleNamespace(Session=_FakeSession)
+    monkeypatch.setitem(sys.modules, "requests", fake)
+    from tools import origination_refresh
+
+    payload = origination_refresh.fetch_live(max_books=4)
+    tickers = {q["market_ticker"] for q in payload["quotes"]}
+    assert "KXNBAGAME-26DEC16WASBOS-BOS" in tickers
+    assert all("26DEC10" not in t for t in tickers), "finalized markets must be dropped"
+    bos = next(
+        q for q in payload["quotes"]
+        if q["market_ticker"] == "KXNBAGAME-26DEC16WASBOS-BOS"
+    )
+    assert bos["yes_bid"] == pytest.approx(0.41)
+    assert bos["series"] == "KXNBAGAME"
+    assert bos["volume"] == pytest.approx(1187.0)
+    assert payload["endpoints"] and "/events" in payload["endpoints"][0]
+    assert bos["capture_file"] == "live fetch"
+    # the order book route was exercised and replaced the top of book
+    assert bos["contracts_at_yes_touch"] == pytest.approx(649.66)
+    # committed capture rows are kept as a seed for games the live listing omits
+    assert payload["mode"] in {"live", "live+committed-capture"}
