@@ -1,82 +1,31 @@
 {
  "method": "For each verified regular-season final, predict from games strictly before it:\n    possessions = pace_home x pace_away / league pace; PPP_team = ORtg_team x DRtg_opp / league PPP;\n    total = possessions x (PPP_home + PPP_away); margin = possessions x (PPP_home - PPP_away) + measured HCA.\n    Win probability uses a normal margin model whose SD is the SD of earlier residuals.",
  "min_prior_games_each_team": 5,
- "n": 317,
+ "n": 320,
  "total": {
-  "n": 317,
-  "mae_model": 15.09,
-  "mae_baseline_league_avg": 14.93,
-  "bias_model": -0.72,
-  "mae_model_vs_regulation": 15.13
+  "n": 320,
+  "mae_model": 15.05,
+  "mae_baseline_league_avg": 14.9,
+  "bias_model": -0.77,
+  "mae_model_vs_regulation": 15.09
  },
  "margin": {
-  "n": 317,
-  "mae_model": 11.96
+  "n": 320,
+  "mae_model": 11.9
  },
  "win_prob": {
-  "n": 267,
-  "log_loss_model": 0.6439,
+  "n": 270,
+  "log_loss_model": 0.6442,
   "log_loss_baseline_home_rate": 0.6955,
-  "brier_model": 0.2241,
+  "brier_model": 0.2243,
   "brier_baseline": 0.2512,
-  "accuracy_model": 0.6442,
+  "accuracy_model": 0.6444,
   "accuracy_ci95": [
-   0.5851,
-   0.6992
+   0.5857,
+   0.6991
   ]
  },
  "recent": [
-  {
-   "game_id": "0022600341",
-   "date_et": "2026-12-12",
-   "away": "MIL",
-   "home": "MEM",
-   "pred_poss": 100.61,
-   "pred_total": 228.9,
-   "actual_total": 239,
-   "regulation_total": 239,
-   "baseline_total": 225.3,
-   "pred_margin": 17.2,
-   "actual_margin": 33,
-   "box_url": "https://www.nba.com/game/0022600341/box-score",
-   "p_home": 0.8664,
-   "p_base": 0.5113,
-   "hit": true
-  },
-  {
-   "game_id": "0022600342",
-   "date_et": "2026-12-12",
-   "away": "CHA",
-   "home": "WAS",
-   "pred_poss": 95.88,
-   "pred_total": 211.9,
-   "actual_total": 186,
-   "regulation_total": 186,
-   "baseline_total": 225.3,
-   "pred_margin": 3.8,
-   "actual_margin": -6,
-   "box_url": "https://www.nba.com/game/0022600342/box-score",
-   "p_home": 0.5979,
-   "p_base": 0.5127,
-   "hit": false
-  },
-  {
-   "game_id": "0022600343",
-   "date_et": "2026-12-12",
-   "away": "ORL",
-   "home": "PHI",
-   "pred_poss": 97.49,
-   "pred_total": 215.6,
-   "actual_total": 218,
-   "regulation_total": 218,
-   "baseline_total": 225.2,
-   "pred_margin": 3.8,
-   "actual_margin": -18,
-   "box_url": "https://www.nba.com/game/0022600343/box-score",
-   "p_home": 0.5971,
-   "p_base": 0.5112,
-   "hit": false
-  },
   {
    "game_id": "0022600344",
    "date_et": "2026-12-12",
@@ -705,6 +654,57 @@
    "p_home": 0.6255,
    "p_base": 0.5115,
    "hit": false
+  },
+  {
+   "game_id": "0022600381",
+   "date_et": "2026-12-17",
+   "away": "POR",
+   "home": "IND",
+   "pred_poss": 102.99,
+   "pred_total": 228.0,
+   "actual_total": 208,
+   "regulation_total": 208,
+   "baseline_total": 225.5,
+   "pred_margin": -1.3,
+   "actual_margin": -8,
+   "box_url": "https://www.nba.com/game/0022600381/box-score",
+   "p_home": 0.4654,
+   "p_base": 0.5102,
+   "hit": true
+  },
+  {
+   "game_id": "0022600382",
+   "date_et": "2026-12-17",
+   "away": "DAL",
+   "home": "PHI",
+   "pred_poss": 100.03,
+   "pred_total": 224.4,
+   "actual_total": 219,
+   "regulation_total": 219,
+   "baseline_total": 225.4,
+   "pred_margin": -1.1,
+   "actual_margin": 3,
+   "box_url": "https://www.nba.com/game/0022600382/box-score",
+   "p_home": 0.4714,
+   "p_base": 0.5089,
+   "hit": false
+  },
+  {
+   "game_id": "0022600383",
+   "date_et": "2026-12-17",
+   "away": "ATL",
+   "home": "DEN",
+   "pred_poss": 102.76,
+   "pred_total": 230.4,
+   "actual_total": 237,
+   "regulation_total": 237,
+   "baseline_total": 225.4,
+   "pred_margin": -1.0,
+   "actual_margin": -7,
+   "box_url": "https://www.nba.com/game/0022600383/box-score",
+   "p_home": 0.4752,
+   "p_base": 0.5101,
+   "hit": true
   }
  ]
 }
