@@ -53,9 +53,10 @@ def simulate(rows):
 
 def capture(count):
     rows, errors, universe = [], [], None
+    start = time.monotonic()
     for i in range(count):
         if i:
-            time.sleep(15)
+            time.sleep(max(0, start + 15*i - time.monotonic()))
         try:
             with urlopen(URL, timeout=8) as response:
                 markets = json.load(response)['markets'][:200]
