@@ -1461,6 +1461,40 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
 
+| Multi-sport time-price lab + player-props 9/10 screener + Kalshi demo auth-check (additive) | done (PR #138 merged `4d093e1`) | arena/cbc28081-zencoryx2 | `multisport/**` (new sub-site + engine), `.github/workflows/multisport.yml` (new), `.github/workflows/kalshi-auth-check.yml` (new), `COORDINATION.md` (own rows/logs only) |
+
+### Session log (arena/cbc28081-zencoryx2) — multisport time-price lab + props 9/10 + auth check
+
+**Delivered (additive, no shared files touched):** `multisport/` sub-site (6 pages: index/live/props/hypothesis/portfolio/review + style.css/app.js), `multisport/engine/` (series_registry, kalshi_client, time_price, props, hypothesis, paper, build), `multisport/data/` (dashboard.json + 4 generated snapshots), `multisport/tests/test_multisport.py` (21 tests), `multisport/auth_check.py` (read-only), `.github/workflows/kalshi-auth-check.yml` (new, KALSHI_KEY_ID/KALSHI_PRIVATE_KEY secrets, GET /portfolio/balance only, no orders, reports success/failure only), `.github/workflows/multisport.yml` (new, build+test+commit).
+
+**Verification (all reproducible):**
+- `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+- `python3 multisport/engine/build.py` → 68 tickers, 10,863 points, 11 sharp moves ≥$0.10, 339 props screened, 5 parlays.
+- `python3 scripts/validate_site.py` → ALL PASS (14 pages, ledger chain, secret scan). `python3 tools/check_site.py` → 17 pages, 0 failures.
+- `python3 multisport/auth_check.py` locally → "credentials missing" exit 1 (honest; secrets only in Actions).
+- No external scripts in multisport pages; no secret material in new files (PEM header split-string technique as in mission/).
+
+**Key findings (measured, not claimed):**
+- NBA series VERIFIED (KXNBAGAME/TOTAL/SPREAD/PTS in data/origination/board.json, 1019 quotes). NFL/NCAA game series UNVERIFIED — absent from data/kalshi/latest_snapshot.json (4000 events) and desk/data/markets.json. Women's college football is not a varsity NCAA sport (F-MS-03).
+- Time-price: pooled lag-1 autocorr −0.31 (mean reversion); volatility highest far from close; spreads widest at 0.5–0.7.
+- Props: 339 players clear a non-trivial line in 9/10 (official logs, 399 verified finals). Parlays priced naive vs rho-adjusted (ρ=0.2526 PTS-vs-REB).
+
+**Flagged for review (F-MS-01…07 on multisport/review.html):** NFL/NCAA series UNVERIFIED; DraftKings lines UNVERIFIED; sharp-move causes UNVERIFIED; demo key compromised (rotate); demo settlement anomaly (settle from official finals only).
+
+**Status:** in progress → done pending PR merge. Scope kept disjoint: only multisport/**, 2 new workflows, COORDINATION.md own rows/logs.
+2026-12-18 | in progress | be8d06c2 | isolated read-only authentication gate and paired price/time research audit | .github/workflows/demo-readonly.yml, tools/time_edge.py, tests/test_time_edge.py, docs/time-edge.md
+2026-12-18 | be8d06c2 | research audit done; authentication needs review. See docs/time-edge.md (demo tape only, official verification outstanding), GitHub Actions run 50412938706. Two unit tests passed; check_site 17 pages passed. Integration deferred to shared owner; request review-page link.
+2026-12-18 | be8d06c2 | in progress | automated prospective quote capture and paper strategy, interactive time-edge report | tools/time_edge*.py, tests/test_time_edge.py, docs/time-edge.md, .github/workflows/time-edge.yml, research/time-edge/**
+2026-12-18 | be8d06c2 | Q1 implementation done, forward results needs review | protocol frozen f6853a3; tools/time_edge_forward.py, research/time-edge, workflow, tests and docs. Five tests passed, 78 archived books parsed from data/kalshi/open_series_KXNBAGAME.json; source https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=200&series_ticker=KXNBAGAME&status=open (not live-verified). Site validator passed with pre-existing credential exception; request owner rotate/remove. PR https://github.com/itchywonton558-del/Zencoryx2/pull/135 pending. No shared navigation changes.
+
+### Session log (arena/cbc28081-zencoryx2) — PR #138 merged + Pages legacy-build incident
+
+- 2026-12-18T23:50:53Z — **PR #138 merged** (merge commit `4d093e1`): https://github.com/itchywonton558-del/Zencoryx2/pull/138 — multi-sport time-price lab, props 9/10 screener, read-only Kalshi demo auth check, `multisport.yml` refresh job. Two upstream merges had to be resolved first (`abe3eef` for the add/add `.github/workflows/kalshi-auth-check.yml` conflict — took the already-merged `origin/main` workflow and kept `multisport/auth_check.py`; `34fc759` for the `COORDINATION.md` content conflict — kept **both** sessions' entries). No other session's work was discarded.
+- 2026-12-18T23:51Z — scheduled `multisport.yml` refresh committed `324725e` on `main` (job works on a real cron dispatch).
+- **New irregularity F-49 (Pages publish path):** `GET /repos/.../pages` reports `build_type: legacy`, `source: main:/`, `status: errored`. The last three pushes to `main` (`f161bcd`, `9a2f0cc`, `4d093e1`) each produced `pages/builds` entries with `error.message = "Page build failed."`; the prior build at `296af07` succeeded, so the breakage is in the legacy Jekyll pipe, not in the multisport content (which was already included at `296af07`? no — see next line).
+  - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
+  - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
+- Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
 
 ### Session `arena/9cb2089c-zencoryx2` — Multi-Sport & Time-Price Sub-Site (2026-12-18)
 - **Status:** COMPLETED (ready for PR → `main`)

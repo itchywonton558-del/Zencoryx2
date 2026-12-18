@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagged for review — Multi-Sport Lab</title>
+<meta name="description" content="Unverified items, irregularities, open questions, and suggestions for manual review.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🚩 Flagged for review</h1>
+  <p>Unverified items and irregularities — nothing here blocks the site, everything here needs a human decision</p>
+  <p><a href="index.html">← Overview</a> · <a href="../review.html">Root Flagged &amp; Review</a></p>
+</header>
+<nav class="sections" aria-label="Sections">
+  <a href="index.html">Overview</a><a href="live.html">Live time-price</a><a href="props.html">Player props 9/10</a><a href="hypothesis.html">Hypotheses &amp; gates</a><a href="portfolio.html">Paper portfolio</a><a href="review.html">Flagged for review</a>
+</nav>
+<main>
+  <section>
+    <h2>Unverified / blocked</h2>
+    <div class="scroll"><table><thead><tr><th>ID</th><th>Item</th><th>Evidence</th><th>Action needed</th></tr></thead><tbody>
+      <tr><td>F-MS-01</td><td>NFL game markets (KXNFLGAME) UNVERIFIED on Kalshi demo</td><td>Absent from <span class="mono">data/kalshi/latest_snapshot.json</span> (4000 events) and <span class="mono">desk/data/markets.json</span>; only sampled in <span class="mono">evidence/</span> 2026-12-16</td><td>Fresh fetch must return open KXNFLGAME markets before any NFL trading</td></tr>
+      <tr><td>F-MS-02</td><td>NCAAF / NCAAB / NCAAW game markets UNVERIFIED</td><td><span class="mono">data/kalshi/events.json</span> contains only coach/futures series (KXNCAAFCOACHLEAVE, KXNCAAMBCOACHLEAVE, KXNCAAWBCONFSTREAK)</td><td>Confirm series tickers from Kalshi docs or live fetch; never assume ticker shapes</td></tr>
+      <tr><td>F-MS-03</td><td>Women's college football is not a varsity NCAA sport</td><td>NCAA varsity sports list</td><td>Request cannot be fulfilled as stated; flagged, not silently dropped</td></tr>
+      <tr><td>F-MS-04</td><td>DraftKings lines UNVERIFIED</td><td>No verified DK source in-repo; sandbox cannot fetch DK</td><td>Human compares screener implied lines vs DK price on the day; lab never prints DK numbers as facts</td></tr>
+      <tr><td>F-MS-05</td><td>Sharp-move causes UNVERIFIED</td><td>No timestamped news/injury link joined to jumps</td><td>Join jumps to injury-report revision times before any causal claim</td></tr>
+      <tr><td>F-MS-06</td><td>Demo key pasted in chat (earlier session) treated as compromised</td><td>See <a href="../review.html#security">Root security section</a></td><td>Rotate in Kalshi; set new key only as Actions secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY</td></tr>
+      <tr><td>F-MS-07</td><td>Demo settlement anomaly (future games finalized early)</td><td><span class="mono">evidence/</span> caught 26DEC17 markets finalized on Dec 15</td><td>Settle only from official finals; never trust demo result as ground truth</td></tr>
+    </tbody></table></div>
+  </section>
+  <section>
+    <h2>Open questions (must answer before any decision)</h2>
+    <ol>
+      <li>Do NFL / NCAA game markets exist on Kalshi demo at all? (Needs live fetch — see F-MS-01/02.)</li>
+      <li>What is the measured correlation (ρ) between same-game prop legs? (Pooled ρ exists; leg-pair n≥30 still needed for parlay pricing.)</li>
+      <li>Do official NFL/NCAA feeds refresh from CI runners? (NBA cdn/stats are 403/timeout — likely similar.)</li>
+      <li>What caused each ≥$0.10 jump? (UNVERIFIED until injury/news join is built.)</li>
+      <li>Is the demo private key safe? (No — rotate; see F-MS-06.)</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Suggestions for review</h2>
+    <ol>
+      <li><b>Live series discovery:</b> add a scheduled job that queries <span class="mono">GET /series</span> and records which sports series actually exist, so UNVERIFIED → VERIFIED transitions are automatic.</li>
+      <li><b>WebSocket relay:</b> browser polling is 30s; true live needs a WS relay (Vercel project exists but deployments are quota-blocked — see root limitations).</li>
+      <li><b>News/injury join:</b> timestamp injury-report revisions and auto-annotate jumps with candidate context (never claimed causes).</li>
+      <li><b>Calibration chart:</b> model prob vs realized frequency once ≥30 settled trades exist.</li>
+      <li><b>Kill-switch:</b> committed control file the workflow reads to halt paper trading instantly.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Connected-tools limitations (manual review)</h2>
+    <div class="scroll"><table><thead><tr><th>Tool</th><th>Limitation</th><th>Workaround</th></tr></thead><tbody>
+      <tr><td>GitHub (used)</td><td>Cron delays on low-activity repos; Actions egress reaches Kalshi demo but NBA cdn/stats 403/timeout</td><td>Freshness gates fail closed; manual dispatch documented</td></tr>
+      <tr><td>Vercel</td><td>Relay deployments hit Hobby 100/day quota; production relay unverified</td><td>GitHub Pages + Actions remain canonical; retry after quota reset</td></tr>
+      <tr><td>Supabase / Linear / Notion / Google</td><td>GitHub-only session instruction — not connected, no data sent</td><td>Registers are versioned JSON/HTML in-repo, mirrorable later</td></tr>
+      <tr><td>Kalshi Pro Canvas</td><td>Trading UI, not a data API; requires login</td><td>Mirror task from REST API; link out for manual context</td></tr>
+      <tr><td>Kalshi demo API</td><td>Sandbox egress blocked; demo liquidity ~84× thinner than prod</td><td>Fetch + orders in Actions only; demo edge ≠ production edge</td></tr>
+      <tr><td>GitHub Pages</td><td>Static only — no secrets, no WS persistence</td><td>Scheduled Actions commits; page shows exact data timestamp</td></tr>
+    </tbody></table></div>
+  </section>
+</main>
+<footer>Paper research only · Flagged items do not block the site</footer>
+<script src="app.js"></script>
+</body>
+</html>

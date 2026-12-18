@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live time-price — Multi-Sport Lab</title>
+<meta name="description" content="Contract price vs time charts, liquidity depth, and sharp moves ≥ $0.10 with UNVERIFIED cause flags.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>📈 Live time-price</h1>
+  <p>X = time (seconds → all history) · Y = contract price ($0–$1) · events grouped by topic · resolution tracked until YES/NO</p>
+  <p><a href="index.html">← Overview</a> · <a href="../mission/">Mission dashboard</a> · <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Kalshi Pro Canvas ↗</a></p>
+</header>
+<nav class="sections" aria-label="Sections">
+  <a href="index.html">Overview</a><a href="live.html">Live time-price</a><a href="props.html">Player props 9/10</a><a href="hypothesis.html">Hypotheses &amp; gates</a><a href="portfolio.html">Paper portfolio</a><a href="review.html">Flagged for review</a>
+</nav>
+<main>
+  <p id="load-error" class="warnbox" hidden>Could not load <span class="mono">data/dashboard.json</span>.</p>
+  <p class="small" id="meta-line"></p>
+  <section>
+    <h2>Price vs time</h2>
+    <canvas id="chart" width="1100" height="320" aria-label="Price chart"></canvas>
+    <p class="small">Committed candlestick closes from <span class="mono">desk/data/series.json</span> (1-minute). The scheduled workflow refreshes this data; the browser polls <span class="mono">data/dashboard.json</span> on load. For second-by-second live polling use the <a href="../mission/">Mission dashboard</a> (30s polling) or <a href="../kalshi-live.html">browser-direct Kalshi board</a>.</p>
+  </section>
+  <section>
+    <h2>Sharp moves ≥ $0.10</h2>
+    <p class="small">Cause is <b>UNVERIFIED</b> by design — no news/injury link is timestamped to a jump in committed data. Join jump timestamps to injury-report revision times before forming any causal story.</p>
+    <div class="scroll"><table id="jumps-table"><thead><tr><th>Contract</th><th>Time (UTC)</th><th>From → To</th><th>Δ</th><th>Cause</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section>
+    <h2>Time-price relationships (measured)</h2>
+    <div class="grid2">
+      <div><h3>Volatility by time-to-close</h3><div class="scroll"><table id="vol-table"><thead><tr><th>Bucket</th><th>n</th><th>Mean |Δ|</th><th>Stdev</th></tr></thead><tbody></tbody></table></div></div>
+      <div><h3>Mean price by time-to-close</h3><div class="scroll"><table id="price-table"><thead><tr><th>Bucket</th><th>n</th><th>Mean</th><th>Median</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+    <h3>Liquidity vs price</h3>
+    <div class="scroll"><table id="liq-table"><thead><tr><th>Price band</th><th>n</th><th>Mean spread</th><th>Mean ask size</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer>Paper research only · Demo ≠ production</footer>
+<script src="app.js"></script>
+</body>
+</html>
