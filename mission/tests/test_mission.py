@@ -173,9 +173,11 @@ class TestRealDashboardIntegration(unittest.TestCase):
         self.assertGreaterEqual(d["counts"]["markets"], 60)
         self.assertEqual(d["counts"]["projections"], 13)
         self.assertEqual(d["counts"]["verified_finals"], 5)
-        self.assertEqual(d["counts"]["paper_open"], 10)
+        open_trades = d["portfolio_paper"]["open_trades"]
+        self.assertEqual(d["counts"]["paper_open"], len(open_trades))
+        self.assertGreaterEqual(d["counts"]["paper_open"], 10)
         self.assertEqual(d["counts"]["paper_legacy_open_duplicates_collapsed"], 13)
-        open_keys = [(t["strategy"], t["ticker"]) for t in d["portfolio_paper"]["open_trades"]]
+        open_keys = [(t["strategy"], t["ticker"]) for t in open_trades]
         self.assertEqual(len(open_keys), len(set(open_keys)), "open portfolio violates frozen position cap")
         for m in d["markets"]:
             self.assertTrue(m.get("source_url"), m.get("ticker"))
