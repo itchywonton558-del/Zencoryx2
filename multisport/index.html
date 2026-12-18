@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="zencoryx-surface" content="banner-neutral">
+<title>Overview — Zencoryx2 Multi-Sport</title>
+<style>
+:root{
+  --bg:#0b1016;--surface:#121922;--surface2:#17212d;--border:#243244;
+  --text:#e6edf5;--muted:#93a4b8;--accent:#38bdf8;--green:#22c55e;
+  --amber:#f59e0b;--red:#ef4444;--violet:#a78bfa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header.topbar{background:#0e151e;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;font-size:15px}
+.brand-badge{background:#123047;color:#7dd3fc;border:1px solid #1e4d6e;border-radius:6px;padding:2px 8px;font-size:11px;font-family:var(--mono)}
+nav.nav{display:flex;flex-wrap:wrap;gap:4px}
+nav.nav a{padding:5px 9px;border-radius:6px;color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap}
+nav.nav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+nav.nav a.active{background:#183047;color:#7dd3fc;border:1px solid #245073}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+.surface-banner{padding:10px 16px;border-radius:8px;margin-bottom:18px;font-size:12px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;letter-spacing:.2px}
+.banner-proj{background:#0d2233;border:1px solid #1e4a6d;color:#93d5fa}
+.banner-bet{background:#2d1616;border:1px solid #6b2626;color:#fca5a5}
+.banner-neutral{background:#151f2b;border:1px solid var(--border);color:#cbd5e1}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:17px;margin:26px 0 10px;color:#f1f5f9;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{font-size:14px;margin:14px 0 6px;color:#cbd5e1}
+p.lead{color:var(--muted);margin:0 0 18px;max-width:900px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.kpi-val{font-size:24px;font-weight:700;font-family:var(--mono);font-variant-numeric:tabular-nums;margin:4px 0}
+.kpi-sub{font-size:12px;color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--amber)}.info{color:var(--accent)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;font-family:var(--mono);white-space:nowrap}
+.p-green{background:#0e2b1d;color:#4ade80;border:1px solid #1d5738}
+.p-red{background:#311414;color:#f87171;border:1px solid #6b2525}
+.p-amber{background:#30210b;color:#fbbf24;border:1px solid #6b4713}
+.p-blue{background:#0f263b;color:#7dd3fc;border:1px solid #1e4d6e}
+.p-slate{background:#1b2533;color:#cbd5e1;border:1px solid #304157}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #1c2836;vertical-align:top}
+th{background:#16202c;color:#cbd5e1;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#16212e}
+.btn{background:#162333;border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+.btn:hover{background:#1e3046}
+.btn.active{background:#183a56;border-color:#2b6c9c;color:#7dd3fc}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+input[type=number],input[type=text],select{background:#0e151e;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 9px;font-family:var(--mono);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.svg-box{background:#0d141c;border:1px solid var(--border);border-radius:10px;padding:12px;overflow-x:auto}
+footer{border-top:1px solid var(--border);margin-top:40px;padding-top:14px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+code.hash{background:#0d141c;border:1px solid #223042;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:11px;color:#93c5fd;word-break:break-all}
+.callout{border-left:3px solid var(--accent);background:#101c28;padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.callout.warn{border-left-color:var(--amber);background:#1f1910}
+.callout.bad{border-left-color:var(--red);background:#221314}
+.callout.good{border-left-color:var(--green);background:#0f2018}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>Zencoryx2</span>
+      <span class="brand-badge">multisport / v1</span>
+      <a href="../index.html" style="font-size:12px;font-weight:500;color:var(--muted)">← Root Dashboard</a>
+    </div>
+    <nav class="nav"><a href="index.html" class="active">Overview</a>
+<a href="projection.html" class="">Projection</a>
+<a href="bet.html" class="">Bet (Locked)</a>
+<a href="props.html" class="">Props / DK Gate</a>
+<a href="parlays.html" class="">9-of-10 Parlays</a>
+<a href="ncaab.html" class="">NCAAB / Leader</a>
+<a href="timeprice.html" class="">Time × Price</a>
+<a href="live.html" class="">Live Topics</a>
+<a href="ledger.html" class="">SHA-256 Ledger</a>
+<a href="review.html" class="">Flagged</a>
+<a href="questions.html" class="">Q&amp;A</a>
+<a href="suggestions.html" class="">Suggestions</a>
+<a href="limitations.html" class="">Limits &amp; Apps</a></nav>
+  </div>
+</header>
+<main>
+  <div class="surface-banner banner-neutral">
+    <span>OVERVIEW · ADDITIVE MULTI-SPORT &amp; TIME-PRICE SUB-SITE</span>
+    <span class="mono">Snapshot: 2026-12-18 UTC · Demo-Only · Fail-Closed</span>
+  </div>
+  
+<h1>Zencoryx2 Multi-Sport Research & Time × Price Terminal</h1>
+<p class="lead">
+  Self-contained additive sub-site covering <strong>NBA, NFL, NCAAF, NCAAB (M), and NCAAW (W)</strong> alongside
+  real empirical Kalshi demo microstructure computed from <strong>776,711 live Supabase ticks</strong> and
+  <strong>5,217 real NBA trade prints</strong>. Every unverified feed or losing strategy stays
+  <strong>strictly fail-closed</strong>.
+</p>
+
+<div class="grid g4">
+  <div class="card">
+    <div class="kpi-label">Live Supabase Ticks</div>
+    <div class="kpi-val">776,711</div>
+    <div class="kpi-sub">217 tickers · Dec 15–18 UTC · <a href="https://external-api.demo.kalshi.co/trade-api/v2/markets" target="_blank" rel="noopener noreferrer">Kalshi Demo API</a></div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">≥$0.10 Swings (Causality)</div>
+    <div class="kpi-val">1,303</div>
+    <div class="kpi-sub"><span class="neg">0 verified</span> · 79.0% in &lt;60s · 55.9% at 08–09 UTC</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">NBA Print Reversal Rate</div>
+    <div class="kpi-val">97.8%</div>
+    <div class="kpi-sub">44 reversals vs 1 continuations (79 jumps)</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Bet Surface Status</div>
+    <div class="kpi-val neg">LOCKED</div>
+    <div class="kpi-sub">0 / 4 strategies pass 8 validation gates · 0 live bets</div>
+  </div>
+</div>
+
+<h2>Core Empirical Findings (Verified 2026-12-18)</h2>
+<div class="grid g2">
+  <div class="card"><span class="pill p-blue">F-TP-01</span><h3>Fee drag turns positive gross fade into net loss</h3><p style="margin:6px 0;color:#cbd5e1;font-size:13px">Across 133 real Supabase z7_sim_trades for swing_fade: net PnL = -$67.06, estimated fees = $113.92 -&gt; gross PnL BEFORE fees = +$46.86 (+$0.35/trade). Meanwhile swing_momentum (802 trades) lost -$3,730.27 net (-$3,397.09 gross; 2.1% win rate).</p><div style="font-size:12px;color:var(--muted)"><strong>Action:</strong> Never chase jump spikes; maker/limit execution and verified fee tiers are mandatory before live deployment.</div></div><div class="card"><span class="pill p-blue">F-TP-02</span><h3>79.0% of swings happen in &lt;60s &amp; 55.9% cluster in 08:00-09:59 UTC</h3><p style="margin:6px 0;color:#cbd5e1;font-size:13px">1,030 / 1,303 z7_swings occur in &lt;60s windows. During 08:00-09:59 UTC, avg bid-ask spread spikes +72% ($0.0108 -&gt; $0.0184-$0.0188) while tick counts STAY FLAT (~28.7k vs 41.6k at 19:00 UTC).</p><div style="font-size:12px;color:var(--muted)"><strong>Action:</strong> Burst swings are liquidity-withdrawal / quote-widening artifacts, NOT high-volume news arrivals.</div></div><div class="card"><span class="pill p-blue">F-TP-03</span><h3>Phantom flicker dominates elections (KXECCOMPACT-30: 0.01 &lt;-&gt; 0.99)</h3><p style="margin:6px 0;color:#cbd5e1;font-size:13px">Multiple adjacent +/-$0.98 flips within 0-183 seconds keep pushing elections avg |delta| to ~$0.90. Zero (0 / 1,303) swings carry causality_verified=true.</p><div style="font-size:12px;color:var(--muted)"><strong>Action:</strong> Require minimum top-of-book depth &amp; dual-side quote persistence before emitting any move alert.</div></div><div class="card"><span class="pill p-blue">F-TP-04</span><h3>NBA real trade prints confirm extreme next-tick jump reversal</h3><p style="margin:6px 0;color:#cbd5e1;font-size:13px">Across 5,217 real KXNBAGAME trade prints (60 tickers), 79 adjacent &gt;=$0.10 jumps recorded 44 next-tick reversals vs 1 continuations (97.8% directional reversal rate).</p><div style="font-size:12px;color:var(--muted)"><strong>Action:</strong> Bid-ask bounce dominates naive &gt;=$0.10 jump triggers on NBA game books.</div></div>
+</div>
+
+<h2>Surface Map & Navigation</h2>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Surface</th><th>Classification</th><th>Live Status</th><th>Primary Evidence</th></tr></thead>
+  <tbody>
+    <tr><td><a href="projection.html">projection.html</a></td><td><span class="pill p-blue">PROJECTION</span></td><td>Safe to publish</td><td>Dual-estimator NBA calibration + official ESPN/NBA links</td></tr>
+    <tr><td><a href="bet.html">bet.html</a></td><td><span class="pill p-red">BET (LOCKED)</span></td><td>0 orders unlocked</td><td>Fail-closed 8-gate table (fees unverified, n=0 settled)</td></tr>
+    <tr><td><a href="props.html">props.html</a></td><td><span class="pill p-amber">GATED</span></td><td>0 props posted</td><td>Blank DraftKings columns + interactive devig/fee calculator</td></tr>
+    <tr><td><a href="parlays.html">parlays.html</a></td><td><span class="pill p-amber">GATED</span></td><td>0 parlays posted</td><td>Beta-Binomial shrinkage + Gaussian copula ρ vs naive slider</td></tr>
+    <tr><td><a href="ncaab.html">ncaab.html</a></td><td><span class="pill p-blue">PREREG</span></td><td>4 frozen SHA-256 specs</td><td>Skill-only leaderboard + conservation-checked rotation demo</td></tr>
+    <tr><td><a href="timeprice.html">timeprice.html</a></td><td><span class="pill p-green">EMPIRICAL</span></td><td>Live data snapshot</td><td>776,711 ticks + 5,217 NBA prints + seconds/min/hr switcher</td></tr>
+    <tr><td><a href="live.html">live.html</a></td><td><span class="pill p-green">LIVE BOARD</span></td><td>5 topics separated</td><td>Crypto / Elections / Gas / Culture / Golf + NBA injury PDF diff</td></tr>
+    <tr><td><a href="ledger.html">ledger.html</a></td><td><span class="pill p-green">CHAIN OK</span></td><td>4 entries verified</td><td>Tamper-evident SHA-256 pre-tip hash chain</td></tr>
+  </tbody>
+</table></div>
+
+  <footer>
+    <span>Zencoryx2 additive sub-site (<code>multisport/</code>) · Zero external CDNs · All metrics sourced from live Supabase <code>feaxzaenefobyfiuyyur</code> or committed repo captures.</span>
+    <span><a href="../directory.html">Site Directory</a> · <a href="limitations.html">Limitations Log</a> · <a href="review.html">Flagged for Review</a></span>
+  </footer>
+</main>
+
+</body>
+</html>
