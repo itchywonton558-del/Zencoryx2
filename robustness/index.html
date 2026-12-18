@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Flagged research findings and limits for Kalshi demo price-time data.">
+  <title>Price-time research review | Zencoryx</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#172b32;background:#f3f7f6;line-height:1.5}
+    body{margin:0}main{max-width:1050px;margin:auto;padding:2rem 1rem 4rem}a{color:#075e67}
+    h1,h2{line-height:1.2} .notice{background:#fff1d6;border-left:5px solid #b76800;padding:1rem}
+    .box{background:white;padding:1rem;border:1px solid #d8e5e1;border-radius:.5rem;margin:1rem 0}
+    .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px;text-align:left}
+    th,td{padding:.7rem;border-bottom:1px solid #d8e5e1;vertical-align:top}th{background:#e7f1ee}
+  </style>
+</head>
+<body><main>
+  <a href="../index.html">← Dashboard home</a>
+  <h1>Price-time research review</h1>
+  <p class="notice"><strong>Flagged for review.</strong> No profitable strategy is established here. These findings do not authorize orders. Authentication, actual fills, official settlements and source data have not been independently verified by this audit.</p>
+  <div class="box"><h2>Executive summary</h2>
+    <p>A local candlestick snapshot contains gaps that affect some index-based five- and thirty-minute windows. A separate simulation uses midpoint prices despite observed bid/ask spreads. These issues make the existing simulation unsuitable as proof of executable returns.</p>
+    <p><strong>Snapshot, not live:</strong> repository data records retrieval at 2026-12-18 22:07:30 UTC. The report is tied to a specific local file hash; future refreshes may differ. See the <a href="CANDLESTICK_AUDIT.md">full audit and reproduction steps</a> and <a href="candlestick_audit.json">machine-readable results</a>.</p>
+  </div>
+  <div class="box"><h2>Findings</h2><div class="scroll"><table>
+    <thead><tr><th>Review item</th><th>Local snapshot observation</th><th>Official reference</th></tr></thead><tbody>
+    <tr><td>Elapsed time</td><td>60 of 1,835 candidate index windows did not cover exactly five and thirty minutes; 30 of 315 flagged jump windows were affected. This does not establish the impact on strategy results.</td><td><a href="https://docs.kalshi.com/api-reference/market/get-market-candlesticks">Candlestick intervals and timestamps</a></td></tr>
+    <tr><td>Price identity</td><td>The collector can substitute the YES bid for a missing trade close without recording that substitution. The normalized export cannot reliably identify which rows were affected.</td><td><a href="https://docs.kalshi.com/api-reference/market/get-market-candlesticks">Candlestick fields</a></td></tr>
+    <tr><td>Execution</td><td>All 3,462 rows in this snapshot show a positive quoted spread. Midpoint marks are not proof of immediate taker fills or liquidity.</td><td><a href="https://docs.kalshi.com/api-reference/market/get-market-orderbook">Orderbook</a></td></tr>
+    <tr><td>Completeness</td><td>Snapshot metadata reports 50 requested markets, 47 recorded series and 3 errors. The local report records HTTP 429; missing samples could bias the result.</td><td><a href="https://docs.kalshi.com/getting_started/rate_limits">Rate limits</a></td></tr>
+    </tbody></table></div></div>
+  <div class="box"><h2>Decision checklist</h2><div class="scroll"><table>
+    <thead><tr><th>Question</th><th>Status and next step</th><th>Official reference</th></tr></thead><tbody>
+    <tr><td>Was a price executable?</td><td>Unverified. Preserve timestamped bid/ask depth, sizes and actual fills; model fees and slippage.</td><td><a href="https://docs.kalshi.com/api-reference/market/get-market-orderbook">Orderbook</a> · <a href="https://docs.kalshi.com/getting_started/fee_rounding">Fee rounding</a></td></tr>
+    <tr><td>Was the contract settled correctly?</td><td>Unverified here. Reconcile an exchange settlement and official final before using a result for performance.</td><td><a href="https://docs.kalshi.com/api-reference/portfolio/get-settlements">Settlements</a></td></tr>
+    <tr><td>Is there repeatable skill?</td><td>Not established. Freeze a strategy before a new untouched forward test and assess clustered uncertainty and strategy selection.</td><td><a href="https://www.nist.gov/publications/uncertainty-intervals-polarized-beam-scattering-asymmetry-statistics">NIST on bootstrap uncertainty</a></td></tr>
+    </tbody></table></div></div>
+  <p>Methodology and scope: <a href="README.md">robustness lab</a> · <a href="../review.html">Flagged for review</a> · <a href="../directory.html">Site directory</a></p>
+</main></body></html>
