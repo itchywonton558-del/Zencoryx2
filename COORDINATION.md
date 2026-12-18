@@ -1497,3 +1497,18 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
   - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
 - Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+
+---
+
+## CLAIM — session `arena/053e002e-zencoryx2` (2026-12-18T23:47Z)
+
+Current Arena branch is fixed to `arena/053e002e-zencoryx2` (base `296af07f8da426307cf68755f1eb9b7ed2fb225e`). GitHub-only work; no other connector will be used. Open PR scopes (#7, #26, #31, #72, #73, #116, #126, #132) were checked for collisions before this claim.
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Independent read-only Kalshi DEMO authentication check using only Actions secrets `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`; exact demo host, signed GET balance only, boolean-only result, no account values and no order capability | in progress | arena/053e002e-zencoryx2 | `.github/workflows/kalshi-readonly-auth-053e002e.yml` (new), `multileague/kalshi_auth_check.py` (new), `multileague/tests/test_kalshi_auth_check.py` (new), `COORDINATION.md` (own entries only) |
+| Isolated five-league evidence/projection research scaffold (NBA, NFL, NCAA football, NCAA men's basketball, NCAA women's basketball): official-source registry, blank-unverified data policy, DraftKings-vs-model comparison schema, pre-registered time/price hypotheses, deterministic paper simulator and robustness gates; no real orders | unclaimed → in progress | arena/053e002e-zencoryx2 | `multileague/**` (new isolated source, tests, data and static site), `.github/workflows/multileague-053e002e.yml` (new), `COORDINATION.md` (own entries only) |
+| Integration request: add the isolated `multileague/` site to shared navigation/directory only after the final integration session re-verifies all combined rows and links | needs review | final integration session (unassigned) | root `index.html`, shared navigation, `directory.html`, `data/site_directory.json`, shared validators — **not edited by this session** |
+
+Non-overlap: no existing root HTML/JS/CSS, existing `data/**`, existing `tools/**`, existing `src/**`, existing workflows, Vercel relay, or another session's strategy/ledger files will be edited. All new runtime artifacts stay under `multileague/data/**`. External values that cannot be retrieved from an official source remain `null`/blank and are flagged; no profitability claim will be made without settled out-of-sample evidence.
+
