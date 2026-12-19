@@ -1,0 +1,231 @@
+{
+ "generated_at_utc": "2026-12-19T00:22:39Z",
+ "inputs": {
+  "price_history": {
+   "path": "data/origination/price_history.json",
+   "count": 14920,
+   "updated_at": "2026-12-17T03:21:27+00:00",
+   "source": "origination refresh snapshots"
+  },
+  "live_capture": {
+   "path": "data/live-capture/kalshi_price_history.json",
+   "captured_at_utc": "2026-12-18T22:39:26+00:00",
+   "events": 96,
+   "series": [
+    "KXNBAGAME"
+   ]
+  }
+ },
+ "network": "none \u2014 committed captures only",
+ "observation_gaps": {
+  "markets": 1471,
+  "points": 14920,
+  "by_gap_bucket": {
+   "0-60s": {
+    "n_gaps": 3278,
+    "median_abs_dp": 0.0,
+    "mean_abs_dp": 0.0004,
+    "max_abs_dp": 0.03,
+    "sharp_moves_ge_0_10": 0,
+    "sharp_rate": 0.0,
+    "mean_abs_dp_per_observed_hour": 0.113
+   },
+   "1-10min": {
+    "n_gaps": 6107,
+    "median_abs_dp": 0.0,
+    "mean_abs_dp": 0.0034,
+    "max_abs_dp": 0.61,
+    "sharp_moves_ge_0_10": 1,
+    "sharp_rate": 0.0002,
+    "mean_abs_dp_per_observed_hour": 0.1973
+   },
+   "10-60min": {
+    "n_gaps": 968,
+    "median_abs_dp": 0.0,
+    "mean_abs_dp": 0.0003,
+    "max_abs_dp": 0.03,
+    "sharp_moves_ge_0_10": 0,
+    "sharp_rate": 0.0,
+    "mean_abs_dp_per_observed_hour": 0.0008
+   },
+   "6-24h": {
+    "n_gaps": 3096,
+    "median_abs_dp": 0.0,
+    "mean_abs_dp": 0.0552,
+    "max_abs_dp": 0.99,
+    "sharp_moves_ge_0_10": 382,
+    "sharp_rate": 0.1234,
+    "mean_abs_dp_per_observed_hour": 0.0108
+   },
+   ">24h": {
+    "n_gaps": 0,
+    "median_abs_dp": null,
+    "mean_abs_dp": null,
+    "max_abs_dp": null,
+    "sharp_moves_ge_0_10": 0,
+    "sharp_rate": null,
+    "mean_abs_dp_per_observed_hour": null
+   }
+  },
+  "competitive_subset": {
+   "rule": "both endpoint prices in [0.02, 0.98] (disclosed segmentation; excludes frozen near-settlement levels)",
+   "by_gap_bucket": {
+    "0-60s": {
+     "n_gaps": 2228,
+     "median_abs_dp": 0.0,
+     "mean_abs_dp": 0.0006,
+     "max_abs_dp": 0.03,
+     "sharp_moves_ge_0_10": 0,
+     "sharp_rate": 0.0,
+     "mean_abs_dp_per_observed_hour": 0.1662
+    },
+    "1-10min": {
+     "n_gaps": 5261,
+     "median_abs_dp": 0.0,
+     "mean_abs_dp": 0.0039,
+     "max_abs_dp": 0.07,
+     "sharp_moves_ge_0_10": 0,
+     "sharp_rate": 0.0,
+     "mean_abs_dp_per_observed_hour": 0.2267
+    },
+    "10-60min": {
+     "n_gaps": 521,
+     "median_abs_dp": 0.0,
+     "mean_abs_dp": 0.0005,
+     "max_abs_dp": 0.03,
+     "sharp_moves_ge_0_10": 0,
+     "sharp_rate": 0.0,
+     "mean_abs_dp_per_observed_hour": 0.0014
+    },
+    "6-24h": {
+     "n_gaps": 1738,
+     "median_abs_dp": 0.0,
+     "mean_abs_dp": 0.0263,
+     "max_abs_dp": 0.6,
+     "sharp_moves_ge_0_10": 127,
+     "sharp_rate": 0.0731,
+     "mean_abs_dp_per_observed_hour": 0.0071
+    },
+    ">24h": {
+     "n_gaps": 0,
+     "median_abs_dp": null,
+     "mean_abs_dp": null,
+     "max_abs_dp": null,
+     "sharp_moves_ge_0_10": 0,
+     "sharp_rate": null,
+     "mean_abs_dp_per_observed_hour": null
+    }
+   }
+  }
+ },
+ "convergence_to_settlement": {
+  "events_with_official_settlement": 57,
+  "events_scored": 14,
+  "by_hours_to_settlement": {
+   "0-6h": {
+    "n_points": 23,
+    "mean_abs_error_vs_outcome": 0.5483,
+    "median_abs_error_vs_outcome": 0.5
+   },
+   "6-24h": {
+    "n_points": 195,
+    "mean_abs_error_vs_outcome": 0.591,
+    "median_abs_error_vs_outcome": 0.575
+   },
+   "1-3d": {
+    "n_points": 0,
+    "mean_abs_error_vs_outcome": null,
+    "median_abs_error_vs_outcome": null
+   },
+   "3-7d": {
+    "n_points": 0,
+    "mean_abs_error_vs_outcome": null,
+    "median_abs_error_vs_outcome": null
+   },
+   ">7d": {
+    "n_points": 0,
+    "mean_abs_error_vs_outcome": null,
+    "median_abs_error_vs_outcome": null
+   }
+  },
+  "per_event": [
+   {
+    "event_ticker": "KXNBAGAME-26DEC15DENPOR",
+    "n_points": 10,
+    "mean_err": 0.5
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16CLEORL",
+    "n_points": 16,
+    "mean_err": 0.5925
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16DALBKN",
+    "n_points": 16,
+    "mean_err": 0.4025
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16GSWIND",
+    "n_points": 16,
+    "mean_err": 0.5534
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16LACCHA",
+    "n_points": 16,
+    "mean_err": 0.5816
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16LALMIN",
+    "n_points": 16,
+    "mean_err": 0.5703
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16MIAMEM",
+    "n_points": 16,
+    "mean_err": 0.4556
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16MILHOU",
+    "n_points": 16,
+    "mean_err": 0.8828
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16NYKNOP",
+    "n_points": 16,
+    "mean_err": 0.31
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16PHXDET",
+    "n_points": 16,
+    "mean_err": 0.6356
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16SACOKC",
+    "n_points": 16,
+    "mean_err": 0.85
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16SASTOR",
+    "n_points": 16,
+    "mean_err": 0.4947
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16UTACHI",
+    "n_points": 16,
+    "mean_err": 0.5219
+   },
+   {
+    "event_ticker": "KXNBAGAME-26DEC16WASBOS",
+    "n_points": 16,
+    "mean_err": 0.8275
+   }
+  ]
+ },
+ "caveats": [
+  "Sampling is irregular (poller/capture cadence), so gap buckets describe observed movements, not a diffusion or a volatility-per-square-root-time estimate.",
+  "Single series (KXNBAGAME game moneyline) on the Kalshi DEMO exchange; results do not transfer to other series, perps, or the real exchange without re-estimation.",
+  "Convergence uses only events with an official settlement_ts artifact; points after settlement are excluded, never back-filled. In this capture 43 of 57 settled events were first observed after their settlement_ts and therefore contribute zero points; the convergence table is driven by the remaining events.",
+  "Gap tables exist in two disclosed cuts: all observed gaps, and a competitive-range subset with both endpoints in [0.02, 0.98] (removes frozen 0.01/0.99 levels).",
+  "Sharp-move threshold fixed at |\u0394price| >= $0.10 between consecutive observations within the same market."
+ ]
+}
