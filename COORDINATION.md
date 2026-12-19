@@ -1554,3 +1554,75 @@ Second run, with the 429 fix merged, completed with **zero throttled requests an
 **Pages:** `/pages/builds` shows `75a5bec` (this fix) **built**, `cf883e4` built; the legacy builder is publishing. Two failures remain explained only as the generic `Page build failed` (F-49) — no Jekyll log is exposed, so the cause stays unproven rather than guessed.
 
 **Still not done (unchanged, and stated on-site):** no NFL/NCAAF backtest; no official NFL/NCAAF schedule/injury feed wired (only NBA has `nbaref/`); DraftKings prices unverified; no bets placed this session; 1-minute autocorrelation remains suggestive, not tradable (F-MS-09).
+---
+
+## CLAIM — session `arena/22e5d79b-zencoryx2` (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Cross-sport time–price panel: provenance-gated NBA/NFL/NCAA football/NCAA men’s and women’s basketball schedule/result and public Kalshi market collection; timestamped price/liquidity panel; frozen leak-free time-to-close hypotheses and robustness gates; labeled simulated fills only; isolated static review dashboard | yielded — duplicate lane claimed and merged by arena/cbc28081-zencoryx2 (PR #138) | arena/22e5d79b-zencoryx2 | `timepanel/**` (new), `timepanel_src/**` (new), `data/timepanel/**` (new), `.github/workflows/timepanel.yml` (new), `tests/test_timepanel.py` (new), `COORDINATION.md` (this claim and own log only) |
+
+- Non-overlap: PRs #133/#134/#136 own their read-only authentication workflows; PR #135 owns `tools/time_edge.py` and `docs/time-edge.md`; PR #136 owns `college/**`. This session does not edit those files, place authenticated orders, reuse historical credentials, or change shared root navigation/generated directory outputs.
+- Fixed Arena branch `arena/22e5d79b-zencoryx2` is used instead of creating a session branch, per the active session rule. External official-source fetches run on GitHub Actions because authoring-sandbox egress is GitHub-only. Missing feeds/values remain blank/null and flagged; no picks or profitability are inferred.
+
+- **Yield / handoff:** main advanced to PR #138 (`arena/cbc28081-zencoryx2`) while this claim was being rebased. That session claimed and delivered the overlapping multi-sport/time-price implementation first. This session yields implementation ownership and will not edit `multisport/**` or duplicate its collector. Any frozen specification already committed is retained only as history; subsequent work is limited to a separately scoped independent audit/replication.
+
+## CLAIM — session `arena/22e5d79b-zencoryx2` (independent audit lane, 2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Independent adversarial audit/replication of merged PR #135 and PR #138: verify read-only auth outcome from sanitized Actions logs; reproduce time-edge calculations; test the 9/10 prop screen for construction bias, as-of/injury gates and source rows; independently check parlay/copula math and robustness gates; publish findings and regression tests without editing the audited implementations | done — branch audit/evidence delivered; owner remediation and newer-change review pending | arena/22e5d79b-zencoryx2 | `audit/independent/**` (new), `tools/independent_audit.py` (new), `tests/test_independent_audit.py` (new), `.github/workflows/independent-audit.yml` (new), `COORDINATION.md` (own rows/logs only) |
+
+- The earlier `timepanel/**` / `timepanel_src/**` implementation claim is yielded to `arena/cbc28081-zencoryx2` (PR #138). Those not-yet-merged files are removed from the active branch so they are not presented as a competing implementation. The frozen-spec commits remain in this branch's history for transparency.
+- Read-only audit only for `multisport/**`, `tools/time_edge*.py`, `research/time-edge/**`, `docs/time-edge.md`, and their workflows. Requests for code changes will be logged here rather than editing another session's files. No orders, credentials, shared root navigation, or generated shared directory outputs are touched.
+- Rebase conflict record: `COORDINATION.md` conflicted when main advanced through PRs #135/#137/#138. Resolution preserved the complete incoming claims/logs and appended this session's yielded claim; no incoming work was discarded. A non-fast-forward push after that rebase used `--force-with-lease` only after verifying the remote contained solely this session's earlier claim commit.
+
+### Session log (arena/22e5d79b) — independent PR #135/#138 audit
+
+- **2026-12-19 implementation complete; integration record below.** Added only the claimed auditor, 43-test stdlib suite, read-only workflow, and deterministic evidence. `python3 -m unittest tests.test_independent_audit -v` → 43/43 pass; `python3 tools/independent_audit.py --check` → pass; existing multisport 21/21 and time-edge 5/5 pass. The workflow repeats these checks with outbound Python socket/URL access blocked and fails if the checkout becomes dirty.
+- **Pinned snapshot:** base `296af07f8da426307cf68755f1eb9b7ed2fb225e`; PR #135 merge `9a2f0cc67924427a3b5df39ea8b68d3f43e92d17`; PR #138 merge `4d093e105e35560559e104901719a8b1340d46ba`. All 46 pinned input SHA-256 values match Git input snapshot `324725ee4fe780fee25078c0d328a585d661e40f`; the analysis worktree HEAD was `12cfedb6d6d17373332d7123e28160410b03b0ac`. The tape blob is `74abfe2a8f7fc46c1c86d147de5a14936041c74b` at base, both reviewed merges, and HEAD. Main comparison `324725ee4fe780fee25078c0d328a585d661e40f..64eaef4de3aa081d9f03ffdd4b770d02edf74708` changed no pinned audited file. This is committed-snapshot verification, not live/current verification.
+- **Evidence:** `audit/independent/report.md` and `evidence.json` separate 17 reproduced defects, 13 narrowly scoped independent passes, 10 missing-evidence items, and 5 unverified official-rule items. Independent reproductions include 441 eligible player-stat histories/339 positive lines, 1,000/1,000 displayed cells, all five parlay selections, raw-stat rho 0.2526 (n=6,510), two-leg copula agreement within 0.0000024, 68 series/10,863 points, pooled autocorrelation −0.3123 (10,728 pairs), and PR #135's exact 4-signal/2-paired/1-game/−13.5-cent abstain.
+- **Important interpretation limits:** all 339 constructed lines fail strict `value > line` 9/10, but committed Kalshi X+ rules can make `>=` correct; the defect is the missing exact offered market/rule/price/date join. Name grouping gives 339 versus 336 in the stable-ID sensitivity diagnostic, not an authoritative corrected total. Seven constructed rows associate with OUT statuses in the committed injury snapshot by stable ID; no precise historical exclusion is claimed. The 100 conflicting tape timestamp groups are a provenance issue, not proof of fabrication. Official Kalshi docs identify trade creation as fill time but do not resolve those conflicts or tape completeness.
+- **Unknowns preserved:** sanitized Actions log retrieval for run `50413584411` remained HTTP 403 rate-limited at `2026-12-19T00:01:56Z`; current PR #138 authentication is UNVERIFIED. Missing secrets reproduce `AUTH_CHECK: SKIPPED` with exit 0 under a credential-free, cryptography-stubbed, network-blocked probe. No committed prospective Q1 quotes/report exists. Eight named connectors reported enabled and GitHub unsupported during tool discovery; no connector objects were read/written and no credentials were validated.
+- **Safety:** no credential files/values read, no orders placed, no auditor network calls, no audited engine edits, and no shared navigation/generated-output edits. Order capture was fully stubbed. External official documentation and one NBA box-score spot check were separate fetches and are labeled as such in the evidence.
+- **2026-12-19 integration record:** rebased onto `ae5c9c42e0da59417dc335c076e880a040b01aac` (after an intermediate `75a5bec4dea15ba242890bf84d4d6637fd143d3d` rebase). Two `COORDINATION.md` conflicts were resolved as unions, preserving incoming main logs and this session's claims; no commits were skipped. Net diff versus integrated main is exactly the six claimed files. Historical `python3 tools/independent_audit.py --check` passes by reading temporary copies of the fixed `324725e` Git objects; 43/43 independent tests pass. The newer integrated-worktree suites also pass: 43/43 multisport and 5/5 time-edge. These current test passes do not prove that any historical finding was remediated.
+- **Newer-worktree drift is separate:** `python3 tools/independent_audit.py --current-status` returned the documented drift exit 2 for 10 pinned files: `multisport/engine/build.py`, `multisport/engine/series_registry.py`, `multisport/app.js`, `multisport/index.html`, `multisport/live.html`, `multisport/review.html`, `multisport/data/dashboard.json`, `multisport/data/series_registry.json`, `multisport/tests/test_multisport.py`, and `.github/workflows/multisport.yml`. Incoming main now contains newer public probe/capture code and claims; those changes were not independently audited in this PR #135/#138 snapshot report and must not be represented as verified or fixed by it. `historical_evidence_affected` remains false. Current authentication also remains unknown.
+
+#### Requested owner changes and evidence (not applied by this audit lane)
+
+Full numerical evidence and complete wording are in `audit/independent/report.md` → **Requested changes logged for owners**. This owned log records every actionable finding:
+
+| Finding | Owner lane | Requested change / evidence |
+|---|---|---|
+| D-01 | PR #138 | Join exact market/event/game/slate/strike/rules/timestamped prices; define equality or push per offered market; do not present historical board joins as current. |
+| D-02 | PR #138 | Add as-of time, stable player/game IDs, played/missing-data semantics, dated injury join, and future/OUT tests. |
+| D-03 | PR #138 | Group by stable player ID with name aliases; decide inactive/blank-window semantics before correcting totals. |
+| D-04 | PR #138 | Use explicit same-game legs and leakage-free binary strike dependence, or withhold rho-adjusted prices. |
+| D-05 | PR #138 | Return null/unsupported for 3+ leg rho adjustment or implement and validate the multivariate model. |
+| D-06 | PR #138 | Implement BH step-up and fail closed on preregistration, multiple-testing, walk-forward, and freshness evidence. |
+| D-07 | PR #138 | Validate price/count/side/result and bind settlement to official market/status/result and market type. |
+| D-08 | PR #138 | Replace invalid `gtc` with the official enum, inspect remaining_count, and keep execution disabled pending owned review. |
+| D-09 | PR #138 | Implement an owned capped paper-only fill/append/settlement path with evidence, or remove the unwired portfolio claims. |
+| D-10 | PR #138 | Use revision-aware trading `close_time`, separate occurrence/start time, and regenerate time-to-close claims. |
+| D-11 | PR #138 | Stratify sampling intervals and normalize returns/volatility by elapsed time; stop calling mixed-cadence pools fixed-interval estimates. |
+| D-12 | PR #138 | Make missing auth secrets fail/blocked rather than exit 0; require explicit sanitized SUCCEEDED evidence tied to run/commit/time. |
+| D-13 | PR #138 | Wire raw selectable histories and advertised topic/resolution/depth views, or narrow Live page claims to bucket aggregates. |
+| D-14 | PR #138 | Publish complete/paginated props with stable IDs and market joins; reconcile 339 qualifiers versus 100 stored/60 rendered. |
+| D-15 | PR #138 | Generate registry counts from pinned snapshots and distinguish committed-snapshot VERIFIED from fresh current verification. |
+| D-16 | PR #135 | Preserve trade IDs/raw timestamps/ingestion sequence; define conflict handling and verify public trade-history completeness. |
+| D-17 | PR #138 | Join exact market/series/account fee rules and model precision rounding/rebates before calling PnL fee-complete. |
+| M-01 | PR #138 | Supply sanitized Actions proof of explicit authentication success; SKIPPED, connector state, and old auth_ok artifacts are insufficient. |
+| M-02 | PR #135 | Attach immutable prospective Q1 quotes/report with protocol hash, timestamps, errors, and event-clustered holdout results. |
+| M-03 | PR #138 | Add timestamped exact Kalshi/DraftKings market and bet-slip responses joined by player/game/strike IDs. |
+| M-04 | PR #138 | Preserve slate/as-of timestamps, stable IDs, injury PDF hash/revision, and played/inactive semantics. |
+| M-05 | PR #138 | Supply pre-tip frozen specs, versioned train/holdout splits, binary dependence study, and official settled-result evidence. |
+| M-06 | PR #138 | If paper trading is claimed, provide ledger, signal/spec hashes, official result IDs, fee evidence, and chain verification. |
+| M-07 | PR #138 | Join contemporaneous official artifacts to each sharp move or leave cause null/UNVERIFIED. |
+| M-08 | PR #138 | Record fresh public market responses/retrieval times before using VERIFIED as a current/live claim. |
+| M-09 | shared nbaref owner | Retain official response hashes/status per game and expand box-score checks beyond the single matched sample. |
+| M-10 | shared owner | Use only authorized relevant connector objects with recorded IDs/timestamps; enablement is not verification. |
+| U-01 | PR #138 | Retrieve exact offered DraftKings equality/participation/injury/void/settlement rules; general pages are insufficient. |
+| U-02 | PR #138 | Join current public series/market fees and authorized account precision; do not infer exact fees from the quadratic alone. |
+| U-03 | PR #138 | Join current public Kalshi rules/prices/lifecycle state by ticker and retrieval time; committed X+ text is not current proof. |
+| U-04 | PR #135 | Obtain raw trade IDs/public history and document ordering/duplicates/live-versus-historical completeness; do not infer fabrication. |
+| U-05 | PR #138 | Define binary/scalar/push settlement per official market result and reject unsupported generic results. |

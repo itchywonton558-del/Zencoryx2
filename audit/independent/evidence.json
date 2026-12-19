@@ -1,0 +1,3720 @@
+{
+  "analysis": {
+    "auth_probe": {
+      "credential_environment_supplied": false,
+      "cryptography_stubbed": true,
+      "extracted": true,
+      "interpretation": "SKIPPED with exit 0 is not authentication success; no current auth outcome is inferred.",
+      "missing_credentials_skip_exit_zero": true,
+      "network_block_was_installed": true,
+      "network_block_was_triggered": false,
+      "output": "AUTH_CHECK: SKIPPED (KALSHI_KEY_ID and/or KALSHI_PRIVATE_KEY not configured)\n",
+      "returncode": 0
+    },
+    "existing_tests": [
+      {
+        "command": "python3 -m unittest discover -s multisport/tests -v",
+        "credential_variables_removed": true,
+        "network_block_installed": true,
+        "returncode": 0,
+        "status": "pass",
+        "tests_run": 21
+      },
+      {
+        "command": "python3 -m unittest tests.test_time_edge -v",
+        "credential_variables_removed": true,
+        "network_block_installed": true,
+        "returncode": 0,
+        "status": "pass",
+        "tests_run": 5
+      }
+    ],
+    "manual_observations": {
+      "actions_auth": {
+        "last_attempt_at": "2026-12-19T00:01:56Z",
+        "outcome": "unknown",
+        "result": "HTTP 403 API rate limit",
+        "run_id": "50413584411",
+        "url": "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50413584411"
+      },
+      "connectors": {
+        "credentials_validated": false,
+        "enabled": [
+          "google_docs",
+          "google_drive",
+          "google_sheets",
+          "google_slides",
+          "linear",
+          "notion",
+          "supabase",
+          "vercel"
+        ],
+        "github": "unsupported",
+        "objects_read": 0,
+        "objects_written": 0
+      },
+      "nba_box_sample": {
+        "blanket_log_verification": false,
+        "game_id": "0022600383",
+        "matched": {
+          "ast": 1,
+          "away": "ATL",
+          "away_score": 122,
+          "final_status": true,
+          "home": "DEN",
+          "home_score": 115,
+          "minutes": "11:18",
+          "player": "Aaron Wiggins",
+          "pts": 2,
+          "quarter_sums": true,
+          "reb": 0
+        },
+        "mode": "separate external fetch; not rerun offline",
+        "url": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600383.json"
+      },
+      "official_rule_reviews": {
+        "mode": "external documentation reviewed 2026-12-18/19; offline tool does not rerun",
+        "source_ids": [
+          "SRC-KALSHI-ENV",
+          "SRC-KALSHI-KEYS",
+          "SRC-KALSHI-ORDER",
+          "SRC-KALSHI-LIFECYCLE",
+          "SRC-KALSHI-SETTLEMENT",
+          "SRC-KALSHI-FEES",
+          "SRC-KALSHI-FEE-SCHEDULE",
+          "SRC-KALSHI-SERIES-FEES",
+          "SRC-KALSHI-TRADES",
+          "SRC-KALSHI-HISTORY",
+          "SRC-DK-GENERAL",
+          "SRC-DK-BASKETBALL",
+          "SRC-DK-PROPS",
+          "SRC-NBA-INJURY",
+          "SRC-NBA-BOX"
+        ]
+      }
+    },
+    "non_findings": {
+      "demo_hosts": "both official demo hosts supported; host difference is not a defect",
+      "desk_series_point_index_1": "candlestick close (confirmed in desk/engine/site_data.py)",
+      "forward_quote_filter": "quote retention and simulate rejection reconciled with protocol",
+      "time_price_buckets": "disjoint first matching upper bound",
+      "timestamp_conflicts": "provenance concern, not proof of fabrication"
+    },
+    "paper": {
+      "advertised_ledger_exists": false,
+      "all_probes_synthetic": true,
+      "arbitrary_result_settlement": {
+        "payout": 0.0,
+        "pnl": -1.035,
+        "result": "perhaps"
+      },
+      "arbitrary_side_fill": {
+        "contracts": 1.0,
+        "price": 0.5,
+        "side": "sideways",
+        "status": "open"
+      },
+      "fee_probe": {
+        "contracts": 3,
+        "independent_raw_quadratic_ceil_6dp": 0.046431,
+        "limit": "Official account-precision rounding fees, per-order rebate accumulation, and exact market/series multipliers are not modeled here.",
+        "matches": true,
+        "price": 0.33,
+        "target": 0.046431
+      },
+      "ledger_probe": {
+        "independent_before": {
+          "entries": 2,
+          "valid": true
+        },
+        "independent_detects_tamper": true,
+        "target_before_ok": true,
+        "target_detects_tamper": true
+      },
+      "negative_contract_fill": {
+        "contracts": -2.0,
+        "cost": -1.0,
+        "notional": -1.0,
+        "price": 0.5,
+        "status": "open"
+      },
+      "negative_price_fill": {
+        "contracts": 1.0,
+        "cost": -0.5,
+        "notional": -0.5,
+        "price": -0.5,
+        "status": "open"
+      },
+      "official_time_in_force_enum": [
+        "fill_or_kill",
+        "good_till_canceled",
+        "immediate_or_cancel"
+      ],
+      "order_capture": {
+        "body": {
+          "client_order_id": "AUDIT-NO-NETWORK",
+          "count": "1",
+          "post_only": false,
+          "price": "50",
+          "self_trade_prevention_type": "taker_at_cross",
+          "side": "yes",
+          "ticker": "SYNTH-NO-NETWORK",
+          "time_in_force": "gtc"
+        },
+        "method": "POST",
+        "path": "/portfolio/events/orders"
+      },
+      "order_capture_network": "fully stubbed; signed_headers and http_json replaced; no credentials read",
+      "production_call_sites": [],
+      "push_settlement": {
+        "payout": 1.0,
+        "pnl": -0.035,
+        "result": "push"
+      },
+      "settlement_limit": "All fills/results are synthetic. No official final/status matching exists in settle(); scalar and market-specific push semantics are not established.",
+      "workflow_contains_fill_or_settlement_calls": false,
+      "zero_price_fill": {
+        "contracts": 10.0,
+        "cost": 0.0,
+        "fee": 0.0,
+        "notional": 0.0,
+        "price": 0.0,
+        "side": "yes",
+        "status": "open"
+      },
+      "zero_price_yes_settlement": {
+        "payout": 10.0,
+        "pnl": 10.0,
+        "result": "yes"
+      }
+    },
+    "parlays": {
+      "all_use_pooled_rho": true,
+      "copula_checks": [
+        {
+          "absolute_difference": 2.3903332676544764e-06,
+          "independent_unrounded": 0.9061920611414891,
+          "marginals": [
+            0.95,
+            0.95
+          ],
+          "target_unrounded": 0.9061944514747567,
+          "team": "ATL"
+        },
+        {
+          "absolute_difference": 2.3903332676544764e-06,
+          "independent_unrounded": 0.9061920611414891,
+          "marginals": [
+            0.95,
+            0.95
+          ],
+          "target_unrounded": 0.9061944514747567,
+          "team": "UTA"
+        },
+        {
+          "absolute_difference": 2.3903332676544764e-06,
+          "independent_unrounded": 0.9061920611414891,
+          "marginals": [
+            0.95,
+            0.95
+          ],
+          "target_unrounded": 0.9061944514747567,
+          "team": "OKC"
+        },
+        {
+          "absolute_difference": 2.3903332676544764e-06,
+          "independent_unrounded": 0.9061920611414891,
+          "marginals": [
+            0.95,
+            0.95
+          ],
+          "target_unrounded": 0.9061944514747567,
+          "team": "TOR"
+        },
+        {
+          "absolute_difference": 2.3903332676544764e-06,
+          "independent_unrounded": 0.9061920611414891,
+          "marginals": [
+            0.95,
+            0.95
+          ],
+          "target_unrounded": 0.9061944514747567,
+          "team": "HOU"
+        }
+      ],
+      "correlation_reproduction": {
+        "eligible_groups": 288,
+        "groups_used": 288,
+        "n": 6510,
+        "rho_rounded_4dp": 0.2526,
+        "rho_unrounded": 0.2525807746533351,
+        "transform": "Regular Season played rows; eligible (player_id, team) groups; within-group population z-scores of raw PTS and REB; pooled Pearson",
+        "validation_limit": "This is not a strike-specific binary/tetrachoric outcome correlation."
+      },
+      "game_id_present_in_any_leg": false,
+      "max_copula_absolute_difference": 2.3903332676544764e-06,
+      "pooled_rho": 0.2526,
+      "published_correlation_row": {
+        "ci95_high": 0.2757,
+        "ci95_low": 0.2292,
+        "groups": 288,
+        "low_n": false,
+        "n": 6510,
+        "pair": "same player, same game: PTS vs REB",
+        "rho": 0.2526
+      },
+      "published_pricing": [
+        {
+          "naive": 0.9025,
+          "rho": 0.2526,
+          "rho_adjusted": 0.9062
+        },
+        {
+          "naive": 0.9025,
+          "rho": 0.2526,
+          "rho_adjusted": 0.9062
+        },
+        {
+          "naive": 0.9025,
+          "rho": 0.2526,
+          "rho_adjusted": 0.9062
+        },
+        {
+          "naive": 0.9025,
+          "rho": 0.2526,
+          "rho_adjusted": 0.9062
+        },
+        {
+          "naive": 0.9025,
+          "rho": 0.2526,
+          "rho_adjusted": 0.9062
+        }
+      ],
+      "published_rows": 5,
+      "same_player_pts_reb_pairs": 0,
+      "selected_signature": [
+        {
+          "legs": [
+            {
+              "line": 1.0,
+              "player": "Aaron Wiggins",
+              "stat": "AST"
+            },
+            {
+              "line": 3.0,
+              "player": "Dyson Daniels",
+              "stat": "AST"
+            }
+          ],
+          "team": "ATL"
+        },
+        {
+          "legs": [
+            {
+              "line": 8.0,
+              "player": "Ace Bailey",
+              "stat": "PTS"
+            },
+            {
+              "line": 6.0,
+              "player": "Brice Sensabaugh",
+              "stat": "PTS"
+            }
+          ],
+          "team": "UTA"
+        },
+        {
+          "legs": [
+            {
+              "line": 2.0,
+              "player": "Ajay Mitchell",
+              "stat": "REB"
+            },
+            {
+              "line": 3.0,
+              "player": "Ajay Mitchell",
+              "stat": "AST"
+            }
+          ],
+          "team": "OKC"
+        },
+        {
+          "legs": [
+            {
+              "line": 2.0,
+              "player": "Allen Graves",
+              "stat": "REB"
+            },
+            {
+              "line": 2.0,
+              "player": "Ja'Kobe Walter",
+              "stat": "REB"
+            }
+          ],
+          "team": "TOR"
+        },
+        {
+          "legs": [
+            {
+              "line": 1.0,
+              "player": "Amen Thompson",
+              "stat": "AST"
+            },
+            {
+              "line": 4.0,
+              "player": "Jabari Smith Jr.",
+              "stat": "REB"
+            }
+          ],
+          "team": "HOU"
+        }
+      ],
+      "selection_exact": true,
+      "selection_rule": "First two qualifiers from each of the first five teams; no game_id or same-player constraint.",
+      "three_leg_probe": {
+        "naive": 0.729,
+        "rho": 0.2526,
+        "rho_adjusted": 0.729
+      }
+    },
+    "props": {
+      "displayed_cells_checked": 1000,
+      "displayed_mismatches": [],
+      "displayed_rows": 100,
+      "eligible_player_stat_histories": 441,
+      "identity": {
+        "id_grouped_qualifiers": 336,
+        "luka": {
+          "caution": "The 336 ID-grouped count is a sensitivity diagnostic, not an authoritative correction until played-game and missing-data semantics are decided.",
+          "id_grouped_qualifier_count": 0,
+          "inactive_rows_by_name": {
+            "Luka Doncic": 4,
+            "Luka Dončić": 0
+          },
+          "last10": [
+            {
+              "ast": "8",
+              "date_et": "2026-11-20",
+              "min": "36.1",
+              "player": "Luka Dončić",
+              "pts": "25",
+              "reb": "4"
+            },
+            {
+              "ast": "8",
+              "date_et": "2026-11-23",
+              "min": "32.85",
+              "player": "Luka Dončić",
+              "pts": "28",
+              "reb": "4"
+            },
+            {
+              "ast": "8",
+              "date_et": "2026-11-27",
+              "min": "38.5167",
+              "player": "Luka Dončić",
+              "pts": "31",
+              "reb": "6"
+            },
+            {
+              "ast": "6",
+              "date_et": "2026-11-29",
+              "min": "35.9167",
+              "player": "Luka Dončić",
+              "pts": "38",
+              "reb": "7"
+            },
+            {
+              "ast": "9",
+              "date_et": "2026-11-30",
+              "min": "37.1167",
+              "player": "Luka Dončić",
+              "pts": "26",
+              "reb": "1"
+            },
+            {
+              "ast": "11",
+              "date_et": "2026-12-02",
+              "min": "37.9833",
+              "player": "Luka Dončić",
+              "pts": "45",
+              "reb": "12"
+            },
+            {
+              "ast": "8",
+              "date_et": "2026-12-06",
+              "min": "37.4333",
+              "player": "Luka Dončić",
+              "pts": "27",
+              "reb": "10"
+            },
+            {
+              "ast": "",
+              "date_et": "2026-12-10",
+              "min": "",
+              "player": "Luka Doncic",
+              "pts": "",
+              "reb": ""
+            },
+            {
+              "ast": "",
+              "date_et": "2026-12-14",
+              "min": "",
+              "player": "Luka Doncic",
+              "pts": "",
+              "reb": ""
+            },
+            {
+              "ast": "4",
+              "date_et": "2026-12-16",
+              "min": "34.5333",
+              "player": "Luka Dončić",
+              "pts": "42",
+              "reb": "4"
+            }
+          ],
+          "name_grouped_qualifiers": [
+            {
+              "clears": 9,
+              "line": 26.0,
+              "player": "Luka Dončić",
+              "stat": "PTS"
+            },
+            {
+              "clears": 9,
+              "line": 4.0,
+              "player": "Luka Dončić",
+              "stat": "REB"
+            },
+            {
+              "clears": 9,
+              "line": 6.0,
+              "player": "Luka Dončić",
+              "stat": "AST"
+            }
+          ],
+          "player_id": "1629029",
+          "rows_by_name": {
+            "Luka Doncic": 4,
+            "Luka Dončić": 22
+          }
+        },
+        "name_grouped_qualifiers": 339,
+        "names_mapping_to_multiple_ids": {},
+        "split_name_id_count": 18,
+        "split_name_ids": [
+          {
+            "names": [
+              "Chris Cenac Jr.",
+              "Christopher Cenac Jr."
+            ],
+            "player_id": "1643416"
+          },
+          {
+            "names": [
+              "Nikola Topic",
+              "Nikola Topić"
+            ],
+            "player_id": "1642260"
+          },
+          {
+            "names": [
+              "Kasparas Jakucionis",
+              "Kasparas Jakučionis"
+            ],
+            "player_id": "1642857"
+          },
+          {
+            "names": [
+              "Bogoljub Markovic",
+              "Bogoljub Marković"
+            ],
+            "player_id": "1642881"
+          },
+          {
+            "names": [
+              "Nikola Jovic",
+              "Nikola Jović"
+            ],
+            "player_id": "1631107"
+          },
+          {
+            "names": [
+              "Egor Demin",
+              "Egor Dëmin"
+            ],
+            "player_id": "1642856"
+          },
+          {
+            "names": [
+              "Moussa Diabate",
+              "Moussa Diabaté"
+            ],
+            "player_id": "1631217"
+          },
+          {
+            "names": [
+              "Dennis Schroder",
+              "Dennis Schröder"
+            ],
+            "player_id": "203471"
+          },
+          {
+            "names": [
+              "Karim Lopez",
+              "Karim López"
+            ],
+            "player_id": "1643510"
+          },
+          {
+            "names": [
+              "Jusuf Nurkic",
+              "Jusuf Nurkić"
+            ],
+            "player_id": "203994"
+          },
+          {
+            "names": [
+              "Karlo Matkovic",
+              "Karlo Matković"
+            ],
+            "player_id": "1631255"
+          },
+          {
+            "names": [
+              "Tarik Biberovic",
+              "Tarik Biberović"
+            ],
+            "player_id": "1641844"
+          },
+          {
+            "names": [
+              "Luka Doncic",
+              "Luka Dončić"
+            ],
+            "player_id": "1629029"
+          },
+          {
+            "names": [
+              "Chris Manon",
+              "Chris Mañon"
+            ],
+            "player_id": "1643024"
+          },
+          {
+            "names": [
+              "Kristaps Porzingis",
+              "Kristaps Porziņģis"
+            ],
+            "player_id": "204001"
+          },
+          {
+            "names": [
+              "Vit Krejci",
+              "Vít Krejčí"
+            ],
+            "player_id": "1630249"
+          },
+          {
+            "names": [
+              "Yanic Konan Niederhauser",
+              "Yanic Konan Niederhäuser"
+            ],
+            "player_id": "1642949"
+          },
+          {
+            "names": [
+              "Ernest Udeh Jr.",
+              "Ernest Udeh, Jr."
+            ],
+            "player_id": "1643640"
+          }
+        ]
+      },
+      "independent_equals_audited": true,
+      "independent_top100_equals_published": true,
+      "injury": {
+        "associations": [
+          {
+            "line": 1.0,
+            "player": "Aaron Wiggins",
+            "player_id": "1630598",
+            "stat": "AST",
+            "team": "ATL"
+          },
+          {
+            "line": 2.0,
+            "player": "Coby White",
+            "player_id": "1629632",
+            "stat": "REB",
+            "team": "CHA"
+          },
+          {
+            "line": 2.0,
+            "player": "Coby White",
+            "player_id": "1629632",
+            "stat": "AST",
+            "team": "CHA"
+          },
+          {
+            "line": 9.0,
+            "player": "Aaron Wiggins",
+            "player_id": "1630598",
+            "stat": "PTS",
+            "team": "ATL"
+          },
+          {
+            "line": 5.0,
+            "player": "Andrew Wiggins",
+            "player_id": "203952",
+            "stat": "PTS",
+            "team": "MIA"
+          },
+          {
+            "line": 1.0,
+            "player": "Andrew Wiggins",
+            "player_id": "203952",
+            "stat": "REB",
+            "team": "MIA"
+          },
+          {
+            "line": 16.0,
+            "player": "Coby White",
+            "player_id": "1629632",
+            "stat": "PTS",
+            "team": "CHA"
+          }
+        ],
+        "displayed_associations": [
+          {
+            "line": 1.0,
+            "player": "Aaron Wiggins",
+            "player_id": "1630598",
+            "stat": "AST"
+          },
+          {
+            "line": 2.0,
+            "player": "Coby White",
+            "player_id": "1629632",
+            "stat": "REB"
+          },
+          {
+            "line": 2.0,
+            "player": "Coby White",
+            "player_id": "1629632",
+            "stat": "AST"
+          }
+        ],
+        "engine_reads_injury_file": false,
+        "limit": "Snapshot association by stable player ID only; output lacks slate/game dates, so no precise historical exclusion is claimed.",
+        "out_associated_qualifiers": 7,
+        "snapshot_revision_et": "2026-12-18 17:00 ET",
+        "snapshot_rows": 154,
+        "synthetic_future_out_screen": [
+          {
+            "avg_min": 20.0,
+            "clears": 10,
+            "hit_rate": 1.0,
+            "last10": [
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ],
+            "line": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "player": "Synthetic Future OUT",
+            "source_url": "https://example.invalid/future",
+            "stat": "PTS",
+            "team": "SYN",
+            "window": 10
+          }
+        ]
+      },
+      "market_join": {
+        "current_all_qualifier_matches": 0,
+        "current_desk_kxnbapts_rows": 8,
+        "current_displayed_matches": 0,
+        "current_rules_sample": [
+          {
+            "close_time": "2026-12-21T00:00:00Z",
+            "rules_primary": "If Collin Murray-Boyles records 20+ points in the Golden State vs Toronto Pro Basketball game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+            "ticker": "KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-20",
+            "title": "Collin Murray-Boyles: 20+ points",
+            "yes_ask": 0.0,
+            "yes_bid": 0.0
+          },
+          {
+            "close_time": "2026-12-21T00:00:00Z",
+            "rules_primary": "If Collin Murray-Boyles records 15+ points in the Golden State vs Toronto Pro Basketball game originally scheduled for Dec 18, 2026, then the market resolves to Yes.",
+            "ticker": "KXNBAPTS-26DEC18GSWTOR-TORCMURRAYBOYLES30-15",
+            "title": "Collin Murray-Boyles: 15+ points",
+            "yes_ask": 0.0,
+            "yes_bid": 0.0
+          }
+        ],
+        "current_x_plus_rule_rows": 8,
+        "historical_board_all_qualifier_matches": 5,
+        "historical_board_displayed_matches": 1,
+        "historical_board_kxnbapts_rows": 250,
+        "historical_board_matches": [
+          {
+            "matches": [
+              {
+                "clears": 9,
+                "line": 5.0,
+                "player": "Gui Santos",
+                "stat": "PTS"
+              }
+            ],
+            "player": "Gui Santos",
+            "retrieved_at": "2026-12-17T00:21:30+00:00",
+            "strike": 5.0,
+            "ticker": "KXNBAPTS-26DEC16GSWIND-GSWGSANTOS15-5",
+            "title": "Gui Santos: 5+ points",
+            "yes_ask": 0.96,
+            "yes_bid": 0.9
+          },
+          {
+            "matches": [
+              {
+                "clears": 9,
+                "line": 5.0,
+                "player": "Charles Bassey",
+                "stat": "PTS"
+              }
+            ],
+            "player": "Charles Bassey",
+            "retrieved_at": "2026-12-17T00:21:30+00:00",
+            "strike": 5.0,
+            "ticker": "KXNBAPTS-26DEC16GSWIND-GSWCBASSEY28-5",
+            "title": "Charles Bassey: 5+ points",
+            "yes_ask": 0.89,
+            "yes_bid": 0.87
+          },
+          {
+            "matches": [
+              {
+                "clears": 9,
+                "line": 20.0,
+                "player": "Donovan Mitchell",
+                "stat": "PTS"
+              }
+            ],
+            "player": "Donovan Mitchell",
+            "retrieved_at": "2026-12-17T00:21:30+00:00",
+            "strike": 20.0,
+            "ticker": "KXNBAPTS-26DEC16CLEORL-CLEDMITCHELL45-20",
+            "title": "Donovan Mitchell: 20+ points",
+            "yes_ask": 0.0,
+            "yes_bid": 0.0
+          },
+          {
+            "matches": [
+              {
+                "clears": 9,
+                "line": 10.0,
+                "player": "Darius Garland",
+                "stat": "PTS"
+              }
+            ],
+            "player": "Darius Garland",
+            "retrieved_at": "2026-12-17T00:21:30+00:00",
+            "strike": 10.0,
+            "ticker": "KXNBAPTS-26DEC16LACCHA-LACDGARLAND10-10",
+            "title": "Darius Garland: 10+ points",
+            "yes_ask": 0.0,
+            "yes_bid": 0.0
+          },
+          {
+            "matches": [
+              {
+                "clears": 9,
+                "line": 15.0,
+                "player": "AJ Dybantsa",
+                "stat": "PTS"
+              }
+            ],
+            "player": "AJ Dybantsa",
+            "retrieved_at": "2026-12-17T00:21:30+00:00",
+            "strike": 15.0,
+            "ticker": "KXNBAPTS-26DEC16WASBOS-WASADYBANTSA4-15",
+            "title": "AJ Dybantsa: 15+ points",
+            "yes_ask": 0.49,
+            "yes_bid": 0.48
+          }
+        ],
+        "warning": "Historical board matches are not current executable prices. No live market/API response was fetched."
+      },
+      "output_identity_fields": {
+        "game_id": false,
+        "market_ticker": false,
+        "player_id": false,
+        "slate_date": false,
+        "yes_ask": false,
+        "yes_bid": false
+      },
+      "published_count": 339,
+      "qualifier_count": 339,
+      "qualifiers_for_downstream": {
+        "count": 339,
+        "omitted_from_json": true,
+        "reason": "Full rows remain reproducible from pinned CSV; downstream parlay analysis used them in memory."
+      },
+      "raw_rows": 13954,
+      "strict_over": {
+        "displayed_total": 100,
+        "displayed_with_9_strict_clears": 0,
+        "interpretation": "All constructed second-smallest lines fail strict value>line 9/10. Kalshi X+ rules may instead make >= correct; exact offered rules must be joined.",
+        "qualifiers_with_9_strict_clears": 0,
+        "total": 339
+      }
+    },
+    "robustness": {
+      "bh_probe": {
+        "alpha": 0.05,
+        "matches_reference": false,
+        "pvalues": [
+          0.01,
+          0.04,
+          0.04
+        ],
+        "reference_step_up": [
+          true,
+          true,
+          true
+        ],
+        "target": [
+          true,
+          false,
+          true
+        ]
+      },
+      "build_recomputes_hashes": true,
+      "critique_has_preregistration_gate": false,
+      "critique_has_walk_forward_gate": false,
+      "critique_probe": {
+        "critique": "Publishable only if all gates pass. Demo liquidity is thinner than production; in-sample results never promote a strategy — forward paper trading only.",
+        "gates": {
+          "luck_band": {
+            "detail": "inside noise band",
+            "pass": true
+          },
+          "multiple_testing": {
+            "detail": "BH correction across 5 hypotheses required before publish",
+            "pass": true
+          },
+          "positive_net": {
+            "detail": "net $0.6 after fees",
+            "pass": true
+          },
+          "sample_size": {
+            "detail": "40 settled (need >= 30)",
+            "pass": true
+          },
+          "statistical_signal": {
+            "detail": "z=18.973665961010276 (need |z|>=2)",
+            "pass": true
+          }
+        },
+        "n": 40,
+        "net": 0.6,
+        "publishable": true,
+        "pval": 0.0,
+        "strategy_id": "SYNTHETIC-ALTERNATING",
+        "z": 18.973665961010276
+      },
+      "frozen_hashes": {
+        "H-ML-01": "54254f1f4f15f4be8918d212652760a6a3bb9e6cb9d2f208c76421b4a629fa53",
+        "H-PR-01": "3199d08911f6b6ef3d5b659e06157ee9f8ab939b1caa4baa8cc118fb8b0c5f23",
+        "H-PR-02": "b3441dc58db280a2401ef0c7384a691b7952f2c856c06cb873daa4c18209a37b",
+        "H-TP-01": "ce8c1a863c20c8fae8280bc243de242d16eea57cbfa41e6e8316a719313048de",
+        "H-TP-02": "b6fb33be4227c48746e4cbdcd15a135e2d3cd100a77ff453951e3adb3b1d3902"
+      },
+      "frozen_hashes_match_current_specs": true,
+      "hash_limit": "A hash of the current spec does not prove that the spec was immutable before tips or bets.",
+      "multiple_testing_gate": {
+        "detail": "BH correction across 5 hypotheses required before publish",
+        "pass": true
+      },
+      "published_frozen_hashes": {
+        "H-ML-01": "54254f1f4f15f4be8918d212652760a6a3bb9e6cb9d2f208c76421b4a629fa53",
+        "H-PR-01": "3199d08911f6b6ef3d5b659e06157ee9f8ab939b1caa4baa8cc118fb8b0c5f23",
+        "H-PR-02": "b3441dc58db280a2401ef0c7384a691b7952f2c856c06cb873daa4c18209a37b",
+        "H-TP-01": "ce8c1a863c20c8fae8280bc243de242d16eea57cbfa41e6e8316a719313048de",
+        "H-TP-02": "b6fb33be4227c48746e4cbdcd15a135e2d3cd100a77ff453951e3adb3b1d3902"
+      }
+    },
+    "time_edge": {
+      "collector_created_time_mapping_lines": [
+        936
+      ],
+      "committed_forward_quotes_exist": false,
+      "committed_forward_report_exist": false,
+      "conflict_examples": [
+        {
+          "prices": [
+            "0.97",
+            "0.98"
+          ],
+          "quoted_at": "2026-12-17T03:45:55.35423Z",
+          "ticker": "KXNBAGAME-26DEC16UTACHI-CHI"
+        },
+        {
+          "prices": [
+            "0.02",
+            "0.03"
+          ],
+          "quoted_at": "2026-12-17T03:46:03.808089Z",
+          "ticker": "KXNBAGAME-26DEC16UTACHI-UTA"
+        },
+        {
+          "prices": [
+            "0.02",
+            "0.03"
+          ],
+          "quoted_at": "2026-12-17T03:46:06.009405Z",
+          "ticker": "KXNBAGAME-26DEC16MILHOU-MIL"
+        },
+        {
+          "prices": [
+            "0.28",
+            "0.29"
+          ],
+          "quoted_at": "2026-12-17T03:46:15.75047Z",
+          "ticker": "KXNBAGAME-26DEC16LALMIN-MIN"
+        },
+        {
+          "prices": [
+            "0.28",
+            "0.29"
+          ],
+          "quoted_at": "2026-12-17T03:46:39.319512Z",
+          "ticker": "KXNBAGAME-26DEC16LALMIN-MIN"
+        },
+        {
+          "prices": [
+            "0.87",
+            "0.88"
+          ],
+          "quoted_at": "2026-12-17T03:46:47.606842Z",
+          "ticker": "KXNBAGAME-26DEC16NYKNOP-NYK"
+        },
+        {
+          "prices": [
+            "0.02",
+            "0.03"
+          ],
+          "quoted_at": "2026-12-17T03:46:57.402813Z",
+          "ticker": "KXNBAGAME-26DEC16MIAMEM-MIA"
+        },
+        {
+          "prices": [
+            "0.97",
+            "0.98"
+          ],
+          "quoted_at": "2026-12-17T03:47:08.709592Z",
+          "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM"
+        },
+        {
+          "prices": [
+            "0.02",
+            "0.03"
+          ],
+          "quoted_at": "2026-12-17T03:47:21.319262Z",
+          "ticker": "KXNBAGAME-26DEC16UTACHI-UTA"
+        },
+        {
+          "prices": [
+            "0.67",
+            "0.68"
+          ],
+          "quoted_at": "2026-12-17T03:47:21.319423Z",
+          "ticker": "KXNBAGAME-26DEC16LALMIN-LAL"
+        }
+      ],
+      "documented_abstain_reproduced": true,
+      "exact_match": true,
+      "filter_reconciliation": "quote() retains observations; simulate() rejects spread>4 cents or depth<1. This matches the protocol's simulated-trade gate and is not reported as a defect.",
+      "forward_thin_trade_count": 0,
+      "forward_valid_expected": [
+        {
+          "entry": 30,
+          "exit": 330,
+          "fade": -15.0,
+          "jump": 10.0,
+          "no": 49.0,
+          "signal": 15,
+          "ticker": "A",
+          "trend": 3.0,
+          "yes": 53.0
+        }
+      ],
+      "forward_valid_probe": [
+        {
+          "entry": 30,
+          "exit": 330,
+          "fade": -15.0,
+          "jump": 10.0,
+          "no": 49.0,
+          "signal": 15,
+          "ticker": "A",
+          "trend": 3.0,
+          "yes": 53.0
+        }
+      ],
+      "forward_wide_trade_count": 0,
+      "fractional_second_prints": 7720,
+      "print_event_groups": 26,
+      "print_tickers": 40,
+      "quote_retains_wide_thin_book": true,
+      "reference_study": {
+        "continuation_cents": -13.5,
+        "games": 1,
+        "paired": 2,
+        "signals": 4,
+        "without_best": null
+      },
+      "same_ticker_timestamp_conflict_groups": 100,
+      "snapshots": 2280,
+      "tape_rows": 10000,
+      "target_study": {
+        "continuation_cents": -13.5,
+        "games": 1,
+        "paired": 2,
+        "signals": 4,
+        "without_best": null
+      },
+      "trade_prints": 7720,
+      "workflow_artifact_retention_days_90": true,
+      "workflow_public_get_only": true
+    },
+    "time_price": {
+      "actual_close_price_buckets": [
+        {
+          "bucket_hours": 0.5,
+          "mean_price": null,
+          "median_price": null,
+          "n": 0
+        },
+        {
+          "bucket_hours": 2,
+          "mean_price": null,
+          "median_price": null,
+          "n": 0
+        },
+        {
+          "bucket_hours": 6,
+          "mean_price": null,
+          "median_price": null,
+          "n": 0
+        },
+        {
+          "bucket_hours": 24,
+          "mean_price": null,
+          "median_price": null,
+          "n": 0
+        },
+        {
+          "bucket_hours": 72,
+          "mean_price": 0.5051,
+          "median_price": 0.5,
+          "n": 3960
+        },
+        {
+          "bucket_hours": 168,
+          "mean_price": 0.537,
+          "median_price": 0.53,
+          "n": 3032
+        }
+      ],
+      "adjacent_pairs": 10795,
+      "autocorr": {
+        "n_pairs": 10728,
+        "pooled": -0.3123,
+        "pooled_unrounded": -0.3123492349572665
+      },
+      "both_timestamp_rows": 80,
+      "bucket_semantics": "Disjoint first matching upper bound, not cumulative buckets.",
+      "close_minus_occurrence_seconds": {
+        "162000": 80
+      },
+      "coverage": {
+        "close_time": {
+          "assigned_series": 40,
+          "covered_points": 7000,
+          "market_timestamps": 167,
+          "unassigned_series": 28
+        },
+        "occurrence_datetime": {
+          "assigned_series": 40,
+          "covered_points": 7000,
+          "market_timestamps": 80,
+          "unassigned_series": 28
+        }
+      },
+      "distinct_intervals": 293,
+      "elapsed_time_probe": {
+        "identical": true,
+        "one_hour": -0.9919,
+        "one_second": -0.9919,
+        "prices": [
+          0.5,
+          0.52,
+          0.51,
+          0.54,
+          0.49,
+          0.53,
+          0.48,
+          0.55,
+          0.47,
+          0.56,
+          0.46,
+          0.57,
+          0.45,
+          0.58
+        ]
+      },
+      "interval_counts": [
+        {
+          "count": 21,
+          "seconds": 1
+        },
+        {
+          "count": 32,
+          "seconds": 2
+        },
+        {
+          "count": 16,
+          "seconds": 3
+        },
+        {
+          "count": 22,
+          "seconds": 4
+        },
+        {
+          "count": 10,
+          "seconds": 5
+        },
+        {
+          "count": 14,
+          "seconds": 6
+        },
+        {
+          "count": 9,
+          "seconds": 7
+        },
+        {
+          "count": 10,
+          "seconds": 8
+        },
+        {
+          "count": 11,
+          "seconds": 9
+        },
+        {
+          "count": 26,
+          "seconds": 10
+        },
+        {
+          "count": 8,
+          "seconds": 11
+        },
+        {
+          "count": 1,
+          "seconds": 12
+        },
+        {
+          "count": 1,
+          "seconds": 13
+        },
+        {
+          "count": 1,
+          "seconds": 14
+        },
+        {
+          "count": 1,
+          "seconds": 15
+        },
+        {
+          "count": 2,
+          "seconds": 16
+        },
+        {
+          "count": 3,
+          "seconds": 18
+        },
+        {
+          "count": 1,
+          "seconds": 19
+        },
+        {
+          "count": 15,
+          "seconds": 20
+        },
+        {
+          "count": 5,
+          "seconds": 21
+        },
+        {
+          "count": 1,
+          "seconds": 22
+        },
+        {
+          "count": 3,
+          "seconds": 27
+        },
+        {
+          "count": 1,
+          "seconds": 29
+        },
+        {
+          "count": 11,
+          "seconds": 30
+        },
+        {
+          "count": 1,
+          "seconds": 31
+        },
+        {
+          "count": 1,
+          "seconds": 37
+        },
+        {
+          "count": 10,
+          "seconds": 40
+        },
+        {
+          "count": 4,
+          "seconds": 41
+        },
+        {
+          "count": 3,
+          "seconds": 50
+        },
+        {
+          "count": 4,
+          "seconds": 51
+        },
+        {
+          "count": 13,
+          "seconds": 54
+        },
+        {
+          "count": 9242,
+          "seconds": 60
+        },
+        {
+          "count": 7,
+          "seconds": 61
+        },
+        {
+          "count": 3,
+          "seconds": 70
+        },
+        {
+          "count": 5,
+          "seconds": 71
+        },
+        {
+          "count": 1,
+          "seconds": 80
+        },
+        {
+          "count": 3,
+          "seconds": 81
+        },
+        {
+          "count": 1,
+          "seconds": 90
+        },
+        {
+          "count": 5,
+          "seconds": 91
+        },
+        {
+          "count": 2,
+          "seconds": 100
+        },
+        {
+          "count": 3,
+          "seconds": 101
+        },
+        {
+          "count": 3,
+          "seconds": 111
+        },
+        {
+          "count": 1,
+          "seconds": 112
+        },
+        {
+          "count": 118,
+          "seconds": 120
+        },
+        {
+          "count": 5,
+          "seconds": 121
+        },
+        {
+          "count": 1,
+          "seconds": 123
+        },
+        {
+          "count": 2,
+          "seconds": 131
+        },
+        {
+          "count": 16,
+          "seconds": 132
+        },
+        {
+          "count": 2,
+          "seconds": 141
+        },
+        {
+          "count": 1,
+          "seconds": 151
+        },
+        {
+          "count": 1,
+          "seconds": 152
+        },
+        {
+          "count": 1,
+          "seconds": 161
+        },
+        {
+          "count": 44,
+          "seconds": 180
+        },
+        {
+          "count": 1,
+          "seconds": 181
+        },
+        {
+          "count": 2,
+          "seconds": 182
+        },
+        {
+          "count": 1,
+          "seconds": 192
+        },
+        {
+          "count": 13,
+          "seconds": 204
+        },
+        {
+          "count": 2,
+          "seconds": 212
+        },
+        {
+          "count": 1,
+          "seconds": 232
+        },
+        {
+          "count": 33,
+          "seconds": 240
+        },
+        {
+          "count": 1,
+          "seconds": 241
+        },
+        {
+          "count": 1,
+          "seconds": 242
+        },
+        {
+          "count": 4,
+          "seconds": 258
+        },
+        {
+          "count": 1,
+          "seconds": 262
+        },
+        {
+          "count": 15,
+          "seconds": 300
+        },
+        {
+          "count": 15,
+          "seconds": 334
+        },
+        {
+          "count": 17,
+          "seconds": 360
+        },
+        {
+          "count": 12,
+          "seconds": 420
+        },
+        {
+          "count": 1,
+          "seconds": 425
+        },
+        {
+          "count": 1,
+          "seconds": 465
+        },
+        {
+          "count": 12,
+          "seconds": 480
+        },
+        {
+          "count": 8,
+          "seconds": 540
+        },
+        {
+          "count": 7,
+          "seconds": 600
+        },
+        {
+          "count": 3,
+          "seconds": 660
+        },
+        {
+          "count": 2,
+          "seconds": 720
+        },
+        {
+          "count": 1,
+          "seconds": 746
+        },
+        {
+          "count": 6,
+          "seconds": 780
+        },
+        {
+          "count": 1,
+          "seconds": 817
+        },
+        {
+          "count": 4,
+          "seconds": 840
+        },
+        {
+          "count": 1,
+          "seconds": 894
+        },
+        {
+          "count": 2,
+          "seconds": 900
+        },
+        {
+          "count": 4,
+          "seconds": 960
+        },
+        {
+          "count": 5,
+          "seconds": 1020
+        },
+        {
+          "count": 17,
+          "seconds": 1052
+        },
+        {
+          "count": 1,
+          "seconds": 1140
+        },
+        {
+          "count": 1,
+          "seconds": 1191
+        },
+        {
+          "count": 4,
+          "seconds": 1200
+        },
+        {
+          "count": 1,
+          "seconds": 1217
+        },
+        {
+          "count": 6,
+          "seconds": 1260
+        },
+        {
+          "count": 1,
+          "seconds": 1271
+        },
+        {
+          "count": 2,
+          "seconds": 1320
+        },
+        {
+          "count": 1,
+          "seconds": 1321
+        },
+        {
+          "count": 1,
+          "seconds": 1336
+        },
+        {
+          "count": 5,
+          "seconds": 1380
+        },
+        {
+          "count": 1,
+          "seconds": 1560
+        },
+        {
+          "count": 4,
+          "seconds": 1620
+        },
+        {
+          "count": 1,
+          "seconds": 1656
+        },
+        {
+          "count": 1,
+          "seconds": 1673
+        },
+        {
+          "count": 4,
+          "seconds": 1680
+        },
+        {
+          "count": 1,
+          "seconds": 1691
+        },
+        {
+          "count": 1,
+          "seconds": 1720
+        },
+        {
+          "count": 1,
+          "seconds": 1740
+        },
+        {
+          "count": 1,
+          "seconds": 1791
+        },
+        {
+          "count": 5,
+          "seconds": 1800
+        },
+        {
+          "count": 2,
+          "seconds": 1860
+        },
+        {
+          "count": 2,
+          "seconds": 1920
+        },
+        {
+          "count": 2,
+          "seconds": 1922
+        },
+        {
+          "count": 4,
+          "seconds": 1980
+        },
+        {
+          "count": 10,
+          "seconds": 2040
+        },
+        {
+          "count": 1,
+          "seconds": 2047
+        },
+        {
+          "count": 1,
+          "seconds": 2057
+        },
+        {
+          "count": 1,
+          "seconds": 2081
+        },
+        {
+          "count": 1,
+          "seconds": 2122
+        },
+        {
+          "count": 1,
+          "seconds": 2188
+        },
+        {
+          "count": 1,
+          "seconds": 2197
+        },
+        {
+          "count": 1,
+          "seconds": 2200
+        },
+        {
+          "count": 2,
+          "seconds": 2220
+        },
+        {
+          "count": 5,
+          "seconds": 2280
+        },
+        {
+          "count": 1,
+          "seconds": 2304
+        },
+        {
+          "count": 1,
+          "seconds": 2335
+        },
+        {
+          "count": 5,
+          "seconds": 2340
+        },
+        {
+          "count": 1,
+          "seconds": 2355
+        },
+        {
+          "count": 2,
+          "seconds": 2400
+        },
+        {
+          "count": 2,
+          "seconds": 2460
+        },
+        {
+          "count": 1,
+          "seconds": 2520
+        },
+        {
+          "count": 1,
+          "seconds": 2535
+        },
+        {
+          "count": 10,
+          "seconds": 2608
+        },
+        {
+          "count": 1,
+          "seconds": 2640
+        },
+        {
+          "count": 1,
+          "seconds": 2700
+        },
+        {
+          "count": 2,
+          "seconds": 2760
+        },
+        {
+          "count": 1,
+          "seconds": 2797
+        },
+        {
+          "count": 1,
+          "seconds": 2828
+        },
+        {
+          "count": 1,
+          "seconds": 2880
+        },
+        {
+          "count": 2,
+          "seconds": 3000
+        },
+        {
+          "count": 2,
+          "seconds": 3038
+        },
+        {
+          "count": 1,
+          "seconds": 3120
+        },
+        {
+          "count": 1,
+          "seconds": 3180
+        },
+        {
+          "count": 1,
+          "seconds": 3480
+        },
+        {
+          "count": 1,
+          "seconds": 3540
+        },
+        {
+          "count": 1,
+          "seconds": 3542
+        },
+        {
+          "count": 447,
+          "seconds": 3600
+        },
+        {
+          "count": 1,
+          "seconds": 3604
+        },
+        {
+          "count": 1,
+          "seconds": 3780
+        },
+        {
+          "count": 1,
+          "seconds": 3987
+        },
+        {
+          "count": 10,
+          "seconds": 4020
+        },
+        {
+          "count": 1,
+          "seconds": 4142
+        },
+        {
+          "count": 1,
+          "seconds": 4200
+        },
+        {
+          "count": 1,
+          "seconds": 4204
+        },
+        {
+          "count": 1,
+          "seconds": 4259
+        },
+        {
+          "count": 1,
+          "seconds": 4389
+        },
+        {
+          "count": 1,
+          "seconds": 4680
+        },
+        {
+          "count": 1,
+          "seconds": 4781
+        },
+        {
+          "count": 1,
+          "seconds": 5220
+        },
+        {
+          "count": 1,
+          "seconds": 5222
+        },
+        {
+          "count": 11,
+          "seconds": 5460
+        },
+        {
+          "count": 1,
+          "seconds": 5954
+        },
+        {
+          "count": 1,
+          "seconds": 5993
+        },
+        {
+          "count": 1,
+          "seconds": 6000
+        },
+        {
+          "count": 1,
+          "seconds": 6090
+        },
+        {
+          "count": 1,
+          "seconds": 6120
+        },
+        {
+          "count": 1,
+          "seconds": 6573
+        },
+        {
+          "count": 1,
+          "seconds": 6599
+        },
+        {
+          "count": 1,
+          "seconds": 6604
+        },
+        {
+          "count": 1,
+          "seconds": 6630
+        },
+        {
+          "count": 1,
+          "seconds": 6690
+        },
+        {
+          "count": 1,
+          "seconds": 7195
+        },
+        {
+          "count": 52,
+          "seconds": 7200
+        },
+        {
+          "count": 1,
+          "seconds": 7526
+        },
+        {
+          "count": 1,
+          "seconds": 7546
+        },
+        {
+          "count": 2,
+          "seconds": 7795
+        },
+        {
+          "count": 1,
+          "seconds": 7866
+        },
+        {
+          "count": 1,
+          "seconds": 7980
+        },
+        {
+          "count": 1,
+          "seconds": 8051
+        },
+        {
+          "count": 8,
+          "seconds": 8100
+        },
+        {
+          "count": 1,
+          "seconds": 8146
+        },
+        {
+          "count": 1,
+          "seconds": 8207
+        },
+        {
+          "count": 1,
+          "seconds": 8214
+        },
+        {
+          "count": 1,
+          "seconds": 8227
+        },
+        {
+          "count": 1,
+          "seconds": 8240
+        },
+        {
+          "count": 1,
+          "seconds": 8259
+        },
+        {
+          "count": 2,
+          "seconds": 8280
+        },
+        {
+          "count": 1,
+          "seconds": 8283
+        },
+        {
+          "count": 1,
+          "seconds": 8385
+        },
+        {
+          "count": 1,
+          "seconds": 8580
+        },
+        {
+          "count": 1,
+          "seconds": 8810
+        },
+        {
+          "count": 1,
+          "seconds": 8928
+        },
+        {
+          "count": 1,
+          "seconds": 9120
+        },
+        {
+          "count": 12,
+          "seconds": 9300
+        },
+        {
+          "count": 1,
+          "seconds": 9646
+        },
+        {
+          "count": 1,
+          "seconds": 10007
+        },
+        {
+          "count": 1,
+          "seconds": 10242
+        },
+        {
+          "count": 1,
+          "seconds": 10358
+        },
+        {
+          "count": 1,
+          "seconds": 10734
+        },
+        {
+          "count": 25,
+          "seconds": 10800
+        },
+        {
+          "count": 2,
+          "seconds": 11040
+        },
+        {
+          "count": 1,
+          "seconds": 11064
+        },
+        {
+          "count": 1,
+          "seconds": 11100
+        },
+        {
+          "count": 1,
+          "seconds": 11620
+        },
+        {
+          "count": 1,
+          "seconds": 11640
+        },
+        {
+          "count": 1,
+          "seconds": 12290
+        },
+        {
+          "count": 1,
+          "seconds": 12300
+        },
+        {
+          "count": 1,
+          "seconds": 12420
+        },
+        {
+          "count": 1,
+          "seconds": 12547
+        },
+        {
+          "count": 1,
+          "seconds": 12772
+        },
+        {
+          "count": 1,
+          "seconds": 12840
+        },
+        {
+          "count": 1,
+          "seconds": 13620
+        },
+        {
+          "count": 1,
+          "seconds": 13825
+        },
+        {
+          "count": 1,
+          "seconds": 14251
+        },
+        {
+          "count": 1,
+          "seconds": 14261
+        },
+        {
+          "count": 11,
+          "seconds": 14400
+        },
+        {
+          "count": 1,
+          "seconds": 14670
+        },
+        {
+          "count": 1,
+          "seconds": 15060
+        },
+        {
+          "count": 1,
+          "seconds": 15120
+        },
+        {
+          "count": 1,
+          "seconds": 15298
+        },
+        {
+          "count": 1,
+          "seconds": 15349
+        },
+        {
+          "count": 1,
+          "seconds": 15358
+        },
+        {
+          "count": 1,
+          "seconds": 15656
+        },
+        {
+          "count": 1,
+          "seconds": 15895
+        },
+        {
+          "count": 1,
+          "seconds": 16579
+        },
+        {
+          "count": 1,
+          "seconds": 16810
+        },
+        {
+          "count": 1,
+          "seconds": 16983
+        },
+        {
+          "count": 5,
+          "seconds": 18000
+        },
+        {
+          "count": 1,
+          "seconds": 18360
+        },
+        {
+          "count": 1,
+          "seconds": 18464
+        },
+        {
+          "count": 4,
+          "seconds": 19860
+        },
+        {
+          "count": 1,
+          "seconds": 20160
+        },
+        {
+          "count": 1,
+          "seconds": 20814
+        },
+        {
+          "count": 1,
+          "seconds": 21000
+        },
+        {
+          "count": 1,
+          "seconds": 21375
+        },
+        {
+          "count": 1,
+          "seconds": 21497
+        },
+        {
+          "count": 4,
+          "seconds": 21600
+        },
+        {
+          "count": 1,
+          "seconds": 21609
+        },
+        {
+          "count": 3,
+          "seconds": 21720
+        },
+        {
+          "count": 1,
+          "seconds": 21816
+        },
+        {
+          "count": 2,
+          "seconds": 21840
+        },
+        {
+          "count": 1,
+          "seconds": 22140
+        },
+        {
+          "count": 1,
+          "seconds": 22200
+        },
+        {
+          "count": 1,
+          "seconds": 22274
+        },
+        {
+          "count": 1,
+          "seconds": 22380
+        },
+        {
+          "count": 1,
+          "seconds": 22680
+        },
+        {
+          "count": 1,
+          "seconds": 23329
+        },
+        {
+          "count": 1,
+          "seconds": 23400
+        },
+        {
+          "count": 1,
+          "seconds": 23567
+        },
+        {
+          "count": 1,
+          "seconds": 23862
+        },
+        {
+          "count": 1,
+          "seconds": 23880
+        },
+        {
+          "count": 3,
+          "seconds": 24000
+        },
+        {
+          "count": 1,
+          "seconds": 24112
+        },
+        {
+          "count": 1,
+          "seconds": 24120
+        },
+        {
+          "count": 1,
+          "seconds": 24180
+        },
+        {
+          "count": 1,
+          "seconds": 24206
+        },
+        {
+          "count": 1,
+          "seconds": 24246
+        },
+        {
+          "count": 1,
+          "seconds": 24540
+        },
+        {
+          "count": 1,
+          "seconds": 25018
+        },
+        {
+          "count": 1,
+          "seconds": 25068
+        },
+        {
+          "count": 1,
+          "seconds": 25200
+        },
+        {
+          "count": 8,
+          "seconds": 25998
+        },
+        {
+          "count": 3,
+          "seconds": 28606
+        },
+        {
+          "count": 1,
+          "seconds": 28711
+        },
+        {
+          "count": 1,
+          "seconds": 29854
+        },
+        {
+          "count": 1,
+          "seconds": 29995
+        },
+        {
+          "count": 1,
+          "seconds": 30468
+        },
+        {
+          "count": 6,
+          "seconds": 30660
+        },
+        {
+          "count": 3,
+          "seconds": 30722
+        },
+        {
+          "count": 2,
+          "seconds": 30900
+        },
+        {
+          "count": 1,
+          "seconds": 30903
+        },
+        {
+          "count": 1,
+          "seconds": 31153
+        },
+        {
+          "count": 1,
+          "seconds": 31396
+        },
+        {
+          "count": 1,
+          "seconds": 32068
+        },
+        {
+          "count": 1,
+          "seconds": 32543
+        },
+        {
+          "count": 1,
+          "seconds": 32562
+        },
+        {
+          "count": 1,
+          "seconds": 32604
+        },
+        {
+          "count": 1,
+          "seconds": 32760
+        },
+        {
+          "count": 1,
+          "seconds": 34167
+        },
+        {
+          "count": 1,
+          "seconds": 34504
+        },
+        {
+          "count": 1,
+          "seconds": 35340
+        },
+        {
+          "count": 1,
+          "seconds": 35697
+        },
+        {
+          "count": 1,
+          "seconds": 36623
+        },
+        {
+          "count": 1,
+          "seconds": 38042
+        },
+        {
+          "count": 1,
+          "seconds": 38200
+        },
+        {
+          "count": 1,
+          "seconds": 38690
+        },
+        {
+          "count": 1,
+          "seconds": 40414
+        },
+        {
+          "count": 1,
+          "seconds": 40522
+        },
+        {
+          "count": 1,
+          "seconds": 44520
+        },
+        {
+          "count": 1,
+          "seconds": 53253
+        },
+        {
+          "count": 1,
+          "seconds": 56292
+        },
+        {
+          "count": 1,
+          "seconds": 57820
+        },
+        {
+          "count": 1,
+          "seconds": 58072
+        },
+        {
+          "count": 1,
+          "seconds": 63122
+        },
+        {
+          "count": 1,
+          "seconds": 64019
+        },
+        {
+          "count": 1,
+          "seconds": 64453
+        },
+        {
+          "count": 1,
+          "seconds": 86460
+        },
+        {
+          "count": 1,
+          "seconds": 99480
+        },
+        {
+          "count": 1,
+          "seconds": 161282
+        }
+      ],
+      "market_count": 167,
+      "most_common_intervals": [
+        {
+          "count": 9242,
+          "seconds": 60
+        },
+        {
+          "count": 447,
+          "seconds": 3600
+        },
+        {
+          "count": 118,
+          "seconds": 120
+        },
+        {
+          "count": 52,
+          "seconds": 7200
+        },
+        {
+          "count": 44,
+          "seconds": 180
+        },
+        {
+          "count": 33,
+          "seconds": 240
+        },
+        {
+          "count": 32,
+          "seconds": 2
+        },
+        {
+          "count": 26,
+          "seconds": 10
+        },
+        {
+          "count": 25,
+          "seconds": 10800
+        },
+        {
+          "count": 22,
+          "seconds": 4
+        }
+      ],
+      "nonpositive_intervals": 0,
+      "occurrence_price_buckets": [
+        {
+          "bucket_hours": 0.5,
+          "mean_price": null,
+          "median_price": null,
+          "n": 0
+        },
+        {
+          "bucket_hours": 2,
+          "mean_price": null,
+          "median_price": null,
+          "n": 0
+        },
+        {
+          "bucket_hours": 6,
+          "mean_price": 0.4999,
+          "median_price": 0.5,
+          "n": 1146
+        },
+        {
+          "bucket_hours": 24,
+          "mean_price": 0.5071,
+          "median_price": 0.5,
+          "n": 2554
+        },
+        {
+          "bucket_hours": 72,
+          "mean_price": 0.545,
+          "median_price": 0.53,
+          "n": 2601
+        },
+        {
+          "bucket_hours": 168,
+          "mean_price": 0.4959,
+          "median_price": 0.37,
+          "n": 699
+        }
+      ],
+      "occurrence_price_matches_published": true,
+      "occurrence_price_matches_target": true,
+      "occurrence_volatility_matches_published": true,
+      "occurrence_volatility_matches_target": true,
+      "point_count": 10863,
+      "published_autocorr_n_pairs": 10728,
+      "published_autocorr_pooled": -0.3123,
+      "series_count": 68,
+      "target_autocorr_n_pairs": 10728,
+      "target_autocorr_pooled": -0.3123,
+      "volatility_elapsed_time_probe": {
+        "bucket_hours": 168,
+        "identical": true,
+        "one_hour": [
+          {
+            "bucket_hours": 168,
+            "mean_abs": 0.1,
+            "n": 11,
+            "stdev": 0.09959
+          }
+        ],
+        "one_minute": [
+          {
+            "bucket_hours": 168,
+            "mean_abs": 0.1,
+            "n": 11,
+            "stdev": 0.09959
+          }
+        ],
+        "prices": [
+          0.5,
+          0.6,
+          0.5,
+          0.6,
+          0.5,
+          0.6,
+          0.5,
+          0.6,
+          0.5,
+          0.6,
+          0.5,
+          0.6
+        ]
+      }
+    },
+    "ui": {
+      "board_actual_topic_rows": 1019,
+      "board_actual_topics": 44,
+      "board_declared_markets": 1019,
+      "board_declared_topics": 44,
+      "board_generated_at": "2026-12-17T03:21:28+00:00",
+      "chart_uses_bucket_means": true,
+      "chart_uses_raw_series": false,
+      "current_desk_market_rows": 167,
+      "dashboard_top_level_keys": [
+        "hypotheses",
+        "markets_sample",
+        "meta",
+        "props",
+        "requested_sports",
+        "series_registry",
+        "time_price"
+      ],
+      "depth_ladder_present": false,
+      "draftkings_unverified_label": true,
+      "full_qualifier_count": 339,
+      "live_claims_all_history": true,
+      "live_claims_resolution_tracking": true,
+      "live_claims_topic_grouping": true,
+      "props_page_claims_full_list": true,
+      "props_page_render_slice": 60,
+      "published_props_rows": 100,
+      "registry_claims_281": true,
+      "resolution_table_present": false,
+      "sharp_move_cause_label_unverified_in_app": true,
+      "sharp_move_count": 11,
+      "sharp_move_rows": 11,
+      "sharp_moves_with_source_url": 0,
+      "ticker_selector_elements": 0,
+      "unverified_registry_series": [
+        "KXNFLGAME",
+        "KXNFLTOTAL",
+        "KXNFLSPREAD",
+        "KXNCAAF",
+        "KXNCAAB",
+        "KXNCAAW"
+      ],
+      "verified_definition_is_committed_snapshot": true
+    }
+  },
+  "audit": {
+    "analysis_head_commit": "12cfedb6d6d17373332d7123e28160410b03b0ac",
+    "analysis_snapshot_at": "2026-12-19T00:03:00Z",
+    "deterministic_evidence": true,
+    "input_reading": "Pinned Git objects materialized in a temporary directory; current-worktree files are not substituted",
+    "input_snapshot_commit": "324725ee4fe780fee25078c0d328a585d661e40f",
+    "live_or_current_verification": false,
+    "mode": "committed-snapshot/offline",
+    "reviewed_prs": {
+      "135": {
+        "merge_commit": "9a2f0cc67924427a3b5df39ea8b68d3f43e92d17"
+      },
+      "138": {
+        "merge_commit": "4d093e105e35560559e104901719a8b1340d46ba"
+      }
+    },
+    "safety": {
+      "audited_engines_edited": false,
+      "auth_probe": "credential-free, cryptography-stubbed, network-blocked",
+      "credentials_read": false,
+      "network_calls_by_auditor": false,
+      "order_probe": "stubbed",
+      "orders_placed": false,
+      "shared_navigation_or_generated_outputs_touched": false
+    },
+    "title": "Independent adversarial audit of merged PRs #135 and #138"
+  },
+  "external_sources": [
+    {
+      "id": "SRC-KALSHI-ENV",
+      "limit": "Documentation review, not a credential test.",
+      "url": "https://docs.kalshi.com/getting_started/api_environments",
+      "use": "Both documented demo hosts are supported; demo/prod credentials are separate."
+    },
+    {
+      "id": "SRC-KALSHI-KEYS",
+      "limit": "No key or signature was generated for a live request.",
+      "url": "https://docs.kalshi.com/getting_started/api_keys",
+      "use": "Signature pre-image and timestamp tolerance."
+    },
+    {
+      "id": "SRC-KALSHI-ORDER",
+      "limit": "No order was sent.",
+      "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+      "use": "V2 order path and time_in_force enum; HTTP 201 is acceptance, not proof of a resting order."
+    },
+    {
+      "id": "SRC-KALSHI-LIFECYCLE",
+      "limit": "No current market state was fetched.",
+      "url": "https://docs.kalshi.com/getting_started/market_lifecycle.md",
+      "use": "close_time is trading stop and may move; finalized is terminal."
+    },
+    {
+      "id": "SRC-KALSHI-SETTLEMENT",
+      "limit": "No official result was joined to a synthetic fill.",
+      "url": "https://docs.kalshi.com/getting_started/market_settlement.md",
+      "use": "Binary YES/NO and scalar settlement are different."
+    },
+    {
+      "id": "SRC-KALSHI-FEES",
+      "limit": "Exact market/series multipliers and account precision remain unjoined.",
+      "url": "https://docs.kalshi.com/getting_started/fee_rounding.md",
+      "use": "Trade-fee ceil-6dp is followed by account-precision rounding/rebate mechanics."
+    },
+    {
+      "id": "SRC-KALSHI-FEE-SCHEDULE",
+      "limit": "No current fee quote was obtained.",
+      "url": "https://kalshi.com/fee-schedule",
+      "use": "Official fee schedule starting point."
+    },
+    {
+      "id": "SRC-KALSHI-SERIES-FEES",
+      "limit": "No current series fee response was fetched.",
+      "url": "https://docs.kalshi.com/api-reference/exchange/get-series-fee-changes.md",
+      "use": "Series fee changes require exact series/market evidence."
+    },
+    {
+      "id": "SRC-KALSHI-TRADES",
+      "limit": "Does not resolve this tape's duplicate-timestamp conflicts.",
+      "url": "https://docs.kalshi.com/api-reference/market/get-trades",
+      "use": "Trade object contains created_time; min_ts/max_ts use seconds."
+    },
+    {
+      "id": "SRC-KALSHI-HISTORY",
+      "limit": "Does not establish tape completeness or conflict ordering.",
+      "url": "https://docs.kalshi.com/getting_started/historical_data",
+      "use": "trades_created_ts is documented as trade fill time; live/historical tiers differ."
+    },
+    {
+      "id": "SRC-DK-GENERAL",
+      "limit": "Exact offered player-prop/bet-slip rules were not joined.",
+      "url": "https://sportsbook.draftkings.com/help/general-betting-rules/general-rules",
+      "use": "General push and participation language; fetched page was West Virginia-specific."
+    },
+    {
+      "id": "SRC-DK-BASKETBALL",
+      "limit": "Market-specific language can control.",
+      "url": "https://sportsbook.draftkings.com/help/sport-rules/basketball",
+      "use": "Basketball participation, official statistics, injury/void rules."
+    },
+    {
+      "id": "SRC-DK-PROPS",
+      "limit": "No usable player line/price join was extracted.",
+      "url": "https://sportsbook.draftkings.com/page/nba-player-props",
+      "use": "Categories/event links were retrieved."
+    },
+    {
+      "id": "SRC-NBA-INJURY",
+      "limit": "The committed PDF snapshot was not independently re-read.",
+      "url": "https://www.nba.com/players/injury-report",
+      "use": "Official injury-report page and update cadence."
+    },
+    {
+      "id": "SRC-NBA-BOX",
+      "limit": "One game is not blanket verification of all 13,954 rows.",
+      "url": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600383.json",
+      "use": "One official sample matched Aaron Wiggins and ATL/DEN final/quarter scores."
+    }
+  ],
+  "independent_passes": [
+    {
+      "evidence_pointer": "/analysis/time_edge/reference_study",
+      "id": "P-01",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [
+        "SRC-KALSHI-TRADES"
+      ],
+      "summary": "Separate reference implementation exactly matches target and documented abstain: {'signals': 4, 'paired': 2, 'games': 1, 'continuation_cents': -13.5, 'without_best': None}. This validates arithmetic only, not executable quotes, causation, or forward profitability.",
+      "title": "PR #135 historical arithmetic independently reproduces"
+    },
+    {
+      "evidence_pointer": "/integrity",
+      "id": "P-02",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "All 46 pinned input hashes match; reviewed merge commits are ancestors. Tape blob set across base/PR #135/PR #138/input snapshot/analysis HEAD has 1 unique value(s): ['74abfe2a8f7fc46c1c86d147de5a14936041c74b']. No pinned audited file changed between the two main comparison commits.",
+      "title": "Pinned snapshot integrity and tape identity reproduce"
+    },
+    {
+      "evidence_pointer": "/analysis/props",
+      "id": "P-03",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "Raw rows=13954, eligible player-stat histories=441, positive qualifiers=339; independent full output equals audited=True and top100 equals published=True. Displayed CSV cells matched=1000/1000.",
+      "title": "Prop counts and displayed raw values independently reproduce"
+    },
+    {
+      "evidence_pointer": "/analysis/manual_observations/nba_box_sample",
+      "id": "P-04",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [
+        "SRC-NBA-BOX"
+      ],
+      "summary": "Separate external fetch of game 0022600383 matched Aaron Wiggins 2 PTS/0 REB/1 AST/11:18, ATL 122–DEN 115, final status and quarter sums. This is one-row/one-game verification, not blanket validation of all logs; the offline auditor does not rerun the fetch.",
+      "title": "One official NBA box-score spot check matched"
+    },
+    {
+      "evidence_pointer": "/analysis/parlays/copula_checks",
+      "id": "P-05",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "Selection exact=True for all 5 rows; maximum independent Simpson versus target two-leg copula absolute difference=2.390333268e-06. This numerical pass does not validate leg assignment or rho provenance.",
+      "title": "Parlay selection and two-leg copula arithmetic reproduce"
+    },
+    {
+      "evidence_pointer": "/analysis/parlays/correlation_reproduction",
+      "id": "P-06",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "Independent within-(player_id,team) z-score Pearson gives rho=0.2526, n=6510, groups=288, matching the published row. It remains raw-stat correlation, not binary strike dependence.",
+      "title": "Published raw-stat correlation arithmetic reproduces"
+    },
+    {
+      "evidence_pointer": "/analysis/time_price",
+      "id": "P-07",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "Independent series load gives 68 series/10863 points; occurrence price and volatility buckets match target/published=True/True; pooled autocorr=-0.3123 on 10728 pairs matches target/published=-0.3123/-0.3123. The timestamp defect is separate.",
+      "title": "Committed occurrence-based time-price arithmetic reproduces"
+    },
+    {
+      "evidence_pointer": "/analysis/paper/ledger_probe",
+      "id": "P-08",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "Independent chain valid before tamper=True; independent and target both detect tamper=True/True. No production ledger is implied.",
+      "title": "Synthetic ledger hash chaining and tamper detection work"
+    },
+    {
+      "evidence_pointer": "/analysis/robustness/frozen_hashes",
+      "id": "P-09",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "Independent SHA-256 recomputation matches=True; build recomputes hashes=True. This does not prove pre-tip immutability.",
+      "title": "Published hypothesis hashes match current canonical specs"
+    },
+    {
+      "evidence_pointer": "/analysis/time_edge/forward_valid_probe",
+      "id": "P-10",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "Valid book probe returns [{'ticker': 'A', 'signal': 15, 'jump': 10.0, 'entry': 30, 'yes': 53.0, 'no': 49.0, 'exit': 330, 'trend': 3.0, 'fade': -15.0}] with trend=3/fade=-15 as independently calculated; wide and thin simulations produce 0/0 trades. quote() retains wide/thin observations while simulate() rejects them, reconciled with the protocol rather than reported as a defect. Workflow uses public GETs and 90-day artifacts.",
+      "title": "Forward simulation's controlled price/cost/filter arithmetic passes"
+    },
+    {
+      "evidence_pointer": "/analysis/existing_tests",
+      "id": "P-11",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "python3 -m unittest discover -s multisport/tests -v: pass (21 tests); python3 -m unittest tests.test_time_edge -v: pass (5 tests). These tests do not cover the counterexamples above.",
+      "title": "Existing audited unit suites pass"
+    },
+    {
+      "evidence_pointer": "/analysis/non_findings",
+      "id": "P-12",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [
+        "SRC-KALSHI-ENV"
+      ],
+      "summary": "Desk candlestick point index 1 is close; time-price buckets are disjoint first-upper-bound buckets, not cumulative; both Kalshi demo hosts are officially supported; subsecond/conflicting timestamps are provenance concerns rather than proof of fabrication; quote retention versus simulate filtering is not called a defect.",
+      "title": "Adversarial non-findings were explicitly reconciled"
+    },
+    {
+      "evidence_pointer": "/analysis/ui",
+      "id": "P-13",
+      "owner": null,
+      "requested_change": null,
+      "severity": "info",
+      "source_ids": [],
+      "summary": "All 11 sharp-move rows lack contemporaneous source links, but the app labels causes UNVERIFIED=True; DraftKings lines and NFL/NCAA game series are also labeled UNVERIFIED in the audited pages. Missing evidence remains missing.",
+      "title": "Several uncertain labels are honestly exposed in the UI"
+    }
+  ],
+  "integrity": {
+    "analysis_head_commit": "12cfedb6d6d17373332d7123e28160410b03b0ac",
+    "commits": [
+      {
+        "ancestor_of_HEAD": true,
+        "ancestry_required": true,
+        "label": "branch_base",
+        "object_present": true,
+        "pinned": "296af07f8da426307cf68755f1eb9b7ed2fb225e",
+        "status": "match"
+      },
+      {
+        "ancestor_of_HEAD": true,
+        "ancestry_required": true,
+        "label": "pr_135_merge",
+        "object_present": true,
+        "pinned": "9a2f0cc67924427a3b5df39ea8b68d3f43e92d17",
+        "status": "match"
+      },
+      {
+        "ancestor_of_HEAD": true,
+        "ancestry_required": true,
+        "label": "pr_138_merge",
+        "object_present": true,
+        "pinned": "4d093e105e35560559e104901719a8b1340d46ba",
+        "status": "match"
+      },
+      {
+        "ancestor_of_HEAD": null,
+        "ancestry_required": false,
+        "label": "previous_main",
+        "object_present": true,
+        "pinned": "324725ee4fe780fee25078c0d328a585d661e40f",
+        "status": "match"
+      },
+      {
+        "ancestor_of_HEAD": null,
+        "ancestry_required": false,
+        "label": "main_at_analysis",
+        "object_present": true,
+        "pinned": "64eaef4de3aa081d9f03ffdd4b770d02edf74708",
+        "status": "match"
+      }
+    ],
+    "commits_ok_verified": true,
+    "files": [
+      {
+        "actual_sha256": "4e9fbea35d0ccede2bd43a5843e64b3135b0f0d4c57439ffe89c502c056902ad",
+        "expected_sha256": "4e9fbea35d0ccede2bd43a5843e64b3135b0f0d4c57439ffe89c502c056902ad",
+        "path": "data/demo/ticks.jsonl",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "c441268a385d3d35e2331db517da1077d616c3023b82945236da9a699a74b201",
+        "expected_sha256": "c441268a385d3d35e2331db517da1077d616c3023b82945236da9a699a74b201",
+        "path": "src/shadow_trader.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "b00467f6c9546bfa25166d5cf0063ec93555734b01951e91a5904212f7355ce5",
+        "expected_sha256": "b00467f6c9546bfa25166d5cf0063ec93555734b01951e91a5904212f7355ce5",
+        "path": "tools/time_edge.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "c86603f320ca7130d86772bbebc9f4b68ad801bc97a3b08e79eb992d294b0faa",
+        "expected_sha256": "c86603f320ca7130d86772bbebc9f4b68ad801bc97a3b08e79eb992d294b0faa",
+        "path": "tools/time_edge_forward.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "aaebda509a895c5f993fa4ae4116b45f31b4b9fb9840a6e6d1ea34712b302c81",
+        "expected_sha256": "aaebda509a895c5f993fa4ae4116b45f31b4b9fb9840a6e6d1ea34712b302c81",
+        "path": "tests/test_time_edge.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "5387f5908230558a6cf28904ee91d7d97a363bb93892db139baef66471ed3120",
+        "expected_sha256": "5387f5908230558a6cf28904ee91d7d97a363bb93892db139baef66471ed3120",
+        "path": "docs/time-edge.md",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "2815a5126dc7bac20a63c7e2acbc2517ad65bcd9d373374e6d85db5a1a7d6748",
+        "expected_sha256": "2815a5126dc7bac20a63c7e2acbc2517ad65bcd9d373374e6d85db5a1a7d6748",
+        "path": "research/time-edge/protocol.md",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "0c03d35d6df4606bda75013203dcd5e92bbec040fd6920682edb2e0ff7d4a6b3",
+        "expected_sha256": "0c03d35d6df4606bda75013203dcd5e92bbec040fd6920682edb2e0ff7d4a6b3",
+        "path": "research/time-edge/report.template",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "cae54c8e6877666c3c58e81a1a441c6e60d731626ac458c37abf06afc9570317",
+        "expected_sha256": "cae54c8e6877666c3c58e81a1a441c6e60d731626ac458c37abf06afc9570317",
+        "path": ".github/workflows/time-edge.yml",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e23576e8f429a96ca1cc211ebc9e08056f9108daab6adf22897ad65ae88f4088",
+        "expected_sha256": "e23576e8f429a96ca1cc211ebc9e08056f9108daab6adf22897ad65ae88f4088",
+        "path": "multisport/engine/props.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "637f81cb2f602384b691759e03e5f7bb58fd258c20c6f62005e8397e74bda094",
+        "expected_sha256": "637f81cb2f602384b691759e03e5f7bb58fd258c20c6f62005e8397e74bda094",
+        "path": "multisport/engine/build.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "3677c620d1849b985bd7a80e1f744d44590b0acdf5f41c89cceb0c4d2d50fa1a",
+        "expected_sha256": "3677c620d1849b985bd7a80e1f744d44590b0acdf5f41c89cceb0c4d2d50fa1a",
+        "path": "multisport/engine/hypothesis.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "20b5062f627e90cd3447298b6815e2755b7953babb92939bbb3a3120425a8e0d",
+        "expected_sha256": "20b5062f627e90cd3447298b6815e2755b7953babb92939bbb3a3120425a8e0d",
+        "path": "multisport/engine/paper.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "9765b5fbcbad4c02dc3c5fafd480ff26837e291c9cc14279709968133119e69c",
+        "expected_sha256": "9765b5fbcbad4c02dc3c5fafd480ff26837e291c9cc14279709968133119e69c",
+        "path": "multisport/engine/time_price.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "295921bb37745e94e678d0f5ec6d4dbe0d9145dad685ae48301e0525a03208ec",
+        "expected_sha256": "295921bb37745e94e678d0f5ec6d4dbe0d9145dad685ae48301e0525a03208ec",
+        "path": "multisport/engine/series_registry.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "fa41f294fa85802df821092e3a91bd36a0aaec637d656cc577cc06eda59ab7a8",
+        "expected_sha256": "fa41f294fa85802df821092e3a91bd36a0aaec637d656cc577cc06eda59ab7a8",
+        "path": "multisport/engine/kalshi_client.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "2ea1a96e049fe3004f480688b6c4796285bd861e56e1eec6d06e3c3a3dc83f10",
+        "expected_sha256": "2ea1a96e049fe3004f480688b6c4796285bd861e56e1eec6d06e3c3a3dc83f10",
+        "path": "multisport/app.js",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "3ca149e09054ad482a3425b9c567dfb3b711362c5f763667cf1a3159211f9f38",
+        "expected_sha256": "3ca149e09054ad482a3425b9c567dfb3b711362c5f763667cf1a3159211f9f38",
+        "path": "multisport/index.html",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "486d21f4e15f307f646a4d77fa360e35b5620a0bfcb13d188f670293d4ecf1b9",
+        "expected_sha256": "486d21f4e15f307f646a4d77fa360e35b5620a0bfcb13d188f670293d4ecf1b9",
+        "path": "multisport/live.html",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "bd2558047e0a504eae9f4839bce1ae58230a4d6efa9920dfd74f0ee1b4afe94b",
+        "expected_sha256": "bd2558047e0a504eae9f4839bce1ae58230a4d6efa9920dfd74f0ee1b4afe94b",
+        "path": "multisport/props.html",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "46a8bce328c8a348b749fd9fa6317f70fee665966aec829d0d9549da238d8e50",
+        "expected_sha256": "46a8bce328c8a348b749fd9fa6317f70fee665966aec829d0d9549da238d8e50",
+        "path": "multisport/hypothesis.html",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "f96830123bfece35a791826d96b2cb6edde883f69458513c16ef6a679e825b24",
+        "expected_sha256": "f96830123bfece35a791826d96b2cb6edde883f69458513c16ef6a679e825b24",
+        "path": "multisport/portfolio.html",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "a1de0254c8b73630fdd550b9189b9727560b5099ab0c15bf77946edeea2a8ae6",
+        "expected_sha256": "a1de0254c8b73630fdd550b9189b9727560b5099ab0c15bf77946edeea2a8ae6",
+        "path": "multisport/review.html",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "9b2e81417ad2b1600b6e33fab93ee8ad0bbaac1fd8149aceb5e769485d27b309",
+        "expected_sha256": "9b2e81417ad2b1600b6e33fab93ee8ad0bbaac1fd8149aceb5e769485d27b309",
+        "path": "multisport/data/dashboard.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "c6a3d0be30d5e38d4c106140fe6cbb709d6a85c33131c0b76d1a5fd1a351772d",
+        "expected_sha256": "c6a3d0be30d5e38d4c106140fe6cbb709d6a85c33131c0b76d1a5fd1a351772d",
+        "path": "multisport/data/series_registry.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e91ee5f5ecde2a6cb30c0f8bb0fbed0fdd3b37608710664d1ef9f897eae2b819",
+        "expected_sha256": "e91ee5f5ecde2a6cb30c0f8bb0fbed0fdd3b37608710664d1ef9f897eae2b819",
+        "path": "multisport/data/time_price.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e674f3039717bfefc3ee6befa6170b4980cffe90d7fe95808eb7867b11033582",
+        "expected_sha256": "e674f3039717bfefc3ee6befa6170b4980cffe90d7fe95808eb7867b11033582",
+        "path": "multisport/data/props.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "0cefa0beef5ef1536ccf4e06e45dffb3dd83dab17b0db513083c477423e14bd5",
+        "expected_sha256": "0cefa0beef5ef1536ccf4e06e45dffb3dd83dab17b0db513083c477423e14bd5",
+        "path": "multisport/data/hypothesis.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "2339b704618c2e8f654caed64c8100cfcead495291f27b4a680d528a8f02110c",
+        "expected_sha256": "2339b704618c2e8f654caed64c8100cfcead495291f27b4a680d528a8f02110c",
+        "path": "multisport/tests/test_multisport.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "b59d1b87a488c50f455b037cfe7438e2ad0eae946b19124b20545d5780b6d0e7",
+        "expected_sha256": "b59d1b87a488c50f455b037cfe7438e2ad0eae946b19124b20545d5780b6d0e7",
+        "path": ".github/workflows/multisport.yml",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "f570ef3ef82ac3625b98bc5e6cb2449a1352877f08467dd87cdc867d5fa7ace1",
+        "expected_sha256": "f570ef3ef82ac3625b98bc5e6cb2449a1352877f08467dd87cdc867d5fa7ace1",
+        "path": ".github/workflows/kalshi-auth-check.yml",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "87f4b893199f523ccee83f9557f81560ff429b06396fa37f55276db0ac3ac21d",
+        "expected_sha256": "87f4b893199f523ccee83f9557f81560ff429b06396fa37f55276db0ac3ac21d",
+        "path": "nbaref/data/player_logs.csv",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "07c125b919adc083cecd86f15496c473abd0fb3c285ba9aec91c57646df16a9e",
+        "expected_sha256": "07c125b919adc083cecd86f15496c473abd0fb3c285ba9aec91c57646df16a9e",
+        "path": "nbaref/data/prop_correlations.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "c782fad9e132e3a29244a8245d3df7c8a9d6dd2d1afe14283adfe41522a7155d",
+        "expected_sha256": "c782fad9e132e3a29244a8245d3df7c8a9d6dd2d1afe14283adfe41522a7155d",
+        "path": "nbaref/data/injury_report.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "24d0285d21c1c12f1d8e63a2483d2ad57339918269af895f1e97df09c8baead9",
+        "expected_sha256": "24d0285d21c1c12f1d8e63a2483d2ad57339918269af895f1e97df09c8baead9",
+        "path": "nbaref/data/status.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "cab980116dc46d48a577f8cca357fb3587a770333e41fde8fb88479edf0346b9",
+        "expected_sha256": "cab980116dc46d48a577f8cca357fb3587a770333e41fde8fb88479edf0346b9",
+        "path": "nbaref/analysis.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "6097b301d645c692877fe15986342dbcfdd4f71cde5431f9e548efd93e9372af",
+        "expected_sha256": "6097b301d645c692877fe15986342dbcfdd4f71cde5431f9e548efd93e9372af",
+        "path": "desk/data/markets.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "13aa9f0c789aa7bd799726d9be8d80afb3f7e73df86722ee9db566b75e4339d7",
+        "expected_sha256": "13aa9f0c789aa7bd799726d9be8d80afb3f7e73df86722ee9db566b75e4339d7",
+        "path": "desk/data/series.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "f61959d2dab19973779383362df2ef70ef226585ce0515f7191b82c60237e750",
+        "expected_sha256": "f61959d2dab19973779383362df2ef70ef226585ce0515f7191b82c60237e750",
+        "path": "desk/engine/site_data.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "0220efeeaa91929b078069e259fdd88de52b454906e4b0b44d96cc3b12868c6b",
+        "expected_sha256": "0220efeeaa91929b078069e259fdd88de52b454906e4b0b44d96cc3b12868c6b",
+        "path": "desk/engine/parlay.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "17d8002a6145ad2509797f86583cbabd6830244087540a7aefdf45defe4945af",
+        "expected_sha256": "17d8002a6145ad2509797f86583cbabd6830244087540a7aefdf45defe4945af",
+        "path": "mission/data/dashboard.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "ce59c9cc4f032d37a54c3679339546589479802ded823cbce52954534554dd50",
+        "expected_sha256": "ce59c9cc4f032d37a54c3679339546589479802ded823cbce52954534554dd50",
+        "path": "data/origination/board.json",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "3e987bec90757124ae1ffda9e3dcfb6807213ee5b310c0be819712fa9717325d",
+        "expected_sha256": "3e987bec90757124ae1ffda9e3dcfb6807213ee5b310c0be819712fa9717325d",
+        "path": "multisport/auth_check.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "b1dab2d1ff05d15046d3bb7db76681a5cb852ec9dd7a13ec33532b0ed05331bd",
+        "expected_sha256": "b1dab2d1ff05d15046d3bb7db76681a5cb852ec9dd7a13ec33532b0ed05331bd",
+        "path": "multisport/engine/__init__.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "tests/__init__.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "tools/__init__.py",
+        "status": "match"
+      }
+    ],
+    "git_available": true,
+    "input_snapshot_commit": "324725ee4fe780fee25078c0d328a585d661e40f",
+    "inputs_ok": true,
+    "main_audited_changes_between_pinned_main_commits": [],
+    "ok": true,
+    "scope": "SHA-256 and Git object identity establish fixed-snapshot integrity only, not current-worktree identity, feed completeness, or current truth.",
+    "snapshot_injury_blob": "82680e0edbe3c087bdadac5b62f4652540124f69",
+    "snapshot_mode": "git-object",
+    "snapshot_tape_blob": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
+    "tape_blob_by_commit": {
+      "analysis_head": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
+      "branch_base": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
+      "input_snapshot": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
+      "pr_135_merge": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
+      "pr_138_merge": "74abfe2a8f7fc46c1c86d147de5a14936041c74b"
+    }
+  },
+  "missing_evidence": [
+    {
+      "evidence_pointer": "/analysis/manual_observations/actions_auth",
+      "id": "M-01",
+      "owner": "PR #138 owner",
+      "requested_change": "Provide a sanitized log with explicit AUTH_CHECK: SUCCEEDED, run ID, commit and timestamp; SKIPPED is insufficient.",
+      "severity": "evidence-gap",
+      "source_ids": [
+        "SRC-KALSHI-KEYS"
+      ],
+      "summary": "Sanitized Actions log retrieval for run 50413584411 failed with GitHub HTTP 403 API rate limiting at 2026-12-19T00:01:56Z. No success/failure inference is made; connector enablement and historical auth_ok artifacts are not credentials validation.",
+      "title": "Current PR #138 authentication outcome is unverified"
+    },
+    {
+      "evidence_pointer": "/analysis/time_edge",
+      "id": "M-02",
+      "owner": "PR #135 owner",
+      "requested_change": "Attach an immutable prospective quotes/report snapshot with protocol hash, collection timestamps, errors and event-clustered holdout results.",
+      "severity": "evidence-gap",
+      "source_ids": [],
+      "summary": "Committed forward quotes=False, report=False; workflow artifacts expire after 90 days. Forward performance is therefore unaudited even though controlled simulation arithmetic passes.",
+      "title": "No committed prospective Q1 quotes/report exists"
+    },
+    {
+      "evidence_pointer": "/analysis/props/market_join",
+      "id": "M-03",
+      "owner": "PR #138 owner",
+      "requested_change": "Add timestamped exact market/bet-slip responses and rule text joined by stable player/game/strike IDs.",
+      "severity": "evidence-gap",
+      "source_ids": [
+        "SRC-DK-PROPS",
+        "SRC-KALSHI-LIFECYCLE"
+      ],
+      "summary": "Current desk exact joins=0; historical board joins=5 are not live prices. No current DraftKings bet-slip price or live Kalshi market/API response was fetched.",
+      "title": "Exact offered player-prop market/price/rule evidence is absent"
+    },
+    {
+      "evidence_pointer": "/analysis/props/injury",
+      "id": "M-04",
+      "owner": "PR #138 owner",
+      "requested_change": "Preserve slate/as-of timestamps, stable IDs, injury PDF hash/revision and played/inactive semantics for each screened row.",
+      "severity": "evidence-gap",
+      "source_ids": [
+        "SRC-NBA-INJURY"
+      ],
+      "summary": "Displayed rows lack slate/game dates and player IDs; the committed injury PDF was not independently re-read. Stable-ID snapshot associations do not prove what status was known before any historical game.",
+      "title": "As-of injury and played-game history cannot be reconstructed from displayed props"
+    },
+    {
+      "evidence_pointer": "/analysis/robustness",
+      "id": "M-05",
+      "owner": "PR #138 owner",
+      "requested_change": "Supply timestamped frozen specs before data/tips, versioned training/holdout splits, and settled official-result evidence.",
+      "severity": "evidence-gap",
+      "source_ids": [],
+      "summary": "Current-spec hashes match, but no immutable pre-tip timestamp, prospective settled-trade ledger, walk-forward input, or strike-specific binary dependence study was found.",
+      "title": "Pre-tip preregistration and walk-forward evidence is absent"
+    },
+    {
+      "evidence_pointer": "/analysis/paper",
+      "id": "M-06",
+      "owner": "PR #138 owner",
+      "requested_change": "If paper trading is claimed, provide the append-only ledger, signal/spec hashes, official result IDs, fee evidence and independent chain verification.",
+      "severity": "evidence-gap",
+      "source_ids": [],
+      "summary": "Advertised ledger exists=False; no production call sites were found. Synthetic ledger and settlement probes are not account history.",
+      "title": "No production paper fill/settlement ledger evidence exists"
+    },
+    {
+      "evidence_pointer": "/analysis/ui",
+      "id": "M-07",
+      "owner": "PR #138 owner",
+      "requested_change": "Join timestamped official game/injury/market artifacts inside each move window, or leave cause null/UNVERIFIED.",
+      "severity": "evidence-gap",
+      "source_ids": [
+        "SRC-NBA-INJURY"
+      ],
+      "summary": "11 sharp moves have 0 contemporaneous source links. UNVERIFIED labels are appropriate; no causal story is supported.",
+      "title": "Sharp-move catalysts lack contemporaneous official evidence"
+    },
+    {
+      "evidence_pointer": "/analysis/ui",
+      "id": "M-08",
+      "owner": "PR #138 owner",
+      "requested_change": "Record a fresh public GET response and retrieval timestamp before using VERIFIED as a current/live claim.",
+      "severity": "evidence-gap",
+      "source_ids": [
+        "SRC-KALSHI-LIFECYCLE"
+      ],
+      "summary": "Registry explicitly uses committed snapshots; desk has 167 rows and the older board was generated 2026-12-17T03:21:28+00:00. No fresh competition metadata, close_time revision, finalized state or result was fetched.",
+      "title": "Committed VERIFIED snapshots are not current live verification"
+    },
+    {
+      "evidence_pointer": "/analysis/manual_observations/nba_box_sample",
+      "id": "M-09",
+      "owner": "shared nbaref owner",
+      "requested_change": "Retain official response hashes and verification status per game; expand independent box-score checks before calling the full log verified.",
+      "severity": "evidence-gap",
+      "source_ids": [
+        "SRC-NBA-BOX"
+      ],
+      "summary": "One official box score matched; all 13,954 committed rows were not independently re-fetched. URL presence and matching displayed last-10 cells do not prove source completeness or accuracy.",
+      "title": "Official NBA log verification is only a spot check"
+    },
+    {
+      "evidence_pointer": "/analysis/manual_observations/connectors",
+      "id": "M-10",
+      "owner": "shared owner",
+      "requested_change": "Use only explicitly authorized, relevant source objects with recorded IDs and timestamps; do not treat enablement as verification.",
+      "severity": "evidence-gap",
+      "source_ids": [],
+      "summary": "Eight named connectors reported enabled and GitHub reported unsupported during tool discovery; no connector objects were read or written and no connector credentials were validated.",
+      "title": "External connector state is not audit evidence"
+    }
+  ],
+  "reproduced_defects": [
+    {
+      "evidence_pointer": "/analysis/props/market_join",
+      "id": "D-01",
+      "owner": "PR #138 owner",
+      "requested_change": "Join every candidate to market/event ticker, game ID, slate date, exact strike and rules, and timestamped bid/ask. Define equality/push behavior per offered market before claiming a 9/10 edge; label historical board joins as non-current.",
+      "severity": "high",
+      "source_ids": [
+        "SRC-KALSHI-LIFECYCLE",
+        "SRC-DK-GENERAL",
+        "SRC-DK-BASKETBALL"
+      ],
+      "summary": "Independent reconstruction gives 339 positive lines; strict value>line 9/10 passes 0/339 (displayed 0/100). Current desk KXNBAPTS has 8 rows and 0 exact player/PTS/strike joins; the historical board has 5 all-qualifier joins and 1 displayed join. Committed Kalshi rules say X+, so >= may be valid there; strict-over failure is a semantics sensitivity, not a universal loss rule.",
+      "title": "Prop screen is self-constructed and is not joined to exact offered markets, rules, prices, or slate dates"
+    },
+    {
+      "evidence_pointer": "/analysis/props/injury",
+      "id": "D-02",
+      "owner": "PR #138 owner",
+      "requested_change": "Add an explicit as-of timestamp, stable player/game IDs, played-game/missing-data semantics, and a dated injury-status join; add future-row and OUT regression tests.",
+      "severity": "high",
+      "source_ids": [
+        "SRC-NBA-INJURY"
+      ],
+      "summary": "A synthetic 2099 row marked OUT still qualifies. The unchanged injury snapshot has 7 OUT-associated constructed rows by stable player ID, including 3 displayed rows (Aaron Wiggins AST; Coby White REB/AST). The engine does not read the injury file. No precise historical game exclusion is inferred because slate/game dates are absent.",
+      "title": "The prop engine has no as-of or injury eligibility gate"
+    },
+    {
+      "evidence_pointer": "/analysis/props/identity",
+      "id": "D-03",
+      "owner": "PR #138 owner",
+      "requested_change": "Group by stable player ID, preserve name variants as aliases, and decide whether inactive/blank rows end a played-game window rather than silently dropping or qualifying them.",
+      "severity": "medium",
+      "source_ids": [
+        "SRC-NBA-BOX"
+      ],
+      "summary": "Name grouping yields 339 qualifiers versus 336 in the stable-ID sensitivity diagnostic; 18 IDs have multiple name spellings. Luka Dončić (1629029) has played/inactive rows split across accented/unaccented names and changes qualifier behavior. The 336 figure is not an authoritative correction until missing-data semantics are decided.",
+      "title": "Name-based identity grouping changes the prop population"
+    },
+    {
+      "evidence_pointer": "/analysis/parlays",
+      "id": "D-04",
+      "owner": "PR #138 owner",
+      "requested_change": "Select explicit same-game legs with game/market IDs and estimate the dependence parameter for the actual binary strike outcomes on leakage-free training data; otherwise withhold rho-adjusted prices.",
+      "severity": "high",
+      "source_ids": [
+        "SRC-NBA-BOX"
+      ],
+      "summary": "All 5 selections reproduce, but 0/5 are same-player PTS/REB pairs; selection is same-team only and game_id is absent. Every row uses pooled rho=0.2526, independently reproduced from within-group z-scored raw PTS/REB Pearson input (n=6510), not strike-specific binary outcomes.",
+      "title": "Published parlay legs and the pooled rho do not establish the advertised same-game dependence model"
+    },
+    {
+      "evidence_pointer": "/analysis/parlays/three_leg_probe",
+      "id": "D-05",
+      "owner": "PR #138 owner",
+      "requested_change": "Return rho_adjusted=null with an explicit unsupported-leg-count flag for 3+ legs, or implement and validate the multivariate model.",
+      "severity": "medium",
+      "source_ids": [],
+      "summary": "Synthetic three-leg probe returns naive=0.729, rho_adjusted=0.729, rho=0.2526; no approximation warning is present in the returned pricing object.",
+      "title": "Three-or-more-leg pricing labels the naive product as rho-adjusted"
+    },
+    {
+      "evidence_pointer": "/analysis/robustness",
+      "id": "D-06",
+      "owner": "PR #138 owner",
+      "requested_change": "Implement true BH step-up and fail closed on missing preregistration, multiple-testing, walk-forward, and freshness evidence; add the alternating-PnL and tied-pvalue counterexamples as tests.",
+      "severity": "high",
+      "source_ids": [],
+      "summary": "BH probe target=[True, False, True] versus step-up reference=[True, True, True]. critique() hard-codes multiple_testing pass and has no preregistration or walk-forward gate; 40 alternating PnLs [0.01,0.02] produce net=$0.6, z=18.973665961010276, publishable=True.",
+      "title": "Robustness/publication gates fail open"
+    },
+    {
+      "evidence_pointer": "/analysis/paper",
+      "id": "D-07",
+      "owner": "PR #138 owner",
+      "requested_change": "Validate finite 0<price<1, positive integer contracts, yes/no sides and recognized results; bind settlement to official market/status/result IDs and define binary versus scalar/push behavior before use.",
+      "severity": "high",
+      "source_ids": [
+        "SRC-KALSHI-SETTLEMENT",
+        "SRC-NBA-BOX"
+      ],
+      "summary": "A zero-price 10-contract YES fill costs $0.0 and synthetic YES settlement produces +$10.0 PnL. Negative prices/counts, arbitrary sides, and arbitrary results are accepted. push returns notional but leaves PnL=-0.035 after fees. These are synthetic probes, not executed trades.",
+      "title": "Synthetic paper fills and settlement accept invalid economic inputs without official-result binding"
+    },
+    {
+      "evidence_pointer": "/analysis/paper/order_capture",
+      "id": "D-08",
+      "owner": "PR #138 owner",
+      "requested_change": "Use the exact official enum (good_till_canceled for GTC), validate the response/remaining_count, and keep the path disabled until an owned, capped, read-only-reviewed execution workflow exists.",
+      "severity": "high",
+      "source_ids": [
+        "SRC-KALSHI-ORDER"
+      ],
+      "summary": "Fully stubbed capture shows POST /portfolio/events/orders with time_in_force='gtc'; the official enum is ['fill_or_kill', 'good_till_canceled', 'immediate_or_cancel']. No network or order was used, and no production caller was found.",
+      "title": "The latent order client sends an invalid time_in_force value"
+    },
+    {
+      "evidence_pointer": "/analysis/paper/production_call_sites",
+      "id": "D-09",
+      "owner": "PR #138 owner",
+      "requested_change": "Either implement an owned, explicitly dispatched, capped paper-only evaluation/append/settlement path with evidence, or remove the claims until it exists; never imply signed orders from the auth-check workflow.",
+      "severity": "high",
+      "source_ids": [
+        "SRC-KALSHI-ORDER"
+      ],
+      "summary": "AST scan found 0 production calls to paper_fill/PaperLedger/settle/place_order; advertised ledger exists=False; multisport workflow contains fill/settlement calls=False. The workflow only tests/builds/commits snapshots. This is a latent documentation/wiring gap, not evidence that an order ran.",
+      "title": "Portfolio execution/settlement documentation is not wired to the workflow"
+    },
+    {
+      "evidence_pointer": "/analysis/time_price",
+      "id": "D-10",
+      "owner": "PR #138 owner",
+      "requested_change": "Use the officially defined trading close_time (with revision history), keep occurrence/start time as a separate field, and regenerate all time-to-close claims from the corrected timestamp.",
+      "severity": "high",
+      "source_ids": [
+        "SRC-KALSHI-LIFECYCLE"
+      ],
+      "summary": "All 80 markets with both timestamps have close_time-occurrence_datetime values {'162000': 80} seconds (45 hours). Using actual close_time changes 6h n 1146→0, 24h 2554→0, 72h 2601→3960, and 168h 699→3032.",
+      "title": "occurrence_datetime is used as trading close and materially changes time-price buckets"
+    },
+    {
+      "evidence_pointer": "/analysis/time_price/elapsed_time_probe",
+      "id": "D-11",
+      "owner": "PR #138 owner",
+      "requested_change": "Stratify by observed sampling interval, use elapsed-time returns/volatility per minute, and avoid a single pooled fixed-interval interpretation across mixed cadences.",
+      "severity": "medium",
+      "source_ids": [],
+      "summary": "10795 adjacent pairs span 293 distinct intervals; autocorr pools 10728 return pairs. Identical synthetic prices one second versus one hour apart both return -0.9919; raw 0.10 alternating moves over one versus 60 minutes produce identical bucket volatility=[{'bucket_hours': 168, 'n': 11, 'mean_abs': 0.1, 'stdev': 0.09959}].",
+      "title": "Pooled autocorrelation and volatility are not elapsed-time normalized"
+    },
+    {
+      "evidence_pointer": "/analysis/auth_probe",
+      "id": "D-12",
+      "owner": "PR #138 owner",
+      "requested_change": "Exit nonzero (or a distinct blocked status) when secrets are absent and require an explicit AUTH_CHECK: SUCCEEDED log tied to run ID, commit, and timestamp before reporting auth success.",
+      "severity": "medium",
+      "source_ids": [
+        "SRC-KALSHI-KEYS",
+        "SRC-KALSHI-ENV"
+      ],
+      "summary": "Network-blocked, credential-free probe returned exit 0 with 'AUTH_CHECK: SKIPPED (KALSHI_KEY_ID and/or KALSHI_PRIVATE_KEY not configured)'. SKIPPED/exit 0 is not authentication success; the current PR #138 auth outcome remains unknown.",
+      "title": "Missing auth credentials produce a successful SKIPPED workflow result"
+    },
+    {
+      "evidence_pointer": "/analysis/ui",
+      "id": "D-13",
+      "owner": "PR #138 owner",
+      "requested_change": "Wire selectable raw timestamp/close histories and the advertised topic/resolution/depth data, or narrow the page text to the bucket aggregates actually rendered.",
+      "severity": "medium",
+      "source_ids": [],
+      "summary": "Chart uses bucket means=True, raw series=False; ticker selectors=0; all-history/topic/resolution claims=True/True/True; resolution table=False, depth ladder=False.",
+      "title": "The Live view does not implement its advertised raw-history/topic/resolution/depth views"
+    },
+    {
+      "evidence_pointer": "/analysis/ui",
+      "id": "D-14",
+      "owner": "PR #138 owner",
+      "requested_change": "Publish the complete snapshot or a documented paginated export with stable IDs and market joins; correct the full-list wording and add count reconciliation tests.",
+      "severity": "low",
+      "source_ids": [],
+      "summary": "Full qualifiers=339, published snapshot rows=100, browser slice=60; page claims full list=True. Displayed rows also lack player_id/game_id/market_ticker/slate_date/yes_bid/yes_ask fields.",
+      "title": "The props page claims a full auditable list but truncates both snapshot and rendering"
+    },
+    {
+      "evidence_pointer": "/analysis/ui",
+      "id": "D-15",
+      "owner": "PR #138 owner",
+      "requested_change": "Generate registry evidence counts from the pinned files, record each snapshot timestamp, and rename current-looking VERIFIED labels to committed-snapshot verification unless a fresh fetch is joined.",
+      "severity": "low",
+      "source_ids": [
+        "SRC-KALSHI-LIFECYCLE"
+      ],
+      "summary": "Registry text claims 281 open NBA contracts while the pinned desk file has 167 market rows. The separate older board does reconcile to 1019 rows/44 topics generated 2026-12-17T03:21:28+00:00; VERIFIED is defined from committed snapshots, not fresh current metadata.",
+      "title": "Registry evidence contains a stale desk-market count"
+    },
+    {
+      "evidence_pointer": "/analysis/time_edge",
+      "id": "D-16",
+      "owner": "PR #135 owner",
+      "requested_change": "Preserve exchange trade IDs, raw timestamps and ingestion sequence; define duplicate/conflict resolution and verify completeness against public trade history before interpreting markouts.",
+      "severity": "medium",
+      "source_ids": [
+        "SRC-KALSHI-TRADES",
+        "SRC-KALSHI-HISTORY"
+      ],
+      "summary": "The tape has 7720 prints, 7720 with fractional seconds, and 100 same-ticker/quoted_at groups with conflicting prices; study suppresses ambiguous points. Collector maps created_time to quoted_at at lines [936]. This is a provenance/data-quality finding, not proof of fabricated trades.",
+      "title": "Historical tape timestamp conflicts prevent a unique print sequence"
+    },
+    {
+      "evidence_pointer": "/analysis/paper/fee_probe",
+      "id": "D-17",
+      "owner": "PR #138 owner",
+      "requested_change": "Join exact series/market fee rules and account precision, model rounding/rebates per order, and reconcile simulated fees to official fee responses before calling PnL fee-complete.",
+      "severity": "medium",
+      "source_ids": [
+        "SRC-KALSHI-FEES",
+        "SRC-KALSHI-FEE-SCHEDULE",
+        "SRC-KALSHI-SERIES-FEES"
+      ],
+      "summary": "The raw quadratic ceil-6dp probe matches (0.046431), but account-precision rounding fees, per-order rebate accumulation, and exact market/series multipliers are not modeled. Exact dollar impact is unverified without the specific account/market fee evidence.",
+      "title": "The fee implementation stops before documented account-level rounding/rebate mechanics"
+    }
+  ],
+  "reproducibility": {
+    "check": "python3 tools/independent_audit.py --check",
+    "current_status": "python3 tools/independent_audit.py --current-status",
+    "existing_tests": [
+      "python3 -m unittest discover -s multisport/tests -v",
+      "python3 -m unittest tests.test_time_edge -v"
+    ],
+    "generate": "python3 tools/independent_audit.py",
+    "new_tests": "python3 -m unittest tests.test_independent_audit -v",
+    "notes": "No wall-clock value, random ID, temporary path, ledger head, or credential value is emitted; evidence is deterministic for pinned inputs."
+  },
+  "requested_changes": [
+    {
+      "id": "D-01",
+      "owner": "PR #138 owner",
+      "request": "Join every candidate to market/event ticker, game ID, slate date, exact strike and rules, and timestamped bid/ask. Define equality/push behavior per offered market before claiming a 9/10 edge; label historical board joins as non-current.",
+      "source_finding": "D-01"
+    },
+    {
+      "id": "D-02",
+      "owner": "PR #138 owner",
+      "request": "Add an explicit as-of timestamp, stable player/game IDs, played-game/missing-data semantics, and a dated injury-status join; add future-row and OUT regression tests.",
+      "source_finding": "D-02"
+    },
+    {
+      "id": "D-03",
+      "owner": "PR #138 owner",
+      "request": "Group by stable player ID, preserve name variants as aliases, and decide whether inactive/blank rows end a played-game window rather than silently dropping or qualifying them.",
+      "source_finding": "D-03"
+    },
+    {
+      "id": "D-04",
+      "owner": "PR #138 owner",
+      "request": "Select explicit same-game legs with game/market IDs and estimate the dependence parameter for the actual binary strike outcomes on leakage-free training data; otherwise withhold rho-adjusted prices.",
+      "source_finding": "D-04"
+    },
+    {
+      "id": "D-05",
+      "owner": "PR #138 owner",
+      "request": "Return rho_adjusted=null with an explicit unsupported-leg-count flag for 3+ legs, or implement and validate the multivariate model.",
+      "source_finding": "D-05"
+    },
+    {
+      "id": "D-06",
+      "owner": "PR #138 owner",
+      "request": "Implement true BH step-up and fail closed on missing preregistration, multiple-testing, walk-forward, and freshness evidence; add the alternating-PnL and tied-pvalue counterexamples as tests.",
+      "source_finding": "D-06"
+    },
+    {
+      "id": "D-07",
+      "owner": "PR #138 owner",
+      "request": "Validate finite 0<price<1, positive integer contracts, yes/no sides and recognized results; bind settlement to official market/status/result IDs and define binary versus scalar/push behavior before use.",
+      "source_finding": "D-07"
+    },
+    {
+      "id": "D-08",
+      "owner": "PR #138 owner",
+      "request": "Use the exact official enum (good_till_canceled for GTC), validate the response/remaining_count, and keep the path disabled until an owned, capped, read-only-reviewed execution workflow exists.",
+      "source_finding": "D-08"
+    },
+    {
+      "id": "D-09",
+      "owner": "PR #138 owner",
+      "request": "Either implement an owned, explicitly dispatched, capped paper-only evaluation/append/settlement path with evidence, or remove the claims until it exists; never imply signed orders from the auth-check workflow.",
+      "source_finding": "D-09"
+    },
+    {
+      "id": "D-10",
+      "owner": "PR #138 owner",
+      "request": "Use the officially defined trading close_time (with revision history), keep occurrence/start time as a separate field, and regenerate all time-to-close claims from the corrected timestamp.",
+      "source_finding": "D-10"
+    },
+    {
+      "id": "D-11",
+      "owner": "PR #138 owner",
+      "request": "Stratify by observed sampling interval, use elapsed-time returns/volatility per minute, and avoid a single pooled fixed-interval interpretation across mixed cadences.",
+      "source_finding": "D-11"
+    },
+    {
+      "id": "D-12",
+      "owner": "PR #138 owner",
+      "request": "Exit nonzero (or a distinct blocked status) when secrets are absent and require an explicit AUTH_CHECK: SUCCEEDED log tied to run ID, commit, and timestamp before reporting auth success.",
+      "source_finding": "D-12"
+    },
+    {
+      "id": "D-13",
+      "owner": "PR #138 owner",
+      "request": "Wire selectable raw timestamp/close histories and the advertised topic/resolution/depth data, or narrow the page text to the bucket aggregates actually rendered.",
+      "source_finding": "D-13"
+    },
+    {
+      "id": "D-14",
+      "owner": "PR #138 owner",
+      "request": "Publish the complete snapshot or a documented paginated export with stable IDs and market joins; correct the full-list wording and add count reconciliation tests.",
+      "source_finding": "D-14"
+    },
+    {
+      "id": "D-15",
+      "owner": "PR #138 owner",
+      "request": "Generate registry evidence counts from the pinned files, record each snapshot timestamp, and rename current-looking VERIFIED labels to committed-snapshot verification unless a fresh fetch is joined.",
+      "source_finding": "D-15"
+    },
+    {
+      "id": "D-16",
+      "owner": "PR #135 owner",
+      "request": "Preserve exchange trade IDs, raw timestamps and ingestion sequence; define duplicate/conflict resolution and verify completeness against public trade history before interpreting markouts.",
+      "source_finding": "D-16"
+    },
+    {
+      "id": "D-17",
+      "owner": "PR #138 owner",
+      "request": "Join exact series/market fee rules and account precision, model rounding/rebates per order, and reconcile simulated fees to official fee responses before calling PnL fee-complete.",
+      "source_finding": "D-17"
+    },
+    {
+      "id": "M-01",
+      "owner": "PR #138 owner",
+      "request": "Provide a sanitized log with explicit AUTH_CHECK: SUCCEEDED, run ID, commit and timestamp; SKIPPED is insufficient.",
+      "source_finding": "M-01"
+    },
+    {
+      "id": "M-02",
+      "owner": "PR #135 owner",
+      "request": "Attach an immutable prospective quotes/report snapshot with protocol hash, collection timestamps, errors and event-clustered holdout results.",
+      "source_finding": "M-02"
+    },
+    {
+      "id": "M-03",
+      "owner": "PR #138 owner",
+      "request": "Add timestamped exact market/bet-slip responses and rule text joined by stable player/game/strike IDs.",
+      "source_finding": "M-03"
+    },
+    {
+      "id": "M-04",
+      "owner": "PR #138 owner",
+      "request": "Preserve slate/as-of timestamps, stable IDs, injury PDF hash/revision and played/inactive semantics for each screened row.",
+      "source_finding": "M-04"
+    },
+    {
+      "id": "M-05",
+      "owner": "PR #138 owner",
+      "request": "Supply timestamped frozen specs before data/tips, versioned training/holdout splits, and settled official-result evidence.",
+      "source_finding": "M-05"
+    },
+    {
+      "id": "M-06",
+      "owner": "PR #138 owner",
+      "request": "If paper trading is claimed, provide the append-only ledger, signal/spec hashes, official result IDs, fee evidence and independent chain verification.",
+      "source_finding": "M-06"
+    },
+    {
+      "id": "M-07",
+      "owner": "PR #138 owner",
+      "request": "Join timestamped official game/injury/market artifacts inside each move window, or leave cause null/UNVERIFIED.",
+      "source_finding": "M-07"
+    },
+    {
+      "id": "M-08",
+      "owner": "PR #138 owner",
+      "request": "Record a fresh public GET response and retrieval timestamp before using VERIFIED as a current/live claim.",
+      "source_finding": "M-08"
+    },
+    {
+      "id": "M-09",
+      "owner": "shared nbaref owner",
+      "request": "Retain official response hashes and verification status per game; expand independent box-score checks before calling the full log verified.",
+      "source_finding": "M-09"
+    },
+    {
+      "id": "M-10",
+      "owner": "shared owner",
+      "request": "Use only explicitly authorized, relevant source objects with recorded IDs and timestamps; do not treat enablement as verification.",
+      "source_finding": "M-10"
+    },
+    {
+      "id": "U-01",
+      "owner": "PR #138 owner",
+      "request": "Retrieve the exact event/market/bet-slip rules for equality, participation, injury, voiding and settlement.",
+      "source_finding": "U-01"
+    },
+    {
+      "id": "U-02",
+      "owner": "PR #138 owner",
+      "request": "Fetch public series/market fee data and account-specific precision through an authorized read-only path; never infer exact fees from the quadratic alone.",
+      "source_finding": "U-02"
+    },
+    {
+      "id": "U-03",
+      "owner": "PR #138 owner",
+      "request": "Join current public market/rule/response snapshots by ticker and retrieval time; inspect remaining_count after any future authorized order, though none is requested here.",
+      "source_finding": "U-03"
+    },
+    {
+      "id": "U-04",
+      "owner": "PR #135 owner",
+      "request": "Obtain raw trade IDs/public trade history and document exchange/collector ordering and duplicate semantics; do not infer fabrication.",
+      "source_finding": "U-04"
+    },
+    {
+      "id": "U-05",
+      "owner": "PR #138 owner",
+      "request": "Define settlement per official market type/result and reject unsupported results rather than applying a generic push payout.",
+      "source_finding": "U-05"
+    }
+  ],
+  "schema_version": 1,
+  "unverified_official_rules": [
+    {
+      "evidence_pointer": "/analysis/manual_observations/official_rule_reviews",
+      "id": "U-01",
+      "owner": "PR #138 owner",
+      "requested_change": "Retrieve the exact event/market/bet-slip rules for equality, participation, injury, voiding and settlement.",
+      "severity": "unverified-rule",
+      "source_ids": [
+        "SRC-DK-GENERAL",
+        "SRC-DK-BASKETBALL",
+        "SRC-DK-PROPS"
+      ],
+      "summary": "General pages support push-not-win/loss language and official-box-score participation, but the fetched general page was West Virginia-specific and market/bet-slip language can control. No exact offered player line/price/rule was joined.",
+      "title": "Exact DraftKings offered player-prop rules remain unverified"
+    },
+    {
+      "evidence_pointer": "/analysis/paper/fee_probe",
+      "id": "U-02",
+      "owner": "PR #138 owner",
+      "requested_change": "Fetch public series/market fee data and account-specific precision through an authorized read-only path; never infer exact fees from the quadratic alone.",
+      "severity": "unverified-rule",
+      "source_ids": [
+        "SRC-KALSHI-FEES",
+        "SRC-KALSHI-FEE-SCHEDULE",
+        "SRC-KALSHI-SERIES-FEES"
+      ],
+      "summary": "Official rounding mechanics are documented, but exact market/series multipliers, account precision and rebates were not joined to a current order/market response.",
+      "title": "Exact Kalshi fee amounts for any proposed order remain unverified"
+    },
+    {
+      "evidence_pointer": "/analysis/props/market_join",
+      "id": "U-03",
+      "owner": "PR #138 owner",
+      "requested_change": "Join current public market/rule/response snapshots by ticker and retrieval time; inspect remaining_count after any future authorized order, though none is requested here.",
+      "severity": "unverified-rule",
+      "source_ids": [
+        "SRC-KALSHI-LIFECYCLE",
+        "SRC-KALSHI-ORDER"
+      ],
+      "summary": "Committed X+ prop rules show why >= may be valid for those snapshot markets; they do not establish current rules or prices. Official docs say close_time may move and finalized is terminal, but no current ticker state was fetched.",
+      "title": "Current offered Kalshi rules, prices and lifecycle states remain unverified"
+    },
+    {
+      "evidence_pointer": "/analysis/time_edge",
+      "id": "U-04",
+      "owner": "PR #135 owner",
+      "requested_change": "Obtain raw trade IDs/public trade history and document exchange/collector ordering and duplicate semantics; do not infer fabrication.",
+      "severity": "unverified-rule",
+      "source_ids": [
+        "SRC-KALSHI-TRADES",
+        "SRC-KALSHI-HISTORY"
+      ],
+      "summary": "Official docs identify trades_created_ts as trade fill time and created_time as a trade timestamp, but do not resolve this tape's 100 conflicting same-ticker/timestamp groups, fractional-second ordering, or live/historical completeness.",
+      "title": "Tape conflict ordering and completeness remain unresolved"
+    },
+    {
+      "evidence_pointer": "/analysis/paper",
+      "id": "U-05",
+      "owner": "PR #138 owner",
+      "requested_change": "Define settlement per official market type/result and reject unsupported results rather than applying a generic push payout.",
+      "severity": "unverified-rule",
+      "source_ids": [
+        "SRC-KALSHI-SETTLEMENT"
+      ],
+      "summary": "Official binary YES/NO winners receive $1 per contract and scalar settlement differs. The engine's generic push branch and arbitrary result strings have no official market/result binding; no exact scalar or market-specific push rule was joined.",
+      "title": "Generic push/scalar settlement mapping is not established for the synthetic engine"
+    }
+  ]
+}
