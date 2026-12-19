@@ -1,0 +1,27 @@
+name: Forward quote study
+on:
+  push:
+    paths: ['.github/workflows/time-edge.yml', 'tools/time_edge_forward.py', 'research/time-edge/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '11 0,2,4 * * *'
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest tests.test_time_edge
+      - run: python3 tools/time_edge_forward.py --samples 49
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Q1-${{ github.run_id }}
+          path: |
+            quotes.json
+            report.html
+          retention-days: 90

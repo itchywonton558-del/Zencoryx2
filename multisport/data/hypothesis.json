@@ -1,0 +1,73 @@
+{
+ "hypotheses": [
+  {
+   "id": "H-TP-01",
+   "title": "Time-to-close volatility decay",
+   "signal": "Realized |\u0394price| per minute declines as close approaches; late sharp moves (>= $0.10 in final 2h) revert by >= 50% within 30 min.",
+   "universe": "KXNBAGAME open markets with >= 100 price points",
+   "thresholds": {
+    "sharp_move": 0.1,
+    "window_h": 2,
+    "reversion": 0.5
+   },
+   "settlement": "Reversion measured on candlestick closes; no settlement needed (microstructure test).",
+   "falsification": "If late moves do NOT revert (mean reversion < 50%), hypothesis is rejected."
+  },
+  {
+   "id": "H-TP-02",
+   "title": "Liquidity predicts direction",
+   "signal": "Top-of-book depth imbalance (yes_depth - no_depth) / total predicts next-15-min price direction with hit rate > 55%.",
+   "universe": "KXNBAGAME markets with depth >= 50 contracts at touch",
+   "thresholds": {
+    "min_depth": 50,
+    "hit_rate": 0.55
+   },
+   "settlement": "Direction = sign of price change over next 15 min of candlesticks.",
+   "falsification": "Hit rate <= 55% on >= 30 independent samples rejects the hypothesis."
+  },
+  {
+   "id": "H-PR-01",
+   "title": "9/10 props beat the Kalshi price",
+   "signal": "Players clearing a line in 9/10 games (official logs) have a true clear probability above the Kalshi KXNBAPTS ask by >= 5c after fees.",
+   "universe": "KXNBAPTS markets joinable to screened players (name + strike)",
+   "thresholds": {
+    "edge_c": 5,
+    "window": 10,
+    "hit": 9
+   },
+   "settlement": "Official NBA box-score PTS vs strike (nbaref verified finals only).",
+   "falsification": "Net edge <= 0 after fees on >= 30 settled props rejects the hypothesis."
+  },
+  {
+   "id": "H-PR-02",
+   "title": "Same-game parlay rho discount",
+   "signal": "Naive product overprices same-game 2-leg parlays by >= 10% relative to the rho-adjusted joint probability (measured rho from prop_correlations.json).",
+   "universe": "Same-game PTS+REB / PTS+AST leg pairs, n >= 30 settled pairs",
+   "thresholds": {
+    "discount": 0.1,
+    "min_pairs": 30
+   },
+   "settlement": "Both legs settle from the same official box score.",
+   "falsification": "Measured discount < 10% or n < 30 keeps the hypothesis UNTESTED (never promoted)."
+  },
+  {
+   "id": "H-ML-01",
+   "title": "Estimator agreement edge (moneyline)",
+   "signal": "When the two independent estimators agree within 1.5pp, the blend beats the Kalshi ask by >= 5c after fees.",
+   "universe": "KXNBAGAME markets with both estimators available (origination lines)",
+   "thresholds": {
+    "agreement_pp": 1.5,
+    "edge_c": 5
+   },
+   "settlement": "Official NBA final (nbaref verified finals only).",
+   "falsification": "Net edge <= 0 after fees on >= 30 settled games rejects the hypothesis."
+  }
+ ],
+ "frozen_hashes": {
+  "H-TP-01": "ce8c1a863c20c8fae8280bc243de242d16eea57cbfa41e6e8316a719313048de",
+  "H-TP-02": "b6fb33be4227c48746e4cbdcd15a135e2d3cd100a77ff453951e3adb3b1d3902",
+  "H-PR-01": "3199d08911f6b6ef3d5b659e06157ee9f8ab939b1caa4baa8cc118fb8b0c5f23",
+  "H-PR-02": "b3441dc58db280a2401ef0c7384a691b7952f2c856c06cb873daa4c18209a37b",
+  "H-ML-01": "54254f1f4f15f4be8918d212652760a6a3bb9e6cb9d2f208c76421b4a629fa53"
+ }
+}

@@ -1,0 +1,137 @@
+[
+ {
+  "series": "KXNBAGAME",
+  "sport": "NBA",
+  "kind": "moneyline",
+  "status": "VERIFIED",
+  "evidence": "data/origination/board.json (NBA/* topics) + desk/data/markets.json",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open",
+  "notes": "Two markets per game (one per team). Settlement: official NBA final."
+ },
+ {
+  "series": "KXNBATOTAL",
+  "sport": "NBA",
+  "kind": "total",
+  "status": "VERIFIED",
+  "evidence": "data/origination/board.json: 435 markets under KXNBATOTAL",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBATOTAL&status=open",
+  "notes": "Over/under strikes per game. Settlement: official box-score total vs strike."
+ },
+ {
+  "series": "KXNBASPREAD",
+  "sport": "NBA",
+  "kind": "spread",
+  "status": "VERIFIED",
+  "evidence": "data/origination/board.json: 250 markets under KXNBASPREAD",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBASPREAD&status=open",
+  "notes": "Spread strikes per game. Settlement: official final margin vs strike."
+ },
+ {
+  "series": "KXNBAPTS",
+  "sport": "NBA",
+  "kind": "player_points_prop",
+  "status": "VERIFIED",
+  "evidence": "data/origination/board.json: 250 markets under KXNBAPTS (e.g. KXNBAPTS-26DEC16GSWIND-INDPSIAKAM43-15)",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAPTS&status=open",
+  "notes": "Player points-over strikes. Settlement: official box-score PTS vs strike. This is the Kalshi-native prop surface for the 9/10 screener."
+ },
+ {
+  "series": "KXNFLGAME",
+  "sport": "NFL",
+  "kind": "moneyline",
+  "status": "UNVERIFIED",
+  "evidence": "evidence/ sampled 2 events 2026-12-16; ABSENT from data/kalshi/latest_snapshot.json (4000 events) and desk/data/markets.json open markets",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open",
+  "notes": "Do NOT trade until a fresh fetch returns open markets. Framework ready; live confirmation pending."
+ },
+ {
+  "series": "KXNFLTOTAL",
+  "sport": "NFL",
+  "kind": "total",
+  "status": "UNVERIFIED",
+  "evidence": "No committed snapshot contains KXNFLTOTAL markets",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLTOTAL&status=open",
+  "notes": "Ticker shape UNVERIFIED. Do not assume it exists."
+ },
+ {
+  "series": "KXNFLSPREAD",
+  "sport": "NFL",
+  "kind": "spread",
+  "status": "UNVERIFIED",
+  "evidence": "No committed snapshot contains KXNFLSPREAD markets",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLSPREAD&status=open",
+  "notes": "Ticker shape UNVERIFIED. Do not assume it exists."
+ },
+ {
+  "series": "KXNFLGAME",
+  "sport": "NFL",
+  "kind": "moneyline",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps (data/kalshi/events.json, desk/data/markets.json); probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open",
+  "notes": "One market per team per game. Never traded until probe/snapshot shows open markets."
+ },
+ {
+  "series": "KXNFLTOTAL",
+  "sport": "NFL",
+  "kind": "total",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLTOTAL&status=open",
+  "notes": "Over/under strike ladder per game."
+ },
+ {
+  "series": "KXNFLSPREAD",
+  "sport": "NFL",
+  "kind": "spread",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLSPREAD&status=open",
+  "notes": "Handicap strike ladder per game."
+ },
+ {
+  "series": "KXNCAAFGAME",
+  "sport": "NCAAF (men's college football)",
+  "kind": "moneyline",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=open",
+  "notes": "Ticker spelling itself was a hypothesis until the probe returned a status for it."
+ },
+ {
+  "series": "KXNCAAFTOTAL",
+  "sport": "NCAAF (men's college football)",
+  "kind": "total",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFTOTAL&status=open",
+  "notes": "Over/under strike ladder per game."
+ },
+ {
+  "series": "KXNCAABGAME",
+  "sport": "NCAAB (men's college basketball)",
+  "kind": "moneyline",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open",
+  "notes": "A 200 with zero open markets is recorded as EXISTS_NO_OPEN, never as verification."
+ },
+ {
+  "series": "KXNCAABTOTAL",
+  "sport": "NCAAB (men's college basketball)",
+  "kind": "total",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABTOTAL&status=open",
+  "notes": "Over/under strike ladder per game."
+ },
+ {
+  "series": "KXNCAAWGAME",
+  "sport": "NCAAW (women's college basketball)",
+  "kind": "moneyline",
+  "status": "UNVERIFIED",
+  "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWGAME&status=open",
+  "notes": "Women's college basketball; separate from NCAAW futures already in the demo dump."
+ }
+]

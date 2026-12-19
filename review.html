@@ -103,6 +103,13 @@
               <td>Schedules stay registered; manual dispatch is the verified path until the first cron fires (check after merge).</td>
               <td><a class="src-link" href="https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule" target="_blank" rel="noopener">workflow schedule ↗</a></td>
             </tr>
+            <tr class="row-flagged" id="f49">
+              <td><b>F-49</b> — Pages publish path is the legacy branch builder; intermittent "Page build failed"</td>
+              <td>Medium (site delivery, now publishing)</td>
+              <td><code>GET /repos/itchywonton558-del/Zencoryx2/pages</code> returns <code>build_type: legacy</code>, <code>source: main:/</code> — so publishing depends on the branch builder, not on the repo's own <code>.github/workflows/pages.yml</code>. Between 23:49Z and 23:53Z (2026-12-18) five consecutive <code>pages/builds</code> rows errored with the generic <code>error.message = "Page build failed."</code> (commits <code>f161bcd</code>, <code>9a2f0cc</code>, <code>4d093e1</code>, <code>324725e</code>, <code>09caa03</code>); the build for <code>296af07</code> (23:41Z) and for the merge commit of PR #140 <code>309e389</code> (23:54Z) both returned <code>built</code>. The generic message carries <b>no Jekyll log</b>, so the failing input is <b>not identified</b> — these are observed API facts only, not a diagnosed cause. Separately, this session's sandbox cannot reach <code>*.github.io</code> (TLS reset on port 443), so the live HTML was not fetched from here; <code>/pages/builds status=built</code> is the verification signal used.</td>
+              <td>Hardening committed: repo-root <code>.nojekyll</code> makes the legacy builder publish the tree verbatim instead of rendering it. Durable fix: switch the repo to <b>Deploy static site to GitHub Pages</b> (already in <code>.github/workflows/pages.yml</code>), but <code>PUT /repos/.../pages</code> from this session's token returns <b>403 Resource not accessible by integration</b> — <b>operator action required</b>: Settings → Pages → Source = GitHub Actions. Keep checking <code>/pages/builds</code> after each merge; a single failed legacy build is not proof the site is down, because the next push usually rebuilds it.</td>
+              <td><a class="src-link" href="https://docs.github.com/en/rest/pages/pages#get-a-github-pages-site" target="_blank" rel="noopener">Pages REST API ↗</a> · <a class="src-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">publishing source ↗</a></td>
+            </tr>
           </tbody>
         </table>
       </div>

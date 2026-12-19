@@ -1478,3 +1478,98 @@ Claim rationale: board read at 2026-02-19T00:02Z — no `in progress` row (all d
 - 2026-12-19 — **Conflict logged (board protocol):** `origin/main` already carried `.github/workflows/kalshi-auth-check.yml` (same path; created by a parallel session without a COORDINATION claim — this session's claim at 00:02Z predates none of it, file discovered during run monitoring). Main's version exits 0 (SKIPPED) when secrets are missing → its two green dispatches `50413387287` / `50413433208` verified **nothing**. Resolution on merge: take this session's version (same single `GET /portfolio/balance`, same secret names, fail-closed FAILED on missing secrets, verdict-only output, offline tests) and keep both behaviors' intent as a union — green only when authentication actually succeeds. The inline main script is superseded, not silently dropped; this entry is the union record.
 - 2026-12-19 ~00:30Z — **Connector re-verification (limitations register refresh):** all 8 connectors `enabled` + `validate_credential` success (notion, linear [authenticated as Colby M.], supabase, vercel, google_docs, google_sheets, google_drive, google_slides). Supabase project `zencoryx-kalshi-demo` `ACTIVE_HEALTHY`, 62 public tables. Vercel `zencoryx2-demo-relay` linked to this repo @ `main` with production `READY/PROMOTED` from `e9a1e6e` → F-14 stale (re-verify check on next PR). Updated: `connections.html` (rows + INT-LOG-05), `docs/LIMITATIONS.md` §1/§5, directory rebuilt. Gates: validate_site ALL PASS, check_site 17/0, pytest 333 passed/1 skipped.
 - 2026-12-19 ~00:45Z — **Time–price relationship analysis shipped** (`tools/time_price_analysis.py` → `data/analysis/time_price.json`, section on `charts.html`): 14,920 committed candlestick points / 1,471 markets + 96-event live capture. Findings: sharp moves (≥$0.10) concentrate in the 6–24 h observation-gap bucket (12.34% all / 7.31% competitive [0.02,0.98]); 10–60 min window nearly inert (mean |Δp| 0.0003); convergence-to-settlement driven by 14 of 57 settled events (43 first observed post-settlement → excluded fail-closed), gradient not yet monotone — flagged. pytest 338 passed/1 skipped; no network, no writes outside claimed files.
+| Multi-sport time-price lab + player-props 9/10 screener + Kalshi demo auth-check (additive) | done (PR #138 merged `4d093e1`) | arena/cbc28081-zencoryx2 | `multisport/**` (new sub-site + engine), `.github/workflows/multisport.yml` (new), `.github/workflows/kalshi-auth-check.yml` (new), `COORDINATION.md` (own rows/logs only) |
+
+### Session log (arena/cbc28081-zencoryx2) — multisport time-price lab + props 9/10 + auth check
+
+**Delivered (additive, no shared files touched):** `multisport/` sub-site (6 pages: index/live/props/hypothesis/portfolio/review + style.css/app.js), `multisport/engine/` (series_registry, kalshi_client, time_price, props, hypothesis, paper, build), `multisport/data/` (dashboard.json + 4 generated snapshots), `multisport/tests/test_multisport.py` (21 tests), `multisport/auth_check.py` (read-only), `.github/workflows/kalshi-auth-check.yml` (new, KALSHI_KEY_ID/KALSHI_PRIVATE_KEY secrets, GET /portfolio/balance only, no orders, reports success/failure only), `.github/workflows/multisport.yml` (new, build+test+commit).
+
+**Verification (all reproducible):**
+- `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+- `python3 multisport/engine/build.py` → 68 tickers, 10,863 points, 11 sharp moves ≥$0.10, 339 props screened, 5 parlays.
+- `python3 scripts/validate_site.py` → ALL PASS (14 pages, ledger chain, secret scan). `python3 tools/check_site.py` → 17 pages, 0 failures.
+- `python3 multisport/auth_check.py` locally → "credentials missing" exit 1 (honest; secrets only in Actions).
+- No external scripts in multisport pages; no secret material in new files (PEM header split-string technique as in mission/).
+
+**Key findings (measured, not claimed):**
+- NBA series VERIFIED (KXNBAGAME/TOTAL/SPREAD/PTS in data/origination/board.json, 1019 quotes). NFL/NCAA game series UNVERIFIED — absent from data/kalshi/latest_snapshot.json (4000 events) and desk/data/markets.json. Women's college football is not a varsity NCAA sport (F-MS-03).
+- Time-price: pooled lag-1 autocorr −0.31 (mean reversion); volatility highest far from close; spreads widest at 0.5–0.7.
+- Props: 339 players clear a non-trivial line in 9/10 (official logs, 399 verified finals). Parlays priced naive vs rho-adjusted (ρ=0.2526 PTS-vs-REB).
+
+**Flagged for review (F-MS-01…07 on multisport/review.html):** NFL/NCAA series UNVERIFIED; DraftKings lines UNVERIFIED; sharp-move causes UNVERIFIED; demo key compromised (rotate); demo settlement anomaly (settle from official finals only).
+
+**Status:** in progress → done pending PR merge. Scope kept disjoint: only multisport/**, 2 new workflows, COORDINATION.md own rows/logs.
+2026-12-18 | in progress | be8d06c2 | isolated read-only authentication gate and paired price/time research audit | .github/workflows/demo-readonly.yml, tools/time_edge.py, tests/test_time_edge.py, docs/time-edge.md
+2026-12-18 | be8d06c2 | research audit done; authentication needs review. See docs/time-edge.md (demo tape only, official verification outstanding), GitHub Actions run 50412938706. Two unit tests passed; check_site 17 pages passed. Integration deferred to shared owner; request review-page link.
+2026-12-18 | be8d06c2 | in progress | automated prospective quote capture and paper strategy, interactive time-edge report | tools/time_edge*.py, tests/test_time_edge.py, docs/time-edge.md, .github/workflows/time-edge.yml, research/time-edge/**
+2026-12-18 | be8d06c2 | Q1 implementation done, forward results needs review | protocol frozen f6853a3; tools/time_edge_forward.py, research/time-edge, workflow, tests and docs. Five tests passed, 78 archived books parsed from data/kalshi/open_series_KXNBAGAME.json; source https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=200&series_ticker=KXNBAGAME&status=open (not live-verified). Site validator passed with pre-existing credential exception; request owner rotate/remove. PR https://github.com/itchywonton558-del/Zencoryx2/pull/135 pending. No shared navigation changes.
+
+### Session log (arena/cbc28081-zencoryx2) — PR #138 merged + Pages legacy-build incident
+
+- 2026-12-18T23:50:53Z — **PR #138 merged** (merge commit `4d093e1`): https://github.com/itchywonton558-del/Zencoryx2/pull/138 — multi-sport time-price lab, props 9/10 screener, read-only Kalshi demo auth check, `multisport.yml` refresh job. Two upstream merges had to be resolved first (`abe3eef` for the add/add `.github/workflows/kalshi-auth-check.yml` conflict — took the already-merged `origin/main` workflow and kept `multisport/auth_check.py`; `34fc759` for the `COORDINATION.md` content conflict — kept **both** sessions' entries). No other session's work was discarded.
+- 2026-12-18T23:51Z — scheduled `multisport.yml` refresh committed `324725e` on `main` (job works on a real cron dispatch).
+- **New irregularity F-49 (Pages publish path):** `GET /repos/.../pages` reports `build_type: legacy`, `source: main:/`, `status: errored`. The last three pushes to `main` (`f161bcd`, `9a2f0cc`, `4d093e1`) each produced `pages/builds` entries with `error.message = "Page build failed."`; the prior build at `296af07` succeeded, so the breakage is in the legacy Jekyll pipe, not in the multisport content (which was already included at `296af07`? no — see next line).
+  - **Resolved for now:** the merge commit of PR #140 (`309e389`, 23:54:37Z, which is exactly the commit carrying `.nojekyll`) built successfully — `pages/builds` row `2026-12-18T23:54:38Z status=built`. So the publish path is healthy as of that commit; the five earlier failures stay recorded in F-49 as unexplained (generic message, no Jekyll log).
+  - **Verification limit:** this sandbox cannot reach `*.github.io` (TLS reset, curl exit 35 / HTTP 000), so the live HTML was not fetched here; `pages/builds status=built` is the signal used. Do not claim page-level live verification from this session.
+  - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
+  - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
+- Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+
+### Session log (arena/cbc28081-zencoryx2) — multi-sport discovery result (2026-12-19T00:07Z)
+
+**Measured, from the runner that can reach the exchange** (`multisport/data/series_probe.json`, committed by the `multisport.yml` refresh job; public unauthenticated `GET /markets?series_ticker=<t>&status=open&limit=200`, control `KXNBAGAME`):
+
+| Series | HTTP | Open markets returned | Verdict |
+|---|---|---|---|
+| `KXNBAGAME` (control) | 200 | 80 | EXISTS_OPEN — control_ok = true |
+| `KXNFLGAME` | 200 | 70 | EXISTS_OPEN |
+| `KXNFLTOTAL` | 200 | 200 (page cap) | EXISTS_OPEN |
+| `KXNFLSPREAD` | 200 | 200 (page cap) | EXISTS_OPEN |
+| `KXNCAAFGAME` | 200 | 74 | EXISTS_OPEN |
+| `KXNCAAFTOTAL` | 200 | 200 (page cap) | EXISTS_OPEN |
+| `KXNCAABGAME` | 200 | 0 | EXISTS_NO_OPEN |
+| `KXNCAABTOTAL` | 200 | 0 | EXISTS_NO_OPEN |
+| `KXNCAAWGAME` | 200 | 0 | EXISTS_NO_OPEN |
+
+**This overturns two earlier UNVERIFIED rows honestly, not silently:** `KXNFLGAME` was previously recorded as UNVERIFIED because it was absent from the committed 4,000-event dump — the same pagination-cap artefact as F-33. The series exists and was open; the dump simply never contained it. NCAAF game/total markets likewise exist. NCAAB / NCAAW game tickers *resolve* (HTTP 200) but returned **zero** open markets at probe time, so they stay untradeable as `TICKER_CONFIRMED_NO_OPEN`.
+
+**New code:** `multisport/engine/series_probe.py` (probe + pure verdict classifier), `multisport/engine/capture.py` (per-series 1-minute price × time capture into `multisport/data/captures/`), `series_registry.apply_probe` (the only path by which probe evidence may change a status; a failed control changes nothing), `series_registry.requested_sports` (a sport's status is the weakest among its series). 38 offline tests.
+
+**Not yet done, and not claimed:** no NFL/NCAAF backtest exists yet, no official NFL/NCAAF injury or schedule feed is wired, no bets are placed. Capture volume is bounded to 8 tickers × 24h per series. DraftKings comparison for NFL/NCAAF props remains UNVERIFIED (F-MS-04).
+
+### Session log (arena/cbc28081-zencoryx2) — first multi-sport price×time capture (2026-12-19T00:11Z)
+
+The refresh job captured **18,315 one-minute price points** across four series (`multisport/data/captures/index.json`):
+
+| Series | Open markets | Tickers w/ history | Points | Lag-1 autocorr |
+|---|---|---|---|---|
+| `KXNBAGAME` (control) | 80 | 8 | 7,953 | −0.484 |
+| `KXNFLGAME` | 70 | 6 | 7,863 | −0.512 |
+| `KXNCAAFGAME` | 74 | 2 | 2,495 | −0.492 |
+| `KXNFLSPREAD` | 200 | 1 | 4 | — |
+| `KXNFLTOTAL`, `KXNCAAFTOTAL` | 0 returned | 0 | 0 | — |
+
+**Defect found and fixed in the same pass (F-MS-10):** the first capture run hammered the demo API and got **HTTP 429** on most candlestick calls — `KXNFLTOTAL`/`KXNCAAFTOTAL` recorded `markets_http_status = 429`, and 4 of 5 `KXNFLSPREAD` tickers were throttled. Those rows were being rendered as "no history", which is a false statement about the market. `capture.py` now paces requests (1 s gap), retries 429/5xx up to 3 times with backoff, never retries 404, and labels each row `MEASURED` / `NO_PRINTS` / `THROTTLED_HTTP_<code>`; a throttled series can no longer masquerade as an empty one.
+
+**Flagged (F-MS-09):** the strongly negative 1-minute autocorrelation is also the classic signature of bid–ask bounce and stale prints, so it is **suggestive, not tradable**. At 50¢ the taker fee is 7¢/contract, which is larger than a typical 1-minute reversion. Any strategy on this signal must be measured net of fees versus a random-entry control before it is called an edge. No strategy is claimed profitable anywhere in this session's output.
+
+### Session log (arena/cbc28081-zencoryx2) — paced capture verified clean (2026-12-19T00:15Z)
+
+Second run, with the 429 fix merged, completed with **zero throttled requests and HTTP 200 on every series** (`multisport/data/captures/index.json`, 2026-12-19T00:15:20Z):
+
+| Series | Open markets | Tickers w/ history | Points | State |
+|---|---|---|---|---|
+| `KXNBAGAME` | 80 | 5 | 6,260 | MEASURED |
+| `KXNFLGAME` | 70 | 5 | 6,732 | MEASURED |
+| `KXNCAAFGAME` | 74 | 5 | 7,159 | MEASURED |
+| `KXNFLTOTAL` | 200 | 5 | 13 | MEASURED |
+| `KXNFLSPREAD` | 200 | 5 | 20 | MEASURED |
+| `KXNCAAFTOTAL` | 200 | 0 | 0 | NO_HISTORY |
+
+`KXNFLTOTAL` and `KXNCAAFTOTAL` previously returned 429 and read as "no history"; with pacing they return the full 200-market book. `KXNCAAFTOTAL` still has **0 prints in the window** — that is now a truthful empty result (200, 0 points), not a masked error. Total ladder markets trade thinly 24h out (13 points across 5 tickers), which is itself a finding: far-dated strike ladders are illiquid, so any total-market strategy must bridge the spread, not assume continuous prices.
+
+**Pages:** `/pages/builds` shows `75a5bec` (this fix) **built**, `cf883e4` built; the legacy builder is publishing. Two failures remain explained only as the generic `Page build failed` (F-49) — no Jekyll log is exposed, so the cause stays unproven rather than guessed.
+
+**Still not done (unchanged, and stated on-site):** no NFL/NCAAF backtest; no official NFL/NCAAF schedule/injury feed wired (only NBA has `nbaref/`); DraftKings prices unverified; no bets placed this session; 1-minute autocorrelation remains suggestive, not tradable (F-MS-09).
+
+- 2026-12-19 — **PR #151 merge-conflict resolution (union):** (1) `.github/workflows/kalshi-auth-check.yml` add/add — took this session's fail-closed version (logged above; main's skip-on-missing script superseded). (2) `mission/tests/test_mission.py` — main carried another session's partial loosening (`paper_open >= 10` + portfolio-agreement); took this session's invariant version which keeps every correctness assertion (cap uniqueness, counts↔portfolio agreement, collapsed-sum equality) and removes only the data-pinned constants (`==13`, `==5`, `==13`, `>=10`) that break on legitimate slate refreshes — the exact CI failure class this session repaired. (3) `COORDINATION.md` — both sessions' blocks kept verbatim.

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Sport Time-Price Lab — Zencoryx2</title>
+<meta name="description" content="Time-price relationship analysis, player-props 9/10 screener, and Kalshi demo paper trading across NBA, NFL, and NCAA sports.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🏀 Multi-Sport Time-Price Lab</h1>
+  <p>Time × price relationships · player props (9/10 rule) · Kalshi demo paper trading · hypothesis testing with robustness gates</p>
+  <p><a href="../index.html">← Root dashboard</a> · <a href="../desk/">Decision Lab</a> · <a href="../mission/">Mission</a> · <a href="../nbaref/">NBA Reference</a> · <a href="https://pro.kalshi.com/canvas" target="_blank" rel="noopener">Kalshi Pro Canvas ↗</a></p>
+</header>
+<nav class="sections" aria-label="Sections">
+  <a href="index.html">Overview</a><a href="live.html">Live time-price</a><a href="props.html">Player props 9/10</a><a href="hypothesis.html">Hypotheses &amp; gates</a><a href="portfolio.html">Paper portfolio</a><a href="review.html">Flagged for review</a>
+</nav>
+<main>
+  <p id="load-error" class="warnbox" hidden>Could not load <span class="mono">data/dashboard.json</span>. Serve over HTTP (GitHub Pages does this automatically).</p>
+  <p class="small" id="meta-line"></p>
+
+  <section>
+    <h2>Executive summary</h2>
+    <p>This lab studies <b>how contract price relates to time</b> across sports on Kalshi (demo account), screens <b>player props that cleared the line in 9 of the last 10 games</b> from official game logs, and tests pre-registered hypotheses with forward paper trading. Only a few strong picks should survive each day — the screener publishes the full ranked list so the shortlist is auditable, and every strategy must pass validation gates before it is publishable.</p>
+    <div class="cards" id="stat-cards"></div>
+    <div class="warnbox"><b>Honest scope:</b> NBA game/total/spread/points-prop series are <b>VERIFIED</b> on Kalshi demo. NFL and NCAA game series are <b>UNVERIFIED</b> — no committed snapshot contains their game markets, so the framework is ready but nothing is traded there until a live fetch confirms them. Women's college football is not a varsity NCAA sport. See the registry below and <a href="review.html">Flagged for review</a>.</div>
+  </section>
+
+  <section>
+    <h2>Requested sports → Kalshi series (verified)</h2>
+    <p class="small">A sport's status is the <b>weakest</b> status among its series: one verified moneyline can never make an unverified total look tradeable. Statuses come from the public probe in <span class="mono">data/series_probe.json</span> when present, otherwise from the committed snapshots.</p>
+    <div class="scroll"><table id="sports-table"><thead><tr><th>Sport</th><th>Series</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Series registry — every ticker verified or flagged</h2>
+    <div class="scroll"><table id="registry-table"><thead><tr><th>Series</th><th>Sport</th><th>Kind</th><th>Status</th><th>Evidence</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+    <p class="small">A series is VERIFIED only when a committed snapshot contains live markets for it. UNVERIFIED series are never traded or published as live.</p>
+  </section>
+
+  <section>
+    <h2>Time-price findings (from committed history)</h2>
+    <canvas id="chart" width="1100" height="320" aria-label="Mean price by time-to-close bucket"></canvas>
+    <div class="grid2">
+      <div><h3>Volatility by time-to-close</h3><div class="scroll"><table id="vol-table"><thead><tr><th>Bucket</th><th>n</th><th>Mean |Δ|</th><th>Stdev</th></tr></thead><tbody></tbody></table></div></div>
+      <div><h3>Mean price by time-to-close</h3><div class="scroll"><table id="price-table"><thead><tr><th>Bucket</th><th>n</th><th>Mean</th><th>Median</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+    <h3>Liquidity vs price level</h3>
+    <div class="scroll"><table id="liq-table"><thead><tr><th>Price band</th><th>n</th><th>Mean spread</th><th>Mean ask size</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>How to use this lab</h2>
+    <ol>
+      <li><b>Live time-price</b> — chart price vs time, sharp moves ≥ $0.10 (cause always UNVERIFIED until an official source is joined).</li>
+      <li><b>Player props 9/10</b> — daily slate screener from official logs; parlays priced naive vs rho-adjusted.</li>
+      <li><b>Hypotheses &amp; gates</b> — frozen pre-registrations; nothing publishable until n≥30, net&gt;0, |z|≥2, luck band, BH correction.</li>
+      <li><b>Paper portfolio</b> — simulated fills at ask + fees; signed demo orders only via Actions with secrets.</li>
+    </ol>
+  </section>
+</main>
+<footer>Paper research only · Demo ≠ production · <a href="../COORDINATION.md">Coordination board</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
