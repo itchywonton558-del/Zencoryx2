@@ -39,6 +39,8 @@ OFFICIAL_HOSTS = {
     # NBA (league) properties
     "nba.com", "www.nba.com", "cdn.nba.com", "stats.nba.com", "official.nba.com",
     "ak-static.cms.nba.com", "nbaevents.api.nba.com", "data.nba.com",
+    # NCAA (college governing body) properties — official scoreboards/stats
+    "www.ncaa.com", "data.ncaa.com", "sdataprod.ncaa.com",
     # Kalshi (exchange) properties
     "kalshi.com", "www.kalshi.com", "docs.kalshi.com", "pro.kalshi.com",
     "api.elections.kalshi.com", "trading-api.kalshi.com",
@@ -58,12 +60,15 @@ CRITICAL_FILES = {
 # observations of the world. They are listed and audited, but a per-row external
 # URL is not what makes them trustworthy (the hash chain is), so they are not
 # counted as unverified *data claims*.
-INTERNAL_PREFIXES = ("data/ledger/", "data/paper/", "data/prereg/", "data/runs/")
+INTERNAL_PREFIXES = ("data/ledger/", "data/paper/", "data/prereg/", "data/runs/",
+                     "data/ncaab/ledger/", "data/ncaab/raw/")
 INTERNAL_FILES = {
     "data/paper.json", "data/verification.json", "data/data_manifest.json",
     "data/shadow_performance.json", "data/shadow_trades.json", "data/status.json",
     "data/manifest.json", "data/provenance/sources.json", "data/live_snapshot.json",
     "data/site_directory.json",
+    "data/ncaab/preregistration.json", "data/ncaab/preregistration.sha256",
+    "data/ncaab/dashboard.json", "data/ncaab/sync_status.json",
 }
 
 SCAN_DIRS = ["data"]
