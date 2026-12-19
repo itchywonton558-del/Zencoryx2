@@ -343,7 +343,7 @@ def render_methods(dash: dict) -> str:
         ("market_mapped", "market ↔ game mapping has recorded evidence (title or unique code matchers)"),
         ("estimator_coverage", "both estimators computable for both teams"),
         ("estimator_agreement", f"|p_E1 − p_E2| ≤ {th['max_disagreement_pp']} pp on the over probability"),
-        ("luck_noise_band", f"window Pythagorean luck |z| ≤ {th['max_luck_abs_z']} for both teams"),
+        ("luck_noise_band", f"window Pythagorean luck |z| ≤ {th['max_luck_abs_z']} for both teams (p shrunk by τ={th['luck_shrink_tau']})"),
         ("edge_threshold", f"side edge ≥ {th['edge_min']} after the Kalshi taker fee"),
         ("top_of_book_depth", f"≥ {th['min_depth_contracts']} contracts at the touch"),
     ]
@@ -371,7 +371,7 @@ verified: {esc(prereg.get("matches"))}). Only the INPUT DATA is sourced from off
 <td><a href="https://www.ncaa.com/scoreboard/basketball-men/d1">window finals</a></td></tr>
 <tr><td>Blend</td><td>p_over = {th["blend_weight_e1"]}·p_E1 + {th["blend_weight_e2"]}·p_E2 (weights frozen, never fitted)</td>
 <td><a href="preregistration.json">pre-registration</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/data/ncaab/preregistration.json">frozen copy</a></td></tr>
-<tr><td>Luck z (noise band)</td><td>(wins − n·p_pyth)/√(n·p·(1−p)), p_pyth from Pythag exponent {th["pythag_exponent"]} (ASSUMPTION — flagged)</td>
+<tr><td>Luck z (noise band)</td><td>(wins − n·p′)/√(n·p′·(1−p′)) with p′ = (n·p_pyth + τ·0.5)/(n+τ), τ={th["luck_shrink_tau"]}, p_pyth from Pythag exponent {th["pythag_exponent"]} (both ASSUMPTIONS — flagged)</td>
 <td><a href="review.html">flagged assumptions</a> · <a href="https://www.ncaa.com/stats/basketball-men/d1/current/team/145">PPG inputs</a></td></tr>
 </tbody></table></div>
 <h2 id="gates">Validation gates</h2>
@@ -424,7 +424,7 @@ def render_sources(dash: dict) -> str:
          "https://www.ncaa.com/stats/basketball-men/d1"),
         ("data/ncaab/markets_latest.json", "Kalshi demo totals markets + events",
          "https://external-api.demo.kalshi.co/trade-api/v2"),
-        ("data/ncaab/market_snapshots.jsonl", "append-only price/time snapshots",
+        ("data/ncaab/market_snapshots.json", "rolling price/time snapshots (last 3000)",
          "https://external-api.demo.kalshi.co/trade-api/v2"),
         ("data/ncaab/ledger/picks.jsonl", "hash-chained seal/settle ledger",
          "https://kalshi.com/docs/kalshi-fee-schedule.pdf"),

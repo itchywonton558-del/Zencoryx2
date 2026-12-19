@@ -60,6 +60,8 @@ THRESHOLDS = {
     "min_team_combined_obs": 3,      # E1 total needs ≥3 combined-score obs
     "ridge_lambda": 10.0,            # E1 rating shrinkage (frozen)
     "pythag_exponent": 13.9,         # luck-z Pythag exponent (assumption)
+    "luck_shrink_tau": 20.0,         # empirical-Bayes shrink of p_pyth toward 0.5
+                                     # (n/(n+tau)); keeps z finite for saturated p
     "min_sealed_for_publication": 10,  # leaderboard gate (n)
     "min_publication_z": 2.0,        # leaderboard gate (|z|)
     "contracts_per_pick": 10,        # paper sizing cap
@@ -334,11 +336,18 @@ def luck_z(finals: list[dict], e2: dict[str, Any]) -> dict[str, dict]:
                 continue
             exp_p = (s["pf"] ** k) / ((s["pf"] ** k) + (s["pa"] ** k)) if (s["pf"] or s["pa"]) else 0.5
             source = "window totals (small sample, assumption)"
+        # shrink p toward 0.5 by sample size so a saturated season ratio
+        # (p ~ 1) cannot manufacture a |z| of dozens on a small window
+        tau = THRESHOLDS["luck_shrink_tau"]
+        p_raw = exp_p
+        exp_p = (s["n"] * exp_p + tau * 0.5) / (s["n"] + tau)
         exp_w = s["n"] * exp_p
         var = s["n"] * exp_p * (1 - exp_p)
         z = (s["wins"] - exp_w) / math.sqrt(var) if var > 0 else 0.0
         out[name] = {"z_score": round(z, 3), "n": s["n"], "wins": s["wins"],
-                     "expected_wins": round(exp_w, 2), "source": source}
+                     "expected_wins": round(exp_w, 2),
+                     "p_raw": round(p_raw, 4), "p_shrunk": round(exp_p, 4),
+                     "source": source}
     return out
 
 
@@ -551,9 +560,11 @@ def build_candidate(game: dict, e1: dict, e2doc: dict, luck: dict,
          "Kalshi demo public API")
     q_age = hours_since((markets_doc or {}).get("retrieved_at")) if markets_doc else None
     gate("quote_freshness",
-         q_age is not None and q_age <= th["quote_freshness_hours"],
+         market is not None and q_age is not None
+         and q_age <= th["quote_freshness_hours"],
          f"quote age {q_age:.1f}h (limit {th['quote_freshness_hours']}h)"
-         if q_age is not None else "no quote captured",
+         if market is not None and q_age is not None
+         else "no quote captured for this game",
          "data/ncaab/markets_latest.json")
 
     # 6. edge after fees (strategy-specific probability)

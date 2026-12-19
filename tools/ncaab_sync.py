@@ -114,6 +114,7 @@ def save_raw(name: str, url: str, status: int, body: bytes, *, ua: str) -> Path:
     PROVENANCE.append({
         "file": f"data/ncaab/raw/{name}",
         "url": url,
+        "source_url": url,
         "http_status": status,
         "retrieved_at": utcnow(),
         "bytes": len(body),
@@ -398,7 +399,9 @@ def fetch_kalshi_totals() -> dict[str, Any]:
     """Open KXNCAAMBTOTAL markets + order books + availability probes (public)."""
     out: dict[str, Any] = {"retrieved_at": utcnow(), "series": {}, "probes": {}, "errors": []}
     for series in ("KXNCAAMBTOTAL", "KXNCAABGAME", "KXNCAAMBGAME", "KXNCAAWBGAME"):
-        status, body = kalshi_get(f"/series/{series}/markets?status=open&limit=200")
+        # Verified route (tools/kalshi_sync.py): GET /markets?series_ticker=...
+        # /series/{t}/markets is the historical/settled route and 404s for open.
+        status, body = kalshi_get(f"/markets?series_ticker={series}&status=open&limit=200")
         if status != 200 or not body:
             out["probes"][series] = {"http_status": status, "available": False}
             continue
@@ -412,7 +415,8 @@ def fetch_kalshi_totals() -> dict[str, Any]:
                                  "count": len(markets)}
         if series == "KXNCAAMBTOTAL":
             save_raw("kalshi_kxncambtotal_markets.json", KALSHI_BASE +
-                     f"/series/{series}/markets?status=open&limit=200", status, body, ua=KALSHI_UA)
+                     f"/markets?series_ticker={series}&status=open&limit=200",
+                     status, body, ua=KALSHI_UA)
             norm = []
             for m in markets:
                 ticker = m.get("ticker") or ""
@@ -443,7 +447,7 @@ def fetch_kalshi_totals() -> dict[str, Any]:
             out["series"]["KXNCAAMBTOTAL"] = norm
             # events (titles give official code→team-name mapping evidence)
             estatus, ebody = kalshi_get(
-                f"/events?series_ticker={series}&status=open&limit=200")
+                f"/events?series_ticker={series}&status=open&limit=200")  # verified route
             if estatus == 200 and ebody:
                 save_raw("kalshi_kxncambtotal_events.json", KALSHI_BASE +
                          f"/events?series_ticker={series}&status=open&limit=200",
@@ -569,21 +573,27 @@ def sync(window_days: int, *, with_kalshi: bool, with_box: bool) -> int:
                 games = normalize_gql(contests, gender, date)
                 all_games.extend(games)
                 counts["gql"] += len(games)
+                for g in games:
+                    if g["status"] == "unknown":
+                        WARNINGS.append(f"unknown gameState for contest "
+                                        f"{g['contest_id']} ({gender} {date})")
             else:
                 WARNINGS.append(f"gql {gender} {date.isoformat()}: {why}")
                 old = old_scoreboard(gender, date)
                 if old is not None:
                     all_games.extend(normalize_old(old, gender, date))
                     counts["old_json"] += len(old)
-                links, why_html = html_scoreboard(gender, date)
-                if links is None:
-                    ERRORS.append(f"html {gender} {date.isoformat()}: {why_html}")
-                else:
-                    counts["html"] += len(links)
-                    for cid, text in links.items():
-                        parsed = parse_html_anchor(text)
-                        if parsed is None:
-                            counts["unparsed_html"] += 1
+            # HTML scoreboard is fetched for EVERY date: it is settlement
+            # source B (must independently agree with the GraphQL reading).
+            links, why_html = html_scoreboard(gender, date)
+            if links is None:
+                ERRORS.append(f"html {gender} {date.isoformat()}: {why_html}")
+            else:
+                counts["html"] += len(links)
+                for cid, text in links.items():
+                    parsed = parse_html_anchor(text)
+                    if parsed is None:
+                        counts["unparsed_html"] += 1
             time.sleep(0.25)
 
     # season scoring tables
@@ -662,17 +672,23 @@ def sync(window_days: int, *, with_kalshi: bool, with_box: bool) -> int:
 
     if kalshi is not None:
         (OUT / "markets_latest.json").write_text(json.dumps(kalshi, indent=1), encoding="utf-8")
-        snap_path = OUT / "market_snapshots.jsonl"
+        snap_path = OUT / "market_snapshots.json"
         ts = kalshi["retrieved_at"]
-        with snap_path.open("a", encoding="utf-8") as fh:
-            for m in kalshi.get("series", {}).get("KXNCAAMBTOTAL", []):
-                rec = {"ts": ts, **{k: m.get(k) for k in
-                                    ("ticker", "strike", "yes_bid", "yes_ask",
-                                     "last_price", "yes_ask_size", "volume",
-                                     "open_interest", "close_time")},
-                       "source_url": m.get("source_url")
-                       or "https://external-api.demo.kalshi.co/trade-api/v2"}
-                fh.write(json.dumps(rec) + "\n")
+        history: list[dict] = []
+        if snap_path.exists():
+            try:
+                history = json.loads(snap_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                history = []
+        for m in kalshi.get("series", {}).get("KXNCAAMBTOTAL", []):
+            history.append({"ts": ts, **{k: m.get(k) for k in
+                            ("ticker", "strike", "yes_bid", "yes_ask",
+                             "last_price", "yes_ask_size", "volume",
+                             "open_interest", "close_time")},
+                            "source_url": m.get("source_url")
+                            or "https://external-api.demo.kalshi.co/trade-api/v2"})
+        history = history[-3000:]
+        snap_path.write_text(json.dumps(history, indent=1), encoding="utf-8")
 
     prov_path = RAW / "provenance.json"
     existing: list[dict] = []
@@ -708,7 +724,7 @@ def _gh_notice(msg: str, level: str = "error") -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--window-days", type=int, default=7)
+    ap.add_argument("--window-days", type=int, default=14)
     ap.add_argument("--no-kalshi", action="store_true")
     ap.add_argument("--no-box", action="store_true")
     args = ap.parse_args()

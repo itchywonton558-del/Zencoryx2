@@ -44,7 +44,7 @@ jobs:
           python-version: '3.11'
 
       - name: Capture official data (NCAA scoreboards/stats + Kalshi demo public markets)
-        run: python3 tools/ncaab_sync.py --window-days 7
+        run: python3 tools/ncaab_sync.py --window-days 14
 
       - name: Build dashboard and static pages
         run: python3 tools/ncaab_build.py
