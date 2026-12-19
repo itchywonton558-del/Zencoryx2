@@ -26,6 +26,13 @@ PAGES = [
     "directory.html",
     "register.html",
     "connections.html",
+    "ncaab/index.html",
+    "ncaab/lines.html",
+    "ncaab/picks.html",
+    "ncaab/results.html",
+    "ncaab/methods.html",
+    "ncaab/sources.html",
+    "ncaab/review.html",
 ]
 
 SECRET_PATTERNS = [

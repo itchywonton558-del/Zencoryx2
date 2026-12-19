@@ -1,0 +1,68 @@
+name: ncaab-desk
+
+# NCAA men's + women's basketball capture → build → check → commit.
+# All external access (NCAA official hosts, Kalshi demo public API) happens
+# here on the GitHub runner; the authoring sandbox cannot reach those hosts.
+# No credentials are used: scoreboards/stats are public, Kalshi calls are
+# public market data only, and no order is ever placed from this workflow.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 */4 * * *'   # 6 runs/day: keeps quotes inside the 4.5h freshness gate
+  push:
+    branches: ['main', 'arena/**', 'session-**']
+    paths:
+      - 'ncaab/**'
+      - 'tools/ncaab_sync.py'
+      - 'tools/ncaab_build.py'
+      - 'tools/ncaab_check.py'
+      - 'tests/test_ncaab.py'
+      - 'data/ncaab/**'
+      - '.github/workflows/ncaab.yml'
+
+concurrency:
+  group: ncaab-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Capture official data (NCAA scoreboards/stats + Kalshi demo public markets)
+        run: python3 tools/ncaab_sync.py --window-days 7
+
+      - name: Build dashboard and static pages
+        run: python3 tools/ncaab_build.py
+
+      - name: Offline checks (links, source rows, ledger chain, pre-registration)
+        run: python3 tools/ncaab_check.py
+
+      - name: Unit and integration tests
+        run: python3 -m unittest discover -s tests -p 'test_ncaab*.py' -v
+
+      - name: Commit refreshed data and pages
+        run: |
+          git config user.name "ncaab-bot"
+          git config user.email "ncaab-bot@users.noreply.github.com"
+          git add data/ncaab ncaab/*.html ncaab/preregistration.json || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "ncaab: refresh capture + desk [skip ci]"
+            git push origin HEAD
+          fi

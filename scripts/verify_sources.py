@@ -58,12 +58,15 @@ CRITICAL_FILES = {
 # observations of the world. They are listed and audited, but a per-row external
 # URL is not what makes them trustworthy (the hash chain is), so they are not
 # counted as unverified *data claims*.
-INTERNAL_PREFIXES = ("data/ledger/", "data/paper/", "data/prereg/", "data/runs/")
+INTERNAL_PREFIXES = ("data/ledger/", "data/paper/", "data/prereg/", "data/runs/",
+                     "data/ncaab/ledger/")
 INTERNAL_FILES = {
     "data/paper.json", "data/verification.json", "data/data_manifest.json",
     "data/shadow_performance.json", "data/shadow_trades.json", "data/status.json",
     "data/manifest.json", "data/provenance/sources.json", "data/live_snapshot.json",
     "data/site_directory.json",
+    "data/ncaab/preregistration.json", "data/ncaab/preregistration.sha256",
+    "data/ncaab/dashboard.json", "data/ncaab/sync_status.json",
 }
 
 SCAN_DIRS = ["data"]

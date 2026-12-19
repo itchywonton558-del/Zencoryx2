@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Source register for the NCAAB desk: every raw NCAA and Kalshi capture with URL, timestamp, HTTP status and SHA-256.">
+<title>Sources · NCAAB Origination Desk</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html">NCAAB <b>Origination Desk</b></a>
+<nav><a href="index.html">Overview</a> · <a href="lines.html">Lines · Projection</a> · <a href="picks.html">Picks · Gated</a> · <a href="results.html">Results & Leaderboard</a> · <a href="methods.html">Methods</a> · <a href="sources.html" class=active>Sources</a> · <a href="review.html">Flagged for Review</a></nav></header>
+<main>
+
+<section class="pagehead"><p class="eyebrow">SOURCES · LINE BY LINE</p>
+<h1>Sources &amp; provenance</h1>
+<p>Every raw capture below carries its official URL, retrieval time, HTTP status and
+SHA-256. Derived files re-derive from these captures only.</p></section>
+<h2>Raw captures (latest per file)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>Official URL</th><th>Retrieved (UTC)</th><th>HTTP</th>
+<th>SHA-256</th><th>Status</th></tr></thead>
+<tbody><tr><td colspan="5">No captures yet.</td><td><a href="https://www.ncaa.com/scoreboard/basketball-men/d1">NCAA</a></td></tr></tbody>
+</table></div>
+<h2>Derived artifacts</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>Contents</th><th>Source family</th><th>How verified</th>
+<th>SHA-256</th><th>Status</th></tr></thead><tbody><tr><td><code>data/ncaab/games.json</code></td><td>normalized scoreboards (both genders, window)</td><td><a href="https://www.ncaa.com/scoreboard/basketball-men/d1">https://www.ncaa.com/scoreboard/basketball-men/d1</a></td><td>derived from rows above</td><td>—</td><td>verified by ncaab_check</td></tr><tr><td><code>data/ncaab/team_scoring.json</code></td><td>season Scoring Offense/Defense tables</td><td><a href="https://www.ncaa.com/stats/basketball-men/d1">https://www.ncaa.com/stats/basketball-men/d1</a></td><td>derived from rows above</td><td>—</td><td>verified by ncaab_check</td></tr><tr><td><code>data/ncaab/markets_latest.json</code></td><td>Kalshi demo totals markets + events</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2">https://external-api.demo.kalshi.co/trade-api/v2</a></td><td>derived from rows above</td><td>—</td><td>verified by ncaab_check</td></tr><tr><td><code>data/ncaab/market_snapshots.jsonl</code></td><td>append-only price/time snapshots</td><td><a href="https://external-api.demo.kalshi.co/trade-api/v2">https://external-api.demo.kalshi.co/trade-api/v2</a></td><td>derived from rows above</td><td>—</td><td>verified by ncaab_check</td></tr><tr><td><code>data/ncaab/ledger/picks.jsonl</code></td><td>hash-chained seal/settle ledger</td><td><a href="https://kalshi.com/docs/kalshi-fee-schedule.pdf">https://kalshi.com/docs/kalshi-fee-schedule.pdf</a></td><td>derived from rows above</td><td>—</td><td>verified by ncaab_check</td></tr></tbody></table></div>
+
+</main><footer>College hoops line origination · paper only · every published value links an
+official source; unverifiable values stay blank and are listed on
+<a href="review.html">Flagged for Review</a> · <a href="../index.html">NBA Decision Lab home</a>
+· <a href="../COORDINATION.md">Coordination log</a></footer>
+</body></html>

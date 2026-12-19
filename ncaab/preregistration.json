@@ -1,0 +1,38 @@
+{
+  "id": "NCAAB-PREREG-001",
+  "frozen_at": "2026-12-18T23:59:00Z",
+  "frozen_by": "session arena/49a56b9a-zencoryx2",
+  "surface": "ncaab/ (NCAA D-I men's and women's basketball totals, Kalshi DEMO, paper only)",
+  "universe": "All upcoming NCAA Division-I men's (MBB) and women's (WBB) basketball games that (a) appear with status=pre on the official NCAA scoreboard capture and (b) have a verified mapping to an open KXNCAAMBTOTAL market on the Kalshi demo exchange. No other market types, no in-game betting, no moneyline bets (no official moneyline market exists in the captured demo series).",
+  "strategies": [
+    {
+      "id": "NCAAB_TOT_BLEND",
+      "signal": "p_over = Phi((T_blend - strike) / sigma_blend) where T_blend = 0.5*T_E1 + 0.5*T_E2 and sigma_blend = mean(sigma_E1_combined, sigma_E2_margin_proxy). Buy the side (over/under) whose model probability minus the quoted touch price minus the Kalshi taker fee is larger; require that edge >= 0.05.",
+      "estimators": {
+        "E1": "window form: mean of each team's combined scores over the captured 7-day window (leave-one-out residual sigma) for totals; ridge margin ratings (lambda=10, pinned HCA intercept, ratings centered) for margins",
+        "E2": "season scoring means from official NCAA Scoring Offense (PPG) and Scoring Defense (OPP PPG) tables: E_pts_team = (PPG_own + OPP_PPG_opp)/2"
+      },
+      "thresholds": {
+        "edge_min_after_fee": 0.05,
+        "max_disagreement_pp": 3.0,
+        "max_luck_abs_z": 2.0,
+        "min_depth_contracts": 50,
+        "data_freshness_hours": 48.0,
+        "quote_freshness_hours": 4.5,
+        "contracts_per_pick": 10,
+        "taker_fee": "ceil(0.07 * C * P * (1 - P)) dollars, https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+      }
+    },
+    {
+      "id": "NCAAB_TOT_E2",
+      "signal": "Identical gates and execution, but p_over uses only the E2 season-scoring-means total (no blend). Provides an independent leaderboard row so the blend can be compared against its own component out of sample.",
+      "thresholds": "same as NCAAB_TOT_BLEND"
+    }
+  ],
+  "home_court": "PINNED, never fitted: hca_points = clamp(Phi^-1(measured home-win rate over captured window) * sd(window margins), 0, 6). Re-measured every capture; not optimized against results.",
+  "luck_band": "Window Pythagorean luck z per team: (wins - n*p)/sqrt(n*p*(1-p)) with p = PPG^k/(PPG^k+OPP^k), k = 13.9 (FLAGGED ASSUMPTION: no official college exponent is published). Either team with |z| > 2.0 => luck gate fails => no pick that day.",
+  "settlement_rule": "A sealed pick settles only when TWO independent official readings of the final score agree: (1) the NCAA production GraphQL scoreboard (sdataprod.ncaa.com) as captured in data/ncaab/games.json, and (2) either the www.ncaa.com HTML scoreboard parse of the same date or a captured box score. Outcome = over if final_total > strike, under if final_total < strike, push if equal (push loses only the fee). PnL for a win: C*(1-price) - fee; for a loss: -C*price - fee. Any disagreement between sources => settlement_conflict flag, pick stays unsettled.",
+  "publication_gates": "Leaderboard status PASSING requires n_settled >= 10 AND net PnL after fees > 0 AND |calibration z| >= 2.0, where calibration z = sum(outcome - p_model) / sqrt(sum p_model*(1-p_model)) over settled picks. Until a strategy is PASSING it is published as TESTING.",
+  "multiple_testing_disclosure": "Two strategies are tested simultaneously on the same universe; the family-wise false-positive risk is disclosed on the leaderboard. A strategy is never published as profitable without the gates above.",
+  "changes": "Any change to this file after the first seal invalidates the recorded sha256 (data/ncaab/preregistration.sha256) and disables sealing until a new pre-registration is frozen and re-published BEFORE the next bet."
+}
