@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T01:06:30Z",
+ "generated_at": "2026-12-19T01:06:58Z",
  "methodology": "Every .json/.jsonl file under data/ is parsed and walked. A 'row' is any mapping inside a list. Each row's URL-valued keys are classified by host: OFFICIAL_HOSTS (NBA league properties + Kalshi exchange properties) satisfy the policy; anything else is third-party and is flagged, not accepted. Rows with no URL are counted as unverified. No value is ever inferred or filled in by this script \u2014 it only counts, classifies and lists.",
  "official_hosts": [
   "ak-static.cms.nba.com",
@@ -61,19 +61,19 @@
   "script_sha256": "265fa3d09ce6063345f2c74d44c59eb3fb3cd76fc592c445e5b7e77c7eefc5f6"
  },
  "totals": {
-  "files": 786,
-  "rows": 153200,
-  "rows_with_source": 8297,
-  "rows_official": 8205,
+  "files": 811,
+  "rows": 154017,
+  "rows_with_source": 8604,
+  "rows_official": 8512,
   "rows_third_party_only": 92,
-  "rows_without_source": 144903
+  "rows_without_source": 145413
  },
  "status_counts": {
   "unverified": 87,
   "partial_rows": 30,
   "verified_rows": 14,
   "verified_document": 557,
-  "internal_record": 98
+  "internal_record": 123
  },
  "files": [
   {
@@ -15933,13 +15933,13 @@
   },
   {
    "file": "data/ncaab/dashboard.json",
-   "bytes": 1202955,
-   "sha256": "9f473a358161debef6086243f77f3056b9fdc88581194ab8cbfb4b524ae1c507",
-   "rows": 3450,
-   "rows_with_source": 376,
-   "rows_official": 376,
+   "bytes": 1170003,
+   "sha256": "a16084a5cdb50c163ccec7435aae20272a7b6a93596eea5c8118b1800c5108c1",
+   "rows": 3341,
+   "rows_with_source": 364,
+   "rows_official": 364,
    "rows_third_party_only": 0,
-   "rows_without_source": 3074,
+   "rows_without_source": 2977,
    "official_urls": [
     "https://external-api.demo.kalshi.co/trade-api/v2/series/KXNCAAMBTOTAL/markets",
     "https://www.ncaa.com/game/6645560",
@@ -15989,19 +15989,19 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-19T00:42:32Z",
-    "2026-12-19T00:51:27Z"
+    "2026-12-19T01:04:44Z",
+    "2026-12-19T01:06:04Z"
    ],
    "parse_error": null,
    "status": "internal_record",
    "notes": [
-    "3074 row(s) carry no source URL \u2014 blank, not inferred"
+    "2977 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
    "file": "data/ncaab/games.json",
-   "bytes": 562458,
-   "sha256": "610b8744375e397ed8e2cd7169539a4d9696bf3caced9ef5cec29aa0b42eaf01",
+   "bytes": 562506,
+   "sha256": "6ae2b76141a9c70e1edb43edc4f2b7fbe3bfa974949c7ba6dd215936584a6d1d",
    "rows": 1191,
    "rows_with_source": 1191,
    "rows_official": 1191,
@@ -16054,7 +16054,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-19T00:42:32Z"
+    "2026-12-19T01:04:44Z"
    ],
    "parse_error": null,
    "status": "verified_rows",
@@ -16062,11 +16062,11 @@
   },
   {
    "file": "data/ncaab/market_snapshots.json",
-   "bytes": 72207,
-   "sha256": "507f9e3ce05e5f0aa046978838c0ac20a866807b06a3be51ad6bda125b5cd45b",
-   "rows": 200,
-   "rows_with_source": 200,
-   "rows_official": 200,
+   "bytes": 144410,
+   "sha256": "01bf7a85a0d126b3db1b80271079d17ff62124a79396329f369131bfd168f733",
+   "rows": 400,
+   "rows_with_source": 400,
+   "rows_official": 400,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
    "official_urls": [
@@ -16083,11 +16083,11 @@
   },
   {
    "file": "data/ncaab/markets_latest.json",
-   "bytes": 135732,
-   "sha256": "95f0d4c4ed2c64a6f84455d6ee4ff164c40a56e9eebdcba1d4dadacc97fd8dfa",
-   "rows": 312,
-   "rows_with_source": 312,
-   "rows_official": 312,
+   "bytes": 135252,
+   "sha256": "3f4d83cb5cff125a33b23e625696ec3adde17314d7b018c7e39bb815eae9af59",
+   "rows": 310,
+   "rows_with_source": 310,
+   "rows_official": 310,
    "rows_third_party_only": 0,
    "rows_without_source": 0,
    "official_urls": [
@@ -16099,7 +16099,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-19T00:43:21Z"
+    "2026-12-19T01:05:41Z"
    ],
    "parse_error": null,
    "status": "verified_rows",
@@ -16169,6 +16169,48 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6645967.json",
+   "bytes": 9906,
+   "sha256": "036c356b1b6199e7661c6fa10d5795cf47d0331050b4882c08d3e787be301779",
+   "rows": 22,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 22,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "22 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6646054.json",
+   "bytes": 9854,
+   "sha256": "0e2c5008f6e619474c86898fa76d971269bdc07dc30196bcf3457a3a7697c929",
+   "rows": 22,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 22,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "22 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6646082.json",
    "bytes": 11674,
    "sha256": "e87d4d3bd992e19bfa3ed9fc90cc234c064bab18a511b24fe8a31952220916fb",
@@ -16211,6 +16253,27 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6646371.json",
+   "bytes": 10319,
+   "sha256": "0251de00687849bf9d10e4616d8cbe82d65078f89355b59135537cd50d00fa07",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "23 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6646393.json",
    "bytes": 9418,
    "sha256": "3aa0bc3242dc9396db615712e24725bd4b1d9c61047cf5eeac01ffe012a54417",
@@ -16250,6 +16313,48 @@
    "status": "internal_record",
    "notes": [
     "25 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6646588.json",
+   "bytes": 13925,
+   "sha256": "afd360ba0baf8986da66f6c9f4903c4560727cab53153e40b6c905969c31305c",
+   "rows": 31,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 31,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "31 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6646752.json",
+   "bytes": 12595,
+   "sha256": "1131d687b841b248830ccbe44310edf5ff8a1c5b7b437323a88a3ea454e90621",
+   "rows": 28,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 28,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "28 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -16358,6 +16463,48 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6647719.json",
+   "bytes": 11246,
+   "sha256": "5af060b0422eb8b537283f8655b76f823b9e8bde21328307ffc4045a63be99c4",
+   "rows": 25,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 25,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "25 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6647751.json",
+   "bytes": 10799,
+   "sha256": "f1986e1a76c291d1f17725f9732d2c06535bd7997ced956cf2871f3a94f62b0a",
+   "rows": 24,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 24,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "24 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6647962.json",
    "bytes": 10377,
    "sha256": "ca1ca9223345b3e83b28f25b95ef580df898051c74523e05c1423599fb474c37",
@@ -16400,6 +16547,27 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6648311.json",
+   "bytes": 11684,
+   "sha256": "8e587d8bce8190316c61d6c0ee909b5756c6296f504a17e41e4cd68cc042fdcc",
+   "rows": 26,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 26,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "26 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6648473.json",
    "bytes": 11240,
    "sha256": "c267a6a86dc991f476ac6ca47d7297819bebff0e034f98964c79b6962e2ed34a",
@@ -16421,6 +16589,48 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6648494.json",
+   "bytes": 12616,
+   "sha256": "8c355237227ca08c3ead340207f9c2e64014316c361e5d0b54c3968eb5b04936",
+   "rows": 28,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 28,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "28 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6648566.json",
+   "bytes": 13920,
+   "sha256": "17d162dfcf19ff9118c35770c277d6f739ae59262a133826f58a4b54e75eee9d",
+   "rows": 31,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 31,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "31 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6648663.json",
    "bytes": 11680,
    "sha256": "5817827dfc9ac5c338100288abfdbc39e5baffee4dc4b9fe22e418efa9f0fa6f",
@@ -16439,6 +16649,48 @@
    "status": "internal_record",
    "notes": [
     "26 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6648783.json",
+   "bytes": 9430,
+   "sha256": "a9da14b6b38de340adc6196bd424df87177857d26db6bc7dabd203a9db96cc0a",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "21 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6648838.json",
+   "bytes": 12155,
+   "sha256": "5a71eab81c047e2d18d74f96365df7350a6336bc345ea7d6e2ffc6999b21b17c",
+   "rows": 27,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 27,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "27 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -16526,6 +16778,27 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6649687.json",
+   "bytes": 9400,
+   "sha256": "6931b4d5371a024687b4a3065e534373cc583201611ca26bb9f93210663e2812",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "21 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6649693.json",
    "bytes": 9825,
    "sha256": "9297733a2a324e1eb7b1406750d0874468e5c629b0fe443a56f35d083a780926",
@@ -16607,6 +16880,69 @@
    "status": "internal_record",
    "notes": [
     "31 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6650403.json",
+   "bytes": 12150,
+   "sha256": "162d56158752744ec631e0eb75d9b899137f0548fe75b4be65751886a91022c2",
+   "rows": 27,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 27,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "27 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6650427.json",
+   "bytes": 10285,
+   "sha256": "0d3377699394a0aafce704c256431243a6163114bf40ca3b390713f57b49cfa0",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "23 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6650435.json",
+   "bytes": 10294,
+   "sha256": "c2c4f2657cf0243915de57c7b7889ba00ecb5009a2a2e0247260ed8e959768bf",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "23 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -16694,6 +17030,27 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6651126.json",
+   "bytes": 11651,
+   "sha256": "784871f46cb0899b7e373ef175742db57820d844498bfcf14f3525c5417c0abb",
+   "rows": 26,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 26,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "26 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6651219.json",
    "bytes": 11027,
    "sha256": "1ac5e4dcfbb2b6bc84eb8a59ad841830b557176eba6f77dab7b61b7be640d3f2",
@@ -16733,6 +17090,90 @@
    "status": "internal_record",
    "notes": [
     "31 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6651523.json",
+   "bytes": 11719,
+   "sha256": "fb3906a903b491c72ffa9a222d2707648bd82fbc598f42e5c1b728ad5faf8adc",
+   "rows": 26,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 26,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "26 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6651585.json",
+   "bytes": 9884,
+   "sha256": "519b21dd942b9a9356f4cf4ed65dbb2c337a917a561e9b84ecf6a1951fda20a6",
+   "rows": 22,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 22,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "22 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6651737.json",
+   "bytes": 9439,
+   "sha256": "980e0ce116489d6fcc67312875056b66a310408c77116570051ab5d4dab567e2",
+   "rows": 21,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 21,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "21 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6652037.json",
+   "bytes": 11213,
+   "sha256": "03126e74308ce1421fcafc0d665e16a8cef7b4532000223e7997005f98b5b28d",
+   "rows": 25,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 25,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "25 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -16904,6 +17345,27 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6653804.json",
+   "bytes": 13218,
+   "sha256": "1e751c1f42fa8eca1ae95145ba832b823628aeb2ca319fc6862115a0749dbc2b",
+   "rows": 29,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 29,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "29 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6653837.json",
    "bytes": 11949,
    "sha256": "89aac9f94a96dc2ebab96a54b75568d8ce98f9d36f728c7de442299f3fe4ac0d",
@@ -16985,6 +17447,27 @@
    "status": "internal_record",
    "notes": [
     "25 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6655640.json",
+   "bytes": 6828,
+   "sha256": "d31ced6b150c397fa249c6c4aed5e9b077b2e13ab533320835a97d2088fcea8e",
+   "rows": 15,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 15,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "15 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -17156,6 +17639,27 @@
    ]
   },
   {
+   "file": "data/ncaab/raw/boxscore_6662570.json",
+   "bytes": 10326,
+   "sha256": "a480640a6a4b7a826a8ae33b544a8942b4557f8825f1da229da3d93871a24f86",
+   "rows": 23,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 23,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "23 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
    "file": "data/ncaab/raw/boxscore_6664147.json",
    "bytes": 9860,
    "sha256": "32585c4f711d9217093d11d66643ed1eea4df904b38216bec403bad2581eb3bd",
@@ -17174,6 +17678,27 @@
    "status": "internal_record",
    "notes": [
     "22 row(s) carry no source URL \u2014 blank, not inferred"
+   ]
+  },
+  {
+   "file": "data/ncaab/raw/boxscore_6665558.json",
+   "bytes": 10719,
+   "sha256": "d092253d3fc2d4c09d081f52617d9556ec2d8e7e6897e249a173b0e4fdf0af00",
+   "rows": 24,
+   "rows_with_source": 0,
+   "rows_official": 0,
+   "rows_third_party_only": 0,
+   "rows_without_source": 24,
+   "official_urls": [],
+   "third_party_hosts": [],
+   "reference_hosts": [],
+   "malformed_urls": [],
+   "exchange_declared_settlement_source_entries": 0,
+   "retrieved_at": [],
+   "parse_error": null,
+   "status": "internal_record",
+   "notes": [
+    "24 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -17430,8 +17955,8 @@
   },
   {
    "file": "data/ncaab/raw/gql_scoreboard_men_2026-12-18.json",
-   "bytes": 39507,
-   "sha256": "5ac19808a5029e1796cf818255cfa62602f13168dfa4300163cc4c9b69443494",
+   "bytes": 39545,
+   "sha256": "86978f2709e1cd7be6515b607fe5c49d1b674ea50281e6df18706da7da1015ae",
    "rows": 123,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -17724,8 +18249,8 @@
   },
   {
    "file": "data/ncaab/raw/gql_scoreboard_women_2026-12-18.json",
-   "bytes": 26922,
-   "sha256": "5ee29118ae3e71ce5f12ff6093558d30db4f05423f30f56fd3349e739849ecc7",
+   "bytes": 26930,
+   "sha256": "39ec562676eb5a35911d1e6aec7059be884fb89867be498a5c9fd313af0a853a",
    "rows": 84,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -17766,30 +18291,30 @@
   },
   {
    "file": "data/ncaab/raw/kalshi_kxncambtotal_events.json",
-   "bytes": 65099,
-   "sha256": "07db5e76d3da35ccb618a5f988150b596a7566921f3cee4a3c0efeaa793bef04",
-   "rows": 336,
+   "bytes": 63938,
+   "sha256": "6b19d56a8d5005bd1cfc56352cb3c519c3024bc1ea7e2ded655024964d571de5",
+   "rows": 330,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 336,
+   "rows_without_source": 330,
    "official_urls": [],
    "third_party_hosts": [],
    "reference_hosts": [],
    "malformed_urls": [],
-   "exchange_declared_settlement_source_entries": 448,
+   "exchange_declared_settlement_source_entries": 440,
    "retrieved_at": [],
    "parse_error": null,
    "status": "internal_record",
    "notes": [
-    "336 row(s) carry no source URL \u2014 blank, not inferred",
-    "448 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
+    "330 row(s) carry no source URL \u2014 blank, not inferred",
+    "440 exchange-declared settlement source entries (news wires named by Kalshi in its own rules) \u2014 excluded from our provenance count by design"
    ]
   },
   {
    "file": "data/ncaab/raw/kalshi_kxncambtotal_markets.json",
-   "bytes": 399134,
-   "sha256": "158946b2acb7a597147b750834fc9c81a60ce4b3b4df07f07d2be2ac57d8c459",
+   "bytes": 399122,
+   "sha256": "1df396e395ded3d99d21a148b3fc8961bbe546c631fe9c2a4dcdf03123738a46",
    "rows": 400,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -17809,54 +18334,54 @@
   },
   {
    "file": "data/ncaab/raw/provenance.json",
-   "bytes": 115047,
-   "sha256": "ef06db06d0bc29dee84e6d8b50deae041039b2f8ab0cb02bb34fa0e8962fe439",
-   "rows": 198,
-   "rows_with_source": 121,
-   "rows_official": 121,
+   "bytes": 194296,
+   "sha256": "12bbdb03e47bf4eeded810c5be0801a7d91cdfbc3506695c1fc0167ba46a54ec",
+   "rows": 319,
+   "rows_with_source": 242,
+   "rows_official": 242,
    "rows_third_party_only": 0,
    "rows_without_source": 77,
    "official_urls": [
     "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXNCAAMBTOTAL&status=open&limit=200",
     "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAMBTOTAL&status=open&limit=200",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226645967%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646054%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646082%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646307%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646371%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646393%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646489%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646588%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646752%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646870%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226646962%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226647121%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226647719%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226647751%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226647962%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648052%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648311%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648473%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648494%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648566%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648663%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648783%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226648838%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226649687%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226649693%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226650156%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226650403%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226650427%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226650435%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226650863%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226651126%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226651331%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226651523%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226651585%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226651737%22%2C%20%22staticTestEnv%22%3A%20null%7D",
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226652037%22%2C%20%22staticTestEnv%22%3A%20null%7D",
     "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226652145%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226652741%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226653048%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226653604%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226654947%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226655772%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226655950%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226656095%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226660623%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226662034%22%2C%20%22staticTestEnv%22%3A%20null%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/06%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/07%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/08%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/09%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/10%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/11%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/12%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/13%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/14%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/15%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/16%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/17%22%7D",
-    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%227287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c%22%7D%7D&variables=%7B%22sportCode%22%3A%20%22MBB%22%2C%20%22division%22%3A%201%2C%20%22seasonYear%22%3A%202026%2C%20%22contestDate%22%3A%20%222026/12/18%22%7D"
+    "https://sdataprod.ncaa.com/?extensions=%7B%22persistedQuery%22%3A%20%7B%22version%22%3A%201%2C%20%22sha256Hash%22%3A%20%224a7fa26398db33de3ff51402a90eb5f25acef001cca28d239fe5361315d1419a%22%7D%7D&variables=%7B%22contestId%22%3A%20%226652741%22%2C%20%22staticTestEnv%22%3A%20null%7D"
    ],
    "third_party_hosts": [],
    "reference_hosts": [
@@ -17867,9 +18392,9 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-19T00:43:43Z",
-    "2026-12-19T00:43:44Z",
-    "2026-12-19T00:43:45Z"
+    "2026-12-19T01:06:01Z",
+    "2026-12-19T01:06:02Z",
+    "2026-12-19T01:06:03Z"
    ],
    "parse_error": null,
    "status": "internal_record",
@@ -17880,7 +18405,7 @@
   {
    "file": "data/ncaab/sync_status.json",
    "bytes": 413,
-   "sha256": "46ece71b6757131b82304de55bb0f7f651bab4f0f450b3ce54d34ca538940bef",
+   "sha256": "c8946eeb2fd7aa0c464722823a5fde1e68f5e42f7c019b445e61815d09ee5467",
    "rows": 0,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -17899,7 +18424,7 @@
   {
    "file": "data/ncaab/team_scoring.json",
    "bytes": 272674,
-   "sha256": "60b7850674eaa53d80e97044cd1c51bb494dda0f1246bc83411117267add0e20",
+   "sha256": "24e04e8aa90c577948ddf7aa92eaf0e2ad2cd2cea29b37633b0d8aa84b6850e4",
    "rows": 1440,
    "rows_with_source": 1440,
    "rows_official": 1440,
@@ -17944,7 +18469,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-19T00:43:03Z"
+    "2026-12-19T01:05:12Z"
    ],
    "parse_error": null,
    "status": "verified_rows",
@@ -19792,7 +20317,7 @@
   {
    "file": "data/site_directory.json",
    "bytes": 106024,
-   "sha256": "55f58c1b46deb2eaa88fae4651432f8b3e38f0a8e80e855cafb268f9886b2858",
+   "sha256": "ed58cf2eb8898645742045e70c648da200a0525b7b2628e3372ffa6cd98ab59d",
    "rows": 235,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -19989,7 +20514,7 @@
   {
    "file": "data/verification.json",
    "bytes": 634886,
-   "sha256": "5c75e4fa63dea8dd62f2aa3583ae24802cf1ddc1b6e6d1b0d0e5fe23b0996811",
+   "sha256": "bee30f4d875d85e188f1179ef702be3287839a91093365949bc8daa234d5d876",
    "rows": 786,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -20001,7 +20526,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-19T01:03:59Z"
+    "2026-12-19T01:06:30Z"
    ],
    "parse_error": null,
    "status": "internal_record",

@@ -59,7 +59,12 @@ jobs:
         run: |
           git config user.name "ncaab-bot"
           git config user.email "ncaab-bot@users.noreply.github.com"
-          git add data/ncaab ncaab/*.html ncaab/preregistration.json || true
+          # the site directory is a pure function of the tree: regenerate it
+          # with the official script after every desk refresh so the
+          # test_site_directory CI gate stays green on bot commits
+          python3 tools/build_directory.py
+          git add data/ncaab ncaab/*.html ncaab/preregistration.json \
+                  directory.html data/site_directory.json || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
