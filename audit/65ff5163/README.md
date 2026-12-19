@@ -13,7 +13,8 @@ All test execution used disposable `git archive` copies. An earlier baseline run
 - **Main unittest:** 235 ran, 0 failures.
 - **Main pytest, both CI-order and independent fresh archive:** 312 passed, 1 skipped, 1 failed. The distinct remaining defect is unsupported same-day final attribution in `tests/test_origination.py::test_move_cause_is_unexplained_without_official_artifact` (AUD-03).
 - **Mission:** 18 passed. **Multisport:** 21 passed. Passing tests do not cure the contract gaps below.
-- **Site checks:** `tools/check_site.py` passed 17 pages; `scripts/validate_site.py` passed 14 pages but retained an explicit tracked-credential exception. The directory is current at 129 pages, with 95 organically reachable and 34 flagged as unreachable.
+- **Site checks:** `tools/check_site.py` passed 17 pages; `scripts/validate_site.py` passed 14 pages but retained an explicit tracked-credential exception. The repository directory is current at 129 pages, with 95 organically reachable and 34 flagged as unreachable.
+- **Live Pages:** stale at the 2026-12-18T23:59:57Z check. Live HTML and JSON both reported 123 pages/28 unreachable versus the repository's 129/34; multisport fetches failed without an exposed HTTP status (AUD-17).
 - **Authentication:** unknown. Three merged implementations conflict with the exact Ed25519/secrets-only/GET-only/boolean-only contract; missing secrets can even produce a green “skipped” result in one. See AUD-01. Secret presence is also unknown because GitHub secret enumeration returned HTTP 403.
 - **Credentials:** the scanner's zero exit relies on an allowlist for tracked demo credential material. PR #139 already owns remediation; it was open and unverified at the snapshot (AUD-02).
 - **Props/parlays:** not qualified for automatic publication. All 100 published screen rows derive their line from the same ten outcomes, no offered-line field exists, all five parlays reuse one PTS-REB rho, and the documented OUT-injury filter is absent (AUD-04…06).
@@ -21,7 +22,7 @@ All test execution used disposable `git archive` copies. An earlier baseline run
 - **Publication evidence:** the repository's own static-row rule flags 945 rows across 23 of 129 pages without an HTTPS source. Dynamic rows need additional schema checks (AUD-09). A clean source-register rebuild found 696 files and 85 unverified records versus 550 and 75 in the committed register; the workflow discards that semantic drift (AUD-10).
 - **Test integrity:** the relay test passes 14/14 yet deletes `data/relay/index.json`, changing a later unverified count from 85 to 84. Backtest tests also write a tracked report (AUD-11).
 
-Sixteen findings, owners, affected-surface gates, repair requests, and source links are in [`issues.json`](issues.json). Per the user's merge policy, flags do not block a static-site merge, but they **do block the affected auth/bet/performance/publication claim** and must be carried to “Flagged for Review.”
+Seventeen findings, owners, affected-surface gates, repair requests, and source links are in [`issues.json`](issues.json). Per the user's merge policy, flags do not block a static-site merge, but they **do block the affected auth/bet/performance/publication claim** and must be carried to “Flagged for Review.”
 
 ## Known / unknown decision Q&A
 
@@ -53,7 +54,7 @@ No. It covers 14 registered pages; the expanded static scan covers 129 and finds
 No. It reports no critical unverified files, but the workflow restores the old register before its page comparison and discards semantic drift.
 
 **Is GitHub Pages currently deployed and correct?**  
-Not verified by this session. Final integration must confirm the actual run and live pages after merging the combined result.
+No current-content check passed. At 23:59:57Z the live directory HTML and JSON reported 123 pages/28 unreachable while the repository reported 129/34. Deployment lag, caching, or another cause is unknown. Final integration must confirm the actual run and fetched live content after merging the combined result.
 
 ## Prioritized repair requests
 
@@ -63,7 +64,7 @@ Not verified by this session. Final integration must confirm the actual run and 
 4. **Correct performance accounting and claims (AUD-07/08).** Implement official fee-rounding components and describe only automation that actually exists. Never convert simulated fills into demo fills by wording.
 5. **Make publication evidence comprehensive (AUD-09/10).** Validate all static and dynamic rows, compare semantic register content before restoring files, and regenerate shared outputs only in final integration.
 6. **Isolate tests (AUD-11).** Fix the `Path`/string cleanup bug, use temporary backtest outputs, and fail CI on tracked-tree changes after tests.
-7. **Complete the product and observability gaps (AUD-12…16).** Implement genuinely selectable/refreshed charts, accurate connection limitations, retrievable Actions diagnostics, intentional navigation, and fresh official multi-sport provenance.
+7. **Complete the product, publication, and observability gaps (AUD-12…17).** Implement genuinely selectable/refreshed charts, accurate connection limitations, retrievable Actions diagnostics, intentional navigation, fresh official multi-sport provenance, and verified live Pages content.
 
 ## Reproduction
 
@@ -103,7 +104,8 @@ The source-row scanner measures absence of links, not the truth of existing link
 
 - `baseline.json` — exact commands, exit codes, counts, environment, and isolation notes.
 - `actions_evidence.json` — failed-run metadata and log-retrieval limitations; no inferred root causes.
-- `issues.json` — 16 findings with severity, owner, affected-surface gate, repair, and sources.
+- `pages_evidence.json` — live-versus-repository Pages counts and fetch limitations.
+- `issues.json` — 17 findings with severity, owner, affected-surface gate, repair, and sources.
 - `source_row_scan.json` — all-page static source-link results and per-page parser row indices.
 - `props_audit.json` — circular-line, source-field, shared-rho, and injury-path measurements.
 - `fee_audit.json` — synthetic code result versus official rounding examples; actual account net fee is null.

@@ -309,6 +309,27 @@
         "https://docs.kalshi.com/getting_started/api_environments",
         "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/nbaref/data/status.json"
       ]
+    },
+    {
+      "id": "AUD-17",
+      "title": "Live Pages directory is stale relative to the repository",
+      "severity": "high",
+      "status": "open — reproduced through live HTML and JSON fetches",
+      "owner": "Final integration / Pages publisher",
+      "blocks": ["current Pages publication acceptance", "live multisport availability claim"],
+      "evidence": [
+        "At 2026-12-18T23:59:57Z, live directory HTML and data/site_directory.json both reported 123 pages and 28 unreachable; the repository directory reports 129 and 34.",
+        "Live multisport index and trailing-slash fetches failed without an exposed HTTP status; they are not labelled as 404.",
+        "The live root's old measured-state marker also exists in main and is not used alone as staleness proof.",
+        "Latest coordination records a historical .nojekyll build success, but build status does not establish that current content is live."
+      ],
+      "repair_request": "After the final merge, confirm the actual Pages/Actions run and fetch the live HTML and JSON against expected combined counts and new-page links. Fix/retry deployment and investigate cache or publish-source behavior if stale content persists; record run IDs and fetched evidence rather than inferring success from a green build.",
+      "source_urls": [
+        "https://itchywonton558-del.github.io/Zencoryx2/directory.html",
+        "https://itchywonton558-del.github.io/Zencoryx2/data/site_directory.json",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/data/site_directory.json",
+        "https://github.com/itchywonton558-del/Zencoryx2/blob/64eaef4de3aa081d9f03ffdd4b770d02edf74708/COORDINATION.md"
+      ]
     }
   ]
 }
