@@ -14,12 +14,15 @@ Machine-readable evidence: [`evidence.json`](evidence.json). Counts: **17 reprod
 | branch_base | `296af07f8da426307cf68755f1eb9b7ed2fb225e` | True | True | True |
 | pr_135_merge | `9a2f0cc67924427a3b5df39ea8b68d3f43e92d17` | True | True | True |
 | pr_138_merge | `4d093e105e35560559e104901719a8b1340d46ba` | True | True | True |
-| previous_main | `324725ee4fe780fee25078c0d328a585d661e40f` | True | True | False |
+| previous_main | `324725ee4fe780fee25078c0d328a585d661e40f` | True | None | False |
 | main_at_analysis | `64eaef4de3aa081d9f03ffdd4b770d02edf74708` | True | None | False |
 
 Pinned main comparison changed audited files: `[]`.
 
-Git blob/SHA identity proves snapshot integrity only, not source-feed completeness or current truth. `main_at_analysis` is a comparison object and need not already be an ancestor before integration.
+**Input snapshot:** `324725ee4fe780fee25078c0d328a585d661e40f` · **Analysis worktree HEAD:** `12cfedb6d6d17373332d7123e28160410b03b0ac`
+Input reading: Pinned Git objects materialized in a temporary directory; current-worktree files are not substituted. Integration HEAD and current-worktree drift are separate; use `--current-status` for an informational current comparison.
+
+Git blob/SHA identity proves fixed-snapshot integrity only, not source-feed completeness or current truth. `main_at_analysis` is a comparison object and need not already be an ancestor before integration.
 
 ## Input SHA-256 pins
 
@@ -67,6 +70,10 @@ Git blob/SHA identity proves snapshot integrity only, not source-feed completene
 | `desk/engine/parlay.py` | `0220efeeaa91929b078069e259fdd88de52b454906e4b0b44d96cc3b12868c6b` | match |
 | `mission/data/dashboard.json` | `17d8002a6145ad2509797f86583cbabd6830244087540a7aefdf45defe4945af` | match |
 | `data/origination/board.json` | `ce59c9cc4f032d37a54c3679339546589479802ded823cbce52954534554dd50` | match |
+| `multisport/auth_check.py` | `3e987bec90757124ae1ffda9e3dcfb6807213ee5b310c0be819712fa9717325d` | match |
+| `multisport/engine/__init__.py` | `b1dab2d1ff05d15046d3bb7db76681a5cb852ec9dd7a13ec33532b0ed05331bd` | match |
+| `tests/__init__.py` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | match |
+| `tools/__init__.py` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | match |
 
 ## Findings
 
@@ -232,7 +239,7 @@ Git blob/SHA identity proves snapshot integrity only, not source-feed completene
 #### P-02 — Pinned snapshot integrity and tape identity reproduce
 
 - **Class:** info
-- **Result:** All 42 pinned input hashes match; reviewed merge commits are ancestors. Tape blob set across base/PR #135/PR #138/HEAD has 1 unique value(s): ['74abfe2a8f7fc46c1c86d147de5a14936041c74b']. No pinned audited file changed between the two main comparison commits.
+- **Result:** All 46 pinned input hashes match; reviewed merge commits are ancestors. Tape blob set across base/PR #135/PR #138/input snapshot/analysis HEAD has 1 unique value(s): ['74abfe2a8f7fc46c1c86d147de5a14936041c74b']. No pinned audited file changed between the two main comparison commits.
 - **Machine evidence:** `/integrity`
 
 #### P-03 — Prop counts and displayed raw values independently reproduce
@@ -513,9 +520,10 @@ External pages were reviewed on 2026-12-18/19. They are evidence about documente
 ```bash
 python3 tools/independent_audit.py
 python3 tools/independent_audit.py --check
+python3 tools/independent_audit.py --current-status
 python3 -m unittest tests.test_independent_audit -v
 python3 -m unittest discover -s multisport/tests -v
 python3 -m unittest tests.test_time_edge -v
 ```
 
-`--check` is read-only and fails on pinned input/commit drift or evidence mismatch. Full numerical details, all 293 sampling intervals, conflict examples, identity diagnostics, synthetic outputs, and test statuses are in `evidence.json`.
+`--check` is read-only and fails on pinned snapshot/commit drift or evidence mismatch. `--current-status` separately reports current-worktree drift without relabeling historical evidence. Full numerical details, all 293 sampling intervals, conflict examples, identity diagnostics, synthetic outputs, and test statuses are in `evidence.json`.

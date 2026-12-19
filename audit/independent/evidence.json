@@ -2529,8 +2529,11 @@
     }
   },
   "audit": {
+    "analysis_head_commit": "12cfedb6d6d17373332d7123e28160410b03b0ac",
     "analysis_snapshot_at": "2026-12-19T00:03:00Z",
     "deterministic_evidence": true,
+    "input_reading": "Pinned Git objects materialized in a temporary directory; current-worktree files are not substituted",
+    "input_snapshot_commit": "324725ee4fe780fee25078c0d328a585d661e40f",
     "live_or_current_verification": false,
     "mode": "committed-snapshot/offline",
     "reviewed_prs": {
@@ -2664,7 +2667,7 @@
       "requested_change": null,
       "severity": "info",
       "source_ids": [],
-      "summary": "All 42 pinned input hashes match; reviewed merge commits are ancestors. Tape blob set across base/PR #135/PR #138/HEAD has 1 unique value(s): ['74abfe2a8f7fc46c1c86d147de5a14936041c74b']. No pinned audited file changed between the two main comparison commits.",
+      "summary": "All 46 pinned input hashes match; reviewed merge commits are ancestors. Tape blob set across base/PR #135/PR #138/input snapshot/analysis HEAD has 1 unique value(s): ['74abfe2a8f7fc46c1c86d147de5a14936041c74b']. No pinned audited file changed between the two main comparison commits.",
       "title": "Pinned snapshot integrity and tape identity reproduce"
     },
     {
@@ -2783,6 +2786,7 @@
     }
   ],
   "integrity": {
+    "analysis_head_commit": "12cfedb6d6d17373332d7123e28160410b03b0ac",
     "commits": [
       {
         "ancestor_of_HEAD": true,
@@ -2809,7 +2813,7 @@
         "status": "match"
       },
       {
-        "ancestor_of_HEAD": true,
+        "ancestor_of_HEAD": null,
         "ancestry_required": false,
         "label": "previous_main",
         "object_present": true,
@@ -3078,21 +3082,48 @@
         "expected_sha256": "ce59c9cc4f032d37a54c3679339546589479802ded823cbce52954534554dd50",
         "path": "data/origination/board.json",
         "status": "match"
+      },
+      {
+        "actual_sha256": "3e987bec90757124ae1ffda9e3dcfb6807213ee5b310c0be819712fa9717325d",
+        "expected_sha256": "3e987bec90757124ae1ffda9e3dcfb6807213ee5b310c0be819712fa9717325d",
+        "path": "multisport/auth_check.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "b1dab2d1ff05d15046d3bb7db76681a5cb852ec9dd7a13ec33532b0ed05331bd",
+        "expected_sha256": "b1dab2d1ff05d15046d3bb7db76681a5cb852ec9dd7a13ec33532b0ed05331bd",
+        "path": "multisport/engine/__init__.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "tests/__init__.py",
+        "status": "match"
+      },
+      {
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "tools/__init__.py",
+        "status": "match"
       }
     ],
     "git_available": true,
+    "input_snapshot_commit": "324725ee4fe780fee25078c0d328a585d661e40f",
     "inputs_ok": true,
     "main_audited_changes_between_pinned_main_commits": [],
     "ok": true,
-    "scope": "SHA-256 and Git object identity establish snapshot integrity only, not feed completeness or current truth.",
+    "scope": "SHA-256 and Git object identity establish fixed-snapshot integrity only, not current-worktree identity, feed completeness, or current truth.",
+    "snapshot_injury_blob": "82680e0edbe3c087bdadac5b62f4652540124f69",
+    "snapshot_mode": "git-object",
+    "snapshot_tape_blob": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
     "tape_blob_by_commit": {
-      "HEAD": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
+      "analysis_head": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
       "branch_base": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
+      "input_snapshot": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
       "pr_135_merge": "74abfe2a8f7fc46c1c86d147de5a14936041c74b",
       "pr_138_merge": "74abfe2a8f7fc46c1c86d147de5a14936041c74b"
-    },
-    "worktree_injury_blob": "82680e0edbe3c087bdadac5b62f4652540124f69",
-    "worktree_tape_blob": "74abfe2a8f7fc46c1c86d147de5a14936041c74b"
+    }
   },
   "missing_evidence": [
     {
@@ -3414,6 +3445,7 @@
   ],
   "reproducibility": {
     "check": "python3 tools/independent_audit.py --check",
+    "current_status": "python3 tools/independent_audit.py --current-status",
     "existing_tests": [
       "python3 -m unittest discover -s multisport/tests -v",
       "python3 -m unittest tests.test_time_edge -v"

@@ -13,6 +13,7 @@ Pinned input or commit drift is an error, not a silently re-labelled pass.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import ast
 import csv
 import hashlib
@@ -52,6 +53,8 @@ PINNED_COMMITS = {
     "previous_main": "324725ee4fe780fee25078c0d328a585d661e40f",
     "main_at_analysis": "64eaef4de3aa081d9f03ffdd4b770d02edf74708",
 }
+INPUT_SNAPSHOT_COMMIT = PINNED_COMMITS["previous_main"]
+ANALYSIS_HEAD_COMMIT = "12cfedb6d6d17373332d7123e28160410b03b0ac"
 PINNED_INPUTS = {
     "data/demo/ticks.jsonl": "4e9fbea35d0ccede2bd43a5843e64b3135b0f0d4c57439ffe89c502c056902ad",
     "src/shadow_trader.py": "c441268a385d3d35e2331db517da1077d616c3023b82945236da9a699a74b201",
@@ -95,6 +98,10 @@ PINNED_INPUTS = {
     "desk/engine/parlay.py": "0220efeeaa91929b078069e259fdd88de52b454906e4b0b44d96cc3b12868c6b",
     "mission/data/dashboard.json": "17d8002a6145ad2509797f86583cbabd6830244087540a7aefdf45defe4945af",
     "data/origination/board.json": "ce59c9cc4f032d37a54c3679339546589479802ded823cbce52954534554dd50",
+    "multisport/auth_check.py": "3e987bec90757124ae1ffda9e3dcfb6807213ee5b310c0be819712fa9717325d",
+    "multisport/engine/__init__.py": "b1dab2d1ff05d15046d3bb7db76681a5cb852ec9dd7a13ec33532b0ed05331bd",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
 }
 
 EXTERNAL_SOURCES = [
@@ -173,15 +180,27 @@ def git(root: Path, *args: str, check: bool = False) -> subprocess.CompletedProc
     return subprocess.run(["git", *args], cwd=root, text=True, capture_output=True, check=check)
 
 
+def git_bytes(root: Path, revision: str, relative: str) -> bytes | None:
+    result = subprocess.run(["git", "show", f"{revision}:{relative}"], cwd=root, capture_output=True)
+    return result.stdout if result.returncode == 0 else None
+
+
 def verify_integrity(root: Path) -> dict:
+    """Verify the fixed input snapshot, never silently substitute the current worktree."""
+    git_available = (root / ".git").exists() and git(root, "rev-parse", "--git-dir").returncode == 0
+    snapshot_object = git_available and git(root, "cat-file", "-e", f"{INPUT_SNAPSHOT_COMMIT}^{{commit}}").returncode == 0
+    snapshot_mode = "git-object" if snapshot_object else "worktree-fallback"
     files = []
     for relative, expected in PINNED_INPUTS.items():
-        path = root / relative
-        actual = sha256_file(path) if path.is_file() else None
+        if snapshot_mode == "git-object":
+            data = git_bytes(root, INPUT_SNAPSHOT_COMMIT, relative)
+            actual = sha256_bytes(data) if data is not None else None
+        else:
+            path = root / relative
+            actual = sha256_file(path) if path.is_file() else None
         files.append({"path": relative, "expected_sha256": expected, "actual_sha256": actual,
                       "status": "match" if actual == expected else "DRIFT"})
     inputs_ok = all(row["status"] == "match" for row in files)
-    git_available = (root / ".git").exists() and git(root, "rev-parse", "--git-dir").returncode == 0
     commits = []
     if git_available:
         for label, expected in PINNED_COMMITS.items():
@@ -190,37 +209,77 @@ def verify_integrity(root: Path) -> dict:
             ancestor = git(root, "merge-base", "--is-ancestor", expected, "HEAD").returncode == 0 if exists else False
             ancestry_required = label in {"branch_base", "pr_135_merge", "pr_138_merge"}
             commits.append({"label": label, "pinned": expected, "object_present": exists,
-                            "ancestor_of_HEAD": None if label == "main_at_analysis" else ancestor,
+                            "ancestor_of_HEAD": ancestor if ancestry_required else None,
                             "ancestry_required": ancestry_required,
                             "status": "match" if exists and (ancestor or not ancestry_required) else "DRIFT"})
         tape_blobs = {}
         for label, rev in (("branch_base", PINNED_COMMITS["branch_base"]),
                            ("pr_135_merge", PINNED_COMMITS["pr_135_merge"]),
-                           ("pr_138_merge", PINNED_COMMITS["pr_138_merge"]), ("HEAD", "HEAD")):
+                           ("pr_138_merge", PINNED_COMMITS["pr_138_merge"]),
+                           ("input_snapshot", INPUT_SNAPSHOT_COMMIT), ("analysis_head", ANALYSIS_HEAD_COMMIT)):
             result = git(root, "rev-parse", f"{rev}:data/demo/ticks.jsonl")
             tape_blobs[label] = result.stdout.strip() if result.returncode == 0 else None
         changed = git(root, "diff", "--name-only", PINNED_COMMITS["previous_main"],
                       PINNED_COMMITS["main_at_analysis"], "--", *PINNED_INPUTS)
         main_audited_changes = changed.stdout.splitlines() if changed.returncode == 0 else []
-        worktree_tape_blob = git(root, "hash-object", "data/demo/ticks.jsonl").stdout.strip()
-        injury_blob = git(root, "hash-object", "nbaref/data/injury_report.json").stdout.strip()
+        tape_result = git(root, "rev-parse", f"{INPUT_SNAPSHOT_COMMIT}:data/demo/ticks.jsonl")
+        injury_result = git(root, "rev-parse", f"{INPUT_SNAPSHOT_COMMIT}:nbaref/data/injury_report.json")
+        snapshot_tape_blob = tape_result.stdout.strip() if tape_result.returncode == 0 else None
+        snapshot_injury_blob = injury_result.stdout.strip() if injury_result.returncode == 0 else None
     else:
         tape_blobs, main_audited_changes = {}, []
-        worktree_tape_blob = injury_blob = None
+        snapshot_tape_blob = snapshot_injury_blob = None
     commits_ok = all(row["status"] == "match" for row in commits) if git_available else True
     return {
         "ok": inputs_ok and commits_ok,
         "inputs_ok": inputs_ok,
         "git_available": git_available,
+        "snapshot_mode": snapshot_mode,
+        "input_snapshot_commit": INPUT_SNAPSHOT_COMMIT if snapshot_mode == "git-object" else None,
+        "analysis_head_commit": ANALYSIS_HEAD_COMMIT,
         "commits_ok_verified": commits_ok if git_available else None,
         "files": files,
         "commits": commits,
         "tape_blob_by_commit": tape_blobs,
-        "worktree_tape_blob": worktree_tape_blob,
-        "worktree_injury_blob": injury_blob,
+        "snapshot_tape_blob": snapshot_tape_blob,
+        "snapshot_injury_blob": snapshot_injury_blob,
         "main_audited_changes_between_pinned_main_commits": main_audited_changes,
-        "scope": "SHA-256 and Git object identity establish snapshot integrity only, not feed completeness or current truth.",
+        "scope": "SHA-256 and Git object identity establish fixed-snapshot integrity only, not current-worktree identity, feed completeness, or current truth.",
     }
+
+
+def current_worktree_status(root: Path) -> dict:
+    """Informational current drift; deliberately excluded from deterministic historical evidence."""
+    drifted = []
+    for relative, expected in PINNED_INPUTS.items():
+        path = root / relative
+        actual = sha256_file(path) if path.is_file() else None
+        if actual != expected:
+            drifted.append({"path": relative, "expected_sha256": expected, "actual_sha256": actual})
+    return {"input_snapshot_commit": INPUT_SNAPSHOT_COMMIT, "matches_pinned_snapshot": not drifted,
+            "drifted_files": drifted, "historical_evidence_affected": False,
+            "note": "Current files are separate from the pinned reproduction. Review new changes independently; do not relabel this old evidence as current verification."}
+
+
+@contextlib.contextmanager
+def snapshot_workspace(root: Path):
+    """Materialize pinned Git objects in a temporary directory; never edit the checkout."""
+    integrity = verify_integrity(root)
+    if not integrity["ok"]:
+        raise InputDrift(integrity)
+    if integrity["snapshot_mode"] != "git-object":
+        yield root, integrity
+        return
+    with tempfile.TemporaryDirectory(prefix="independent-audit-snapshot-") as temporary:
+        workspace = Path(temporary)
+        for relative in PINNED_INPUTS:
+            data = git_bytes(root, INPUT_SNAPSHOT_COMMIT, relative)
+            if data is None:
+                raise InputDrift(integrity)
+            destination = workspace / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+        yield workspace, integrity
 
 
 def number(value: Any) -> float | None:
@@ -1071,7 +1130,7 @@ def build_findings(a: dict, integrity: dict) -> tuple[dict, list[dict]]:
         finding("P-01", "PR #135 historical arithmetic independently reproduces", "info",
                 f"Separate reference implementation exactly matches target and documented abstain: {te['reference_study']}. This validates arithmetic only, not executable quotes, causation, or forward profitability.", "/analysis/time_edge/reference_study", sources=["SRC-KALSHI-TRADES"]),
         finding("P-02", "Pinned snapshot integrity and tape identity reproduce", "info",
-                f"All {len(integrity['files'])} pinned input hashes match; reviewed merge commits are ancestors. Tape blob set across base/PR #135/PR #138/HEAD has {len(tape_blobs)} unique value(s): {sorted(tape_blobs)}. No pinned audited file changed between the two main comparison commits.", "/integrity"),
+                f"All {len(integrity['files'])} pinned input hashes match; reviewed merge commits are ancestors. Tape blob set across base/PR #135/PR #138/input snapshot/analysis HEAD has {len(tape_blobs)} unique value(s): {sorted(tape_blobs)}. No pinned audited file changed between the two main comparison commits.", "/integrity"),
         finding("P-03", "Prop counts and displayed raw values independently reproduce", "info",
                 f"Raw rows={props['raw_rows']}, eligible player-stat histories={props['eligible_player_stat_histories']}, positive qualifiers={props['qualifier_count']}; independent full output equals audited={props['independent_equals_audited']} and top100 equals published={props['independent_top100_equals_published']}. Displayed CSV cells matched={props['displayed_cells_checked'] - len(props['displayed_mismatches'])}/{props['displayed_cells_checked']}.", "/analysis/props"),
         finding("P-04", "One official NBA box-score spot check matched", "info",
@@ -1162,10 +1221,7 @@ def build_findings(a: dict, integrity: dict) -> tuple[dict, list[dict]]:
     return categories, requests
 
 
-def run_audit(root: Path) -> dict:
-    integrity = verify_integrity(root)
-    if not integrity["ok"]:
-        raise InputDrift(integrity)
+def _run_audit_at_snapshot(root: Path, integrity: dict) -> dict:
     modules = load_audited_modules(root)
     logs = load_csv(root / "nbaref/data/player_logs.csv")
     prop_full = analyse_props(root, modules)
@@ -1212,6 +1268,8 @@ def run_audit(root: Path) -> dict:
         "schema_version": SCHEMA_VERSION,
         "audit": {"title": "Independent adversarial audit of merged PRs #135 and #138",
                   "analysis_snapshot_at": ANALYSIS_SNAPSHOT_AT, "mode": "committed-snapshot/offline",
+                  "input_snapshot_commit": INPUT_SNAPSHOT_COMMIT, "analysis_head_commit": ANALYSIS_HEAD_COMMIT,
+                  "input_reading": "Pinned Git objects materialized in a temporary directory; current-worktree files are not substituted",
                   "live_or_current_verification": False, "deterministic_evidence": True,
                   "reviewed_prs": {"135": {"merge_commit": PINNED_COMMITS["pr_135_merge"]},
                                    "138": {"merge_commit": PINNED_COMMITS["pr_138_merge"]}},
@@ -1226,11 +1284,18 @@ def run_audit(root: Path) -> dict:
         "reproducibility": {
             "generate": "python3 tools/independent_audit.py",
             "check": "python3 tools/independent_audit.py --check",
+            "current_status": "python3 tools/independent_audit.py --current-status",
             "new_tests": "python3 -m unittest tests.test_independent_audit -v",
             "existing_tests": [row["command"] for row in analysis["existing_tests"]],
             "notes": "No wall-clock value, random ID, temporary path, ledger head, or credential value is emitted; evidence is deterministic for pinned inputs.",
         },
     }
+
+
+def run_audit(root: Path) -> dict:
+    """Reproduce only the pinned snapshot, even when the integration worktree has advanced."""
+    with snapshot_workspace(root) as (workspace, integrity):
+        return _run_audit_at_snapshot(workspace, integrity)
 
 
 def render_report(evidence: dict) -> str:
@@ -1249,7 +1314,9 @@ def render_report(evidence: dict) -> str:
     for row in integrity["commits"]:
         lines.append(f"| {row['label']} | `{row['pinned']}` | {row['object_present']} | {row['ancestor_of_HEAD']} | {row['ancestry_required']} |")
     lines += ["", f"Pinned main comparison changed audited files: `{integrity['main_audited_changes_between_pinned_main_commits']}`.", "",
-              "Git blob/SHA identity proves snapshot integrity only, not source-feed completeness or current truth. `main_at_analysis` is a comparison object and need not already be an ancestor before integration.", "",
+              f"**Input snapshot:** `{audit['input_snapshot_commit']}` · **Analysis worktree HEAD:** `{audit['analysis_head_commit']}`",
+              f"Input reading: {audit['input_reading']}. Integration HEAD and current-worktree drift are separate; use `--current-status` for an informational current comparison.", "",
+              "Git blob/SHA identity proves fixed-snapshot integrity only, not source-feed completeness or current truth. `main_at_analysis` is a comparison object and need not already be an ancestor before integration.", "",
               "## Input SHA-256 pins", "", "| File | SHA-256 | Status |", "|---|---|---|"]
     for row in integrity["files"]:
         lines.append(f"| `{row['path']}` | `{row['expected_sha256']}` | {row['status']} |")
@@ -1288,8 +1355,9 @@ def render_report(evidence: dict) -> str:
         lines.append(f"| {row['id']} | [{row['url']}]({row['url']}) | {row['use']} | {row['limit']} |")
     lines += ["", "## Reproduce", "", "```bash",
               evidence["reproducibility"]["generate"], evidence["reproducibility"]["check"],
-              evidence["reproducibility"]["new_tests"], *evidence["reproducibility"]["existing_tests"], "```", "",
-              "`--check` is read-only and fails on pinned input/commit drift or evidence mismatch. Full numerical details, all 293 sampling intervals, conflict examples, identity diagnostics, synthetic outputs, and test statuses are in `evidence.json`.", ""]
+              evidence["reproducibility"]["current_status"], evidence["reproducibility"]["new_tests"],
+              *evidence["reproducibility"]["existing_tests"], "```", "",
+              "`--check` is read-only and fails on pinned snapshot/commit drift or evidence mismatch. `--current-status` separately reports current-worktree drift without relabeling historical evidence. Full numerical details, all 293 sampling intervals, conflict examples, identity diagnostics, synthetic outputs, and test statuses are in `evidence.json`.", ""]
     return "\n".join(lines)
 
 
@@ -1297,10 +1365,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="Repository root (default: script's repository)")
     parser.add_argument("--output", type=Path, default=Path("audit/independent"), help="Evidence directory, relative to root unless absolute")
-    parser.add_argument("--check", action="store_true", help="Recompute and compare evidence without writing")
+    parser.add_argument("--check", action="store_true", help="Recompute pinned-snapshot evidence without writing")
+    parser.add_argument("--current-status", action="store_true", help="Report informational current-worktree drift without changing evidence")
     args = parser.parse_args(argv)
+    if args.check and args.current_status:
+        parser.error("--check and --current-status are separate modes")
     root = args.root.resolve()
     output = args.output if args.output.is_absolute() else root / args.output
+    if args.current_status:
+        status = current_worktree_status(root)
+        print(json.dumps(status, indent=2, sort_keys=True))
+        return 0 if status["matches_pinned_snapshot"] else 2
     try:
         evidence = run_audit(root)
     except InputDrift as exc:

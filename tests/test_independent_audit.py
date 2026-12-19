@@ -78,6 +78,10 @@ class ReferenceImplementationTests(unittest.TestCase):
             integrity = audit.verify_integrity(root)
             self.assertFalse(integrity["ok"])
             self.assertFalse(integrity["inputs_ok"])
+            current = audit.current_worktree_status(root)
+            self.assertFalse(current["matches_pinned_snapshot"])
+            self.assertFalse(current["historical_evidence_affected"])
+            self.assertEqual(len(current["drifted_files"]), 46)
             with self.assertRaises(audit.InputDrift):
                 audit.run_audit(root)
 
@@ -87,23 +91,34 @@ class AuditedSnapshotTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.root = ROOT
-        cls.modules = audit.load_audited_modules(ROOT)
-        cls.logs = audit.load_csv(ROOT / "nbaref/data/player_logs.csv")
-        cls.props = audit.analyse_props(ROOT, cls.modules)
-        cls.parlays = audit.analyse_parlays(ROOT, cls.modules, cls.props, cls.logs)
-        cls.time_price = audit.analyse_time_price(ROOT, cls.modules)
-        cls.time_edge = audit.analyse_time_edge(ROOT, cls.modules)
-        cls.robustness = audit.analyse_robustness(ROOT, cls.modules)
-        cls.paper = audit.analyse_paper(ROOT, cls.modules)
-        cls.auth = audit.auth_workflow_probe(ROOT)
-        cls.ui = audit.analyse_ui(ROOT)
+        cls.snapshot_context = audit.snapshot_workspace(ROOT)
+        try:
+            cls.root, cls.integrity = cls.snapshot_context.__enter__()
+            cls.modules = audit.load_audited_modules(cls.root)
+            cls.logs = audit.load_csv(cls.root / "nbaref/data/player_logs.csv")
+            cls.props = audit.analyse_props(cls.root, cls.modules)
+            cls.parlays = audit.analyse_parlays(cls.root, cls.modules, cls.props, cls.logs)
+            cls.time_price = audit.analyse_time_price(cls.root, cls.modules)
+            cls.time_edge = audit.analyse_time_edge(cls.root, cls.modules)
+            cls.robustness = audit.analyse_robustness(cls.root, cls.modules)
+            cls.paper = audit.analyse_paper(cls.root, cls.modules)
+            cls.auth = audit.auth_workflow_probe(cls.root)
+            cls.ui = audit.analyse_ui(cls.root)
+        except Exception:
+            cls.snapshot_context.__exit__(*sys.exc_info())
+            raise
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.snapshot_context.__exit__(None, None, None)
 
     def test_01_pinned_integrity(self):
         integrity = audit.verify_integrity(ROOT)
         self.assertTrue(integrity["ok"])
         self.assertTrue(integrity["inputs_ok"])
-        self.assertGreater(len(integrity["files"]), 40)
+        self.assertEqual(integrity["input_snapshot_commit"], audit.INPUT_SNAPSHOT_COMMIT)
+        self.assertEqual(integrity["analysis_head_commit"], audit.ANALYSIS_HEAD_COMMIT)
+        self.assertEqual(len(integrity["files"]), 46)
         self.assertTrue(all(row["status"] == "match" for row in integrity["files"]))
         reviewed = [row for row in integrity["commits"] if row["label"] in {"branch_base", "pr_135_merge", "pr_138_merge"}]
         self.assertTrue(all(row["ancestor_of_HEAD"] for row in reviewed))
@@ -386,6 +401,10 @@ class EvidenceContractTests(unittest.TestCase):
         self.assertFalse(safety["credentials_read"])
         self.assertFalse(safety["orders_placed"])
         self.assertFalse(safety["network_calls_by_auditor"])
+        self.assertEqual(self.evidence["audit"]["input_snapshot_commit"], audit.INPUT_SNAPSHOT_COMMIT)
+        self.assertEqual(self.evidence["audit"]["analysis_head_commit"], audit.ANALYSIS_HEAD_COMMIT)
+        self.assertNotIn("drifted_files", self.evidence["integrity"])
+        self.assertIn("current-worktree files are not substituted", self.evidence["audit"]["input_reading"])
         self.assertIn("**Live/current verification:** **NO**", self.report)
         self.assertIn("no orders placed", self.report)
 
