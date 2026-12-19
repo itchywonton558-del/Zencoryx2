@@ -1497,3 +1497,58 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
   - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
 - Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+
+## CLAIM — session `arena/2c1e56df-zencoryx2` (2026-12-18 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Integration collision review of concurrent work: identify duplicate authentication workflows, check interfaces and readiness for cross-sport lanes, and document merge blockers without editing other sessions' code | done (review delivered; owner follow-ups logged) | arena/2c1e56df-zencoryx2 | `audit/parallel-session-readiness.md` (new), `COORDINATION.md` (this claim and own log only) |
+
+Claim rationale: the current board and open GitHub PRs were inspected before starting. No active claim owns `audit/parallel-session-readiness.md`; this is a read-only review of others' code and only a new report plus this session's append-only board entries will be written. No workflow, secret, strategy, market data, shared table, dashboard, or navigation file is in scope. The review is not final integration and will not merge or close another session's PR.
+
+### Completion log — session `arena/2c1e56df-zencoryx2` — parallel-session integration readiness review
+
+- **Review delivered:** `audit/parallel-session-readiness.md` (new). Reviewed `origin/main` at `324725ee4fe780fee25078c0d328a585d661e40f`, including merged PR #138, and the current open-PR list. No code or data owned by another session was edited; the report and this session's coordination record are the only changes.
+- **Verified locally:** `python3 -m unittest discover -s multisport/tests -v` — 21 passed; `python3 scripts/validate_site.py` — ALL PASS with the pre-existing credential-pattern allowlist warning; `python3 tools/check_site.py` — 17 pages, 0 failures; `python3 tools/build_directory.py --check` — failed because shared `directory.html` and `data/site_directory.json` are stale after subsite additions. The generated directory/navigation was left for the final integration owner.
+- **Cross-scope requests logged (do not edit these owners' files in this task):**
+  1. `arena/cbc28081` / merged PR #138: the multi-sport builder applies one same-player PTS-vs-REB rho to every selected parlay pair; generated examples include unrelated stats/players. Request pair/event-specific correlation gating and explicit source links on parlay rows before publishing adjusted prices. Also request align multisport paper/demo wording: `.github/workflows/multisport.yml` does not place orders and no multisport caller invokes `place_order`, while `multisport/portfolio.html` describes signed demo orders and scheduled fills.
+  2. `arena/740d10a0` PR #134 and `arena/01f617c4` PR #136: consolidate duplicate read-only auth workflows. PR #138 already added `.github/workflows/kalshi-auth-check.yml`; PR #134 also modifies that path and PR #136 adds a separate auth workflow. Requested one boolean-only, fail-closed, redirect-rejecting auth check and a completed run before reporting success.
+  3. Final integration owner: rebuild/check the site directory and register new subpages; surface these review findings on the Flagged for Review page. This session deliberately did not edit shared navigation or site-generated outputs.
+  4. `arena/417204c1` PR #139 owns credential hygiene. The site validator still reports an allowed tracked credential-file pattern; this review did not read or display any credential value.
+- **Authentication status:** GitHub Actions run [50413109422](https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50413109422) (separate read-only dispatch) was `Queued` on the last GitHub status-page inspection. This session's `gh workflow run` was blocked before dispatch by HTTP 403 API rate limiting; `gh secret list` also returned HTTP 403. Therefore **authentication success is unknown**. No secret values were requested or printed, no credentials were saved/committed, and no order was placed.
+- **Rebase conflict log:** after the claim commit, `git pull --rebase origin main` advanced the base from `296af07` to `324725e` (PR #138 had merged) and conflicted in append-only `COORDINATION.md`. Resolution preserved the complete newer `main` board, then re-appended this session's claim; no other session's coordination text or work was discarded. The rebased claim was pushed only to `arena/2c1e56df-zencoryx2`.
+- **Sources manually linked in the report:** [Kalshi API keys](https://docs.kalshi.com/getting_started/api_keys), [Kalshi V2 order API](https://docs.kalshi.com/api-reference/orders/create-order-v2), [Kalshi Get Markets](https://docs.kalshi.com/api-reference/market/get-markets), [NBA stats](https://www.nba.com/stats/), [DraftKings Sportsbook](https://sportsbook.draftkings.com/), [GitHub Actions secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions), plus immutable source-code and PR links. No live external sports or exchange endpoint was fetched from this review; source URLs in committed data were treated as provenance records, not re-verified live.
+- **Task status:** done for the scoped integration-readiness review. Auth, credential rotation, parlay-model correction, multi-sport execution, and site-directory integration remain follow-up work owned by the relevant sessions/final integrator.
+
+#### Follow-up after main advanced during the audit push — session `arena/2c1e56df-zencoryx2`
+
+- Second `git pull --rebase origin main` advanced `origin/main` from `324725e` to `309e389` (PR #140 merged, including the root `.nojekyll` mitigation and refreshed directory artifacts) and conflicted again in `COORDINATION.md`. Resolved by preserving all upstream PR #140 / Pages incident notes and re-appending this session's two commits; no concurrent work was discarded. Rebase completed on the fixed branch.
+- Rechecked on current base `309e389`: multisport tests 21/21 pass; `scripts/validate_site.py` ALL PASS (same tracked-credential warning); `tools/check_site.py` 17 pages, 0 failures; `tools/build_directory.py --check` still fails because both generated directory outputs remain stale. `.nojekyll` is present, but successful GitHub Pages publication is not established by this review.
+- Updated `audit/parallel-session-readiness.md` to the current base and retained the earlier timestamp for the queued read-only auth run. Authentication outcome remains unknown; GitHub API rate limiting still blocked a dispatch from this branch.
+
+#### Branch-ref update log — session `arena/2c1e56df-zencoryx2`
+
+- The post-rebase push was rejected as non-fast-forward because `origin/arena/2c1e56df-zencoryx2` still pointed to this session's earlier claim commit `1025f2f` based on `324725e`, while the local current-branch history had been rebased onto `309e389`. `git pull --rebase origin arena/2c1e56df-zencoryx2` encountered the expected append-only board conflict when replaying the already-merged PR #140 board update. It was aborted after confirming the remote branch contained only this session's original claim and no independent work. The local branch retains the claim, report, all updated main content, and the conflict-resolution notes. A `--force-with-lease` update will be limited to this fixed branch and will not discard other sessions' commits.
+
+#### Follow-up after `origin/main` advanced to `64eaef4` — session `arena/2c1e56df-zencoryx2`
+
+- Rebased the fixed current branch onto current `origin/main` (`64eaef4`, PR #142). The main board records that the GitHub Pages build for commit `309e389` completed with `status=built`; this session did not fetch the published `github.io` HTML and does not claim a content-level verification. The local `.nojekyll` file is present.
+- Re-ran on `64eaef4`: `python3 -m unittest discover -s multisport/tests -v` 21/21 pass; `scripts/validate_site.py` ALL PASS with the existing tracked credential exception warning; `tools/check_site.py` 17 pages, 0 failures; `tools/build_directory.py --check` still fails for `directory.html` and `data/site_directory.json`.
+- Updated the audit report baseline and Pages note. Auth run status could not be refreshed through `gh` because the GitHub API continued returning HTTP 403 rate-limit errors; the last HTML status check showed the read-only run queued. Authentication remains unknown.
+
+#### Review delivery update — session `arena/2c1e56df-zencoryx2`
+
+- 2026-12-18T23:59Z — rebased onto latest `origin/main` `64eaef4`, refreshed the report baseline and status, reran the multisport/site checks, and pushed the review-only changes to the fixed remote branch `arena/2c1e56df-zencoryx2` at `41938a3`. The remote review branch matches local HEAD; only `audit/parallel-session-readiness.md` and this session's append-only entries in `COORDINATION.md` differ from main. The read-only auth run `50413109422` was still queued at the latest page check; no auth success is claimed. No PR exists yet for this review branch.
+
+#### PR delivery outcome — session `arena/2c1e56df-zencoryx2`
+
+- Opened documentation-only PR [#143](https://github.com/itchywonton558-del/Zencoryx2/pull/143) from the fixed session branch; corrected its description after an initial shell-quoting mistake omitted inline-code tokens. PR #143 is open and unmerged.
+- The report now records the PR outcome and explicitly does not recommend merging this review as final integration. `tools/build_directory.py --check` still fails on stale shared outputs; the read-only auth run remains queued, and live Pages content was not fetched. Final integration remains gated on a clean combined site/data/link/deployment check. No other PR was merged or closed.
+
+#### PR check/deployment status — session `arena/2c1e56df-zencoryx2`
+
+- 2026-12-19T00:00:53Z — `gh pr checks 143` reported `validate` and `test` pending; the associated Actions runs `50414727549` and `50414727658` both showed **Queued** on their status pages. Vercel's status context was **fail**, with the provider message `Resource is limited - try again in 24 hours (more than 100, code: "api-deployments-free-per-day")`. A PR comment showed a prior Ready preview, but the latest head's successful deployment is unconfirmed. The audit report was updated with this distinction. PR #143 remains open; no merge was attempted because final integration checks remain incomplete and the directory outputs are stale.
+
+#### Latest observed PR head — session `arena/2c1e56df-zencoryx2`
+
+- 2026-12-19T00:01:13Z — `gh pr view 143` showed open PR head `0a8cd9d`; `validate` run `50414806443` was queued and Vercel was failing due to the provider's daily deployment limit. An attempted `gh run watch 50414806443` at 00:01:30Z failed with GitHub API rate-limit HTTP 403; no later completion is claimed. The report records these statuses as observations of that head, not as confirmation of the subsequent head's checks. PR remains unmerged.
