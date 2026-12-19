@@ -67,3 +67,7 @@ All local checks below were run after rebasing onto `origin/main` at `64eaef4de3
 ## Merge/readiness recommendation
 
 The multisport research UI and descriptive analytics can be integrated **with the limitations above visible**. Do not publish adjusted parlay prices, DraftKings recommendations, cross-sport picks, or multisport DEMO performance as validated until the pair-specific correlation, source coverage, execution and settlement gaps are addressed. Keep the single read-only auth result `unknown` until a completed GitHub Actions run reports success.
+
+## Delivery status
+
+This review was pushed on `arena/2c1e56df-zencoryx2` and published as PR [#143](https://github.com/itchywonton558-del/Zencoryx2/pull/143), currently open and not merged. It is a scoped documentation/review change, not the final integration PR. The final site integration gate is still not clear: `tools/build_directory.py --check` fails for the stale shared outputs above, the auth run remains queued, and this review did not independently verify live Pages content. No merge is recommended from this review branch; the final integration owner should resolve and re-run the full site/data/link/deployment checks before merging integration changes.
