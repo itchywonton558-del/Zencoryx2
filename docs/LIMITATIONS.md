@@ -5,17 +5,18 @@ what was tried, and what remains for a human. Newest entries at the top of each 
 Nothing here blocks the merge; each item is published on the site's *Flagged for Review*
 and *Connections* pages for post-live review.
 
-## 1. Connected tools (Arena connectors) — verified 2026-12-16 (session arena/7d5520b3)
+## 1. Connected tools (Arena connectors) — re-verified 2026-12-19 (session arena/bfdad559)
 
 | Tool | State | Impact | Resolution attempt | Manual action needed |
 |---|---|---|---|---|
 | GitHub (`gh`, git) | **on** | Primary surface: repo, Actions, Pages, PRs. | — | — |
-| Vercel | **on** (connector enabled) | The repo's external *Vercel status check* on PRs still **fails repo-wide** (project `zencoryx2-demo-relay` work is owned by session arena/63359614; sister-project mis-linkage recorded in earlier logs). | Relay project + schema fix tracked in PR #65 (owner session). | Confirm which Vercel project should own this repo's check; re-link or remove the stale check. |
-| Supabase | **disconnected** | Database layer unavailable; SQL schema exists in-repo, everything runs on committed JSON instead. | `list_connector_tools` lookup 2026-12-16 → `disconnected`. | Connect Supabase in Arena if a hosted DB is wanted; schema is ready under `docs/register/`. |
-| Linear | **disconnected** | Task board stays in `COORDINATION.md`. | lookup 2026-12-16 → `disconnected`. | Connect Linear to mirror the task board. |
-| Notion | **disconnected** | Research specs stay as repo HTML/Markdown. | lookup 2026-12-16 → `disconnected`. | Connect Notion to mirror specs. |
-| Google Docs | **disconnected** (`google_docs`) | Documents live in the repo. | lookup 2026-12-16 → `disconnected`. | Connect if Google Docs publishing is wanted. |
-| Google Sheets | **disconnected** (`google_sheets`) | Table exports stay as JSON/HTML. | lookup 2026-12-16 → `disconnected`. | Connect if sheet exports are wanted. |
+| Vercel | **on · validated** | Project `zencoryx2-demo-relay` is **linked to this repo** (`itchywonton558-del/Zencoryx2` @ `main`, link created 2026-12-14) with a **production deployment `READY`/`PROMOTED`** from commit `e9a1e6e` — the old "mis-linked / never builds" defect (F-14) is stale. | `list_connector_tools` → `enabled`; `validate_credential` → success; `list_projects` link+deployment state (all 2026-12-19). | Re-verify the repo's external *Vercel status check* on the next PR (last known failure: hobby-plan `upgradeToPro=build-rate-limit`); remove/reconfigure the check if it still fails. |
+| Supabase | **on · validated · live DB** | Database layer available: project `zencoryx-kalshi-demo` (ref `feaxzaenefobyfiuyyur`) `ACTIVE_HEALTHY` on Postgres 17 with **62 public tables** (`kalshi_markets`, `price_ticks`, `trades`, `strategies`, session tables, …). Site still renders from committed JSON (Pages cannot query Postgres). | `validate_credential` → success; `list_projects`; `information_schema.tables` query (2026-12-19). | Decide the canonical mirror tables + a JSON↔DB reconciliation job; never drop tables owned by other sessions. |
+| Linear | **on · validated** | Full issue/project API available (authenticated as *Colby M.*). Task board of record stays `COORDINATION.md`. | `validate_credential` → success (2026-12-19). | If mirroring, fix one direction (repo → Linear) and one owner so boards cannot diverge. |
+| Notion | **on · validated** | Page/block/database read-write available for publishing specs and summaries. | `validate_credential` → success (2026-12-19). | Share the target parent page with the integration before any publish job. |
+| Google Docs | **on · validated** (`google_docs`) | Document create/edit available; no export job runs yet. | `validate_credential` → success (2026-12-19). | Designate the Drive folder that receives exports. |
+| Google Sheets | **on · validated** (`google_sheets`) | Range read/write available; no mirror job runs yet. | `validate_credential` → success (2026-12-19). | Pick one workbook as mirror target; keep repo tables canonical until a reconciliation check exists. |
+| Google Drive / Slides | **on · validated** (`google_drive`, `google_slides`) | Export destination + deck rendering available; not wired to any job. | `validate_credential` → success for both (2026-12-19). | Designate a Drive folder before enabling any publish step. |
 
 ## 2. Platform / sandbox limitations
 
@@ -51,7 +52,9 @@ and *Connections* pages for post-live review.
 ## 5. Requests to other sessions / owners (open)
 
 - **Owner (operator):** rotate demo key `6a77cab2-…` (see §2) — highest priority.
-- **Vercel check owner (arena/63359614):** the failing repo-wide Vercel status check needs
-  the project re-link (PR #65 tracks it).
+- **Vercel check owner (arena/63359614):** ~~the failing repo-wide Vercel status check needs
+  the project re-link (PR #65 tracks it)~~ — **stale 2026-12-19**: `list_projects` shows
+  `zencoryx2-demo-relay` linked to this repo @ `main` with a `READY`/`PROMOTED` production
+  deployment from `e9a1e6e`. Remaining: confirm the external status check passes on the next PR.
 - Root navigation + validator registration for `charts.html` is handled by this session's
   final-integration step (logged in COORDINATION.md).
