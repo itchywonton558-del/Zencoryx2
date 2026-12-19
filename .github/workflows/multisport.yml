@@ -60,6 +60,13 @@ jobs:
           python-version: "3.12"
       - name: Unit tests (offline)
         run: python3 -m unittest discover -s multisport/tests -v
+      - name: Probe public demo series (read-only, no auth, no orders)
+        # GET /markets?series_ticker=<t>&status=open for the control (KXNBAGAME)
+        # and the NFL/NCAAF/NCAAB/NCAABW candidates. Writes the exact HTTP
+        # status of every attempt to multisport/data/series_probe.json; a
+        # failure here must never block the offline build.
+        run: python3 multisport/engine/series_probe.py || echo "::warning::series probe did not complete; registry stays UNVERIFIED"
+
       - name: Rebuild dashboard data
         run: python3 multisport/engine/build.py
       - name: Commit refreshed data

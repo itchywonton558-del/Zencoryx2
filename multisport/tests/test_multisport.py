@@ -133,3 +133,82 @@ class TestPaper(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSeriesProbe(unittest.TestCase):
+    """The probe must classify responses without guessing (offline)."""
+
+    def setUp(self):
+        from engine import series_probe
+        self.sp = series_probe
+
+    def test_classify_matrix(self):
+        c = self.sp.classify
+        self.assertEqual(c(200, 12), "EXISTS_OPEN")
+        self.assertEqual(c(200, 0), "EXISTS_NO_OPEN")
+        self.assertEqual(c(404, 0), "NOT_FOUND")
+        self.assertEqual(c(401, 0), "HTTP_401")
+        self.assertEqual(c(429, 0), "HTTP_429")
+        self.assertEqual(c(None, 0), "UNREACHABLE")
+
+    def test_markets_url_is_public_and_unauthenticated(self):
+        url = self.sp.markets_url("https://external-api.demo.kalshi.co/trade-api/v2", "KXNFLGAME")
+        self.assertIn("series_ticker=KXNFLGAME", url)
+        self.assertIn("status=open", url)
+        self.assertTrue(url.startswith("https://"))
+        self.assertNotIn("orders", url)
+        self.assertNotIn("portfolio", url)
+
+    def test_probe_one_records_http_facts_only(self):
+        import json
+        class FakeResp:
+            status = 200
+            def __init__(self, body): self.body = body
+            def read(self): return self.body
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        orig = self.sp.urllib.request.urlopen
+        body = json.dumps({"markets": [{"ticker": "KXNFLGAME-26DEC27TBATL-TB"}, {"ticker": "X2"}]}).encode()
+        self.sp.urllib.request.urlopen = lambda req, timeout=None: FakeResp(body)
+        try:
+            row = self.sp.probe_one("https://example.invalid/api", {"sport": "NFL", "series": "KXNFLGAME", "kind": "moneyline"})
+        finally:
+            self.sp.urllib.request.urlopen = orig
+        self.assertEqual(row["verdict"], "EXISTS_OPEN")
+        self.assertEqual(row["markets_returned"], 2)
+        self.assertEqual(row["http_status"], 200)
+        self.assertIn("KXNFLGAME-26DEC27TBATL-TB", row["sample_tickers"])
+
+    def test_unreachable_is_not_a_market_claim(self):
+        orig = self.sp.urllib.request.urlopen
+        def boom(req, timeout=None):
+            raise OSError("egress blocked")
+        self.sp.urllib.request.urlopen = boom
+        try:
+            row = self.sp.probe_one("https://example.invalid/api", {"sport": "NCAAB", "series": "KXNCAABGAME", "kind": "moneyline"})
+        finally:
+            self.sp.urllib.request.urlopen = orig
+        self.assertEqual(row["verdict"], "UNREACHABLE")
+        self.assertIsNone(row["http_status"])
+        self.assertIsNone(row["markets_returned"])
+        self.assertTrue(row["error"])
+
+    def test_dry_run_writes_nothing(self):
+        """--dry-run must print and never touch the data path (no network either)."""
+        import tempfile, pathlib
+        orig_path = self.sp.OUT_PATH
+        orig_run = self.sp.run_probe
+        self.sp.run_probe = lambda base, timeout: {
+            "generated_at": "1970-01-01T00:00:00Z", "base_url": base, "control": None,
+            "control_ok": False, "probes": [], "notes": "stub",
+        }
+        with tempfile.TemporaryDirectory() as d:
+            self.sp.OUT_PATH = pathlib.Path(d) / "series_probe.json"
+            path = self.sp.OUT_PATH
+            try:
+                rc = self.sp.main(["--dry-run"])
+            finally:
+                self.sp.OUT_PATH = orig_path
+                self.sp.run_probe = orig_run
+        self.assertEqual(rc, 0)
+        self.assertFalse(path.exists())

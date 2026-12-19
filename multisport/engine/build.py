@@ -8,6 +8,8 @@ Reads (read-only, never modifies):
   * nbaref/data/prop_correlations.json — measured rho (parlay pricing)
   * nbaref/data/status.json — freshness gates
   * data/origination/board.json — Kalshi prop/total/spread quotes
+  * multisport/data/series_probe.json — optional; public series probe evidence
+    written by engine/series_probe.py on a networked runner. Absent = null.
 
 Writes:
   * multisport/data/dashboard.json — consumed by the static site
@@ -95,6 +97,7 @@ def main() -> int:
         if len(legs) >= 2:
             parlays.append({"team": team, "legs": legs[:2], "pricing": props.parlay_price(legs[:2], rho_pts_reb)})
 
+    probe = load_json(OUT / "series_probe.json", {}) or {}
     frozen = {h["id"]: hypothesis.freeze(h) for h in hypothesis.HYPOTHESES}
     status = load_json(ROOT / "nbaref" / "data" / "status.json")
 
@@ -110,6 +113,14 @@ def main() -> int:
         "series_registry": registry_rows(),
         "time_price": tp,
         "props": {"screened": screened[:100], "screened_count": len(screened), "parlays": parlays, "rho_pts_reb": rho_pts_reb},
+        "series_probe": {
+            "generated_at": probe.get("generated_at"),
+            "base_url": probe.get("base_url"),
+            "control": probe.get("control"),
+            "control_ok": probe.get("control_ok"),
+            "probes": probe.get("probes") or [],
+            "notes": probe.get("notes"),
+        } if probe else None,
         "hypotheses": [{"id": h["id"], "title": h["title"], "frozen_hash": frozen[h["id"]]} for h in hypothesis.HYPOTHESES],
         "markets_sample": [
             {"ticker": m.get("ticker"), "title": m.get("title"), "mid": m.get("mid"), "yes_bid": m.get("yes_bid"), "yes_ask": m.get("yes_ask")}
