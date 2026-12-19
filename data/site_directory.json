@@ -7,13 +7,13 @@
  },
  "methodology": "Every *.html file in the repository is scanned, excluding build/vendor directories (node_modules, .venv, dist, build) and three non-site prefixes (data/, site/, canvas-app/), which are listed with their reason. Per-page title, heading, description and redirect are read from the page itself; a page without a meta description gets a blank Description cell and is counted, never filled in. Reachability is a breadth-first walk of page-to-page links starting at index.html, excluding directory.html as a bridge so the metric still measures the organic navigation gap this page repairs.",
  "counts": {
-  "published_pages": 129,
-  "sections": 15,
-  "reachable_from_index": 95,
+  "published_pages": 136,
+  "sections": 16,
+  "reachable_from_index": 102,
   "unreachable_from_index": 34,
-  "linked_directly_from_index": 23,
-  "not_linked_directly_from_index": 106,
-  "excluded_html_files": 16,
+  "linked_directly_from_index": 24,
+  "not_linked_directly_from_index": 112,
+  "excluded_html_files": 82,
   "pages_without_meta_description": 57,
   "redirect_pages": 1
  },
@@ -144,6 +144,19 @@
     "https://www.nba.com/team/"
    ],
    "documented_sources_from": "nbaref/README.md",
+   "linked_directly_from_index": true
+  },
+  {
+   "key": "ncaab",
+   "title": "ncaab",
+   "entry": "ncaab/index.html",
+   "pages": 7,
+   "readme": "",
+   "readme_blob": "",
+   "documented_sources": [
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+   ],
+   "documented_sources_from": "ncaab/index.html",
    "linked_directly_from_index": true
   },
   {
@@ -738,8 +751,8 @@
    "heading": "Executive Summary & Research Command",
    "description": "",
    "redirect_to": "",
-   "bytes": 20423,
-   "sha256": "ec3893c9b074e751e1ca9790f934fbc05d9e9ced47f146485e5cd753a9bbfc51",
+   "bytes": 20464,
+   "sha256": "f4142e35982a7dae5f79d4eec51518be984cc826801027769e79a978448cd8dc",
    "sha256_note": "",
    "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/index.html",
    "reachable_from_index": true,
@@ -1176,6 +1189,104 @@
    "sha256": "022bb7acfc044cbf6287f0568df2ea203e08248e7b42836cfee9ab35babb30b9",
    "sha256_note": "",
    "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/nbaref/teamstats.html",
+   "reachable_from_index": true,
+   "linked_directly_from_index": false
+  },
+  {
+   "path": "ncaab/index.html",
+   "section": "ncaab",
+   "title": "Overview · NCAAB Origination Desk",
+   "heading": "NCAA men's & women's basketball line origination",
+   "description": "NCAAB men's and women's line origination desk: two-estimator disagreement, gated paper picks, sealed ledger, leaderboard.",
+   "redirect_to": "",
+   "bytes": 6819,
+   "sha256": "752eda9b08ae2e701f2da2e99743d33cf0bfb547627e485d5ddffaa04110f840",
+   "sha256_note": "",
+   "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/ncaab/index.html",
+   "reachable_from_index": true,
+   "linked_directly_from_index": true
+  },
+  {
+   "path": "ncaab/lines.html",
+   "section": "ncaab",
+   "title": "Lines · Projection · NCAAB Origination Desk",
+   "heading": "Originated lines",
+   "description": "Originated NCAAB totals and margins: E1 window form vs E2 season scoring means, disagreement headline, Kalshi demo quotes.",
+   "redirect_to": "",
+   "bytes": 50032,
+   "sha256": "7d0721730b42699f744ef7ffb287a905c153173b4d0367b68ffaf18b6ceea617",
+   "sha256_note": "",
+   "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/ncaab/lines.html",
+   "reachable_from_index": true,
+   "linked_directly_from_index": false
+  },
+  {
+   "path": "ncaab/methods.html",
+   "section": "ncaab",
+   "title": "Methods · NCAAB Origination Desk",
+   "heading": "Methods, thresholds & assumptions",
+   "description": "NCAAB origination methods: two estimators, pinned HCA, frozen thresholds, validation gates, paper execution rules, pre-registration hash.",
+   "redirect_to": "",
+   "bytes": 10330,
+   "sha256": "d28e4d6c43d09c6abd9d2e7f98532803239e580627dea0da7455b3ef4ded4be3",
+   "sha256_note": "",
+   "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/ncaab/methods.html",
+   "reachable_from_index": true,
+   "linked_directly_from_index": false
+  },
+  {
+   "path": "ncaab/picks.html",
+   "section": "ncaab",
+   "title": "Picks · Gated · NCAAB Origination Desk",
+   "heading": "Picks",
+   "description": "Gated NCAAB paper picks: sealed only when every validation gate passes; blocked candidates published with their failing gate.",
+   "redirect_to": "",
+   "bytes": 13532,
+   "sha256": "f9bc8b94e798d025bdc8c6d3f9ca5558e76bcf304eab23bb5ea448a3f538ebff",
+   "sha256_note": "",
+   "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/ncaab/picks.html",
+   "reachable_from_index": true,
+   "linked_directly_from_index": false
+  },
+  {
+   "path": "ncaab/results.html",
+   "section": "ncaab",
+   "title": "Results & Leaderboard · NCAAB Origination Desk",
+   "heading": "Results, portfolio & leaderboard",
+   "description": "Settled NCAAB paper trades, portfolio PnL after fees, strategy leaderboard with calibration z-scores, settlement verification flags.",
+   "redirect_to": "",
+   "bytes": 2961,
+   "sha256": "24324b0e2e2ad8fe75d95e67758c58a13df09b391e04bbc0a427ec8215701705",
+   "sha256_note": "",
+   "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/ncaab/results.html",
+   "reachable_from_index": true,
+   "linked_directly_from_index": false
+  },
+  {
+   "path": "ncaab/review.html",
+   "section": "ncaab",
+   "title": "Flagged for Review · NCAAB Origination Desk",
+   "heading": "Flagged for review",
+   "description": "Flagged and unverified items for the NCAAB desk: sync errors, unmapped markets, settlement conflicts, model assumptions and limitations.",
+   "redirect_to": "",
+   "bytes": 13436,
+   "sha256": "50b632c69b6cf5c779cf4dedefe777315c489465b81bf60996e9d58a4e31f1d1",
+   "sha256_note": "",
+   "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/ncaab/review.html",
+   "reachable_from_index": true,
+   "linked_directly_from_index": false
+  },
+  {
+   "path": "ncaab/sources.html",
+   "section": "ncaab",
+   "title": "Sources · NCAAB Origination Desk",
+   "heading": "Sources & provenance",
+   "description": "Source register for the NCAAB desk: every raw NCAA and Kalshi capture with URL, timestamp, HTTP status and SHA-256.",
+   "redirect_to": "",
+   "bytes": 69353,
+   "sha256": "41db4648fb30594f1249adbf1a0c5d8cd1c6a084238aa34ea87f9351c2dec514",
+   "sha256_note": "",
+   "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/ncaab/sources.html",
    "reachable_from_index": true,
    "linked_directly_from_index": false
   },
@@ -1872,8 +1983,8 @@
    "heading": "Verified Data — source register",
    "description": "Source verification register — every committed data file, its rows, and whether each row carries an official NBA or Kalshi source.",
    "redirect_to": "",
-   "bytes": 222278,
-   "sha256": "3fe9c1ab2810b37ab1ea71a5865e3777212ccf88029b1d68edfeac9fdc4c9c32",
+   "bytes": 245927,
+   "sha256": "89dc8aa919690ace103e80555d7f2403d63e78f0b86b0dbfb6ee7a44b9f1fd07",
    "sha256_note": "",
    "github_blob": "https://github.com/itchywonton558-del/Zencoryx2/blob/main/verification.html",
    "reachable_from_index": true,
@@ -2140,6 +2251,12 @@
   "nbaref/sources.html",
   "nbaref/standings.html",
   "nbaref/teamstats.html",
+  "ncaab/lines.html",
+  "ncaab/methods.html",
+  "ncaab/picks.html",
+  "ncaab/results.html",
+  "ncaab/review.html",
+  "ncaab/sources.html",
   "origination/data.html",
   "origination/leaderboard.html",
   "origination/limitations.html",
@@ -2272,6 +2389,270 @@
   },
   {
    "path": "data/nba/raw/www_standings.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-06.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-07.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-08.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-09.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-10.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-11.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-12.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-13.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-14.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-15.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-16.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-17.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-18.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_men_2026-12-19.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-06.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-07.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-08.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-09.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-10.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-11.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-12.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-13.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-14.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-15.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-16.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-17.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-18.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/html_scoreboard_women_2026-12-19.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_landing_men.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_landing_women.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p1.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p2.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p3.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p4.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p5.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p6.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p7.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p8.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_defense_p9.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p1.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p2.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p3.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p4.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p5.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p6.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p7.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p8.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_men_offense_p9.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p1.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p2.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p3.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p4.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p5.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p6.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p7.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p8.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_defense_p9.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p1.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p2.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p3.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p4.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p5.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p6.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p7.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p8.html",
+   "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
+  },
+  {
+   "path": "data/ncaab/raw/stats_women_offense_p9.html",
    "reason": "raw captured official page saved verbatim as a provenance artifact (not a site page)"
   },
   {
