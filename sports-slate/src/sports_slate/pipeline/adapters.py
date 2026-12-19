@@ -558,13 +558,51 @@ def normalize_team_name(value: Optional[str]) -> Optional[str]:
     text = value.casefold().replace("&", " and ")
     text = re.sub(r"\[[Ww]\]", " ", text)
     text = re.sub(r"[^a-z0-9]+", " ", text)
-    tokens = [token for token in text.split() if token not in {"the", "st", "state"}]
+    # Do not collapse "State" into another school's name. Abbreviations are
+    # resolved only by explicit aliases below; ambiguous matches fail closed.
+    tokens = [token for token in text.split() if token != "the"]
     return " ".join(tokens) or None
 
 
+TEAM_ALIASES = {
+    "nba": {
+        "ny knicks": "nyk", "new york knicks": "nyk",
+        "was wizards": "was", "washington wizards": "was",
+        "okc thunder": "okc", "oklahoma city thunder": "okc",
+        "cha hornets": "cha", "charlotte hornets": "cha",
+        "gs warriors": "gsw", "golden state warriors": "gsw",
+        "tor raptors": "tor", "toronto raptors": "tor",
+    },
+    "nfl": {
+        "sea seahawks": "sea", "seattle seahawks": "sea",
+        "phi eagles": "phi", "philadelphia eagles": "phi",
+        "chi bears": "chi", "chicago bears": "chi",
+        "buf bills": "buf", "buffalo bills": "buf",
+        "cin bengals": "cin", "cincinnati bengals": "cin",
+        "car panthers": "car", "carolina panthers": "car",
+        "mia dolphins": "mia", "miami dolphins": "mia",
+        "gb packers": "gb", "green bay packers": "gb",
+    },
+    "ncaa_football": {
+        "boise st": "boise state", "app state": "appalachian state",
+        "western mich": "western michigan", "miami": "miami fl", "miami fl": "miami fl",
+    },
+    "ncaa_mens_basketball": {},
+    "ncaa_womens_basketball": {},
+}
+
+
+def canonical_team_name(sport: str, value: Optional[str]) -> Optional[str]:
+    normalized = normalize_team_name(value)
+    if normalized is None:
+        return None
+    return TEAM_ALIASES.get(sport, {}).get(normalized, normalized)
+
+
 def match_key(game: dict) -> Optional[str]:
-    away = normalize_team_name(game.get("away_team"))
-    home = normalize_team_name(game.get("home_team"))
+    sport = game.get("sport", "")
+    away = canonical_team_name(sport, game.get("away_team"))
+    home = canonical_team_name(sport, game.get("home_team"))
     date = game.get("game_date")
     if not away or not home or not date:
         return None
@@ -627,6 +665,7 @@ def reconcile_games(primary: Sequence[dict], secondary: Sequence[dict], max_star
                     record["settlement_eligible"] = False
                 elif delta != 0:
                     record["flags"].append("start time differs; both source values retained")
+                    record["settlement_eligible"] = False
         except ValueError as exc:
             record["flags"].append(f"start time parse failure: {exc}")
             record["settlement_eligible"] = False
