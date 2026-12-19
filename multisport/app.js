@@ -10,6 +10,9 @@
   function badge(status) {
     if (status === "VERIFIED") return '<span class="badge badge-ok">VERIFIED</span>';
     if (status === "UNVERIFIED") return '<span class="badge badge-warn">UNVERIFIED</span>';
+    if (status === "TICKER_CONFIRMED_NO_OPEN") return '<span class="badge badge-info">TICKER OK · 0 OPEN</span>';
+    if (status === "NOT_FOUND_ON_EXCHANGE") return '<span class="badge badge-warn">NOT FOUND</span>';
+    if (status === "NOT_A_VARSITY_SPORT") return '<span class="badge badge-warn">NOT A NCAA SPORT</span>';
     return '<span class="badge badge-bad">' + esc(status) + "</span>";
   }
 
@@ -68,6 +71,29 @@
       note.textContent =
         "Probe " + (p.generated_at || "time unknown") + " · control_ok=" + (p.control_ok ? "true" : "false") +
         " · public unauthenticated GET, zero orders. A verdict describes one HTTP response only.";
+    }
+  }
+
+  function renderCapture() {
+    var t = el("capture-table");
+    if (!t) return;
+    var c = DATA.multisport_capture;
+    var note = el("capture-note");
+    if (!c) {
+      if (note) note.textContent = "No multi-sport capture committed yet. The scheduled workflow runs engine/capture.py for every series the probe measured EXISTS_OPEN and commits data/captures/.";
+      return;
+    }
+    var h = "";
+    (c.series || []).forEach(function (r) {
+      h += "<tr><td class='mono'>" + esc(r.series) + "</td><td>" + (r.markets == null ? "—" : r.markets) +
+        "</td><td>" + (r.tickers == null ? "—" : r.tickers) + "</td><td>" + (r.points == null ? "—" : r.points) +
+        "</td><td>" + (r.sharp_moves == null ? "—" : r.sharp_moves) + "</td><td>" + fmt(r.autocorr_lag1, 3) +
+        "</td><td class='small'>" + esc(r.retrieved_at || "—") + "</td><td>" + badge(r.status === "MEASURED" ? "VERIFIED" : "UNVERIFIED") + "</td></tr>";
+    });
+    t.querySelector("tbody").innerHTML = h;
+    if (note) {
+      note.textContent = "Capture " + (c.generated_at || "time unknown") + " · " + (c.total_points || 0) +
+        " one-minute price points · window " + (c.lookback_hours || "?") + "h · " + (c.source || "");
     }
   }
 
@@ -185,7 +211,7 @@
 
   fetch("data/dashboard.json")
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (d) { DATA = d; renderMeta(); renderRegistry(); renderProbe(); renderTimePrice(); renderProps(); renderHypotheses(); })
+    .then(function (d) { DATA = d; renderMeta(); renderRegistry(); renderProbe(); renderCapture(); renderTimePrice(); renderProps(); renderHypotheses(); })
     .catch(function (e) {
       var b = el("load-error");
       if (b) { b.hidden = false; b.querySelector("span").textContent = String(e); }

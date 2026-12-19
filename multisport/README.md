@@ -66,3 +66,31 @@ python3 -m http.server 8000                # http://localhost:8000/
 - Fee schedule: https://kalshi.com/docs/kalshi-fee-schedule.pdf
 - Official game logs: `nbaref/data/player_logs.csv` (NBA.com box scores)
 - Correlations: `nbaref/data/prop_correlations.json`
+
+## Multi-sport price × time capture
+
+`series_probe.py` answers *does this series exist and is it open right now?*
+`capture.py` answers *what did the price do over time?* It reads
+`data/series_probe.json`, and for every series with verdict `EXISTS_OPEN`
+(control `KXNBAGAME` included) it fetches the open-market book plus 1-minute
+candlestick closes for the top 8 markets by 24h volume, over a 24h window, into
+`data/captures/<SERIES>.json` + `data/captures/index.json`.
+
+`build.py` then computes the same time-price statistics for each captured
+series that it computes for the NBA book (sharp moves ≥$0.10, lag-1
+autocorrelation, volatility by hours-to-close) and publishes them as
+`dashboard.json.multisport_capture`. Aggregates only — the raw point arrays stay
+in `data/captures/` so the dashboard payload stays small.
+
+Probe results are allowed to change registry status through a single pure
+function, `series_registry.apply_probe`:
+
+| probe verdict | registry status | may trade? |
+|---|---|---|
+| `EXISTS_OPEN` (200, ≥1 market) | `VERIFIED` | eligible, still gated by every other gate |
+| `EXISTS_NO_OPEN` (200, 0 markets) | `TICKER_CONFIRMED_NO_OPEN` | no |
+| `NOT_FOUND` (404) | `NOT_FOUND_ON_EXCHANGE` | no |
+| `UNREACHABLE` / failed control | unchanged (`UNVERIFIED`) | no |
+
+A sport's headline status is the **weakest** status among its series, so a
+verified moneyline cannot launder an unverified total.

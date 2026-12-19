@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-19T00:03:31.673728Z",
+  "generated_at": "2026-12-19T00:08:40.554529Z",
   "surface": "projection (safe) \u2014 no bets published; paper fills only",
   "disclaimer": "Demo != production. No strategy is claimed profitable. UNVERIFIED series are never traded.",
   "nbaref_built_at": "2026-12-18T22:03:19+00:00",
@@ -15,7 +15,13 @@
     "KXNBASPREAD",
     "KXNBAPTS"
    ],
-   "status": "VERIFIED"
+   "status": "VERIFIED",
+   "series_status": {
+    "KXNBAGAME": "VERIFIED",
+    "KXNBATOTAL": "VERIFIED",
+    "KXNBASPREAD": "VERIFIED",
+    "KXNBAPTS": "VERIFIED"
+   }
   },
   {
    "sport": "NFL",
@@ -24,14 +30,24 @@
     "KXNFLTOTAL",
     "KXNFLSPREAD"
    ],
-   "status": "UNVERIFIED"
+   "status": "UNVERIFIED",
+   "series_status": {
+    "KXNFLGAME": "UNVERIFIED",
+    "KXNFLTOTAL": "UNVERIFIED",
+    "KXNFLSPREAD": "UNVERIFIED"
+   }
   },
   {
    "sport": "NCAAF men's",
    "series": [
-    "KXNCAAF"
+    "KXNCAAFGAME",
+    "KXNCAAFTOTAL"
    ],
-   "status": "UNVERIFIED"
+   "status": "UNVERIFIED",
+   "series_status": {
+    "KXNCAAFGAME": "UNVERIFIED",
+    "KXNCAAFTOTAL": "UNVERIFIED"
+   }
   },
   {
    "sport": "NCAAF women's",
@@ -41,16 +57,24 @@
   {
    "sport": "NCAAB men's",
    "series": [
-    "KXNCAAB"
+    "KXNCAABGAME",
+    "KXNCAABTOTAL"
    ],
-   "status": "UNVERIFIED"
+   "status": "UNVERIFIED",
+   "series_status": {
+    "KXNCAABGAME": "UNVERIFIED",
+    "KXNCAABTOTAL": "UNVERIFIED"
+   }
   },
   {
    "sport": "NCAAW women's",
    "series": [
-    "KXNCAAW"
+    "KXNCAAWGAME"
    ],
-   "status": "UNVERIFIED"
+   "status": "UNVERIFIED",
+   "series_status": {
+    "KXNCAAWGAME": "UNVERIFIED"
+   }
   }
  ],
  "series_registry": [
@@ -118,33 +142,79 @@
    "notes": "Ticker shape UNVERIFIED. Do not assume it exists."
   },
   {
-   "series": "KXNCAAF",
+   "series": "KXNFLGAME",
+   "sport": "NFL",
+   "kind": "moneyline",
+   "status": "UNVERIFIED",
+   "evidence": "Absent from committed dumps (data/kalshi/events.json, desk/data/markets.json); probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open",
+   "notes": "One market per team per game. Never traded until probe/snapshot shows open markets."
+  },
+  {
+   "series": "KXNFLTOTAL",
+   "sport": "NFL",
+   "kind": "total",
+   "status": "UNVERIFIED",
+   "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLTOTAL&status=open",
+   "notes": "Over/under strike ladder per game."
+  },
+  {
+   "series": "KXNFLSPREAD",
+   "sport": "NFL",
+   "kind": "spread",
+   "status": "UNVERIFIED",
+   "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLSPREAD&status=open",
+   "notes": "Handicap strike ladder per game."
+  },
+  {
+   "series": "KXNCAAFGAME",
    "sport": "NCAAF (men's college football)",
    "kind": "moneyline",
    "status": "UNVERIFIED",
-   "evidence": "data/kalshi/events.json contains only KXNCAAFCOACHLEAVE / KXNCAAFTFUT (coach/futures), no game markets",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAF&status=open",
-   "notes": "No game-market series confirmed. Women's NCAAF does not exist as a varsity sport; any 'women's college football' request is flagged UNVERIFIED in review."
+   "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=open",
+   "notes": "Ticker spelling itself was a hypothesis until the probe returned a status for it."
   },
   {
-   "series": "KXNCAAB",
+   "series": "KXNCAAFTOTAL",
+   "sport": "NCAAF (men's college football)",
+   "kind": "total",
+   "status": "UNVERIFIED",
+   "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFTOTAL&status=open",
+   "notes": "Over/under strike ladder per game."
+  },
+  {
+   "series": "KXNCAABGAME",
    "sport": "NCAAB (men's college basketball)",
    "kind": "moneyline",
    "status": "UNVERIFIED",
-   "evidence": "data/kalshi/events.json contains only KXNCAAMBCOACHLEAVE (coach), no game markets",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAB&status=open",
-   "notes": "No game-market series confirmed on Kalshi demo. Framework ready; live confirmation pending."
+   "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open",
+   "notes": "A 200 with zero open markets is recorded as EXISTS_NO_OPEN, never as verification."
   },
   {
-   "series": "KXNCAAW",
+   "series": "KXNCAABTOTAL",
+   "sport": "NCAAB (men's college basketball)",
+   "kind": "total",
+   "status": "UNVERIFIED",
+   "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABTOTAL&status=open",
+   "notes": "Over/under strike ladder per game."
+  },
+  {
+   "series": "KXNCAAWGAME",
    "sport": "NCAAW (women's college basketball)",
    "kind": "moneyline",
    "status": "UNVERIFIED",
-   "evidence": "data/kalshi/events.json contains only KXNCAAWBCONFSTREAK (streak futures), no game markets",
-   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAW&status=open",
-   "notes": "No game-market series confirmed on Kalshi demo. Framework ready; live confirmation pending."
+   "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+   "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWGAME&status=open",
+   "notes": "Women's college basketball; separate from NCAAW futures already in the demo dump."
   }
  ],
+ "multisport_capture": null,
  "time_price": {
   "tickers": 68,
   "points": 10863,

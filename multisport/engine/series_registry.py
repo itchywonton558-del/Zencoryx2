@@ -92,44 +92,98 @@ SERIES_REGISTRY = [
         "notes": "Ticker shape UNVERIFIED. Do not assume it exists.",
     },
     {
-        "series": "KXNCAAF",
+        "series": "KXNFLGAME",
+        "sport": "NFL",
+        "kind": "moneyline",
+        "status": "UNVERIFIED",
+        "evidence": "Absent from committed dumps (data/kalshi/events.json, desk/data/markets.json); probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open",
+        "notes": "One market per team per game. Never traded until probe/snapshot shows open markets.",
+    },
+    {
+        "series": "KXNFLTOTAL",
+        "sport": "NFL",
+        "kind": "total",
+        "status": "UNVERIFIED",
+        "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLTOTAL&status=open",
+        "notes": "Over/under strike ladder per game.",
+    },
+    {
+        "series": "KXNFLSPREAD",
+        "sport": "NFL",
+        "kind": "spread",
+        "status": "UNVERIFIED",
+        "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLSPREAD&status=open",
+        "notes": "Handicap strike ladder per game.",
+    },
+    {
+        "series": "KXNCAAFGAME",
         "sport": "NCAAF (men's college football)",
         "kind": "moneyline",
         "status": "UNVERIFIED",
-        "evidence": "data/kalshi/events.json contains only KXNCAAFCOACHLEAVE / KXNCAAFTFUT (coach/futures), no game markets",
-        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAF&status=open",
-        "notes": "No game-market series confirmed. Women's NCAAF does not exist as a varsity sport; any 'women's college football' request is flagged UNVERIFIED in review.",
+        "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=open",
+        "notes": "Ticker spelling itself was a hypothesis until the probe returned a status for it.",
     },
     {
-        "series": "KXNCAAB",
+        "series": "KXNCAAFTOTAL",
+        "sport": "NCAAF (men's college football)",
+        "kind": "total",
+        "status": "UNVERIFIED",
+        "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFTOTAL&status=open",
+        "notes": "Over/under strike ladder per game.",
+    },
+    {
+        "series": "KXNCAABGAME",
         "sport": "NCAAB (men's college basketball)",
         "kind": "moneyline",
         "status": "UNVERIFIED",
-        "evidence": "data/kalshi/events.json contains only KXNCAAMBCOACHLEAVE (coach), no game markets",
-        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAB&status=open",
-        "notes": "No game-market series confirmed on Kalshi demo. Framework ready; live confirmation pending.",
+        "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open",
+        "notes": "A 200 with zero open markets is recorded as EXISTS_NO_OPEN, never as verification.",
     },
     {
-        "series": "KXNCAAW",
+        "series": "KXNCAABTOTAL",
+        "sport": "NCAAB (men's college basketball)",
+        "kind": "total",
+        "status": "UNVERIFIED",
+        "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABTOTAL&status=open",
+        "notes": "Over/under strike ladder per game.",
+    },
+    {
+        "series": "KXNCAAWGAME",
         "sport": "NCAAW (women's college basketball)",
         "kind": "moneyline",
         "status": "UNVERIFIED",
-        "evidence": "data/kalshi/events.json contains only KXNCAAWBCONFSTREAK (streak futures), no game markets",
-        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAW&status=open",
-        "notes": "No game-market series confirmed on Kalshi demo. Framework ready; live confirmation pending.",
+        "evidence": "Absent from committed dumps; probed by engine/series_probe.py",
+        "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWGAME&status=open",
+        "notes": "Women's college basketball; separate from NCAAW futures already in the demo dump.",
     },
 ]
 
-# Sports the user asked for, mapped to registry status. Women's college
-# football is not a varsity NCAA sport — flagged, never silently dropped.
+
+# Sports the user asked for, mapped to the concrete series tickers under test.
+# Women's college football is not a varsity NCAA sport — flagged, never
+# silently dropped.
 REQUESTED_SPORTS = [
-    {"sport": "NBA", "series": ["KXNBAGAME", "KXNBATOTAL", "KXNBASPREAD", "KXNBAPTS"], "status": "VERIFIED"},
-    {"sport": "NFL", "series": ["KXNFLGAME", "KXNFLTOTAL", "KXNFLSPREAD"], "status": "UNVERIFIED"},
-    {"sport": "NCAAF men's", "series": ["KXNCAAF"], "status": "UNVERIFIED"},
+    {"sport": "NBA", "series": ["KXNBAGAME", "KXNBATOTAL", "KXNBASPREAD", "KXNBAPTS"]},
+    {"sport": "NFL", "series": ["KXNFLGAME", "KXNFLTOTAL", "KXNFLSPREAD"]},
+    {"sport": "NCAAF men's", "series": ["KXNCAAFGAME", "KXNCAAFTOTAL"]},
     {"sport": "NCAAF women's", "series": [], "status": "NOT_A_VARSITY_SPORT"},
-    {"sport": "NCAAB men's", "series": ["KXNCAAB"], "status": "UNVERIFIED"},
-    {"sport": "NCAAW women's", "series": ["KXNCAAW"], "status": "UNVERIFIED"},
+    {"sport": "NCAAB men's", "series": ["KXNCAABGAME", "KXNCAABTOTAL"]},
+    {"sport": "NCAAW women's", "series": ["KXNCAAWGAME"]},
 ]
+
+# Probe verdict -> registry status. Anything not listed keeps UNVERIFIED.
+VERDICT_STATUS = {
+    "EXISTS_OPEN": "VERIFIED",
+    "EXISTS_NO_OPEN": "TICKER_CONFIRMED_NO_OPEN",
+    "NOT_FOUND": "NOT_FOUND_ON_EXCHANGE",
+}
 
 
 def verified_series() -> list[str]:
@@ -138,3 +192,67 @@ def verified_series() -> list[str]:
 
 def registry_rows() -> list[dict]:
     return [dict(r) for r in SERIES_REGISTRY]
+
+
+def apply_probe(rows: list[dict], probe: dict | None) -> list[dict]:
+    """Overlay measured probe evidence onto registry rows (pure).
+
+    Rules:
+      * No probe, or a failed control, changes nothing — the registry stays at
+        its committed truth. A broken probe must never upgrade a series.
+      * EXISTS_OPEN -> VERIFIED, with the probe's retrieval time, market count
+        and the exact URL it asked as the evidence string.
+      * EXISTS_NO_OPEN / NOT_FOUND are recorded as their own statuses; they are
+        facts, but they are not permission to trade.
+    """
+    out = [dict(r) for r in rows]
+    if not probe or not probe.get("control_ok"):
+        return out
+    by_series = {}
+    control = probe.get("control") or {}
+    if control.get("series"):
+        by_series[control["series"]] = control
+    for row in probe.get("probes") or []:
+        if row.get("series"):
+            by_series[row["series"]] = row
+    stamp = probe.get("generated_at") or "time unknown"
+    for row in out:
+        hit = by_series.get(row["series"])
+        if not hit:
+            continue
+        verdict = hit.get("verdict")
+        status = VERDICT_STATUS.get(verdict)
+        if not status:
+            continue
+        n = hit.get("markets_returned")
+        row["status"] = status
+        row["evidence"] = (
+            f"series_probe.py {stamp}: HTTP {hit.get('http_status')}, "
+            f"{0 if n is None else n} open markets, verdict {verdict}"
+        )
+        row["source_url"] = hit.get("url") or row["source_url"]
+        row["probe_verdict"] = verdict
+        row["probe_at"] = stamp
+    return out
+
+
+def requested_sports(rows: list[dict]) -> list[dict]:
+    """Per requested sport: its series, and the *weakest* status among them.
+
+    The weakest-status rule is deliberate: a sport is only as verified as its
+    least-verified series, so a verified moneyline can never make an
+    unverified total market look tradeable.
+    """
+    by_series = {r["series"]: r for r in rows}
+    order = ["UNVERIFIED", "UNREACHABLE", "NOT_FOUND_ON_EXCHANGE",
+             "TICKER_CONFIRMED_NO_OPEN", "VERIFIED"]
+    out = []
+    for spec in REQUESTED_SPORTS:
+        series = spec["series"]
+        if not series:
+            out.append({"sport": spec["sport"], "series": [], "status": spec.get("status", "UNVERIFIED")})
+            continue
+        statuses = [by_series.get(s, {}).get("status", "UNVERIFIED") for s in series]
+        weakest = sorted(statuses, key=lambda s: order.index(s) if s in order else 0)[0]
+        out.append({"sport": spec["sport"], "series": series, "status": weakest, "series_status": dict(zip(series, statuses))})
+    return out
