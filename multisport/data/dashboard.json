@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-19T00:11:10.560146Z",
+  "generated_at": "2026-12-19T00:15:20.798167Z",
   "surface": "projection (safe) \u2014 no bets published; paper fills only",
   "disclaimer": "Demo != production. No strategy is claimed profitable. UNVERIFIED series are never traded.",
   "nbaref_built_at": "2026-12-18T22:03:19+00:00",
@@ -83,11 +83,11 @@
    "sport": "NBA",
    "kind": "moneyline",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 80 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 80 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=200",
    "notes": "Two markets per game (one per team). Settlement: official NBA final.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNBATOTAL",
@@ -121,136 +121,136 @@
    "sport": "NFL",
    "kind": "moneyline",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 70 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 70 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=200",
    "notes": "Do NOT trade until a fresh fetch returns open markets. Framework ready; live confirmation pending.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNFLTOTAL",
    "sport": "NFL",
    "kind": "total",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLTOTAL&status=open&limit=200",
    "notes": "Ticker shape UNVERIFIED. Do not assume it exists.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNFLSPREAD",
    "sport": "NFL",
    "kind": "spread",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLSPREAD&status=open&limit=200",
    "notes": "Ticker shape UNVERIFIED. Do not assume it exists.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNFLGAME",
    "sport": "NFL",
    "kind": "moneyline",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 70 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 70 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=200",
    "notes": "One market per team per game. Never traded until probe/snapshot shows open markets.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNFLTOTAL",
    "sport": "NFL",
    "kind": "total",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLTOTAL&status=open&limit=200",
    "notes": "Over/under strike ladder per game.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNFLSPREAD",
    "sport": "NFL",
    "kind": "spread",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLSPREAD&status=open&limit=200",
    "notes": "Handicap strike ladder per game.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNCAAFGAME",
    "sport": "NCAAF (men's college football)",
    "kind": "moneyline",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 74 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 74 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=open&limit=200",
    "notes": "Ticker spelling itself was a hypothesis until the probe returned a status for it.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNCAAFTOTAL",
    "sport": "NCAAF (men's college football)",
    "kind": "total",
    "status": "VERIFIED",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 200 open markets, verdict EXISTS_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFTOTAL&status=open&limit=200",
    "notes": "Over/under strike ladder per game.",
    "probe_verdict": "EXISTS_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNCAABGAME",
    "sport": "NCAAB (men's college basketball)",
    "kind": "moneyline",
    "status": "TICKER_CONFIRMED_NO_OPEN",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 0 open markets, verdict EXISTS_NO_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 0 open markets, verdict EXISTS_NO_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open&limit=200",
    "notes": "A 200 with zero open markets is recorded as EXISTS_NO_OPEN, never as verification.",
    "probe_verdict": "EXISTS_NO_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNCAABTOTAL",
    "sport": "NCAAB (men's college basketball)",
    "kind": "total",
    "status": "TICKER_CONFIRMED_NO_OPEN",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 0 open markets, verdict EXISTS_NO_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 0 open markets, verdict EXISTS_NO_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABTOTAL&status=open&limit=200",
    "notes": "Over/under strike ladder per game.",
    "probe_verdict": "EXISTS_NO_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   },
   {
    "series": "KXNCAAWGAME",
    "sport": "NCAAW (women's college basketball)",
    "kind": "moneyline",
    "status": "TICKER_CONFIRMED_NO_OPEN",
-   "evidence": "series_probe.py 2026-12-19T00:11:06.480044Z: HTTP 200, 0 open markets, verdict EXISTS_NO_OPEN",
+   "evidence": "series_probe.py 2026-12-19T00:14:26.691769Z: HTTP 200, 0 open markets, verdict EXISTS_NO_OPEN",
    "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWGAME&status=open&limit=200",
    "notes": "Women's college basketball; separate from NCAAW futures already in the demo dump.",
    "probe_verdict": "EXISTS_NO_OPEN",
-   "probe_at": "2026-12-19T00:11:06.480044Z"
+   "probe_at": "2026-12-19T00:14:26.691769Z"
   }
  ],
  "multisport_capture": {
-  "generated_at": "2026-12-19T00:11:10.322328Z",
+  "generated_at": "2026-12-19T00:15:20.480289Z",
   "lookback_hours": 24,
   "period_minutes": 1,
   "series": [
    {
     "series": "KXNBAGAME",
-    "retrieved_at": "2026-12-19T00:11:07.783922Z",
+    "retrieved_at": "2026-12-19T00:14:36.553200Z",
     "markets": 80,
-    "tickers": 8,
-    "points": 7953,
+    "tickers": 5,
+    "points": 6260,
     "sharp_moves": 0,
-    "autocorr_lag1": -0.484,
+    "autocorr_lag1": -0.4837,
     "status": "MEASURED",
     "sharp_moves_sample": [],
     "volatility_by_bucket": [
@@ -280,26 +280,26 @@
      },
      {
       "bucket_hours": 72,
-      "n": 7853,
-      "mean_abs": 0.00627,
-      "stdev": 0.00928
+      "n": 6169,
+      "mean_abs": 0.00647,
+      "stdev": 0.00959
      },
      {
       "bucket_hours": 168,
-      "n": 92,
-      "mean_abs": 0.0075,
-      "stdev": 0.01037
+      "n": 86,
+      "mean_abs": 0.00709,
+      "stdev": 0.00994
      }
     ]
    },
    {
     "series": "KXNCAAFGAME",
-    "retrieved_at": "2026-12-19T00:11:10.271569Z",
+    "retrieved_at": "2026-12-19T00:15:12.429683Z",
     "markets": 74,
-    "tickers": 2,
-    "points": 2495,
+    "tickers": 5,
+    "points": 7159,
     "sharp_moves": 0,
-    "autocorr_lag1": -0.4923,
+    "autocorr_lag1": -0.4842,
     "status": "MEASURED",
     "sharp_moves_sample": [],
     "volatility_by_bucket": [
@@ -329,15 +329,15 @@
      },
      {
       "bucket_hours": 72,
-      "n": 649,
-      "mean_abs": 0.00502,
-      "stdev": 0.0072
+      "n": 3244,
+      "mean_abs": 0.0056,
+      "stdev": 0.0079
      },
      {
       "bucket_hours": 168,
-      "n": 1844,
+      "n": 3910,
       "mean_abs": 0.0053,
-      "stdev": 0.0075
+      "stdev": 0.00756
      }
     ]
    },
@@ -345,19 +345,20 @@
     "series": "KXNCAAFTOTAL",
     "tickers": 0,
     "points": 0,
-    "markets": 0,
+    "markets": 200,
     "sharp_moves": 0,
-    "retrieved_at": "2026-12-19T00:11:10.321993Z",
-    "status": "NO_HISTORY"
+    "retrieved_at": "2026-12-19T00:15:20.478445Z",
+    "status": "NO_HISTORY",
+    "throttled_tickers": 0
    },
    {
     "series": "KXNFLGAME",
-    "retrieved_at": "2026-12-19T00:11:09.011745Z",
+    "retrieved_at": "2026-12-19T00:14:46.331433Z",
     "markets": 70,
-    "tickers": 6,
-    "points": 7863,
+    "tickers": 5,
+    "points": 6732,
     "sharp_moves": 0,
-    "autocorr_lag1": -0.5119,
+    "autocorr_lag1": -0.5123,
     "status": "MEASURED",
     "sharp_moves_sample": [],
     "volatility_by_bucket": [
@@ -387,26 +388,26 @@
      },
      {
       "bucket_hours": 72,
-      "n": 126,
-      "mean_abs": 0.00452,
-      "stdev": 0.00673
+      "n": 129,
+      "mean_abs": 0.00465,
+      "stdev": 0.00682
      },
      {
       "bucket_hours": 168,
-      "n": 7731,
-      "mean_abs": 0.00601,
-      "stdev": 0.00872
+      "n": 6598,
+      "mean_abs": 0.00617,
+      "stdev": 0.00896
      }
     ]
    },
    {
     "series": "KXNFLSPREAD",
-    "retrieved_at": "2026-12-19T00:11:09.564692Z",
+    "retrieved_at": "2026-12-19T00:15:02.305054Z",
     "markets": 200,
-    "tickers": 1,
-    "points": 4,
+    "tickers": 5,
+    "points": 20,
     "sharp_moves": 0,
-    "autocorr_lag1": null,
+    "autocorr_lag1": -0.3956,
     "status": "MEASURED",
     "sharp_moves_sample": [],
     "volatility_by_bucket": [
@@ -450,15 +451,55 @@
    },
    {
     "series": "KXNFLTOTAL",
-    "tickers": 0,
-    "points": 0,
-    "markets": 0,
+    "retrieved_at": "2026-12-19T00:14:54.433494Z",
+    "markets": 200,
+    "tickers": 5,
+    "points": 13,
     "sharp_moves": 0,
-    "retrieved_at": "2026-12-19T00:11:09.063916Z",
-    "status": "NO_HISTORY"
+    "autocorr_lag1": null,
+    "status": "MEASURED",
+    "sharp_moves_sample": [],
+    "volatility_by_bucket": [
+     {
+      "bucket_hours": 0.5,
+      "n": 0,
+      "mean_abs": null,
+      "stdev": null
+     },
+     {
+      "bucket_hours": 2,
+      "n": 0,
+      "mean_abs": null,
+      "stdev": null
+     },
+     {
+      "bucket_hours": 6,
+      "n": 0,
+      "mean_abs": null,
+      "stdev": null
+     },
+     {
+      "bucket_hours": 24,
+      "n": 0,
+      "mean_abs": null,
+      "stdev": null
+     },
+     {
+      "bucket_hours": 72,
+      "n": 0,
+      "mean_abs": null,
+      "stdev": null
+     },
+     {
+      "bucket_hours": 168,
+      "n": 0,
+      "mean_abs": null,
+      "stdev": null
+     }
+    ]
    }
   ],
-  "total_points": 18315,
+  "total_points": 20184,
   "source": "multisport/data/captures/*.json (public unauthenticated GET)"
  },
  "time_price": {
@@ -3553,7 +3594,7 @@
   "rho_pts_reb": 0.2526
  },
  "series_probe": {
-  "generated_at": "2026-12-19T00:11:06.480044Z",
+  "generated_at": "2026-12-19T00:14:26.691769Z",
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
   "control": {
    "error": null,
