@@ -660,11 +660,76 @@ def detect_sharp_moves(
     return sorted(dedup.values(), key=lambda m: -abs(_num(m["delta"]) or 0.0))
 
 
+def _scheduled_tips() -> Dict[Tuple[str, str, str], datetime]:
+    """Official schedule tip times keyed by ``(date_et, away, home)``.
+
+    Only rows that carry a ``datetime_utc`` and are not postponed are indexed;
+    anything else is simply absent so the cause stays fail-closed.
+    """
+    tips: Dict[Tuple[str, str, str], datetime] = {}
+    try:
+        rows = verified_data.schedule()
+    except verified_data.VerificationError:
+        return tips
+    for g in rows:
+        ts = g.get("datetime_utc")
+        postponed = str(g.get("postponed") or "").strip().upper() in {"Y", "YES", "TRUE", "1"}
+        if not ts or postponed:
+            continue
+        try:
+            tips[(g.get("date_et"), g.get("away"), g.get("home"))] = datetime.fromisoformat(
+                ts.replace("Z", "+00:00")
+            )
+        except ValueError:
+            continue
+    return tips
+
+
+def _final_observation_times() -> Dict[str, List[datetime]]:
+    """Timestamped observations of official finals from the sealed ledger, by game_id.
+
+    The ledger stores ``settled_at_utc`` — the moment a verified official final
+    entered the tamper-evident chain. That timestamp is the only moment we can
+    prove the final was public, so it is the only final-side artifact allowed to
+    explain a move window.
+    """
+    out: Dict[str, List[datetime]] = {}
+    if not LEDGER_PATH.exists():
+        return out
+    try:
+        payload = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return out
+    for entry in payload.get("entries", []):
+        settlement = entry.get("settlement") or {}
+        ts, gid = settlement.get("settled_at_utc"), settlement.get("game_id")
+        if not ts or not gid:
+            continue
+        try:
+            out.setdefault(str(gid), []).append(datetime.fromisoformat(str(ts).replace("Z", "+00:00")))
+        except ValueError:
+            continue
+    return out
+
+
 def annotate_moves(moves: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Attach a cause only when a timestamped official artifact falls inside the window."""
+    """Attach a cause only when a timestamped official artifact falls inside the window.
+
+    Fail-closed ordering: a same-day final with no timestamp inside the window
+    stays UNEXPLAINED. Allowed artifacts (each must be timestamped inside
+    [from_t - 300 s, to_t + 300 s]):
+
+    * a sealed-ledger observation of the verified official final
+      (``settlement.settled_at_utc``) → ``official final posted`` (box-score link);
+    * the official schedule's scheduled tip (``datetime_utc``) →
+      ``official tip-off (schedule)`` (official schedule link);
+    * an official injury-report retrieval/revision → ``official injury-report revision``.
+    """
     finals = verified_data.verified_finals()
     injury = verified_data.injury_report()
     inj_times = [t for t in (injury.get("retrieved_at"), injury.get("revision_at")) if t]
+    tips = _scheduled_tips()
+    observations = _final_observation_times()
     out = []
     for mv in moves:
         parsed = parse_event_ticker(mv["market_ticker"].rsplit("-", 1)[0])
@@ -678,25 +743,52 @@ def annotate_moves(moves: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         except ValueError:
             out.append({**mv, "cause": cause})
             continue
-        for f in finals:
-            if f["away"] != parsed["away"] or f["home"] != parsed["home"]:
-                continue
-            if f["date"] != parsed["date"]:
-                continue
-            cause = {
-                "label": "official final posted",
-                "url": f["source"],
-                "detail": f'{f["away"]} {f["away_score"]} - {f["home"]} {f["home_score"]} ({f["date"]}); '
-                "tip-off/finish can move a contract by more than a dime",
-            }
-            break
+        lo, hi = t0.timestamp() - 300, t1.timestamp() + 300
+
+        def _in_window(ts: datetime) -> bool:
+            return lo <= ts.timestamp() <= hi
+
+        # 1) timestamped observation of the verified official final
+        final = next(
+            (
+                f
+                for f in finals
+                if f["away"] == parsed["away"] and f["home"] == parsed["home"] and f["date"] == parsed["date"]
+            ),
+            None,
+        )
+        if final:
+            observed = next((ts for ts in observations.get(str(final["game_id"]), []) if _in_window(ts)), None)
+            if observed is not None:
+                cause = {
+                    "label": "official final posted",
+                    "url": final["source"],
+                    "detail": (
+                        f'{final["away"]} {final["away_score"]} - {final["home"]} {final["home_score"]} '
+                        f'({final["date"]}); verified final observed in the sealed ledger at '
+                        f"{observed.isoformat()}"
+                    ),
+                }
+        # 2) official scheduled tip inside the window (works for live games too)
+        if cause["url"] is None:
+            tip = tips.get((parsed["date"], parsed["away"], parsed["home"]))
+            if tip is not None and _in_window(tip):
+                cause = {
+                    "label": "official tip-off (schedule)",
+                    "url": verified_data.OFFICIAL_SOURCES["schedule"],
+                    "detail": (
+                        f"official scheduled tip {tip.isoformat()} falls inside the move window; "
+                        "tip-off routinely moves a contract by more than a dime"
+                    ),
+                }
+        # 3) official injury-report revision / retrieval
         if cause["url"] is None:
             for t in inj_times:
                 try:
                     ts = datetime.fromisoformat(t.replace("Z", "+00:00"))
                 except ValueError:
                     continue
-                if t0.timestamp() - 300 <= ts.timestamp() <= t1.timestamp() + 300:
+                if _in_window(ts):
                     cause = {
                         "label": "official injury-report revision",
                         "url": injury.get("pdf_url") or injury.get("index_url"),

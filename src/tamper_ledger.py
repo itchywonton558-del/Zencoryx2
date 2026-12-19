@@ -240,14 +240,14 @@ class TamperEvidentLedger:
         entry = next((e for e in self.entries if e["seq"] == seq), None)
         if not entry:
             raise ValueError(f"no ledger entry {seq}")
+        settled_at = final.get("settled_at_utc") or datetime.now(timezone.utc).isoformat()
         stamp = canonical_hash(
             {
                 "record_hash": entry["record_hash"],
                 "game_id": verified["game_id"],
                 "away_score": verified["away_score"],
                 "home_score": verified["home_score"],
-                "settled_at_utc": final.get("settled_at_utc")
-                or datetime.now(timezone.utc).isoformat(),
+                "settled_at_utc": settled_at,
                 "source": verified["source"],
             }
         )
@@ -260,6 +260,8 @@ class TamperEvidentLedger:
             "away_periods": verified["away_periods"],
             "home_periods": verified["home_periods"],
             "source": verified["source"],
+            # stored so the settlement stamp above can be recomputed and audited
+            "settled_at_utc": settled_at,
             "settlement_stamp_sha256": stamp,
         }
         return entry["settlement"]
