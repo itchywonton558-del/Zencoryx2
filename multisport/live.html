@@ -30,6 +30,12 @@
     <div class="scroll"><table id="jumps-table"><thead><tr><th>Contract</th><th>Time (UTC)</th><th>From → To</th><th>Δ</th><th>Cause</th></tr></thead><tbody></tbody></table></div>
   </section>
   <section>
+    <h2>Series discovery on the demo API (public probe)</h2>
+    <p class="small" id="probe-note">Probe file not loaded yet.</p>
+    <p class="small">The control row is <span class="mono">KXNBAGAME</span>: if the control is not <b>EXISTS_OPEN</b>, the whole probe run is untrustworthy and every verdict below proves nothing. <b>UNVERIFIED</b> in the registry is only upgraded when a probe or a committed snapshot actually returns live markets — a 200 with zero markets is <em>not</em> verification.</p>
+    <div class="scroll"><table id="probe-table"><thead><tr><th>Series</th><th>Sport</th><th>Kind</th><th>HTTP</th><th>Markets</th><th>Verdict</th><th>Detail</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section>
     <h2>Time-price relationships (measured)</h2>
     <div class="grid2">
       <div><h3>Volatility by time-to-close</h3><div class="scroll"><table id="vol-table"><thead><tr><th>Bucket</th><th>n</th><th>Mean |Δ|</th><th>Stdev</th></tr></thead><tbody></tbody></table></div></div>

@@ -31,6 +31,46 @@
     }
   }
 
+  function verdictBadge(v) {
+    if (v === "EXISTS_OPEN") return '<span class="badge badge-ok">EXISTS_OPEN</span>';
+    if (v === "EXISTS_NO_OPEN") return '<span class="badge badge-info">EXISTS_NO_OPEN</span>';
+    if (v === "NOT_FOUND") return '<span class="badge badge-warn">NOT_FOUND</span>';
+    if (v === "UNREACHABLE") return '<span class="badge badge-bad">UNREACHABLE</span>';
+    return '<span class="badge badge-bad">' + esc(v) + "</span>";
+  }
+
+  function renderProbe() {
+    var t = el("probe-table");
+    if (!t) return;
+    var p = DATA.series_probe;
+    var note = el("probe-note");
+    if (!p) {
+      if (note) {
+        note.textContent =
+          "No probe file committed yet. The scheduled workflow runs multisport/engine/series_probe.py on a networked runner and commits data/series_probe.json; until then every non-NBA series stays UNVERIFIED.";
+      }
+      return;
+    }
+    var h = "";
+    var rows = p.probes || [];
+    if (p.control) rows = [p.control].concat(rows);
+    rows.forEach(function (r) {
+      var isCtrl = p.control && r.series === p.control.series;
+      var count = r.markets_returned == null ? "—" : r.markets_returned;
+      h += "<tr" + (isCtrl ? " class='control-row'" : "") + "><td class='mono'>" + esc(r.series) +
+        "</td><td>" + esc(r.sport) + "</td><td>" + esc(r.kind) + "</td><td class='mono'>" +
+        (r.http_status == null ? "—" : r.http_status) + "</td><td>" + count + "</td><td>" +
+        verdictBadge(r.verdict) + "</td><td class='small'>" + esc(isCtrl ? "control" : (r.error || (r.sample_tickers || []).join(", ") || "—")) +
+        "</td><td><a href='" + esc(r.url) + "' target='_blank' rel='noopener'>API ↗</a></td></tr>";
+    });
+    t.querySelector("tbody").innerHTML = h;
+    if (note) {
+      note.textContent =
+        "Probe " + (p.generated_at || "time unknown") + " · control_ok=" + (p.control_ok ? "true" : "false") +
+        " · public unauthenticated GET, zero orders. A verdict describes one HTTP response only.";
+    }
+  }
+
   function renderTimePrice() {
     var tp = DATA.time_price;
     var c = el("stat-cards");
@@ -145,7 +185,7 @@
 
   fetch("data/dashboard.json")
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (d) { DATA = d; renderMeta(); renderRegistry(); renderTimePrice(); renderProps(); renderHypotheses(); })
+    .then(function (d) { DATA = d; renderMeta(); renderRegistry(); renderProbe(); renderTimePrice(); renderProps(); renderHypotheses(); })
     .catch(function (e) {
       var b = el("load-error");
       if (b) { b.hidden = false; b.querySelector("span").textContent = String(e); }

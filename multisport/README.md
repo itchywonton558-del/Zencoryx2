@@ -40,7 +40,8 @@ nothing is traded there. See [Flagged for review](review.html).
 
 ```bash
 cd multisport
-python3 -m unittest discover -s tests -v   # 21 offline tests
+python3 -m unittest discover -s tests -v   # 26 offline tests
+python3 engine/series_probe.py --dry-run   # public series probe, prints only
 python3 engine/build.py                    # rebuild data/dashboard.json
 python3 -m http.server 8000                # http://localhost:8000/
 ```
@@ -51,6 +52,11 @@ python3 -m http.server 8000                # http://localhost:8000/
   `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` secrets. Reports only whether
   authentication succeeded. Places no orders. Never prints secrets.
 - `.github/workflows/multisport.yml` — scheduled rebuild + tests + commit.
+  The `refresh` job first runs `engine/series_probe.py` (public, unauthenticated
+  `GET /markets?series_ticker=<t>&status=open`, control = `KXNBAGAME`) and
+  commits `data/series_probe.json`. A probe verdict is a statement about one
+  HTTP response — `EXISTS_NO_OPEN` (200, zero markets) and `NOT_FOUND` (404)
+  are recorded as such and never count as verification.
 
 ## Sources
 
