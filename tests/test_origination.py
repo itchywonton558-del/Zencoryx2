@@ -160,6 +160,62 @@ def test_move_cause_is_unexplained_without_official_artifact():
     assert moves[0]["cause"]["url"] is None
 
 
+def test_move_cause_final_posted_only_with_timestamped_ledger_observation(tmp_path, monkeypatch):
+    """A same-day final alone never explains a move; a ledger observation inside the window does."""
+    ledger_path = tmp_path / "ledger.json"
+    ledger_path.write_text(
+        json.dumps(
+            {
+                "entries": [
+                    {
+                        "seq": 1,
+                        "settlement": {
+                            "game_id": "0022600368",
+                            "away": "WAS",
+                            "home": "BOS",
+                            "settled_at_utc": "2026-12-17T03:05:00+00:00",
+                        },
+                    }
+                ]
+            }
+        )
+    )
+    monkeypatch.setattr(engine, "LEDGER_PATH", ledger_path)
+    moves = engine.annotate_moves(
+        [{"market_ticker": "KXNBAGAME-26DEC16WASBOS-WAS", "from_t": "2026-12-17T03:00:00+00:00",
+          "to_t": "2026-12-17T03:10:00+00:00", "from_price": 0.2, "to_price": 0.45, "delta": 0.25,
+          "direction": "up", "window_minutes": 60}]
+    )
+    cause = moves[0]["cause"]
+    assert cause["label"] == "official final posted"
+    assert cause["url"] == "https://www.nba.com/game/0022600368/box-score"
+    assert "03:05:00" in cause["detail"]
+    # same final, window nowhere near the observation → still UNEXPLAINED
+    far = engine.annotate_moves(
+        [{"market_ticker": "KXNBAGAME-26DEC16WASBOS-WAS", "from_t": "2026-12-16T10:00:00+00:00",
+          "to_t": "2026-12-16T10:05:00+00:00", "from_price": 0.1, "to_price": 0.3, "delta": 0.2,
+          "direction": "up", "window_minutes": 60}]
+    )
+    assert far[0]["cause"]["label"] == "UNEXPLAINED"
+
+
+def test_move_cause_tip_off_inside_official_schedule_window():
+    """The official scheduled tip timestamped inside the window is an allowed cause."""
+    tips = engine._scheduled_tips()
+    tip = tips.get(("2026-12-16", "WAS", "BOS"))
+    assert tip is not None, "official schedule must carry the WAS@BOS tip"
+    moves = engine.annotate_moves(
+        [{"market_ticker": "KXNBAGAME-26DEC16WASBOS-WAS",
+          "from_t": "2026-12-16T23:55:00+00:00",
+          "to_t": "2026-12-17T00:05:00+00:00", "from_price": 0.4, "to_price": 0.55, "delta": 0.15,
+          "direction": "up", "window_minutes": 60}]
+    )
+    cause = moves[0]["cause"]
+    assert cause["label"] == "official tip-off (schedule)"
+    assert cause["url"] == "https://www.nba.com/schedule"
+    assert tip.isoformat() in cause["detail"]
+
+
 def test_portfolio_is_flat_without_settlements():
     port = engine.build_portfolio(TamperEvidentLedger())
     assert port["trades_count"] == 0

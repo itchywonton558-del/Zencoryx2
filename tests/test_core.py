@@ -250,30 +250,43 @@ def test_paper_portfolio_buy_and_settle(tmp_path):
 # ------------------------------------------------------------ backtest
 def test_backtest_full_report():
     from zencoryx.backtest.engine import run_backtest
-    out = run_backtest()
-    assert out["mode"] == "simulated"
-    assert out["n_events_evaluated"] >= 100
-    ids = set(out["strategies"])
-    assert ids == {"value_side", "fade_heavy_favorite", "disagreement_scout",
-                   "rho_aware_parlay", "injury_rotation_prop"}
-    for rep in out["strategies"].values():
-        assert rep["gates"], "every strategy must run all gates"
-        assert rep["critique"], "every strategy must be critiqued"
-        assert rep["prereg_sha256"]
-    # the flagship strategy must demonstrate a full pass end-to-end
-    assert out["strategies"]["value_side"]["passed"] is True
-    # strategies without enough evidence must NOT pass
-    assert out["strategies"]["injury_rotation_prop"]["passed"] is False
-    # simulated disclaimer always present
-    assert "SIMULATED" in out["disclaimer"]
+    p = ROOT / "data" / "runs" / "backtests" / "latest.json"
+    backup = p.read_bytes() if p.is_file() else None
+    try:
+        out = run_backtest()
+        assert out["mode"] == "simulated"
+        assert out["n_events_evaluated"] >= 100
+        ids = set(out["strategies"])
+        assert ids == {"value_side", "fade_heavy_favorite", "disagreement_scout",
+                       "rho_aware_parlay", "injury_rotation_prop"}
+        for rep in out["strategies"].values():
+            assert rep["gates"], "every strategy must run all gates"
+            assert rep["critique"], "every strategy must be critiqued"
+            assert rep["prereg_sha256"]
+        # the flagship strategy must demonstrate a full pass end-to-end
+        assert out["strategies"]["value_side"]["passed"] is True
+        # strategies without enough evidence must NOT pass
+        assert out["strategies"]["injury_rotation_prop"]["passed"] is False
+        # simulated disclaimer always present
+        assert "SIMULATED" in out["disclaimer"]
+    finally:
+        # keep the working tree byte-identical to the commit
+        if backup is not None:
+            p.write_bytes(backup)
 
 
 def test_backtest_report_written_and_json_serializable():
     from zencoryx.backtest.engine import run_backtest
-    out = run_backtest()
     p = ROOT / "data" / "runs" / "backtests" / "latest.json"
-    assert p.exists()
-    json.loads(p.read_text())  # must be valid JSON
+    backup = p.read_bytes() if p.is_file() else None
+    try:
+        run_backtest()
+        assert p.exists()
+        json.loads(p.read_text())  # must be valid JSON
+    finally:
+        # keep the working tree byte-identical to the commit
+        if backup is not None:
+            p.write_bytes(backup)
 
 
 # ------------------------------------------------------- market matching

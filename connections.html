@@ -27,7 +27,7 @@
 
   <main>
     <section class="pagehead">
-      <p class="eyebrow">INTEGRATION SUITE · MEASURED 2026-12-16 16:00Z · LIMITATIONS LOG</p>
+      <p class="eyebrow">INTEGRATION SUITE · MEASURED 2026-12-19 00:30Z · LIMITATIONS LOG</p>
       <h1>Connected Tools &amp; Platform Limitations</h1>
       <p>
         Every row below was measured in this session, not assumed. Where a tool cannot do something, the limitation is
@@ -70,59 +70,67 @@
           </tr>
           <tr>
             <td><strong>Vercel</strong></td>
-            <td><span class="tag">ENABLED</span> <span class="small">connector <code>vercel</code> returned <code>enabled</code>; project inventory read this session</span></td>
-            <td>Project read, env-var management and deployment creation are available to the connector. Three projects exist: <code>zencoryx2-demo-relay</code> (root <code>vercel/</code>, production branch <code>main</code>), <code>zencoryx1-kalshi-relay</code> (sister repo), <code>zencoryx-demo-exec</code>.</td>
-            <td><code>zencoryx2-demo-relay</code> has <strong>no successful production deployment</strong>: the latest production builds of <code>main</code> report <code>readyState: ERROR</code> (they predate the <code>vercel.json</code> schema fix in PR #65). Preview deployments from the fix branch are <code>READY</code> (e.g. <code>dpl_F58ySF5u…</code>, <code>dpl_8c1uFmWz…</code>, observed via the connector), so the schema fix builds; a fresh production deployment awaits the next push to <code>main</code>. Its env carries <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code> (sensitive) and <code>ENABLE_DEMO_TRADES=0</code>, so the signing key is <em>not</em> in git — but the relay cannot be called until it builds. The sandbox cannot reach <code>*.vercel.app</code> to test it either way.</td>
-            <td>Either redeploy <code>vercel/</code> after fixing the build, or retire the relay and use Actions secrets for signing. Do not put the private key back in git.</td>
+            <td><span class="tag">ENABLED · VALIDATED</span> <span class="small"><code>validate_credential</code> → success (measured 2026-12-19); project inventory read via <code>list_projects</code></span></td>
+            <td>Project read, env-var management and deployment creation are available. <code>zencoryx2-demo-relay</code> (project <code>prj_rlndvto…</code>) is <strong>linked to this repository</strong> (<code>itchywonton558-del/Zencoryx2</code>, production branch <code>main</code>, link created 2026-12-14). Production deployment from <code>main</code> commit <code>e9a1e6e</code> is <code>READY</code>/<code>PROMOTED</code> with aliases <code>zencoryx2-demo-relay.vercel.app</code>; branch previews from <code>arena/*</code> sessions are also <code>READY</code>. Env carries <code>KALSHI_KEY_ID</code>, <code>KALSHI_PRIVATE_KEY</code>, <code>DEMO_RELAY_TOKEN</code> (sensitive, values not readable) plus <code>KALSHI_BASE_URL</code> and <code>ENABLE_DEMO_TRADES=1</code>.</td>
+            <td>The earlier "project mis-linked to the sister repo / no successful production build" defect (F-14) is <strong>stale as of 2026-12-19</strong>: the link and a promoted production build are measured. What remains unverified: whether the repo's external <em>Vercel status check</em> now passes on PRs (hobby-plan <code>upgradeToPro=build-rate-limit</code> was the last observed failure) — re-check on the next PR. The sandbox cannot reach <code>*.vercel.app</code> to call the relay directly.</td>
+            <td>Re-verify the Vercel check on the next PR; if it still fails, remove or reconfigure the check under the repo's branch protection. Do not put the private key back in git.</td>
             <td><a href="https://vercel.com/docs/deployments/troubleshoot-a-build">Vercel build troubleshooting</a></td>
           </tr>
           <tr>
             <td><strong>Kalshi demo API</strong></td>
-            <td><span class="tag">PUBLIC: LIVE</span> <span class="tag warn">AUTHENTICATED: 401</span> <span class="small">public: run 49839182548 quoted 58/58 mapped markets and order books; authenticated: recorded in <code>data/paper/equity.json</code></span></td>
-            <td>Public endpoints (events, markets, order books, trade prints, candlesticks) drive the live board, the jump detector and the shadow-trading loop. That loop produced the <strong>first two real simulated fills</strong> on 2026-12-16T15:56:42Z (<code>KXNBAGAME-26DEC16MILHOU</code>).</td>
-            <td>Authenticated calls (balance, orders, positions, fills) return <code>HTTP 401 token_authentication_failure</code> because the demo private key was removed from <code>config/kalshi_demo_credentials.env</code> (its value is now empty). Balance therefore reads <em>unknown</em>, not zero, and no order has ever been sent to the exchange. A separate execution path — this repository's <code>demo-trading</code> workflow (<code>tools/demo_trader.py</code>) — now exercises the SIGNED order route end-to-end: authenticated probe, order-route self-test (v2 <code>/portfolio/events/orders</code> with legacy fallback, evidence in <code>data/demo/route.json</code>), frozen-signal orders, and fill reconciliation; the credential for that workflow is supplied per-run as a masked <code>workflow_dispatch</code> input because the secrets API is 403 (see INT-LOG-04). First live self-test run recorded in <code>data/demo/self_test.json</code>.</td>
-            <td>Rotate the demo key in the Kalshi demo UI and store the new one as Actions secrets (see GitHub row). Until then paper trading stays public-data-only, which is what the shadow ledger is designed for.</td>
+            <td><span class="tag">PUBLIC: LIVE</span> <span class="tag">AUTHENTICATED: VERIFIED</span> <span class="small">auth re-verified via committed artifacts: <code>data/demo/auth_probe.json</code> → <code>auth_ok=true</code> (2026-12-17T07:35:05Z); <code>data/kalshi/balance.json</code> → 4983.0122¢ (2026-12-18T23:06:26Z); both demo bases HTTP 200 (2026-12-18T23:04:46Z)</span></td>
+            <td>Public endpoints (events, markets, order books, trade prints, candlesticks) drive the live board, the jump detector and the shadow-trading loop. Authenticated <code>GET /portfolio/balance</code> succeeds from Actions runners (secrets <code>KALSHI_API_KEY_ID</code>/<code>KALSHI_PRIVATE_KEY</code> path; mission pipeline uses <code>KALSHI_DEMO_KEY_ID</code>). Demo trading is live end-to-end: <code>data/demo/performance.json</code> records <strong>28 settled demo positions</strong> (net −2515¢ — no profitability claim permitted, see Flagged). The read-only verdict-only check workflow <code>kalshi-auth-check.yml</code> was added 2026-12-19 (single <code>GET /portfolio/balance</code>, no orders, no secret values printed).</td>
+            <td>Secret <em>values</em> are never readable from the sandbox (<code>gh secret list</code> → HTTP 403), so the check reports success/failure and env-var <em>names</em> only. Legacy quirks remain: old order route → 410, tape 404s, fees unverified (§3 of <code>docs/LIMITATIONS.md</code>). The tracked file <code>config/kalshi_demo_credentials.env</code> (F-01) must stay unread.</td>
+            <td>Rotate the exposed demo key (F-01), store the replacement only as Actions secrets, delete the tracked file. No other action needed for read-only auth.</td>
             <td><a href="https://docs.kalshi.com/getting_started/api_keys">Kalshi API keys</a> · <a href="https://docs.kalshi.com/trading/fees">fees</a> · <a href="https://github.com/itchywonton558-del/Zencoryx2/blob/main/.github/workflows/demo-trading.yml">demo-trading workflow ↗</a></td>
           </tr>
           <tr>
             <td><strong>Supabase</strong></td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Nothing. State verified this session: <code>list_connector_tools("supabase")</code> → <code>disconnected</code>.</td>
-            <td>No Postgres, no auth, no row-level storage. All relational data lives in version-controlled JSON under <code>data/</code>.</td>
-            <td>Connect Supabase in Arena conversation settings, then grant the project ref and keys.</td>
+            <td><span class="tag">ENABLED · VALIDATED</span> <span class="small"><code>list_connector_tools</code> → <code>enabled</code>; <code>validate_credential</code> → success (both measured 2026-12-19)</span></td>
+            <td>Live database: project <code>zencoryx-kalshi-demo</code> (ref <code>feaxzaenefobyfiuyyur</code>, region us-east-1) reports <code>ACTIVE_HEALTHY</code> on Postgres 17, and an <code>information_schema</code> query returned <strong>62 public tables</strong> — including <code>kalshi_markets</code>, <code>price_ticks</code>, <code>kalshi_portfolio_snapshots</code>, <code>trades</code>, <code>strategies</code>, <code>live_ticks</code>, and session-scoped tables. SQL read/write is available through the connector.</td>
+            <td>Committed JSON under <code>data/</code> remains the site's source of truth (Pages cannot query Postgres); the DB is fed by session pipelines, not by <code>pages.yml</code>. Table ownership is per-session — do not drop or alter tables you did not create. No pooled connection string is stored in the repo (by design).</td>
+            <td>Decide which tables become the canonical mirror of <code>data/</code> and add a scheduled sync job; keep the JSON ↔ DB reconciliation diff published.</td>
             <td><a href="https://supabase.com/docs">Supabase docs</a></td>
           </tr>
           <tr>
             <td><strong>Linear</strong></td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Nothing. Verified this session: <code>disconnected</code>.</td>
-            <td>No issue sync. The task board is <a href="COORDINATION.md">COORDINATION.md</a> in the repo, which is append-only and reviewable in git.</td>
-            <td>Connect Linear, then map COORDINATION.md tasks to a Linear team/project.</td>
+            <td><span class="tag">ENABLED · VALIDATED</span> <span class="small"><code>validate_credential</code> → success, authenticated as <em>Colby M.</em> (measured 2026-12-19)</span></td>
+            <td>Full issue/project/document API: create issues, comment, status updates, milestones. Available for mirroring the task board.</td>
+            <td>The task board of record stays <a href="COORDINATION.md">COORDINATION.md</a> (append-only, reviewable in git); a Linear mirror would be a second source of truth that must be kept in sync.</td>
+            <td>If mirroring, pick one direction (repo → Linear) and one owner session so the two boards never diverge silently.</td>
             <td><a href="https://linear.app/docs">Linear docs</a></td>
           </tr>
           <tr>
             <td><strong>Notion</strong></td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Nothing. Verified this session: <code>disconnected</code>.</td>
-            <td>No wiki sync. Research notes are Markdown/HTML in the repo (<code>research/</code>, <code>docs/</code>, site pages).</td>
-            <td>Connect Notion and share the target database with the integration.</td>
+            <td><span class="tag">ENABLED · VALIDATED</span> <span class="small"><code>validate_credential</code> → success (measured 2026-12-19)</span></td>
+            <td>Page/block/database read-write: research specs, executive summary and review notes can be published as Notion pages.</td>
+            <td>No wiki sync exists yet; research notes remain Markdown/HTML in the repo (<code>research/</code>, <code>docs/</code>, site pages). The integration only sees pages shared with it.</td>
+            <td>Share the target parent page with the integration before any publish job is written.</td>
             <td><a href="https://developers.notion.com/">Notion API docs</a></td>
           </tr>
           <tr>
             <td><strong>Google Docs</strong></td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Nothing. Verified this session: <code>disconnected</code>.</td>
-            <td>No document export/import. Executive summary lives at <a href="index.html">Overview</a> and <code>docs/EXECUTIVE_SUMMARY.md</code>.</td>
-            <td>Connect Google Docs with a service account that can write to the target Drive folder.</td>
+            <td><span class="tag">ENABLED · VALIDATED</span> <span class="small"><code>validate_credential</code> → success (measured 2026-12-19)</span></td>
+            <td>Create/edit documents, tables, styles — usable for exporting the executive summary and limitation logs as shareable Docs.</td>
+            <td>No document export/import runs yet; the executive summary lives at <a href="index.html">Overview</a> and <code>docs/EXECUTIVE_SUMMARY.md</code>.</td>
+            <td>Choose the Drive folder that receives exports, then add an export step to the refresh workflow.</td>
             <td><a href="https://developers.google.com/docs/api">Google Docs API</a></td>
           </tr>
           <tr>
             <td><strong>Google Sheets</strong></td>
-            <td><span class="tag warn">DISCONNECTED</span></td>
-            <td>Nothing. Verified this session: <code>disconnected</code>.</td>
-            <td>No spreadsheet read/write. Tabular output is the HTML tables plus CSV/JSON in the repo; anyone can export the tables from the pages.</td>
-            <td>Connect Google Sheets, then choose the workbook that should mirror <code>data/</code>.</td>
+            <td><span class="tag">ENABLED · VALIDATED</span> <span class="small"><code>validate_credential</code> → success (measured 2026-12-19)</span></td>
+            <td>Read/write ranges, charts, filters — usable for mirroring pick tables, performance ledgers and the slate as a live sheet.</td>
+            <td>No spreadsheet read/write runs yet; tabular output is the HTML tables plus CSV/JSON in the repo.</td>
+            <td>Pick one workbook as the mirror target and add it to the refresh job; keep the repo tables canonical until a reconciliation check exists.</td>
             <td><a href="https://developers.google.com/sheets/api">Google Sheets API</a></td>
+          </tr>
+          <tr>
+            <td><strong>Google Drive / Slides</strong></td>
+            <td><span class="tag">ENABLED · VALIDATED</span> <span class="small"><code>validate_credential</code> → success for both (measured 2026-12-19)</span></td>
+            <td>Drive backs every Google export destination (Docs/Sheets live there); Slides can render review decks from the same tables.</td>
+            <td>Not yet wired to any export job; no folder has been designated as the publication target.</td>
+            <td>Designate a Drive folder for exports before enabling any publish step.</td>
+            <td><a href="https://developers.google.com/drive">Google Drive API</a></td>
           </tr>
         </tbody>
       </table>
@@ -153,7 +161,7 @@
         stay green with no network at all. NBA official feeds (<code>cdn.nba.com</code>, <code>stats.nba.com</code>) are
         additionally blocked from runner egress and fail closed through freshness gates rather than guessing values.
       </p>
-      <p style="margin-top:12px;" class="eyebrow">LAST VERIFIED: 2026-12-16 (session arena/db025dd8-zencoryx2) — see INT-LOG-04 for the re-tested secrets-API failures.</p>
+      <p style="margin-top:12px;" class="eyebrow">LAST VERIFIED: 2026-12-19 (session arena/bfdad559-zencoryx2) — all eight connectors returned <code>enabled</code> + <code>validate_credential</code> success; see INT-LOG-05. Prior pass: 2026-12-16 (session arena/db025dd8-zencoryx2), INT-LOG-04.</p>
     </section>
 
     <h2 style="margin-top:24px;">Limitations log (for manual review)</h2>
@@ -178,6 +186,14 @@
             <td><code>gh secret list</code> → <code>HTTP 403 Resource not accessible by integration</code></td>
             <td>Public-endpoint pipelines only; the shadow ledger never needs a key</td>
             <td>Operator adds the two secrets <a class="src-link" href="https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">Ref ↗</a></td>
+          </tr>
+          <tr>
+            <td><code>INT-LOG-05</code></td>
+            <td>2026-12-19</td>
+            <td>Connector states in this register were stale: the 2026-12-16 pass recorded Supabase/Linear/Notion/Google Docs/Google Sheets as <em>disconnected</em>, and F-14 recorded the Vercel project as mis-linked with no production build</td>
+            <td>Re-measured by session arena/bfdad559: <code>list_connector_tools</code> → <code>enabled</code> for all eight (notion, linear, supabase, vercel, google_docs, google_sheets, google_drive, google_slides) and <code>validate_credential</code> → success for all eight; Supabase <code>list_projects</code> → <code>zencoryx-kalshi-demo</code> <code>ACTIVE_HEALTHY</code> with 62 public tables (information_schema query) <a class="src-link" href="https://supabase.com/docs" target="_blank" rel="noopener">Supabase ↗</a>; Vercel <code>list_projects</code> → <code>zencoryx2-demo-relay</code> linked to <code>itchywonton558-del/Zencoryx2</code> @ <code>main</code>, production deployment <code>READY/PROMOTED</code> from <code>e9a1e6e</code> <a class="src-link" href="https://vercel.com/docs/deployments" target="_blank" rel="noopener">Vercel ↗</a></td>
+            <td>Register rows updated in-place (this page) and in <code>docs/LIMITATIONS.md</code> §1; JSON/HTML repo remains the site's source of truth</td>
+            <td>Re-verify the external Vercel status check on the next PR; decide canonical Supabase mirror tables; secrets API 403 (INT-01) still open</td>
           </tr>
           <tr>
             <td><code>INT-LOG-04</code></td>

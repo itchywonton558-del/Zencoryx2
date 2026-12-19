@@ -181,7 +181,7 @@ class BuildOfflineTests(unittest.TestCase):
                       if (relay_dir / "history").is_dir() else []):
                 if p not in hist_before:
                     p.unlink(missing_ok=True)
-            if "index.json" not in backups:
+            if (relay_dir / "index.json") not in backups:
                 (relay_dir / "index.json").unlink(missing_ok=True)
 
     def test_jump_threshold_is_site_convention(self):

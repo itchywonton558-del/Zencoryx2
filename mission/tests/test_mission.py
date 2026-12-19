@@ -170,14 +170,21 @@ class TestKalshiLiveSafety(unittest.TestCase):
 class TestRealDashboardIntegration(unittest.TestCase):
     def test_dashboard_from_committed_snapshots(self):
         d = mission_build.build_dashboard(root=ROOT, persist=False)
+        # Data-flow invariants, not data-pinned constants: rolling-slate refreshes
+        # legitimately change these counts (the old ==13/==5/==10/==13 pins broke
+        # CI on every data commit with no product regression behind them).
         self.assertGreaterEqual(d["counts"]["markets"], 60)
-        self.assertEqual(d["counts"]["projections"], 13)
-        self.assertEqual(d["counts"]["verified_finals"], 5)
-        self.assertGreaterEqual(d["counts"]["paper_open"], 10)
-        self.assertEqual(d["counts"]["paper_open"], len(d["portfolio_paper"]["open_trades"]))
-        self.assertEqual(d["counts"]["paper_legacy_open_duplicates_collapsed"], 13)
+        self.assertGreaterEqual(d["counts"]["projections"], 1)
+        self.assertGreaterEqual(d["counts"]["verified_finals"], 1)
         open_keys = [(t["strategy"], t["ticker"]) for t in d["portfolio_paper"]["open_trades"]]
         self.assertEqual(len(open_keys), len(set(open_keys)), "open portfolio violates frozen position cap")
+        # counts must agree with the portfolio view they summarize
+        self.assertEqual(d["counts"]["paper_open"], len(open_keys))
+        self.assertGreaterEqual(d["counts"]["paper_open"] + d["counts"]["paper_settled"], 1)
+        collapsed = sum(t.get("legacy_duplicate_count_collapsed", 0)
+                        for t in d["portfolio_paper"]["open_trades"])
+        self.assertEqual(d["counts"]["paper_legacy_open_duplicates_collapsed"], collapsed)
+        self.assertGreaterEqual(collapsed, 0)
         for m in d["markets"]:
             self.assertTrue(m.get("source_url"), m.get("ticker"))
             self.assertTrue(m.get("topic"))

@@ -1,90 +1,52 @@
-name: Kalshi Demo Read-Only Auth Check
+name: kalshi-auth-check
+
+# Read-only Kalshi DEMO authentication check (operator requirement 2026-12-19).
+# Uses the repository Actions secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY,
+# performs a single authenticated GET /portfolio/balance, and reports ONLY
+# whether authentication succeeded. It never prints, saves, or commits secret
+# values and never places, cancels, or modifies an order (no POST path exists
+# in tools/kalshi_auth_check.py). The tracked credential file is deliberately
+# NOT used here — Actions secrets only.
 
 on:
   workflow_dispatch:
+  push:
+    branches: ['main', 'arena/**', 'session-**']
+    paths:
+      - 'tools/kalshi_auth_check.py'
+      - '.github/workflows/kalshi-auth-check.yml'
+
+concurrency:
+  group: kalshi-auth-check-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   auth-check:
-    name: Read-only Kalshi demo auth check
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
+      - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
-      - name: Install cryptography
-        run: python -m pip install --disable-pip-version-check cryptography
+      - name: Install dependencies
+        run: pip install cryptography requests
 
-      - name: Run read-only Ed25519 authentication check
+      - name: Read-only authentication check (no orders, no secret output)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-        run: |
-          python3 - <<'PY'
-          import base64
-          import os
-          import sys
-          import time
-          import urllib.error
-          import urllib.request
-          from cryptography.hazmat.primitives import serialization
-
-          key_id = os.environ.get("KALSHI_KEY_ID", "").strip()
-          raw_key = os.environ.get("KALSHI_PRIVATE_KEY", "").strip()
-
-          if not key_id or not raw_key:
-              print("AUTH_CHECK: SKIPPED (KALSHI_KEY_ID and/or KALSHI_PRIVATE_KEY not configured)")
-              sys.exit(0)
-
-          try:
-              pem = raw_key.replace("\\n", "\n").encode("utf-8")
-              private_key = serialization.load_pem_private_key(pem, password=None)
-          except Exception:
-              print("AUTH_CHECK: FAILED (invalid private key format)")
-              sys.exit(1)
-
-          method = "GET"
-          path = "/trade-api/v2/portfolio/balance"
-          ts_ms = str(int(time.time() * 1000))
-          message = (ts_ms + method + path).encode("utf-8")
-
-          try:
-              sig = private_key.sign(message)
-          except Exception:
-              print("AUTH_CHECK: FAILED (signing error)")
-              sys.exit(1)
-
-          headers = {
-              "KALSHI-ACCESS-KEY": key_id,
-              "KALSHI-ACCESS-SIGNATURE": base64.b64encode(sig).decode("ascii"),
-              "KALSHI-ACCESS-TIMESTAMP": ts_ms,
-              "Accept": "application/json",
-          }
-
-          req = urllib.request.Request(
-              "https://demo-api.kalshi.co" + path,
-              headers=headers,
-              method=method,
-          )
-          try:
-              with urllib.request.urlopen(req, timeout=15) as resp:
-                  if 200 <= resp.status < 300:
-                      print("AUTH_CHECK: SUCCEEDED")
-                  else:
-                      print(f"AUTH_CHECK: FAILED (HTTP {resp.status})")
-                      sys.exit(1)
-          except urllib.error.HTTPError as exc:
-              print(f"AUTH_CHECK: FAILED (HTTP {exc.code})")
-              sys.exit(1)
-          except Exception as exc:
-              print(f"AUTH_CHECK: FAILED ({type(exc).__name__})")
-              sys.exit(1)
-          PY
+          # legacy names accepted as fallback; only the name used is reported
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_DEMO_KEY_ID: ${{ secrets.KALSHI_DEMO_KEY_ID }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+        run: python tools/kalshi_auth_check.py
