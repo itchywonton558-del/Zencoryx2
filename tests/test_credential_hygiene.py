@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_site import scan_secrets
+from scripts.validate_site import SECRET_ALLOWLIST, scan_secrets
 
 
 class CredentialHygieneTests(unittest.TestCase):
@@ -23,6 +23,7 @@ class CredentialHygieneTests(unittest.TestCase):
             self.assertIn("kalshi/test_client.py", findings[0])
 
     def test_empty_local_env_is_the_only_allowlisted_path(self) -> None:
+        self.assertEqual(SECRET_ALLOWLIST, {".env"})
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             local = root / ".env"
@@ -30,12 +31,18 @@ class CredentialHygieneTests(unittest.TestCase):
             local.write_text(marker + "\nNOT-A-REAL-KEY\n")
             self.assertEqual(scan_secrets(root), [])
 
-    def test_tracked_demo_credential_template_is_blank_or_documented_exception(self) -> None:
-        # Hygiene intent preserved (session arena/7d5520b3 amendment): the file
-        # is either a blank template or the operator-mandated demo-only
-        # exception — demo key id + single-line PEM + loud ROTATE/DEMO notice.
-        # Any other credential material fails this test. See COORDINATION.md
-        # (7d5520b3 credential decision) and review.html F-30.
+    def test_tracked_credential_template_cannot_be_exempted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "config" / "kalshi_demo_credentials.env"
+            target.parent.mkdir()
+            marker = "-----BEGIN " + "PRIVATE KEY-----"
+            target.write_text(marker + "\nNOT-A-REAL-KEY\n")
+            findings = scan_secrets(root)
+            self.assertEqual(len(findings), 1)
+            self.assertIn("config/kalshi_demo_credentials.env", findings[0])
+
+    def test_tracked_demo_credential_template_is_blank(self) -> None:
         config = Path(__file__).resolve().parents[1] / "config" / "kalshi_demo_credentials.env"
         raw = config.read_text(encoding="utf-8")
         values = {}
@@ -43,15 +50,9 @@ class CredentialHygieneTests(unittest.TestCase):
             if line and not line.lstrip().startswith("#") and "=" in line:
                 name, value = line.split("=", 1)
                 values[name.strip()] = value.strip().strip('"')
-        key_id = values.get("KALSHI_API_KEY_ID", "")
-        pem = values.get("KALSHI_PRIVATE_KEY", "")
-        if not key_id and not pem:
-            return  # blank template acceptable
-        self.assertEqual(key_id, "6a77cab2-a10a-41ff-a364-14c9a32fee8d")
-        self.assertTrue(pem.startswith("-----BEGIN " + "PRIVATE KEY-----") and
-                        pem.endswith("-----END " + "PRIVATE KEY-----"))
-        self.assertIn("ROTATE", raw)
-        self.assertIn("DEMO", raw.upper())
+        self.assertEqual(values.get("KALSHI_API_KEY_ID", ""), "")
+        self.assertEqual(values.get("KALSHI_PRIVATE_KEY", ""), "")
+        self.assertNotIn("-----BEGIN " + "PRIVATE KEY-----", raw)
 
 
 if __name__ == "__main__":

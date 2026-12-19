@@ -35,15 +35,10 @@ SECRET_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{36}"),
 ]
 
-# Only the local .env file and the single documented demo-credential file are
-# allowlisted. The .env is gitignored and never published. The demo file is the
-# operator-mandated exception (session arena/7d5520b3, review.html F-30): the
-# DEMO-ONLY key it holds is already permanently exposed in public git history,
-# and fully automated demo trading with no manual input was mandated while the
-# secrets API is 403-blocked. A loud WARNING is printed for every match.
-# ROTATION of the demo key remains required; after rotation + repo secrets,
-# delete the file and remove it from this allowlist.
-SECRET_ALLOWLIST = {".env", "config/kalshi_demo_credentials.env"}
+# Only the local, gitignored .env file is allowlisted. Tracked credential
+# templates, tests, workflows, and documentation must never contain key material.
+# The local file is never published; all tracked paths fail closed.
+SECRET_ALLOWLIST = {".env"}
 
 class AuditParser(HTMLParser):
     def __init__(self) -> None:
@@ -93,8 +88,7 @@ def scan_secrets(root: Path) -> list[str]:
             continue
         rel = str(p.relative_to(root))
         if rel in SECRET_ALLOWLIST:
-            print(f"WARNING: secret-pattern match ALLOWED BY EXCEPTION "
-                  f"(demo-only key / local env — flagged for review, rotate!): {rel}")
+            print(f"NOTE: local gitignored file excluded from tracked-secret scan: {rel}")
             continue
         try:
             text = p.read_text(encoding="utf-8")
