@@ -33,6 +33,7 @@
     <h2>Multi-sport price × time captures (NFL · NCAAF · NCAAB · NCAAW)</h2>
     <p class="small" id="capture-note">No capture loaded yet.</p>
     <p class="small">Each row is one series with committed 1-minute candlestick closes captured by <span class="mono">engine/capture.py</span> on a scheduled runner. Sharp moves are counted with the same ≥$0.10 rule as the NBA book, and the lag-1 autocorrelation is computed from the captured returns only — no fills, no interpolation. <b>MEASURED</b> means points exist; it does not mean the market is tradeable.</p>
+    <p class="small"><b>Read the autocorrelation with care.</b> Strongly negative lag-1 autocorrelation at 1-minute frequency is also exactly what <em>bid–ask bounce</em> and <em>stale repeated prints</em> produce. It is consistent with mean reversion, but on this data it is <b>not</b> by itself evidence of a tradable edge — the fee schedule alone (7¢ taker per contract at 50¢) eats most of a 1-minute reversion. Any strategy built on it must be tested net of fees and against a random-entry control.</p>
     <div class="scroll"><table id="capture-table"><thead><tr><th>Series</th><th>Open markets</th><th>Tickers w/ history</th><th>Points</th><th>Sharp moves ≥$0.10</th><th>Autocorr (lag 1)</th><th>Retrieved</th><th>State</th></tr></thead><tbody></tbody></table></div>
   </section>
   <section>

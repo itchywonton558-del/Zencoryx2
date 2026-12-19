@@ -46,7 +46,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 CAPTURES = DATA / "captures"
 PROBE = DATA / "series_probe.json"
 DEFAULT_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
-MAX_MARKETS_PER_SERIES = 8
+MAX_MARKETS_PER_SERIES = 5
 LOOKBACK_HOURS = 24
 PERIOD_MINUTES = 1
 TIMEOUT = 25
@@ -66,25 +66,54 @@ def _dollars(v):
         return None
 
 
-def get_json(url: str, timeout: int = TIMEOUT) -> tuple[int | None, dict, str | None]:
-    req = urllib.request.Request(
-        url,
-        headers={"Accept": "application/json",
-                 "User-Agent": "zencoryx-multisport-capture/1 (+paper research, no auth)"},
-        method="GET",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read().decode("utf-8", "replace")
-            status = resp.status
-    except urllib.error.HTTPError as exc:
-        return exc.code, {}, None
-    except Exception as exc:
-        return None, {}, f"{type(exc).__name__}: {exc}"
-    try:
-        return status, json.loads(body), None
-    except Exception as exc:
-        return status, {}, f"JSONDecodeError: {exc}"
+# Demo exchange throttles bursts (flagged F-32: HTTP 429 too_many_requests).
+REQUEST_GAP = 1.0            # seconds between consecutive public GETs
+RETRY_STATUSES = (429, 500, 502, 503, 504)
+MAX_ATTEMPTS = 3
+BACKOFF = (2.0, 5.0, 10.0)
+
+
+def _sleep(seconds: float) -> None:  # indirection so tests never sleep
+    if seconds > 0:
+        time.sleep(seconds)
+
+
+def get_json(url: str, timeout: int = TIMEOUT, attempts: int = MAX_ATTEMPTS,
+             gap: float = REQUEST_GAP) -> tuple[int | None, dict, str | None]:
+    """GET public JSON with polite pacing and bounded retries on 429/5xx.
+
+    Returns (status, payload, error). A throttled series is reported as its
+    real HTTP status — never as "no markets exist".
+    """
+    _sleep(gap)
+    last_status: int | None = None
+    last_error: str | None = None
+    for attempt in range(attempts):
+        req = urllib.request.Request(
+            url,
+            headers={"Accept": "application/json",
+                     "User-Agent": "zencoryx-multisport-capture/1 (+paper research, no auth)"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = resp.read().decode("utf-8", "replace")
+                status = resp.status
+            try:
+                return status, json.loads(body), None
+            except Exception as exc:
+                return status, {}, f"JSONDecodeError: {exc}"
+        except urllib.error.HTTPError as exc:
+            last_status, last_error = exc.code, None
+            if exc.code not in RETRY_STATUSES or attempt == attempts - 1:
+                return exc.code, {}, None
+            _sleep(BACKOFF[min(attempt, len(BACKOFF) - 1)])
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            if attempt == attempts - 1:
+                return None, {}, last_error
+            _sleep(BACKOFF[min(attempt, len(BACKOFF) - 1)])
+    return last_status, {}, last_error
 
 
 def opens_series(probe: dict) -> list[str]:
@@ -159,7 +188,8 @@ def capture_series(base: str, series: str, lookback_hours: int = LOOKBACK_HOURS,
         if pts:
             points[m["ticker"]] = pts
         feed.append({"ticker": m["ticker"], "http_status": c_status,
-                     "points": len(pts), "error": c_err, "url": c_url})
+                     "points": len(pts), "error": c_err, "url": c_url,
+                     "state": "MEASURED" if pts else ("THROTTLED" if c_status in RETRY_STATUSES else "NO_PRINTS")})
     return {
         "series": series,
         "retrieved_at": now_iso(),
@@ -175,6 +205,7 @@ def capture_series(base: str, series: str, lookback_hours: int = LOOKBACK_HOURS,
         "series_points": points,
         "candlestick_feed": feed,
         "points_total": sum(len(v) for v in points.values()),
+        "throttled_tickers": sum(1 for f in feed if f.get("state") == "THROTTLED"),
     }
 
 
@@ -190,6 +221,14 @@ def summarize_capture(cap: dict) -> dict:
         "points": cap.get("points_total"),
         "first_ts": min(all_ts) if all_ts else None,
         "last_ts": max(all_ts) if all_ts else None,
+        "markets_http_status": cap.get("markets_http_status"),
+        "throttled_tickers": cap.get("throttled_tickers"),
+        "state": (
+            "MEASURED" if cap.get("points_total")
+            else ("THROTTLED_HTTP_%s" % cap.get("markets_http_status")
+                  if cap.get("markets_http_status") in RETRY_STATUSES
+                  else "NO_HISTORY")
+        ),
     }
 
 

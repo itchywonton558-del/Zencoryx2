@@ -74,6 +74,14 @@
     }
   }
 
+  function stateBadge(state) {
+    if (state === "MEASURED") return '<span class="badge badge-ok">MEASURED</span>';
+    if (state === "NO_HISTORY") return '<span class="badge badge-info">NO PRINTS</span>';
+    if (state === "NO_MARKETS") return '<span class="badge badge-info">0 OPEN</span>';
+    if (state && state.indexOf("THROTTLED") === 0) return '<span class="badge badge-warn">' + esc(state.replace("_", " ")) + "</span>";
+    return '<span class="badge badge-warn">' + esc(state || "—") + "</span>";
+  }
+
   function renderCapture() {
     var t = el("capture-table");
     if (!t) return;
@@ -85,10 +93,11 @@
     }
     var h = "";
     (c.series || []).forEach(function (r) {
+      var throttled = r.throttled_tickers ? " · " + r.throttled_tickers + " throttled" : "";
       h += "<tr><td class='mono'>" + esc(r.series) + "</td><td>" + (r.markets == null ? "—" : r.markets) +
         "</td><td>" + (r.tickers == null ? "—" : r.tickers) + "</td><td>" + (r.points == null ? "—" : r.points) +
-        "</td><td>" + (r.sharp_moves == null ? "—" : r.sharp_moves) + "</td><td>" + fmt(r.autocorr_lag1, 3) +
-        "</td><td class='small'>" + esc(r.retrieved_at || "—") + "</td><td>" + badge(r.status === "MEASURED" ? "VERIFIED" : "UNVERIFIED") + "</td></tr>";
+        "</td><td>" + (r.sharp_moves == null ? "—" : r.sharp_moves) + "</td><td>" + fmt(r.autocorr_lag1, 3) + throttled +
+        "</td><td class='small'>" + esc(r.retrieved_at || "—") + "</td><td>" + stateBadge(r.status) + "</td></tr>";
     });
     t.querySelector("tbody").innerHTML = h;
     if (note) {

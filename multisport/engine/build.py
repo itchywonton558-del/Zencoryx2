@@ -108,9 +108,13 @@ def load_captures() -> dict | None:
                 except ValueError:
                     pass
         if not pts:
+            http_status = cap.get("markets_http_status")
+            state = ("THROTTLED_HTTP_%s" % http_status if http_status in (429, 500, 502, 503, 504)
+                     else "NO_HISTORY")
             series_rows.append({"series": cap["series"], "tickers": 0, "points": 0,
                                 "markets": cap.get("markets_count"), "sharp_moves": 0,
-                                "retrieved_at": cap.get("retrieved_at"), "status": "NO_HISTORY"})
+                                "retrieved_at": cap.get("retrieved_at"), "status": state,
+                                "throttled_tickers": cap.get("throttled_tickers")})
             continue
         tp = time_price.summarize(pts, cap.get("markets") or [], closes)
         total_points += tp["points"]
