@@ -466,7 +466,7 @@ def render_review(dash: dict) -> str:
     for u in (dash.get("market_mapping", {}).get("unmapped") or [])[:30]:
         items.append(("UNMAPPED-MARKET",
                       f"{u.get('ticker')} ({u.get('reason')}) "
-                      f"codes {u.get('away_code', '?')}@{u.get('home_code', '?')} "
+                      f"codes {u.get('codes', '?')} "
                       f"date {u.get('date', '?')} title={u.get('event_title') or '—'}",
                       "No verified mapping — never guessed; extends only with evidence",
                       "https://external-api.demo.kalshi.co/trade-api/v2"))

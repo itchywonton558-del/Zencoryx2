@@ -34,9 +34,11 @@ class TestTicker(unittest.TestCase):
         p = engine.parse_total_ticker("KXNCAAMBTOTAL-26DEC18CSUNEV-177")
         self.assertIsNotNone(p)
         self.assertEqual(p["date"], "2026-12-18")
-        self.assertEqual(p["away_code"], "CSU")
-        self.assertEqual(p["home_code"], "NEV")
+        self.assertEqual(p["codes"], "CSUNEV")
         self.assertEqual(p["strike"], 177)
+        splits = engine.code_splits("BINGNIAG")
+        self.assertIn(("BING", "NIAG"), splits)
+        self.assertTrue(all(len(a) >= 3 and len(h) >= 3 for a, h in splits))
 
     def test_rejects_garbage(self):
         self.assertIsNone(engine.parse_total_ticker("KXNBAGAME-26DEC18LALMIN-LAL"))

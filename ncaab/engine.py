@@ -352,15 +352,18 @@ def luck_z(finals: list[dict], e2: dict[str, Any]) -> dict[str, dict]:
 
 
 # -------------------------------------------------------- market mapping ----
+# Codes are variable length on Kalshi (BING+NIAG, GASO+ARST, CSU+NEV...), so
+# the ticker carries one code blob; map_markets resolves the split by unique
+# game match (pre-registered, no fuzzy guessing).
 TOTAL_TICKER_RE = re.compile(
-    r"^KXNCAAMBTOTAL-(\d{2})([A-Z]{3})(\d{2})([A-Z0-9]{3})([A-Z0-9]{3})-(\d+)$")
+    r"^KXNCAAMBTOTAL-(\d{2})([A-Z]{3})(\d{2})([A-Z0-9]{3,16})-(\d+)$")
 
 
 def parse_total_ticker(ticker: str) -> dict | None:
     m = TOTAL_TICKER_RE.match(ticker or "")
     if not m:
         return None
-    yy, mon, dd, away, home, strike = m.groups()
+    yy, mon, dd, codes, strike = m.groups()
     months = {mth: i + 1 for i, mth in enumerate(
         ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"])}
     if mon not in months:
@@ -370,8 +373,12 @@ def parse_total_ticker(ticker: str) -> dict | None:
         date = dt.date(year, months[mon], int(dd))
     except ValueError:
         return None
-    return {"date": date.isoformat(), "away_code": away, "home_code": home,
-            "strike": int(strike)}
+    return {"date": date.isoformat(), "codes": codes, "strike": int(strike)}
+
+
+def code_splits(codes: str) -> list[tuple[str, str]]:
+    """All (away, home) splits of a Kalshi code blob with both sides >= 3 chars."""
+    return [(codes[:i], codes[i:]) for i in range(3, len(codes) - 2)]
 
 
 def code_matches(code: str, team_name: str) -> bool:
@@ -408,7 +415,8 @@ def map_markets(markets: dict | None, games: list[dict],
             continue
         same_date = [g for g in upcoming if g["date"] == parsed["date"]]
         title = title_by_event.get(m.get("event_ticker"), "") or m.get("title") or ""
-        title_l = title.casefold()
+        # normalize BOTH sides: NCAA "St." vs Kalshi "State" spellings etc.
+        title_l = norm_name(title)
         # evidence 1: both team names inside the official Kalshi title
         named = []
         for g in same_date:
@@ -423,23 +431,29 @@ def map_markets(markets: dict | None, games: list[dict],
                 "evidence": "kalshi_title_contains_both_team_names",
                 "evidence_text": title[:200]}
             continue
-        # evidence 2: pre-registered code matchers, unique on both sides
-        cand = []
-        for g in same_date:
-            if (code_matches(parsed["away_code"], g["away"]["name"])
-                    and code_matches(parsed["home_code"], g["home"]["name"])):
-                cand.append(g)
+        # evidence 2: pre-registered code matchers over every legal split of
+        # the variable-length code blob, unique on both sides
+        cand: list[dict] = []
+        used_split: tuple[str, str] | None = None
+        for away_code, home_code in code_splits(parsed["codes"]):
+            for g in same_date:
+                if (code_matches(away_code, g["away"]["name"])
+                        and code_matches(home_code, g["home"]["name"])
+                        and g not in cand):
+                    cand.append(g)
+                    used_split = (away_code, home_code)
         if len(cand) == 1:
             g = cand[0]
             mapping[m["ticker"]] = {
                 "contest_id": g["contest_id"], "gender": g["gender"],
                 "evidence": "code_matchers_unique",
-                "evidence_text": f"{parsed['away_code']}@{parsed['home_code']} "
+                "evidence_text": f"{used_split[0]}@{used_split[1]} "
                                  f"vs {g['away']['name']}@{g['home']['name']}"}
         else:
             unmapped.append({
-                "ticker": m.get("ticker"), "reason": "no_unique_match",
-                "away_code": parsed["away_code"], "home_code": parsed["home_code"],
+                "ticker": m.get("ticker"),
+                "reason": "title_ambiguous" if named else "no_unique_match",
+                "codes": parsed["codes"],
                 "date": parsed["date"], "candidates": len(cand),
                 "event_title": title[:120] or None})
     return mapping, unmapped
