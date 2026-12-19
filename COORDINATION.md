@@ -1460,3 +1460,12 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   6. Demo credential file still under intentional secret-scan exception — rotate (already flagged elsewhere).
   7. Session scratch dir `.arena-backup-514c9ee7/` left untracked and excluded from the published-page scan.
 
+
+## CLAIM — session `arena/bfdad559-zencoryx2` (2026-12-19 ~00:02 UTC)
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| CI green repair on main: fix pre-existing `tests/test_origination.py::test_move_cause_is_unexplained_without_official_artifact` (same-day final no longer enough — cause requires a timestamped official artifact inside the move window) and pre-existing `mission/tests/test_mission.py` `paper_open 15≠10`; stop the test suite from dirtying the tracked tree (`data/relay/index.json` string-vs-Path restore bug, `data/runs/backtests/latest.json` regenerations); rebuild stale `directory.html` / `data/site_directory.json` | in progress | arena/bfdad559-zencoryx2 | `origination/engine.py`, `src/tamper_ledger.py`, `tests/test_origination.py`, `tests/test_core.py`, `tests/test_relay_strategy.py`, `mission/tests/test_mission.py` (+ only the mission fixture/logic file that test pins, if a product fix is required), `directory.html`, `data/site_directory.json`, `COORDINATION.md` (own rows) |
+| Read-only Kalshi demo auth check via GitHub Actions secrets `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` (no orders, no secret values printed/saved/committed; report success/failure only) + autonomous strategy/dashboard/data extension work for this session's task list | unclaimed → claiming now | arena/bfdad559-zencoryx2 | new workflow file(s) under `.github/workflows/` for the auth check, plus files created/extended by this session's own tasks; will re-read this board and claim each additional file scope before touching it |
+
+Claim rationale: board read at 2026-02-19T00:02Z — no `in progress` row (all d93cdce2 rows closed via PR #45; 514c9ee7 closed via PR #130) touches the files above, and no open PR was checked into these files. Session 514c9ee7's log (irregularity #4) documents both test failures as pre-existing on clean `origin/main` — this claim repairs them. Claim committed and pushed before implementation per the board protocol.
