@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T01:03:59Z",
+ "generated_at": "2026-12-19T01:06:30Z",
  "methodology": "Every .json/.jsonl file under data/ is parsed and walked. A 'row' is any mapping inside a list. Each row's URL-valued keys are classified by host: OFFICIAL_HOSTS (NBA league properties + Kalshi exchange properties) satisfy the policy; anything else is third-party and is flagged, not accepted. Rows with no URL are counted as unverified. No value is ever inferred or filled in by this script \u2014 it only counts, classifies and lists.",
  "official_hosts": [
   "ak-static.cms.nba.com",
@@ -19988,8 +19988,8 @@
   },
   {
    "file": "data/verification.json",
-   "bytes": 634885,
-   "sha256": "64441a98523c03502c887482e7af99f8e2c169aee2b6b9baf6e99eb86020381e",
+   "bytes": 634886,
+   "sha256": "5c75e4fa63dea8dd62f2aa3583ae24802cf1ddc1b6e6d1b0d0e5fe23b0996811",
    "rows": 786,
    "rows_with_source": 0,
    "rows_official": 0,
@@ -20001,7 +20001,7 @@
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-19T01:03:54Z"
+    "2026-12-19T01:03:59Z"
    ],
    "parse_error": null,
    "status": "internal_record",

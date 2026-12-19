@@ -20,7 +20,7 @@
 <main class="container">
 <div class="page-header"><div>
 <h1>Verified Data — source register</h1>
-<p class="subtitle">Generated from <code>data/verification.json</code> at <strong>2026-12-19T01:03:54Z</strong> by
+<p class="subtitle">Generated from <code>data/verification.json</code> at <strong>2026-12-19T01:06:30Z</strong> by
 <code>scripts/verify_sources.py</code>. Every committed <code>.json</code>/<code>.jsonl</code> file under
 <code>data/</code> is parsed and walked; a “row” is any mapping inside a list. A row is counted as sourced only
 when it carries a URL on an official NBA or Kalshi host. Rows with no URL are counted as unverified and
@@ -43,13 +43,13 @@ Independent re-verification of a URL requires a client that can reach nba.com / 
     <div class="kpi-value">786</div>
     <div class="kpi-note">every data/*.json + *.jsonl</div></div>
   <div class="card"><div class="kpi-label">Row-level records</div>
-    <div class="kpi-value">153,037</div>
+    <div class="kpi-value">153,200</div>
     <div class="kpi-note">5.4% carry any source URL</div></div>
   <div class="card"><div class="kpi-label">Rows on official hosts</div>
     <div class="kpi-value">8,205</div>
     <div class="kpi-note">nba.com / kalshi.com properties only</div></div>
   <div class="card"><div class="kpi-label">Unverified rows</div>
-    <div class="kpi-value">144,740</div>
+    <div class="kpi-value">144,903</div>
     <div class="kpi-note">92 more cite third-party hosts only</div></div>
 </div>
 
@@ -848,9 +848,9 @@ run outputs) where trust comes from the hash chain and gates, not from a per-row
 <tr><td><code>data/runs/collect_summary.json</code></td><td>13</td><td>0</td><td class='small'>2026-12-16T09:20:52.646034+00:00</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>13 row(s) carry no source URL — blank, not inferred</td></tr>
 <tr><td><code>data/runs/trades.json</code></td><td>32</td><td>0</td><td class='small'>—</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>32 row(s) carry no source URL — blank, not inferred</td></tr>
 <tr><td><code>data/shadow_trades.json</code></td><td>60</td><td>2</td><td class='small'>2026-12-16T15:58:56.366938+00:00</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>58 row(s) carry no source URL — blank, not inferred</td></tr>
-<tr><td><code>data/site_directory.json</code></td><td>161</td><td>0</td><td class='small'>—</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>161 row(s) carry no source URL — blank, not inferred</td></tr>
+<tr><td><code>data/site_directory.json</code></td><td>235</td><td>0</td><td class='small'>—</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>235 row(s) carry no source URL — blank, not inferred</td></tr>
 <tr><td><code>data/status.json</code></td><td>8</td><td>0</td><td class='small'>2026-12-16T16:09:16.975624+00:00</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>8 row(s) carry no source URL — blank, not inferred</td></tr>
-<tr><td><code>data/verification.json</code></td><td>697</td><td>0</td><td class='small'>2026-12-19T00:37:48Z</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>697 row(s) carry no source URL — blank, not inferred</td></tr>
+<tr><td><code>data/verification.json</code></td><td>786</td><td>0</td><td class='small'>2026-12-19T01:03:59Z</td><td><span class='badge badge-neutral'>Internal record</span></td><td class='small'>786 row(s) carry no source URL — blank, not inferred</td></tr>
 </tbody></table></div></div>
 <section class="panel"><h2>Flagged for review — 117 file(s)</h2>
 <p class="panel-desc">Files that cannot meet the source policy as committed. Nothing here is corrected
