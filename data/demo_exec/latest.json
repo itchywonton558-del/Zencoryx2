@@ -1,5 +1,5 @@
 {
- "retrieved_at": "20261219T004226Z",
+ "retrieved_at": "20261219T054709Z",
  "http_status": 200,
  "relay_url": "https://zencoryx2-demo-relay.vercel.app/api/demo?action=execute",
  "source": {
@@ -11,7 +11,7 @@
   "ok": false,
   "mode": "kalshi-demo-signed",
   "dry_run": false,
-  "executed_at": "2026-12-19T00:42:27.089Z",
+  "executed_at": "2026-12-19T05:47:09.335Z",
   "strategy": {
    "id": "M3_MODEL_VS_MARKET",
    "preregistration": "mission/strategies/preregistration.json (M3, frozen 2026-12-16)",
@@ -27,21 +27,21 @@
   "source": {
    "dashboard_status": 200,
    "dashboard_url": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json",
-   "dashboard_built_at": "2026-12-16T16:18:17.354296Z",
+   "dashboard_built_at": "2026-12-19T01:39:18.330952Z",
    "dashboard_freshness": [
     {
      "label": "NBA site bundle (standings/stats/projections/injuries)",
      "file": "data/site_bundle.json",
      "retrieved_at": "2026-12-16T06:53:38Z",
-     "age_hours_at_build": 9.41,
-     "fresh_36h": true,
+     "age_hours_at_build": 66.76,
+     "fresh_36h": false,
      "source_url": null
     },
     {
      "label": "Kalshi desk markets snapshot",
      "file": "desk/data/markets.json",
-     "retrieved_at": "2026-12-16T08:06:47Z",
-     "age_hours_at_build": 8.19,
+     "retrieved_at": "2026-12-18T23:41:32Z",
+     "age_hours_at_build": 1.96,
      "fresh_36h": true,
      "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets"
     },
@@ -49,8 +49,8 @@
      "label": "Kalshi shadow quotes/trades",
      "file": "data/shadow_trades.json",
      "retrieved_at": "2026-12-16T15:58:56.366930Z",
-     "age_hours_at_build": 0.32,
-     "fresh_36h": true,
+     "age_hours_at_build": 57.67,
+     "fresh_36h": false,
      "source_url": null
     }
    ],
@@ -59,8 +59,8 @@
   "candidates": [],
   "order": null,
   "portfolio": {
-   "balance_cents": 498296,
-   "open_market_positions": 13,
+   "balance_cents": 499296,
+   "open_market_positions": 12,
    "held_tickers": [
     "KXNFLTOTAL-26DEC25GBCHI-29",
     "KXNFLTOTAL-26DEC25GBCHI-53",
@@ -70,7 +70,6 @@
     "KXHIGHTPHX-26DEC19-B74.5",
     "KXBTCD-26DEC1917-T46249.99",
     "KXBTCD-26DEC1917-T46499.99",
-    "KXNBAGAME-26DEC18LALMIN-LAL",
     "KXAAAGASW-26DEC21-3.3400",
     "KXBTCY-27JAN0100-B32500",
     "KXBTCY-27JAN0100-B37500",
@@ -97,6 +96,6 @@
    "mission_dashboard": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json"
   },
   "notes": "DEMO/play money only. Signals come from the committed mission dashboard; this endpoint cannot be steered by the caller.",
-  "detail": "open positions 13 >= cap 12"
+  "detail": "open positions 12 >= cap 12"
  }
 }
