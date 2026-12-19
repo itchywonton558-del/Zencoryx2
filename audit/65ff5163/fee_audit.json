@@ -1,0 +1,35 @@
+{
+  "snapshot": "09caa03573b0be24ac8f2eaf23aa5d3d638bd316",
+  "synthetic_input": {
+    "price": 0.055,
+    "contracts": 1,
+    "multiplier": 1
+  },
+  "code_result": {
+    "trade_fee": 0.003639,
+    "raw_cost_before_output_rounding": 0.058639,
+    "published_cost_after_four_decimal_rounding": 0.0586,
+    "output_rounding_effect_on_cost": -3.9e-05,
+    "mode": "paper"
+  },
+  "official_non_direct_example": {
+    "trade_fee": 0.003639,
+    "rounding_fee": 0.001361,
+    "net_fee_before_accumulator_rebate": 0.005,
+    "aligned_cost": 0.06,
+    "code_cost_understatement": 0.0014
+  },
+  "direct_member_precision_calculation": {
+    "target_precision": 0.0001,
+    "aligned_cost_before_accumulator_rebate": 0.0587,
+    "omitted_balance_alignment_amount": 6.1e-05,
+    "code_cost_understatement": 0.0001
+  },
+  "account_type": null,
+  "actual_net_fee": null,
+  "limitation": "The code computes ceil_6dp(model_fee), then rounds published total cost to four decimals. Current official docs also define balance-alignment rounding fees and an order-level accumulator/rebate. Actual net cost depends on account precision and fill history and is therefore unverified, not assumed.",
+  "official_sources": [
+    "https://docs.kalshi.com/getting_started/fee_rounding",
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  ]
+}

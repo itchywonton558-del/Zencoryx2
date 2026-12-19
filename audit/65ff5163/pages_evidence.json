@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-18T23:59:57Z",
+  "repository_snapshot_at_check": "64eaef4de3aa081d9f03ffdd4b770d02edf74708",
+  "audited_code_snapshot": "09caa03573b0be24ac8f2eaf23aa5d3d638bd316",
+  "checks": [
+    {
+      "url": "https://itchywonton558-del.github.io/Zencoryx2/directory.html",
+      "fetch_result": "success",
+      "observed": {"published_pages": 123, "unreachable_from_index": 28},
+      "repository_observed": {"published_pages": 129, "unreachable_from_index": 34}
+    },
+    {
+      "url": "https://itchywonton558-del.github.io/Zencoryx2/data/site_directory.json",
+      "fetch_result": "success",
+      "observed_counts": {
+        "published_pages": 123,
+        "sections": 14,
+        "reachable_from_index": 95,
+        "unreachable_from_index": 28,
+        "linked_directly_from_index": 23,
+        "not_linked_directly_from_index": 100,
+        "excluded_html_files": 16,
+        "pages_without_meta_description": 57,
+        "redirect_pages": 1
+      },
+      "repository_committed_counts": {
+        "published_pages": 129,
+        "sections": 15,
+        "reachable_from_index": 95,
+        "unreachable_from_index": 34,
+        "linked_directly_from_index": 23,
+        "not_linked_directly_from_index": 106,
+        "excluded_html_files": 16,
+        "pages_without_meta_description": 57,
+        "redirect_pages": 1
+      }
+    },
+    {
+      "url": "https://itchywonton558-del.github.io/Zencoryx2/multisport/index.html",
+      "fetch_result": "failed",
+      "http_status": null,
+      "note": "The fetch tool returned page/error without an HTTP status. A trailing-slash fetch also failed. This is not labelled as a 404."
+    },
+    {
+      "url": "https://itchywonton558-del.github.io/Zencoryx2/multisport/",
+      "fetch_result": "failed",
+      "http_status": null
+    },
+    {
+      "url": "https://itchywonton558-del.github.io/Zencoryx2/",
+      "fetch_result": "success",
+      "observed_marker": "Executive summary — measured state at 2026-12-16 16:00Z",
+      "used_as_staleness_proof": false,
+      "reason": "The same marker exists in the repository index at the comparison snapshot; old text alone does not prove deployment lag."
+    }
+  ],
+  "interpretation": "The live HTML and JSON directory both disagree with the repository's committed 129-page/34-unreachable directory. Deployment lag, caching, or another publish-path cause is possible; root cause is unknown. A build-status claim is not a substitute for fetched-content verification.",
+  "latest_coordination_context": "At repository snapshot 64eaef4, COORDINATION.md records a legacy Pages incident and a historical successful .nojekyll build. That historical claim was not independently converted into a current live-page success claim.",
+  "source_urls": [
+    "https://itchywonton558-del.github.io/Zencoryx2/directory.html",
+    "https://itchywonton558-del.github.io/Zencoryx2/data/site_directory.json",
+    "https://github.com/itchywonton558-del/Zencoryx2/blob/09caa03573b0be24ac8f2eaf23aa5d3d638bd316/data/site_directory.json",
+    "https://github.com/itchywonton558-del/Zencoryx2/blob/64eaef4de3aa081d9f03ffdd4b770d02edf74708/COORDINATION.md"
+  ]
+}

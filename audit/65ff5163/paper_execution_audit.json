@@ -1,0 +1,60 @@
+{
+  "snapshot": "09caa03573b0be24ac8f2eaf23aa5d3d638bd316",
+  "module": "multisport/engine/paper.py",
+  "sha256": "20b5062f627e90cd3447298b6815e2755b7953babb92939bbb3a3120425a8e0d",
+  "logical_lines": 122,
+  "top_level_functions": [
+    "now_iso",
+    "taker_fee",
+    "canonical",
+    "sha256_hex",
+    "paper_fill",
+    "settle"
+  ],
+  "top_level_classes": [
+    "PaperLedger"
+  ],
+  "imports": [
+    "__future__",
+    "hashlib",
+    "json",
+    "uuid",
+    "datetime",
+    "decimal",
+    "pathlib"
+  ],
+  "attribute_calls": [
+    "_head",
+    "append",
+    "dumps",
+    "encode",
+    "exists",
+    "get",
+    "hexdigest",
+    "isoformat",
+    "items",
+    "loads",
+    "mkdir",
+    "now",
+    "open",
+    "quantize",
+    "read_text",
+    "replace",
+    "sha256",
+    "splitlines",
+    "strip",
+    "uuid4",
+    "write"
+  ],
+  "imports_kalshi_client": false,
+  "calls_place_order": false,
+  "files_under_multisport_containing_place_order_text": [
+    "multisport/engine/paper.py",
+    "multisport/engine/kalshi_client.py"
+  ],
+  "sibling_client_defines_place_order": true,
+  "workflow_calls_paper_or_place_order": false,
+  "portfolio_claims_signed_dispatch": true,
+  "portfolio_claims_scheduled_signal_fills": true,
+  "scope_note": "Static inspection of the exact archive and multisport references only; this is not a repository-wide claim that other subsystems lack order execution."
+}

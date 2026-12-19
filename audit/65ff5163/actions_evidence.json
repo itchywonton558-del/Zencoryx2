@@ -1,0 +1,66 @@
+{
+  "auth_or_trading_runs_dispatched_by_this_session": 0,
+  "orders_placed_by_this_session": 0,
+  "live_authentication_result_obtained_by_this_session": null,
+  "retrieval_limitations": [
+    "gh run view 50405573535 --log-failed failed while retrieving the log archive with EOF; step metadata was available, but the complete log was not inspected.",
+    "A later attempt to retrieve run 50413434286 job metadata failed with GitHub API HTTP 403 rate-limit exceeded at 2026-12-18T23:52:11Z. Its run-list failure is recorded, but its root cause is unknown.",
+    "gh secret list previously returned HTTP 403 Resource not accessible by integration. Secret presence and values were not obtained."
+  ],
+  "runs": [
+    {
+      "id": 50413434286,
+      "name": "Demo authentication",
+      "event": "push",
+      "head_sha": "9a2f0cc67924427a3b5df39ea8b68d3f43e92d17",
+      "created_at": "2026-12-18T23:50:23Z",
+      "updated_at": "2026-12-18T23:50:57Z",
+      "conclusion": "failure",
+      "root_cause": null,
+      "url": "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50413434286"
+    },
+    {
+      "id": 50412938706,
+      "event": "push",
+      "head_sha": "d1769f0c8b0172f75e2a37952049610e334647d1",
+      "conclusion": "failure",
+      "job": "check",
+      "failed_step": "Read-only check",
+      "step_completed_at": "2026-12-18T23:46:55Z",
+      "root_cause": null,
+      "url": "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50412938706"
+    },
+    {
+      "id": 50405573535,
+      "name": "Shadow trading — simulated strategy tests against live demo quotes",
+      "event": "schedule",
+      "head_sha": "0d6c8f044db42b29cfb77c26875e6e389ee9511f",
+      "conclusion": "failure",
+      "failed_step": "Unit tests",
+      "root_cause": null,
+      "url": "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50405573535"
+    },
+    {
+      "id": 50401107843,
+      "name": "Mission refresh — Kalshi demo fetch, paper signals, optional capped demo order",
+      "event": "schedule",
+      "head_sha": "32e78aac40de971432b2674271c82462e132450c",
+      "conclusion": "failure",
+      "failed_step": "Mission tests",
+      "root_cause": null,
+      "current_note": "The later audited snapshot passes all 18 mission tests; this historical run is not represented as the current result.",
+      "url": "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50401107843"
+    },
+    {
+      "id": 50397041912,
+      "name": "nba-sync",
+      "event": "schedule",
+      "head_sha": "d92809077b1a30afdc5daa48d337952eb68ff6d2",
+      "conclusion": "failure",
+      "failed_step": "Fetch official NBA data",
+      "root_cause": null,
+      "url": "https://github.com/itchywonton558-del/Zencoryx2/actions/runs/50397041912"
+    }
+  ],
+  "interpretation": "A failed authentication run is not proof that credentials are absent, and a successful public-data workflow is not proof of authenticated access. No run listed here is claimed as this session's authentication check."
+}
