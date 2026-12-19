@@ -50,19 +50,19 @@ concurrency:
 jobs:
   offline-audit:
     name: Read-only pinned-snapshot audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Check out full history for commit pins
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Match the evidence Python runtime
-        uses: actions/setup-python@v5
+      - name: Use a supported Python 3.11 runtime
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.11.2"
+          python-version: "3.11"
 
       - name: Block outbound network for Python audit steps
         run: |
