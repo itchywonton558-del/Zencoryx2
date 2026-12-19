@@ -26,34 +26,34 @@ Seventeen findings, owners, affected-surface gates, repair requests, and source 
 
 ## Known / unknown decision Q&A
 
-**Did Kalshi authentication succeed?**  
+**Did Kalshi authentication succeed?**
 Unknown. This session obtained no live result. Other sessions' failed runs are not proof of missing credentials, and public-data successes are not authenticated-access evidence.
 
-**Are `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY` configured?**  
+**Are `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY` configured?**
 Unknown. `gh secret list` returned HTTP 403. No names or values were retrieved locally, and no fallback is approved.
 
-**Were any orders placed by this audit?**  
+**Were any orders placed by this audit?**
 No. No auth, paper, demo, shadow, or mission execution workflow was dispatched.
 
-**Are the published props beating DraftKings' offered price?**  
+**Are the published props beating DraftKings' offered price?**
 Unknown and currently untestable from the published data. No offered-line fields exist; the derived second-smallest line is circular, not an independent offered-line test.
 
-**Are the rho-adjusted parlay numbers validated?**  
+**Are the rho-adjusted parlay numbers validated?**
 No. Every published parlay uses the same pooled PTS-REB rho despite different leg pairs, and pair-specific sample gates are not met.
 
-**Is the system profitable?**  
+**Is the system profitable?**
 Not established. This audit found no robust forward/out-of-sample evidence supporting such a claim and found fee-model and automation-reporting gaps. Simulated, paper, and real demo results must remain separate.
 
-**Are NFL and NCAA markets currently verified?**  
+**Are NFL and NCAA markets currently verified?**
 No new verification was performed. The audited multisport registry marks them UNVERIFIED; missing tickers, prices, and liquidity remain blank rather than inferred.
 
-**Does a green site validator prove every published row is sourced?**  
+**Does a green site validator prove every published row is sourced?**
 No. It covers 14 registered pages; the expanded static scan covers 129 and finds 945 flagged rows. Existing links also still require content verification.
 
-**Does `verify_sources.py --strict` prove the committed register is fresh?**  
+**Does `verify_sources.py --strict` prove the committed register is fresh?**
 No. It reports no critical unverified files, but the workflow restores the old register before its page comparison and discards semantic drift.
 
-**Is GitHub Pages currently deployed and correct?**  
+**Is GitHub Pages currently deployed and correct?**
 No current-content check passed. At 23:59:57Z the live directory HTML and JSON reported 123 pages/28 unreachable while the repository reported 129/34. Deployment lag, caching, or another cause is unknown. Final integration must confirm the actual run and fetched live content after merging the combined result.
 
 ## Prioritized repair requests
