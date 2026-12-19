@@ -1497,3 +1497,25 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
   - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
 - Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+
+### Session log (arena/cbc28081-zencoryx2) — multi-sport discovery result (2026-12-19T00:07Z)
+
+**Measured, from the runner that can reach the exchange** (`multisport/data/series_probe.json`, committed by the `multisport.yml` refresh job; public unauthenticated `GET /markets?series_ticker=<t>&status=open&limit=200`, control `KXNBAGAME`):
+
+| Series | HTTP | Open markets returned | Verdict |
+|---|---|---|---|
+| `KXNBAGAME` (control) | 200 | 80 | EXISTS_OPEN — control_ok = true |
+| `KXNFLGAME` | 200 | 70 | EXISTS_OPEN |
+| `KXNFLTOTAL` | 200 | 200 (page cap) | EXISTS_OPEN |
+| `KXNFLSPREAD` | 200 | 200 (page cap) | EXISTS_OPEN |
+| `KXNCAAFGAME` | 200 | 74 | EXISTS_OPEN |
+| `KXNCAAFTOTAL` | 200 | 200 (page cap) | EXISTS_OPEN |
+| `KXNCAABGAME` | 200 | 0 | EXISTS_NO_OPEN |
+| `KXNCAABTOTAL` | 200 | 0 | EXISTS_NO_OPEN |
+| `KXNCAAWGAME` | 200 | 0 | EXISTS_NO_OPEN |
+
+**This overturns two earlier UNVERIFIED rows honestly, not silently:** `KXNFLGAME` was previously recorded as UNVERIFIED because it was absent from the committed 4,000-event dump — the same pagination-cap artefact as F-33. The series exists and was open; the dump simply never contained it. NCAAF game/total markets likewise exist. NCAAB / NCAAW game tickers *resolve* (HTTP 200) but returned **zero** open markets at probe time, so they stay untradeable as `TICKER_CONFIRMED_NO_OPEN`.
+
+**New code:** `multisport/engine/series_probe.py` (probe + pure verdict classifier), `multisport/engine/capture.py` (per-series 1-minute price × time capture into `multisport/data/captures/`), `series_registry.apply_probe` (the only path by which probe evidence may change a status; a failed control changes nothing), `series_registry.requested_sports` (a sport's status is the weakest among its series). 38 offline tests.
+
+**Not yet done, and not claimed:** no NFL/NCAAF backtest exists yet, no official NFL/NCAAF injury or schedule feed is wired, no bets are placed. Capture volume is bounded to 8 tickers × 24h per series. DraftKings comparison for NFL/NCAAF props remains UNVERIFIED (F-MS-04).
