@@ -1535,3 +1535,22 @@ The refresh job captured **18,315 one-minute price points** across four series (
 **Defect found and fixed in the same pass (F-MS-10):** the first capture run hammered the demo API and got **HTTP 429** on most candlestick calls — `KXNFLTOTAL`/`KXNCAAFTOTAL` recorded `markets_http_status = 429`, and 4 of 5 `KXNFLSPREAD` tickers were throttled. Those rows were being rendered as "no history", which is a false statement about the market. `capture.py` now paces requests (1 s gap), retries 429/5xx up to 3 times with backoff, never retries 404, and labels each row `MEASURED` / `NO_PRINTS` / `THROTTLED_HTTP_<code>`; a throttled series can no longer masquerade as an empty one.
 
 **Flagged (F-MS-09):** the strongly negative 1-minute autocorrelation is also the classic signature of bid–ask bounce and stale prints, so it is **suggestive, not tradable**. At 50¢ the taker fee is 7¢/contract, which is larger than a typical 1-minute reversion. Any strategy on this signal must be measured net of fees versus a random-entry control before it is called an edge. No strategy is claimed profitable anywhere in this session's output.
+
+### Session log (arena/cbc28081-zencoryx2) — paced capture verified clean (2026-12-19T00:15Z)
+
+Second run, with the 429 fix merged, completed with **zero throttled requests and HTTP 200 on every series** (`multisport/data/captures/index.json`, 2026-12-19T00:15:20Z):
+
+| Series | Open markets | Tickers w/ history | Points | State |
+|---|---|---|---|---|
+| `KXNBAGAME` | 80 | 5 | 6,260 | MEASURED |
+| `KXNFLGAME` | 70 | 5 | 6,732 | MEASURED |
+| `KXNCAAFGAME` | 74 | 5 | 7,159 | MEASURED |
+| `KXNFLTOTAL` | 200 | 5 | 13 | MEASURED |
+| `KXNFLSPREAD` | 200 | 5 | 20 | MEASURED |
+| `KXNCAAFTOTAL` | 200 | 0 | 0 | NO_HISTORY |
+
+`KXNFLTOTAL` and `KXNCAAFTOTAL` previously returned 429 and read as "no history"; with pacing they return the full 200-market book. `KXNCAAFTOTAL` still has **0 prints in the window** — that is now a truthful empty result (200, 0 points), not a masked error. Total ladder markets trade thinly 24h out (13 points across 5 tickers), which is itself a finding: far-dated strike ladders are illiquid, so any total-market strategy must bridge the spread, not assume continuous prices.
+
+**Pages:** `/pages/builds` shows `75a5bec` (this fix) **built**, `cf883e4` built; the legacy builder is publishing. Two failures remain explained only as the generic `Page build failed` (F-49) — no Jekyll log is exposed, so the cause stays unproven rather than guessed.
+
+**Still not done (unchanged, and stated on-site):** no NFL/NCAAF backtest; no official NFL/NCAAF schedule/injury feed wired (only NBA has `nbaref/`); DraftKings prices unverified; no bets placed this session; 1-minute autocorrelation remains suggestive, not tradable (F-MS-09).
