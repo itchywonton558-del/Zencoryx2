@@ -1,0 +1,135 @@
+{
+  "authenticated": false,
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "control": {
+    "error": null,
+    "http_status": 200,
+    "kind": "moneyline",
+    "markets_returned": 80,
+    "sample_tickers": [
+      "KXNBAGAME-26DEC23UTANYK-UTA",
+      "KXNBAGAME-26DEC23UTANYK-NYK",
+      "KXNBAGAME-26DEC23HOUPHI-PHI"
+    ],
+    "series": "KXNBAGAME",
+    "sport": "NBA",
+    "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=200",
+    "verdict": "EXISTS_OPEN"
+  },
+  "control_ok": true,
+  "generated_at": "2026-12-19T00:07:26.912277Z",
+  "notes": "A verdict is only a statement about one HTTP response at the recorded time. EXISTS_NO_OPEN means the ticker resolves but no open markets were returned; NOT_FOUND means the exchange does not know that ticker; UNREACHABLE means the probe itself failed and proves nothing about the market. Nothing here authorises a trade.",
+  "orders_placed": 0,
+  "probe_kind": "public unauthenticated GET /markets?series_ticker=<t>&status=open&limit=200",
+  "probes": [
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "moneyline",
+      "markets_returned": 70,
+      "sample_tickers": [
+        "KXNFLGAME-26DEC26WASMIN-WAS",
+        "KXNFLGAME-26DEC26WASMIN-MIN",
+        "KXNFLGAME-26DEC26CININD-IND"
+      ],
+      "series": "KXNFLGAME",
+      "sport": "NFL",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=200",
+      "verdict": "EXISTS_OPEN"
+    },
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "total",
+      "markets_returned": 200,
+      "sample_tickers": [
+        "KXNFLTOTAL-26DEC25BUFDEN-69",
+        "KXNFLTOTAL-26DEC25BUFDEN-66",
+        "KXNFLTOTAL-26DEC25BUFDEN-63"
+      ],
+      "series": "KXNFLTOTAL",
+      "sport": "NFL",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLTOTAL&status=open&limit=200",
+      "verdict": "EXISTS_OPEN"
+    },
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "spread",
+      "markets_returned": 200,
+      "sample_tickers": [
+        "KXNFLSPREAD-26DEC25BUFDEN-DEN8",
+        "KXNFLSPREAD-26DEC25BUFDEN-DEN7",
+        "KXNFLSPREAD-26DEC25BUFDEN-DEN6"
+      ],
+      "series": "KXNFLSPREAD",
+      "sport": "NFL",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLSPREAD&status=open&limit=200",
+      "verdict": "EXISTS_OPEN"
+    },
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "moneyline",
+      "markets_returned": 74,
+      "sample_tickers": [
+        "KXNCAAFGAME-26DEC19SDAKSDST-SDST",
+        "KXNCAAFGAME-26DEC19SDAKSDST-SDAK",
+        "KXNCAAFGAME-26DEC19SFAMTST-SFA"
+      ],
+      "series": "KXNCAAFGAME",
+      "sport": "NCAAF",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFGAME&status=open&limit=200",
+      "verdict": "EXISTS_OPEN"
+    },
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "total",
+      "markets_returned": 200,
+      "sample_tickers": [
+        "KXNCAAFTOTAL-26DEC24SDSUUNLV-74",
+        "KXNCAAFTOTAL-26DEC24SDSUUNLV-71",
+        "KXNCAAFTOTAL-26DEC24SDSUUNLV-68"
+      ],
+      "series": "KXNCAAFTOTAL",
+      "sport": "NCAAF",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAFTOTAL&status=open&limit=200",
+      "verdict": "EXISTS_OPEN"
+    },
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "moneyline",
+      "markets_returned": 0,
+      "sample_tickers": [],
+      "series": "KXNCAABGAME",
+      "sport": "NCAAB",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open&limit=200",
+      "verdict": "EXISTS_NO_OPEN"
+    },
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "total",
+      "markets_returned": 0,
+      "sample_tickers": [],
+      "series": "KXNCAABTOTAL",
+      "sport": "NCAAB",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABTOTAL&status=open&limit=200",
+      "verdict": "EXISTS_NO_OPEN"
+    },
+    {
+      "error": null,
+      "http_status": 200,
+      "kind": "moneyline",
+      "markets_returned": 0,
+      "sample_tickers": [],
+      "series": "KXNCAAWGAME",
+      "sport": "NCAABW",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWGAME&status=open&limit=200",
+      "verdict": "EXISTS_NO_OPEN"
+    }
+  ],
+  "source_docs": "https://docs.kalshi.com/api-reference/market/get-markets"
+}
