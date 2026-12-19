@@ -413,7 +413,8 @@ def fetch_kalshi_totals() -> dict[str, Any]:
         if series == "KXNCAAMBTOTAL":
             save_raw("kalshi_kxncambtotal_markets.json", KALSHI_BASE +
                      f"/series/{series}/markets?status=open&limit=200", status, body, ua=KALSHI_UA)
-            norm = []            for m in markets:
+            norm = []
+            for m in markets:
                 ticker = m.get("ticker") or ""
                 strike = None
                 if "-" in ticker:
@@ -697,14 +698,38 @@ def sync(window_days: int, *, with_kalshi: bool, with_box: bool) -> int:
     return 0 if status_doc["ok"] else 1
 
 
+def _gh_notice(msg: str, level: str = "error") -> None:
+    """Emit a GitHub Actions workflow command so failures are visible in the
+    annotations API (log download hosts are unreachable from the sandbox)."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        clean = str(msg).replace("\n", " ")[:300]
+        print(f"::{level} title=ncaab-sync::{clean}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--window-days", type=int, default=7)
     ap.add_argument("--no-kalshi", action="store_true")
     ap.add_argument("--no-box", action="store_true")
     args = ap.parse_args()
-    return sync(args.window_days, with_kalshi=not args.no_kalshi,
-                with_box=not args.no_box)
+    try:
+        rc = sync(args.window_days, with_kalshi=not args.no_kalshi,
+                  with_box=not args.no_box)
+    except Exception as exc:  # noqa: BLE001 — annotate, never silently die
+        import traceback
+        tb = traceback.format_exc().splitlines()[-6:]
+        for line in tb:
+            _gh_notice(line)
+        _gh_notice(f"ncaab_sync crashed: {type(exc).__name__}: {exc}")
+        return 1
+    for e in ERRORS:
+        _gh_notice(e)
+    if rc != 0:
+        _gh_notice("sync captured nothing usable from any official source "
+                   "(see errors above)")
+    else:
+        _gh_notice(f"sync ok: {len(PROVENANCE)} fetches recorded", level="notice")
+    return rc
 
 
 if __name__ == "__main__":
