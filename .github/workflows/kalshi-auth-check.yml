@@ -1,0 +1,52 @@
+name: kalshi-auth-check
+
+# Read-only Kalshi DEMO authentication check (operator requirement 2026-12-19).
+# Uses the repository Actions secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY,
+# performs a single authenticated GET /portfolio/balance, and reports ONLY
+# whether authentication succeeded. It never prints, saves, or commits secret
+# values and never places, cancels, or modifies an order (no POST path exists
+# in tools/kalshi_auth_check.py). The tracked credential file is deliberately
+# NOT used here — Actions secrets only.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main', 'arena/**', 'session-**']
+    paths:
+      - 'tools/kalshi_auth_check.py'
+      - '.github/workflows/kalshi-auth-check.yml'
+
+concurrency:
+  group: kalshi-auth-check-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install cryptography requests
+
+      - name: Read-only authentication check (no orders, no secret output)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          # legacy names accepted as fallback; only the name used is reported
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_DEMO_KEY_ID: ${{ secrets.KALSHI_DEMO_KEY_ID }}
+          KALSHI_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+        run: python tools/kalshi_auth_check.py
