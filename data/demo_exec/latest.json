@@ -1,5 +1,5 @@
 {
- "retrieved_at": "20261218T211417Z",
+ "retrieved_at": "20261219T004226Z",
  "http_status": 200,
  "relay_url": "https://zencoryx2-demo-relay.vercel.app/api/demo?action=execute",
  "source": {
@@ -11,7 +11,7 @@
   "ok": false,
   "mode": "kalshi-demo-signed",
   "dry_run": false,
-  "executed_at": "2026-12-18T21:14:17.678Z",
+  "executed_at": "2026-12-19T00:42:27.089Z",
   "strategy": {
    "id": "M3_MODEL_VS_MARKET",
    "preregistration": "mission/strategies/preregistration.json (M3, frozen 2026-12-16)",
@@ -21,7 +21,7 @@
    "trades_enabled": true,
    "credentials_configured": true,
    "signed_reads_ok": true,
-   "positions_cap_ok": true,
+   "positions_cap_ok": false,
    "balance_ok": true
   },
   "source": {
@@ -54,28 +54,22 @@
      "source_url": null
     }
    ],
-   "surface_bet": "LOCKED \u2014 publishable strategies: 0",
-   "paper_candidates": 1
+   "surface_bet": "LOCKED \u2014 publishable strategies: 0"
   },
-  "candidates": [
-   {
-    "ticker": "KXNBAGAME-26DEC16MIAMEM-MEM",
-    "signal_id": "M3_MODEL_VS_MARKET|KXNBAGAME-26DEC16MIAMEM-MEM|YES|2026-12-16T08:37:21.637617+00:00",
-    "quote_ts": "2026-12-16T08:37:21.637617+00:00",
-    "paper_net_edge_usd": 0.182,
-    "paper_price": 0.45,
-    "model_prob_home": 0.6493,
-    "home": "MEM",
-    "away": "MIA",
-    "decision": "skip_already_ordered",
-    "client_order_id": "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500"
-   }
-  ],
+  "candidates": [],
   "order": null,
   "portfolio": {
-   "balance_cents": 498667,
-   "open_market_positions": 5,
+   "balance_cents": 498296,
+   "open_market_positions": 13,
    "held_tickers": [
+    "KXNFLTOTAL-26DEC25GBCHI-29",
+    "KXNFLTOTAL-26DEC25GBCHI-53",
+    "KXHIGHTEWR-26DEC19-B42.5",
+    "KXHIGHTATL-26DEC19-B49.5",
+    "KXHIGHTPHX-26DEC19-B72.5",
+    "KXHIGHTPHX-26DEC19-B74.5",
+    "KXBTCD-26DEC1917-T46249.99",
+    "KXBTCD-26DEC1917-T46499.99",
     "KXNBAGAME-26DEC18LALMIN-LAL",
     "KXAAAGASW-26DEC21-3.3400",
     "KXBTCY-27JAN0100-B32500",
@@ -83,9 +77,9 @@
     "KXBTCY-27JAN0100-B42500"
    ],
    "recent_client_order_ids": [
+    "DB8-acad672b9348",
     "DB8-76819b02d413",
     "DB8-702a07eca229",
-    "DB8-SELF-f7db0a39e3",
     "DB8-70a9b300f6f9",
     "m3exec-KXNBAGAME-26DEC16MIAMEM-MEM-34c472495500",
     "P-3eb8ec218c86",
@@ -103,6 +97,6 @@
    "mission_dashboard": "https://raw.githubusercontent.com/itchywonton558-del/Zencoryx2/main/mission/data/dashboard.json"
   },
   "notes": "DEMO/play money only. Signals come from the committed mission dashboard; this endpoint cannot be steered by the caller.",
-  "detail": "no order placed (KXNBAGAME-26DEC16MIAMEM-MEM:skip_already_ordered)"
+  "detail": "open positions 13 >= cap 12"
  }
 }
