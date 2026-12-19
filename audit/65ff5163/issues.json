@@ -148,7 +148,7 @@
       "evidence": [
         "multisport.yml runs tests, build.py, and data commits; it never calls engine.paper or place_order.",
         "multisport/data/paper_ledger.jsonl is absent at the snapshot.",
-        "paper.py documents a signed mode but contains paper_fill and settle only; no signed-order execution path is implemented there.",
+        "All 122 logical lines of paper.py were inspected: it documents a signed mode, but its trading operations are simulated paper_fill and settle plus ledger/fee helpers. It neither imports kalshi_client nor calls place_order. The sibling client defines place_order, but no multisport caller or workflow invokes it.",
         "portfolio.html nevertheless says the scheduled workflow evaluates signals/appends fills and that signed demo orders are attempted on dispatch."
       ],
       "repair_request": "Correct the page to describe only implemented behavior and keep projection, simulated paper, and real demo surfaces separate. Any future execution needs its own recorded scope, frozen pre-registration, explicit dispatch, independent tests, and settlement/ledger verification; never represent simulated fills as demo fills.",

@@ -105,6 +105,7 @@ The source-row scanner measures absence of links, not the truth of existing link
 - `baseline.json` — exact commands, exit codes, counts, environment, and isolation notes.
 - `actions_evidence.json` — failed-run metadata and log-retrieval limitations; no inferred root causes.
 - `pages_evidence.json` — live-versus-repository Pages counts and fetch limitations.
+- `paper_execution_audit.json` — full-module AST/source-hash verification of the multisport execution-claim gap; not a repository-wide absence claim.
 - `issues.json` — 17 findings with severity, owner, affected-surface gate, repair, and sources.
 - `source_row_scan.json` — all-page static source-link results and per-page parser row indices.
 - `props_audit.json` — circular-line, source-field, shared-rho, and injury-path measurements.
