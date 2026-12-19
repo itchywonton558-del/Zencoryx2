@@ -17,10 +17,10 @@ class TestRegistry(unittest.TestCase):
         rows = {r["series"]: r for r in registry_rows()}
         self.assertEqual(rows["KXNFLGAME"]["status"], "UNVERIFIED")
 
-    def test_ncaa_unverified(self):
+    def test_ncaa_unverified_without_probe(self):
         rows = {r["series"]: r for r in registry_rows()}
-        self.assertEqual(rows["KXNCAAB"]["status"], "UNVERIFIED")
-        self.assertEqual(rows["KXNCAAW"]["status"], "UNVERIFIED")
+        self.assertEqual(rows["KXNCAABGAME"]["status"], "UNVERIFIED")
+        self.assertEqual(rows["KXNCAAWGAME"]["status"], "UNVERIFIED")
 
     def test_every_row_has_source(self):
         for r in registry_rows():
@@ -212,3 +212,105 @@ class TestSeriesProbe(unittest.TestCase):
                 self.sp.run_probe = orig_run
         self.assertEqual(rc, 0)
         self.assertFalse(path.exists())
+
+
+PROBE_FIXTURE = {
+    "generated_at": "2026-12-19T00:07:26Z",
+    "control": {"series": "KXNBAGAME", "verdict": "EXISTS_OPEN", "http_status": 200,
+                "markets_returned": 80, "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=200"},
+    "control_ok": True,
+    "probes": [
+        {"series": "KXNFLGAME", "sport": "NFL", "verdict": "EXISTS_OPEN", "http_status": 200,
+         "markets_returned": 70, "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=200"},
+        {"series": "KXNCAABGAME", "sport": "NCAAB", "verdict": "EXISTS_NO_OPEN", "http_status": 200,
+         "markets_returned": 0, "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAABGAME&status=open&limit=200"},
+        {"series": "KXNCAAWGAME", "sport": "NCAAW", "verdict": "NOT_FOUND", "http_status": 404,
+         "markets_returned": None, "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAWGAME&status=open&limit=200"},
+    ],
+}
+
+
+class TestProbeOverlay(unittest.TestCase):
+    """Probe evidence may upgrade a series — but only under strict rules."""
+
+    def setUp(self):
+        from engine import series_registry
+        self.sr = series_registry
+        self.rows = {r["series"]: r for r in self.sr.apply_probe(self.sr.registry_rows(), PROBE_FIXTURE)}
+
+    def test_exists_open_upgrades_with_evidence(self):
+        row = self.rows["KXNFLGAME"]
+        self.assertEqual(row["status"], "VERIFIED")
+        self.assertIn("series_probe.py 2026-12-19T00:07:26Z", row["evidence"])
+        self.assertIn("70 open markets", row["evidence"])
+        self.assertIn("series_ticker=KXNFLGAME", row["source_url"])
+
+    def test_zero_markets_is_not_verification(self):
+        self.assertEqual(self.rows["KXNCAABGAME"]["status"], "TICKER_CONFIRMED_NO_OPEN")
+        self.assertNotEqual(self.rows["KXNCAABGAME"]["status"], "VERIFIED")
+
+    def test_404_is_recorded_not_hidden(self):
+        self.assertEqual(self.rows["KXNCAAWGAME"]["status"], "NOT_FOUND_ON_EXCHANGE")
+
+    def test_failed_control_changes_nothing(self):
+        broken = dict(PROBE_FIXTURE, control_ok=False)
+        rows = {r["series"]: r for r in self.sr.apply_probe(self.sr.registry_rows(), broken)}
+        self.assertEqual(rows["KXNFLGAME"]["status"], "UNVERIFIED")
+        self.assertEqual(rows["KXNCAABGAME"]["status"], "UNVERIFIED")
+
+    def test_no_probe_changes_nothing(self):
+        rows = {r["series"]: r for r in self.sr.apply_probe(self.sr.registry_rows(), None)}
+        self.assertEqual(rows["KXNFLGAME"]["status"], "UNVERIFIED")
+
+    def test_unprobed_series_untouched(self):
+        self.assertEqual(self.rows["KXNBATOTAL"]["status"], "VERIFIED")  # static snapshot evidence
+        self.assertEqual(self.rows["KXNCAAFTOTAL"]["status"], "UNVERIFIED")
+
+    def test_requested_sports_use_weakest_series(self):
+        """A verified moneyline must not launder an unverified sibling series."""
+        rows = self.sr.apply_probe(self.sr.registry_rows(), PROBE_FIXTURE)
+        sports = {r["sport"]: r for r in self.sr.requested_sports(rows)}
+        self.assertEqual(sports["NFL"]["status"], "UNVERIFIED")  # TOTAL/SPREAD still unverified
+        self.assertEqual(sports["NCAAF women's"]["status"], "NOT_A_VARSITY_SPORT")
+        self.assertEqual(sports["NBA"]["status"], "VERIFIED")
+
+
+class TestCapture(unittest.TestCase):
+    def setUp(self):
+        from engine import capture
+        self.cap = capture
+
+    def test_opens_series_control_first(self):
+        got = self.cap.opens_series(PROBE_FIXTURE)
+        self.assertEqual(got[0], "KXNBAGAME")
+        self.assertIn("KXNFLGAME", got)
+        self.assertNotIn("KXNCAABGAME", got)  # EXISTS_NO_OPEN is not capturable
+        self.assertNotIn("KXNCAAWGAME", got)
+
+    def test_opens_series_ignores_broken_control(self):
+        broken = dict(PROBE_FIXTURE, control_ok=False)
+        # opens_series is a pure filter on verdicts; control_ok is enforced by callers
+        self.assertEqual(self.cap.opens_series({"control": {"verdict": "UNREACHABLE"}, "probes": []}), [])
+
+    def test_parse_candles_skips_missing_prints(self):
+        payload = {"candlesticks": [
+            {"end_period_ts": 300, "price": {"close_dollars": "0.42"}},
+            {"end_period_ts": 180, "price": {"close_dollars": "0.40"}},
+            {"end_period_ts": 240, "price": {"close_dollars": None}},
+            {"price": {"close_dollars": "0.44"}},
+        ]}
+        self.assertEqual(self.cap.parse_candles(payload), [[180, 0.4], [300, 0.42]])
+
+    def test_parse_market_never_zero_fills(self):
+        m = self.cap.parse_market({"ticker": "KXNFLGAME-X-Y", "yes_bid_dollars": "0.51",
+                                   "yes_ask_dollars": None, "volume_24h_fp": "12"})
+        self.assertEqual(m["yes_bid"], 0.51)
+        self.assertIsNone(m["yes_ask"])
+        self.assertIsNone(m["mid"])
+        self.assertEqual(m["volume_24h"], 12.0)
+
+    def test_capture_url_is_public(self):
+        import inspect
+        src = inspect.getsource(self.cap)
+        self.assertNotIn("/portfolio", src)
+        self.assertNotIn("orders", src.replace("orders_placed", "").replace("border", ""))

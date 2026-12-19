@@ -67,6 +67,13 @@ jobs:
         # failure here must never block the offline build.
         run: python3 multisport/engine/series_probe.py || echo "::warning::series probe did not complete; registry stays UNVERIFIED"
 
+      - name: Capture multi-sport price × time (public, no auth, no orders)
+        # For every series the probe measured EXISTS_OPEN (control KXNBAGAME
+        # plus NFL/NCAAF when they are live), fetch the open-market book and
+        # 1-minute candlestick closes into multisport/data/captures/.
+        # Bounded: <=8 tickers per series over a 24h window.
+        run: python3 multisport/engine/capture.py || echo "::warning::multi-sport capture did not complete"
+
       - name: Rebuild dashboard data
         run: python3 multisport/engine/build.py
       - name: Commit refreshed data

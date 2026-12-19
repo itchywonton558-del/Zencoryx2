@@ -29,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import hypothesis, props, time_price
-from engine.series_registry import REQUESTED_SPORTS, registry_rows
+from engine.series_registry import apply_probe, registry_rows, requested_sports
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parents[1] / "data"
@@ -76,6 +76,66 @@ def load_series() -> tuple[dict, dict]:
     return series, closes
 
 
+def load_captures() -> dict | None:
+    """Read committed per-series price+time captures (written by capture.py).
+
+    Returns aggregates only — never the raw point arrays — so dashboard.json
+    stays small. Each series gets its own time-price summary computed by the
+    same pure functions used for the NBA book.
+    """
+    cap_dir = OUT / "captures"
+    files = sorted(p for p in cap_dir.glob("*.json") if p.name != "index.json") if cap_dir.is_dir() else []
+    if not files:
+        return None
+    index = load_json(cap_dir / "index.json", {})
+    series_rows = []
+    total_points = 0
+    for path in files:
+        cap = load_json(path, {})
+        if not cap.get("series"):
+            continue
+        pts = {}
+        closes = {}
+        for ticker, rows in (cap.get("series_points") or {}).items():
+            clean = [(int(t), float(pr)) for t, pr in rows if t is not None and pr is not None]
+            if clean:
+                pts[ticker] = sorted(clean)
+        for m in cap.get("markets") or []:
+            occ = m.get("close_time")
+            if occ and m.get("ticker"):
+                try:
+                    closes[m["ticker"]] = int(datetime.fromisoformat(str(occ).replace("Z", "+00:00")).timestamp())
+                except ValueError:
+                    pass
+        if not pts:
+            series_rows.append({"series": cap["series"], "tickers": 0, "points": 0,
+                                "markets": cap.get("markets_count"), "sharp_moves": 0,
+                                "retrieved_at": cap.get("retrieved_at"), "status": "NO_HISTORY"})
+            continue
+        tp = time_price.summarize(pts, cap.get("markets") or [], closes)
+        total_points += tp["points"]
+        series_rows.append({
+            "series": cap["series"],
+            "retrieved_at": cap.get("retrieved_at"),
+            "markets": cap.get("markets_count"),
+            "tickers": tp["tickers"],
+            "points": tp["points"],
+            "sharp_moves": tp["sharp_moves_ge_0_10"],
+            "autocorr_lag1": tp["autocorr"].get("pooled"),
+            "status": "MEASURED",
+            "sharp_moves_sample": tp["sharp_moves"][:10],
+            "volatility_by_bucket": tp["volatility_by_bucket"],
+        })
+    return {
+        "generated_at": index.get("generated_at"),
+        "lookback_hours": index.get("lookback_hours"),
+        "period_minutes": index.get("period_minutes"),
+        "series": series_rows,
+        "total_points": total_points,
+        "source": "multisport/data/captures/*.json (public unauthenticated GET)",
+    }
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     series, closes = load_series()
@@ -98,6 +158,8 @@ def main() -> int:
             parlays.append({"team": team, "legs": legs[:2], "pricing": props.parlay_price(legs[:2], rho_pts_reb)})
 
     probe = load_json(OUT / "series_probe.json", {}) or {}
+    reg_rows = apply_probe(registry_rows(), probe)
+    capture = load_captures()
     frozen = {h["id"]: hypothesis.freeze(h) for h in hypothesis.HYPOTHESES}
     status = load_json(ROOT / "nbaref" / "data" / "status.json")
 
@@ -109,8 +171,9 @@ def main() -> int:
             "nbaref_built_at": status.get("built_at"),
             "nbaref_verified_finals": (status.get("counts") or {}).get("verified_finals"),
         },
-        "requested_sports": REQUESTED_SPORTS,
-        "series_registry": registry_rows(),
+        "requested_sports": requested_sports(reg_rows),
+        "series_registry": reg_rows,
+        "multisport_capture": capture,
         "time_price": tp,
         "props": {"screened": screened[:100], "screened_count": len(screened), "parlays": parlays, "rho_pts_reb": rho_pts_reb},
         "series_probe": {
@@ -135,6 +198,8 @@ def main() -> int:
         json.dumps({"hypotheses": hypothesis.HYPOTHESES, "frozen_hashes": frozen}, indent=1), encoding="utf-8"
     )
     print(f"dashboard: {tp['tickers']} tickers, {tp['points']} points, {tp['sharp_moves_ge_0_10']} sharp moves, {len(screened)} props screened")
+    if capture:
+        print("capture: " + ", ".join(f"{r['series']}={r['points']}pts" for r in capture["series"]))
     return 0
 
 
