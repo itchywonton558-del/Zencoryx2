@@ -314,3 +314,71 @@ class TestCapture(unittest.TestCase):
         src = inspect.getsource(self.cap)
         self.assertNotIn("/portfolio", src)
         self.assertNotIn("orders", src.replace("orders_placed", "").replace("border", ""))
+
+
+class TestCaptureThrottling(unittest.TestCase):
+    """A throttled request is reported as 429 — never as 'no markets'."""
+
+    def setUp(self):
+        from engine import capture
+        self.cap = capture
+        self._sleep, self._open = capture._sleep, capture.urllib.request.urlopen
+        capture._sleep = lambda s: None  # never sleep in tests
+
+    def tearDown(self):
+        self.cap._sleep, self.cap.urllib.request.urlopen = self._sleep, self._open
+
+    def _http_error(self, code):
+        import urllib.error
+        import io
+        return urllib.error.HTTPError("https://x", code, "err", {}, io.BytesIO(b""))
+
+    def test_429_is_retried_then_reported(self):
+        calls = {"n": 0}
+        def always_429(req, timeout=None):
+            calls["n"] += 1
+            raise self._http_error(429)
+        self.cap.urllib.request.urlopen = always_429
+        status, payload, err = self.cap.get_json("https://x/api", attempts=3, gap=0)
+        self.assertEqual(status, 429)
+        self.assertEqual(payload, {})
+        self.assertEqual(calls["n"], 3)  # bounded, no infinite retry
+
+    def test_transient_429_then_success(self):
+        calls = {"n": 0}
+        class Ok:
+            status = 200
+            def read(self): return b'{"markets": [{"ticker": "T"}]}'
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def flaky(req, timeout=None):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise self._http_error(429)
+            return Ok()
+        self.cap.urllib.request.urlopen = flaky
+        status, payload, err = self.cap.get_json("https://x/api", attempts=3, gap=0)
+        self.assertEqual(status, 200)
+        self.assertEqual(calls["n"], 2)
+        self.assertEqual(payload["markets"][0]["ticker"], "T")
+
+    def test_404_is_not_retried(self):
+        calls = {"n": 0}
+        def not_found(req, timeout=None):
+            calls["n"] += 1
+            raise self._http_error(404)
+        self.cap.urllib.request.urlopen = not_found
+        status, _, _ = self.cap.get_json("https://x/api", attempts=3, gap=0)
+        self.assertEqual(status, 404)
+        self.assertEqual(calls["n"], 1)
+
+    def test_summarize_labels_throttle(self):
+        row = self.cap.summarize_capture({"series": "KXNFLTOTAL", "markets_http_status": 429,
+                                          "markets_count": 0, "series_points": {}})
+        self.assertEqual(row["state"], "THROTTLED_HTTP_429")
+        self.assertNotEqual(row["state"], "NO_HISTORY")
+
+    def test_summarize_labels_genuine_empty(self):
+        row = self.cap.summarize_capture({"series": "KXNCAAWGAME", "markets_http_status": 200,
+                                          "markets_count": 0, "series_points": {}})
+        self.assertEqual(row["state"], "NO_HISTORY")

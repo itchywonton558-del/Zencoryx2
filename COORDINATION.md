@@ -1519,3 +1519,19 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
 **New code:** `multisport/engine/series_probe.py` (probe + pure verdict classifier), `multisport/engine/capture.py` (per-series 1-minute price × time capture into `multisport/data/captures/`), `series_registry.apply_probe` (the only path by which probe evidence may change a status; a failed control changes nothing), `series_registry.requested_sports` (a sport's status is the weakest among its series). 38 offline tests.
 
 **Not yet done, and not claimed:** no NFL/NCAAF backtest exists yet, no official NFL/NCAAF injury or schedule feed is wired, no bets are placed. Capture volume is bounded to 8 tickers × 24h per series. DraftKings comparison for NFL/NCAAF props remains UNVERIFIED (F-MS-04).
+
+### Session log (arena/cbc28081-zencoryx2) — first multi-sport price×time capture (2026-12-19T00:11Z)
+
+The refresh job captured **18,315 one-minute price points** across four series (`multisport/data/captures/index.json`):
+
+| Series | Open markets | Tickers w/ history | Points | Lag-1 autocorr |
+|---|---|---|---|---|
+| `KXNBAGAME` (control) | 80 | 8 | 7,953 | −0.484 |
+| `KXNFLGAME` | 70 | 6 | 7,863 | −0.512 |
+| `KXNCAAFGAME` | 74 | 2 | 2,495 | −0.492 |
+| `KXNFLSPREAD` | 200 | 1 | 4 | — |
+| `KXNFLTOTAL`, `KXNCAAFTOTAL` | 0 returned | 0 | 0 | — |
+
+**Defect found and fixed in the same pass (F-MS-10):** the first capture run hammered the demo API and got **HTTP 429** on most candlestick calls — `KXNFLTOTAL`/`KXNCAAFTOTAL` recorded `markets_http_status = 429`, and 4 of 5 `KXNFLSPREAD` tickers were throttled. Those rows were being rendered as "no history", which is a false statement about the market. `capture.py` now paces requests (1 s gap), retries 429/5xx up to 3 times with backoff, never retries 404, and labels each row `MEASURED` / `NO_PRINTS` / `THROTTLED_HTTP_<code>`; a throttled series can no longer masquerade as an empty one.
+
+**Flagged (F-MS-09):** the strongly negative 1-minute autocorrelation is also the classic signature of bid–ask bounce and stale prints, so it is **suggestive, not tradable**. At 50¢ the taker fee is 7¢/contract, which is larger than a typical 1-minute reversion. Any strategy on this signal must be measured net of fees versus a random-entry control before it is called an edge. No strategy is claimed profitable anywhere in this session's output.
