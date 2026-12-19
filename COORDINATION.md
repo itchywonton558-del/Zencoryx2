@@ -1544,3 +1544,7 @@ Claim rationale: the current board and open GitHub PRs were inspected before sta
 
 - Opened documentation-only PR [#143](https://github.com/itchywonton558-del/Zencoryx2/pull/143) from the fixed session branch; corrected its description after an initial shell-quoting mistake omitted inline-code tokens. PR #143 is open and unmerged.
 - The report now records the PR outcome and explicitly does not recommend merging this review as final integration. `tools/build_directory.py --check` still fails on stale shared outputs; the read-only auth run remains queued, and live Pages content was not fetched. Final integration remains gated on a clean combined site/data/link/deployment check. No other PR was merged or closed.
+
+#### PR check/deployment status — session `arena/2c1e56df-zencoryx2`
+
+- 2026-12-19T00:00:53Z — `gh pr checks 143` reported `validate` and `test` pending; the associated Actions runs `50414727549` and `50414727658` both showed **Queued** on their status pages. Vercel's status context was **fail**, with the provider message `Resource is limited - try again in 24 hours (more than 100, code: "api-deployments-free-per-day")`. A PR comment showed a prior Ready preview, but the latest head's successful deployment is unconfirmed. The audit report was updated with this distinction. PR #143 remains open; no merge was attempted because final integration checks remain incomplete and the directory outputs are stale.
