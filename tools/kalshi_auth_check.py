@@ -42,10 +42,19 @@ def _first_set(names: Tuple[str, ...]) -> Tuple[Optional[str], Optional[str]]:
     return None, None
 
 
-def report(status: str, detail: str) -> None:
-    """Print the verdict only; mirror it into the Actions step summary."""
+def report(status: str, detail: str, annotation: str = "") -> None:
+    """Print the verdict only; mirror it into the Actions step summary + annotation.
+
+    ``annotation`` is a short machine class (e.g. ``MISSING_SECRETS``,
+    ``AUTH_OK``, ``HTTP_401``) emitted as a GitHub workflow command so the run
+    shows the failure class without downloading logs. Names and status codes
+    only — never values.
+    """
     line = f"KALSHI DEMO AUTH CHECK: {status} — {detail}"
     print(line)
+    if annotation:
+        # Workflow command -> run annotation, readable via the Actions API.
+        print(f"::notice title=Kalshi auth check::{status}: {annotation}")
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as fh:
@@ -62,6 +71,7 @@ def run_check(client_cls=KalshiClient) -> int:
             "secrets not configured — missing "
             + " / ".join(missing)
             + " (authentication not attempted; no values printed)",
+            annotation="MISSING_SECRETS " + " ".join(missing),
         )
         return 1
 
@@ -69,14 +79,17 @@ def run_check(client_cls=KalshiClient) -> int:
         client = client_cls(api_key_id=key_id, private_key_pem=pem, base_url=DEFAULT_BASES[0])
     except KalshiAuthError:
         # Exception text can echo parse fragments; class name only.
-        report("FAILED", "key material invalid (Ed25519 PEM could not be loaded)")
+        report("FAILED", "key material invalid (Ed25519 PEM could not be loaded)",
+               annotation="INVALID_KEY")
         return 1
     except Exception:  # noqa: BLE001 - never leak loader internals
-        report("FAILED", "key material invalid (unexpected loader error)")
+        report("FAILED", "key material invalid (unexpected loader error)",
+               annotation="INVALID_KEY")
         return 1
 
     used = f"key-id env: {key_id_var}, pem env: {pem_var}"
     last = "no base attempted"
+    annotation = "UNREACHABLE"
     for base in DEFAULT_BASES:
         try:
             _data, prov = client.get("/portfolio/balance", base_url=base)
@@ -85,17 +98,21 @@ def run_check(client_cls=KalshiClient) -> int:
                 "SUCCESS",
                 f"authenticated read-only GET /portfolio/balance "
                 f"(HTTP {prov.status}) on {base} · {used}",
+                annotation=f"AUTH_OK http={prov.status}",
             )
             return 0
         except KalshiHTTPError as exc:
             # Status code only: response bodies and messages may echo material.
             last = f"HTTP {exc.status} on {base}"
+            annotation = f"HTTP_{exc.status}"
             if exc.status in (401, 403):
                 # Credentials rejected — same backend behind both bases.
                 break
         except Exception:  # noqa: BLE001 - connectivity/loader surprises
             last = f"connection error on {base}"
-    report("FAILED", f"authentication rejected or unreachable — {last} · {used}")
+            annotation = "UNREACHABLE"
+    report("FAILED", f"authentication rejected or unreachable — {last} · {used}",
+           annotation=annotation)
     return 1
 
 
