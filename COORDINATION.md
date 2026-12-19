@@ -1497,3 +1497,17 @@ Claim rationale: board read at 16:34Z — no `in progress` row and no open PR (#
   - Mitigation applied this session: added repo-root `.nojekyll` so the legacy builder publishes the tree verbatim instead of rendering it (standard fix for `Page build failed`).
   - `PUT /repos/.../pages {build_type: workflow}` returns **403 Resource not accessible by integration**, so switching Pages to the existing `Deploy static site to GitHub Pages` Actions workflow cannot be done from this session's token; that requires an operator click in Settings → Pages → Source: GitHub Actions. Logged as an operator-only action.
 - Verification for the `.nojekyll` change: `python3 scripts/validate_site.py` → ALL PASS; `python3 tools/check_site.py` → 17 pages, 0 failures; `python3 -m unittest discover -s multisport/tests` → 21/21 OK.
+
+---
+
+## Session `arena/65ff5163-zencoryx2` — audit handoff
+
+| Task | Status | Owner | Scope |
+|---|---|---|---|
+| Independent evidence-first baseline, connection review, and repair/issue log | done — snapshot-bound; integration re-verification required | arena/65ff5163-zencoryx2 | `audit/65ff5163/**` and this session's coordination rows only |
+| Isolated Kalshi authentication implementation | withdrawn — earlier/concurrent overlapping claims | arena/65ff5163-zencoryx2 | None; no competing workflow dispatched |
+
+- 2026-12-19T00:00:32Z — Audit branch rebased onto main `64eaef4de3aa081d9f03ffdd4b770d02edf74708`. Detailed evidence is deliberately bound to snapshot `09caa03573b0be24ac8f2eaf23aa5d3d638bd316`; intervening merges through `64eaef4` changed `.nojekyll`, `review.html`, and coordination records, not the audited auth/props/engine/test files. See `audit/65ff5163/README.md` and `issues.json` for 17 owned repair requests and immutable source links.
+- Reproduced at the audit snapshot: 235 unittest tests passed; pytest 312 passed/1 skipped/1 failed in both CI-order and fresh archives; mission 18 passed; multisport 21 passed; directory 129 pages/95 reachable/34 unreachable. Expanded static scan flagged 945 unsourced rows across 23 pages. Clean source regeneration found 696 files/85 unverified versus committed 550/75. Relay tests pass 14/14 yet delete `data/relay/index.json`, changing a later count to 84; cause and repair are logged.
+- Live Pages check at 2026-12-18T23:59:57Z fetched directory HTML and JSON reporting 123 pages/28 unreachable versus repository 129/34. Multisport fetches failed without an exposed HTTP status and are not labelled 404. This is AUD-17; build status alone is not accepted as live-content verification.
+- No authentication/trading workflow was dispatched, no order was placed, no credential value was retrieved or persisted, no non-GitHub app data was written, and no shared site output was edited. Existing credential remediation remains PR #139. Final integration must preserve all flags on “Flagged for Review,” re-verify combined data/links, merge through the required PR process, and confirm fetched Pages content after deployment.
