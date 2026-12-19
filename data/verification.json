@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T00:33:17Z",
+ "generated_at": "2026-12-19T00:37:48Z",
  "methodology": "Every .json/.jsonl file under data/ is parsed and walked. A 'row' is any mapping inside a list. Each row's URL-valued keys are classified by host: OFFICIAL_HOSTS (NBA league properties + Kalshi exchange properties) satisfy the policy; anything else is third-party and is flagged, not accepted. Rows with no URL are counted as unverified. No value is ever inferred or filled in by this script \u2014 it only counts, classifies and lists.",
  "official_hosts": [
   "ak-static.cms.nba.com",
@@ -53,11 +53,11 @@
  },
  "totals": {
   "files": 697,
-  "rows": 140479,
+  "rows": 140633,
   "rows_with_source": 4656,
   "rows_official": 4564,
   "rows_third_party_only": 92,
-  "rows_without_source": 135823
+  "rows_without_source": 135977
  },
  "status_counts": {
   "unverified": 86,
@@ -17733,13 +17733,13 @@
   },
   {
    "file": "data/site_directory.json",
-   "bytes": 85363,
-   "sha256": "a5666611d6f2ebd1621a49814de097123e21d62e10a1a0e06a4088ff0adf3389",
-   "rows": 154,
+   "bytes": 90046,
+   "sha256": "f7e61d552137cc44cef8e48726abe7732ce73eaabedf00d97d69864e6aae2476",
+   "rows": 161,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 154,
+   "rows_without_source": 161,
    "official_urls": [],
    "third_party_hosts": [],
    "reference_hosts": [],
@@ -17749,7 +17749,7 @@
    "parse_error": null,
    "status": "internal_record",
    "notes": [
-    "154 row(s) carry no source URL \u2014 blank, not inferred"
+    "161 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   },
   {
@@ -17930,25 +17930,25 @@
   },
   {
    "file": "data/verification.json",
-   "bytes": 455824,
-   "sha256": "752fc5d61b1ee6b075ad94ce9f9df97980789b3281c7a55f7665964ea235e243",
-   "rows": 550,
+   "bytes": 562257,
+   "sha256": "044c6ef8b7ab1bed552fb64a37fbaa81e4ae62ca91ee8d1ac23350c5b5d22c0d",
+   "rows": 697,
    "rows_with_source": 0,
    "rows_official": 0,
    "rows_third_party_only": 0,
-   "rows_without_source": 550,
+   "rows_without_source": 697,
    "official_urls": [],
    "third_party_hosts": [],
    "reference_hosts": [],
    "malformed_urls": [],
    "exchange_declared_settlement_source_entries": 0,
    "retrieved_at": [
-    "2026-12-18T01:32:01Z"
+    "2026-12-19T00:33:17Z"
    ],
    "parse_error": null,
    "status": "internal_record",
    "notes": [
-    "550 row(s) carry no source URL \u2014 blank, not inferred"
+    "697 row(s) carry no source URL \u2014 blank, not inferred"
    ]
   }
  ]
