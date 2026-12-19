@@ -1,0 +1,108 @@
+name: Independent PR #135/#138 audit
+
+on:
+  pull_request:
+    paths:
+      - "tools/independent_audit.py"
+      - "tests/test_independent_audit.py"
+      - "audit/independent/**"
+      - ".github/workflows/independent-audit.yml"
+      - "multisport/**"
+      - "tools/time_edge.py"
+      - "tools/time_edge_forward.py"
+      - "tests/test_time_edge.py"
+      - "docs/time-edge.md"
+      - "research/time-edge/**"
+      - ".github/workflows/time-edge.yml"
+      - ".github/workflows/multisport.yml"
+      - ".github/workflows/kalshi-auth-check.yml"
+      - "data/demo/ticks.jsonl"
+      - "src/shadow_trader.py"
+      - "nbaref/data/player_logs.csv"
+      - "nbaref/data/prop_correlations.json"
+      - "nbaref/data/injury_report.json"
+      - "nbaref/data/status.json"
+      - "nbaref/analysis.py"
+      - "desk/data/markets.json"
+      - "desk/data/series.json"
+      - "desk/engine/site_data.py"
+      - "desk/engine/parlay.py"
+      - "mission/data/dashboard.json"
+      - "data/origination/board.json"
+  push:
+    branches: [main]
+    paths:
+      - "tools/independent_audit.py"
+      - "tests/test_independent_audit.py"
+      - "audit/independent/**"
+      - ".github/workflows/independent-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: independent-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-audit:
+    name: Read-only pinned-snapshot audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out full history for commit pins
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Match the evidence Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.2"
+
+      - name: Block outbound network for Python audit steps
+        run: |
+          mkdir -p "$RUNNER_TEMP/independent-audit-no-network"
+          cat > "$RUNNER_TEMP/independent-audit-no-network/sitecustomize.py" <<'PY'
+          import socket
+          import urllib.request
+          def _audit_blocked(*args, **kwargs):
+              raise OSError("NETWORK_BLOCKED_BY_INDEPENDENT_AUDIT")
+          socket.create_connection = _audit_blocked
+          socket.socket.connect = _audit_blocked
+          urllib.request.urlopen = _audit_blocked
+          PY
+          {
+            echo "PYTHONPATH=$RUNNER_TEMP/independent-audit-no-network"
+            echo "PYTHONDONTWRITEBYTECODE=1"
+            echo "HTTP_PROXY=http://127.0.0.1:9"
+            echo "HTTPS_PROXY=http://127.0.0.1:9"
+            echo "ALL_PROXY=http://127.0.0.1:9"
+            echo "http_proxy=http://127.0.0.1:9"
+            echo "https_proxy=http://127.0.0.1:9"
+            echo "all_proxy=http://127.0.0.1:9"
+            echo "NO_PROXY="
+            echo "no_proxy="
+          } >> "$GITHUB_ENV"
+
+      - name: Independent regression tests (43)
+        run: python3 -m unittest tests.test_independent_audit -v
+
+      - name: Verify deterministic committed evidence and input hashes
+        run: python3 tools/independent_audit.py --check
+
+      - name: Existing multisport suite (read-only)
+        run: python3 -m unittest discover -s multisport/tests -v
+
+      - name: Existing time-edge suite (read-only)
+        run: python3 -m unittest tests.test_time_edge -v
+
+      - name: Verify the audit made no workspace changes
+        run: |
+          if test -n "$(git status --porcelain)"; then
+            git status --short
+            echo "Independent audit must not write to the checkout" >&2
+            exit 1
+          fi
